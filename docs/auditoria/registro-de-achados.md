@@ -204,7 +204,7 @@ Nenhuma regra da última categoria pode mudar um número registrado: a conta rep
 
 # Passada 2: o resto (BR-nn)
 
-Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil.
+Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C.
 
 ## Gravidade MÉDIA
 
@@ -251,6 +251,22 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição:** a frase foi escrita no registro; a confirmação de Roberto, que veio depois, não aparece no repositório.
 - **Correção proposta:** uma linha no plano do v2 com a data da confirmação (o texto registrado não muda).
 
+### BR-12 · A conta da depreciação da DVA escolhida coluna por coluna
+
+- **Classificação:** DOCUMENTATION GAP; gravidade BAIXA pela evidência disponível, **não verificada neste ambiente** (sem a base brasileira, BR-03).
+- **Onde:** `chiocca/v2/motor_v2/dva.py`, `depreciacao`, linhas 58 a 64 (congelado no registro do v2): a ordem de preferência 7.04.01, 7.05.01 e 7.07.01 é aplicada separadamente em t (ÚLTIMO) e em t-1 (PENÚLTIMO).
+- **Descrição:** o pré-registro do v2 (seção 3.1) diz "a conta 7.04.01, 7.05.01 ou 7.07.01 cujo nome contém 'deprecia', nessa ordem de preferência, do mesmo tipo e da mesma DFP, nas colunas de t e t-1", o que se lê melhor como uma conta só para as duas colunas. O docstring diz que a escolha por coluna segue as descrições sem rótulo; o texto não diz isso.
+- **Impacto:** as duas colunas de uma conta da DFP vêm da mesma linha do plano de contas, com o mesmo código e o mesmo nome; as duas escolhas só divergem se a conta preferida faltar numa coluna e outra candidata existir nela. Se isso acontecer, o DEPI pela DVA do v2 muda naquela empresa-ano. Não contado: exige a base de 2010 a 2023, que não está aqui, e a lista do v2 de 2024 e 2025 é lacrada.
+- **Correção proposta:** uma contagem, sem rótulo e só de 2010 a 2023, das empresa-anos do DEPI pela DVA com contas diferentes em t e t-1, no job manual de BR-03; até lá, só registrar.
+
+### BR-13 · Rótulo prospectivo do v2 pela data, sem a hora
+
+- **Classificação:** DOCUMENTATION GAP, BAIXA.
+- **Onde:** `chiocca/v2/motor_v2/avaliacao.py`, `prospectiva`, linha 173: a empresa-ano de 2025 é prospectiva se a primeira entrega da DFP de 2026 é estritamente depois do dia do commit da lista do v2.
+- **Descrição:** a emenda 5 do estudo 2 (item 8) diz "posterior ao commit"; o `DT_RECEB` é uma data, sem hora, e o código trata a entrega no próprio dia do commit como não prospectiva (a leitura conservadora). A granularidade não está escrita.
+- **Impacto:** nenhum esperado: o commit da lista do v2 é de 23/11/2026, e as DFP de 2026 saem em 2027 (só um exercício que termina antes de novembro poderia ter a DFP no mesmo dia). A avaliação ainda não rodou, e o índice da DFP de 2026 não foi lido.
+- **Correção proposta:** só registrar; se Roberto quiser, a leitura pode ser fixada antes da avaliação de 2027.
+
 ### BR-06 · Produção
 
 - **Classificação:** ENGINEERING WEAKNESS.
@@ -264,6 +280,47 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **BR-09 · Invariante:** registrado com 9.474 de 9.474 empresa-anos iguais e nenhuma coluna diferente. NO ISSUE IDENTIFIED (conferido pelo registro).
 - **BR-10 · Números da revisão de 28/11 (Brasil):** 49,9%, 10,1%, 7/13, 3/13, 108,3 e 121 batem com os documentos. NO ISSUE IDENTIFIED.
 - **BR-11 · Fórmulas do v1 e do v2:** M-score, DPO, juro, peso, regra boba, DVA, Benford e escore batem com o texto registrado. NO ISSUE IDENTIFIED.
+
+## Anexo C · Varredura do v2 e do estudo 2 (portão 2a, 29/11/2026)
+
+Os dois pedidos da passada 1 aplicados ao v2 e ao estudo 2. Fonte: **texto** = escrito no pré-registro (do v2 ou do estudo 2, com as emendas) ou importado por ele; **notas** = escrito antes do código em outro documento (reconhecimento, descrições sem rótulo); **não escrito** = só no código ou no docstring. Conferido no código registrado, sem dado (a base brasileira não está neste ambiente, BR-03).
+
+### C.1 Filtros, universos e exclusões
+
+| Função (arquivo, linha) | Filtro, universo ou exclusão | Fonte |
+| --- | --- | --- |
+| amostra, versões e exclusões (`sinais_amostra`, `base`) | as do v1, pelo mesmo código | texto (v2, seção 2: "como no v1"; estudo 2, seções 2 e 3), com o invariante de 9.474 empresa-anos (BR-09) |
+| `motor.aplica_depi_dva` (`motor_v2/motor.py`, 63) | DEPI pela DVA só nas não financeiras, da versão dos dados abertos, com o DEPI do v1 não calculável | texto (v2, 3.1) |
+| `motor.aplica_depi_dva` (63) | só no plano de contas não financeiro | notas (reconhecimento 1.4: nas não financeiras de outro plano, todos os sinais do v1 já são não calculáveis); sem efeito em número |
+| `motor.aplica_depi_dva` (71) | DVA de t e de t-1 presentes | texto (v2, 3.1) |
+| `dva.depreciacao` (59 a 71) | 7.04.01, 7.05.01 e 7.07.01 com "deprecia", nessa ordem, em módulo, mesmo tipo e versão | texto (v2, 3.1) |
+| `dva.depreciacao` (58 e 64) | a conta escolhida coluna por coluna | não escrito (BR-12) |
+| `benford.numeros` (48) | BPA, BPP, DRE e DFC (direta ou indireta), coluna do exercício, valor finito e diferente de zero | texto (v2, 3.3) |
+| `benford.padroniza` (66 a 77) | pelo menos 20 números; faixas por quintil dentro do exercício e do grupo; desvio-padrão da faixa maior que zero (faixa de um membro só fica não calculável) | texto (v2, 3.3) |
+| `motor.calcula` (95) e `escore` (22 e 46) | dois grupos e os sinais de cada um; percentil e quantil dentro do exercício e do grupo; o lucro que não vira caixa fora do escore | texto (v2, seções 3 e 4) |
+| `escore` (51 a 60) | avaliada com pelo menos um sinal calculável; alerta com escore maior ou igual ao quantil de 90% das avaliadas | texto (v2, 4) |
+| `estudo2.lista` (119) | uma linha por empresa-ano do índice da DFP, avaliadas e fora da amostra, com a situação | texto (estudo 2, seção 2; emenda 2, 3(d)) |
+| `estudo2.lista` (137) | sem receita: ausente ou zero (a negativa fica) | texto (estudo 2, 2: as exclusões do estudo 1; emenda 10 do estudo 1) |
+| `secundaria.republicacoes` (71) | não financeiras e financeiras avaliadas pelo motor | texto (estudo 2, 2 e 4.2) |
+| `secundaria.republicacoes` (82) | desfecho só com versão de t+1 no corte de t+1, do mesmo tipo | texto (estudo 2, 4.2) |
+| `comparativo.comparar` (106) | destacada: linha do grupo (a), acima da tolerância e de 1% do ativo | texto (estudo 2, 4.2, pela regra do produto em `comparativo.py`, registrado) |
+| `comparativo.leitura_seguinte` (113 e 131) | t+1 só dentro do lacre (com o bloco do estudo) | texto (estudo 2, seção 5; `lacre.py`) |
+| `secundaria.avaliar` (196 e 223) | medidas nas não financeiras avaliadas; financeiras só no descritivo | texto (estudo 2, 2 e 7.2) |
+| `secundaria` (regra boba) | sem endividamento calculável, fora de alerta | texto (estudo 2, emenda 2, 3(c)) |
+| `secundaria` (ranking) | ordem do motor; empate pela companhia e pelo exercício; k = ⌈p × n⌉ | texto (estudo 2, 7.2; emenda 2, 3(a) e (b)) |
+| `motor_v2.avaliacao` (185 e 211) | alerta do v2 de todas as que o v2 avalia; medidas nas avaliadas pelo v1 | texto (estudo 2, emenda 5, item 3) |
+| `motor_v2.avaliacao.prospectiva` (173) | 2025 com a primeira entrega da DFP de 2026 estritamente depois do dia do commit | texto (emenda 5, item 8), sem a granularidade de dia (BR-13) |
+
+### C.2 Regras importadas
+
+| Regra importada | No v2 | No estudo 2 |
+| --- | --- | --- |
+| Seção 4 e escolhas da 4.1 do estudo 1 (TATA pela DFC; não calculável; não mexer nos extremos; depreciação combinada com a marca; juros pagos para o financiamento; CPC 06 (R2) mantido e marcado; risco sacado ignorado) | texto (v2, 3.1: "com os componentes e as escolhas de cálculo do v1"), aplicadas pelo mesmo código | texto (estudo 2, seção 3), aplicadas pelo mesmo código, sem mudança |
+| Regras de dados das emendas do estudo 1 (versão da época e ENET só no consolidado; t-1 do comparativo; financeira pelo FCA; fórmula das financeiras; conta repetida; célula vazia; receita negativa) | texto (v2, seção 2: "como no v1"), aplicadas | texto (estudo 2, 3: "as regras das emendas 1 a 11 que tratam de dados"), aplicadas |
+| Regra boba do estudo 1 | a do v1, com o mesmo limiar | lado a lado, como no estudo 1 (7.2; emenda 2, 3(c)) |
+| CDI médio (SGS 4389) | texto (v2, 3.2) | texto (estudo 2, 3) |
+
+Nenhuma regra importada fica não aplicada e não escrita no v2 ou no estudo 2: os dois usam o código do v1 sem mudança, e o invariante registrado (9.474 de 9.474) confere que, com as três mudanças desligadas, o v2 é o v1. Os dois únicos pontos não escritos da varredura são de implementação (BR-12 e BR-13), sem efeito conhecido.
 
 ## Testes que verificam a execução, não a correção (seção 4.7)
 
