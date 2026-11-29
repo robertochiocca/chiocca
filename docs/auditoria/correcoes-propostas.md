@@ -33,3 +33,5 @@
 | 5 | BR-05 · confirmação da seção 12 (BAIXA) | uma linha no plano do v2 com a data da confirmação | nada |
 | 6 | BR-06 · produção (BAIXA) | só quando o deploy for decidido | nada |
 | 7 | Testes (seção 4.7 do registro) | os testes propostos na tabela do registro de achados | nada (testes novos, depois do portão 2b) |
+| 8 | BR-12 · conta da DVA por coluna (BAIXA, não verificada) | uma contagem sem rótulo, de 2010 a 2023, das empresa-anos do DEPI pela DVA com contas diferentes em t e t-1, no job manual de BR-03 | nada (diagnóstico); se houver casos, decisão de Roberto |
+| 9 | BR-13 · rótulo prospectivo pela data (BAIXA) | só registrar; se Roberto quiser, fixar a leitura antes da avaliação de 2027 | nada, ou emenda antes da avaliação |
