@@ -105,3 +105,37 @@ def test_criterios_das_previsoes(tmp_path: Path) -> None:
 def test_arredondamento_meio_para_cima() -> None:
     assert str(relatorio.arred(2.5, 0)) == "3" and str(relatorio.arred(11.05, 1)) == "11.1"
     assert str(relatorio.arred(1.149, 1)) == "1.1" and str(relatorio.arred(-0.05, 1)) == "-0.1"
+
+
+# ---- o resultado do cálculo único ----
+
+RESULTADO = json.loads(relatorio.RESULTADO.read_text(encoding="utf-8")) if relatorio.RESULTADO.exists() else None
+pede_resultado = pytest.mark.skipif(RESULTADO is None, reason="antes do cálculo único")
+
+
+@pede_resultado
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_documentos_iguais_a_saida_do_gerador(lang: str) -> None:
+    assert RESULTADO is not None
+    assert relatorio.DOCS[lang].read_text(encoding="utf-8") == relatorio.render(RESULTADO, lang)
+
+
+@pede_resultado
+def test_resultado_so_com_agregados_e_a_execucao_registrada() -> None:
+    from chiocca.eua import sec
+
+    assert RESULTADO is not None
+    texto = relatorio.RESULTADO.read_text(encoding="utf-8")
+    assert '"cik"' not in texto and '"cd_cvm"' not in texto and '"versao"' not in texto  # nada por companhia
+    assert RESULTADO["exercicios"] == [2011, 2024] and set(RESULTADO["por_exercicio"]) == {
+        str(a) for a in range(2011, 2025)}  # fmt: skip
+    e = RESULTADO["execucao"]
+    assert e["codigo_sem_alteracao_local"] is True and e["python"] == "3.13" and len(e["commit"]) == 40
+    manifesto = {x["arquivo"]: x for x in sec.le_manifesto()}
+    for arquivo, h in e["arquivos"].items():
+        if arquivo in manifesto:
+            assert manifesto[arquivo]["sha256"] == h, arquivo
+            if arquivo.startswith(("fsds/", "edgar/")):  # baixados de novo no dia do cálculo
+                assert manifesto[arquivo]["baixado_em_utc"][:10] == e["inicio_utc"][:10], arquivo
+    assert e["arquivos"]["data/eua_dff.csv"] == sec.sha256(RAIZ / "data" / "eua_dff.csv")
+    assert len([a for a in e["arquivos"] if a.startswith("fsds/")]) == 68 and "edgar/submissions.zip" in e["arquivos"]
