@@ -1,6 +1,6 @@
 # Auditoria forense da Fase 0: relatório
 
-> Auditoria só de leitura do código, dos dados e dos resultados, pedida por Roberto em 29/11/2026. Este documento é preenchido em duas passadas: a passada 1 (o estudo dos EUA) está aqui; a passada 2 (v1, v2, leitor, pipeline brasileiro, desenho, testes, decisões históricas, produção e o mapa da literatura) entra depois. Os achados têm um ID (EUA-nn), uma classificação e uma gravidade, com a evidência completa no [registro de achados](registro-de-achados.md). Alerta, não acusação; nenhuma companhia é citada.
+> Auditoria só de leitura do código, dos dados e dos resultados, pedida por Roberto em 29/11/2026, em duas passadas: a passada 1 (o estudo dos EUA) e a passada 2 (v1, v2, leitor, pipeline brasileiro, desenho, testes, decisões históricas e produção; o mapa da literatura fica em documento próprio). Os IDs EUA-nn são da passada 1 e os BR-nn, da passada 2. Os achados têm um ID (EUA-nn), uma classificação e uma gravidade, com a evidência completa no [registro de achados](registro-de-achados.md). Alerta, não acusação; nenhuma companhia é citada.
 
 ## Resumo em uma página (passada 1, EUA)
 
@@ -118,10 +118,110 @@ A suíte inteira passa localmente nesta passada (lint, formatação, tipos e tes
 
 ## 8. Produção
 
-Passada 2.
+Ver a seção 14 (passada 2).
 
 ## 9. Pendências da passada 1
 
 - A decisão de Roberto sobre os juros pagos (EUA-02).
 - A leitura de "cada exercício separado" nas descritivas (EUA-04).
 - O `ots upgrade` do carimbo do resultado, quando o Bitcoin confirmar.
+
+---
+
+# Passada 2: o resto
+
+## 10. Resumo da passada 2, em linguagem simples
+
+**O que foi visto.** As fórmulas do v1 e do v2 contra o texto registrado, com uma segunda conferência independente (o subagente refez os dois exemplos à mão do Brasil só com o texto e as entradas, e chegou aos mesmos números do código); a base "como era na época"; quem lê os dados de 2024 em diante e como o lacre protege essa leitura; o invariante do v2; os números da revisão de 28/11; os testes; as decisões históricas; a produção.
+
+**O que se achou.**
+- Nada que mude um resultado registrado do Brasil. Todas as fórmulas conferidas batem com o texto registrado ou, onde ele não detalha, com o catálogo e o docstring do código, que os exemplos à mão já fixavam.
+- O desvio já registrado do `montar_base` (BR-01) continua possível de repetir, porque o padrão do arquivo congelado ainda lê até 2025; o aviso e o teste existem, mas não impedem uma chamada manual.
+- O contrato do produto diz que nenhum campo diz "fraude", mas a demonstração tem o tipo de caso "Fraude admitida" (BR-02).
+- O estudo 1 não pode ser refeito ao vivo neste ambiente, porque faltam os resultados e o armazém (BR-03); o invariante e a descrição do v2 dentro da amostra só são conferidos pelos registros gravados.
+- Várias regras de cálculo estão só no catálogo ou no docstring, não nos pré-registros (BR-04), e a confirmação da frase da seção 12 do pré-registro do v2 não está registrada (BR-05).
+- A produção é um site estático e uma API local, sem autenticação, logs ou backup (BR-06).
+
+## 11. Mapa de cobertura (passada 2)
+
+| Arquivo | Leitura | Motivo |
+| --- | --- | --- |
+| `chiocca/sinais/*.py` | inteiros | os sinais do v1 |
+| `chiocca/variaveis.py` | em parte | os códigos das contas, a DFC (depreciação e juros pagos) e a alavancagem |
+| `chiocca/sinais_amostra.py` | inteiro | amostra e alertas do v1 |
+| `chiocca/base.py` | em parte | `como_era` e `duas_leituras` (versão da época e leitura de t+1) |
+| `chiocca/montar_base.py`, `chiocca/dados.py` | em parte | os anos padrão e os downloads |
+| `chiocca/v2/lacre.py` | inteiro | o lacre e o bloco do estudo |
+| `chiocca/v2/comparativo.py` | em parte | a leitura de t+1 e a guarda do lacre |
+| `chiocca/v2/estudo2_numeros.py` | em parte | os metadados de 2024 e 2025 |
+| `chiocca/v2/motor_v2/motor.py`, `benford.py`, `escore.py`, `dva.py` | inteiros | as três mudanças do v2 |
+| `chiocca/v2/motor_v2/avaliacao.py` | em parte | o braço do v2 no estudo 2 |
+| `chiocca/v2/motor_v2/lista.py`, `abertura.py`, `registro.py` | não lidos linha a linha | conferidos pelo registro de SHA-256 e pelos testes |
+| `chiocca/v2/estudo2/*.py` | em parte | `secundaria` (as medidas) e as chamadas de `como_era` |
+| `chiocca/v2/api.py`, `modelos.py`, `demonstracao.py` | em parte | produção e o rótulo de BR-02 |
+| `chiocca/v2/leitor/*`, `chiocca/v2/leitor_f1_2/*`, `chiocca/v2/ipe.py` | não lidos linha a linha | conferidos pelos registros, pelos testes e por busca de termos; a separação entre extração, evidência e interpretação não foi conferida linha a linha (limite desta passada) |
+| `chiocca/cvm.py`, `enet.py`, `grupos.py`, `metricas.py`, `americanas.py`, `emenda5.py` | em parte ou só por busca | anos lidos e chamadas de `como_era` |
+| `chiocca/v2/investigacao.py`, `na_data.py`, `armazem.py`, `monitor.py` e os módulos de texto | só por busca | uso do lacre e termos |
+| `tests/` | em parte | os testes de registro, de invariante, de lacre e os que pulam sem dados |
+| `data/exemplo_resolvido.json`, `data/exemplo_motor_v2.json` | inteiros | a conferência independente |
+| `data/brutos/cvm/` | só nomes, datas e manifesto | nenhum arquivo de 2024 em diante foi aberto |
+| `docs/pre-registro.md`, `docs/pre-registro-motor-v2.md` | seções 4, 4.1, 7, emendas 2, 4, 7 e 10; seções 1 a 4, 10 e 12 | as fórmulas e as regras |
+| descrições dos PRs | não lidas | limite desta passada; o histórico de commits e o registro de desvios foram usados |
+
+## 12. Fórmulas → código (v1, v2 e leitor)
+
+| Regra | Texto registrado | Código | Resultado |
+| --- | --- | --- | --- |
+| M-score, oito componentes, TATA pela DFC, conta ausente "não calculável" | estudo 1, 4 e 4.1; v2, 3.1 | `mscore.py` | bate; refeito pelo subagente no exemplo resolvido (M = -1,7932, sem disparo) |
+| Juros pagos para o financiamento | estudo 1, 4.1 | `variaveis.le_ordem` (linhas 154 a 160) | bate |
+| Salto do DPO, decil do exercício | estudo 1, 4; v2, 3.2 | `dpo.py`; `sinais_amostra.alertas` | bate (salto de 48,3555 no exemplo) |
+| Juro implícito > CDI + 10 p.p. | estudo 1, 4; v2, 3.2 | `juro_implicito.py`; `cdi.medio` | bate (9,6667 p.p., sem disparo) |
+| Lucro que não vira caixa (só na ficha) | estudo 1, 4 (sem fórmula) | `lucro_sem_caixa.py`: ativo médio | o texto não dá a fórmula; o catálogo e o código usam o ativo médio (BR-04) |
+| Peso de ganhos não recorrentes | estudo 1, emendas 2, 4, 5 e 7 | `peso_nao_recorrente.financeiras` | bate (conta-mãe, parte positiva do total, denominador ambíguo recusado) |
+| Regra boba: (ativo − PL de nível mais alto) ÷ ativo | estudo 1, 7 e emenda 7 | `variaveis.alavancagem` | bate |
+| DEPI pela DVA: só com o DEPI do v1 não calculável, só nos dados abertos, 7.04.01/7.05.01/7.07.01 | v2, 3.1 | `dva.py`; `motor.aplica_depi_dva` | bate; refeito pelo subagente (DEPI = 0,8333; M = -1,9403) |
+| Benford: números, desvio, faixas por quantidade, padronização, mínimo de 20 | v2, 3.3 | `benford.py` | bate; refeito pelo subagente (diferença de 2e-13); totais e subtotais contam junto com as contas-filhas, como o texto manda ("os valores diferentes de zero") |
+| Escore: maior percentil, `rank(pct=True)`, quantil de 90% com interpolação linear | v2, 4 | `escore.py` | bate |
+| Leitor: trecho literal com referência, sem acusação | pré-registro do leitor | `chiocca/v2/leitor*` | só por busca de termos: nenhum "fraude" no leitor, na investigação ou no PDF; conferência linha a linha fora desta passada |
+
+- **Confirmado:** nenhum desvio nas fórmulas do Brasil.
+- **Lacunas:** BR-04 (regras só no catálogo ou no docstring).
+
+## 13. v1 × v2
+
+| Aspecto | v1 | v2 |
+| --- | --- | --- |
+| O que pretende | alertar por regras fixas (M > -1,78, decil do DPO, juro > CDI + 10 p.p., decil do peso) | o mesmo, com três mudanças ligadas a falhas documentadas do v1 |
+| Sinais | M-score, DPO, juro (não financeiras); peso (financeiras) | os mesmos, mais o desvio de Benford padronizado nos dois grupos |
+| DEPI | só pela DFC | DFC; se não calculável e nos dados abertos, pela DVA |
+| Alerta | algum sinal dispara | escore (maior percentil) no quantil de 90% do exercício e do grupo |
+| Faltantes | "não calculável" | o mesmo; percentis só entre os calculáveis |
+| Ponte | — | invariante: com as três mudanças desligadas, igual ao v1 nas 9.474 empresa-anos (`docs/motor_v2_invariante.json`) |
+
+Nenhum dos dois se afastou da própria especificação nas partes conferidas. A pasta `chiocca/v2/` é a segunda geração da plataforma; o motor v2 é só `chiocca/v2/motor_v2/`.
+
+## 14. Pipeline de dados e integridade temporal (Brasil)
+
+- **Versão da época:** `base.como_era` escolhe a versão mais recente entregue até o corte, pelo `DT_RECEB`; a mesma versão listada duas vezes fica com a data mais tardia (conservador); versão anterior à dos dados abertos vem do ENET, só consolidado; conta repetida com valores diferentes fica "não calculável".
+- **Dados de 2024 em diante no disco:** os DFP de 2024, 2025 e 2026 (e FCA, FRE e IPE de 2024) estão no manifesto versionado desde a Fase 1 (07/11/2026) e foram baixados de novo em 23/11. É o desenho original: a proteção é o lacre. Nenhum deles foi aberto nesta auditoria.
+- **Quem lê os DFP sem o lacre do v2:** os scripts do estudo 1 (anteriores ao lacre) e os dos estudos congelados. `comparativo.leitura_seguinte` recusa t+1 acima de 2023; `estudo2_numeros.entregas_dfp` lê só metadados de entrega de 2024 e 2025, como a decisão de Roberto de 07/11/2026 permite e o plano do estudo 2 declara; `duas_leituras` não é chamada; `montar_base` tem o padrão de 2010 a 2025 (BR-01).
+- **Não conferido:** duplicatas, mapeamento de entidades, reconciliação contábil e cobertura por setor nos dados reais (exigiriam ler os brutos e o armazém, ausentes aqui).
+
+## 15. Desenho experimental (Brasil, só apontado)
+
+- Estudo 1: 13 casos acertáveis; o v1 acertou 7, contra 8,56 esperados ao acaso (análises depois do estudo 1, seção 1): o poder é baixo, como o próprio repositório registra.
+- Estudo 2: avaliação secundária de 2024 e 2025 a partir de 31/05/2027, com o v2 como braço (emenda 5); principal a partir de 2030. O v2 dentro da amostra (3 de 13 contra 7 de 13 do v1) é descrição, não teste.
+- Dependência entre empresa-anos da mesma companhia (bootstrap por companhia no estudo 2), testes múltiplos sem correção, regra boba registrada e com a mesma janela.
+
+## 16. Reprodutibilidade (Brasil)
+
+- Os registros de SHA-256 batem (EUA-11). O invariante e a descrição do v2 dentro da amostra só são conferidos pelos JSON gravados; a recomputação ao vivo pula neste ambiente (BR-03).
+- Os números da revisão de 28/11 batem: 49,9% (3.345 de 6.704) e 10,1% de não financeiras em alerta; 7 de 13 e 3 de 13 casos; 108,3 e 121 alarmes por acerto.
+
+## 17. Testes
+
+Ver o [registro de achados](registro-de-achados.md), seção dos testes, com as propostas.
+
+## 18. Produção
+
+A API é FastAPI só local (uvicorn em 127.0.0.1), com rotas GET, o lacre e o modo demonstração, sem autenticação nem limite de pedidos; o deploy é só a demonstração estática no GitHub Pages (o deploy da API está adiado por decisão registrada); o CI cobre lint, formatação, tipos, testes em duas versões do Python, auditoria de dependências, testes de tela com axe e a demonstração; quase não há log (quatro chamadas de `logging` no pacote); não há backup além dos manifestos de SHA-256 dos dados baixados (BR-06).
