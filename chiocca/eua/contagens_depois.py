@@ -1,9 +1,10 @@
 """Contagens da auditoria do estudo dos EUA, depois do resultado (revisão de Roberto da passada 1, 29/11/2026).
 
 Só contagens de implementação, sem o desfecho e sem nenhuma relação entre sinal e 8-K: os casos afetados pelas
-restrições do código que o texto não escrevia (achado EUA-06, itens a, b, d e e) e a regra da conta repetida da emenda 8
-do estudo 1, que o código dos EUA não aplica (vale o primeiro valor na ordem do arquivo, regra (i)). Fica fora dos
-arquivos registrados; não muda o código congelado, o resultado nem os relatórios, e não roda o estudo de novo.
+restrições do código que o texto não escrevia (achado EUA-06, itens a, b, d e e), a regra da conta repetida da emenda 8
+do estudo 1, que o código dos EUA não aplica (vale o primeiro valor na ordem do arquivo, regra (i)), e a cobertura do
+M-score e a composição dos alertas do v1 (achado EUA-03), lidas dos sinais da tabela, sem a coluna do desfecho. Fica fora
+dos arquivos registrados; não muda o código congelado, o resultado nem os relatórios, e não roda o estudo de novo.
 
 As tags de minoritários do item (e) foram escritas aqui antes de qualquer contagem (`TAGS_MINORITARIOS`).
 
@@ -40,6 +41,38 @@ TAGS_MINORITARIOS = (
 )
 TAGS_PASSIVO = (mapa.PASSIVO, mapa.PASSIVO_E_PL, *mapa.EQUITY_COM_MINORITARIOS)
 COLUNAS_TABELA = ["cd_cvm", "periodo", "exercicio", "amostra", "versao", "sic", "data_anterior"]
+COLUNAS_V1 = ["amostra", "exercicio", "mscore", "LVGI_motivo", "SGAI_motivo", "alerta_mscore", "alerta_dpo", "alerta_juro",
+              "avaliada", "em_alerta"]  # fmt: skip
+DESCRICOES_BR = RAIZ / "docs" / "motor_v2_descricoes.json"
+
+
+def _sim(x: pd.Series) -> pd.Series:
+    return x.astype(str).str.strip() == "True"
+
+
+def composicao_do_v1(t: pd.DataFrame) -> dict[str, int]:
+    """EUA-03: nas não financeiras de 2011 a 2024, a cobertura do M-score, as duas contas que mais faltam, o M acima de
+    -1,78 nas calculáveis e os alertas do v1 por regra. Só os sinais; a coluna do desfecho não é lida."""
+    nf = t[
+        (t.amostra == estudo.AMOSTRA_NF)
+        & t.exercicio.astype(int).between(estudo.EXERCICIOS.start, estudo.EXERCICIOS.stop - 1)
+    ]
+    calc = nf[nf.mscore.notna()]
+    a = nf[_sim(nf.em_alerta)]
+    m, d, j = _sim(a.alerta_mscore), _sim(a.alerta_dpo), _sim(a.alerta_juro)
+    n = m.astype(int) + d.astype(int) + j.astype(int)
+    return {"nao_financeiras": len(nf), "mscore_calculavel": len(calc),
+            "sem_emprestimos_lp": int((nf.LVGI_motivo == "conta_ausente:emprestimos_lp").sum()),
+            "sem_despesas_vendas": int((nf.SGAI_motivo == "conta_ausente:despesas_vendas").sum()),
+            "mscore_acima_de_menos_1_78": int(_sim(calc.alerta_mscore).sum()), "avaliadas_v1": int(_sim(nf.avaliada).sum()),
+            "em_alerta_v1": len(a), "so_dpo": int(((n == 1) & d).sum()), "so_juro": int(((n == 1) & j).sum()),
+            "so_mscore": int(((n == 1) & m).sum()), "mais_de_um": int((n > 1).sum()), "sem_regra": int((n == 0).sum())}  # fmt: skip
+
+
+def cobertura_brasil(caminho: Path = DESCRICOES_BR) -> dict[str, int]:
+    """O M-score do v1 no Brasil, das descrições registradas do motor v2 (`docs/motor-v2-descricoes.md`)."""
+    d = json.loads(caminho.read_text(encoding="utf-8"))["depi_dva"]
+    return {"nao_financeiras": int(d["empresa_anos_nf"]), "mscore_calculavel": int(d["mscore_v1"])}
 
 
 def ler_tabela(caminho: Path = estudo.TABELA) -> pd.DataFrame:
@@ -137,6 +170,7 @@ def _sub(z: zipfile.ZipFile) -> pd.DataFrame:
 
 def calcular() -> dict[str, Any]:
     t = ler_tabela()
+    v1 = pd.read_csv(estudo.TABELA, usecols=COLUNAS_V1, low_memory=False)
     versoes = t[(t.versao != "")][["versao", "periodo", "data_anterior"]]
     subs, partes = [], []
     for trimestre in fsds.TRIMESTRES:
@@ -155,13 +189,15 @@ def calcular() -> dict[str, Any]:
             partes.append(passivo_e_repetidas(num, versoes[versoes.versao.isin(alvo)]))
     r = pd.concat(partes, ignore_index=True)
     return {
-        "o_que_e": "contagens da auditoria do estudo dos EUA depois do resultado, sem o desfecho (EUA-06 e a regra da "
-        "conta repetida da emenda 8 do estudo 1)",
+        "o_que_e": "contagens da auditoria do estudo dos EUA depois do resultado, sem o desfecho (EUA-03, EUA-06 e a "
+        "regra da conta repetida da emenda 8 do estudo 1)",
         "a_10kt": transicao(subs),
         "b_sic_nao_numerica": sic_nao_numerica(t),
         "d_8k_de_varias_companhias": oito_k_de_varias_companhias(
             itens.entregas(formularios=("8-K", "8-K/A"), primeiro_ano=estudo.PRIMEIRO_ANO_DO_ITEM)),
         "e_passivo_e_repetidas": resumo_passivo_e_repetidas(r, t),
+        "composicao_do_v1": composicao_do_v1(v1),
+        "mscore_no_brasil": cobertura_brasil(),
         "tags_minoritarios": list(TAGS_MINORITARIOS),
         "execucao": {"inicio_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
                      "tabela_sha256": sec.sha256(estudo.TABELA)},

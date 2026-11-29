@@ -59,7 +59,25 @@ def test_transicao_sic_e_8k_de_varias_companhias() -> None:
                                                     "linhas_companhia_entrega_nessas": 2}  # fmt: skip
 
 
+def test_composicao_do_v1_e_brasil() -> None:
+    t = pd.DataFrame({"amostra": ["nao_financeira"] * 6 + ["financeira"], "exercicio": [2011, 2012, 2013, 2014, 2015, 2010, 2016],
+                      "mscore": [-1.0, -2.5, None, None, None, -1.0, -1.0],
+                      "LVGI_motivo": [None, None, "conta_ausente:emprestimos_lp", None, "conta_ausente:emprestimos_lp", None, None],
+                      "SGAI_motivo": [None, None, None, "conta_ausente:despesas_vendas", None, None, None],
+                      "alerta_mscore": ["True", "False", None, None, None, "True", "True"],
+                      "alerta_dpo": ["True", "False", "True", "False", None, "True", "True"],
+                      "alerta_juro": ["False", "True", "False", "False", None, "True", "True"],
+                      "avaliada": [True, True, True, True, False, True, True], "em_alerta": [True, True, True, False, False, True, True]})  # fmt: skip
+    assert c.composicao_do_v1(t) == {"nao_financeiras": 5, "mscore_calculavel": 2, "sem_emprestimos_lp": 2,
+                                     "sem_despesas_vendas": 1, "mscore_acima_de_menos_1_78": 1, "avaliadas_v1": 4,
+                                     "em_alerta_v1": 3, "so_dpo": 1, "so_juro": 1, "so_mscore": 0, "mais_de_um": 1,
+                                     "sem_regra": 0}  # fmt: skip
+    br = c.cobertura_brasil()
+    assert br == {"nao_financeiras": 6938, "mscore_calculavel": 5390}  # docs/motor-v2-descricoes.md
+
+
 def test_fora_dos_registros_e_sem_desfecho() -> None:
     registro = json.loads((RAIZ / "docs" / "eua_codigo_congelado.json").read_text(encoding="utf-8"))
     assert "chiocca/eua/contagens_depois.py" not in registro["codigo"]
     assert "positiva" not in c.COLUNAS_TABELA and not any("alerta" in x for x in c.COLUNAS_TABELA)
+    assert "positiva" not in c.COLUNAS_V1
