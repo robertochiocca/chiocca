@@ -1,6 +1,6 @@
 # Auditoria forense da Fase 0: registro de achados
 
-> Um bloco por achado, ordenado por gravidade. Classificação e gravidade pelas definições do pedido de 29/11/2026: ALTA pode mudar um resultado registrado; MÉDIA afeta a reprodutibilidade, a interpretação ou um resultado não registrado; BAIXA é documentação ou engenharia, sem efeito em resultado. Suspeita não é bug confirmado. Passada 1: o estudo dos EUA (EUA-nn). A passada 2 acrescenta os demais. Nenhuma companhia é citada.
+> Um bloco por achado, ordenado por gravidade. Classificação e gravidade pelas definições do pedido de 29/11/2026: ALTA pode mudar um resultado registrado; MÉDIA afeta a reprodutibilidade, a interpretação ou um resultado não registrado; BAIXA é documentação ou engenharia, sem efeito em resultado. Suspeita não é bug confirmado. Passada 1: o estudo dos EUA (EUA-nn). A passada 2 acrescenta os demais. Nenhuma companhia é citada. Atualizado em 29/11/2026 com as decisões de Roberto na revisão da passada 1 (portão 2a): EUA-02, EUA-03, EUA-04, EUA-05, EUA-06, EUA-09 e EUA-18, e a varredura das regras importadas (anexo B).
 
 ## Gravidade ALTA
 
@@ -18,15 +18,28 @@
 
 ### EUA-02 · Juros pagos no caixa operacional dos EUA
 
-- **Classificação:** POTENTIAL ISSUE — REQUIRES INVESTIGATION, mais DOCUMENTATION GAP. **Aguarda decisão de Roberto.**
+- **Classificação:** DOCUMENTATION GAP, gravidade ALTA para a interpretação, sem mudar o resultado (decisão de Roberto de 29/11/2026; antes, POTENTIAL ISSUE — REQUIRES INVESTIGATION).
 - **Onde:** `chiocca/eua/mapa.py`, `FLUXO["caixa_operacional"]` (linhas 47 a 51) e `contas` (congelados em `dd9b662`); comparar com `chiocca/variaveis.py`, linhas 154 a 160 (v1).
-- **Descrição e evidência:** o pré-registro do estudo 1 (seção 4.1) decide "Juros pagos na DFC: mover para financiamento em todas as empresas", e o v1 tira do caixa operacional os juros pagos de 6.01. O pré-registro dos EUA importa "as regras da seção 4 do pré-registro do estudo 1" (seção 2) e diz que as adaptações da seção 3 são "as únicas", mas o mapa da seção 3.1 define o caixa operacional só pelas tags do caixa líquido, sem ajuste, e o texto não fala de juros pagos. A Fase 0 tinha `InterestPaidNet` e `InterestPaid` na proposta (`docs/eua-fase-0.md`, linha 100), que sumiram do mapa registrado sem aparecer como adaptação. No US GAAP, os juros pagos ficam sempre no caixa operacional. A escolha foi do agente, sem registro.
+- **Descrição e evidência:** o pré-registro do estudo 1 (seção 4.1) decide "Juros pagos na DFC: mover para financiamento em todas as empresas", e o v1 tira do caixa operacional os juros pagos de 6.01. O pré-registro dos EUA importa "as regras da seção 4 do pré-registro do estudo 1" (seção 2) e diz que as adaptações da seção 3 são "as únicas", mas o mapa da seção 3.1 define o caixa operacional só pelas tags do caixa líquido, sem ajuste. O texto cita os juros pagos uma vez, na seção 3.1.3, para tirá-los das candidatas da despesa financeira ("outros conceitos"); não põe ajuste no caixa operacional. A Fase 0 tinha `InterestPaidNet` e `InterestPaid` na proposta (`docs/eua-fase-0.md`, linha 100), que sumiram do mapa registrado sem aparecer como adaptação. No US GAAP, os juros pagos ficam sempre no caixa operacional. A escolha foi do agente, sem registro.
 - **Esperado (pela seção 2):** caixa operacional sem os juros pagos. **Observado (pela seção 3.1):** caixa como apresentado.
 - **Exemplo reproduzível:** qualquer empresa-ano com juros pagos: TATA = (lucro das operações continuadas − caixa operacional) ÷ ativo fica maior em juros pagos ÷ ativo do que pela regra do v1.
-- **Como verificar:** comparar `mapa.contas` com `variaveis.le_ordem`; procurar "juros pagos" e "InterestPaid" em `docs/pre-registro-eua.md` (nenhuma ocorrência).
+- **Como verificar:** comparar `mapa.contas` com `variaveis.le_ordem`; em `docs/pre-registro-eua.md`, "juros pagos" aparece uma vez (seção 3.1.3, linha 114, na lista do que fica fora das candidatas da despesa financeira) e "InterestPaid" não aparece. **Correção de 29/11/2026:** a passada 1 dizia "nenhuma ocorrência", e estava errado; o erro foi do agente e não muda a decisão.
 - **Impacto:** pela regra do v1, o caixa operacional subiria e o TATA, o M-score e o lucro que não vira caixa cairiam, com menos alertas do M-score, concentrados nas empresas com dívida (o M-score já exige a dívida de longo prazo). Mudaria os alertas do v1 pelo M-score, os percentis do v2 e as DRs, em sentido que só um recálculo diria. Nada foi recalculado.
-- **Correção proposta:** decisão de Roberto: (1) o mapa da seção 3.1 vale como a regra americana, com nota de procedimento; ou (2) a seção 2 exige o ajuste, com desvio documentado e, se autorizado, recálculo rotulado "correção depois do resultado, não registrada".
+- **Decisão de Roberto (29/11/2026):** opção 1. Vale o texto registrado e, dentro dele, a regra específica prevalece sobre a geral: o mapa da seção 3.1 é a regra americana. A menção da seção 3.1.3 mostra que o texto conhecia o conceito e não pôs ajuste no caixa operacional, o que é coerente com essa leitura. O v1 americano usa o caixa como apresentado, com os juros pagos dentro, e o brasileiro os move para o financiamento: a definição do TATA e a do lucro que não vira caixa diferem entre os países, e o resultado dos EUA não mede exatamente o mesmo v1. Direção provável com o ajuste: caixa maior, TATA e M-score menores, menos alertas do M-score; o efeito na DR não é estimado, e nada foi recalculado. A análise de sensibilidade é candidata a experimento exploratório do laboratório (portão 3), com as decisões escritas antes e o rótulo "exploratório, não registrado".
+- **Correção:** registrada em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 3; também na autoanálise (a escolha foi do agente, sem registro).
 - **Estudos congelados afetados:** o resultado dos EUA (sinais do M-score e do lucro que não vira caixa). Nenhum estudo brasileiro.
+
+### EUA-06e · Reserva do passivo total sem os minoritários de patrimônio
+
+- **Classificação:** CONFIRMED METHODOLOGICAL DEVIATION, mais DOCUMENTATION GAP; gravidade ALTA pela definição (pode mudar um número registrado). Desvio documentado, sem recálculo (decisão de Roberto de 29/11/2026).
+- **Onde:** `chiocca/eua/mapa.py`, `contas`, linha 216 (`EQUITY_COM_MINORITARIOS`, congelado em `dd9b662`).
+- **Descrição e evidência:** a seção 3.1 manda tirar de `LiabilitiesAndStockholdersEquity` "o patrimônio líquido com minoritários"; quando falta a tag com minoritários, o código usa `StockholdersEquity`, o patrimônio da controladora. Das 50.255 não financeiras de 2011 a 2024: 37.765 pelo `Liabilities`, 4.728 pela diferença com o patrimônio com minoritários, 6.961 pela reserva e 801 não calculáveis. Das 6.961, no máximo 132 informam minoritários em outra tag (as oito tags foram escritas no script antes da contagem): 39 com minoritário dentro do patrimônio líquido e 93 só com patrimônio temporário ("redeemable"). Por tag: `MinorityInterest` (39); `RedeemableNoncontrollingInterestEquityCarryingAmount` (67); `RedeemableNoncontrollingInterestEquityCommonCarryingAmount` (11); `RedeemableNoncontrollingInterestEquityPreferredCarryingAmount` (16). Só contagens, sem alerta e sem desfecho.
+- **Esperado:** passivo = total − (patrimônio da controladora + minoritários de patrimônio). **Observado:** passivo = total − patrimônio da controladora, com os minoritários dentro do passivo.
+- **Como verificar:** `python -m chiocca.eua.contagens_depois` e `--minoritarios` (commits `b0f3d24`, `c7391e9` e `6e7a04c`, antes de rodar), com a tabela de `resultados/eua/`; saídas em `docs/eua_depois_do_resultado_contagens.json` e `docs/eua_depois_do_resultado_minoritarios.json`.
+- **Impacto:** nessas companhias, a alavancagem fica maior que pelo texto. Poderiam mudar o alerta da regra boba e o corte do decil, a DR dela, as diferenças pareadas v1 − regra boba e v2 − regra boba e a contagem da regra boba nos AAERs. O tamanho do efeito não é conhecido, porque não houve recálculo. O v1 e o v2 não usam o passivo total.
+- **Decisão de Roberto (29/11/2026):** é desvio, porque o texto fixa o conceito; não há recálculo, porque corrigir exigiria decidir depois do resultado quais tags contam como minoritário de patrimônio (as "redeemable" são patrimônio temporário, fora do patrimônio líquido), e uma correção depois do resultado só entra quando o texto já fixa a regra, sem decisão nova. Não foi contado quantas estão no universo da medida ou no alerta.
+- **Correção:** registrada em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 6, item (e). A análise de sensibilidade (a regra boba com o patrimônio com minoritários, por tags escritas antes de rodar) é candidata a experimento exploratório do laboratório (portão 3), com o rótulo "exploratório, não registrado".
+- **Estudos congelados afetados:** o resultado dos EUA (a regra boba e as comparações com ela). Nenhum estudo brasileiro.
 
 ## Gravidade MÉDIA
 
@@ -37,17 +50,8 @@
 - **Descrição e evidência:** só pela tabela por empresa-ano, sem o desfecho: o M-score é calculável em 8.406 das 50.255 não financeiras (16,7%; 77,7% no Brasil), faltando sobretudo o LVGI (dívida de longo prazo ausente em 25.427) e o SGAI (SG&A ausente em 26.653). Dos 4.798 alertas do v1, 2.867 vêm só do DPO, 1.268 só do juro implícito, 429 só do M-score e 234 de mais de um; o M > -1,78 dispara em 6,7% das calculáveis.
 - **Esperado e escrito antes:** a cobertura de cada conta estava escrita (pré-registro, seção 3.1.2: dívida de longo prazo em 39,9%, SG&A em 39,6%) e é coerente com o observado; a cobertura conjunta do M-score não estava escrita em lugar nenhum, e a previsão 1 dizia que o M-score marcaria "parte relevante das companhias americanas".
 - **Impacto:** interpretação. A DR do v1 americano mede sobretudo o salto do DPO e o juro implícito; o M-score entra em menos de 12% dos alertas, e só nas empresas com as tags da dívida de longo prazo e da SG&A. A falta de tag não separa "não tem a conta" de "usou outra tag".
-- **Correção proposta:** nenhuma no código; registrar a composição ao lado do resultado (proposta para Roberto) e levar o diagnóstico ao mapa da literatura e ao laboratório dos EUA (portão 3).
+- **Correção:** nenhuma no código. Registrada por decisão de Roberto (29/11/2026) em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 4, com o rótulo "depois do resultado, não pré-registrado", e os números de `docs/eua_depois_do_resultado_contagens.json`, que refazem os desta passada. O diagnóstico por conta ausente e por quintil fica para o laboratório (portão 3).
 - **Estudos congelados afetados:** nenhum número muda; muda a leitura do resultado do v1 nos EUA.
-
-### EUA-04 · "Cada exercício separado" nas descritivas
-
-- **Classificação:** POTENTIAL ISSUE — REQUIRES INVESTIGATION.
-- **Onde:** `chiocca/eua/estudo.py`, `medidas` (linhas 397 a 443, ranking com todos os exercícios juntos) e `por_exercicio` (linhas 445 a 469, taxas e DR de cada exercício).
-- **Descrição e evidência:** a seção 6 diz "Descritivas: as métricas de ranking do estudo 2 (precisão e lift no topo de 1%, 5% e 10% e NDCG@k), cada exercício separado e os AAERs". O código lê três itens (ranking agregado, descritivas por exercício, AAERs), como a avaliação secundária do estudo 2 (`secundaria.avaliar`, "por_exercicio"); outra leitura é o ranking calculado em cada exercício.
-- **Impacto:** se a segunda leitura valer, falta uma descritiva registrada (as métricas de ranking por exercício); nenhum número publicado muda.
-- **Correção proposta:** Roberto decide a leitura; se for a segunda, o cálculo à parte, rotulado, como na correção dos AAERs.
-- **Estudos congelados afetados:** só as descritivas do estudo dos EUA.
 
 ### EUA-05 · Cópia dos dados do dia do cálculo só no ambiente efêmero
 
@@ -55,7 +59,7 @@
 - **Onde:** `data/eua/edgar/submissions.zip` (29/11/2026, SHA-256 no manifesto) e `resultados/eua/empresa_anos.csv.gz` (SHA-256 em `docs/eua_depois_do_resultado.json`), ambos fora do Git.
 - **Descrição e evidência:** o `submissions.zip` é um retrato do dia, e a SEC não guarda retratos antigos; os 68 trimestres são estáveis (idênticos aos da Fase 0). O manifesto prova qual arquivo foi usado, mas o arquivo em si e a tabela por empresa-ano só existem neste ambiente, que é reciclado.
 - **Impacto:** sem a cópia, o desfecho e a tabela não podem ser refeitos nem conferidos depois; o resultado continua provado pelos SHA-256 e pelo carimbo.
-- **Correção proposta:** Roberto guardar os dois arquivos fora do Git (por exemplo, num armazenamento dele), conferidos pelo SHA-256 já registrado.
+- **Situação: resolvido (29/11/2026).** Os dois arquivos estão num repositório privado do projeto (`chiocca-dados-privados`, commit `360bb0a`), fora deste repositório: o `submissions.zip` em Git LFS (1.578.485.771 bytes) e a tabela num commit comum (10.612.646 bytes). Uma cópia nova, baixada do repositório privado, tem os SHA-256 registrados (`ea44648f…` e `01b03656…`). A tabela nunca vai para repositório público, release pública ou documento. Registrado em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 2.
 - **Estudos congelados afetados:** a reprodutibilidade do estudo dos EUA.
 
 ## Gravidade BAIXA
@@ -64,15 +68,15 @@
 
 - **Classificação:** DOCUMENTATION GAP (cada item). Varredura completa no anexo A.
 - **Itens:**
-  - (a) os 10-KT (relatório de transição) ficam fora do universo (`estudo.py`, linha 118; `FORMULARIOS`); o texto diz "10-K originais", sem citar o 10-KT;
-  - (b) SIC vazia ou não numérica conta como não financeira (`estudo.financeira`, linhas 181 e 182);
+  - (a) os 10-KT (relatório de transição) ficam fora do universo (`estudo.py`, linha 118; `FORMULARIOS`); o texto diz "10-K originais", e o 10-KT é outro formulário: leitura coerente com o texto. De 2011 a 2024, 332 entregas de 10-KT e 10-KT/A, de 308 pares de companhia e data; 302 pares não têm 10-K original na mesma data e ficam fora da amostra;
+  - (b) SIC vazia ou não numérica conta como não financeira (`estudo.financeira`, linhas 181 e 182): 385 empresa-anos de 2011 a 2024 com versão usada; 6 ficaram entre as não financeiras;
   - (c) um valor que não é número conta como ausente (`mapa.proprios`, linha 106; escrito no docstring de `mapa.py`, regra (i), mas não no exemplo nem nas notas);
-  - (d) um 8-K de várias companhias conta para cada CIK (`itens.entregas`, linha 54, docstring da Fase 0);
-  - (e) na reserva do passivo total, se o patrimônio com minoritários falta, entra o patrimônio sem minoritários (`mapa.py`, linha 216; o texto diz "o patrimônio líquido com minoritários");
+  - (d) um 8-K de várias companhias conta para cada CIK (`itens.entregas`, linha 54, docstring da Fase 0): 51 das 9.297 entregas de 8-K e 8-K/A com o item 4.02 (de 2004 a 30/04/2026), com 199 pares de companhia e entrega;
+  - (e) na reserva do passivo total, se o patrimônio com minoritários falta, entra o patrimônio sem minoritários (`mapa.py`, linha 216): virou o bloco próprio EUA-06e, de gravidade ALTA (39 das 132 com minoritário dentro do patrimônio líquido);
   - (f) na medida, a regra boba sem alavancagem calculável fica fora de alerta (`estudo.py`, linhas 406 e 464), a prática registrada do estudo 2, sem estar no texto dos EUA;
   - (g) os critérios das previsões (arredondamento e denominadores) estão no gerador do relatório, commitado antes do cálculo (`4f2b1aa`), não no pré-registro.
-- **Impacto:** nenhum número conhecido muda; (a), (b), (d) e (e) afetam poucos casos; (g) não decidiu nenhuma marcação (EUA-14).
-- **Correção proposta:** uma adenda às notas de procedimento, com Roberto de acordo.
+- **Impacto:** nenhum número registrado muda pelos itens (a) a (d), (f) e (g); (g) não decidiu nenhuma marcação (EUA-14). O item (e) está no bloco EUA-06e.
+- **Correção:** por decisão de Roberto (29/11/2026), registradas numa seção própria e datada de [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md) (seção 6, "restrições do código que o texto não escrevia, achadas depois do resultado"), e não nas notas de procedimento, com as contagens de `docs/eua_depois_do_resultado_contagens.json` (sem o desfecho).
 
 ### EUA-07 · Exemplo à mão com um dado incoerente
 
@@ -92,7 +96,7 @@
 
 - **Classificação:** DOCUMENTATION GAP.
 - **Onde:** `docs/pre-registro-eua.md`, linha 146: "O arquivo da série entra no repositório, como `data/cdi_sgs4389.csv`" (o EN diz "like", e o arquivo é `data/eua_dff.csv`).
-- **Impacto:** nenhum; o texto registrado não muda.
+- **Impacto:** nenhum; o texto registrado não muda. Nota em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 7 (decisão de Roberto).
 
 ### EUA-10 · Lacunas na proteção do resultado dos EUA
 
@@ -101,8 +105,16 @@
 - **Impacto:** apagar o JSON faria pular os testes do relatório (o do carimbo falharia) e reabriria o cálculo; mudar o gerador mudaria o texto do relatório, que o teste de igualdade acompanharia.
 - **Correção proposta:** testes que falham, em vez de pular, quando o carimbo do resultado existe; um registro de SHA-256 do gerador e do JSON; a recusa da segunda execução também pelo carimbo.
 
+### EUA-18 · Marca do ano de adoção da norma de arrendamentos não posta nos EUA
+
+- **Classificação:** DOCUMENTATION GAP, BAIXA, sem efeito em número (decisão de Roberto de 29/11/2026), como o EUA-08.
+- **Onde:** a escolha "Ano de adoção do CPC 06 (R2), 2019: manter e marcar" (pré-registro do estudo 1, seção 4.1), importada pela seção 2 dos EUA; no Brasil, `chiocca/sinais_amostra.py`, `cpc06` (linha 64); nos EUA, nenhuma marca do ASC 842 (a tabela só tem as marcas da despesa financeira e de fornecedores).
+- **Descrição:** "manter" vale nos EUA (nenhum exercício sai); "marcar" não foi aplicado nem escrito no texto dos EUA. A marca não muda nenhum cálculo, no Brasil nem nos EUA.
+- **Correção proposta:** só registrar; se for útil, uma marca por exercício de adoção pode entrar como descrição no laboratório.
+
 ## Sem achado (o que foi conferido e passou)
 
+- **EUA-04 · "Cada exercício separado" nas descritivas:** a frase da seção 6 vem da avaliação secundária do estudo 2 (seção 7.2: "a regra larga do produto, as financeiras e cada exercício separado"), em que são as descritivas de cada exercício, como o código fez (`por_exercicio`). NO ISSUE IDENTIFIED (decisão de Roberto de 29/11/2026; antes, POTENTIAL ISSUE). Registrado em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 5.
 - **EUA-11 · Registros de SHA-256:** os oito registros batem com os arquivos atuais; as duas diferenças aparentes (`chiocca/v2/leitor/secao.py` e `chiocca/v2/ipe.py`) seguem as regras escritas dos registros do leitor (a linha do interruptor e a conferência "até a medida"). NO ISSUE IDENTIFIED.
 - **EUA-12 · Carimbos:** o do registro dos EUA tem três atestações do Bitcoin conferidas com a raiz de Merkle dos blocos; o do resultado bate com o JSON e espera as confirmações. NO ISSUE IDENTIFIED.
 - **EUA-13 · Conferência independente:** o subagente, só com o texto registrado e os números de entrada, refez o mapa, a versão pública, o corte, a taxa, os sinais de quatro companhias e o Benford de uma; diferença máxima de 3,6e-15. NO ISSUE IDENTIFIED.
@@ -149,10 +161,44 @@ Fonte: P = escrito no pré-registro dos EUA (ou importado por ele); N = escrito 
 | `mapa.valores_do_mapa` | us-gaap, USD, o primeiro de cada tag e data | P (seção 3.1); N (i) |
 | `mapa.datas_anteriores` | t-1: a data mais frequente entre 330 e 400 dias | N (ii) |
 | `mapa.contas` | ordens de preferência, reservas e marcas | P (seção 3.1) |
-| `mapa.contas` (216) | passivo pela diferença com o patrimônio sem minoritários, se o com minoritários falta | — (EUA-06e) |
-| `mapa.contas` | caixa operacional como apresentado (sem tirar juros pagos) | P (seção 3.1) contra estudo 1, 4.1 (EUA-02) |
+| `mapa.contas` (216) | passivo pela diferença com o patrimônio sem minoritários, se o com minoritários falta | — (EUA-06e, desvio documentado) |
+| `mapa.contas` | caixa operacional como apresentado (sem tirar juros pagos) | P (seção 3.1, a regra específica, pela decisão de Roberto) contra estudo 1, 4.1 (EUA-02) |
 | `mapa.numeros_do_benford` | BS, IS e CF; fora de parênteses; unidades USD; data de referência; diferente de zero; cada número uma vez | P (seção 3.1); N (iv) |
 | `relatorio.previsoes` | arredondamento à precisão escrita; denominadores; todas as partes | — no pré-registro; escrito antes do cálculo (EUA-06g) |
+
+## Anexo B · Regras importadas no estudo dos EUA (portão 2a, 29/11/2026)
+
+A seção 2 do pré-registro dos EUA importa as regras da seção 4 do estudo 1, com as emendas. Cada escolha da seção 4.1 e cada regra de dados das emendas, classificada como: **aplicada nos EUA** (pelas funções congeladas do v1 ou pelo script dos EUA); **adaptada no texto dos EUA** (a seção 3, ou a 4 para a amostra, troca a regra por outra, escrita); **sem objeto nos EUA** (a regra trata de algo que não existe nos dados americanos: DFP, ENET, FCA, financeiras, gabarito brasileiro); **não aplicada e não escrita** (vai para o registro com a leitura proposta). Conferido no código, sem calcular sinal.
+
+| Regra (origem) | Nos EUA | Onde, e a leitura |
+| --- | --- | --- |
+| Versão do TATA pelo fluxo de caixa (4.1) | aplicada | `mscore` congelado; TATA = (lucro das operações continuadas − caixa operacional) ÷ ativo |
+| Conta faltante ou denominador zero: "não calculável" (4.1) | aplicada | funções congeladas; repetida na seção 3.1 |
+| Valores extremos: não mexer (4.1) | aplicada | nenhuma função do v1, do v2 ou dos EUA apara valores (`grep` de corte, aparo e quantil); o v2 usa percentis |
+| Depreciação e amortização numa linha só: usar o total e marcar (4.1; emenda 5) | adaptada (seção 3.1), a marca não aplicada nem escrita | as tags da depreciação na ordem da Fase 0, a primeira já combinada; a marca falta (EUA-08), sem efeito em número |
+| Juros pagos na DFC: mover para o financiamento (4.1) | adaptada (seção 3.1, pela decisão de Roberto) | o caixa como apresentado; a seção 3.1.3 cita os juros pagos como outro conceito (EUA-02) |
+| Ano de adoção do CPC 06 (R2): manter e marcar (4.1) | manter, aplicada; marcar, não aplicada e não escrita | nenhum exercício sai; a marca do ASC 842 falta (EUA-18), sem efeito em número |
+| Risco sacado em nota: ignorar (4.1) | aplicada | nenhuma nota é lida |
+| Decil do salto do DPO dentro do ano (4) | aplicada | `sinais_amostra.alertas` congelado, dentro do exercício |
+| Juro implícito acima do CDI médio + 10 p.p. (4) | adaptada (seção 3.2) | a DFF do FRED no lugar do CDI, com o mesmo corte |
+| Sem receita fora; receita negativa fica, com os índices pela receita não calculáveis (2; emenda 10) | adaptada (seção 4) e aplicada | `empresa_anos`, linha 289: sai só a receita ausente ou zero; denominador ≤ 0 = não calculável nas funções congeladas |
+| Canceladas depois ficam na amostra (2) | aplicada | o universo são todos os 10-K originais dos Financial Statement Data Sets |
+| Versões da época, com o ENET quando os dados abertos são posteriores ao corte (emenda 5) | adaptada (seção 3.3) | a última entrega até o corte entre o 10-K e os 10-K/A com números das contas |
+| t-1 do comparativo da própria DFP (emenda 5) | adaptada (seção 3.1) | t-1 do mesmo 10-K |
+| Consolidado, ou individual se não houver (emenda 5) | adaptada (seção 3.1) | valores da própria companhia, sem co-registrante nem segmento |
+| Corte de exercício que não termina em 31/12 (emenda 5) | adaptada (seção 3.3) | a mesma regra, `corte.data_corte` |
+| Empresa-ano sem versão até o corte: fora e contada (emenda 5) | adaptada (seções 3.3 e 4) | a exclusão (1) |
+| Quem é financeira, pelo FCA; versão do FCA da época (emendas 5 e 7) | adaptada (seção 4) | SIC de 6000 a 6999, exceto 6770, da versão usada |
+| Fórmula e numerador das financeiras (emendas 2, 4, 5 e 7) | sem objeto | as financeiras ficam fora (seção 3.4) |
+| Regra boba: (ativo − patrimônio com não controladores) ÷ ativo, decil do ano no grupo (emendas 5 e 7) | adaptada (seções 3.1 e 6) | `Liabilities`, ou o total menos o patrimônio com minoritários; a reserva sem minoritários é o EUA-06e |
+| Linhas de emissão da DFC (emenda 5) | sem objeto | não entram nos sinais do v1 (só no contexto do produto, `chiocca/v2/contexto.py`) |
+| Comparação de texto sem maiúsculas, acentos e espaços (emenda 7) | sem objeto | o mapa é por tag |
+| Rota HTML do ENET só no consolidado; célula vazia no HTML vale 0 (emenda 8) | sem objeto | não há rota HTML; nos EUA, valor não numérico é ausente (EUA-06c) |
+| Conta repetida: valores iguais, fica uma; diferentes, não calculável (emenda 8) | não aplicada; vale o primeiro valor na ordem do arquivo (regra (i), escrita antes do código) | nenhuma versão usada tem tag do mapa repetida com valores diferentes em t ou t-1 (0, `docs/eua_depois_do_resultado_contagens.json`): a regra não muda número. Leitura proposta: registrar, sem efeito |
+| Alarmes por acerto; versões guardadas (emenda 10) | sem objeto | as métricas são as do estudo 2; os Financial Statement Data Sets guardam todas as versões |
+| Gabarito, datas e casos em observação (emendas 1, 3, 6, 8, 9 e 11) | sem objeto | o desfecho é o 8-K com o item 4.02 (seção 5) |
+
+Nenhuma regra da última categoria pode mudar um número registrado: a conta repetida não ocorre, e as marcas não entram em cálculo.
 
 ---
 
@@ -238,4 +284,4 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 | Republicação da demonstração | `c250005`: a demonstração já publicada, conferida byte a byte | no commit e no relatório da rodada | resolvido |
 | Frase da seção 12 do pré-registro do v2 | escrita no registro (`313c52d`), confirmada depois | não há registro da confirmação | BR-05 |
 | Dois testes dos EUA ajustados no `9be6a97` | o do manifesto e o da recusa | no commit | coerente (EUA-17) |
-| Restrição dos AAERs e juros pagos | escolhas do agente sem registro | só agora, pela auditoria | EUA-01 e EUA-02 |
+| Restrição dos AAERs, juros pagos e reserva do passivo | escolhas do agente sem registro | só agora, pela auditoria | EUA-01 (desvio, sem efeito numérico), EUA-02 (lacuna, regra americana pela decisão de Roberto) e EUA-06e |
