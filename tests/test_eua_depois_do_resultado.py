@@ -77,9 +77,10 @@ def test_contagem_corrigida_ao_lado_do_registrado() -> None:
         assert r["corrigido"][k] >= r["registrado"][k]
         if k not in ("casos_em_alerta_v2", "casos_em_alerta_regra_boba"):
             assert r["corrigido"][k] == r["registrado"][k], k
-    for lang in ("pt", "en"):  # os documentos ainda sem as seções da revisão (a reserva do passivo aguarda Roberto)
+    docs = d.documentos()  # com o JSON das contagens e o da divisão por tag (revisão da passada 1)
+    for lang in ("pt", "en"):
         texto = d.DOCS[lang].read_text(encoding="utf-8")
-        assert texto == d.render(r, lang)
+        assert texto == docs[lang]
         assert ("correção depois do resultado, não registrada" if lang == "pt" else "not registered") in texto.lower()
     with pytest.raises(SystemExit, match="roda uma vez"):
         if TEM_DADOS:
@@ -108,22 +109,42 @@ def _contagens(minoritarios: int) -> dict:
             "execucao": {"inicio_utc": "2026-11-29T18:00:00+00:00", "tabela_sha256": "x"}}  # fmt: skip
 
 
+def _divisao(no_pl: int, teto: int = 2) -> dict:
+    return {"reserva_com_minoritarios_em_outra_tag": teto, "com_minoritario_no_patrimonio_liquido": no_pl,
+            "so_patrimonio_temporario": teto - no_pl,
+            "por_tag": {"MinorityInterest": no_pl, "RedeemableNoncontrollingInterestEquityCarryingAmount": teto - no_pl,
+                        "MinorityInterestInJointVentures": 0},
+            "execucao": {"inicio_utc": "2026-11-29T20:00:00+00:00", "tabela_sha256": "x"}}  # fmt: skip
+
+
 def test_secoes_da_revisao_com_os_numeros_do_json() -> None:
     r = {"decisao": "2026-11-29", "registrado": dict.fromkeys(d.CHAVES, 1), "corrigido": dict.fromkeys(d.CHAVES, 1),
          "execucao": {"commit": "c", "inicio_utc": "t", "tabela_sha256": "abc"}}  # fmt: skip
-    pt = d.render(r, "pt", _contagens(0), sha_sub="def")
-    en = d.render(r, "en", _contagens(0), sha_sub="def")
+    pt = d.render(r, "pt", _contagens(2), sha_sub="def", m=_divisao(1))
+    en = d.render(r, "en", _contagens(2), sha_sub="def", m=_divisao(1))
     for trecho in ("## 2. Onde ficam os dados", "16,7%", "77,7%", "6,6%", "57 só pelo DPO", "5 por mais de um",
-                   "Nenhuma das 14 pela reserva", "`def`", "`abc`", "Depois do resultado, não pré-registrado",
+                   "no máximo 2 informam minoritários", "1 com minoritário dentro do patrimônio líquido",
+                   "`MinorityInterest` (1)", "CONFIRMED METHODOLOGICAL DEVIATION",
+                   "a alavancagem fica maior que pelo texto",
+                   "O tamanho do efeito não é conhecido", "exploratório, não registrado", "ficam fora da amostra",
+                   "`def`", "`abc`", "Depois do resultado, não pré-registrado", "texto conhecia o conceito",
                    "a DR do v1 nos EUA mede sobretudo o DPO e o juro implícito, e diz pouco sobre o M-score",
                    "seção 7.2", "achadas depois do resultado", "## 8. Os commits"):  # fmt: skip
         assert trecho in pt, trecho
-    for trecho in ("## 2. Where the computation-day data", "16.7%", "77.7%", "None of the 14", "## 8. The commits"):
+    assert "MinorityInterestInJointVentures" not in pt and "previsão 7" not in pt
+    for trecho in ("## 2. Where the computation-day data", "16.7%", "77.7%", "at most 2 report", "HIGH severity",
+                   "## 8. The commits"):  # fmt: skip
         assert trecho in en, trecho
     assert pt.count("\n## ") == en.count("\n## ") == 8
-    assert "Das 14 pela reserva, 2 informam minoritários" in d.render(r, "pt", _contagens(2), sha_sub="def")
-    ruim = _contagens(0)
+    so_temporario = d.render(r, "pt", _contagens(2), sha_sub="def", m=_divisao(0))
+    assert (
+        "só DOCUMENTATION GAP, gravidade BAIXA" in so_temporario
+        and "Desvio documentado, sem recálculo." not in so_temporario
+    )
+    with pytest.raises(ValueError, match="não fecha com o teto"):
+        d.render(r, "pt", _contagens(3), sha_sub="def", m=_divisao(1))
+    ruim = _contagens(2)
     ruim["composicao_do_v1"]["so_dpo"] = 56
     with pytest.raises(ValueError, match="não fecha"):
-        d.render(r, "pt", ruim, sha_sub="def")
-    assert "positiva" not in json.dumps(_contagens(0))
+        d.render(r, "pt", ruim, sha_sub="def", m=_divisao(1))
+    assert "positiva" not in json.dumps(_contagens(0)) + json.dumps(_divisao(0))

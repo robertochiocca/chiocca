@@ -1,0 +1,32 @@
+{
+ "o_que_e": "divisão por tag das empresa-anos da reserva do passivo total com minoritários em outra tag (EUA-06e), sem alerta e sem desfecho; só as tags escritas antes da primeira contagem",
+ "reserva_com_minoritarios_em_outra_tag": 132,
+ "com_minoritario_no_patrimonio_liquido": 39,
+ "so_patrimonio_temporario": 93,
+ "por_tag": {
+  "MinorityInterest": 39,
+  "RedeemableNoncontrollingInterestEquityCarryingAmount": 67,
+  "RedeemableNoncontrollingInterestEquityCommonCarryingAmount": 11,
+  "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount": 16,
+  "MinorityInterestInLimitedPartnerships": 0,
+  "MinorityInterestInOperatingPartnerships": 0,
+  "MinorityInterestInPreferredUnitHolders": 0,
+  "MinorityInterestInJointVentures": 0
+ },
+ "tags_no_patrimonio_liquido": [
+  "MinorityInterest",
+  "MinorityInterestInLimitedPartnerships",
+  "MinorityInterestInOperatingPartnerships",
+  "MinorityInterestInPreferredUnitHolders",
+  "MinorityInterestInJointVentures"
+ ],
+ "tags_patrimonio_temporario": [
+  "RedeemableNoncontrollingInterestEquityCarryingAmount",
+  "RedeemableNoncontrollingInterestEquityCommonCarryingAmount",
+  "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount"
+ ],
+ "execucao": {
+  "inicio_utc": "2026-11-29T20:00:27+00:00",
+  "tabela_sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ }
+}
