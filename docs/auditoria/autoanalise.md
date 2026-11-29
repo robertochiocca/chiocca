@@ -1,17 +1,18 @@
 # Auditoria forense da Fase 0: autoanálise (red team)
 
-> Revisão do trabalho dos agentes como se fosse de outra pessoa, sem interesse em defendê-lo. Passada 1: as decisões do estudo dos EUA, quase todas do agente desta sessão. A passada 2 acrescenta o v1, o v2, o leitor, o pipeline brasileiro e as decisões históricas. Os IDs remetem ao [registro de achados](registro-de-achados.md).
+> Revisão do trabalho dos agentes como se fosse de outra pessoa, sem interesse em defendê-lo. Passada 1: as decisões do estudo dos EUA, quase todas do agente desta sessão. A passada 2 acrescenta o v1, o v2, o leitor, o pipeline brasileiro e as decisões históricas. Os IDs remetem ao [registro de achados](registro-de-achados.md). Atualizada em 29/11/2026 com as decisões de Roberto na revisão da passada 1.
 
 ## Respostas, uma a uma (EUA)
 
 - **Premissas sem evidência suficiente:** que a falta de tag no XBRL quer dizer "não calculável", como no Brasil, sem medir o que isso fazia com o M-score (EUA-03); que o caixa operacional americano podia entrar como apresentado (EUA-02).
-- **Decisões com entendimento incompleto:** o mapa sem os juros pagos, escrito pelo agente sem perceber que a seção 2 importava a regra 4.1 do v1 (EUA-02); a restrição dos AAERs às avaliadas pelo v1, copiada da lógica das medidas sem estar no texto (EUA-01).
-- **Texto ou artigo interpretado errado:** a seção 8 (EUA-01, decidido por Roberto); "cada exercício separado" ainda em aberto (EUA-04). Nenhum artigo foi usado na implementação além da fórmula de Beneish (1999), já congelada no v1.
+- **Decisões com entendimento incompleto:** o mapa sem os juros pagos, escrito pelo agente sem perceber que a seção 2 importava a regra 4.1 do v1 (EUA-02): as tags de juros pagos da proposta da Fase 0 (`InterestPaidNet` e `InterestPaid`, `docs/eua-fase-0.md`, linha 100) saíram do mapa sem uma linha dizendo por quê. Roberto decidiu que o mapa da seção 3.1 é a regra americana, mas a escolha foi do agente, sem registro, e muda a definição do TATA e do lucro que não vira caixa entre os países. A restrição dos AAERs às avaliadas pelo v1, copiada da lógica das medidas sem estar no texto (EUA-01). A reserva do passivo total com o patrimônio sem minoritários, escrita como lista de tags sem conferir se as companhias da reserva tinham minoritários em outra tag (EUA-06e: 39 tinham minoritário dentro do patrimônio líquido).
+- **Erro desta auditoria:** a passada 1 disse que "juros pagos" não aparecia no texto dos EUA ("nenhuma ocorrência"). Aparece uma vez, na seção 3.1.3, para tirar os juros pagos das candidatas da despesa financeira. A busca foi mal feita e a afirmação não foi conferida antes de publicar; Roberto decidiu com essa informação errada, e a decisão não muda (a menção reforça a leitura do mapa como regra americana). Corrigido no registro e no relatório.
+- **Texto ou artigo interpretado errado:** a seção 8 (EUA-01, decidido por Roberto); "o patrimônio líquido com minoritários" da seção 3.1, lido pelo código como uma lista de tags com reserva (EUA-06e, desvio documentado). "Cada exercício separado" não estava errado (EUA-04, sem desvio). Nenhum artigo foi usado na implementação além da fórmula de Beneish (1999), já congelada no v1.
 - **Aproximação apresentada como exata:** não encontrada no código. A frase "muda um número registrado" no modelo do documento depois do resultado era imprecisa (a definição é "pode mudar") e foi corrigida antes de publicar (`a32a1a4`).
 - **Fórmula, corte, variável ou transformação mudada sem autorização:** nenhuma fórmula congelada mudou. Duas escolhas de implementação ficaram sem registro: a restrição dos AAERs e o caixa sem o ajuste dos juros (EUA-01 e EUA-02); as demais estão na varredura (anexo A do registro).
-- **Mudanças sem documentar:** as de EUA-06 estão só no código ou implícitas.
+- **Mudanças sem documentar:** as de EUA-06 estavam só no código ou implícitas; agora estão, com as contagens, numa seção própria do documento depois do resultado.
 - **Complexidade desnecessária:** o código do estudo tem um módulo só, com as funções congeladas importadas; o gerador do relatório e o script da contagem corrigida ficam fora do registro. Não vi complexidade sem uso.
-- **Casos de borda sem teste:** o caixa operacional com juros pagos (não havia regra para testar); o ranking por exercício (EUA-04); a falta da cópia do dia (EUA-05). O exemplo à mão tem um dado incoerente, que não muda nada (EUA-07).
+- **Casos de borda sem teste:** o caixa operacional com juros pagos (não havia regra para testar); a reserva do passivo numa companhia com minoritários em outra tag (EUA-06e); a falta da cópia do dia (EUA-05, resolvida). O exemplo à mão tem um dado incoerente, que não muda nada (EUA-07).
 - **Código certo confundido com validade científica (ou o contrário):** o risco existe na leitura do resultado do v1 americano: a DR positiva do v1 é sobretudo do DPO e do juro implícito, não do M-score (EUA-03). O código certo não diz que o v1 "funciona" nos EUA como funciona no Brasil.
 - **Linhas de base inadequadas:** a regra boba é a registrada. Como o M-score americano só existe nas empresas com dívida de longo prazo, ele pode se aproximar do endividamento (hipótese, não calculada).
 - **Afirmação sem sustentação ou incerteza ignorada:** o relatório traz os limites inferiores e não interpreta. A previsão 1 tinha um motivo ("o M-score marca parte relevante") que os dados não sustentaram, e foi marcada como não confirmada.
@@ -27,7 +28,8 @@
 
 | Decisão | Quem pediu | Documentada | Revisão |
 | --- | --- | --- | --- |
-| Mapa das contas (seção 3.1) | Roberto, regras de cobertura | sim (registrado) | os juros pagos ficaram de fora sem registro (EUA-02) |
+| Mapa das contas (seção 3.1) | Roberto, regras de cobertura | sim (registrado) | os juros pagos ficaram de fora sem registro (EUA-02: lacuna, ALTA para a interpretação; o mapa é a regra americana pela decisão de Roberto) |
+| Reserva do passivo com o patrimônio sem minoritários | o agente | não | desvio (EUA-06e), sem recálculo; efeito desconhecido na regra boba |
 | Regras (i) a (vi) | o agente, no exemplo à mão | sim (antes do código) | (i) ganhou no código a regra do valor não numérico (EUA-06c) |
 | Regras (vii) a (x) | o agente | sim (notas de procedimento, antes do cálculo) | coerentes com o texto |
 | Restrição dos AAERs às avaliadas pelo v1 | ninguém | não | desvio (EUA-01), sem efeito numérico |
@@ -37,32 +39,32 @@
 
 ## B. Desvios possíveis
 
-EUA-02 (aguarda decisão) e EUA-04 (leitura em aberto). EUA-01 é desvio confirmado e resolvido à parte.
+EUA-01 e EUA-06e são desvios confirmados e documentados: o primeiro sem efeito numérico (a contagem corrigida saiu igual); o segundo com efeito desconhecido na regra boba, sem recálculo (decisão de Roberto). EUA-02 é lacuna, pela decisão de Roberto; EUA-04 não é desvio.
 
 ## C. Falhas possíveis
 
-Ligação do 8-K à companhia por CIK (EUA-06d); tags alternativas não candidatas que deixam contas "ausentes" quando existem (EUA-03); a perda da cópia do dia (EUA-05).
+Ligação do 8-K à companhia por CIK (EUA-06d: 51 entregas de mais de um CIK); tags alternativas não candidatas que deixam contas "ausentes" quando existem (EUA-03). A perda da cópia do dia (EUA-05) deixou de ser falha possível: os dois arquivos estão no repositório privado, conferidos.
 
 ## D. Achados verificados, separados das hipóteses
 
-- **Verificados:** EUA-01 (o código restringe; a correção não mudou números), EUA-03 (contagens de cobertura), EUA-07, EUA-08, EUA-09, EUA-10 e as conferências sem achado (EUA-11 a EUA-17).
-- **Hipóteses:** que o M-score americano se aproxime do endividamento; que tags fora das candidatas cubram parte das contas ausentes; que o ajuste dos juros mude a DR (sentido desconhecido).
+- **Verificados:** EUA-01 (o código restringe; a correção não mudou números), EUA-03 (contagens de cobertura, refeitas num JSON), EUA-06 (contagens de cada item), EUA-06e (39 das 6.961 da reserva com minoritário no patrimônio líquido), EUA-07, EUA-08, EUA-09, EUA-10, EUA-18, a conta repetida (nenhuma) e as conferências sem achado (EUA-04 e EUA-11 a EUA-17).
+- **Hipóteses:** que o M-score americano se aproxime do endividamento; que tags fora das candidatas cubram parte das contas ausentes; que o ajuste dos juros mude a DR (sentido desconhecido); que a reserva sem minoritários mude a regra boba (tamanho desconhecido).
 
 ## E. Incertezas e a evidência que resolveria cada uma
 
 | Incerteza | Evidência |
 | --- | --- |
-| Efeito dos juros pagos (EUA-02) | a decisão de Roberto; se for a correção, um recálculo rotulado com `InterestPaidNet` e `InterestPaid` |
-| Leitura de "cada exercício separado" (EUA-04) | a decisão de Roberto |
+| Efeito dos juros pagos (EUA-02) | decidido que o mapa é a regra; o efeito só por um experimento exploratório do laboratório (portão 3), com as decisões escritas antes e o rótulo "exploratório, não registrado" |
+| Efeito da reserva sem minoritários na regra boba (EUA-06e) | a análise de sensibilidade do laboratório (portão 3), com as tags escritas antes de rodar e o mesmo rótulo |
 | Conta ausente ou tag diferente (EUA-03) | contagem, por conta, de tags us-gaap fora das candidatas nas empresa-anos sem a conta (diagnóstico do laboratório, portão 3) |
 | Proximidade entre M-score e endividamento | o diagnóstico por quintil de alavancagem (laboratório, portão 3) |
 
 ## F. Impacto
 
-- **Saídas dos motores:** EUA-02 pode mudar o M-score americano; nada mais muda.
+- **Saídas dos motores:** nenhum número registrado muda. EUA-02 muda o que o M-score americano mede (o caixa com os juros pagos dentro); EUA-06e pode mudar a regra boba, não os motores.
 - **Experimentos históricos:** nenhum estudo brasileiro é afetado.
-- **Métricas:** a DR, as comparações e a marcação das previsões não mudam com EUA-01; com EUA-02, só um recálculo diria.
-- **Reprodutibilidade:** depende de guardar a cópia do dia (EUA-05).
+- **Métricas:** a DR, as comparações e a marcação das previsões não mudam com EUA-01. Com EUA-02 e EUA-06e, só um recálculo diria, e nenhum foi feito: o primeiro mexeria nos motores, o segundo na regra boba e nas comparações com ela.
+- **Reprodutibilidade:** a cópia do dia está guardada e conferida (EUA-05).
 - **Interpretação:** o resultado do v1 americano é sobretudo DPO e juro implícito (EUA-03).
 - **Desenvolvimento futuro:** o laboratório dos EUA (portão 3) parte destes diagnósticos, sem mudar o resultado registrado.
 
@@ -74,7 +76,7 @@ Ver [correções propostas](correcoes-propostas.md).
 
 | Causa provável | O que a auditoria fez |
 | --- | --- |
-| 1. O mapa traduz mal uma conta do v1 (como os juros pagos) | comparação de cada conta com o v1 e o texto; achou EUA-02, que aguarda decisão |
+| 1. O mapa traduz mal uma conta do v1 (como os juros pagos) | comparação de cada conta com o v1 e o texto; achou EUA-02 (lacuna, decidida) e EUA-06e (desvio na reserva do passivo, que só a regra boba usa) |
 | 2. Versão pública ou t-1 errada no XBRL real | regras refeitas pelo subagente no exemplo; na tabela, t-1 achado em 99,996% das não financeiras, a 365 ou 366 dias em 99,9%, e emenda usada em 1,08% |
 | 3. Ligação errada entre o 8-K e a empresa-ano | regras do episódio e da janela conferidas; chaves do CIK iguais nos dois arquivos; ficou a contagem por CIK das entregas de várias companhias (EUA-06d) |
 | 4. Erro nas medidas (alinhamento, bootstrap, ordens) | DR, RR e diferenças refeitas à mão das contagens do JSON; funções de medida congeladas do estudo 2, com a mesma semente |
