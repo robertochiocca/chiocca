@@ -108,7 +108,7 @@ T = {
 ## 1. A descrição dos AAERs (seção 8 do pré-registro)
 
 - **O desvio:** a seção 8 pede "quantos casos o v1, o v2 e a regra boba alertaram em pelo menos um exercício afetado", sobre os 25 casos de Bao et al. (47 empresa-anos). O código congelado (função `aaers` de `chiocca/eua/estudo.py`, commit `{congelamento}`) só conta o alerta do v2 e o da regra boba nas empresa-anos avaliadas pelo v1, uma restrição que o texto não tem e que não estava escrita nas notas de procedimento. Achado da auditoria da Fase 0, passada 1.
-- **A classificação:** CONFIRMED METHODOLOGICAL DEVIATION, mais DOCUMENTATION GAP; gravidade ALTA pela definição (muda um número registrado). É uma descrição sem teste: não muda a DR, as comparações pareadas nem a marcação de nenhuma previsão (a previsão 8 continua não confirmada, porque a parte do v1 não é afetada).
+- **A classificação:** CONFIRMED METHODOLOGICAL DEVIATION, mais DOCUMENTATION GAP; gravidade ALTA pela definição (pode mudar um número registrado). É uma descrição sem teste: não muda a DR, as comparações pareadas nem a marcação de nenhuma previsão (a previsão 8 continua não confirmada, porque a parte do v1 não é afetada).
 - **A decisão de Roberto ({dia}):** a leitura ao pé da letra da seção 8, com uma contagem corrigida e a regra fixada antes de qualquer olhada: o v1 conta o alerta do v1 numa empresa-ano afetada avaliada pelo v1 (como no registrado); o v2, o alerta do v2 numa empresa-ano afetada que o v2 avalia; a regra boba, o alerta dela numa empresa-ano afetada onde o código congelado a define, sem estender o universo dela.
 - **Como foi feita:** um script separado, fora dos arquivos registrados (`chiocca/eua/depois_do_resultado.py`, commit `{commit_script}`), lê a tabela por empresa-ano de `resultados/eua/` (fora do Git, SHA-256 `{sha_tabela}`) e liga os casos como a função `aaers`. Com a restrição ligada, ele reproduz exatamente os números registrados (o teste confere); a contagem corrigida rodou uma vez, com a restrição desligada, em {quando} (UTC).
 
@@ -116,7 +116,7 @@ T = {
 | --- | ---: | ---: |
 {tabela}
 
-O número registrado continua sendo o oficial; o corrigido fica ao lado dele, nunca no lugar.
+{igual}O número registrado continua sendo o oficial; o corrigido fica ao lado dele, nunca no lugar.
 
 ## 2. Os commits
 
@@ -129,7 +129,7 @@ O número registrado continua sendo o oficial; o corrigido fica ao lado dele, nu
 ## 1. The AAER description (section 8 of the pre-registration)
 
 - **The deviation:** section 8 asks "how many cases v1, v2 and the naive rule flagged in at least one affected fiscal year", over the 25 Bao et al. cases (47 company-years). The frozen code (function `aaers` in `chiocca/eua/estudo.py`, commit `{congelamento}`) counts the v2 alert and the naive-rule alert only in company-years evaluated by v1, a restriction the text does not have and that was not written in the procedure notes. Finding of the Phase 0 audit, pass 1.
-- **The classification:** CONFIRMED METHODOLOGICAL DEVIATION, plus DOCUMENTATION GAP; HIGH severity by the definition (it changes a registered number). It is a description without a test: it changes neither the RD, the paired comparisons nor the marking of any prediction (prediction 8 stays not confirmed, because the v1 part is not affected).
+- **The classification:** CONFIRMED METHODOLOGICAL DEVIATION, plus DOCUMENTATION GAP; HIGH severity by the definition (it can change a registered number). It is a description without a test: it changes neither the RD, the paired comparisons nor the marking of any prediction (prediction 8 stays not confirmed, because the v1 part is not affected).
 - **Roberto's decision ({dia}):** the literal reading of section 8, with a corrected count and the rule fixed before any look: v1 counts a v1 alert in an affected company-year evaluated by v1 (as registered); v2, a v2 alert in an affected company-year that v2 evaluates; the naive rule, its alert in an affected company-year where the frozen code defines it, without widening its universe.
 - **How it was done:** a separate script, outside the registered files (`chiocca/eua/depois_do_resultado.py`, commit `{commit_script}`), reads the company-year table in `resultados/eua/` (outside Git, SHA-256 `{sha_tabela}`) and links the cases as the `aaers` function does. With the restriction on, it reproduces the registered numbers exactly (the test checks); the corrected count ran once, with the restriction off, at {quando} (UTC).
 
@@ -137,7 +137,7 @@ O número registrado continua sendo o oficial; o corrigido fica ao lado dele, nu
 | --- | ---: | ---: |
 {tabela}
 
-The registered number stays the official one; the corrected one sits beside it, never in its place.
+{igual}The registered number stays the official one; the corrected one sits beside it, never in its place.
 
 ## 2. The commits
 
@@ -160,13 +160,19 @@ NOMES = {
 }  # fmt: skip
 
 
+IGUAL = {
+    "pt": "A contagem corrigida saiu igual à registrada em todas as linhas: o desvio não mudou nenhum número. ",
+    "en": "The corrected count came out equal to the registered one in every row: the deviation changed no number. ",
+}
+
+
 def render(d: dict[str, Any], lang: str) -> str:
     tabela = "\n".join(f"| {NOMES[lang][k]} | {inteiro(d['registrado'][k], lang)} | {inteiro(d['corrigido'][k], lang)} |"
                        for k in CHAVES)  # fmt: skip
     e = d["execucao"]
     return T[lang].format(congelamento=COMMIT_DO_CONGELAMENTO, resultado=COMMIT_DO_RESULTADO, dia=data(d["decisao"], lang),
                           commit_script=e["commit"], sha_tabela=e["tabela_sha256"], quando=e["inicio_utc"],
-                          tabela=tabela)  # fmt: skip
+                          tabela=tabela, igual=IGUAL[lang] if d["corrigido"] == d["registrado"] else "")  # fmt: skip
 
 
 def _git(*args: str) -> str:

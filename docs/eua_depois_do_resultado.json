@@ -1,0 +1,26 @@
+{
+ "o_que_e": "contagem corrigida da descrição dos AAERs, depois do resultado e não registrada (decisão de Roberto de 29/11/2026); o registrado continua sendo o oficial",
+ "decisao": "2026-11-29",
+ "registrado": {
+  "casos_com_anos_afetados": 57,
+  "casos_com_empresa_ano_calculada": 25,
+  "casos_com_nao_financeira_avaliada_pelo_v1": 20,
+  "casos_em_alerta_v1": 3,
+  "casos_em_alerta_v2": 2,
+  "casos_em_alerta_regra_boba": 0
+ },
+ "corrigido": {
+  "casos_com_anos_afetados": 57,
+  "casos_com_empresa_ano_calculada": 25,
+  "casos_com_nao_financeira_avaliada_pelo_v1": 20,
+  "casos_em_alerta_v1": 3,
+  "casos_em_alerta_v2": 2,
+  "casos_em_alerta_regra_boba": 0
+ },
+ "execucao": {
+  "commit": "5acedb9989224a17ab7c5e0fe400d7eb6194fc43",
+  "inicio_utc": "2026-11-29T15:15:59",
+  "tabela_sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "era_py_sha256": "5f79fc223a17af9147b65a9a24f918355fc8a31f9341cd7fed8c0267b3591c0c"
+ }
+}
