@@ -16,7 +16,7 @@
 
 **Outros pontos.** Uma leitura sobre as métricas de ranking "cada exercício separado" (EUA-04, depois sem desvio); a cópia do `submissions.zip` do dia do cálculo, que só existia neste ambiente efêmero (EUA-05, depois resolvida); e restrições de implementação que estão só no código ou implícitas (EUA-06), além de pontos menores de documentação e de engenharia.
 
-**O que fica de pé.** O resultado registrado não muda. Depois da revisão de Roberto (seção 10), ele fica com três ressalvas documentadas, sem nenhum número mudado: o desvio dos AAERs sem efeito numérico (EUA-01), o caixa operacional como apresentado (EUA-02) e a reserva do passivo total sem os minoritários de patrimônio, com efeito desconhecido na regra boba (EUA-06e).
+**O que fica de pé.** O resultado registrado não muda. Depois da revisão de Roberto (seção "A revisão de Roberto da passada 1", no fim da passada 1), ele fica com três ressalvas documentadas, sem nenhum número mudado: o desvio dos AAERs sem efeito numérico (EUA-01), o caixa operacional como apresentado (EUA-02) e a reserva do passivo total sem os minoritários de patrimônio, com efeito desconhecido na regra boba (EUA-06e).
 
 ## Mapa de cobertura (passada 1)
 
@@ -122,11 +122,11 @@ Ver a seção 14 (passada 2).
 
 ## 9. Pendências da passada 1
 
-- A decisão de Roberto sobre os juros pagos (EUA-02): feita (seção 10).
-- A leitura de "cada exercício separado" nas descritivas (EUA-04): feita (seção 10).
+- A decisão de Roberto sobre os juros pagos (EUA-02): feita (seção seguinte).
+- A leitura de "cada exercício separado" nas descritivas (EUA-04): feita (seção seguinte).
 - O `ots upgrade` do carimbo do resultado: feito em `a06b1f6`, com três atestações do Bitcoin (blocos 978082, 978083 e 978094) conferidas com a raiz de Merkle dos blocos.
 
-## 10. A revisão de Roberto da passada 1 (29/11/2026, portão 2a)
+## A revisão de Roberto da passada 1 (29/11/2026, portão 2a)
 
 O critério: vale o texto registrado; dentro dele, a regra específica prevalece sobre a geral; uma correção depois do resultado só entra quando o texto já fixa a regra, sem decisão nova.
 
@@ -161,6 +161,7 @@ A varredura das regras importadas do estudo 1 está no anexo B do registro: nenh
 - O estudo 1 não pode ser refeito ao vivo neste ambiente, porque faltam os resultados e o armazém (BR-03); o invariante e a descrição do v2 dentro da amostra só são conferidos pelos registros gravados.
 - Várias regras de cálculo estão só no catálogo ou no docstring, não nos pré-registros (BR-04), e a confirmação da frase da seção 12 do pré-registro do v2 não está registrada (BR-05).
 - A produção é um site estático e uma API local, sem autenticação, logs ou backup (BR-06).
+- As varreduras pedidas no portão 2a (anexo C do registro): todos os filtros, universos, exclusões e regras importadas do v2 e do estudo 2 estão escritos no texto, salvo dois pontos de implementação sem efeito conhecido: a conta da depreciação da DVA escolhida coluna por coluna (BR-12, que não pôde ser verificada aqui, sem a base brasileira) e o rótulo prospectivo pela data, sem a hora (BR-13).
 
 ## 11. Mapa de cobertura (passada 2)
 
