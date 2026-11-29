@@ -284,8 +284,17 @@ def test_numeros_da_sec_coerentes_e_dentro_do_limite() -> None:
 
 
 def test_manifesto_tem_os_arquivos_da_sec() -> None:
+    """Antes do cálculo único, o manifesto é o dos downloads da Fase 0; depois, o dos arquivos baixados de novo no dia
+    do cálculo (pré-registro dos EUA, seção 10), registrados na execução do resultado. Os números da Fase 0 não mudam.
+    """
     linhas = {x["arquivo"]: x for x in sec.le_manifesto()}
     assert all(f"fsds/{t}.zip" in linhas for t in fsds.TRIMESTRES) and "edgar/submissions.zip" in linhas
+    resultado = RAIZ / "docs" / "eua_resultado.json"
+    if resultado.exists():
+        arquivos = json.loads(resultado.read_text(encoding="utf-8"))["execucao"]["arquivos"]
+        for a in (*(f"fsds/{t}.zip" for t in fsds.TRIMESTRES), "edgar/submissions.zip"):
+            assert linhas[a]["sha256"] == arquivos[a], a
+        return
     ed = D["acesso_sec"]["edgar_submissions"]
     assert ed["sha256"] == linhas["edgar/submissions.zip"]["sha256"]
     assert D["acesso_sec"]["fsds_bytes"] == sum(int(linhas[f"fsds/{t}.zip"]["bytes"]) for t in fsds.TRIMESTRES)

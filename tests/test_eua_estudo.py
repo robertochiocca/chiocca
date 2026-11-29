@@ -396,7 +396,10 @@ def test_calculo_unico_so_com_autorizacao(tmp_path: Path, monkeypatch: pytest.Mo
     monkeypatch.setattr(estudo, "REGISTRO", tmp_path / "nao_existe.json")
     with pytest.raises(SystemExit, match="ainda não foi congelado"):
         estudo.main(["--calculo-unico", "--saida", str(tmp_path / "novo.json")])
-    assert not (tmp_path / "novo.json").exists() and not estudo.SAIDA.exists()
+    assert not (tmp_path / "novo.json").exists()
+    if estudo.SAIDA.exists():  # depois do cálculo único, uma segunda execução é recusada antes de ler qualquer dado
+        with pytest.raises(SystemExit, match="o cálculo é único"):
+            estudo.main(["--calculo-unico"])
 
 
 def test_taxa_dff_versionada_no_formato_do_cdi() -> None:

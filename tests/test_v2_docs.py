@@ -25,6 +25,7 @@ PARES = [
     ("docs/pre-registro-estudo-2.md", "docs/en/study-2-preregistration.md"),
     ("docs/pre-registro-eua.md", "docs/en/us-preregistration.md"),
     ("docs/eua-notas-de-procedimento.md", "docs/en/us-procedure-notes.md"),
+    ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("README.md", "README.en.md"),
     ("docs/historico.md", "docs/en/history.md"),
     ("docs/como-reproduzir.md", "docs/en/how-to-reproduce.md"),

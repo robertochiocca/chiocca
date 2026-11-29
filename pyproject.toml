@@ -71,4 +71,5 @@ addopts = "-q"
 "chiocca/eua/fase0.py" = ["E501"]  # catálogo de mensagens em prosa (Fase 0 dos EUA)
 "chiocca/eua/pre_registro.py" = ["E501"]  # pré-registro dos EUA, em prosa
 "chiocca/eua/notas.py" = ["E501"]  # notas de procedimento dos EUA, em prosa
+"chiocca/eua/relatorio.py" = ["E501"]  # relatório do estudo dos EUA, em prosa
 "tests/referencia/gerar_exemplo_resolvido.py" = ["E501"]  # script do planejamento, mantido como veio
