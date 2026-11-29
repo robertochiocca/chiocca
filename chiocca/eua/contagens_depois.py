@@ -1,0 +1,174 @@
+"""Contagens da auditoria do estudo dos EUA, depois do resultado (revisão de Roberto da passada 1, 29/11/2026).
+
+Só contagens de implementação, sem o desfecho e sem nenhuma relação entre sinal e 8-K: os casos afetados pelas
+restrições do código que o texto não escrevia (achado EUA-06, itens a, b, d e e) e a regra da conta repetida da emenda 8
+do estudo 1, que o código dos EUA não aplica (vale o primeiro valor na ordem do arquivo, regra (i)). Fica fora dos
+arquivos registrados; não muda o código congelado, o resultado nem os relatórios, e não roda o estudo de novo.
+
+As tags de minoritários do item (e) foram escritas aqui antes de qualquer contagem (`TAGS_MINORITARIOS`).
+
+Uso: python -m chiocca.eua.contagens_depois   (grava docs/eua_depois_do_resultado_contagens.json)
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import zipfile
+from collections import defaultdict
+from collections.abc import Iterable
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from chiocca.base import RAIZ
+from chiocca.eua import estudo, fsds, itens, mapa, sec
+
+SAIDA = RAIZ / "docs" / "eua_depois_do_resultado_contagens.json"
+FORMULARIOS_DE_TRANSICAO = ("10-KT", "10-KT/A")
+TAGS_MINORITARIOS = (
+    "MinorityInterest",
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "RedeemableNoncontrollingInterestEquityCommonCarryingAmount",
+    "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount",
+    "MinorityInterestInLimitedPartnerships",
+    "MinorityInterestInOperatingPartnerships",
+    "MinorityInterestInPreferredUnitHolders",
+    "MinorityInterestInJointVentures",
+)
+TAGS_PASSIVO = (mapa.PASSIVO, mapa.PASSIVO_E_PL, *mapa.EQUITY_COM_MINORITARIOS)
+COLUNAS_TABELA = ["cd_cvm", "periodo", "exercicio", "amostra", "versao", "sic", "data_anterior"]
+
+
+def ler_tabela(caminho: Path = estudo.TABELA) -> pd.DataFrame:
+    """Só as colunas da amostra e da versão usada; nenhum sinal, alerta ou desfecho."""
+    return pd.read_csv(caminho, usecols=COLUNAS_TABELA, dtype=str, keep_default_na=False)
+
+
+def sic_nao_numerica(t: pd.DataFrame) -> dict[str, int]:
+    """Item (b): empresa-anos com versão usada e SIC vazia ou não numérica (contadas como não financeiras)."""
+    com_versao = t[t.versao != ""]
+    ruim = com_versao[~com_versao.sic.str.fullmatch(r"\d+")]
+    amostra = ruim[ruim.exercicio.astype(int).between(estudo.EXERCICIOS.start, estudo.EXERCICIOS.stop - 1)]
+    return {"empresa_anos_com_versao": len(ruim), "na_amostra_2011_2024": len(amostra),
+            "nao_financeiras_na_amostra": int((amostra.amostra == estudo.AMOSTRA_NF).sum())}  # fmt: skip
+
+
+def transicao(subs: Iterable[pd.DataFrame], exercicios: range = estudo.EXERCICIOS) -> dict[str, int]:
+    """Item (a): 10-KT e 10-KT/A com data de referência nos exercícios, e as empresa-anos que só têm o 10-KT."""
+    kt: set[tuple[str, str]] = set()
+    k: set[tuple[str, str]] = set()
+    entregas = 0
+    for s in subs:
+        p = s.period.astype(str)
+        ok = p.str.fullmatch(r"\d{8}") & p.str[:4].isin([str(a) for a in exercicios])
+        t = s[ok & s.form.isin(FORMULARIOS_DE_TRANSICAO)]
+        entregas += len(t)
+        kt |= set(zip(t.cik, t.period))
+        o = s[ok & (s.form == "10-K")]
+        k |= set(zip(o.cik, o.period))
+    return {"entregas_10kt": entregas, "empresa_anos_com_10kt": len(kt), "empresa_anos_so_com_10kt": len(kt - k)}
+
+
+def oito_k_de_varias_companhias(linhas: Iterable[dict[str, Any]]) -> dict[str, int]:
+    """Item (d): os 8-K e 8-K/A com o item 4.02 (desde 2004, até 30/04/2026) entregues em nome de mais de um CIK."""
+    ciks: dict[str, set[int]] = defaultdict(set)
+    for x in linhas:
+        if x["form"] in ("8-K", "8-K/A") and itens.tem_item(x["itens"]):
+            ciks[x["adsh"]].add(int(x["cik"]))
+    varias = {a: c for a, c in ciks.items() if len(c) > 1}
+    return {"entregas_com_o_item": len(ciks), "entregas_de_mais_de_um_cik": len(varias),
+            "linhas_companhia_entrega_nessas": sum(len(c) for c in varias.values())}  # fmt: skip
+
+
+def passivo_e_repetidas(num: pd.DataFrame, versoes: pd.DataFrame) -> pd.DataFrame:
+    """Por versão usada: a regra do passivo total em t (item e), se há minoritários informados em t e se alguma tag do
+    mapa tem fatos repetidos com valores diferentes em t ou t-1 (emenda 8 do estudo 1). `versoes`: versao, periodo,
+    data_anterior."""
+    f = mapa.proprios(num[num.adsh.isin(set(versoes.versao))])
+    f = f[f.version.str.startswith("us-gaap") & (f.uom == "USD")]
+    per = dict(zip(versoes.versao, versoes.periodo))
+    ant = dict(zip(versoes.versao, versoes.data_anterior))
+    em_t = f[(f.ddate.to_numpy() == f.adsh.map(per).to_numpy()) & (f.qtrs == "0")]
+    presentes = em_t[em_t.tag.isin(TAGS_PASSIVO)].groupby("adsh").tag.apply(set).to_dict()
+    minor = em_t[em_t.tag.isin(TAGS_MINORITARIOS) & (em_t.v != 0)].groupby("adsh").tag.apply(set).to_dict()
+    nas_datas = f[f.tag.isin(mapa.TAGS_DO_MAPA)
+                  & ((f.ddate.to_numpy() == f.adsh.map(per).to_numpy()) | (f.ddate.to_numpy() == f.adsh.map(ant).to_numpy()))]  # fmt: skip
+    distintos = nas_datas.groupby(["adsh", "tag", "ddate", "qtrs"]).v.nunique()
+    repetidas = distintos[distintos > 1].reset_index().groupby("adsh").tag.apply(set).to_dict()
+    linhas = []
+    for a in versoes.versao:
+        p = presentes.get(a, set())
+        if mapa.PASSIVO in p:
+            regra = "Liabilities"
+        elif mapa.PASSIVO_E_PL in p and mapa.EQUITY_COM_MINORITARIOS[0] in p:
+            regra = "diferenca_com_minoritarios"
+        elif mapa.PASSIVO_E_PL in p and mapa.EQUITY_COM_MINORITARIOS[1] in p:
+            regra = "diferenca_sem_minoritarios"
+        else:
+            regra = "nao_calculavel"
+        linhas.append({"versao": a, "regra_passivo": regra, "minoritarios_em_t": bool(minor.get(a)),
+                       "tags_repetidas": ";".join(sorted(repetidas.get(a, set())))})  # fmt: skip
+    return pd.DataFrame(linhas)
+
+
+def resumo_passivo_e_repetidas(r: pd.DataFrame, t: pd.DataFrame) -> dict[str, Any]:
+    x = r.merge(t[["versao", "exercicio", "amostra"]], on="versao", how="left")
+    nf = x[
+        (x.amostra == estudo.AMOSTRA_NF)
+        & x.exercicio.astype(int).between(estudo.EXERCICIOS.start, estudo.EXERCICIOS.stop - 1)
+    ]
+    sem = nf[nf.regra_passivo == "diferenca_sem_minoritarios"]
+    return {
+        "nao_financeiras_na_amostra": len(nf),
+        "regra_do_passivo_total": {k: int(v) for k, v in nf.regra_passivo.value_counts().sort_index().items()},
+        "reserva_sem_minoritarios": len(sem),
+        "reserva_sem_minoritarios_com_minoritarios_em_outra_tag": int(sem.minoritarios_em_t.sum()),
+        "com_tag_do_mapa_repetida_com_valores_diferentes": int((nf.tags_repetidas != "").sum()),
+    }
+
+
+def _sub(z: zipfile.ZipFile) -> pd.DataFrame:
+    s = pd.read_csv(io.BytesIO(z.read("sub.txt")), sep="\t", dtype=str, keep_default_na=False)
+    return s[["adsh", "cik", "form", "period"]]
+
+
+def calcular() -> dict[str, Any]:
+    t = ler_tabela()
+    versoes = t[(t.versao != "")][["versao", "periodo", "data_anterior"]]
+    subs, partes = [], []
+    for trimestre in fsds.TRIMESTRES:
+        with zipfile.ZipFile(fsds.PASTA / f"{trimestre}.zip") as z:
+            s = _sub(z)
+            subs.append(s)
+            alvo = set(s.adsh) & set(versoes.versao)
+            if not alvo:
+                continue
+            blocos = []
+            for b in pd.read_csv(z.open("num.txt"), sep="\t", dtype=str, keep_default_na=False, usecols=mapa.COLUNAS_NUM,
+                                 chunksize=1_000_000, quoting=3):  # fmt: skip
+                b = b[b.adsh.isin(alvo) & (b.tag.isin(mapa.TAGS_DO_MAPA) | b.tag.isin(TAGS_MINORITARIOS))]
+                blocos.append(b)
+            num = pd.concat(blocos, ignore_index=True)
+            partes.append(passivo_e_repetidas(num, versoes[versoes.versao.isin(alvo)]))
+    r = pd.concat(partes, ignore_index=True)
+    return {
+        "o_que_e": "contagens da auditoria do estudo dos EUA depois do resultado, sem o desfecho (EUA-06 e a regra da "
+        "conta repetida da emenda 8 do estudo 1)",
+        "a_10kt": transicao(subs),
+        "b_sic_nao_numerica": sic_nao_numerica(t),
+        "d_8k_de_varias_companhias": oito_k_de_varias_companhias(
+            itens.entregas(formularios=("8-K", "8-K/A"), primeiro_ano=estudo.PRIMEIRO_ANO_DO_ITEM)),
+        "e_passivo_e_repetidas": resumo_passivo_e_repetidas(r, t),
+        "tags_minoritarios": list(TAGS_MINORITARIOS),
+        "execucao": {"inicio_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                     "tabela_sha256": sec.sha256(estudo.TABELA)},
+    }  # fmt: skip
+
+
+if __name__ == "__main__":
+    d = calcular()
+    SAIDA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in d.items() if k != "tags_minoritarios"}, ensure_ascii=False, indent=1))
