@@ -10,13 +10,13 @@
 
 **Dois pontos de gravidade alta.**
 1. **AAERs (EUA-01):** a descrição dos AAERs só contava o alerta do v2 e o da regra boba nas empresa-anos avaliadas pelo v1, uma restrição que a seção 8 não tem. Roberto decidiu pela leitura ao pé da letra; a contagem corrigida, feita à parte, saiu igual à registrada (o desvio não mudou nenhum número). Está documentado em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md).
-2. **Juros pagos (EUA-02):** o v1 do Brasil tira os juros pagos do caixa operacional (pré-registro do estudo 1, seção 4.1); o mapa americano usa o caixa como apresentado, e o texto dos EUA não fala do assunto. Isso mexe no TATA, no M-score e no lucro que não vira caixa. **Aguarda decisão de Roberto.** Nada foi recalculado.
+2. **Juros pagos (EUA-02):** o v1 do Brasil tira os juros pagos do caixa operacional (pré-registro do estudo 1, seção 4.1); o mapa americano usa o caixa como apresentado, e o texto dos EUA cita os juros pagos uma vez, na seção 3.1.3, só para tirá-los das candidatas da despesa financeira (correção de 29/11/2026: a primeira versão deste relatório dizia que o texto não falava do assunto). Isso mexe no TATA, no M-score e no lucro que não vira caixa. **Decisão de Roberto (29/11/2026):** o mapa da seção 3.1 é a regra americana; DOCUMENTATION GAP, ALTA para a interpretação, sem mudar o resultado. Nada foi recalculado.
 
 **O que o resultado do v1 nos EUA quer dizer (EUA-03).** O M-score só é calculável em 16,7% das não financeiras americanas (77,7% no Brasil), porque faltam a dívida de longo prazo e a SG&A, e o texto manda tratar conta ausente como "não calculável". Por isso o v1 americano é quase todo salto do DPO e juro implícito: de 4.798 empresa-anos em alerta, 2.867 só pelo DPO, 1.268 só pelo juro, 429 só pelo M-score e 234 por mais de um. Isso explica a taxa de alerta de 11,7% a 16,0% (a prevista era de 25% a 45%), sem nenhum erro de implementação, e muda o que a DR do v1 americano significa: ela mede sobretudo o DPO e o juro implícito.
 
-**Outros pontos.** Uma leitura em aberto sobre as métricas de ranking "cada exercício separado" (EUA-04); a cópia do `submissions.zip` do dia do cálculo, que só existe neste ambiente efêmero (EUA-05); e restrições de implementação que estão só no código ou implícitas (EUA-06), além de pontos menores de documentação e de engenharia.
+**Outros pontos.** Uma leitura sobre as métricas de ranking "cada exercício separado" (EUA-04, depois sem desvio); a cópia do `submissions.zip` do dia do cálculo, que só existia neste ambiente efêmero (EUA-05, depois resolvida); e restrições de implementação que estão só no código ou implícitas (EUA-06), além de pontos menores de documentação e de engenharia.
 
-**O que fica de pé.** O resultado registrado não muda. Até a decisão sobre os juros pagos, ele fica com a ressalva da seção 4 deste relatório.
+**O que fica de pé.** O resultado registrado não muda. Depois da revisão de Roberto (seção 10), ele fica com três ressalvas documentadas, sem nenhum número mudado: o desvio dos AAERs sem efeito numérico (EUA-01), o caixa operacional como apresentado (EUA-02) e a reserva do passivo total sem os minoritários de patrimônio, com efeito desconhecido na regra boba (EUA-06e).
 
 ## Mapa de cobertura (passada 1)
 
@@ -99,7 +99,7 @@ Dos 4.798 alertas do v1 entre as 34.984 avaliadas (13,7%): 2.867 só pelo DPO, 1
 ## 4. Integridade temporal (EUA)
 
 - **Confirmado:** a versão usada é a última entregue até o corte; t-1 vem do mesmo 10-K; a SIC é a da entrega; o desfecho é um episódio que se abre depois do corte; a taxa média usa os dias do exercício; os AAERs são só descrição. Nenhum dado posterior ao corte entra nos sinais.
-- **Ressalva:** até a decisão sobre os juros pagos (EUA-02), o TATA e o M-score americanos seguem o mapa da seção 3.1, e não a regra 4.1 do v1. Isso não é vazamento temporal, é uma questão de especificação.
+- **Ressalva:** o TATA e o M-score americanos seguem o mapa da seção 3.1, e não a regra 4.1 do v1 (EUA-02; Roberto decidiu que o mapa é a regra americana). Isso não é vazamento temporal, é uma questão de especificação.
 
 ## 5. Desenho experimental (EUA)
 
@@ -109,7 +109,7 @@ Dos 4.798 alertas do v1 entre as 34.984 avaliadas (13,7%): 2.867 só pelo DPO, 1
 ## 6. Reprodutibilidade (EUA)
 
 - **Confirmado:** os oito registros de SHA-256 batem com os arquivos atuais (as duas diferenças aparentes do leitor seguem as regras escritas desses registros: a linha do interruptor em `secao.py` e a conferência do `ipe.py` só até a medida). O carimbo do registro dos EUA tem três atestações do Bitcoin (blocos 977348, 977351 e 977367), conferidas com a raiz de Merkle dos blocos num explorador público. O SHA-256 do JSON do resultado bate com o carimbo do resultado, que ainda espera as confirmações para o `ots upgrade`. Os relatórios em PT e EN batem com o JSON (teste e conferência à mão). O código recusa uma segunda execução.
-- **Fragilidade:** a cópia do `submissions.zip` de 29/11/2026, sem a qual o desfecho não pode ser recalculado, e a tabela por empresa-ano só existem neste ambiente efêmero (EUA-05).
+- **Fragilidade, resolvida:** a cópia do `submissions.zip` de 29/11/2026, sem a qual o desfecho não pode ser recalculado, e a tabela por empresa-ano só existiam neste ambiente efêmero (EUA-05). Agora estão num repositório privado do projeto, conferidas pelos SHA-256 registrados numa cópia nova.
 - **Os números da revisão de 28/11 (EUA):** 68 de 68 trimestres, 5,5 GB dos Financial Statement Data Sets (5.498.729.366 bytes), 1,6 GB do `submissions.zip` da Fase 0 (1.577.451.757 bytes) e 3.308 companhias distintas com 8-K 4.02 de 2009 a 30/04/2026 batem com `docs/eua_fase0_numeros.json` e `docs/eua-fase-0.md`. Os números brasileiros da revisão ficam para a passada 2.
 
 ## 7. Execução da suíte e CI
@@ -122,9 +122,29 @@ Ver a seção 14 (passada 2).
 
 ## 9. Pendências da passada 1
 
-- A decisão de Roberto sobre os juros pagos (EUA-02).
-- A leitura de "cada exercício separado" nas descritivas (EUA-04).
-- O `ots upgrade` do carimbo do resultado, quando o Bitcoin confirmar.
+- A decisão de Roberto sobre os juros pagos (EUA-02): feita (seção 10).
+- A leitura de "cada exercício separado" nas descritivas (EUA-04): feita (seção 10).
+- O `ots upgrade` do carimbo do resultado: feito em `a06b1f6`, com três atestações do Bitcoin (blocos 978082, 978083 e 978094) conferidas com a raiz de Merkle dos blocos.
+
+## 10. A revisão de Roberto da passada 1 (29/11/2026, portão 2a)
+
+O critério: vale o texto registrado; dentro dele, a regra específica prevalece sobre a geral; uma correção depois do resultado só entra quando o texto já fixa a regra, sem decisão nova.
+
+| Achado | Decisão | Classificação final | Onde ficou |
+| --- | --- | --- | --- |
+| EUA-01 | leitura ao pé da letra da seção 8; contagem corrigida | CONFIRMED METHODOLOGICAL DEVIATION + DOCUMENTATION GAP, ALTA; sem efeito numérico | depois do resultado, seção 1 |
+| EUA-02 | o mapa da seção 3.1 é a regra americana (opção 1) | DOCUMENTATION GAP, ALTA para a interpretação | depois do resultado, seção 3; autoanálise |
+| EUA-03 | registrar a cobertura e a composição, só contagens | EMPIRICAL LIMITATION + DOCUMENTATION GAP, MÉDIA | depois do resultado, seção 4 ("depois do resultado, não pré-registrado") |
+| EUA-04 | sem desvio (estudo 2, seção 7.2) | NO ISSUE IDENTIFIED | depois do resultado, seção 5 |
+| EUA-05 | guardar os dois arquivos | resolvido | repositório privado `chiocca-dados-privados`; depois do resultado, seção 2 |
+| EUA-06 (a a d, f, g) | registrar numa seção própria e datada, com contagens sem desfecho | DOCUMENTATION GAP, BAIXA | depois do resultado, seção 6 |
+| EUA-06e | desvio documentado, sem recálculo; a divisão por tag achou 39 das 132 com minoritário dentro do patrimônio líquido | CONFIRMED METHODOLOGICAL DEVIATION + DOCUMENTATION GAP, ALTA | depois do resultado, seção 6 (e); laboratório como candidato exploratório |
+| EUA-07 e EUA-08 | só registro | ENGINEERING WEAKNESS e DOCUMENTATION GAP, BAIXA | registro de achados |
+| EUA-09 | registro e nota | DOCUMENTATION GAP, BAIXA | depois do resultado, seção 7 |
+| EUA-10 | aprovado em princípio, depois da entrega da passada 2 | ENGINEERING WEAKNESS, BAIXA | a fazer, em commits próprios |
+| EUA-18 | registrar | DOCUMENTATION GAP, BAIXA | registro de achados |
+
+A varredura das regras importadas do estudo 1 está no anexo B do registro: nenhuma regra não aplicada e não escrita muda um número registrado (a conta repetida da emenda 8 não ocorre; as marcas não entram em cálculo).
 
 ---
 
