@@ -81,3 +81,48 @@ Ver [correções propostas](correcoes-propostas.md).
 | 5. Leitura errada dos arquivos da SEC | colunas conferidas antes de ler; contagem de linhas em dois modos; cobertura de cada conta coerente com a escrita no pré-registro |
 
 Também descartado: um efeito da restrição dos AAERs (a contagem corrigida saiu igual).
+
+---
+
+# Passada 2: v1, v2, leitor, pipeline e decisões históricas
+
+## Respostas, uma a uma (Brasil e decisões históricas)
+
+- **Premissas sem evidência suficiente:** que um aviso e um teste bastam para impedir a repetição do desvio do `montar_base` (BR-01); que o rótulo "Fraude admitida" dos casos públicos cabia na regra (BR-02).
+- **Decisões com entendimento incompleto:** a montagem com os anos padrão em 23/11 (registrada).
+- **Texto ou artigo interpretado errado:** nenhum nas fórmulas conferidas; o subagente, só com o texto, chegou aos mesmos números.
+- **Aproximação apresentada como exata:** não encontrada.
+- **Mudança de fórmula, corte ou transformação sem autorização:** não encontrada no v1 nem no v2.
+- **Mudanças sem documentar:** a atualização do manifesto revertida está só nas mensagens dos commits; a confirmação da seção 12 do v2 não está registrada (BR-05).
+- **Complexidade desnecessária:** a plataforma v2 tem muitos módulos de texto e de geração de documentos; não afetam os estudos.
+- **Casos de borda sem teste:** grupo com uma empresa-ano no Benford (tratado no código, não no texto); leitura de DFP acima de 2023 pelos leitores do estudo 1 fora dos scripts dos estudos (sem teste).
+- **Código certo confundido com validade científica:** o v2 dentro da amostra (3 de 13) é descrição, e os documentos dizem isso.
+- **Linhas de base:** a regra boba é a registrada.
+- **Afirmação sem sustentação:** não encontrada nos documentos lidos.
+- **Sem rótulo como negativo:** por desenho registrado, no estudo 1 e no 2.
+- **Desenvolvimento e validação contaminados:** não encontrado; o desvio do `montar_base` ocorreu depois do lacre das duas listas.
+- **Integridade temporal:** BR-01 (histórico, documentado).
+- **Artefatos congelados:** os registros batem.
+- **Instruções de Roberto não seguidas:** a montagem com os anos padrão (registrada); o rótulo de BR-02 contra a regra escrita no contrato.
+- **v2 descrito errado:** não nos documentos lidos.
+- **Otimização retrospectiva:** nenhuma recomendação desta auditoria muda sinal ou corte.
+
+## Partes A a G (passada 2)
+
+- **A. Decisões revistas:** ver a tabela das decisões históricas no [registro de achados](registro-de-achados.md).
+- **B. Desvios possíveis:** BR-02.
+- **C. Falhas possíveis:** uma nova chamada do `montar_base` sem anos (BR-01); dados do estudo 1 perdidos sem reprodução (BR-03).
+- **D. Verificados × hipóteses:** verificados: BR-01, BR-02, BR-03, BR-04, BR-07 a BR-11; hipótese: nenhuma de efeito numérico.
+- **E. Incertezas:** a separação entre extração, evidência e interpretação no leitor não foi conferida linha a linha; a resolveria uma leitura do leitor com os casos guardados.
+- **F. Impacto:** nenhum resultado registrado do Brasil muda; a reprodutibilidade do estudo 1 depende dos dados fora do Git.
+- **G. Correções:** ver as [correções propostas](correcoes-propostas.md).
+
+## Pré-mortem: se a avaliação de 2027 der errado por código ou dados
+
+| Causa provável | O que a auditoria fez |
+| --- | --- |
+| 1. Leitura de 2024 em diante fora do script do estudo | mapeou quem lê os DFP; achou só o desvio já registrado do `montar_base` (BR-01) |
+| 2. Versão da época errada | conferiu `como_era` (último `DT_RECEB` até o corte; data mais tardia na versão repetida) |
+| 3. Fórmula do v2 diferente do texto | conferência independente do Benford e do DEPI pela DVA |
+| 4. Lista lacrada diferente da recalculada em 2027 | conferiu os registros de SHA-256 e os carimbos; a lista não foi aberta |
+| 5. Dados perdidos antes de 2027 | apontou BR-03 e EUA-05 |
