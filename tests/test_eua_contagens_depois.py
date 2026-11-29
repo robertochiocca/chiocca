@@ -37,6 +37,7 @@ def test_regra_do_passivo_minoritarios_e_repetidas() -> None:
                                          "c": "diferenca_com_minoritarios", "d": "nao_calculavel"}  # fmt: skip
     assert r.minoritarios_em_t.to_dict() == {"a": False, "b": True, "c": False, "d": False}
     assert r.tags_repetidas.to_dict() == {"a": "", "b": "", "c": "Assets", "d": ""}
+    assert r.tags_minoritarios_em_t.to_dict() == {"a": "", "b": "MinorityInterest", "c": "", "d": ""}
     t = pd.DataFrame({"versao": ["a", "b", "c", "d"], "exercicio": ["2022"] * 4, "amostra": ["nao_financeira"] * 4})
     s = c.resumo_passivo_e_repetidas(r.reset_index(), t)
     assert s["reserva_sem_minoritarios"] == 1 and s["reserva_sem_minoritarios_com_minoritarios_em_outra_tag"] == 1
@@ -57,6 +58,26 @@ def test_transicao_sic_e_8k_de_varias_companhias() -> None:
               {"cik": 3, "adsh": "a2", "form": "8-K/A", "itens": "4.02,9.01"}, {"cik": 4, "adsh": "a3", "form": "8-K", "itens": "5.02"}]  # fmt: skip
     assert c.oito_k_de_varias_companhias(linhas) == {"entregas_com_o_item": 2, "entregas_de_mais_de_um_cik": 1,
                                                     "linhas_companhia_entrega_nessas": 2}  # fmt: skip
+
+
+def test_divisao_dos_minoritarios_por_tag() -> None:
+    assert set(c.MINORITARIOS_NO_PATRIMONIO) | set(c.MINORITARIOS_TEMPORARIOS) == set(c.TAGS_MINORITARIOS)
+    assert not set(c.MINORITARIOS_NO_PATRIMONIO) & set(c.MINORITARIOS_TEMPORARIOS)
+    assert all(t.startswith("Redeemable") for t in c.MINORITARIOS_TEMPORARIOS)
+    r = pd.DataFrame({"versao": ["a", "b", "c", "d", "e"],
+                      "regra_passivo": ["diferenca_sem_minoritarios"] * 3 + ["Liabilities", "diferenca_sem_minoritarios"],
+                      "minoritarios_em_t": [True, True, True, True, False],
+                      "tags_minoritarios_em_t": ["MinorityInterest", "RedeemableNoncontrollingInterestEquityCarryingAmount",
+                                                 "MinorityInterest;RedeemableNoncontrollingInterestEquityCarryingAmount",
+                                                 "MinorityInterest", ""]})  # fmt: skip
+    t = pd.DataFrame({"versao": list("abcde"), "exercicio": ["2015"] * 5, "amostra": ["nao_financeira"] * 5})
+    d = c.divisao_minoritarios(r, t)
+    assert d["reserva_com_minoritarios_em_outra_tag"] == 3
+    assert d["com_minoritario_no_patrimonio_liquido"] == 2 and d["so_patrimonio_temporario"] == 1
+    assert (
+        d["por_tag"]["MinorityInterest"] == 2
+        and d["por_tag"]["RedeemableNoncontrollingInterestEquityCarryingAmount"] == 2
+    )
 
 
 def test_composicao_do_v1_e_brasil() -> None:

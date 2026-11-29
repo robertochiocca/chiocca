@@ -8,13 +8,20 @@ dos arquivos registrados; não muda o código congelado, o resultado nem os rela
 
 As tags de minoritários do item (e) foram escritas aqui antes de qualquer contagem (`TAGS_MINORITARIOS`).
 
-Uso: python -m chiocca.eua.contagens_depois   (grava docs/eua_depois_do_resultado_contagens.json)
+Divisão das empresa-anos da reserva com minoritários em outra tag (decisão de Roberto de 29/11/2026, depois das
+contagens): só com as tags de `TAGS_MINORITARIOS`, sem acrescentar nenhuma, separadas pela definição da taxonomia us-gaap
+em minoritário dentro do patrimônio líquido (`MINORITARIOS_NO_PATRIMONIO`) e patrimônio temporário (`MINORITARIOS_
+TEMPORARIOS`, as "redeemable"), classificação escrita antes de rodar a divisão. Sem alerta e sem desfecho.
+
+Uso: python -m chiocca.eua.contagens_depois                 (grava docs/eua_depois_do_resultado_contagens.json)
+     python -m chiocca.eua.contagens_depois --minoritarios  (grava docs/eua_depois_do_resultado_minoritarios.json)
 """
 
 from __future__ import annotations
 
 import io
 import json
+import sys
 import zipfile
 from collections import defaultdict
 from collections.abc import Iterable
@@ -39,6 +46,21 @@ TAGS_MINORITARIOS = (
     "MinorityInterestInPreferredUnitHolders",
     "MinorityInterestInJointVentures",
 )
+# Pela definição da taxonomia us-gaap: as cinco primeiras são a parte dos minoritários no patrimônio líquido; as
+# "redeemable" são patrimônio temporário, fora do patrimônio líquido (escrito antes de rodar a divisão).
+MINORITARIOS_NO_PATRIMONIO = (
+    "MinorityInterest",
+    "MinorityInterestInLimitedPartnerships",
+    "MinorityInterestInOperatingPartnerships",
+    "MinorityInterestInPreferredUnitHolders",
+    "MinorityInterestInJointVentures",
+)
+MINORITARIOS_TEMPORARIOS = (
+    "RedeemableNoncontrollingInterestEquityCarryingAmount",
+    "RedeemableNoncontrollingInterestEquityCommonCarryingAmount",
+    "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount",
+)
+SAIDA_MINORITARIOS = RAIZ / "docs" / "eua_depois_do_resultado_minoritarios.json"
 TAGS_PASSIVO = (mapa.PASSIVO, mapa.PASSIVO_E_PL, *mapa.EQUITY_COM_MINORITARIOS)
 COLUNAS_TABELA = ["cd_cvm", "periodo", "exercicio", "amostra", "versao", "sic", "data_anterior"]
 COLUNAS_V1 = ["amostra", "exercicio", "mscore", "LVGI_motivo", "SGAI_motivo", "alerta_mscore", "alerta_dpo", "alerta_juro",
@@ -143,6 +165,7 @@ def passivo_e_repetidas(num: pd.DataFrame, versoes: pd.DataFrame) -> pd.DataFram
         else:
             regra = "nao_calculavel"
         linhas.append({"versao": a, "regra_passivo": regra, "minoritarios_em_t": bool(minor.get(a)),
+                       "tags_minoritarios_em_t": ";".join(sorted(minor.get(a, set()))),
                        "tags_repetidas": ";".join(sorted(repetidas.get(a, set())))})  # fmt: skip
     return pd.DataFrame(linhas)
 
@@ -163,14 +186,34 @@ def resumo_passivo_e_repetidas(r: pd.DataFrame, t: pd.DataFrame) -> dict[str, An
     }
 
 
+def _da_reserva_com_minoritarios(r: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
+    x = r.merge(t[["versao", "exercicio", "amostra"]], on="versao", how="left")
+    nf = x[
+        (x.amostra == estudo.AMOSTRA_NF)
+        & x.exercicio.astype(int).between(estudo.EXERCICIOS.start, estudo.EXERCICIOS.stop - 1)
+    ]
+    return nf[(nf.regra_passivo == "diferenca_sem_minoritarios") & nf.minoritarios_em_t]
+
+
+def divisao_minoritarios(r: pd.DataFrame, t: pd.DataFrame) -> dict[str, Any]:
+    """Das não financeiras pela reserva com minoritários em outra tag: quantas têm minoritário dentro do patrimônio
+    líquido, quantas só patrimônio temporário, e quantas têm cada tag (uma empresa-ano pode ter mais de uma)."""
+    sem = _da_reserva_com_minoritarios(r, t)
+    tags = [set(x.split(";")) for x in sem.tags_minoritarios_em_t]
+    if any(not ts or not ts <= set(TAGS_MINORITARIOS) for ts in tags):
+        raise ValueError("tag fora de TAGS_MINORITARIOS")
+    no_pl = sum(bool(ts & set(MINORITARIOS_NO_PATRIMONIO)) for ts in tags)
+    return {"reserva_com_minoritarios_em_outra_tag": len(sem), "com_minoritario_no_patrimonio_liquido": no_pl,
+            "so_patrimonio_temporario": len(sem) - no_pl,
+            "por_tag": {tag: sum(tag in ts for ts in tags) for tag in TAGS_MINORITARIOS}}  # fmt: skip
+
+
 def _sub(z: zipfile.ZipFile) -> pd.DataFrame:
     s = pd.read_csv(io.BytesIO(z.read("sub.txt")), sep="\t", dtype=str, keep_default_na=False)
     return s[["adsh", "cik", "form", "period"]]
 
 
-def calcular() -> dict[str, Any]:
-    t = ler_tabela()
-    v1 = pd.read_csv(estudo.TABELA, usecols=COLUNAS_V1, low_memory=False)
+def _por_versao(t: pd.DataFrame) -> tuple[pd.DataFrame, list[pd.DataFrame]]:
     versoes = t[(t.versao != "")][["versao", "periodo", "data_anterior"]]
     subs, partes = [], []
     for trimestre in fsds.TRIMESTRES:
@@ -187,7 +230,13 @@ def calcular() -> dict[str, Any]:
                 blocos.append(b)
             num = pd.concat(blocos, ignore_index=True)
             partes.append(passivo_e_repetidas(num, versoes[versoes.versao.isin(alvo)]))
-    r = pd.concat(partes, ignore_index=True)
+    return pd.concat(partes, ignore_index=True), subs
+
+
+def calcular() -> dict[str, Any]:
+    t = ler_tabela()
+    v1 = pd.read_csv(estudo.TABELA, usecols=COLUNAS_V1, low_memory=False)
+    r, subs = _por_versao(t)
     return {
         "o_que_e": "contagens da auditoria do estudo dos EUA depois do resultado, sem o desfecho (EUA-03, EUA-06 e a "
         "regra da conta repetida da emenda 8 do estudo 1)",
@@ -204,7 +253,28 @@ def calcular() -> dict[str, Any]:
     }  # fmt: skip
 
 
+def calcular_minoritarios() -> dict[str, Any]:
+    """A divisão por tag, conferida com as contagens já gravadas (a mesma reserva e o mesmo teto)."""
+    t = ler_tabela()
+    r, _ = _por_versao(t)
+    d = divisao_minoritarios(r, t)
+    gravado = json.loads(SAIDA.read_text(encoding="utf-8"))["e_passivo_e_repetidas"]
+    if d["reserva_com_minoritarios_em_outra_tag"] != gravado["reserva_sem_minoritarios_com_minoritarios_em_outra_tag"]:
+        raise SystemExit("a divisão não fecha com o teto gravado nas contagens")
+    return {"o_que_e": "divisão por tag das empresa-anos da reserva do passivo total com minoritários em outra tag "
+            "(EUA-06e), sem alerta e sem desfecho; só as tags escritas antes da primeira contagem",
+            **d, "tags_no_patrimonio_liquido": list(MINORITARIOS_NO_PATRIMONIO),
+            "tags_patrimonio_temporario": list(MINORITARIOS_TEMPORARIOS),
+            "execucao": {"inicio_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                         "tabela_sha256": sec.sha256(estudo.TABELA)}}  # fmt: skip
+
+
 if __name__ == "__main__":
-    d = calcular()
-    SAIDA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: v for k, v in d.items() if k != "tags_minoritarios"}, ensure_ascii=False, indent=1))
+    if sys.argv[1:] == ["--minoritarios"]:
+        m = calcular_minoritarios()
+        SAIDA_MINORITARIOS.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps(m, ensure_ascii=False, indent=1))
+    else:
+        d = calcular()
+        SAIDA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(json.dumps({k: v for k, v in d.items() if k != "tags_minoritarios"}, ensure_ascii=False, indent=1))
