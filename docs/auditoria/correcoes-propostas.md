@@ -18,3 +18,17 @@
 - Nenhuma correção mexe no `docs/eua_resultado.json`, nos relatórios do resultado ou no carimbo.
 - O `ots upgrade` do carimbo do resultado é a única escrita em `docs/carimbos/`, num commit próprio, quando o Bitcoin confirmar.
 - A passada 2 acrescenta as correções do v1, do v2, do leitor, do pipeline brasileiro, dos testes e da produção.
+
+---
+
+## Passada 2: o resto
+
+| Prioridade | Achado | Correção proposta | Exige |
+| --- | --- | --- | --- |
+| 1 | BR-01 · padrão do `montar_base` (MÉDIA) | um ponto de entrada fora do registro que só monta de 2010 a 2023, e o aviso no topo do como-reproduzir; o arquivo congelado não muda | nada (engenharia fora do código congelado) |
+| 2 | BR-02 · "Fraude admitida" (MÉDIA) | Roberto decide: exceção escrita no contrato para o critério dos casos públicos, ou um rótulo neutro na demonstração | decisão de Roberto; mudança de produto, fora dos estudos |
+| 3 | BR-03 · reprodução do estudo 1 (MÉDIA) | um job manual que monta a base de 2010 a 2023 e roda os testes que pulam | nada (engenharia) |
+| 4 | BR-04 · regras só no catálogo (BAIXA) | citar o catálogo e os exemplos à mão nos próximos pré-registros | nada |
+| 5 | BR-05 · confirmação da seção 12 (BAIXA) | uma linha no plano do v2 com a data da confirmação | nada |
+| 6 | BR-06 · produção (BAIXA) | só quando o deploy for decidido | nada |
+| 7 | Testes (seção 4.7 do registro) | os testes propostos na tabela do registro de achados | nada (testes novos, depois do portão 2b) |
