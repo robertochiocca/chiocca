@@ -48,6 +48,27 @@ def test_o_codigo_congelado_tambem_recusa_pelo_json() -> None:
         estudo.main(["--calculo-unico"])
 
 
+def test_registro_de_protecao() -> None:
+    """Falha, nunca pula: o registro existe, lista os arquivos pedidos e cada um tem o SHA-256 registrado."""
+    assert protecao.REGISTRO.exists(), "o registro de proteção dos EUA tem de estar no repositório"
+    d = json.loads(protecao.REGISTRO.read_text(encoding="utf-8"))
+    assert tuple(d["arquivos"]) == protecao.ARQUIVOS
+    assert protecao.problemas_do_registro() == []
+    with pytest.raises(SystemExit, match="já existe"):
+        protecao.registrar()
+
+
+def test_registro_acusa_mudanca(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "a.py").write_text("x = 1\n", encoding="utf-8")
+    sha = hashlib.sha256(b"x = 1\n").hexdigest()
+    registro = tmp_path / "docs" / "eua_protecao_registro.json"
+    registro.write_text(json.dumps({"arquivos": {"a.py": sha, "b.json": sha}}), encoding="utf-8")
+    assert protecao.problemas_do_registro(tmp_path) == ["b.json está no registro de proteção e não existe"]
+    (tmp_path / "a.py").write_text("x = 2\n", encoding="utf-8")
+    assert "a.py mudou depois do registro de proteção" in protecao.problemas_do_registro(tmp_path)
+
+
 def test_fora_dos_registros() -> None:
     registro = json.loads((RAIZ / "docs" / "eua_codigo_congelado.json").read_text(encoding="utf-8"))
     assert "chiocca/eua/protecao.py" not in registro["codigo"]
