@@ -1,0 +1,5 @@
+# Estudo dos EUA: resultado do cálculo único carimbado com o OpenTimestamps em 29/11/2026
+# Commit do resultado (git rev-parse):
+9be6a9777f6994826f4aaeb38ae1c55e9d0733e8  resultado do cálculo único do estudo dos EUA
+# SHA-256 do JSON do resultado, como está no commit do resultado (git show <commit>:<arquivo> | sha256sum):
+a57182a515438c4c0c8a850e47b0fcb2b06950ba485d198ece372e96a7ec26de  docs/eua_resultado.json

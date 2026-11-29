@@ -139,3 +139,25 @@ def test_resultado_so_com_agregados_e_a_execucao_registrada() -> None:
                 assert manifesto[arquivo]["baixado_em_utc"][:10] == e["inicio_utc"][:10], arquivo
     assert e["arquivos"]["data/eua_dff.csv"] == sec.sha256(RAIZ / "data" / "eua_dff.csv")
     assert len([a for a in e["arquivos"] if a.startswith("fsds/")]) == 68 and "edgar/submissions.zip" in e["arquivos"]
+
+
+CARIMBO = RAIZ / "docs" / "carimbos" / "eua-resultado.txt"
+COMMIT_DO_RESULTADO = "9be6a9777f6994826f4aaeb38ae1c55e9d0733e8"
+
+
+@pytest.mark.skipif(not CARIMBO.exists(), reason="antes do carimbo do resultado")
+def test_carimbo_do_resultado() -> None:
+    """O SHA-256 do JSON do resultado, como está no commit do resultado, carimbado com o OpenTimestamps."""
+    import hashlib
+
+    from tests.test_eua_fase0 import CABECALHO_OTS
+
+    linhas = [x.split("  ", 1) for x in CARIMBO.read_text(encoding="utf-8").splitlines() if not x.startswith("#")]
+    assert linhas[0][0] == COMMIT_DO_RESULTADO  # o commit que introduz o JSON; a execução rodou no commit anterior
+    assert RESULTADO is not None and RESULTADO["execucao"]["commit"] != COMMIT_DO_RESULTADO
+    assert {c: h for h, c in linhas[1:]} == {
+        "docs/eua_resultado.json": hashlib.sha256(relatorio.RESULTADO.read_bytes()).hexdigest()
+    }
+    ots = CARIMBO.with_name(CARIMBO.name + ".ots").read_bytes()
+    assert ots.startswith(CABECALHO_OTS) and ots[len(CABECALHO_OTS)] == 1 and ots[len(CABECALHO_OTS) + 1] == 0x08
+    assert ots[len(CABECALHO_OTS) + 2 : len(CABECALHO_OTS) + 34] == hashlib.sha256(CARIMBO.read_bytes()).digest()
