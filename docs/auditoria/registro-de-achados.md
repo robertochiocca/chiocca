@@ -153,3 +153,89 @@ Fonte: P = escrito no pré-registro dos EUA (ou importado por ele); N = escrito 
 | `mapa.contas` | caixa operacional como apresentado (sem tirar juros pagos) | P (seção 3.1) contra estudo 1, 4.1 (EUA-02) |
 | `mapa.numeros_do_benford` | BS, IS e CF; fora de parênteses; unidades USD; data de referência; diferente de zero; cada número uma vez | P (seção 3.1); N (iv) |
 | `relatorio.previsoes` | arredondamento à precisão escrita; denominadores; todas as partes | — no pré-registro; escrito antes do cálculo (EUA-06g) |
+
+---
+
+# Passada 2: o resto (BR-nn)
+
+Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil.
+
+## Gravidade MÉDIA
+
+### BR-01 · O padrão do `montar_base` ainda lê os exercícios de 2024 e 2025
+
+- **Classificação:** CONFIRMED TEMPORAL INTEGRITY PROBLEM (histórico, documentado; risco residual).
+- **Onde:** `chiocca/montar_base.py`, linha 25: `ANOS_PADRAO = (2010, 2025)` (arquivo congelado).
+- **Descrição e evidência:** em 23/11/2026, a montagem rodou com o padrão e processou 2024 e 2025; o registro de desvios de `docs/plano-v2.md` descreve o caso (só contagens no terminal, arquivos apagados, montagem refeita de 2010 a 2023; as duas listas já estavam lacradas e carimbadas). O aviso em `docs/como-reproduzir.md` e o teste `tests/test_montar_base_anos.py` existem, mas nada impede uma chamada manual sem anos.
+- **Impacto:** nenhum resultado registrado foi afetado (as listas foram lacradas antes); uma repetição leria de novo dados de 2024 e 2025 fora do script do estudo.
+- **Como verificar:** `grep -n ANOS_PADRAO chiocca/montar_base.py`.
+- **Correção proposta:** não mexer no arquivo congelado; um ponto de entrada fora do registro que chame a montagem só com 2010 a 2023, e o aviso no topo do como-reproduzir (decisão de Roberto).
+- **Estudos congelados afetados:** nenhum, pelo registro do desvio.
+
+### BR-02 · "Fraude admitida" no contrato e na demonstração
+
+- **Classificação:** POTENTIAL ISSUE — REQUIRES INVESTIGATION.
+- **Onde:** `chiocca/v2/modelos.py`, linha 529, e `chiocca/v2/demonstracao.py`, linha 24 (`tipo_evento` com o valor `fraude_confirmada`); `web/lib/textos.ts`, linhas 683 e 684 ("Fraude admitida", "Admitted fraud"); `web/public/demo/indice.json`.
+- **Descrição e evidência:** `docs/contratos.md`, linha 11, diz que "nenhum campo, rótulo ou texto diz 'fraude'", e a regra de sempre é nunca chamar nada de fraude; a demonstração mostra o tipo de caso público "Fraude admitida". O rótulo descreve um critério do gabarito (a companhia admitiu publicamente), não um alerta do motor.
+- **Impacto:** nenhum resultado; comunicação do produto publicado.
+- **Correção proposta:** Roberto decide se o rótulo dos casos públicos fica, com uma exceção escrita no contrato, ou se muda para um texto neutro (por exemplo, "Reconhecimento público da companhia").
+- **Estudos congelados afetados:** nenhum.
+
+### BR-03 · Estudo 1 sem reprodução ao vivo neste ambiente
+
+- **Classificação:** ENGINEERING WEAKNESS.
+- **Onde:** `resultados/sinais_empresa_ano.csv` e `data/armazem/` ausentes; sete testes pulam por falta de dados (`tests/test_v2_motor_v2.py:256`, `test_v2_estudo2_script.py:463`, `test_v2_armazem.py:194`, `test_v2_investigacao.py:95` e `230`, `test_v2_demonstracao_estatica.py:123`, `test_v2_leitor_f1_2.py:309`).
+- **Descrição:** o invariante (9.474 empresa-anos iguais, `docs/motor_v2_invariante.json`, commit `e6d308b`) e a descrição do v2 dentro da amostra só são conferidos pelos JSON gravados; refazer exige montar a base e o armazém de 2010 a 2023.
+- **Impacto:** a reprodução depende de quem tem os dados; o CI nunca roda esses testes.
+- **Correção proposta:** um job manual, fora do CI, que monta a base de 2010 a 2023 e roda os testes que pulam, com o relatório job por job.
+
+## Gravidade BAIXA
+
+### BR-04 · Regras de cálculo só no catálogo ou no docstring
+
+- **Classificação:** DOCUMENTATION GAP.
+- **Itens (achados pela conferência independente):** a fórmula dos oito componentes do M-score (o pré-registro remete ao catálogo); o lucro que não vira caixa sobre o ativo médio (o estudo 1 cita o sinal sem fórmula); o grupo com uma empresa-ano só no Benford (faixa 0, sem padronização); "contém deprecia" sem diferenciar maiúsculas e acentos; a escala da DVA convertida para reais.
+- **Impacto:** nenhum: o código bate com o catálogo e com os exemplos à mão, que fixavam essas regras antes do código.
+- **Correção proposta:** citar o catálogo e os exemplos à mão como parte das regras nos próximos pré-registros.
+
+### BR-05 · Confirmação da frase da seção 12 do pré-registro do v2
+
+- **Classificação:** DOCUMENTATION GAP.
+- **Onde:** `docs/pre-registro-motor-v2.md`, seção 12 ("Roberto leu o texto inteiro…"), escrita no commit de registro `313c52d`.
+- **Descrição:** a frase foi escrita no registro; a confirmação de Roberto, que veio depois, não aparece no repositório.
+- **Correção proposta:** uma linha no plano do v2 com a data da confirmação (o texto registrado não muda).
+
+### BR-06 · Produção
+
+- **Classificação:** ENGINEERING WEAKNESS.
+- **Descrição:** API só local, sem autenticação nem limite de pedidos; quase nenhum log; sem backup além dos manifestos; deploy da API adiado (decisão registrada).
+- **Correção proposta:** só quando o deploy for decidido.
+
+## Sem achado (passada 2)
+
+- **BR-07 · Leitura de 2024 em diante:** além de BR-01 e do script do estudo 2 (com o bloco do lacre, registrado), os caminhos conferidos respeitam o lacre ou leem só metadados autorizados. NO ISSUE IDENTIFIED.
+- **BR-08 · Conferência independente do Brasil:** v1 (M = -1,7932; DPO; juro; regra boba), Benford (diferença de 2e-13, faixas iguais) e DEPI pela DVA (0,8333; M = -1,9403) iguais aos exemplos à mão que o código reproduz. NO ISSUE IDENTIFIED.
+- **BR-09 · Invariante:** registrado com 9.474 de 9.474 empresa-anos iguais e nenhuma coluna diferente. NO ISSUE IDENTIFIED (conferido pelo registro).
+- **BR-10 · Números da revisão de 28/11 (Brasil):** 49,9%, 10,1%, 7/13, 3/13, 108,3 e 121 batem com os documentos. NO ISSUE IDENTIFIED.
+- **BR-11 · Fórmulas do v1 e do v2:** M-score, DPO, juro, peso, regra boba, DVA, Benford e escore batem com o texto registrado. NO ISSUE IDENTIFIED.
+
+## Testes que verificam a execução, não a correção (seção 4.7)
+
+| Tipo | Exemplos | O que falta | Teste proposto (não escrito) |
+| --- | --- | --- | --- |
+| Igualdade documento × gerador | `test_documento_igual_a_saida_do_script`, `test_documentos_iguais_a_saida_do_gerador` | provam que o texto é a saída do código, não que os números estão certos | conferências à mão de alguns números de cada documento, como as desta auditoria |
+| Registros gravados | `test_invariante_registrado`, testes das descrições do v2 | conferem a coerência do JSON, não recalculam | o job manual de BR-03 |
+| Testes que pulam sem dados | os sete de BR-03; os do resultado dos EUA se o JSON sumir (EUA-10) | silêncio em vez de falha | falhar quando o carimbo ou o registro dizem que o dado devia existir |
+| Lacre | testes do lacre do v2 | não cobrem os leitores do estudo 1 | um teste que troca o leitor de DFP por um que falha em ano acima de 2023 e roda os caminhos do produto |
+| Exemplo à mão escrito pelo mesmo agente | testes de referência e dos EUA | mesma fonte das duas implementações | a conferência independente por subagente, como nesta auditoria |
+
+## Decisões históricas dos agentes (seção 4.8)
+
+| Ponto | Situação | Documentado | Avaliação |
+| --- | --- | --- | --- |
+| Desvio do `montar_base` (23/11) | apagado e refeito; listas já lacradas | registro de desvios do plano do v2, aviso e teste | bem documentado; risco residual (BR-01) |
+| Atualização do manifesto revertida | `6621f4b` (23/11) revertido por `cf3589a` (24/11), a pedido de Roberto | nas mensagens dos dois commits | resolvido; não está no registro de desvios |
+| Republicação da demonstração | `c250005`: a demonstração já publicada, conferida byte a byte | no commit e no relatório da rodada | resolvido |
+| Frase da seção 12 do pré-registro do v2 | escrita no registro (`313c52d`), confirmada depois | não há registro da confirmação | BR-05 |
+| Dois testes dos EUA ajustados no `9be6a97` | o do manifesto e o da recusa | no commit | coerente (EUA-17) |
+| Restrição dos AAERs e juros pagos | escolhas do agente sem registro | só agora, pela auditoria | EUA-01 e EUA-02 |
