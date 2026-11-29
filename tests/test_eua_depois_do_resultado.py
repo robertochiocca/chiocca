@@ -17,6 +17,7 @@ from chiocca.eua import depois_do_resultado as d
 from chiocca.eua import estudo, rotulos
 
 TEM_DADOS = estudo.TABELA.exists() and rotulos.RODA.exists()
+CARIMBO = RAIZ / "docs" / "carimbos" / "eua-resultado.txt"
 
 
 def _sintetico() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -69,7 +70,9 @@ def test_fora_dos_arquivos_registrados() -> None:
     assert "positiva" not in d.COLUNAS  # a coluna do desfecho não é lida
 
 
-@pytest.mark.skipif(not d.SAIDA.exists(), reason="antes da contagem corrigida")
+# Com o carimbo do resultado no repositório, a contagem corrigida já existe: se o JSON sumir, falha em vez de pular
+# (achado EUA-10).
+@pytest.mark.skipif(not d.SAIDA.exists() and not CARIMBO.exists(), reason="antes da contagem corrigida")
 def test_contagem_corrigida_ao_lado_do_registrado() -> None:
     r = json.loads(d.SAIDA.read_text(encoding="utf-8"))
     assert r["registrado"] == d.registrado()
