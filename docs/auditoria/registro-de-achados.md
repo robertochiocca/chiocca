@@ -59,7 +59,7 @@
 - **Onde:** `data/eua/edgar/submissions.zip` (29/11/2026, SHA-256 no manifesto) e `resultados/eua/empresa_anos.csv.gz` (SHA-256 em `docs/eua_depois_do_resultado.json`), ambos fora do Git.
 - **Descrição e evidência:** o `submissions.zip` é um retrato do dia, e a SEC não guarda retratos antigos; os 68 trimestres são estáveis (idênticos aos da Fase 0). O manifesto prova qual arquivo foi usado, mas o arquivo em si e a tabela por empresa-ano só existem neste ambiente, que é reciclado.
 - **Impacto:** sem a cópia, o desfecho e a tabela não podem ser refeitos nem conferidos depois; o resultado continua provado pelos SHA-256 e pelo carimbo.
-- **Situação: resolvido (29/11/2026).** Os dois arquivos estão num repositório privado do projeto (`chiocca-dados-privados`, commit `360bb0a`), fora deste repositório: o `submissions.zip` em Git LFS (1.578.485.771 bytes) e a tabela num commit comum (10.612.646 bytes). Uma cópia nova, baixada do repositório privado, tem os SHA-256 registrados (`ea44648f…` e `01b03656…`). A tabela nunca vai para repositório público, release pública ou documento. Registrado em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 2.
+- **Situação: resolvido (29/11/2026).** A cópia durável é a do repositório privado do projeto (`chiocca-dados-privados`, commit `360bb0a`), fora deste repositório; os originais continuam em `data/eua/` e `resultados/eua/`, para o laboratório, e a cópia de conferência foi apagada depois de os SHA-256 baterem: o `submissions.zip` em Git LFS (1.578.485.771 bytes) e a tabela num commit comum (10.612.646 bytes). Uma cópia nova, baixada do repositório privado, tem os SHA-256 registrados (`ea44648f…` e `01b03656…`). A tabela nunca vai para repositório público, release pública ou documento. Registrado em [`docs/eua-depois-do-resultado.md`](../eua-depois-do-resultado.md), seção 2.
 - **Estudos congelados afetados:** a reprodutibilidade do estudo dos EUA.
 
 ## Gravidade BAIXA
@@ -103,7 +103,7 @@
 - **Classificação:** ENGINEERING WEAKNESS.
 - **Onde:** `tests/test_eua_relatorio.py`, linha 113 (os testes do resultado pulam se o JSON sumir); `chiocca/eua/estudo.py`, `main` (a recusa da segunda execução depende de o arquivo existir); `chiocca/eua/relatorio.py` e `depois_do_resultado.py` fora de qualquer registro de SHA-256.
 - **Impacto:** apagar o JSON faria pular os testes do relatório (o do carimbo falharia) e reabriria o cálculo; mudar o gerador mudaria o texto do relatório, que o teste de igualdade acompanharia.
-- **Correção proposta:** testes que falham, em vez de pular, quando o carimbo do resultado existe; um registro de SHA-256 do gerador e do JSON; a recusa da segunda execução também pelo carimbo.
+- **Situação: feito (29/11/2026, decisão de Roberto no portão 2b), em três commits, sem tocar arquivo registrado.** `45313f9`: os testes do resultado falham, em vez de pular, com o carimbo no lugar. `8d30ebc`: a recusa do segundo cálculo também pelo carimbo, em `chiocca/eua/protecao.py`, fora dos registros (o `main` congelado e o `__init__` do pacote estão no registro e não mudam; a recusa pelo carimbo age pelo teste no CI). `f81c772`: o registro de SHA-256 do gerador do relatório, dos scripts da contagem corrigida e das contagens, dos três JSON depois do resultado e do carimbo como âncora (`docs/eua_protecao_registro.json`).
 
 ### EUA-18 · Marca do ano de adoção da norma de arrendamentos não posta nos EUA
 
