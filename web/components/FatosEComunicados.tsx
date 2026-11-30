@@ -8,7 +8,8 @@
 // mesmo agrupamento do PDF). A tabela só é montada quando a lista é aberta (há companhias com milhares de documentos);
 // o endereço com #fatos-relevantes ou #comunicados-ao-mercado abre a lista. Nenhuma palavra do assunto é destacada,
 // contada ou usada para alerta, nota ou ordenação. Assunto com possível nome de pessoa vem omitido da API, e o vazio
-// nos dados abertos vem com aviso.
+// nos dados abertos vem com aviso. O assunto é citação do documento entregue à CVM, entre aspas (<q>), com a data de
+// entrega e o link: texto da companhia, não do Chiocca (complemento do BR-02, decisão de Roberto de 30/11/2026).
 import { useEffect, useRef, useState } from "react";
 import { data as fdata, inteiro } from "@/lib/formato";
 import { linhasIPE, linksDaLinha, marcaDaLinha } from "@/lib/ipe.mjs";
@@ -50,7 +51,7 @@ function Lista({ id, titulo, itens }: { id: string; titulo: string; itens: ItemI
                   <tr key={x.id_documento}>
                     <td className="nowrap">{fdata(x.data_entrega, idioma)}</td>
                     <td lang="pt" className={x.assunto_omitido || x.assunto_vazio ? "trecho-omitido" : undefined}>
-                      {x.assunto}
+                      {x.assunto_omitido || x.assunto_vazio ? x.assunto : <q className="citacao">{x.assunto}</q>}
                       {marca && <span className="discreto"> · {marca}</span>}
                     </td>
                     <td className="nowrap">

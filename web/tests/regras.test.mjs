@@ -95,3 +95,26 @@ test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regr
   for (const p of codigo) assert.ok(!/amber/.test(fonte(p)), `${p} usa âmbar fora do CSS do selo`);
   assert.match(css, /\.etiqueta-faixa\{[^}]*background:var\(--brand-soft\);color:var\(--brand\)/);
 });
+
+test("a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {
+  // Os exemplos (docs/exemplos/) trazem a palavra só no assunto de um fato relevante, como a companhia o entregou à
+  // CVM: é citação de documento público, não texto do Chiocca (decisão de Roberto de 30/11/2026). Na tela, o assunto
+  // sai entre aspas (<q>), na tabela com a data de entrega e o link do documento; no PDF, entre aspas, com a data.
+  const exemplos = join(raiz, "..", "docs", "exemplos");
+  const ondeAparece = [];
+  const varre = (x, caminho) => {
+    if (typeof x === "string") {
+      if (/fraude|fraud|suspeit|suspect/i.test(x)) ondeAparece.push(caminho);
+    } else if (Array.isArray(x)) x.forEach((y) => varre(y, `${caminho}[]`));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) varre(v, `${caminho}.${k}`);
+  };
+  for (const arq of readdirSync(exemplos).filter((a) => a.endsWith(".json"))) {
+    varre(JSON.parse(readFileSync(join(exemplos, arq), "utf-8")), "");
+  }
+  assert.ok(ondeAparece.length > 0);
+  assert.deepEqual([...new Set(ondeAparece)], [".o_que_se_sabia.fatos_e_comunicados.itens[].assunto"]);
+  const componente = fonte("components/FatosEComunicados.tsx");
+  assert.match(componente, /<q className="citacao">\{x\.assunto\}<\/q>/);
+  assert.match(componente, /t\.ipe_col_data/);
+  assert.match(fonte("lib/textos.ts"), /ipe_col_assunto: "Assunto \(citação do documento\)"/);
+});
