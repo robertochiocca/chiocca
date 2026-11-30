@@ -109,6 +109,10 @@ Documentation only, without changing `chiocca/v2/estudo2/secundaria.py`, which i
 
 - *2026-11-24, about 2026-11-23:* in this session, the base build (`python -m chiocca.montar_base`) ran with the script's default years (2010 to 2025) and also processed fiscal years 2024 and 2025. Only counts of company-years by version status appeared in the terminal; no account value, signal or alert was computed or shown. The generated files (`data/base/` and `data/cache/enet/`, outside Git) were deleted, and the base was rebuilt for 2010 to 2023 only. The v1 list (2026-11-21) and the v2 list (2026-11-23) were already sealed, with SHA-256 ([v1](../estudo_2_lista_lacrada.json), [v2](../motor_v2_lista_lacrada.json)) and an OpenTimestamps stamp, and cannot have been affected; Roberto keeps the files of both lists without opening them and does not know their content. To avoid a repeat: outside the study scripts, the base build is always called with the years 2010 to 2023 ([how to reproduce](how-to-reproduce.md)); no unfrozen code calls it without the years, and a test (`tests/test_montar_base_anos.py`) checks the code and the documented commands. `chiocca/montar_base.py` is frozen and does not change. It is the same kind of deviation as the one recorded in correction 1 to section 3.1 of the study 2 pre-registration.
 
+## Confirmations after the registration
+
+- *2026-11-30 (audit finding BR-05):* Roberto confirmed, after the registration, that the sentence in section 12 of the v2 pre-registration is true. The registered text does not change.
+
 ## CI maintenance
 
 - *2026-11-13:* the `auditoria-python` job was red from commit `dd688da` on: pip-audit flagged a new vulnerability in `opentelemetry-api` (CVE-2026-126360). With Roberto's authorization, the version moved to the fixed one in `requirements-lock.txt`, with no other version changed. From now on, every report brings the CI state on the last pushed commit, job by job, and not only the local tests.

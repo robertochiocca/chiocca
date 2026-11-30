@@ -109,6 +109,10 @@ Só documentação, sem mudar `chiocca/v2/estudo2/secundaria.py`, que está cong
 
 - *24/11/2026, sobre 23/11/2026:* nesta sessão, a montagem da base (`python -m chiocca.montar_base`) rodou com os anos padrão do script (2010 a 2025) e processou também os exercícios de 2024 e 2025. Só contagens de empresa-anos por situação da versão apareceram no terminal; nenhum valor de conta, sinal ou alerta foi calculado ou mostrado. Os arquivos gerados (`data/base/` e `data/cache/enet/`, fora do Git) foram apagados, e a montagem foi refeita só de 2010 a 2023. As listas do v1 (21/11/2026) e do v2 (23/11/2026) já estavam lacradas, com SHA-256 ([v1](estudo_2_lista_lacrada.json), [v2](motor_v2_lista_lacrada.json)) e carimbo OpenTimestamps, e não podem ter sido afetadas; Roberto guarda os arquivos das duas listas sem abri-los e não conhece o conteúdo delas. Para não repetir: fora dos scripts dos estudos, a montagem da base é sempre chamada com os anos de 2010 a 2023 ([como reproduzir](como-reproduzir.md)); nenhum código não congelado a chama sem os anos, e um teste (`tests/test_montar_base_anos.py`) confere o código e os comandos documentados. O `chiocca/montar_base.py` é congelado e não muda. É o mesmo tipo de desvio registrado na correção 1 da seção 3.1 do pré-registro do estudo 2.
 
+## Confirmações depois do registro
+
+- *30/11/2026 (achado BR-05 da auditoria):* Roberto confirmou, depois do registro, que a frase da seção 12 do pré-registro do v2 é verdadeira. O texto registrado não muda.
+
 ## Manutenção do CI
 
 - *13/11/2026:* o job `auditoria-python` ficou vermelho do commit `dd688da` em diante: o pip-audit acusou uma vulnerabilidade nova em `opentelemetry-api` (CVE-2026-126360). Com a autorização de Roberto, a versão passou para a corrigida no `requirements-lock.txt`, sem mudar nenhuma outra. Daqui em diante, cada relatório traz o estado do CI no último commit enviado, job por job, e não só os testes locais.
