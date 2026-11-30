@@ -124,3 +124,9 @@ def test_sha_dos_registros_versionados() -> None:
     assert procedencia.COMMIT_PRIVADO.startswith("360bb0a")
     assert procedencia.PASTA_PRIVADA.relative_to(RAIZ).parts[:2] == ("data", "privado")
     assert "data/privado/" in (RAIZ / ".gitignore").read_text(encoding="utf-8").splitlines()
+
+    def ignorado(caminho: str) -> bool:
+        return subprocess.run(["git", "check-ignore", "-q", caminho], cwd=RAIZ, check=False).returncode == 0
+
+    # os resultados agregados vão para o Git; os intermediários, não
+    assert not ignorado("docs/laboratorio/resultados/x.json") and ignorado("resultados/laboratorio/x.csv")

@@ -17,6 +17,8 @@ __pycache__/
 
 # Resultados por empresa (gerados por script; nenhuma lista de empresas em alerta é publicada)
 resultados/
+# Exceção: os resultados agregados do laboratório dos EUA (só agregados, conferidos por chiocca/laboratorio/saida.py)
+!docs/laboratorio/resultados/
 
 # Base "como era na época" montada a partir dos brutos (reproduzível por script)
 data/base/
