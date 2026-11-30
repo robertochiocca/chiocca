@@ -31,6 +31,7 @@ import pandas as pd
 from chiocca.base import RAIZ
 from chiocca.eua import mapa
 from chiocca.laboratorio import procedencia, registro, reserva, saida
+from chiocca.laboratorio.eua.eua_03_textos import TEXTO_DO_RELATORIO
 
 ID, VERSAO = "EUA-03", 1
 REGISTRADO = {
@@ -484,7 +485,72 @@ def gera_documentos(resultado: Path | None = None) -> list[Path]:
 
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
+
+
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+SETOR_GRANDE = 1_000  # setores com pelo menos 1.000 empresa-anos, para citar a menor e a maior cobertura
+
+
+def _cel(tab: Mapping[str, Any], chave: str, valor: Any) -> Mapping[str, Any]:
+    return next(c for c in tab["celulas"] if c[chave] == valor)
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do EUA-03, com os números do JSON do resultado."""
+    n, pct = (lambda x: _n(x, lang)), (lambda a, b: _pct(a, b, lang))
+    lp, sga = res["divida_lp"]["todas"]["celulas"][0], res["sga"]["todas"]["celulas"][0]
+    lq1, lq5 = (_cel(res["divida_lp"]["por_quintil"], "quintil", q) for q in ("1", "5"))
+    ga = res["sga"]["por_tag"]["celulas"][0]["com_a_tag"][GA]
+    cob = res["cobertura_do_mscore"]
+    c1, c5 = (_cel(cob["por_quintil"], "quintil", q) for q in ("1", "5"))
+    ex = cob["por_exercicio"]["celulas"]
+    grandes = [c for c in cob["por_setor"]["celulas"] if c["empresa_anos"] >= SETOR_GRANDE and c["setor"] != "outros"]
+    menor = min(grandes, key=lambda c: (c["mscore_calculavel"] / c["empresa_anos"], c["setor"]))
+    maior = max(grandes, key=lambda c: (c["mscore_calculavel"] / c["empresa_anos"], c["setor"]))
+    base = res["linha_de_base"]["refeito"]
+    f = {k: n(v) for k, v in base.items()} | {
+        "lp_ea": n(lp["empresa_anos"]),
+        "lp_comp": n(lp["companhias"]),
+        "lp1": n(lp["grupo_1"]),
+        "lp1p": pct(lp["grupo_1"], lp["empresa_anos"]),
+        "lp2": n(lp["grupo_2"]),
+        "lp2p": pct(lp["grupo_2"], lp["empresa_anos"]),
+        "lp3": n(lp["grupo_3"]),
+        "lp3p": pct(lp["grupo_3"], lp["empresa_anos"]),
+        "lp4": n(lp["grupo_4"]),
+        "lp4p": pct(lp["grupo_4"], lp["empresa_anos"]),
+        "lpsj": n(lp["grupo_4_sem_juros"]),
+        "lpq1": pct(lq1["grupo_4"], lq1["empresa_anos"]),
+        "lpq5": pct(lq5["grupo_4"], lq5["empresa_anos"]),
+        "sga_ea": n(sga["empresa_anos"]),
+        "sga_comp": n(sga["companhias"]),
+        "s1": n(sga["grupo_1"]),
+        "s1p": pct(sga["grupo_1"], sga["empresa_anos"]),
+        "s2": n(sga["grupo_2"]),
+        "s2p": pct(sga["grupo_2"], sga["empresa_anos"]),
+        "s3": n(sga["grupo_3"]),
+        "s3p": pct(sga["grupo_3"], sga["empresa_anos"]),
+        "s4": n(sga["grupo_4"]),
+        "s4p": pct(sga["grupo_4"], sga["empresa_anos"]),
+        "ga": n(ga),
+        "c1": pct(c1["mscore_calculavel"], c1["empresa_anos"]),
+        "c5": pct(c5["mscore_calculavel"], c5["empresa_anos"]),
+        "e0": ex[0]["exercicio"],
+        "e1": ex[-1]["exercicio"],
+        "ce0": pct(ex[0]["mscore_calculavel"], ex[0]["empresa_anos"]),
+        "ce1": pct(ex[-1]["mscore_calculavel"], ex[-1]["empresa_anos"]),
+        "smin": menor["setor"],
+        "csmin": pct(menor["mscore_calculavel"], menor["empresa_anos"]),
+        "smax": maior["setor"],
+        "csmax": pct(maior["mscore_calculavel"], maior["empresa_anos"]),
+        "grande": n(SETOR_GRANDE),
+    }
+    texto = TEXTO_DO_RELATORIO[lang]
+    return texto.format(**f)
 
 
 if __name__ == "__main__":

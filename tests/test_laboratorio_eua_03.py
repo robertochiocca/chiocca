@@ -120,4 +120,8 @@ def test_resultado_real_com_documentos_iguais_aos_gerados() -> None:
     assert saida.problemas(res) == [] and res["linha_de_base"]["refeito"] == e.REGISTRADO
     for lang, destino in e.DOCUMENTOS.items():
         assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
+    for lang, destino in e.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
+    assert numeros(e.relatorio(res, "pt"), "pt") == numeros(e.relatorio(res, "en"), "en")
+    assert "fraude" not in e.relatorio(res, "pt").lower() and "fraud" not in e.relatorio(res, "en").lower()
     assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
