@@ -1,0 +1,219 @@
+# US laboratory: approved proposal (gate 3)
+
+> Approved by Roberto on 2026-11-30, with four additions: the data reserve for a future confirmatory test, small groups, one experiment at a time, and the private repository only in this environment. They go into sections 1, 2, 4 and 7, and the decisions are in section 8. Gate 4 implements only the common structure; no experiment runs before its card is approved. Every experiment here is exploratory and carries the label "exploratory, not registered". None of them changes the registered result of the US study or the three reservations documented next to it (EUA-01, EUA-02 and EUA-06e).
+
+## 1. What the laboratory is, and what it is not
+
+- **Same data as the confirmatory test.** The experiments use the data of the single run of 2026-11-29, so they confirm nothing.
+- **Data reserved for a future confirmatory test (addition a).** The laboratory reads only:
+  - fiscal years 2011 to 2024 (the fiscal year is the year of the reference date, as in the study); 2009 and 2010 only for the AAERs, as in section 8 of the US pre-registration;
+  - the 8-Ks filed up to 2026-04-30, the registered horizon.
+
+  No 10-K or 10-K/A for fiscal year 2025 onward and no 8-K filed after 2026-04-30 is read, not even from the `submissions.zip` of 2026-11-29: the filter comes before the reading (section 4). No new quarter of the Financial Statement Data Sets is downloaded. A test checks all of this. Any hypothesis that comes out of the laboratory only becomes a test in a new pre-registration, with these reserved data.
+- **The label is a statement, not a confirmed problem.** The outcome is the 8-K with item 4.02: its absence does not prove the absence of a problem, and an alert rate is not a false positive rate without an adequate label. Nothing is called fraud.
+- **The US does not automatically carry over to Brazil.** Nothing in the laboratory changes the Brazilian studies, the frozen engines or the product. Nothing new uses Brazilian fiscal years from 2024 onward; Brazilian diagnostics with 2010 to 2023 are outside this document.
+- **Outside the product.** The US front stays out of the README, the site and the API; nothing in the laboratory is connected to them, and a test checks this.
+
+## 2. Architecture and limits
+
+- **Where the code lives:** a new package, `chiocca/laboratorio/`, outside every SHA-256 registry. It has:
+  - `registro.py`: the experiment cards and their checks;
+  - `reserva.py`: the only reading path for the US data, with the reserve filter (section 4);
+  - `procedencia.py`: where each input comes from and the checked SHA-256;
+  - `saida.py`: writing aggregates only, with the small-groups rule;
+  - one module per experiment in `chiocca/laboratorio/eua/`, only after its card is approved.
+- **Reuse without touching:** the frozen functions come in only by import, with no copy or change: data reading (`chiocca/eua/estudo.py` and `chiocca/eua/itens.py`), the account map (`chiocca/eua/mapa.py`), the v1 signals (`chiocca/sinais/`), the v2 Benford and score (`chiocca/v2/motor_v2/`) and the study 2 measures (`chiocca/v2/estudo2/secundaria.py`: rates, RD, bootstrap by company, lower bound and ranking). When an experiment needs a variation that the frozen function does not offer (for example, the score without one signal), it is written in the laboratory, with a test that reproduces the frozen function when the variation is switched off.
+- **No new dependency:** only what is already in `requirements-lock.txt` (pandas and numpy).
+- **Barriers, with tests:**
+  - no frozen, product or study code imports the laboratory, and nothing from the laboratory appears in the README, the site or the API;
+  - the laboratory does not write to any registered file, to `docs/eua_*`, to `docs/carimbos/` or to `resultados/eua/`, which it only reads;
+  - only `reserva.py` opens the US data files, and no laboratory module downloads anything from the SEC (addition a);
+  - the private repository is read only in this environment, never in GitHub Actions or CI, and no credential goes into a log (addition d, section 4);
+  - the freeze tests and the result protection tests (`tests/test_eua_protecao.py`) keep applying with no exception.
+- **Outputs:**
+  - intermediate tables stay in `resultados/laboratorio/`, outside Git;
+  - in Git, only aggregates, in `docs/laboratorio/`, one JSON per run and a document generated from it, with an equality test;
+  - no laboratory JSON has a per-company column or key (CIK, code, version), and a test checks this;
+  - no list or ranking of companies by alert, not even in a log.
+- **Small groups (addition b):** no published aggregate, in `docs/laboratorio/` or in the log, has fewer than 5 distinct companies (CIK) in a cell: sector, quintile or the cross of the two.
+  - A sector cell with fewer than 5 companies goes into "other"; if "other" also has fewer than 5, it is suppressed.
+  - A quintile cell, or a sector-by-quintile cell, with fewer than 5 companies is suppressed.
+  - Each output says how many cells went into "other" and how many were suppressed.
+  - `saida.py` only writes a table in which every cell carries its number of companies, and refuses to write if any published cell has fewer than 5. A test checks this.
+- **Running:** one command per experiment (`python -m chiocca.laboratorio.eua EUA-03 --rodar`). It refuses to run if:
+  - the experiment card is not committed or does not have Roberto's approval recorded;
+  - an earlier card does not yet have its result and short report (addition c);
+  - the code has local changes;
+  - an input does not have the SHA-256 in the card;
+  - the result already exists. A new version of the experiment requires a new card, with another version number.
+- **CI:** the laboratory tests run in CI with synthetic data only; real runs are manual, in this environment, which has the data.
+
+## 3. Experiment registry
+
+Each experiment has a card in `docs/laboratorio/experimentos/<ID>-v<version>.json`, with the generated document next to it, committed before running. The fields:
+
+| Field | What it holds |
+| --- | --- |
+| ID and version | for example, `EUA-03`, version 1 |
+| Objective and hypothesis | the question and what is expected, written beforehand |
+| Classification | exploratory, development, validation or confirmatory; everything in this queue is exploratory, with the label "exploratory, not registered" |
+| Uses the outcome | yes or no; without the outcome, none of its columns is read |
+| Code and data versions | the commit of the card and of the code; the SHA-256 of each input (section 4) |
+| Universe, period, cutoff and criteria | who is in, the fiscal years (inside the reserve), the public version at the cutoff of the single run, the exclusions; whether it uses 2009 and 2010 for the AAERs |
+| Baselines | what it is compared against (the naive rule, v1, v2, a single signal) |
+| Metrics | the measures, with the interval and the reading rule |
+| Parameters and seeds | quintiles, budgets, number of resamples, seed |
+| Environment | Python, the lock and the machine |
+| Decisions written before running | those in section 6 for the experiment |
+| What the result cannot say | the limits in section 1 and its own |
+| Approval | the date and the message from Roberto that approved the card, recorded in a commit of its own, after the approval |
+| Results and limitations | filled in only by the run, in a separate JSON (`docs/laboratorio/resultados/<ID>-v<version>.json`), with the commit, Python, the SHA-256 of the lock and of the inputs, the seed and the start and end times, and a short report next to it |
+
+## 4. Data versioning and provenance
+
+| Input | Where it is | Provenance and check |
+| --- | --- | --- |
+| Company-year table of the single run (78 columns, with per-company alerts and the outcome) | `resultados/eua/empresa_anos.csv.gz`, outside Git; durable copy in the private repository `chiocca-dados-privados` (commit `360bb0a`) | SHA-256 registered in `docs/eua_depois_do_resultado.json`; it never goes into a document, a log, a public repository or a public release |
+| `submissions.zip` from the day of the run (8-K) | `data/eua/edgar/`; durable copy in the private repository, in Git LFS | SHA-256 in the manifest (`data/eua_manifesto.csv`) and in the result run; only for an experiment that needs the 8-K dates beyond the outcome column |
+| Financial Statement Data Sets (68 quarters, from 2009q1 to 2025q4) | `data/eua/fsds/`, outside Git | public SEC data; SHA-256 in the manifest; those of the day of the run were identical to those of Phase 0. The laboratory downloads none: if one of the 68 is missing, it refuses |
+| AAER tables (era-py) | `data/eua/era_py/`, outside Git | SHA-256 in the manifest |
+| DFF series | `data/eua_dff.csv`, in Git | SHA-256 in the manifest and in the study registry |
+
+**The reserve, at reading time (addition a).** Every US input goes through `reserva.py`, which filters before reading:
+1. **Financial Statement Data Sets:** only the 68 quarters in the manifest. The reading is the frozen one (`estudo.le_trimestre`), with the fiscal years of the window: the `sub.txt` index is filtered by the year of the reference date before `num.txt` and `pre.txt` are opened, and only the numbers of the filings in the window are read. The 10-Ks and 10-K/As for fiscal year 2025 onward drop out in the index; none of their numbers is read.
+2. **`submissions.zip`:** the reading is the frozen one (`itens.entregas`), which drops each filing after 2026-04-30 while going through the file, before returning it.
+3. **Table of the single run:** the rows for 2009 and 2010 drop out at reading time, except when the card declares their use for the AAERs; in that case, the result for those years can only be the AAER count.
+4. **Check after reading:** no fiscal year outside 2011 to 2024 (or 2009 to 2024, with the AAERs) and no 8-K date after 2026-04-30 in what the reading returns; if one appears, it refuses.
+
+**How the laboratory reads data from the private repository without exposing the per-company table (addition d):**
+1. `procedencia.py` looks for the local file and checks the registered SHA-256.
+2. If it is missing, it reads from the private repository, in a folder outside Git (`data/privado/`, added to `.gitignore`): it fetches only the requested file (`git lfs pull --include`) and checks the SHA-256. If it does not match, it refuses.
+3. **Only in this environment.** With the `CI` or `GITHUB_ACTIONS` variable set, `procedencia.py` refuses to read the private repository and the per-company table; no workflow mentions the private repository; CI tests use synthetic data only.
+4. **No credential in a log.** The repository address is fixed and has no credential (access comes from the environment itself), and an address with a credential is refused; git output is not printed, and error messages go through a filter that erases any credential.
+5. The table is read in memory. No copy of it goes into `docs/`, a log or a versioned JSON, and the document only names the private repository, with no link to a file.
+6. Each result records, per input, the path, the SHA-256 and the origin (local or private repository).
+
+## 5. Reproducing the runs
+
+- **Determinism:** each card fixes the seed, the row order and the number of resamples. The bootstrap uses the frozen study 2 function, by company.
+- **Environment:** Python 3.13 and the repository lock. The result keeps the SHA-256 of the lock and of each input, enough to run again and compare byte by byte.
+- **Check:** a test runs the code of each experiment on a synthetic base, with the expected result written by hand. A second real run only serves to check reproduction and does not replace the first.
+
+## 6. Queue of candidate experiments
+
+All with the label "exploratory, not registered". Default universe, unless the card chooses otherwise: the non-financial companies evaluated by v1 from 2011 to 2024, in the public version used by the single run (those only v2 evaluates stay apart, as in the registered result). In all of them, sectors and quintiles follow the small-groups rule (section 2).
+
+### US-EXP-001 · Structural confounding
+
+- **Objective:** see how the alerts of v1, v2, the naive rule and each signal are distributed across structural variables: sales growth, ROA, operating cash flow ÷ assets, gross margin, leverage, size, sector, PP&E intensity and volatility.
+- **Hypothesis:** alerts concentrate in the extreme quintiles of growth and leverage (Collins and Young, in the [literature map](audit/literature-engineering-map.md)).
+- **Parts:**
+  - A, without the outcome: the alert rate by quintile;
+  - B, with the outcome, only if Roberto approves part A: the RD within each quintile, with bootstrap by company.
+- **Decisions to write before running:**
+  - the definition of each variable, from the accounts of the frozen map in the version used;
+  - PP&E intensity as PP&E ÷ assets: a declared deviation from Young's definition, which uses market value;
+  - the volatility window (for example, the standard deviation of ROA over up to three previous fiscal years), which does not go back before 2011, because of the reserve;
+  - quintiles within the fiscal year (`qcut` on `rank(method="first")`), and what to do with a missing variable (outside the quintile, counted);
+  - the sector: 2-digit SIC, with the small-groups rule;
+  - whether part B runs, and with which seed and how many resamples.
+- **Limits:** the same variables are also associated with restatements, and confounding and mechanism cannot be separated with these data; many comparisons, without correction, described as such.
+
+### US-EXP-002 · Stability and alert rate
+
+- **Objective:** measure the alert rate by fiscal year, by number of computable signals and by sector; the persistence of the alert from one fiscal year to the next in the same company; and the overlap between v1, v2 and the naive rule. Without the outcome.
+- **Hypothesis:** the US v1 is stable because it depends mostly on DPO and implicit interest (EUA-03); v2 varies less with coverage, because the decile comes from the construction.
+- **Decisions to write before running:**
+  - the pair of consecutive fiscal years: same CIK, both company-years evaluated;
+  - the overlap measure (for example, the fraction in common over the union);
+  - the sector granularity, with the small-groups rule;
+  - how to treat ties in the v2 quantile.
+- **Limits:** stability is not validity; no reading of accuracy.
+
+### US-EXP-003 · Fixed investigation budget
+
+- **Objective:** with a budget to investigate 1%, 5% or 10% of company-years, how many with an 8-K 4.02 each ranking would find. Baselines and candidates:
+  - leverage, continuous;
+  - the M-score, continuous;
+  - the M-score indices on their own;
+  - v1, in the order of the study 2 ranking;
+  - v2, by its score;
+  - single signals: DPO jump, implicit interest and standardized Benford deviation.
+- **Hypothesis:** no ranking separates much better than leverage, as the registered result suggests for v1 and the naive rule (difference of +0.07 pp).
+- **Metrics:** precision and lift at the top and NDCG@k, with the frozen study 2 functions, with bootstrap by company and paired differences against leverage.
+- **Decisions to write before running:**
+  - k = ⌈p × n⌉, as in study 2 amendment 2;
+  - the whole period as the main measure and each fiscal year only as description;
+  - the direction of each index (which value is "more unusual");
+  - the tie-break (CIK and fiscal year) and the position of company-years without a value (at the end);
+  - the seed and the number of resamples.
+- **Limits:** the label is the non-reliance statement; many rankings on the same data, so description only.
+
+### US-EXP-004 · Diagnosis and ablation by signal
+
+- **Objective:** know how much each signal weighs in the alert and in separation. Three parts:
+  1. the composition of the v2 alert by the signal that defines the score, next to that of v1 (EUA-03);
+  2. ablation: v1 without each of its three signals and v2 without each of its four, with percentiles and quantile redone, measuring the alert rate, the RD and precision at the top;
+  3. v2 with and without Benford.
+- **Hypothesis:** the separation of the US v1 comes mostly from DPO and implicit interest; Benford changes v2 little.
+- **Decisions to write before running:**
+  - how the score without one signal is redone (the largest percentile among those left, with the frozen percentile function) and the test that reproduces the frozen v2 with all signals;
+  - whether the 90% quantile is redone in each ablation;
+  - the metrics, the seed and the number of resamples.
+- **Limits:** ablation on the same data; it does not say which signal "works".
+
+### EUA-02 · Sensitivity to interest paid
+
+- **Objective:** measure the effect of moving interest paid to financing, v1 rule 4.1, on US operating cash flow, TATA, the M-score, the v1 and v2 alerts and the RDs. It is never called a correction.
+- **Hypothesis:** with the adjustment, operating cash flow rises, TATA and the M-score fall and the M-score alerts less; the direction of the effect on the RD is unknown.
+- **Decisions to write before running:**
+  - the tags (those of the Phase 0 proposal, `InterestPaidNet` and then `InterestPaid`), the annual value at the reference date and the sign;
+  - what to do when the tags are missing: cash flow as reported, with a flag, or not computable;
+  - the coverage count, without the outcome, before any measure;
+  - the measures (the v1 and v2 RDs and the paired differences), side by side with the registered ones, with the study seed.
+- **Limits:** under US GAAP interest paid stays in operating activities by standard; missing tags; the same data.
+
+### EUA-06e · Sensitivity to noncontrolling interests in the naive rule
+
+- **Objective:** redo the naive rule with equity including noncontrolling interests in the company-years of the liabilities fallback (6,961, of which 39 with noncontrolling interest inside equity).
+- **Hypothesis:** the effect is small, because it touches at most 39 company-years; its size is unknown.
+- **Decisions to write before running:**
+  - the tags that count as equity noncontrolling interest: the proposal is the same classification written before the split, `MinorityInterest` and the four `MinorityInterestIn…`, with the "redeemable" ones out, as temporary equity;
+  - whether there is a variant with the "redeemable" ones in;
+  - the value at the reference date, of the company itself, in dollars, us-gaap;
+  - the decile redone in each fiscal year;
+  - the measures: the RD of the naive rule, the paired differences v1 − naive rule and v2 − naive rule, and the naive rule count in the AAERs, side by side with the registered ones.
+- **Limits:** it decides after the result which tags count, so it stays exploratory; the same data.
+
+### EUA-03 · Missing account or another tag in the M-score
+
+- **Objective:** in the company-years without long-term debt (LVGI) or without SG&A (SGAI), find out how many carry another us-gaap tag for the same concept, and how M-score coverage varies by size quintile and by sector. Without the outcome.
+- **Hypothesis:** part of the "missing" accounts are in other tags; another part belongs to companies that do not have the account (no debt, or no separate SG&A).
+- **Decisions to write before running:**
+  - the list of candidate tags for each account, written before any count, as in the extensions of section 3.1.1 of the US pre-registration, with the "same concept" criterion;
+  - the value and the date (at the reference date, annual when it is a flow);
+  - the quintiles and the sector granularity, with the small-groups rule.
+- **Limits:** the presence of a tag does not prove the same concept; the frozen map does not change.
+
+## 7. Order and gates
+
+1. **Gate 4 (isolated implementation of what Roberto approved):** only the common structure: the registry, the reserve, provenance, aggregates-only output, the barriers and the reserve test, with tests and CI reported job by job. No experiment is implemented or run at this gate.
+2. **One experiment at a time (addition c):** the card, Roberto's approval, the run, a short report and only then the next card. The registry refuses a new card while the previous one does not have its result and report, and the command refuses to run a card without the recorded approval.
+3. **Order of the experiments:**
+   - first those that do not use the outcome: EUA-03, US-EXP-002 and part A of US-EXP-001;
+   - then those that do: EUA-06e, EUA-02, US-EXP-004, part B of US-EXP-001 and US-EXP-003.
+
+   Describing before measuring reduces the temptation to adjust choices to the result.
+4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
+5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
+
+## 8. Roberto's decisions (2026-11-30)
+
+- **Approved as proposed:** the architecture (`chiocca/laboratorio/`, `docs/laboratorio/` and `resultados/laboratorio/`), the barriers with tests, the order in section 7, the label "exploratory, not registered" and nothing from the laboratory in the README, the site or the API.
+- **The four additions:**
+  - a) the data reserve for a future confirmatory test (sections 1 and 4);
+  - b) small groups: no published cell with fewer than 5 companies (section 2);
+  - c) one experiment at a time (section 7);
+  - d) the private repository only in this environment, never in GitHub Actions or CI, and no credential in a log (section 4).
+- **Reading of the small-groups rule, for Roberto to confirm or change:** the cell is the group of companies defined by the sector, the quintile or the cross of the two, and what counts is the number of distinct companies (CIK) in the group. A count of company-years inside a cell with 5 or more companies can be small (for example, a few company-years without an account in a large sector).
+- **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
