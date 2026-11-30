@@ -1,6 +1,6 @@
 # Rastro do dinheiro: desenho (US-EXP-006)
 
-> Só desenho, para a revisão de Roberto (30/11/2026); o EN vem depois da revisão. Exploratório, não registrado: nada foi contado, e nada daqui roda antes de uma ficha aprovada (a primeira é a da cobertura, US-EXP-006-v1, seção 7). Alerta, não acusação: o rastro mede diferenças que os dados públicos não explicam, não intenção, e nada é chamado de fraude. A frente dos EUA continua fora do README, do site e da API.
+> Desenho aprovado por Roberto como escrito (30/11/2026); a versão em inglês está em [`docs/en/money-trail.md`](en/money-trail.md). Exploratório, não registrado: nada foi contado, e nada daqui roda antes de uma ficha aprovada (a primeira é a da cobertura, US-EXP-006-v1, seção 7). Alerta, não acusação: o rastro mede diferenças que os dados públicos não explicam, não intenção, e nada é chamado de fraude. A frente dos EUA continua fora do README, do site e da API.
 
 ## 1. Princípio
 
@@ -21,7 +21,7 @@ Nada fora desta lista é testado nesta rodada. "Ativo médio" é a média do ati
 | R6 | Revisões silenciosas | valores de t−1 no 10-K de t diferentes dos do 10-K original de t−1, os dois disponíveis no corte de t | maior = mais valores do ano anterior mudados sem aviso | — |
 
 - **R4, erro de dado:** se o caixa final da DFC for diferente do caixa do balanço, a empresa-ano sai do R4 e é contada à parte, como erro de dado, não como sinal.
-- **R5, os trimestres:** pelos 10-Q do mesmo conjunto de dados, só de exercícios até 2024. A reserva do laboratório passa a ler os 10-Q com o mesmo filtro por exercício (um trimestre só entra se pertence a um exercício de 2011 a 2024, nunca a 2025), com teste, antes da ficha que usar o R5.
+- **R5, os trimestres:** pelos 10-Q do mesmo conjunto de dados, só de exercícios até 2024. A extensão da reserva aos 10-Q está aprovada em princípio (30/11/2026): o mesmo filtro por exercício (um trimestre só entra se pertence a um exercício de 2011 a 2024, nunca a 2025), com teste de que nenhum 10-Q de exercício de 2025 em diante é lido, antes da ficha que usar o R5.
 - **R6 e o desfecho:** uma republicação já anunciada antes do corte de t aparece como revisão de t−1 no 10-K de t. Por isso, o R6 é sempre comparado com a linha de base do histórico de 8-K com o item 4.02 conhecido no corte (seção 6).
 - **Componentes que podem repetir sinais do v1:** o teste diz se acrescentam alguma coisa (seção 6); a repetição não é pressuposta nem descartada.
 
@@ -55,7 +55,7 @@ Cada resíduo vem com a lista dos explicadores conferidos, inclusive os que não
 ## 6. Teste
 
 1. **Cobertura, sem o desfecho:** quanto de cada componente é calculável e em quantas companhias a conferência do R4 fecha (ficha US-EXP-006-v1).
-2. **Escolhas em 2011 a 2017 e uma única medida em 2018 a 2024**, pelo mesmo método do US-EXP-005, depois dele.
+2. **Escolhas em 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024**, pelo mesmo método do US-EXP-005, depois dele (um rótulo só entra numa escolha se a janela dele fechou antes do primeiro corte do período de medida).
 3. **Confirmação com 1 ou 2 componentes nos dados reservados de 2025**, no teste confirmatório do plano (seção 10 de [`docs/laboratorio-eua.md`](laboratorio-eua.md)).
 
 - **Linhas de base:** a alavancagem, o histórico de 8-K com o item 4.02 conhecido no corte, o v1, o M-score e o sorteio com o mesmo orçamento.
@@ -87,5 +87,5 @@ Sem alerta e sem ranking, com o texto "diferença não explicada pelos dados pú
 
 - Diferença não explicada não é irregularidade: pode vir de um explicador que os dados não trazem, de uma tag usada de outro jeito ou de erro de dado.
 - O desfecho continua sendo a declaração de não confiabilidade (8-K com o item 4.02); a ausência dele não prova ausência de problema.
-- As escolhas em 2011 a 2017 e a medida em 2018 a 2024 reduzem o viés de usar os mesmos dados do resultado registrado, mas não o eliminam; só a confirmação nos dados reservados de 2025 confirma.
+- As escolhas em 2011 a 2016 e a medida em 2018 a 2024 reduzem o viés de usar os mesmos dados do resultado registrado, mas não o eliminam; só a confirmação nos dados reservados de 2025 confirma.
 - Os EUA não valem automaticamente para o Brasil, onde a DFC tem linhas livres e outra norma.

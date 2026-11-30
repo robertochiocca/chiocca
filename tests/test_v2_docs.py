@@ -28,6 +28,7 @@ PARES = [
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
+    ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("README.md", "README.en.md"),
     ("docs/historico.md", "docs/en/history.md"),
     ("docs/como-reproduzir.md", "docs/en/how-to-reproduce.md"),
