@@ -1,0 +1,71 @@
+# Reprodução manual dos estudos brasileiros de 2010 a 2023 (achado BR-03 da auditoria, decisão de Roberto de
+# 30/11/2026). Só por acionamento manual (workflow_dispatch), nunca no CI automático, e só quem tem permissão de escrita
+# no repositório pode acionar. Limites (chiocca/v2/reproducao_manual.py e tests/test_v2_reproducao_manual.py):
+# - só exercícios de 2010 a 2023: o pedido é conferido antes de tudo, nenhum arquivo de 2024 em diante é baixado, e o
+#   job falha se algum aparecer; a busca no ENET passa pelas regras do lacre do código;
+# - o repositório é público: nenhum artefato (nenhum upload de arquivo), e o log só traz "ok" ou o código de saída de
+#   cada passo, contagens agregadas e o resultado dos testes, teste por teste, sem traceback;
+# - monta a base e o armazém de 2010 a 2023, roda os testes que hoje pulam sem esses dados e a contagem do BR-12.
+# Não usa segredos nem faz deploy.
+name: Reprodução manual (2010 a 2023)
+
+on:
+  workflow_dispatch:
+    inputs:
+      ultimo_exercicio:
+        description: "Último exercício: só 2023 (o job recusa qualquer ano de 2024 em diante)"
+        required: true
+        default: "2023"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  reproducao:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      ULTIMO_EXERCICIO: ${{ inputs.ultimo_exercicio }}
+      CHIOCCA_LOGS: ${{ runner.temp }}/chiocca-reproducao
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
+      - name: Pedido (só 2010 a 2023)
+        run: python -m chiocca.v2.reproducao_manual guarda "$ULTIMO_EXERCICIO"
+      - name: Dados da CVM de 2010 a 2023 (DFP, FCA, FRE, índice do IPE, cadastro)
+        run: python -m chiocca.v2.reproducao_manual baixar
+      - name: Conferência com o manifesto versionado (a CVM regera arquivos)
+        run: python -m chiocca.v2.reproducao_manual conferir
+      - name: Base de 2010 a 2023
+        run: python -m chiocca.v2.reproducao_manual passo montar
+      - name: Versões da época no ENET (só consolidado)
+        run: python -m chiocca.v2.reproducao_manual passo enet
+      - name: Base de novo, com as versões do ENET
+        run: python -m chiocca.v2.reproducao_manual passo montar
+      - name: Sinais do estudo 1
+        run: python -m chiocca.v2.reproducao_manual passo sinais
+      - name: Armazém temporal
+        run: python -m chiocca.v2.reproducao_manual passo armazem
+      - name: Versões que a data máxima do produto precisa (exercícios até 2023)
+        run: python -m chiocca.v2.reproducao_manual passo buscar_enet
+      - name: Documentos do leitor usados pela demonstração
+        run: python -m chiocca.v2.reproducao_manual passo leitor
+        continue-on-error: true  # sem o ENET, o teste do leitor pula, e o relatório diz qual
+      - name: Guarda do lacre (nada de 2024 em diante)
+        run: python -m chiocca.v2.reproducao_manual guarda-arquivos
+      - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
+        run: python -m chiocca.v2.motor_v2_br12
+      # Três testes ficam fora: dependem do FRE de 2024 (o do exercício de 2023) e do índice do IPE de 2024 (entregas
+      # até a data máxima do produto), que este job não baixa, pelo limite de 2010 a 2023.
+      - name: Testes, teste por teste, sem traceback
+        run: >-
+          python -m pytest -p no:cacheprovider -q -rA --tb=no
+          --deselect "tests/test_v2_investigacao.py::test_exemplo_da_americanas_regenerado_igual_ao_guardado[2024-12-31-pt]"
+          --deselect "tests/test_v2_investigacao.py::test_exemplo_da_americanas_regenerado_igual_ao_guardado[2024-12-31-en]"
+          --deselect "tests/test_v2_demonstracao_estatica.py::test_amostra_da_demonstracao_real_igual_a_api"

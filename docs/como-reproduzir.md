@@ -59,6 +59,14 @@ python -m chiocca.v2.gh_pages PASTA_DO_GH_PAGES --varredura varredura.json   # m
 python -m pytest                      # testes sem rede
 ```
 
+## Reprodução manual de 2010 a 2023 (achado BR-03)
+
+O workflow `.github/workflows/reproducao-manual.yml` monta a base e o armazém de 2010 a 2023 num runner do GitHub e roda os testes que, sem esses dados, pulam no CI. Só roda por acionamento manual, nunca no CI automático, e só com o último exercício 2023: qualquer outro pedido faz o job falhar, e nenhum arquivo de 2024 em diante é baixado. Não guarda artefato, e o log só traz contagens agregadas e o resultado dos testes, teste por teste, sem traceback. No fim, conta para o BR-12 as empresa-anos em que a depreciação da DVA do DEPI do v2 vem de contas diferentes em t e em t-1.
+
+- **Como acionar:** o workflow precisa estar no branch padrão (o GitHub só aciona `workflow_dispatch` de lá). Depois, em Actions, "Reprodução manual (2010 a 2023)", "Run workflow", com o último exercício 2023; ou `gh workflow run reproducao-manual.yml -f ultimo_exercicio=2023`.
+- **O que ele confere:** a consistência entre a base, os sinais do estudo 1, o armazém e a lista do estudo 2, todos dos arquivos baixados no dia. A CVM regera os arquivos: o passo de conferência lista os que diferem do manifesto versionado, e um teste que compara com um número registrado pode refletir essa troca.
+- **O que fica de fora:** o exemplo em 31/12/2024 (PT e EN) e a amostra da demonstração contra a API dependem do FRE de 2024 (o do exercício de 2023) e do índice do IPE de 2024, que o job não baixa. O teste do leitor nos documentos reais pula se o ENET não responder ao runner.
+
 ## Estrutura
 
 ```

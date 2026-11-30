@@ -59,6 +59,14 @@ python -m chiocca.v2.gh_pages GH_PAGES_FOLDER --varredura varredura.json   # ass
 python -m pytest                      # offline tests
 ```
 
+## Manual reproduction from 2010 to 2023 (audit finding BR-03)
+
+The workflow `.github/workflows/reproducao-manual.yml` builds the base and the store from 2010 to 2023 on a GitHub runner and runs the tests that, without those data, skip in CI. It only runs when triggered by hand, never in the automatic CI, and only with 2023 as the last fiscal year: any other request makes the job fail, and no file from 2024 on is downloaded. It keeps no artifact, and the log only carries aggregate counts and the test results, test by test, with no traceback. At the end, it counts for BR-12 the company-years in which the DVA depreciation of the v2 DEPI comes from different accounts in t and t-1.
+
+- **How to trigger:** the workflow has to be on the default branch (GitHub only triggers `workflow_dispatch` from there). Then, in Actions, "Reprodução manual (2010 a 2023)", "Run workflow", with 2023 as the last fiscal year; or `gh workflow run reproducao-manual.yml -f ultimo_exercicio=2023`.
+- **What it checks:** consistency between the base, the study 1 signals, the store and the study 2 list, all from the files downloaded on the day. The CVM regenerates its files: the checking step lists those that differ from the versioned manifest, and a test that compares with a registered number may reflect that change.
+- **What stays out:** the example on 2024-12-31 (PT and EN) and the demo sample against the API depend on the 2024 FRE (the one for fiscal year 2023) and the 2024 IPE index, which the job does not download. The reader test on the real documents skips if ENET does not answer the runner.
+
 ## Structure
 
 ```
