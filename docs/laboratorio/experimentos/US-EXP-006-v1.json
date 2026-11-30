@@ -19,8 +19,8 @@
   "en": "Measure, without the outcome, how much of each money-trail component (docs/en/money-trail.md, section 2) can be computed in the US data from 2011 to 2024: in how many company-years and companies, by fiscal year and by sector; in how many ending cash in the cash flow statement matches balance sheet cash; how many carry each explainer; with the final list of tags for each account written before counting. It is the first money-trail card (section 7 of the design); the evaluation with the outcome comes in a later card, by the US-EXP-005 method."
  },
  "hipotese": {
-  "pt": "Proposta de Claude, para Roberto confirmar ou mudar: o R1, o R2a e o R2b são calculáveis na maior parte das não financeiras, porque usam contas do mapa e linhas comuns da DFC; o R4 fica abaixo, porque pede seis contas com o fluxo correspondente; o R6 é o mais coberto entre as companhias que entregam o 10-K dois anos seguidos; o R3 e o R5 são os menos cobertos, porque pedem o histórico da própria companhia. O caixa final da DFC bate com o do balanço na grande maioria das empresa-anos.",
-  "en": "Claude's proposal, for Roberto to confirm or change: R1, R2a and R2b can be computed for most non-financial companies, because they use map accounts and common cash flow lines; R4 is lower, because it needs six accounts with the matching flow; R6 is the best covered among companies filing a 10-K two years in a row; R3 and R5 are the least covered, because they need the company's own history. Ending cash in the cash flow statement matches balance sheet cash in the large majority of company-years."
+  "pt": "Proposta de Claude, aprovada por Roberto em 30/11/2026: o R1, o R2a e o R2b são calculáveis na maior parte das não financeiras, porque usam contas do mapa e linhas comuns da DFC; o R4 fica abaixo, porque pede seis contas com o fluxo correspondente; o R6 é o mais coberto entre as companhias que entregam o 10-K dois anos seguidos; o R3 e o R5 são os menos cobertos, porque pedem o histórico da própria companhia. O caixa final da DFC bate com o do balanço na grande maioria das empresa-anos.",
+  "en": "Claude's proposal, approved by Roberto on 2026-11-30: R1, R2a and R2b can be computed for most non-financial companies, because they use map accounts and common cash flow lines; R4 is lower, because it needs six accounts with the matching flow; R6 is the best covered among companies filing a 10-K two years in a row; R3 and R5 are the least covered, because they need the company's own history. Ending cash in the cash flow statement matches balance sheet cash in the large majority of company-years."
  },
  "universo": {
   "pt": "As não financeiras da tabela do cálculo único de 2011 a 2024 (50.255 empresa-anos), com a versão do 10-K pública no corte, a data de referência e a data de t−1 da tabela; dentro delas, as avaliadas pelo v1 (34.984), contadas à parte. O R6 começa em 2012, porque o 10-K original de t−1 de 2011 é de 2010, fora da reserva.",
@@ -44,8 +44,8 @@
    "en": "For each component (R1, R2a, R2b, R3, R4, R5 and R6): the company-years and companies with the component computable, in total, by fiscal year and by sector (2-digit SIC, small groups), among the non-financial companies and among those evaluated by v1; and, among those without it, the missing account (each company-year counted in each missing account)."
   },
   {
-   "pt": "A conferência do caixa: em quantas empresa-anos e companhias o caixa final da DFC bate com o caixa do balanço (diferença até 1% do ativo ou até US$ 1 mil), em quantas não bate (o erro de dado do R4) e em quantas falta um dos dois.",
-   "en": "The cash check: in how many company-years and companies ending cash in the cash flow statement matches balance sheet cash (difference up to 1% of assets or up to US$1 thousand), in how many it does not (the R4 data error) and in how many one of the two is missing."
+   "pt": "A conferência do caixa, com duas tolerâncias escritas antes: estrita, o maior entre US$ 1 mil e 0,1% do ativo total; larga, 1% do ativo total. Para cada uma, em quantas empresa-anos e companhias o caixa final da DFC bate com o caixa do balanço, em quantas não bate (o erro de dado do R4) e em quantas falta um dos dois; e, à parte, quantas das que não batem pela tag do caixa sem o restrito batem pela tag do caixa com o restrito (a definição que muda em 2018). As três contagens são relatadas.",
+   "en": "The cash check, with two tolerances written beforehand: strict, the larger of US$1 thousand and 0.1% of total assets; wide, 1% of total assets. For each, in how many company-years and companies ending cash in the cash flow statement matches balance sheet cash, in how many it does not (the R4 data error) and in how many one of the two is missing; and, separately, how many of those that do not match by the cash tag without restricted cash do match by the cash tag with restricted cash (the definition that changes in 2018). The three counts are reported."
   },
   {
    "pt": "Os explicadores: quantas empresa-anos trazem cada um (seção 3 do desenho), quantas têm a marca do ano de adoção de norma e quantas têm a mudança de exercício.",
@@ -62,8 +62,8 @@
    "en": "The company's own history (R3 and R5): at least 2 of the 3 previous fiscal years, each with the 10-K public before the cutoff of t."
   },
   {
-   "pt": "Tolerância do caixa: 1% do ativo total ou US$ 1 mil, o que for maior.",
-   "en": "Cash tolerance: 1% of total assets or US$1 thousand, whichever is larger."
+   "pt": "Tolerâncias do caixa: estrita, o maior entre US$ 1 mil e 0,1% do ativo total; larga, 1% do ativo total.",
+   "en": "Cash tolerances: strict, the larger of US$1 thousand and 0.1% of total assets; wide, 1% of total assets."
   }
  ],
  "semente": null,
@@ -109,8 +109,8 @@
     "en": "R5 and the reserve extended to 10-Qs"
    },
    "decisao": {
-    "pt": "O R5 pede os 10-Q, cuja leitura foi aprovada em princípio (30/11/2026). Proposta: estender a reserva no mesmo commit da implementação, com o filtro por exercício antes da leitura (o trimestre só entra se o exercício dele está entre 2011 e 2024, pelo `fy` e pelo `fp` do sub.txt) e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido. Alternativa, se Roberto preferir: o R5 fica para uma versão 2 da ficha, e esta conta só os outros seis.",
-    "en": "R5 needs the 10-Qs, whose reading was approved in principle (2026-11-30). Proposal: extend the reserve in the same commit as the implementation, with the fiscal-year filter before reading (a quarter only enters if its fiscal year is between 2011 and 2024, by the `fy` and `fp` of sub.txt) and a test that no 10-Q of fiscal year 2025 onward is read. Alternative, if Roberto prefers: R5 is left to a version 2 of the card, and this one counts only the other six."
+    "pt": "O R5 fica nesta versão (decisão de Roberto de 30/11/2026). A reserva é estendida aos 10-Q e 10-Q/A no commit da implementação, com o filtro antes da leitura do `num.txt`: o exercício do 10-Q é o ano da data de fim do exercício a que ele pertence (a primeira data, a partir da data do 10-Q, com o mês e o dia do `fye` do sub.txt), como o exercício do estudo é o ano da data de referência do 10-K; só entram os de 2011 a 2024, e, por segurança, também só com o `fy` até 2024 e a data do 10-Q até 31/12/2024. Um 10-Q sem `fye` não entra. Um teste confere que nenhum 10-Q de exercício de 2025 em diante é lido, inclusive os de exercícios que terminam em janeiro de 2025.",
+    "en": "R5 stays in this version (Roberto's decision of 2026-11-30). The reserve is extended to 10-Q and 10-Q/A in the implementation commit, with the filter before reading `num.txt`: the 10-Q's fiscal year is the year of the end date of the fiscal year it belongs to (the first date, from the 10-Q date on, with the month and day of sub.txt's `fye`), as the study's fiscal year is the year of the 10-K reference date; only those from 2011 to 2024 enter, and, for safety, also only with `fy` up to 2024 and the 10-Q date up to 2024-12-31. A 10-Q without `fye` does not enter. A test checks that no 10-Q of fiscal year 2025 onward is read, including those of fiscal years ending in January 2025."
    }
   },
   {
@@ -132,6 +132,16 @@
     "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN, com nenhuma lista de companhias, nem no log; a tabela por empresa-ano fica em resultados/laboratorio/, fora do Git. Nenhum valor de componente é publicado, só contagens: os valores ficam para a ficha da avaliação.",
     "en": "Aggregates only, in a JSON in docs/laboratorio/resultados/ and a generated document in PT and EN, with no list of companies, not even in the log; the company-year table stays in resultados/laboratorio/, outside Git. No component value is published, only counts: the values are for the evaluation card."
    }
+  },
+  {
+   "tema": {
+    "pt": "O Z'' de Altman nas próximas fichas com desfecho",
+    "en": "Altman's Z'' in the next cards with the outcome"
+   },
+   "decisao": {
+    "pt": "Esta ficha não usa o desfecho. Na ficha da avaliação do rastro (e na do US-EXP-007), a DR também dentro dos decis do Z'' de Altman, a versão sem preço de ação (Altman, Hartzell e Peck, 1995), com a fórmula que o produto já usa e as contas do mapa congelado, como descrição escrita antes (decisão de Roberto de 30/11/2026); o critério de \"acrescenta\" continua o da alavancagem.",
+    "en": "This card does not use the outcome. In the money-trail evaluation card (and in US-EXP-007's), the RD also within the deciles of Altman's Z'', the version without share price (Altman, Hartzell and Peck, 1995), with the formula the product already uses and the frozen map accounts, as description written beforehand (Roberto's decision of 2026-11-30); the criterion of \"adds\" stays that of leverage."
+   }
   }
  ],
  "limites": [
@@ -152,5 +162,11 @@
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": {
+  "data": "2026-11-30",
+  "mensagem": {
+   "pt": "aprovada com ajustes, aplicados nesta ficha: a hipótese registrada como proposta de Claude, aprovada; o R5 nesta versão, com a reserva estendida aos 10-Q no commit da implementação, o filtro por exercício e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido; duas tolerâncias do caixa escritas antes (estrita, o maior entre US$ 1 mil e 0,1% do ativo; larga, 1% do ativo) e, à parte, as diferenças explicadas pelo caixa restrito, com as três contagens relatadas; o histórico da própria companhia (2 dos 3 exercícios anteriores) e o R6 começando em 2012 aprovados. Rodar a cobertura e depois fazer um relatório curto.",
+   "en": "approved with adjustments, applied in this card: the hypothesis recorded as Claude's proposal, approved; R5 in this version, with the reserve extended to 10-Qs in the implementation commit, the fiscal-year filter and a test that no 10-Q of fiscal year 2025 onward is read; two cash tolerances written beforehand (strict, the larger of US$1 thousand and 0.1% of assets; wide, 1% of assets) and, separately, the differences explained by restricted cash, with the three counts reported; the company's own history (2 of the 3 previous fiscal years) and R6 starting in 2012 approved. Run the coverage and then write a short report."
+  }
+ }
 }
