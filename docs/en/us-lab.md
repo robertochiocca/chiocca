@@ -107,7 +107,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
 
 - **Objective:** find out whether any signal carries information about restatement beyond leverage (section 9).
 - **Part A:** the RD of each rule (v1, v2) and of each single signal (M-score, TATA, DSRI, DPO jump, implicit interest, Benford) within the leverage deciles of each fiscal year, combined across deciles, with bootstrap by company, next to the unstratified RD.
-- **Part B, with a time split:** every choice (signals, direction, combination, tie-break) only with fiscal years 2011 to 2017. Then a single measure in 2018 to 2024, against the ranking by leverage alone, at budgets of 1%, 5% and 10%, with the paired difference and bootstrap by company.
+- **Part B, with a time split:** every choice (signals, combination, tie-break) only with fiscal years 2011 to 2016, with 2017 as a gap (Roberto's adjustment of 2026-11-30: a label only enters a choice if its window closed before the first cutoff of the measurement period), and the direction fixed by the mechanism. Then a single measure in 2018 to 2024, against the ranking by leverage alone, at budgets of 1%, 5% and 10%, with the paired difference and bootstrap by company.
 - **Baselines:** leverage; the history of 8-Ks with item 4.02 already known at the cutoff date (only 8-Ks before the cutoff of each company-year); a random draw with the same budget.
 - **Models:** rules only and, at most, a logistic regression with the leverage deciles and the signals that already exist, with errors clustered by company; no new variable and no machine learning.
 - **In the card, before running:** the criteria for "adds" and "does not add", written out in full.
@@ -116,7 +116,27 @@ All with the label "exploratory, not registered". Default universe, unless the c
 ### US-EXP-006 · Money trail
 
 - **Objective:** measure cash and earnings whose origin the public data themselves do not explain, through the six components of [`docs/rastro-do-dinheiro.md`](../rastro-do-dinheiro.md), after the visible legitimate explainers are deducted.
-- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2017 and one measure in 2018 to 2024).
+- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). Extending the reserve to 10-Qs, for R5, is approved in principle (2026-11-30), with a test that no 10-Q for fiscal year 2025 onward is read.
+
+### US-EXP-008 · M-score with extended coverage
+
+- **Reason:** EUA-03 showed that the M-score exists for only 16.7% of the US non-financial companies; of those without SG&A, 42.2% carry the same concept as the sum of general and administrative and selling expenses; of those without long-term debt, 9,625 also have no interest.
+- **Variants, all written before any count with the outcome:**
+  - a) the eight-variable M-score with the accounts completed only by the same concept (EUA-03 group 1: SG&A as the sum; long-term debt as total debt minus the current portion);
+  - b) variant (a) plus long-term debt equal to zero when the company has no debt tag and no interest tag in t and in t−1, an assumption declared as such;
+  - c) Beneish's own five-variable version (1999), only with the article's coefficients and cutoff, checked in the text with the page. The article is not in the environment (checked on 2026-11-30): without it, the variant does not run, the card says so, and Roberto provides the PDF.
+- **Order:** first the coverage of each variant, without the outcome; then the evaluation by the US-EXP-005 method (the same time split, within the leverage deciles, against leverage and the 4.02 history).
+- **Limit:** the frozen map does not change; the variants are candidates for the confirmatory test. The card comes after the US-EXP-005 result.
+
+### US-EXP-007 · Bao-style baseline
+
+- **Objective:** the upper benchmark, how much an algorithm without theory gets from the same numbers; the naive rule is the lower benchmark.
+- **Input:** the same company-years, with about 28 raw numbers from the statements in the public version at the cutoff (cash, receivables, inventories, assets, current liabilities, debt, revenue, cost, earnings and others), with no hand-built ratios, as in Bao et al. (2020).
+- **Model:** an ensemble of trees for rare events, like Bao's RUSBoost, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024.
+- **Walker's lesson (Econ Journal Watch, 2021):** each episode counts once, and a company that had already restated does not inflate the result; the 4.02 history is a baseline.
+- **Comparison:** in the same table and at the same budgets, with leverage, the 4.02 history, v1, v2, the US-EXP-008 variants and the money-trail components; metrics: precision at the top, lift and NDCG@k.
+- **Limits:** it never enters the product (it is a black box), does not touch the engines and is not comparable with the numbers in Bao's article (another outcome, another period, another source).
+- **Dependency:** the card proposes the library (for example, scikit-learn), the version and the reason, restricted to the laboratory; no dependency comes in before Roberto approves the card.
 
 ### US-EXP-001 · Structural confounding
 
@@ -165,7 +185,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - the tie-break (CIK and fiscal year) and the position of company-years without a value (at the end);
   - the seed and the number of resamples.
 - **Limits:** the label is the non-reliance statement; many rankings on the same data, so description only.
-- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2017 and a single measure in 2018 to 2024.
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2016, 2017 as a gap and a single measure in 2018 to 2024.
 
 ### US-EXP-004 · Diagnosis and ablation by signal
 
@@ -179,7 +199,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - whether the 90% quantile is redone in each ablation;
   - the metrics, the seed and the number of resamples.
 - **Limits:** ablation on the same data; it does not say which signal "works".
-- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2017 and a single measure in 2018 to 2024.
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2016, 2017 as a gap and a single measure in 2018 to 2024.
 
 ### EUA-02 · Sensitivity to interest paid
 
@@ -218,13 +238,17 @@ All with the label "exploratory, not registered". Default universe, unless the c
 
 1. **Gate 4 (isolated implementation of what Roberto approved):** only the common structure: the registry, the reserve, provenance, aggregates-only output, the barriers and the reserve test, with tests and CI reported job by job. Done on 2026-11-30; no experiment runs without an approved card.
 2. **One experiment at a time (addition c):** the card, Roberto's approval, the run, a short report and only then the next card. The registry refuses a new card while the previous one does not have its result and report, and the command refuses to run a card without the recorded approval.
-3. **Order of the experiments (redirection of 2026-11-30):**
-   1. EUA-03 (card approved and run on 2026-11-30);
-   2. US-EXP-005 · beyond leverage;
-   3. US-EXP-006 · money trail: coverage first, without the outcome; the evaluation with the outcome only after US-EXP-005, by the same method;
-   4. US-EXP-003 and US-EXP-004, with the same time split;
-   5. US-EXP-001 and US-EXP-002, with the false-positive questions;
-   6. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
+3. **Order of the experiments (queue updated by Roberto on 2026-11-30, after EUA-03):**
+   1. US-EXP-005 · beyond leverage (card approved with three adjustments);
+   2. US-EXP-008 · M-score with extended coverage (card after the US-EXP-005 result);
+   3. US-EXP-006 · money trail: coverage and then the evaluation, by the same method;
+   4. US-EXP-007 · Bao-style baseline;
+   5. US-EXP-003 and US-EXP-004, with the same time split;
+   6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
+   7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
+
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted.
+
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
 
@@ -238,6 +262,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - d) the private repository only in this environment, never in GitHub Actions or CI, and no credential in a log (section 4).
 - **Reading of the small-groups rule, for Roberto to confirm or change:** the cell is the group of companies defined by the sector, the quintile or the cross of the two, and what counts is the number of distinct companies (CIK) in the group. A count of company-years inside a cell with 5 or more companies can be small (for example, a few company-years without an account in a large sector).
 - **Decisions of 2026-11-30, in the same review as EUA-03:** the EUA-03 card approved as is, with the reading of the small-groups rule confirmed; the laboratory redirected to empirical validation (section 9), with the new queue order (section 7); the US-EXP-005 card and, after it, the US-EXP-006 card (coverage) for Roberto's approval; the confirmation plan (section 10), as a plan only.
+- **Decisions of 2026-11-30, after EUA-03:** the EUA-03 result accepted, with the worst-group-of-the-two-dates reading approved (the conservative one); in the US, the M-score was barely tested, because 83.3% of the non-financial companies do not have it, which calls for US-EXP-008; the US-EXP-005 card approved with three adjustments (the time split in 2011 to 2016, 2017 and 2018 to 2024; the direction fixed by the mechanism; the top decile within the companies evaluated by v1) and v1 and v2 reported in 2018 to 2024 as description; the confirmation plan dates approved (section 10); the queue updated (section 7); the money-trail design approved.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)
@@ -249,7 +274,7 @@ The starting point, from the data we already have:
 
 **Working hypothesis:** v1 measures financial strain more than manipulation. **Central question of the laboratory:** does any signal carry information about restatement beyond leverage? The experiments in the queue (section 7) answer it in that order, one at a time.
 
-## 10. Confirmation plan (plan only)
+## 10. Confirmation plan (dates approved)
 
 A US confirmatory test on the reserved data: fiscal years 2025, with the public version at the cutoff and the 8-K item 4.02 outcome within 12 months, by the rules of the US study.
 
@@ -257,5 +282,5 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 - **The earliest date to download the 8-Ks and compute:** 2027-05-01, when the SEC `submissions.zip` already carries the filings up to 2027-04-30. Proposal: compute on the first business day, 2027-05-03, downloading on that day the `submissions.zip` and the Financial Statement Data Sets quarters up to 2026q2, which carry the filings up to the last cutoff (2026-04-30).
 - **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory.
 - **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
-- **Proposed deadline:** 2027-03-31 (a Wednesday) for the pre-registration, the freeze and the timestamp, with the laboratory's two candidates, if any, chosen by 2027-02-26 (a Friday), to give Roberto a month of review before the last window closes.
+- **Dates approved by Roberto (2026-11-30):** the laboratory candidates chosen by 2027-02-26 (a Friday); the pre-registration, the freeze and the timestamp by 2027-03-31 (a Wednesday); the computation on 2027-05-03, downloading the `submissions.zip` and the Financial Statement Data Sets up to 2026q2 only on that day. Until then, no new quarter is downloaded.
 

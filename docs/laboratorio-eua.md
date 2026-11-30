@@ -107,7 +107,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 
 - **Objetivo:** saber se algum sinal traz informação sobre a republicação além do endividamento (seção 9).
 - **Parte A:** a DR de cada regra (v1, v2) e de cada sinal isolado (M-score, TATA, DSRI, salto do DPO, juro implícito, Benford) dentro dos decis de alavancagem de cada exercício, combinada entre os decis, com bootstrap por companhia, ao lado da DR sem estratificar.
-- **Parte B, com divisão no tempo:** toda escolha (sinais, direção, combinação, desempate) só com os exercícios de 2011 a 2017. Depois, uma única medida em 2018 a 2024, contra a ordenação só pela alavancagem, nos orçamentos de 1%, 5% e 10%, com a diferença pareada e o bootstrap por companhia.
+- **Parte B, com divisão no tempo:** toda escolha (sinais, combinação, desempate) só com os exercícios de 2011 a 2016, com 2017 de intervalo (ajuste de Roberto de 30/11/2026: um rótulo só entra numa escolha se a janela dele fechou antes do primeiro corte do período de medida), e a direção fixada pelo mecanismo. Depois, uma única medida em 2018 a 2024, contra a ordenação só pela alavancagem, nos orçamentos de 1%, 5% e 10%, com a diferença pareada e o bootstrap por companhia.
 - **Linhas de base:** a alavancagem; o histórico de 8-K com o item 4.02 já conhecido na data de corte (só os 8-K anteriores ao corte de cada empresa-ano); o sorteio com o mesmo orçamento.
 - **Modelos:** só regras e, no máximo, uma logística com os decis de alavancagem e os sinais que já existem, com erro agrupado por companhia; nenhuma variável nova e nenhum aprendizado de máquina.
 - **Na ficha, antes de rodar:** os critérios de "acrescenta" e de "não acrescenta", por extenso.
@@ -116,7 +116,27 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 ### US-EXP-006 · Rastro do dinheiro
 
 - **Objetivo:** medir caixa e lucro cuja origem os próprios dados públicos não explicam, pelos seis componentes de [`docs/rastro-do-dinheiro.md`](rastro-do-dinheiro.md), descontados os explicadores legítimos visíveis.
-- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2017 e uma medida em 2018 a 2024).
+- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A extensão da reserva aos 10-Q, para o R5, está aprovada em princípio (30/11/2026), com teste de que nenhum 10-Q de exercício de 2025 em diante é lido.
+
+### US-EXP-008 · M-score com cobertura ampliada
+
+- **Motivo:** o EUA-03 mostrou que o M-score só existe em 16,7% das não financeiras americanas; das sem SG&A, 42,2% trazem o mesmo conceito pela soma das despesas gerais e administrativas com as de vendas; das sem dívida de longo prazo, 9.625 também não têm juros.
+- **Variantes, todas escritas antes de qualquer contagem com o desfecho:**
+  - a) o M-score de oito variáveis com as contas completadas só pelo mesmo conceito (o grupo 1 do EUA-03: a SG&A pela soma; a dívida de longo prazo pela dívida total menos a parcela corrente);
+  - b) a variante (a) mais a dívida de longo prazo igual a zero quando a companhia não tem nenhuma tag de dívida nem de juros em t e em t−1, uma suposição declarada como tal;
+  - c) a versão de cinco variáveis do próprio Beneish (1999), só com os coeficientes e o corte do artigo, conferidos no texto com página. O artigo não está no ambiente (verificado em 30/11/2026): sem ele, a variante não roda, a ficha diz isso, e Roberto providencia o PDF.
+- **Ordem:** primeiro a cobertura de cada variante, sem o desfecho; depois a avaliação pelo método do US-EXP-005 (a mesma divisão no tempo, dentro dos decis de alavancagem, contra a alavancagem e o histórico de 4.02).
+- **Limite:** o mapa congelado não muda; as variantes são candidatas ao teste confirmatório. A ficha vem depois do resultado do US-EXP-005.
+
+### US-EXP-007 · Linha de base no estilo Bao
+
+- **Objetivo:** a régua de cima, o quanto um algoritmo sem teoria tira dos mesmos números; a regra boba é a régua de baixo.
+- **Entrada:** as mesmas empresa-anos, com cerca de 28 números brutos das demonstrações na versão pública no corte (caixa, recebíveis, estoques, ativo, passivo circulante, dívida, receita, custo, lucro e outros), sem índices montados à mão, como em Bao e outros (2020).
+- **Modelo:** um conjunto de árvores para eventos raros, como o RUSBoost de Bao, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024.
+- **A lição de Walker (Econ Journal Watch, 2021):** cada episódio conta uma vez, e uma companhia que já tinha republicado não infla o resultado; o histórico de 4.02 é linha de base.
+- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o histórico de 4.02, o v1, o v2, as variantes do US-EXP-008 e os componentes do rastro; métricas: precisão no topo, lift e NDCG@k.
+- **Limites:** nunca entra no produto (é caixa-preta), não mexe nos motores e não é comparável com os números do artigo de Bao (outro desfecho, outro período, outra fonte).
+- **Dependência:** a ficha propõe a biblioteca (por exemplo, scikit-learn), a versão e o motivo, restrita ao laboratório; nenhuma dependência entra antes da aprovação da ficha por Roberto.
 
 ### US-EXP-001 · Confusão estrutural
 
@@ -165,7 +185,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - o desempate (CIK e exercício) e a posição das empresa-anos sem valor (no fim);
   - a semente e o número de reamostragens.
 - **Limites:** o rótulo é a declaração de não confiabilidade; muitas ordenações sobre os mesmos dados, então só descrição.
-- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2017 e uma única medida em 2018 a 2024.
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024.
 
 ### US-EXP-004 · Diagnóstico e ablação por sinal
 
@@ -179,7 +199,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - se o quantil de 90% é refeito em cada ablação;
   - as métricas, a semente e o número de reamostragens.
 - **Limites:** ablação sobre os mesmos dados; não diz qual sinal "funciona".
-- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2017 e uma única medida em 2018 a 2024.
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024.
 
 ### EUA-02 · Sensibilidade aos juros pagos
 
@@ -218,13 +238,17 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 
 1. **Portão 4 (implementação isolada do que Roberto aprovou):** só a estrutura comum: o registro, a reserva, a procedência, a saída só de agregados, as barreiras e o teste da reserva, com testes e o CI relatado job por job. Feito em 30/11/2026; nenhum experimento roda sem a ficha aprovada.
 2. **Um experimento por vez (acréscimo c):** a ficha, a aprovação de Roberto, a execução, um relatório curto e só então a próxima ficha. O registro recusa uma ficha nova enquanto a anterior não tiver o resultado e o relatório, e o comando recusa rodar uma ficha sem a aprovação registrada.
-3. **Ordem dos experimentos (redirecionamento de 30/11/2026):**
-   1. EUA-03 (ficha aprovada e rodada em 30/11/2026);
-   2. US-EXP-005 · além do endividamento;
-   3. US-EXP-006 · rastro do dinheiro: primeiro a cobertura, sem o desfecho; a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método;
-   4. US-EXP-003 e US-EXP-004, com a mesma divisão no tempo;
-   5. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos;
-   6. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
+3. **Ordem dos experimentos (fila atualizada por Roberto em 30/11/2026, depois do EUA-03):**
+   1. US-EXP-005 · além do endividamento (ficha aprovada com três ajustes);
+   2. US-EXP-008 · M-score com cobertura ampliada (ficha depois do resultado do US-EXP-005);
+   3. US-EXP-006 · rastro do dinheiro: a cobertura e depois a avaliação, pelo mesmo método;
+   4. US-EXP-007 · linha de base no estilo Bao;
+   5. US-EXP-003 e US-EXP-004, com a mesma divisão no tempo;
+   6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
+   7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
+
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito.
+
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
 
@@ -238,6 +262,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - d) o repositório privado só neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial em log (seção 4).
 - **Leitura dos grupos pequenos, para Roberto confirmar ou mudar:** a célula é o grupo de companhias definido pelo setor, pelo quintil ou pelo cruzamento dos dois, e conta-se o número de companhias distintas (CIK) do grupo. Uma contagem de empresa-anos dentro de uma célula com 5 ou mais companhias pode ser pequena (por exemplo, poucas empresa-anos sem uma conta num setor grande).
 - **Decisões de 30/11/2026, na mesma revisão do EUA-03:** a ficha do EUA-03 aprovada como está, com a leitura dos grupos pequenos confirmada; o laboratório redirecionado para a validação empírica (seção 9), com a nova ordem da fila (seção 7); a ficha do US-EXP-005 e, depois dela, a do US-EXP-006 (cobertura) para a aprovação de Roberto; o plano da confirmação (seção 10), só como plano.
+- **Decisões de 30/11/2026, depois do EUA-03:** o resultado do EUA-03 aceito, com a leitura do pior grupo das duas datas aprovada (a conservadora); nos EUA, o M-score quase não foi testado, porque 83,3% das não financeiras não o têm, o que pede o US-EXP-008; a ficha do US-EXP-005 aprovada com três ajustes (a divisão no tempo em 2011 a 2016, 2017 e 2018 a 2024; a direção fixada pelo mecanismo; o decil superior dentro das avaliadas pelo v1) e o v1 e o v2 relatados em 2018 a 2024 como descrição; as datas do plano da confirmação aprovadas (seção 10); a fila atualizada (seção 7); o desenho do rastro do dinheiro aprovado.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
@@ -249,7 +274,7 @@ O ponto de partida, pelos dados que já temos:
 
 **Hipótese de trabalho:** o v1 mede aperto financeiro mais do que manipulação. **Pergunta central do laboratório:** algum sinal traz informação sobre a republicação além do endividamento? Os experimentos da fila (seção 7) respondem a ela nessa ordem, um por vez.
 
-## 10. Plano da confirmação (só plano)
+## 10. Plano da confirmação (datas aprovadas)
 
 Um teste confirmatório americano nos dados reservados: os exercícios de 2025, com a versão pública no corte e o desfecho 8-K com o item 4.02 em 12 meses, pelas regras do estudo dos EUA.
 
@@ -257,4 +282,4 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **A data mais cedo para baixar os 8-K e calcular:** 01/05/2027, quando o `submissions.zip` da SEC já traz as entregas até 30/04/2027. Proposta: calcular no primeiro dia útil, 03/05/2027, baixando nesse dia o `submissions.zip` e os trimestres dos Financial Statement Data Sets até 2026q2, que trazem as entregas até o último corte (30/04/2026).
 - **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório.
 - **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
-- **Data-limite proposta:** 31/03/2027 (quarta-feira) para o pré-registro, o congelamento e o carimbo, com os dois candidatos do laboratório, se houver, escolhidos até 26/02/2027 (sexta-feira), para dar um mês à revisão de Roberto antes do fechamento da última janela.
+- **Datas aprovadas por Roberto (30/11/2026):** os candidatos do laboratório escolhidos até 26/02/2027 (sexta-feira); o pré-registro, o congelamento e o carimbo até 31/03/2027 (quarta-feira); o cálculo em 03/05/2027, baixando o `submissions.zip` e os Financial Statement Data Sets até 2026q2 só nesse dia. Até lá, nenhum trimestre novo é baixado.
