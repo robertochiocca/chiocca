@@ -141,7 +141,7 @@ O critério: vale o texto registrado; dentro dele, a regra específica prevalece
 | EUA-06e | desvio documentado, sem recálculo; a divisão por tag achou 39 das 132 com minoritário dentro do patrimônio líquido | CONFIRMED METHODOLOGICAL DEVIATION + DOCUMENTATION GAP, ALTA | depois do resultado, seção 6 (e); laboratório como candidato exploratório |
 | EUA-07 e EUA-08 | só registro | ENGINEERING WEAKNESS e DOCUMENTATION GAP, BAIXA | registro de achados |
 | EUA-09 | registro e nota | DOCUMENTATION GAP, BAIXA | depois do resultado, seção 7 |
-| EUA-10 | aprovado em princípio, depois da entrega da passada 2 | ENGINEERING WEAKNESS, BAIXA | a fazer, em commits próprios |
+| EUA-10 | feito depois da entrega da passada 2, em commits próprios (portão 2b) | ENGINEERING WEAKNESS, BAIXA | `45313f9`, `8d30ebc` e `f81c772`; `docs/eua_protecao_registro.json` |
 | EUA-18 | registrar | DOCUMENTATION GAP, BAIXA | registro de achados |
 
 A varredura das regras importadas do estudo 1 está no anexo B do registro: nenhuma regra não aplicada e não escrita muda um número registrado (a conta repetida da emenda 8 não ocorre; as marcas não entram em cálculo).
@@ -246,3 +246,21 @@ Ver o [registro de achados](registro-de-achados.md), seção dos testes, com as 
 ## 18. Produção
 
 A API é FastAPI só local (uvicorn em 127.0.0.1), com rotas GET, o lacre e o modo demonstração, sem autenticação nem limite de pedidos; o deploy é só a demonstração estática no GitHub Pages (o deploy da API está adiado por decisão registrada); o CI cobre lint, formatação, tipos, testes em duas versões do Python, auditoria de dependências, testes de tela com axe e a demonstração; quase não há log (quatro chamadas de `logging` no pacote); não há backup além dos manifestos de SHA-256 dos dados baixados (BR-06).
+
+## 19. A revisão de Roberto da passada 2 (30/11/2026, portão 2b)
+
+**Situação final da auditoria.** O resultado dos EUA fica como está, com três ressalvas documentadas ao lado: EUA-01 (sem efeito numérico), EUA-02 (interpretação) e EUA-06e (desvio sem recálculo, efeito desconhecido). Os estudos brasileiros ficam sem achado confirmado. Nenhum arquivo registrado mudou.
+
+| Achado | Decisão de Roberto | Situação |
+| --- | --- | --- |
+| EUA-10 | proteção do resultado | feito: testes que falham com o carimbo (`45313f9`), recusa pelo carimbo (`8d30ebc`) e registro de SHA-256 (`f81c772`) |
+| BR-01 | ponto de entrada de 2010 a 2023 e aviso no topo do como-reproduzir | feito (`431b76e`) |
+| BR-02 | texto neutro: "Irregularidade admitida pela companhia" | feito (`ba53d91`); `fraude_confirmada` fica como código interno herdado do gabarito do estudo 1 |
+| BR-03 | job manual de 2010 a 2023, sem artefato e com log agregado | escrito e testado (`770bf67`), não acionado; três testes ficam fora porque dependem do FRE e do índice do IPE de 2024 |
+| BR-04 | prática dos próximos pré-registros | nada muda agora |
+| BR-05 | uma linha no plano do v2 | feito (`50d73ab`) |
+| BR-06 | só quando o deploy for decidido | adiado |
+| BR-12 | a contagem no job manual | sem leitura antes do resultado |
+| BR-13 | leitura por dia, numa nota datada | feito (`bdbb839`); não é emenda |
+
+As versões em inglês dos seis documentos da auditoria estão em `docs/en/audit/`, com os pares no teste de paridade.
