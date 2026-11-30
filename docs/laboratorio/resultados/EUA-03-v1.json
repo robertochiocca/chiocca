@@ -1,0 +1,846 @@
+{
+ "id": "EUA-03",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": false,
+ "linha_de_base": {
+  "registrado": {
+   "nao_financeiras": 50255,
+   "mscore_calculavel": 8406,
+   "sem_emprestimos_lp": 25427,
+   "sem_despesas_vendas": 26653
+  },
+  "refeito": {
+   "nao_financeiras": 50255,
+   "mscore_calculavel": 8406,
+   "sem_emprestimos_lp": 25427,
+   "sem_despesas_vendas": 26653
+  },
+  "igual": true
+ },
+ "leitura_dos_grupos": {
+  "pt": "cada empresa-ano ausente fica no primeiro grupo que cobre todas as datas em que a conta do mapa falta (o pior grupo dessas datas)",
+  "en": "each missing company-year goes into the first group that covers every date at which the map account is missing (the worst group across those dates)"
+ },
+ "divida_lp": {
+  "todas": {
+   "por": [
+    "conjunto"
+   ],
+   "celulas": [
+    {
+     "conjunto": "todas",
+     "companhias": 5528,
+     "empresa_anos": 25427,
+     "grupo_1": 203,
+     "grupo_2": 6904,
+     "grupo_3": 712,
+     "grupo_4": 17607,
+     "grupo_sem_data_t1": 1,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 9625
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "por_quintil": {
+   "por": [
+    "quintil"
+   ],
+   "celulas": [
+    {
+     "quintil": "1",
+     "companhias": 2584,
+     "empresa_anos": 8562,
+     "grupo_1": 34,
+     "grupo_2": 1948,
+     "grupo_3": 116,
+     "grupo_4": 6463,
+     "grupo_sem_data_t1": 1,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 3128
+    },
+    {
+     "quintil": "2",
+     "companhias": 1999,
+     "empresa_anos": 7000,
+     "grupo_1": 37,
+     "grupo_2": 1961,
+     "grupo_3": 103,
+     "grupo_4": 4899,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 3040
+    },
+    {
+     "quintil": "3",
+     "companhias": 1479,
+     "empresa_anos": 5662,
+     "grupo_1": 44,
+     "grupo_2": 1486,
+     "grupo_3": 168,
+     "grupo_4": 3964,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 2268
+    },
+    {
+     "quintil": "4",
+     "companhias": 762,
+     "empresa_anos": 2893,
+     "grupo_1": 40,
+     "grupo_2": 1015,
+     "grupo_3": 164,
+     "grupo_4": 1674,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 865
+    },
+    {
+     "quintil": "5",
+     "companhias": 297,
+     "empresa_anos": 1229,
+     "grupo_1": 48,
+     "grupo_2": 486,
+     "grupo_3": 161,
+     "grupo_4": 534,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 282
+    },
+    {
+     "quintil": "sem_ativo",
+     "companhias": 55,
+     "empresa_anos": 81,
+     "grupo_1": 0,
+     "grupo_2": 8,
+     "grupo_3": 0,
+     "grupo_4": 73,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0,
+     "grupo_4_sem_juros": 42
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "por_tag": {
+   "por": [
+    "conjunto"
+   ],
+   "celulas": [
+    {
+     "conjunto": "todas",
+     "companhias": 5528,
+     "empresa_anos": 25427,
+     "com_a_tag": {
+      "LongTermDebt": 1122,
+      "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": 16,
+      "LongTermDebtCurrent": 1771,
+      "LongTermDebtAndCapitalLeaseObligationsCurrent": 253,
+      "LongTermNotesPayable": 2735,
+      "LongTermLineOfCredit": 1521,
+      "SeniorLongTermNotes": 444,
+      "ConvertibleLongTermNotesPayable": 1300,
+      "LongTermLoansPayable": 787,
+      "SecuredLongTermDebt": 616,
+      "UnsecuredLongTermDebt": 199,
+      "OtherLongTermDebtNoncurrent": 649,
+      "NotesPayableRelatedPartiesNoncurrent": 835,
+      "FinanceLeaseLiabilityNoncurrent": 1199,
+      "DebtLongtermAndShorttermCombinedAmount": 1,
+      "DebtInstrumentCarryingAmount": 36
+     },
+     "com_valor_zero": {
+      "LongTermDebt": 169,
+      "LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities": 0,
+      "LongTermDebtCurrent": 326,
+      "LongTermDebtAndCapitalLeaseObligationsCurrent": 16,
+      "LongTermNotesPayable": 400,
+      "LongTermLineOfCredit": 304,
+      "SeniorLongTermNotes": 42,
+      "ConvertibleLongTermNotesPayable": 249,
+      "LongTermLoansPayable": 106,
+      "SecuredLongTermDebt": 92,
+      "UnsecuredLongTermDebt": 29,
+      "OtherLongTermDebtNoncurrent": 79,
+      "NotesPayableRelatedPartiesNoncurrent": 149,
+      "FinanceLeaseLiabilityNoncurrent": 144,
+      "DebtLongtermAndShorttermCombinedAmount": 0,
+      "DebtInstrumentCarryingAmount": 5
+     }
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "sga": {
+  "todas": {
+   "por": [
+    "conjunto"
+   ],
+   "celulas": [
+    {
+     "conjunto": "todas",
+     "companhias": 5298,
+     "empresa_anos": 26653,
+     "grupo_1": 11241,
+     "grupo_2": 11278,
+     "grupo_3": 2848,
+     "grupo_4": 1284,
+     "grupo_sem_data_t1": 2,
+     "grupo_inconsistente": 0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "por_quintil": {
+   "por": [
+    "quintil"
+   ],
+   "celulas": [
+    {
+     "quintil": "1",
+     "companhias": 2262,
+     "empresa_anos": 7186,
+     "grupo_1": 2579,
+     "grupo_2": 3801,
+     "grupo_3": 462,
+     "grupo_4": 342,
+     "grupo_sem_data_t1": 2,
+     "grupo_inconsistente": 0
+    },
+    {
+     "quintil": "2",
+     "companhias": 1695,
+     "empresa_anos": 6075,
+     "grupo_1": 3154,
+     "grupo_2": 2458,
+     "grupo_3": 348,
+     "grupo_4": 115,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0
+    },
+    {
+     "quintil": "3",
+     "companhias": 1353,
+     "empresa_anos": 5217,
+     "grupo_1": 2854,
+     "grupo_2": 1876,
+     "grupo_3": 334,
+     "grupo_4": 153,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0
+    },
+    {
+     "quintil": "4",
+     "companhias": 958,
+     "empresa_anos": 4120,
+     "grupo_1": 1709,
+     "grupo_2": 1528,
+     "grupo_3": 605,
+     "grupo_4": 278,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0
+    },
+    {
+     "quintil": "5",
+     "companhias": 620,
+     "empresa_anos": 3960,
+     "grupo_1": 928,
+     "grupo_2": 1566,
+     "grupo_3": 1094,
+     "grupo_4": 372,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0
+    },
+    {
+     "quintil": "sem_ativo",
+     "companhias": 69,
+     "empresa_anos": 95,
+     "grupo_1": 17,
+     "grupo_2": 49,
+     "grupo_3": 5,
+     "grupo_4": 24,
+     "grupo_sem_data_t1": 0,
+     "grupo_inconsistente": 0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "por_tag": {
+   "por": [
+    "conjunto"
+   ],
+   "celulas": [
+    {
+     "conjunto": "todas",
+     "companhias": 5298,
+     "empresa_anos": 26653,
+     "com_a_tag": {
+      "GeneralAndAdministrativeExpense": 22098,
+      "SellingAndMarketingExpense": 9376,
+      "SellingExpense": 1558,
+      "MarketingAndAdvertisingExpense": 752,
+      "MarketingExpense": 415,
+      "OtherSellingGeneralAndAdministrativeExpense": 322,
+      "OperatingExpenses": 16518,
+      "CostsAndExpenses": 6801
+     },
+     "com_valor_zero": {
+      "GeneralAndAdministrativeExpense": 8,
+      "SellingAndMarketingExpense": 33,
+      "SellingExpense": 13,
+      "MarketingAndAdvertisingExpense": 17,
+      "MarketingExpense": 4,
+      "OtherSellingGeneralAndAdministrativeExpense": 3,
+      "OperatingExpenses": 4,
+      "CostsAndExpenses": 5
+     }
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "cobertura_do_mscore": {
+  "por_quintil": {
+   "por": [
+    "quintil"
+   ],
+   "celulas": [
+    {
+     "quintil": "1",
+     "companhias": 2872,
+     "empresa_anos": 10028,
+     "mscore_calculavel": 234
+    },
+    {
+     "quintil": "2",
+     "companhias": 2470,
+     "empresa_anos": 10018,
+     "mscore_calculavel": 895
+    },
+    {
+     "quintil": "3",
+     "companhias": 2261,
+     "empresa_anos": 10018,
+     "mscore_calculavel": 1471
+    },
+    {
+     "quintil": "4",
+     "companhias": 1930,
+     "empresa_anos": 10018,
+     "mscore_calculavel": 2706
+    },
+    {
+     "quintil": "5",
+     "companhias": 1324,
+     "empresa_anos": 10024,
+     "mscore_calculavel": 3100
+    },
+    {
+     "quintil": "sem_ativo",
+     "companhias": 94,
+     "empresa_anos": 149,
+     "mscore_calculavel": 0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "por_setor": {
+   "por": [
+    "setor"
+   ],
+   "celulas": [
+    {
+     "setor": "01",
+     "companhias": 44,
+     "empresa_anos": 190,
+     "mscore_calculavel": 71
+    },
+    {
+     "setor": "07",
+     "companhias": 19,
+     "empresa_anos": 103,
+     "mscore_calculavel": 20
+    },
+    {
+     "setor": "09",
+     "companhias": 6,
+     "empresa_anos": 26,
+     "mscore_calculavel": 1
+    },
+    {
+     "setor": "10",
+     "companhias": 103,
+     "empresa_anos": 348,
+     "mscore_calculavel": 33
+    },
+    {
+     "setor": "12",
+     "companhias": 32,
+     "empresa_anos": 181,
+     "mscore_calculavel": 20
+    },
+    {
+     "setor": "13",
+     "companhias": 467,
+     "empresa_anos": 2528,
+     "mscore_calculavel": 55
+    },
+    {
+     "setor": "14",
+     "companhias": 28,
+     "empresa_anos": 186,
+     "mscore_calculavel": 59
+    },
+    {
+     "setor": "15",
+     "companhias": 51,
+     "empresa_anos": 269,
+     "mscore_calculavel": 10
+    },
+    {
+     "setor": "16",
+     "companhias": 25,
+     "empresa_anos": 211,
+     "mscore_calculavel": 34
+    },
+    {
+     "setor": "17",
+     "companhias": 35,
+     "empresa_anos": 203,
+     "mscore_calculavel": 47
+    },
+    {
+     "setor": "20",
+     "companhias": 226,
+     "empresa_anos": 1251,
+     "mscore_calculavel": 390
+    },
+    {
+     "setor": "21",
+     "companhias": 20,
+     "empresa_anos": 115,
+     "mscore_calculavel": 24
+    },
+    {
+     "setor": "22",
+     "companhias": 16,
+     "empresa_anos": 124,
+     "mscore_calculavel": 58
+    },
+    {
+     "setor": "23",
+     "companhias": 56,
+     "empresa_anos": 326,
+     "mscore_calculavel": 131
+    },
+    {
+     "setor": "24",
+     "companhias": 32,
+     "empresa_anos": 200,
+     "mscore_calculavel": 77
+    },
+    {
+     "setor": "25",
+     "companhias": 32,
+     "empresa_anos": 256,
+     "mscore_calculavel": 103
+    },
+    {
+     "setor": "26",
+     "companhias": 51,
+     "empresa_anos": 322,
+     "mscore_calculavel": 138
+    },
+    {
+     "setor": "27",
+     "companhias": 69,
+     "empresa_anos": 377,
+     "mscore_calculavel": 89
+    },
+    {
+     "setor": "28",
+     "companhias": 1231,
+     "empresa_anos": 6832,
+     "mscore_calculavel": 1140
+    },
+    {
+     "setor": "29",
+     "companhias": 34,
+     "empresa_anos": 210,
+     "mscore_calculavel": 44
+    },
+    {
+     "setor": "30",
+     "companhias": 63,
+     "empresa_anos": 441,
+     "mscore_calculavel": 149
+    },
+    {
+     "setor": "31",
+     "companhias": 18,
+     "empresa_anos": 140,
+     "mscore_calculavel": 30
+    },
+    {
+     "setor": "32",
+     "companhias": 32,
+     "empresa_anos": 193,
+     "mscore_calculavel": 70
+    },
+    {
+     "setor": "33",
+     "companhias": 66,
+     "empresa_anos": 570,
+     "mscore_calculavel": 257
+    },
+    {
+     "setor": "34",
+     "companhias": 98,
+     "empresa_anos": 763,
+     "mscore_calculavel": 234
+    },
+    {
+     "setor": "35",
+     "companhias": 339,
+     "empresa_anos": 2383,
+     "mscore_calculavel": 655
+    },
+    {
+     "setor": "36",
+     "companhias": 589,
+     "empresa_anos": 3862,
+     "mscore_calculavel": 816
+    },
+    {
+     "setor": "37",
+     "companhias": 202,
+     "empresa_anos": 1381,
+     "mscore_calculavel": 488
+    },
+    {
+     "setor": "38",
+     "companhias": 572,
+     "empresa_anos": 3836,
+     "mscore_calculavel": 674
+    },
+    {
+     "setor": "39",
+     "companhias": 83,
+     "empresa_anos": 450,
+     "mscore_calculavel": 82
+    },
+    {
+     "setor": "40",
+     "companhias": 14,
+     "empresa_anos": 104,
+     "mscore_calculavel": 0
+    },
+    {
+     "setor": "42",
+     "companhias": 33,
+     "empresa_anos": 266,
+     "mscore_calculavel": 0
+    },
+    {
+     "setor": "44",
+     "companhias": 28,
+     "empresa_anos": 223,
+     "mscore_calculavel": 20
+    },
+    {
+     "setor": "45",
+     "companhias": 41,
+     "empresa_anos": 298,
+     "mscore_calculavel": 0
+    },
+    {
+     "setor": "46",
+     "companhias": 24,
+     "empresa_anos": 189,
+     "mscore_calculavel": 9
+    },
+    {
+     "setor": "47",
+     "companhias": 58,
+     "empresa_anos": 292,
+     "mscore_calculavel": 15
+    },
+    {
+     "setor": "48",
+     "companhias": 244,
+     "empresa_anos": 1457,
+     "mscore_calculavel": 212
+    },
+    {
+     "setor": "49",
+     "companhias": 287,
+     "empresa_anos": 1843,
+     "mscore_calculavel": 123
+    },
+    {
+     "setor": "50",
+     "companhias": 168,
+     "empresa_anos": 996,
+     "mscore_calculavel": 289
+    },
+    {
+     "setor": "51",
+     "companhias": 128,
+     "empresa_anos": 752,
+     "mscore_calculavel": 237
+    },
+    {
+     "setor": "52",
+     "companhias": 18,
+     "empresa_anos": 158,
+     "mscore_calculavel": 50
+    },
+    {
+     "setor": "53",
+     "companhias": 31,
+     "empresa_anos": 267,
+     "mscore_calculavel": 83
+    },
+    {
+     "setor": "54",
+     "companhias": 40,
+     "empresa_anos": 214,
+     "mscore_calculavel": 21
+    },
+    {
+     "setor": "55",
+     "companhias": 49,
+     "empresa_anos": 352,
+     "mscore_calculavel": 138
+    },
+    {
+     "setor": "56",
+     "companhias": 57,
+     "empresa_anos": 479,
+     "mscore_calculavel": 106
+    },
+    {
+     "setor": "57",
+     "companhias": 33,
+     "empresa_anos": 205,
+     "mscore_calculavel": 52
+    },
+    {
+     "setor": "58",
+     "companhias": 129,
+     "empresa_anos": 802,
+     "mscore_calculavel": 43
+    },
+    {
+     "setor": "59",
+     "companhias": 208,
+     "empresa_anos": 1047,
+     "mscore_calculavel": 147
+    },
+    {
+     "setor": "70",
+     "companhias": 67,
+     "empresa_anos": 429,
+     "mscore_calculavel": 7
+    },
+    {
+     "setor": "72",
+     "companhias": 58,
+     "empresa_anos": 261,
+     "mscore_calculavel": 43
+    },
+    {
+     "setor": "73",
+     "companhias": 1525,
+     "empresa_anos": 7868,
+     "mscore_calculavel": 510
+    },
+    {
+     "setor": "75",
+     "companhias": 23,
+     "empresa_anos": 121,
+     "mscore_calculavel": 0
+    },
+    {
+     "setor": "76",
+     "companhias": 8,
+     "empresa_anos": 35,
+     "mscore_calculavel": 9
+    },
+    {
+     "setor": "78",
+     "companhias": 71,
+     "empresa_anos": 297,
+     "mscore_calculavel": 8
+    },
+    {
+     "setor": "79",
+     "companhias": 123,
+     "empresa_anos": 527,
+     "mscore_calculavel": 30
+    },
+    {
+     "setor": "80",
+     "companhias": 188,
+     "empresa_anos": 961,
+     "mscore_calculavel": 67
+    },
+    {
+     "setor": "82",
+     "companhias": 65,
+     "empresa_anos": 347,
+     "mscore_calculavel": 20
+    },
+    {
+     "setor": "83",
+     "companhias": 8,
+     "empresa_anos": 32,
+     "mscore_calculavel": 12
+    },
+    {
+     "setor": "87",
+     "companhias": 214,
+     "empresa_anos": 1056,
+     "mscore_calculavel": 146
+    },
+    {
+     "setor": "99",
+     "companhias": 7,
+     "empresa_anos": 19,
+     "mscore_calculavel": 0
+    },
+    {
+     "setor": "outros",
+     "companhias": 17,
+     "empresa_anos": 81,
+     "mscore_calculavel": 10
+    }
+   ],
+   "celulas_em_outros": 6,
+   "celulas_suprimidas": 0
+  },
+  "por_exercicio": {
+   "por": [
+    "exercicio"
+   ],
+   "celulas": [
+    {
+     "exercicio": 2011,
+     "companhias": 3386,
+     "empresa_anos": 3386,
+     "mscore_calculavel": 589
+    },
+    {
+     "exercicio": 2012,
+     "companhias": 3928,
+     "empresa_anos": 3928,
+     "mscore_calculavel": 687
+    },
+    {
+     "exercicio": 2013,
+     "companhias": 3939,
+     "empresa_anos": 3940,
+     "mscore_calculavel": 702
+    },
+    {
+     "exercicio": 2014,
+     "companhias": 3936,
+     "empresa_anos": 3940,
+     "mscore_calculavel": 697
+    },
+    {
+     "exercicio": 2015,
+     "companhias": 3767,
+     "empresa_anos": 3768,
+     "mscore_calculavel": 681
+    },
+    {
+     "exercicio": 2016,
+     "companhias": 3486,
+     "empresa_anos": 3487,
+     "mscore_calculavel": 649
+    },
+    {
+     "exercicio": 2017,
+     "companhias": 3453,
+     "empresa_anos": 3454,
+     "mscore_calculavel": 677
+    },
+    {
+     "exercicio": 2018,
+     "companhias": 3528,
+     "empresa_anos": 3529,
+     "mscore_calculavel": 670
+    },
+    {
+     "exercicio": 2019,
+     "companhias": 3278,
+     "empresa_anos": 3278,
+     "mscore_calculavel": 590
+    },
+    {
+     "exercicio": 2020,
+     "companhias": 3437,
+     "empresa_anos": 3437,
+     "mscore_calculavel": 535
+    },
+    {
+     "exercicio": 2021,
+     "companhias": 3734,
+     "empresa_anos": 3734,
+     "mscore_calculavel": 524
+    },
+    {
+     "exercicio": 2022,
+     "companhias": 3631,
+     "empresa_anos": 3631,
+     "mscore_calculavel": 489
+    },
+    {
+     "exercicio": 2023,
+     "companhias": 3441,
+     "empresa_anos": 3441,
+     "mscore_calculavel": 462
+    },
+    {
+     "exercicio": 2024,
+     "companhias": 3301,
+     "empresa_anos": 3302,
+     "mscore_calculavel": 454
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "execucao": {
+  "commit": "b1c36f4246074cab8c8ab5f30a0f04fad58a6865",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-11-30T12:27:02+00:00",
+  "fim": "2026-11-30T12:35:50+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "fsds": {
+    "sha256": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+    "origem": "local",
+    "trimestres": 68
+   }
+  }
+ }
+}
