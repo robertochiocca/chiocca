@@ -1,0 +1,185 @@
+# Laboratório dos EUA: proposta (portão 3)
+
+> Só documento, para a revisão de Roberto (30/11/2026). Nada do laboratório é implementado antes da aprovação (portão 4). Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e). A versão em inglês vem depois da revisão.
+
+## 1. O que o laboratório é, e o que não é
+
+- **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada. Um teste confirmatório novo nos EUA exigiria dados posteriores ao congelamento e um pré-registro próprio.
+- **O rótulo é uma declaração, não um problema confirmado.** O desfecho é o 8-K com o item 4.02: a ausência dele não prova ausência de problema, e uma taxa de alerta não é taxa de falso positivo sem um rótulo adequado. Nada é chamado de fraude.
+- **Os EUA não valem automaticamente para o Brasil.** Nada do laboratório muda os estudos brasileiros, os motores congelados ou o produto. Nada novo usa exercícios brasileiros de 2024 em diante; os diagnósticos brasileiros com 2010 a 2023 ficam fora deste documento.
+- **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles.
+
+## 2. Arquitetura e limites
+
+- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem `registro.py` (as fichas dos experimentos e a conferência delas), `procedencia.py` (de onde vem cada dado e o SHA-256 conferido), `saida.py` (a gravação só de agregados) e um módulo por experimento em `chiocca/laboratorio/eua/`.
+- **Reaproveitamento sem mexer:** as funções congeladas entram só por importação, sem cópia nem mudança: o mapa das contas (`chiocca/eua/mapa.py`), os sinais do v1 (`chiocca/sinais/`), o Benford e o escore do v2 (`chiocca/v2/motor_v2/`) e as medidas do estudo 2 (`chiocca/v2/estudo2/secundaria.py`: taxas, DR, bootstrap por companhia, limite inferior e ranking). Quando um experimento precisar de uma variação que a função congelada não oferece (por exemplo, o escore sem um sinal), ela é escrita no laboratório, com um teste que reproduz a função congelada quando a variação é desligada.
+- **Sem dependência nova:** só o que já está em `requirements-lock.txt` (pandas e numpy).
+- **Barreiras, com teste:**
+  - nenhum código congelado, do produto ou dos estudos importa o laboratório;
+  - o laboratório não escreve em nenhum arquivo registrado, em `docs/eua_*`, em `docs/carimbos/` nem em `resultados/eua/`, que ele só lê;
+  - os testes de congelamento e de proteção do resultado (`tests/test_eua_protecao.py`) continuam valendo sem exceção.
+- **Saídas:**
+  - as tabelas intermediárias ficam em `resultados/laboratorio/`, fora do Git;
+  - no Git, só agregados, em `docs/laboratorio/`, num JSON por execução e num documento gerado dele, com teste de igualdade;
+  - nenhum JSON do laboratório tem coluna ou chave por companhia (CIK, código, versão), e um teste confere;
+  - nenhuma lista ou ordem de empresas por alerta, nem em log.
+- **Execução:** um comando por experimento (`python -m chiocca.laboratorio.eua US-EXP-001 --rodar`). Ele recusa rodar se:
+  - a ficha do experimento não estiver commitada;
+  - o código tiver mudança local;
+  - um dado não tiver o SHA-256 da ficha;
+  - o resultado já existir. Uma nova versão do experimento exige uma ficha nova, com outro ID de versão.
+- **CI:** os testes do laboratório rodam no CI com dados sintéticos; as execuções reais são manuais, no ambiente que tem os dados.
+
+## 3. Registro de experimentos
+
+Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com o documento gerado ao lado, commitada antes de rodar. Os campos:
+
+| Campo | O que traz |
+| --- | --- |
+| ID e versão | por exemplo, `US-EXP-001`, versão 1 |
+| Objetivo e hipótese | a pergunta e o que se espera, escrito antes |
+| Classificação | exploratório, desenvolvimento, validação ou confirmatório; todos os desta fila são exploratórios |
+| Versões de código e de dados | o commit da ficha e o do código; o SHA-256 de cada entrada (seção 4) |
+| Universo, período, corte e critérios | quem entra, os exercícios, a versão pública no corte do cálculo único, as exclusões |
+| Linhas de base | contra o que se compara (a regra boba, o v1, o v2, um sinal isolado) |
+| Métricas | as medidas, com o intervalo e a regra de leitura |
+| Parâmetros e sementes | quintis, orçamentos, número de reamostragens, semente |
+| Ambiente | Python, o lock e a máquina |
+| Decisões escritas antes de rodar | as da seção 6 para o experimento |
+| O que o resultado não pode dizer | os limites da seção 1 e os próprios |
+| Resultados e limitações | preenchidos só pela execução, num JSON separado (`docs/laboratorio/resultados/<ID>.json`), com o commit, o Python, o SHA-256 do lock e das entradas, a semente e as horas de início e fim |
+
+## 4. Versionamento e procedência dos dados
+
+| Entrada | Onde está | Procedência e conferência |
+| --- | --- | --- |
+| Tabela por empresa-ano do cálculo único (78 colunas, com alerta por companhia e o desfecho) | `resultados/eua/empresa_anos.csv.gz`, fora do Git; cópia durável no repositório privado `chiocca-dados-privados` (commit `360bb0a`) | SHA-256 registrado em `docs/eua_depois_do_resultado.json`; nunca vai para documento, log, repositório público ou release pública |
+| `submissions.zip` do dia do cálculo (8-K) | `data/eua/edgar/`; cópia durável no repositório privado, em Git LFS | SHA-256 no manifesto (`data/eua_manifesto.csv`) e na execução do resultado; só para experimento que precise das datas dos 8-K além da coluna do desfecho |
+| Financial Statement Data Sets (68 trimestres) | `data/eua/fsds/`, fora do Git | dado público da SEC; SHA-256 no manifesto; os do dia do cálculo eram idênticos aos da Fase 0. Se faltarem, são baixados de novo da SEC e conferidos pelo manifesto |
+| Tabelas dos AAERs (era-py) | `data/eua/era_py/`, fora do Git | SHA-256 no manifesto |
+| Série DFF | `data/eua_dff.csv`, no Git | SHA-256 no manifesto e no registro do estudo |
+
+**Como o laboratório lê os dados do repositório privado sem expor a tabela por companhia:**
+1. `procedencia.py` procura o arquivo local e confere o SHA-256 registrado.
+2. Se ele faltar, clona o repositório privado com a credencial do ambiente numa pasta fora do Git (`data/privado/`, que entra no `.gitignore`), baixa só o arquivo pedido (`git lfs pull --include`) e confere o SHA-256. Se não bater, recusa.
+3. A tabela é lida em memória. Nenhuma cópia dela vai para `docs/`, para o log ou para um JSON versionado, e o documento só cita o nome do repositório privado, sem link para arquivo.
+4. Cada resultado registra, por entrada, o caminho, o SHA-256 e a origem (local, repositório privado ou SEC).
+
+## 5. Reprodução das execuções
+
+- **Determinismo:** cada ficha fixa a semente, a ordem das linhas e o número de reamostragens. O bootstrap usa a função congelada do estudo 2, por companhia.
+- **Ambiente:** Python 3.13 e o lock do repositório. O resultado guarda o SHA-256 do lock e de cada entrada, o bastante para rodar de novo e comparar byte a byte.
+- **Conferência:** um teste roda o código de cada experimento numa base sintética, com o resultado esperado escrito à mão. Uma segunda execução real só serve para conferir a reprodução e não substitui a primeira.
+
+## 6. Fila de experimentos candidatos
+
+Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado).
+
+### US-EXP-001 · Confusão estrutural
+
+- **Objetivo:** ver como os alertas do v1, do v2, da regra boba e de cada sinal se distribuem pelas variáveis de estrutura: crescimento das vendas, ROA, caixa operacional ÷ ativo, margem bruta, alavancagem, tamanho, setor, intensidade do imobilizado e volatilidade.
+- **Hipótese:** os alertas se concentram nos quintis extremos de crescimento e de alavancagem (Collins e Young, no [mapa da literatura](auditoria/mapa-literatura-engenharia.md)).
+- **Partes:**
+  - A, sem o desfecho: a taxa de alerta por quintil;
+  - B, com o desfecho, só se Roberto aprovar a parte A: a DR dentro de cada quintil, com bootstrap por companhia.
+- **Decisões a escrever antes de rodar:**
+  - a definição de cada variável, pelas contas do mapa congelado na versão usada;
+  - a intensidade do imobilizado como imobilizado ÷ ativo: é um desvio declarado da definição de Young, que usa valor de mercado;
+  - a janela da volatilidade (por exemplo, o desvio-padrão do ROA nos até três exercícios anteriores);
+  - os quintis dentro do exercício (`qcut` sobre `rank(method="first")`), e o que fazer com a variável faltante (fora do quintil, contada);
+  - o setor: SIC de 2 dígitos, com um mínimo de empresa-anos por célula e um grupo "outros";
+  - se a parte B roda, e com que semente e quantas reamostragens.
+- **Limites:** as mesmas variáveis também se associam às republicações, e confusão e mecanismo não se separam com estes dados; muitas comparações, sem correção, descritas como tal.
+
+### US-EXP-002 · Estabilidade e taxa de alerta
+
+- **Objetivo:** medir a taxa de alerta por exercício, por número de sinais calculáveis e por setor; a persistência do alerta de um exercício para o seguinte na mesma companhia; e a sobreposição entre o v1, o v2 e a regra boba. Sem o desfecho.
+- **Hipótese:** o v1 americano é estável porque depende sobretudo do DPO e do juro implícito (EUA-03); o v2 varia menos com a cobertura, porque o decil vem da construção.
+- **Decisões a escrever antes de rodar:**
+  - o par de exercícios seguidos: mesmo CIK, as duas empresa-anos avaliadas;
+  - a medida de sobreposição (por exemplo, a fração em comum sobre a união);
+  - a granularidade do setor;
+  - como tratar os empates no quantil do v2.
+- **Limites:** estabilidade não é validade; nenhuma leitura de acerto.
+
+### US-EXP-003 · Orçamento fixo de investigação
+
+- **Objetivo:** com um orçamento de investigar 1%, 5% ou 10% das empresa-anos, quantas com 8-K 4.02 cada ordenação encontraria. Linhas de base e candidatas:
+  - a alavancagem, contínua;
+  - o M-score, contínuo;
+  - os índices do M-score isolados;
+  - o v1, na ordem do ranking do estudo 2;
+  - o v2, pelo escore;
+  - os sinais isolados: salto do DPO, juro implícito e desvio de Benford padronizado.
+- **Hipótese:** nenhuma ordenação separa muito melhor que a alavancagem, como o resultado registrado sugere para o v1 e a regra boba (diferença de +0,07 p.p.).
+- **Métricas:** precisão e lift no topo e NDCG@k, pelas funções congeladas do estudo 2, com bootstrap por companhia e diferenças pareadas contra a alavancagem.
+- **Decisões a escrever antes de rodar:**
+  - k = ⌈p × n⌉, como na emenda 2 do estudo 2;
+  - o período todo como medida principal e cada exercício só como descrição;
+  - a direção de cada índice (qual valor é "mais incomum");
+  - o desempate (CIK e exercício) e a posição das empresa-anos sem valor (no fim);
+  - a semente e o número de reamostragens.
+- **Limites:** o rótulo é a declaração de não confiabilidade; muitas ordenações sobre os mesmos dados, então só descrição.
+
+### US-EXP-004 · Diagnóstico e ablação por sinal
+
+- **Objetivo:** saber quanto cada sinal pesa no alerta e na separação. Três partes:
+  1. a composição do alerta do v2 por sinal que define o escore, ao lado da do v1 (EUA-03);
+  2. a ablação: o v1 sem cada um dos três sinais e o v2 sem cada um dos quatro, com percentis e quantil refeitos, medindo a taxa de alerta, a DR e a precisão no topo;
+  3. o v2 com e sem o Benford.
+- **Hipótese:** a separação do v1 americano vem sobretudo do DPO e do juro implícito; o Benford pouco muda o v2.
+- **Decisões a escrever antes de rodar:**
+  - como o escore sem um sinal é refeito (o maior percentil entre os que sobram, com a função de percentil congelada) e o teste que reproduz o v2 congelado com todos os sinais;
+  - se o quantil de 90% é refeito em cada ablação;
+  - as métricas, a semente e o número de reamostragens.
+- **Limites:** ablação sobre os mesmos dados; não diz qual sinal "funciona".
+
+### EUA-02 · Sensibilidade aos juros pagos
+
+- **Objetivo:** medir o efeito de mover os juros pagos para o financiamento, a regra 4.1 do v1, no caixa operacional americano, no TATA, no M-score, nos alertas do v1 e do v2 e nas DRs. Nunca é chamado de correção.
+- **Hipótese:** com o ajuste, o caixa operacional sobe, o TATA e o M-score caem e o M-score alerta menos; o sentido do efeito na DR é desconhecido.
+- **Decisões a escrever antes de rodar:**
+  - as tags (as da proposta da Fase 0, `InterestPaidNet` e depois `InterestPaid`), o valor anual na data de referência e o sinal;
+  - o que fazer quando faltam as tags: caixa como apresentado, com marca, ou não calculável;
+  - a contagem de cobertura, sem o desfecho, antes de qualquer medida;
+  - as medidas (DR do v1 e do v2 e as diferenças pareadas), lado a lado com o registrado, com a semente do estudo.
+- **Limites:** no US GAAP os juros pagos ficam no operacional por norma; tags ausentes; os mesmos dados.
+
+### EUA-06e · Sensibilidade aos minoritários na regra boba
+
+- **Objetivo:** refazer a regra boba com o patrimônio com minoritários nas empresa-anos da reserva do passivo (6.961, das quais 39 com minoritário dentro do patrimônio líquido).
+- **Hipótese:** o efeito é pequeno, porque toca no máximo 39 empresa-anos; o tamanho é desconhecido.
+- **Decisões a escrever antes de rodar:**
+  - as tags que contam como minoritário de patrimônio: a proposta é a mesma classificação escrita antes da divisão, `MinorityInterest` e as quatro `MinorityInterestIn…`, com as "redeemable" fora, como patrimônio temporário;
+  - se há uma variante com as "redeemable" dentro;
+  - o valor na data de referência, da própria companhia, em dólar, us-gaap;
+  - o decil refeito em cada exercício;
+  - as medidas: a DR da regra boba, as diferenças pareadas v1 − regra boba e v2 − regra boba, e a contagem da regra boba nos AAERs, lado a lado com o registrado.
+- **Limites:** decide depois do resultado quais tags contam, por isso fica exploratório; os mesmos dados.
+
+### EUA-03 · Conta ausente ou outra tag no M-score
+
+- **Objetivo:** nas empresa-anos sem a dívida de longo prazo (LVGI) ou sem a SG&A (SGAI), saber quantas trazem outra tag us-gaap do mesmo conceito, e como a cobertura do M-score varia por quintil de tamanho e por setor. Sem o desfecho.
+- **Hipótese:** parte das contas "ausentes" está em outras tags; outra parte é de companhias que não têm a conta (sem dívida, ou sem SG&A separada).
+- **Decisões a escrever antes de rodar:**
+  - a lista de tags candidatas de cada conta, escrita antes de qualquer contagem, como nas ampliações da seção 3.1.1 do pré-registro dos EUA, com o critério "do mesmo conceito";
+  - o valor e a data (na data de referência, anual quando é fluxo);
+  - os quintis e a granularidade do setor.
+- **Limites:** a presença de uma tag não prova o mesmo conceito; o mapa congelado não muda.
+
+## 7. Ordem proposta e portões
+
+1. **Portão 4 (implementação isolada do que Roberto aprovar):** primeiro a estrutura comum (o registro, a procedência, a saída só de agregados e as barreiras, com testes); depois as fichas. Roberto aprova cada ficha antes de rodar.
+2. **Ordem dos experimentos:**
+   - primeiro os que não usam o desfecho: EUA-03, US-EXP-002 e a parte A do US-EXP-001;
+   - depois os que usam: EUA-06e, EUA-02, US-EXP-004, a parte B do US-EXP-001 e US-EXP-003.
+
+   Descrever antes de medir reduz a tentação de ajustar as escolhas pelo resultado.
+3. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
+4. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
+
+## 8. O que fica para a decisão de Roberto
+
+- A arquitetura: o pacote `chiocca/laboratorio/`, as pastas `docs/laboratorio/` e `resultados/laboratorio/`, o comando por experimento e a leitura do repositório privado.
+- A fila e a ordem da seção 7.
+- Em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
