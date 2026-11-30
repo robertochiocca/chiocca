@@ -10,7 +10,7 @@
 | 4 | EUA-04 · ranking por exercício | sem desvio (estudo 2, seção 7.2) | NO ISSUE IDENTIFIED (seção 5) |
 | 5 | EUA-05 · cópia do dia (MÉDIA) | os dois arquivos no repositório privado, conferidos pelos SHA-256 registrados | resolvido (seção 2) |
 | 6 | EUA-03 · cobertura do M-score (MÉDIA) | a composição registrada ao lado do resultado, "depois do resultado, não pré-registrado"; o diagnóstico por conta ausente e por quintil vai ao laboratório (portão 3) | feito (seção 4) |
-| 7 | EUA-10 · proteção (BAIXA) | testes que falham, em vez de pular, quando o carimbo do resultado existe; recusa de segunda execução também pelo carimbo; um registro de SHA-256 do gerador do relatório, do script da contagem corrigida e dos JSON depois do resultado; nada disso toca arquivo registrado | aprovado em princípio; depois da entrega da passada 2, em commits próprios |
+| 7 | EUA-10 · proteção (BAIXA) | testes que falham, em vez de pular, quando o carimbo do resultado existe; recusa de segunda execução também pelo carimbo; um registro de SHA-256 do gerador do relatório, do script da contagem corrigida e dos JSON depois do resultado; nada disso toca arquivo registrado | feito depois da entrega da passada 2, em commits próprios (`45313f9`, `8d30ebc` e `f81c772`) |
 | 8 | EUA-06 (a a d, f, g) · restrições não escritas (BAIXA) | numa seção própria e datada do documento depois do resultado, com contagens sem desfecho (não nas notas de procedimento) | feito (seção 6) |
 | 9 | EUA-07, EUA-08, EUA-09 e EUA-18 (BAIXA) | só registrar; o EUA-09 também como nota | feito (registro; seção 7) |
 
