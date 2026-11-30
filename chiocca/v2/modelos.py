@@ -526,6 +526,7 @@ class CasoDoGabarito(Modelo):
     """O caso público do gabarito: tipo, data pública, período afetado e fonte (nunca as notas, que citam pessoas)."""
 
     caso_id: str
+    # "fraude_confirmada" é código interno herdado do gabarito registrado do estudo 1, nunca exibido (BR-02)
     tipo_evento: list[Literal["processo_cvm", "fraude_confirmada", "republicacao"]]
     data_publica: str | None
     periodo_afetado: list[int] | None

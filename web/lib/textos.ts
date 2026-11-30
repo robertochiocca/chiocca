@@ -15,7 +15,7 @@ export const TEXTOS = {
     estatico_busca: "Demonstração estática: a busca mostra só as companhias dos casos públicos do gabarito, com investigações pré-geradas.",
     estatico_sem_arquivo: "Esta combinação de companhia, exercício e data não está na demonstração estática.",
     demonstracao:
-      "Modo demonstração: a busca e a investigação só aceitam as companhias dos casos públicos do gabarito (condenação da CVM ou fraude admitida).",
+      "Modo demonstração: a busca e a investigação só aceitam as companhias dos casos públicos do gabarito (condenação da CVM ou irregularidade admitida pela companhia).",
     busca_titulo: "Investigar uma companhia aberta, como era numa data",
     busca_ajuda:
       "Busque por nome, código CVM ou CNPJ. O resultado sai em ordem alfabética; nenhuma lista é ordenada por alerta, percentil ou escore.",
@@ -352,7 +352,7 @@ export const TEXTOS = {
     estatico_busca: "Static demo: the search shows only the companies of the public ground-truth cases, with pre-generated investigations.",
     estatico_sem_arquivo: "This combination of company, fiscal year and date is not in the static demo.",
     demonstracao:
-      "Demo mode: search and investigation only accept the companies of the public ground-truth cases (CVM conviction or admitted fraud).",
+      "Demo mode: search and investigation only accept the companies of the public ground-truth cases (CVM conviction or irregularity admitted by the company).",
     busca_titulo: "Investigate a listed company, as it was on a date",
     busca_ajuda:
       "Search by name, CVM code or CNPJ. Results come in alphabetical order; no list is ranked by alert, percentile or score.",
@@ -680,8 +680,8 @@ export type Textos = (typeof TEXTOS)["pt"];
 /** Tipo do caso no gabarito, nas palavras do critério do pré-registro (com a republicação quando houve). É o caso
  * público, nunca um resultado dos sinais. */
 export const TIPOS_DE_CASO: Record<Idioma, Record<string, string>> = {
-  pt: { processo_cvm: "Condenação da CVM", fraude_confirmada: "Fraude admitida", republicacao: "Republicação das demonstrações" },
-  en: { processo_cvm: "CVM conviction", fraude_confirmada: "Admitted fraud", republicacao: "Restated statements" },
+  pt: { processo_cvm: "Condenação da CVM", fraude_confirmada: "Irregularidade admitida pela companhia", republicacao: "Republicação das demonstrações" },
+  en: { processo_cvm: "CVM conviction", fraude_confirmada: "Irregularity admitted by the company", republicacao: "Restated statements" },
 };
 
 /** Troca {chave} pelos valores. */

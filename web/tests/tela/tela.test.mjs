@@ -155,7 +155,7 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(linhas.length, 2);
     assert.equal(
       linhas[0],
-      pt ? "Americanas S.A. Fraude admitida Data pública: 11/01/2023 Período afetado: 2021" : "Americanas S.A. Admitted fraud Public date: 2023-01-11 Affected period: 2021",
+      pt ? "Americanas S.A. Irregularidade admitida pela companhia Data pública: 11/01/2023 Período afetado: 2021" : "Americanas S.A. Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021",
     );
     assert.match(linhas[1], pt ? /^Empresa Cem S\.A\. Condenação da CVM .*Período afetado: / : /^Empresa Cem S\.A\. CVM conviction .*Affected period: /);
     assert.equal(await p.locator(".linha-companhia .etiqueta-info").count(), 0, "nenhum caso da fixture termina antes de 2010");
@@ -189,7 +189,7 @@ for (const idioma of ["pt", "en"]) {
     assert.ok(await antes(".cartao-companhia", "nav.datas"), "cartão da companhia antes das datas");
     assert.ok(await antes("nav.datas", ".cartao-caso"), "caso depois das datas");
     assert.ok(await antes(".cartao-caso", "#titulo-exercicios"), "caso antes da lista de exercícios");
-    assert.match(await texto(p.locator(".cartao-caso")), pt ? /Fraude admitida Data pública: 11\/01\/2023 Período afetado: 2021( |$)/ : /Admitted fraud Public date: 2023-01-11 Affected period: 2021( |$)/);
+    assert.match(await texto(p.locator(".cartao-caso")), pt ? /Irregularidade admitida pela companhia Data pública: 11\/01\/2023 Período afetado: 2021( |$)/ : /Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021( |$)/);
     const datas = (await p.locator("a.data-botao").allInnerTexts()).map((d) => d.replace(/\s+/g, " ").trim());
     assert.deepEqual(datas, pt ? ["30/04/2022 período afetado do caso", "31/12/2024 depois da revelação"] : ["2022-04-30 case's affected period", "2024-12-31 after it came to light"]);
     assert.equal(await p.locator('a.data-botao[aria-current="true"]').count(), 1);
@@ -261,8 +261,8 @@ for (const idioma of ["pt", "en"]) {
     assert.match(
       await texto(p.locator(".cartao-caso")),
       pt
-        ? /Fraude admitida Data pública: 11\/01\/2023 Período afetado: 2021 O exercício 2021 está dentro do período afetado\./
-        : /Admitted fraud Public date: 2023-01-11 Affected period: 2021 Fiscal year 2021 is inside the affected period\./,
+        ? /Irregularidade admitida pela companhia Data pública: 11\/01\/2023 Período afetado: 2021 O exercício 2021 está dentro do período afetado\./
+        : /Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021 Fiscal year 2021 is inside the affected period\./,
     );
     const fundoCaso = await p.locator(".cartao-caso").evaluate((n) => getComputedStyle(n).backgroundColor);
     const azulClaro = await p.locator(".faixa-demo").evaluate((n) => getComputedStyle(n).backgroundColor);

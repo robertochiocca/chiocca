@@ -65,14 +65,12 @@ test("textos em PT e EN com as mesmas chaves e sem 'fraude'", async () => {
   const en = t.slice(t.indexOf("  en: {"));
   const chaves = (s) => [...s.matchAll(/^ {4}(\w+):/gm)].map((m) => m[1]).sort();
   assert.deepEqual(chaves(pt), chaves(en));
-  // A única menção é o critério do gabarito, nas palavras do pré-registro (condenação da CVM ou fraude admitida),
-  // inclusive como tipo do caso público (TIPOS_DE_CASO: "Fraude admitida", "Admitted fraud").
-  const semCriterio = t
-    .replace("condenação da CVM ou fraude admitida", "")
-    .replace("CVM conviction or admitted fraud", "")
-    .replace('fraude_confirmada: "Fraude admitida"', "")
-    .replace('fraude_confirmada: "Admitted fraud"', "");
-  assert.ok(!/fraude|fraud|suspeit|suspect/i.test(semCriterio));
+  // Nenhum texto exibido diz "fraude" (achado BR-02 da auditoria, decisão de Roberto de 30/11/2026). Só sobra o
+  // identificador fraude_confirmada, código interno herdado do gabarito registrado do estudo 1, nunca exibido.
+  const semIdentificador = t.replaceAll("fraude_confirmada:", "");
+  assert.ok(!/fraude|fraud|suspeit|suspect/i.test(semIdentificador));
+  assert.match(t, /fraude_confirmada: "Irregularidade admitida pela companhia"/);
+  assert.match(t, /fraude_confirmada: "Irregularity admitted by the company"/);
 });
 
 test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regra .selo-alerta (pedido de 11/11/2026)", () => {
