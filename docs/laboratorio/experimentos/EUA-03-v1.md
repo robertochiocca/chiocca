@@ -1,6 +1,6 @@
 # Ficha EUA-03, versão 1: conta ausente ou outra tag no M-score
 
-> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.registro --documentos` a partir de `EUA-03-v1.json`; ficha 1 da fila do [laboratório dos EUA](../../laboratorio-eua.md). Ainda sem a aprovação de Roberto: nada roda antes dela.
+> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.registro --documentos` a partir de `EUA-03-v1.json`; ficha 1 da fila do [laboratório dos EUA](../../laboratorio-eua.md). Aprovada por Roberto em 30/11/2026: aprovada como está (EUA-03-v1); primeiro passo, refazer as contagens registradas e parar se uma não bater; só contagens, sem o desfecho; a leitura dos grupos pequenos confirmada.
 
 - **Classificação:** exploratório
 - **Usa o desfecho:** não

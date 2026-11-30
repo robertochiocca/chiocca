@@ -186,5 +186,11 @@
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": {
+  "data": "2026-11-30",
+  "mensagem": {
+   "pt": "aprovada como está (EUA-03-v1); primeiro passo, refazer as contagens registradas e parar se uma não bater; só contagens, sem o desfecho; a leitura dos grupos pequenos confirmada.",
+   "en": "approved as is (EUA-03-v1); first step, recompute the registered counts and stop if one does not match; counts only, without the outcome; the reading of the small-groups rule confirmed."
+  }
+ }
 }
