@@ -1,0 +1,395 @@
+"""O poder do teste confirmatório nos dados reservados, por simulação (pedido de Roberto de 30/11/2026: só plano, antes
+de 26/02/2027). Exploratório, não registrado; nenhum dado novo: usa só a medida de 2018 a 2024 do US-EXP-005.
+
+O que simula: um teste confirmatório da candidata C1 (o maior percentil, dentro do exercício, entre o TATA, o DSRI e o
+salto do DPO) contra a alavancagem em 1, 2 ou 3 exercícios novos (2025; 2025 e 2026; 2025 a 2027). Cada réplica
+escolhe ao acaso um bloco de K exercícios seguidos de 2018 a 2024 e sorteia, com reposição, as companhias presentes no
+bloco, cada uma com todas as suas empresa-anos nele (bootstrap por companhia, que guarda a persistência real das
+companhias de um ano para o outro). O efeito verdadeiro de cada réplica é, assim, o de 2018 a 2024: o efeito observado.
+
+As três medidas, cada uma com o teste unilateral de 5% (o limite inferior de 95% acima de zero), com o erro agrupado
+por companhia por linearização (no lugar das 10.000 reamostragens do bootstrap, que tornariam a simulação inviável):
+(i) a diferença de precisão nos 5% do topo, C1 menos alavancagem (k = ⌈0,05 × n⌉, os topos fixos);
+(ii) a DR dentro dos decis de alavancagem, com o topo de 5% da C1 como alerta (a média das DR dos decis, ponderada);
+(iii) o coeficiente do percentil da C1 (÷ 100) numa logística com as dummies dos decis de alavancagem (a ordenação
+inteira).
+A linearização é conferida contra o bootstrap congelado, na medida inteira de 2018 a 2024.
+
+Uso: python -m chiocca.laboratorio.eua.poder --rodar        (grava docs/laboratorio/resultados/PODER-v1.json)
+     python -m chiocca.laboratorio.eua.poder --documentos   (regera o bloco gerado da seção 10, PT e EN)
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import platform
+import sys
+from collections.abc import Mapping
+from datetime import date, datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from chiocca.base import RAIZ
+from chiocca.corte import data_corte
+from chiocca.eua import estudo
+from chiocca.laboratorio import procedencia, registro, reserva, saida
+from chiocca.laboratorio.eua import us_exp_005 as e5
+from chiocca.laboratorio.eua import us_exp_008 as e8
+from chiocca.v2.estudo2 import secundaria
+
+ID, VERSAO = "PODER", 1
+ANOS_DA_MEDIDA = tuple(e5.MEDIDA)
+DESENHOS: dict[int, tuple[int, ...]] = {1: (2025,), 2: (2025, 2026), 3: (2025, 2026, 2027)}
+MEDIDAS = ("precisao", "dr_decis", "logistica")
+REPLICAS = 2000
+SEMENTE = 20270430
+Z95 = 1.6448536269514722  # o quantil de 95% da normal: o teste unilateral de 5%
+Z80 = 0.8416212335729143  # o de 80%: o poder de 80%
+META = 0.80
+DESTINO = registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
+SECOES = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
+INICIO, FIM = "<!-- poder: inicio do bloco gerado -->", "<!-- poder: fim do bloco gerado -->"
+COLUNAS = ["cd_cvm", "amostra", "avaliada", "alavancagem", "TATA", "DSRI", "dpo", "data_corte", "positiva",
+           "em_alerta", "em_alerta_v2", "alerta_regra_boba", "alerta_mscore", "alerta_dpo", "alerta_juro"]  # fmt: skip
+
+
+def fecha_janela(ano: int) -> date:
+    """O dia em que fecha a última janela do exercício `ano` terminado em 31/12, pelas regras registradas."""
+    return estudo.fim_da_janela(data_corte(date(ano, 12, 31)))
+
+
+# ---- as três medidas numa amostra, com o erro agrupado por linearização ----
+
+
+def erro_de_soma(d: np.ndarray, grupo: np.ndarray) -> float:
+    """O erro padrão agrupado de uma soma (as somas por grupo como observações independentes)."""
+    soma = pd.Series(d).groupby(grupo).sum().to_numpy(float)
+    c = len(soma)
+    return math.sqrt(c / (c - 1) * float(((soma - soma.mean()) ** 2).sum())) if c > 1 else math.nan
+
+
+def dr_nos_decis(dec: np.ndarray, alerta: np.ndarray, y: np.ndarray, grupo: np.ndarray) -> tuple[float, float]:
+    """A DR dentro dos decis (a média das DR dos decis, ponderada pelo tamanho; decil sem alerta ou sem ninguém fora
+    fica de fora, como em us_exp_005.dr_nos_decis) e o erro agrupado pela função de influência."""
+    inf = np.zeros(len(y))
+    drs, pesos = [], []
+    for k in range(10):
+        m = dec == k
+        a1, a0 = m & alerta, m & ~alerta
+        n1, n0 = int(a1.sum()), int(a0.sum())
+        if n1 == 0 or n0 == 0:
+            continue
+        p1, p0 = float(y[a1].mean()), float(y[a0].mean())
+        drs.append(p1 - p0)
+        pesos.append(n1 + n0)
+        inf[a1] += (n1 + n0) * (y[a1] - p1) / n1
+        inf[a0] -= (n1 + n0) * (y[a0] - p0) / n0
+    if not pesos:
+        return math.nan, math.nan
+    total = float(sum(pesos))
+    est = float(np.dot(drs, pesos) / total)
+    return est, erro_de_soma(inf / total, grupo)
+
+
+def medidas(sub: pd.DataFrame, grupo: np.ndarray) -> dict[str, tuple[float, float]]:
+    """(estimativa, erro agrupado) das três medidas numa amostra de empresa-anos, com os percentis da C1 e os decis de
+    alavancagem refeitos dentro de cada exercício da amostra."""
+    y = sub.positiva.to_numpy(float)
+    c1 = e8.c1(sub)
+    dec = e5.decis(sub, "alavancagem")
+    k = secundaria.topo(e5.DECIDE, len(sub))
+    topo_c1 = e5.posicoes(c1, sub) < k
+    topo_alav = secundaria.ordem_da_regra_boba(sub) < k
+    d = y * (topo_c1.astype(float) - topo_alav.astype(float))
+    x, ok = e5.matriz(dec, [c1])
+    ajuste = e5.logistica(x[ok], y[ok], grupo[ok])
+    return {
+        "precisao": (float(d.sum() / k), erro_de_soma(d, grupo) / k),
+        "dr_decis": dr_nos_decis(dec, topo_c1, y.astype(bool), grupo),
+        "logistica": (float(ajuste["beta"][-1]), float(ajuste["erro"][-1])),
+    }
+
+
+# ---- a simulação ----
+
+
+def blocos(anos: tuple[int, ...], k: int) -> list[tuple[int, ...]]:
+    return [anos[i : i + k] for i in range(len(anos) - k + 1)]
+
+
+def simula(pop: pd.DataFrame, k: int, replicas: int, semente: int) -> dict[str, Any]:
+    """`replicas` testes de K exercícios: um bloco de K exercícios seguidos ao acaso e as companhias do bloco sorteadas
+    com reposição, cada uma com todas as suas empresa-anos nele."""
+    rng = np.random.default_rng(semente + k)
+    por_bloco = []
+    for b in blocos(ANOS_DA_MEDIDA, k):
+        linhas = np.flatnonzero(pop.exercicio.isin(b).to_numpy())
+        grupos = pd.Series(linhas).groupby(pop.cd_cvm.to_numpy()[linhas]).apply(lambda s: s.to_numpy()).tolist()
+        por_bloco.append(grupos)
+    est = {m: np.empty(replicas) for m in MEDIDAS}
+    erro = {m: np.empty(replicas) for m in MEDIDAS}
+    n_ea, n_pos = np.empty(replicas), np.empty(replicas)
+    for r in range(replicas):
+        grupos = por_bloco[rng.integers(len(por_bloco))]
+        sorteio = rng.integers(len(grupos), size=len(grupos))
+        idx = np.concatenate([grupos[j] for j in sorteio])
+        grupo = np.repeat(np.arange(len(sorteio)), [len(grupos[j]) for j in sorteio])
+        sub = pop.iloc[idx].reset_index(drop=True)
+        res = medidas(sub, grupo)
+        for m in MEDIDAS:
+            est[m][r], erro[m][r] = res[m]
+        n_ea[r], n_pos[r] = len(sub), float(sub.positiva.sum())
+    saida_: dict[str, Any] = {"empresa_anos_media": float(n_ea.mean()), "positivas_media": float(n_pos.mean())}
+    for m in MEDIDAS:
+        ok = np.isfinite(est[m]) & np.isfinite(erro[m])
+        rejeita = (est[m][ok] - Z95 * erro[m][ok]) > 0
+        desvio = float(np.std(est[m][ok], ddof=1))
+        saida_[m] = {
+            "poder": float(rejeita.mean()),
+            "erro_de_monte_carlo": float(math.sqrt(rejeita.mean() * (1 - rejeita.mean()) / ok.sum())),
+            "replicas_validas": int(ok.sum()),
+            "media_da_estimativa": float(est[m][ok].mean()),
+            "desvio_da_estimativa": desvio,
+            "media_do_erro_agrupado": float(erro[m][ok].mean()),
+            "efeito_minimo_80": (Z95 + Z80) * desvio,
+            "limite_superior_tipico_sem_efeito": Z95 * desvio,
+        }
+    return saida_
+
+
+def populacao(t: pd.DataFrame) -> pd.DataFrame:
+    s = e5.universo(t)
+    return s[s.exercicio.isin(list(ANOS_DA_MEDIDA))].reset_index(drop=True)
+
+
+def efeitos(pop: pd.DataFrame) -> dict[str, Any]:
+    """As três medidas em 2018 a 2024 (o efeito observado), com o limite inferior pela linearização."""
+    res = medidas(pop, pop.cd_cvm.to_numpy())
+    return {m: {"efeito": e, "erro_agrupado": se, "limite_inferior": e - Z95 * se} for m, (e, se) in res.items()}
+
+
+def confere_com_o_005(ef: Mapping[str, Any], r5: Mapping[str, Any]) -> list[str]:
+    """Os efeitos (i) e (ii) iguais aos do US-EXP-005 (a escolhida, que é a C1)."""
+    esc = next(x for x in r5["parte_b"]["medida"]["celulas"] if x["ordenacao"] == "escolhida")
+    pares = (("precisao", "dif_precisao_5_contra_alavancagem"), ("dr_decis", "dr_decis_topo_5"))
+    return [f"{m} difere do US-EXP-005" for m, k in pares if not math.isclose(ef[m]["efeito"], esc[k], abs_tol=1e-12)]
+
+
+def rodar(replicas: int = REPLICAS) -> int:
+    inicio = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    origem = procedencia.arquivo("tabela_eua")
+    pop = populacao(reserva.le_tabela(COLUNAS, usa_desfecho=True, caminho=origem.caminho))
+    r5 = json.loads(e8.RESULTADO_005.read_text(encoding="utf-8"))
+    ef = efeitos(pop)
+    if problemas := confere_com_o_005(ef, r5):
+        print(f"{ID}: {problemas}; nada é simulado")
+        return 1
+    esc = next(x for x in r5["parte_b"]["medida"]["celulas"] if x["ordenacao"] == "escolhida")
+    resultado = {
+        "id": ID,
+        "versao": VERSAO,
+        "rotulo": dict(registro.ROTULO),
+        "usa_desfecho": True,
+        "candidata": "c1",
+        "populacao": {
+            "exercicios": [ANOS_DA_MEDIDA[0], ANOS_DA_MEDIDA[-1]],
+            "empresa_anos": len(pop),
+            "companhias": int(pop.cd_cvm.nunique()),
+            "positivas": int(pop.positiva.sum()),
+        },
+        "efeitos": {
+            "celulas": [{"medida": m, "companhias": int(pop.cd_cvm.nunique()), **ef[m]} for m in MEDIDAS],
+            "celulas_em_outros": 0,
+            "celulas_suprimidas": 0,
+        },
+        "conferencia_da_linearizacao": {
+            "precisao": {
+                "linearizacao": ef["precisao"]["limite_inferior"],
+                "bootstrap": esc["dif_precisao_5_limite_inferior"],
+            },
+            "dr_decis": {
+                "linearizacao": ef["dr_decis"]["limite_inferior"],
+                "bootstrap": esc["dr_decis_topo_5_limite_inferior"],
+            },
+        },
+        "desenhos": {
+            "celulas": [
+                {
+                    "exercicios": list(anos),
+                    "ultima_janela_fecha": fecha_janela(anos[-1]).isoformat(),
+                    "companhias": int(pop.cd_cvm.nunique()),
+                    **simula(pop, k, replicas, SEMENTE),
+                }
+                for k, anos in DESENHOS.items()
+            ],
+            "celulas_em_outros": 0,
+            "celulas_suprimidas": 0,
+        },
+        "replicas": replicas,
+        "semente": SEMENTE,
+        "execucao": {
+            "commit": e5._git("rev-parse", "HEAD"),
+            "python": platform.python_version(),
+            "lock_sha256": procedencia.sha256(registro.LOCK),
+            "inicio": inicio,
+            "fim": datetime.now(timezone.utc).replace(microsecond=0).isoformat(),
+            "entradas": {"tabela_eua": {"sha256": origem.sha256, "origem": origem.origem}},
+        },
+    }
+    destino = saida.grava(resultado, DESTINO)
+    print(f"{ID}: resultado gravado em {destino.relative_to(RAIZ)}")
+    return 0
+
+
+# ---- o bloco gerado da seção 10 (PT e EN) ----
+
+
+def _desenho(c: Mapping[str, Any], lang: str) -> str:
+    from chiocca.laboratorio.eua.poder_textos import TEXTOS
+
+    anos = c["exercicios"]
+    if len(anos) == 1:
+        return str(anos[0])
+    sep = TEXTOS[lang]["e"] if len(anos) == 2 else TEXTOS[lang]["a"]
+    return f"{anos[0]}{sep}{anos[-1]}"
+
+
+def _data(iso: str, lang: str) -> str:
+    return iso if lang == "en" else f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
+
+
+def _valor(m: str, x: float | None, lang: str) -> str:
+    """A diferença e a DR em pontos percentuais; o coeficiente da logística com duas casas."""
+    return e5._pp(x, lang) if m != "logistica" else e5._f(x, lang, 2) if x is None else _coef(x, lang)
+
+
+def _coef(x: float, lang: str) -> str:
+    s = f"{x:+.2f}"
+    return s.replace(".", ",") if lang == "pt" else s
+
+
+def _poder(x: float, lang: str) -> str:
+    return f"{round(100 * x)}%"
+
+
+def conclusao(res: Mapping[str, Any]) -> dict[str, Any]:
+    """O desenho proposto: para cada medida, o menor número de exercícios com poder de pelo menos 80%; a medida
+    principal é a que chega lá com menos exercícios (empate: o maior poder nesse desenho; depois a ordem das
+    medidas)."""
+    desenhos = res["desenhos"]["celulas"]
+    menor = {}
+    for m in MEDIDAS:
+        menor[m] = next((i for i, c in enumerate(desenhos) if c[m]["poder"] >= META), None)
+    alcancam = [m for m in MEDIDAS if menor[m] is not None]
+    if not alcancam:
+        melhor = max(MEDIDAS, key=lambda m: (desenhos[-1][m]["poder"], -MEDIDAS.index(m)))
+        return {"alcanca": False, "medida": melhor, "desenho": len(desenhos) - 1}
+    m = min(alcancam, key=lambda x: (menor[x], -desenhos[menor[x]][x]["poder"], MEDIDAS.index(x)))
+    return {"alcanca": True, "medida": m, "desenho": menor[m]}
+
+
+def bloco(res: Mapping[str, Any], lang: str) -> str:
+    from chiocca.laboratorio.eua.poder_textos import TEXTOS
+
+    t = TEXTOS[lang]
+    n = lambda x: e5._n(x, lang)  # noqa: E731
+    ef = {c["medida"]: c for c in res["efeitos"]["celulas"]}
+    lin = res["conferencia_da_linearizacao"]
+    desenhos = res["desenhos"]["celulas"]
+    pop = res["populacao"]
+    de, ate = pop["exercicios"]
+    linhas = [
+        INICIO,
+        f"### {t['titulo']}",
+        "",
+        "> "
+        + t["aviso"].format(ea=n(pop["empresa_anos"]), c=n(pop["companhias"]), p=n(pop["positivas"]), de=de, ate=ate),
+        "",
+        "- " + t["como"].format(r=n(res["replicas"]), s=res["semente"], de=de, ate=ate),
+        "- "
+        + t["efeitos"].format(
+            e1=_valor("precisao", ef["precisao"]["efeito"], lang),
+            e2=_valor("dr_decis", ef["dr_decis"]["efeito"], lang),
+            e3=_valor("logistica", ef["logistica"]["efeito"], lang),
+            s3=e5._f(ef["logistica"]["erro_agrupado"], lang, 2),
+            de=de,
+            ate=ate,
+        ),
+        "- "
+        + t["linearizacao"].format(
+            l1=e5._pp(lin["precisao"]["linearizacao"], lang),
+            b1=e5._pp(lin["precisao"]["bootstrap"], lang),
+            l2=e5._pp(lin["dr_decis"]["linearizacao"], lang),
+            b2=e5._pp(lin["dr_decis"]["bootstrap"], lang),
+        ),
+        "",
+        f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['poder']} (i) | {t['poder']} (ii) | "
+        f"{t['poder']} (iii) |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for c in desenhos:
+        linhas.append(
+            f"| {_desenho(c, lang)} | {_data(c['ultima_janela_fecha'], lang)} | {n(round(c['empresa_anos_media']))} | "
+            f"{n(round(c['positivas_media']))} | " + " | ".join(_poder(c[m]["poder"], lang) for m in MEDIDAS) + " |"
+        )
+    linhas += [
+        "",
+        f"| {t['desenho']} | {t['minimo']} (i) | {t['minimo']} (ii) | {t['minimo']} (iii) |",
+        "| --- | ---: | ---: | ---: |",
+        f"| {t['observado']} | " + " | ".join(_valor(m, ef[m]["efeito"], lang) for m in MEDIDAS) + " |",
+    ]
+    for c in desenhos:
+        linhas.append(
+            f"| {_desenho(c, lang)} | " + " | ".join(_valor(m, c[m]["efeito_minimo_80"], lang) for m in MEDIDAS) + " |"
+        )
+    cz = conclusao(res)
+    d = desenhos[cz["desenho"]]
+    um = desenhos[0]
+    if cz["alcanca"]:
+        proposta = t["proposta"].format(
+            m=t["medida_" + cz["medida"]],
+            k=_desenho(d, lang),
+            p=_poder(d[cz["medida"]]["poder"], lang),
+            j=_data(d["ultima_janela_fecha"], lang),
+            p1=_poder(um[cz["medida"]]["poder"], lang),
+        )
+    else:
+        proposta = t["nenhum"].format(
+            m=t["medida_" + cz["medida"]], k=_desenho(d, lang), p=_poder(d[cz["medida"]]["poder"], lang)
+        )
+    linhas += [
+        "",
+        f"- **{t['proposta_titulo']}** {proposta}",
+        "- "
+        + t["so_2025"].format(
+            m1=_valor("precisao", um["precisao"]["efeito_minimo_80"], lang),
+            m2=_valor("dr_decis", um["dr_decis"]["efeito_minimo_80"], lang),
+            m3=_valor("logistica", um["logistica"]["efeito_minimo_80"], lang),
+            u1=_valor("precisao", um["precisao"]["limite_superior_tipico_sem_efeito"], lang),
+            u2=_valor("dr_decis", um["dr_decis"]["limite_superior_tipico_sem_efeito"], lang),
+            u3=_valor("logistica", um["logistica"]["limite_superior_tipico_sem_efeito"], lang),
+        ),
+        "- " + t["datas"],
+        "- " + t["limites"],
+        FIM,
+    ]
+    return "\n".join(linhas)
+
+
+def gera_documentos() -> list[Path]:
+    res = json.loads(DESTINO.read_text(encoding="utf-8"))
+    return [saida.grava_bloco(bloco(res, lang), caminho, INICIO, FIM) for lang, caminho in SECOES.items()]
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--rodar"]:
+        raise SystemExit(rodar())
+    if sys.argv[1:] == ["--documentos"]:
+        for p in gera_documentos():
+            print(p.relative_to(RAIZ))
+    else:
+        print(__doc__)

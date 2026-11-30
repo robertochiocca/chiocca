@@ -79,3 +79,15 @@ def test_o_log_so_mostra_o_que_pode_ser_publicado() -> None:
                                                "celulas_suprimidas": 0})  # fmt: skip
     with pytest.raises(SystemExit, match="o log não mostra"):
         saida.mostra({"celulas": [{"companhias": 2}], "celulas_em_outros": 0, "celulas_suprimidas": 0})
+
+
+def test_grava_bloco_so_nas_propostas_e_entre_as_marcas(tmp_path: Path) -> None:
+    doc = tmp_path / "proposta.md"
+    doc.write_text("antes\n<!-- i -->\nvelho\n<!-- f -->\ndepois\n", encoding="utf-8")
+    saida.grava_bloco("<!-- i -->\nnovo\n<!-- f -->", doc, "<!-- i -->", "<!-- f -->", permitidos=[doc])
+    assert doc.read_text(encoding="utf-8") == "antes\n<!-- i -->\nnovo\n<!-- f -->\ndepois\n"
+    with pytest.raises(SystemExit, match="só vai para as propostas"):
+        saida.grava_bloco("<!-- i -->x<!-- f -->", tmp_path / "outro.md", "<!-- i -->", "<!-- f -->", permitidos=[doc])
+    with pytest.raises(SystemExit, match="marcas"):
+        saida.grava_bloco("sem marcas", doc, "<!-- i -->", "<!-- f -->", permitidos=[doc])
+    assert [x.name for x in saida.PROPOSTAS] == ["laboratorio-eua.md", "us-lab.md"]

@@ -140,6 +140,23 @@ def grava_documento(texto: str, destino: Path, permitidos: Sequence[Path] = PUBL
     return destino
 
 
+PROPOSTAS = (RAIZ / "docs" / "laboratorio-eua.md", RAIZ / "docs" / "en" / "us-lab.md")
+
+
+def grava_bloco(bloco: str, destino: Path, inicio: str, fim: str, permitidos: Sequence[Path] = PROPOSTAS) -> Path:
+    """Troca, numa das duas propostas do laboratório (PT e EN), o bloco gerado entre as marcas `inicio` e `fim` (que
+    precisam existir, uma vez cada) pelo `bloco` novo, que começa e termina com elas; o resto do texto não muda."""
+    destino = destino.resolve()
+    if destino not in [x.resolve() for x in permitidos]:
+        raise SystemExit(f"saída: o bloco só vai para as propostas do laboratório, não para {destino}")
+    texto = destino.read_text(encoding="utf-8")
+    if texto.count(inicio) != 1 or texto.count(fim) != 1 or not (bloco.startswith(inicio) and bloco.endswith(fim)):
+        raise SystemExit(f"saída: as marcas do bloco gerado não estão em {destino.name} (uma vez cada) ou no bloco")
+    antes, resto = texto.split(inicio)
+    destino.write_text(antes + bloco + resto.split(fim)[1], encoding="utf-8")
+    return destino
+
+
 def grava_intermediario(t: pd.DataFrame, nome: str, pasta: Path = INTERMEDIARIOS) -> Path:
     """Uma tabela intermediária em `resultados/laboratorio/`, fora do Git (pode ser por companhia; nunca publicada)."""
     destino = _confere_destino(pasta / nome, [pasta])
