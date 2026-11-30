@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiocca · protótipo da investigação</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header class="topo"><a class="marca" href="inicio.html"><span class="ovo" aria-hidden="true"></span>Chiocca</a>
+  <span class="idioma">PT · EN</span></header>
+<div class="aviso">Sinal estatístico, não acusação nem recomendação de investimento. <a href="#">Saiba mais</a></div>
+<main>
+  <p class="rascunho">Protótipo de rascunho (docs/ux-proposta.md, mudanças 2, 3 e 5), com os números do exemplo
+    versionado da Americanas (docs/exemplos/). Não está publicado.</p>
+  <h1>Americanas · exercício 2021</h1>
+  <p class="sub">Como era em 31/12/2024, só com o que já tinha sido entregue até essa data.</p>
+  <div class="linha-do-tempo" aria-label="Datas"><span>30/04/2022 · na época</span>
+    <span class="atual">31/12/2024 · depois da revelação</span></div>
+
+  <section class="cartao destaque" aria-labelledby="resumo">
+    <h2 id="resumo" style="margin-top:0">Resumo em 30 segundos</h2>
+    <span class="selo alerta">Em alerta</span>
+    <p class="frase">Um dos três sinais que valem para esta companhia passou do limite escrito antes: o
+      <span class="termo" title="Índice de Beneish que combina oito proporções das demonstrações.">M-score</span>
+      ficou em −0,24, acima do limite de −1,78.</p>
+    <div class="duas">
+      <div class="sim"><b>O que quer dizer</b><br>Vale olhar estas contas com mais cuidado.</div>
+      <div class="nao"><b>O que não quer dizer</b><br>Não é prova de irregularidade, nem recomendação.</div>
+    </div>
+    <p class="sub" style="margin-top:.8rem">Os outros dois ficaram abaixo do limite. Caso público:
+      irregularidade admitida pela companhia, com data pública em 11/01/2023; o exercício 2021 está no período afetado.</p>
+  </section>
+
+  <h2>Contexto (não gera alerta)</h2>
+  <div class="grade">
+    <div class="cartao"><span class="selo contexto">Só contexto</span><br><b>Risco financeiro: no meio do setor</b><br>
+      Altman Z'' de 2,05, percentil 46 entre 45 empresas do setor.</div>
+    <div class="cartao"><span class="selo contexto">Só contexto</span><br><b>Qualidade financeira: 5 de 9</b><br>
+      Piotroski F de 5, com 8 dos 9 sinais calculáveis.</div>
+  </div>
+
+  <h2>Ver detalhes</h2>
+  <details><summary>Os três sinais, com as contas e as fontes</summary>
+    <p>M-score de Beneish: −0,24 (limite −1,78), percentil 94 no setor. Salto do prazo de pagamento a fornecedores
+      (<span class="termo">DPO</span>), juro implícito menos <span class="termo">CDI</span> médio: abaixo do limite. O quarto sinal, o peso de ganhos não
+      recorrentes, vale só para financeiras. Cada número leva à demonstração, à versão e à conta.</p>
+    <p class="glossario"><b>DPO:</b> dias médios para pagar fornecedores. <b>CDI:</b> taxa de referência dos
+      empréstimos entre bancos.</p></details>
+  <details><summary>O que mudou depois: 6 contas reapresentadas no comparativo da DFP 2022</summary>
+    <p>A DFP de 2022, entregue em 16/11/2023, trouxe valores de 2021 diferentes dos publicados na época.</p>
+    <p class="glossario"><b>DFP:</b> demonstrações financeiras padronizadas que a companhia entrega à CVM todo ano.
+      <b>Comparativo:</b> a coluna do ano anterior na DFP seguinte.</p></details>
+  <details><summary>Documentos, parecer do auditor e trechos das notas</summary>
+    <p>DFP 2021, versão 1, entregue em 24/02/2022 (consolidado). Parecer, auditor e trechos literais, com a página.</p></details>
+
+  <h2>Mapa do dinheiro <span class="selo contexto">futuro</span></h2>
+  <div class="cartao">
+    <p class="rascunho">Só o desenho da peça (docs/rastro-do-dinheiro.md, seção 8): sem dados, sem alerta e sem
+      ranking. Brasil, até o exercício de 2023.</p>
+    <div class="mapa" aria-label="Esboço do mapa do dinheiro">
+      <div class="barra">Lucro → caixa: a ponte, linha a linha</div>
+      <div class="barra">De onde veio o caixa do ano e para onde foi</div>
+      <div class="barra">Balanço × fluxo de caixa: diferença não explicada pelos dados públicos</div>
+      <div class="barra">Linha do tempo trimestral e revisões</div>
+    </div></div>
+</main>
+<footer>Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.</footer>
+</body></html>
