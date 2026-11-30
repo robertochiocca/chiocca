@@ -215,3 +215,19 @@ def test_rodar_para_se_o_congelado_nao_bate(monkeypatch: pytest.MonkeyPatch, tmp
     monkeypatch.setattr(reserva, "le_tags", lambda *a, **k: pd.DataFrame(columns=["adsh", "tag", "version", "ddate",
                         "qtrs", "uom", "segments", "coreg", "value"]))  # fmt: skip
     assert e.rodar(ficha) == 1
+
+
+def test_universo_pela_linha_com_duas_empresa_anos_no_mesmo_exercicio() -> None:
+    # a execução de 30/11/2026 parou aqui: o par CIK e exercício se repete (exercício que muda de data), e só a linha
+    # da tabela identifica a empresa-ano
+    from chiocca.laboratorio.eua import us_exp_005 as e5
+
+    t = _base(n_por_ano=6).iloc[:12].copy()
+    t.loc[1, ["cd_cvm", "exercicio"]] = t.loc[0, ["cd_cvm", "exercicio"]].to_numpy()
+    t.index = t.index + 100  # a linha de origem não começa em 0
+    s = e.no_universo(t)
+    assert len(s) == len(e5.universo(t)) and list(s.linha) == list(t.index)
+    linhas = pd.DataFrame({f"m_{v}": t.index.to_numpy(float) * (k + 1) for k, v in enumerate(e.TODAS)}, index=t.index)
+    m = e.valores_no_universo(s, linhas)
+    assert all(len(m[v]) == len(s) for v in e.TODAS)
+    assert list(m["congelado"]) == list(t.index.to_numpy(float)) and list(m["a"]) == list(2 * t.index.to_numpy(float))

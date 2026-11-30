@@ -463,6 +463,17 @@ def confere_c1(parte_3_: Mapping[str, Any], resultado_005: Mapping[str, Any]) ->
 # ---- a execução ----
 
 
+def no_universo(t: pd.DataFrame) -> pd.DataFrame:
+    """O universo do US-EXP-005 com a linha da tabela de origem (coluna `linha`), que identifica a empresa-ano: o par
+    CIK e exercício não basta, porque uma companhia pode ter duas empresa-anos no mesmo exercício."""
+    return e5.universo(t.assign(linha=t.index))
+
+
+def valores_no_universo(s: pd.DataFrame, linhas: pd.DataFrame) -> dict[str, np.ndarray]:
+    """O M-score do congelado e de cada variante nas empresa-anos do universo, pela linha da tabela de origem."""
+    return {v: linhas.loc[s.linha.to_numpy(), f"m_{v}"].to_numpy(float) for v in TODAS}
+
+
 def _execucao(inicio: str, semente: int, r: int, entradas: Mapping[str, Any]) -> dict[str, Any]:
     return {
         "commit": e5._git("rev-parse", "HEAD"),
@@ -498,14 +509,13 @@ def rodar(caminho_ficha: Path) -> int:
         print(f"{ID}: o M-score congelado não foi refeito; nada mais é contado: {problemas}")
         return 1
     print(f"{ID}: o M-score congelado refeito bate com a tabela em todas as {len(nf)} não financeiras")
-    universo_v1 = e5.universo(t.assign(positiva=False))
-    chave_v1 = set(zip(universo_v1.cd_cvm.astype(int), universo_v1.exercicio.astype(int), strict=True))
+    universo_v1 = no_universo(t.assign(positiva=False))
     linhas = calc.assign(
         cik=nf.cd_cvm.astype(int),
         exercicio=nf.exercicio.astype(int),
         setor=nf.sic.map(_setor),
         quintil=_quintis(calc.ativo, nf.exercicio),
-        avaliada=[(int(a), int(b)) in chave_v1 for a, b in zip(nf.cd_cvm, nf.exercicio, strict=True)],
+        avaliada=nf.index.isin(universo_v1.linha),
     )
     parte_1 = cobertura(linhas)
     resultado: dict[str, Any] = {
@@ -530,13 +540,11 @@ def rodar(caminho_ficha: Path) -> int:
     if not td.drop(columns="positiva").equals(t):
         print(f"{ID}: a segunda leitura da tabela não é igual à primeira; nada é medido")
         return 1
-    s = e5.universo(td)
+    s = no_universo(td)
     if problemas := e5.confere_registrado(s):
         print(f"{ID}: o universo ou as DR não batem com o resultado registrado; nada é medido: {problemas}")
         return 1
-    por_linha = linhas.set_index(["cik", "exercicio"])
-    chave_s = list(zip(s.cd_cvm.astype(int), s.exercicio.astype(int), strict=True))
-    m = {v: por_linha.loc[chave_s, f"m_{v}"].to_numpy(float) for v in TODAS}
+    m = valores_no_universo(s, linhas)
     if not (alertas_do_m(m)["congelado"] == s.alerta_mscore.to_numpy(bool)).all():
         print(f"{ID}: o alerta do M-score congelado refeito difere do da tabela; nada é medido")
         return 1
@@ -556,9 +564,8 @@ def rodar(caminho_ficha: Path) -> int:
         "medida": [e5.MEDIDA.start, e5.MEDIDA.stop - 1],
     }
     resultado["execucao"] = _execucao(inicio, semente, r, entradas)
-    no_universo = dict(zip(chave_s, hist.tolist(), strict=True))
     saida.grava_intermediario(
-        linhas.assign(historico_402=[no_universo.get(k) for k in zip(linhas.cik, linhas.exercicio, strict=True)]),
+        linhas.assign(historico_402=pd.Series(hist, index=s.linha.to_numpy()).reindex(linhas.index).to_numpy()),
         INTERMEDIARIA,
     )
     destino = saida.grava(resultado, registro.resultado_de(ficha))
