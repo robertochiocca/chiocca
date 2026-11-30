@@ -124,7 +124,10 @@ def test_diagnostico_dos_exemplos_sem_valores(monkeypatch: pytest.MonkeyPatch) -
 
     monkeypatch.setattr(exemplos, "gerar", gera)
     linhas = r.diagnostico_exemplos()
-    assert linhas[0] == "exemplo 2022-04-30 pt: difere em leitura_documental.nota"
+    assert linhas[0] == (
+        "exemplo 2022-04-30 pt: difere em leitura_documental.nota; sem os campos voláteis do download: difere em "
+        "leitura_documental.nota"
+    )
     assert linhas[-1] == "exemplo 2024-12-31 en: não gerado (ValueError)"
     assert not any("secreto" in x or "999" in x for x in linhas)
 
@@ -190,3 +193,65 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
         "secrets",
         "inputs",
     }
+
+
+def test_sem_campos_volateis_ignora_so_a_hora_do_download_e_o_hash_do_link() -> None:
+    # decisão de Roberto de 30/11/2026 (BR-03): só esses dois campos saem da comparação
+    url = "https://www.rad.cvm.gov.br/ENET/frmExibirArquivoFRE.aspx?NumeroSequencialDocumento=1&Tipo=PDF&Hash=AbC123"
+    doc = {
+        "notas": {"url": url, "sha256": "a" * 64, "bytes": 10, "paginas": 3, "baixado_em_utc": "2026-11-11T15:34:03Z"}
+    }
+    outro = {"notas": doc["notas"] | {"url": url.replace("AbC123", "XyZ789"), "baixado_em_utc": "2026-11-30T18:00:00Z"}}
+    assert r.sem_campos_volateis(doc) == r.sem_campos_volateis(outro)
+    assert r.sem_campos_volateis(doc)["notas"]["url"].endswith("&Tipo=PDF")
+    assert r.sem_hash("x?Hash=1&b=2") == "x?b=2" and r.sem_hash("x?a=1&Hash=1&b=2") == "x?a=1&b=2"
+    # o resto continua: o SHA-256, o tamanho, as páginas, o resto do link e os números
+    for campo, valor in (
+        ("sha256", "b" * 64),
+        ("bytes", 11),
+        ("paginas", 4),
+        ("url", url.replace("Tipo=PDF", "Tipo=TXT")),
+    ):
+        mudado = {"notas": doc["notas"] | {campo: valor}}
+        assert r.sem_campos_volateis(doc) != r.sem_campos_volateis(mudado), campo
+    assert r.sem_campos_volateis([{"valor": 1.5}]) == [{"valor": 1.5}]
+
+
+def test_diagnostico_da_amostra_da_demonstracao_sem_valores_nem_companhia(tmp_path: Path) -> None:
+    indice = {
+        "empresas": [
+            {"cd_cvm": "111", "datas": {"2022-04-30": [2021]}},
+            {"cd_cvm": "222", "datas": {"2024-12-31": [2023]}},
+        ]
+    }
+    (tmp_path / "indice.json").write_text(json.dumps(indice), encoding="utf-8")
+    base = {
+        "numero": 7,
+        "leitura_documental": {"documento": {"notas": {"url": "a?x=1&Hash=h1", "baixado_em_utc": "t1"}}},
+    }
+    for cd, ex, data in (("111", 2021, "2022-04-30"), ("222", 2023, "2024-12-31")):
+        pasta = tmp_path / f"investigacoes/{cd}/{ex}/{data}"
+        pasta.mkdir(parents=True)
+        for lang in ("pt", "en"):
+            (pasta / f"{lang}.json").write_text(json.dumps(base | {"gerado_em": "x"}), encoding="utf-8")
+
+    def gerar(cd: str, ex: int, data: str, lang: str) -> dict[str, object]:
+        volatil = {"leitura_documental": {"documento": {"notas": {"url": "a?x=1&Hash=h2", "baixado_em_utc": "t2"}}}}
+        if cd == "222" and lang == "en":
+            raise ValueError("mensagem com valor 999")
+        return base | volatil | ({"numero": 8} if cd == "222" else {})
+
+    assert r.entradas_da_amostra(indice) == [
+        ("111", "2022-04-30", 2021),
+        ("222", "2024-12-31", 2023),
+        ("222", "2024-12-31", 2023),
+    ]
+    linhas = r.diagnostico_amostra(tmp_path, gerar)
+    assert linhas[0] == (
+        "amostra da demonstração 1/3 pt: difere em leitura_documental.documento.notas.baixado_em_utc, "
+        "leitura_documental.documento.notas.url; sem os campos voláteis do download: igual"
+    )
+    assert linhas[2].endswith("sem os campos voláteis do download: difere em numero")
+    assert linhas[3] == "amostra da demonstração 2/3 en: não gerada (ValueError)"
+    texto = "\n".join(linhas)
+    assert not any(x in texto for x in ("111", "222", "999", "h1", "h2", "t1", "t2"))

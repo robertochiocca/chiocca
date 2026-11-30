@@ -26,7 +26,7 @@ Uso (no workflow):
   python -m chiocca.v2.reproducao_manual conferir
   python -m chiocca.v2.reproducao_manual passo montar|enet|sinais|armazem|buscar_enet|leitor
   python -m chiocca.v2.reproducao_manual demonstracao <pasta demo/ do gh-pages>
-  python -m chiocca.v2.reproducao_manual diagnostico-exemplos
+  python -m chiocca.v2.reproducao_manual diagnostico-exemplos   (os exemplos e a amostra da demonstração)
   python -m chiocca.v2.reproducao_manual guarda-arquivos
 """
 
@@ -43,6 +43,7 @@ import subprocess
 import sys
 import tempfile
 import zipfile
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -217,8 +218,44 @@ def diferencas(a: Any, b: Any, prefixo: str = "", profundidade: int = 4) -> list
     return sorted({d for x, y in zip(a, b, strict=True) for d in diferencas(x, y, f"{prefixo}[]", profundidade - 1)})
 
 
+# Os dois campos que mudam a cada download dos documentos do leitor, ignorados só na comparação dos testes dos exemplos
+# e da amostra da demonstração (decisão de Roberto de 30/11/2026, BR-03): a hora do download e o parâmetro `Hash=` do
+# link da CVM, gerado a cada acesso. Os exemplos versionados e os arquivos gerados não mudam.
+CAMPOS_VOLATEIS = ("baixado_em_utc",)
+_HASH = re.compile(r"([?&])Hash=[^&#]*(&?)")
+
+
+def sem_hash(url: str) -> str:
+    """O link sem o parâmetro `Hash=`, tirado só ele; o resto do link fica como está."""
+    return _HASH.sub(lambda m: m.group(1) if m.group(2) else "", url)
+
+
+def sem_campos_volateis(x: Any) -> Any:
+    """A mesma estrutura sem a hora do download (`baixado_em_utc`) e sem o `Hash=` dos links (`url`); o resto do link,
+    o SHA-256, o tamanho e as páginas de cada documento e todos os números continuam na comparação."""
+    if isinstance(x, dict):
+        return {
+            k: sem_hash(v) if k == "url" and isinstance(v, str) else sem_campos_volateis(v)
+            for k, v in x.items()
+            if k not in CAMPOS_VOLATEIS
+        }
+    if isinstance(x, list):
+        return [sem_campos_volateis(v) for v in x]
+    return x
+
+
+def _linha_do_diagnostico(rotulo: str, guardado: Any, novo: Any) -> str:
+    d = diferencas(guardado, novo)
+    if not d:
+        return f"{rotulo}: igual ao guardado"
+    v = diferencas(sem_campos_volateis(guardado), sem_campos_volateis(novo))
+    resto = "igual" if not v else "difere em " + ", ".join(v)
+    return f"{rotulo}: difere em {', '.join(d)}; sem os campos voláteis do download: {resto}"
+
+
 def diagnostico_exemplos() -> list[str]:
-    """Para cada exemplo guardado (docs/exemplos/), os nomes das seções que diferem do regenerado, sem valores."""
+    """Para cada exemplo guardado (docs/exemplos/), os nomes das seções que diferem do regenerado, sem valores, com e
+    sem os campos voláteis do download."""
     from chiocca.v2 import exemplos
 
     linhas = []
@@ -229,9 +266,62 @@ def diagnostico_exemplos() -> list[str]:
         except Exception as e:  # noqa: BLE001 - o diagnóstico mostra só o tipo do erro, nunca a mensagem
             linhas.append(f"exemplo {data} {lang}: não gerado ({type(e).__name__})")
             continue
-        d = diferencas(guardado, novo)
-        linhas.append(f"exemplo {data} {lang}: " + ("igual ao guardado" if not d else "difere em " + ", ".join(d)))
+        linhas.append(_linha_do_diagnostico(f"exemplo {data} {lang}", guardado, novo))
     return linhas
+
+
+def entradas_da_amostra(indice: Mapping[str, Any]) -> list[tuple[str, str, int]]:
+    """As três entradas fixas da amostra da demonstração (a primeira, a do meio e a última do índice, sem sorteio), as
+    mesmas do teste `test_amostra_da_demonstracao_real_igual_a_api`."""
+    entradas = [(e["cd_cvm"], d, exs[-1]) for e in indice["empresas"] for d, exs in e["datas"].items()]
+    return [entradas[0], entradas[len(entradas) // 2], entradas[-1]]
+
+
+def diagnostico_amostra(
+    demo: Path | None = None, gerar: Callable[[str, int, str, str], Any] | None = None
+) -> list[str]:
+    """Para cada entrada da amostra da demonstração, nas duas línguas, os nomes dos campos que diferem da investigação
+    da API, sem valores e sem identificar a companhia (só a posição na amostra), com e sem os campos voláteis."""
+    from chiocca.v2 import demonstracao_estatica
+
+    demo = demonstracao_estatica.DESTINO if demo is None else demo
+    indice = json.loads((demo / "indice.json").read_text(encoding="utf-8"))
+    amostra = entradas_da_amostra(indice)
+    if gerar is None:
+        gerar = _gerador_da_api()
+    linhas = []
+    for i, (cd, data, ex) in enumerate(amostra, 1):
+        for lang in ("pt", "en"):
+            rotulo = f"amostra da demonstração {i}/{len(amostra)} {lang}"
+            pasta = demo / f"investigacoes/{cd}/{ex}/{data}"
+            guardado = demonstracao_estatica._sem_carimbos(
+                json.loads((pasta / f"{lang}.json").read_text(encoding="utf-8"))
+            )
+            try:
+                novo = demonstracao_estatica._sem_carimbos(gerar(cd, ex, data, lang))
+            except Exception as e:  # noqa: BLE001 - só o tipo do erro, nunca a mensagem
+                linhas.append(f"{rotulo}: não gerada ({type(e).__name__})")
+                continue
+            linhas.append(_linha_do_diagnostico(rotulo, guardado, novo))
+    return linhas
+
+
+def _gerador_da_api() -> Callable[[str, int, str, str], Any]:
+    """A investigação pela mesma API, em processo, como no teste da amostra."""
+    from fastapi.testclient import TestClient
+
+    from chiocca import base
+    from chiocca.v2 import api, armazem
+    from chiocca.v2.linhagem import Localizador
+
+    fa = armazem.FontesArmazem()
+    loc = Localizador(base.BRUTOS, fa.cache_enet, base.RAIZ / "data" / "manifesto_brutos.csv")
+    cliente = TestClient(api.criar_app(lambda: fa, loc, modo_demonstracao=True))
+
+    def gerar(cd: str, ex: int, data: str, lang: str) -> Any:
+        return cliente.get(f"/api/v1/investigacoes/{cd}/{ex}", params={"data_referencia": data, "idioma": lang}).json()
+
+    return gerar
 
 
 def resumo(nome: str) -> str:
@@ -281,7 +371,7 @@ def main(argv: list[str] | None = None) -> int:
         print("demonstração pública copiada e conferida:", json.dumps(demonstracao(Path(resto[0]))))
         return 0
     if comando == "diagnostico-exemplos" and not resto:
-        print("\n".join(diagnostico_exemplos()))
+        print("\n".join(diagnostico_exemplos() + diagnostico_amostra()))
         return 0
     if comando == "guarda-arquivos" and not resto:
         problemas = guarda_arquivos()

@@ -70,7 +70,7 @@ jobs:
         continue-on-error: true  # sem o ENET, o teste do leitor pula, e o relatório diz qual
       - name: Guarda do lacre (nada fora dele)
         run: python -m chiocca.v2.reproducao_manual guarda-arquivos
-      - name: Diagnóstico dos exemplos (só os nomes das seções que diferem, sem valores)
+      - name: Diagnóstico dos exemplos e da amostra da demonstração (só os nomes dos campos que diferem, sem valores)
         run: python -m chiocca.v2.reproducao_manual diagnostico-exemplos
       - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
         run: python -m chiocca.v2.motor_v2_br12
