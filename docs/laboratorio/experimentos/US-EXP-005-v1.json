@@ -1,0 +1,184 @@
+{
+ "id": "US-EXP-005",
+ "versao": 1,
+ "sequencia": 2,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "além do endividamento",
+  "en": "beyond leverage"
+ },
+ "objetivo": {
+  "pt": "Saber se alguma regra ou sinal traz informação sobre a republicação (o 8-K com o item 4.02 nos 12 meses depois do corte) além do endividamento, nas não financeiras avaliadas pelo v1 de 2011 a 2024. É a pergunta central do laboratório (seção 9 da proposta).",
+  "en": "Find out whether any rule or signal carries information about restatement (the 8-K with item 4.02 within 12 months after the cutoff) beyond leverage, in the non-financial companies evaluated by v1 from 2011 to 2024. It is the central question of the laboratory (section 9 of the proposal)."
+ },
+ "hipotese": {
+  "pt": "Hipótese de trabalho de Roberto (30/11/2026): o v1 mede aperto financeiro mais do que manipulação. Se for isso, dentro dos decis de alavancagem a DR do v1 encolhe, e, na parte B, nenhuma ordenação supera a alavancagem nos 5% do topo. Não há expectativa escrita para o v2 nem para cada sinal isolado.",
+  "en": "Roberto's working hypothesis (2026-11-30): v1 measures financial strain more than manipulation. If so, within the leverage deciles the v1 RD shrinks, and, in part B, no ranking beats leverage in the top 5%. There is no written expectation for v2 or for each single signal."
+ },
+ "universo": {
+  "pt": "As empresa-anos da tabela do cálculo único avaliadas pelo v1 (não financeiras, exercícios de 2011 a 2024), com o desfecho registrado, como as medidas do estudo dos EUA; o alerta do v2 sai de todas as que o v2 avalia, como no estudo (emenda 5 do estudo 2). Parte B: escolhas só nos exercícios de 2011 a 2017; uma única medida nos de 2018 a 2024.",
+  "en": "The company-years in the table of the single run evaluated by v1 (non-financial, fiscal years 2011 to 2024), with the registered outcome, as in the measures of the US study; the v2 alert comes from all those v2 evaluates, as in the study (study 2 amendment 5). Part B: choices only in fiscal years 2011 to 2017; a single measure in those from 2018 to 2024."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A alavancagem: a ordenação pelo passivo total ÷ ativo total da tabela (a da regra boba), com o desempate da função congelada ordem_da_regra_boba do estudo 2.",
+   "en": "Leverage: the ranking by total liabilities ÷ total assets from the table (the naive rule's), with the tie-break of the frozen study 2 function ordem_da_regra_boba."
+  },
+  {
+   "pt": "O histórico de 4.02 conhecido no corte: primeiro as empresa-anos cuja companhia tem algum 8-K ou 8-K/A com o item 4.02 entregue antes da data de corte da empresa-ano (desde 2004), lido pela reserva do laboratório; desempate pelo CIK e pelo exercício.",
+   "en": "The 4.02 history known at the cutoff: first the company-years whose company has some 8-K or 8-K/A with item 4.02 filed before the company-year's cutoff date (since 2004), read through the laboratory reserve; tie-break by CIK and fiscal year."
+  },
+  {
+   "pt": "O sorteio com o mesmo orçamento: a precisão esperada é a taxa do desfecho no período de medida (analítica, sem semente).",
+   "en": "A random draw with the same budget: the expected precision is the outcome rate in the measurement period (analytic, no seed)."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Parte A: para o v1, o v2 e cada sinal isolado, a DR sem estratificar e a DR dentro dos 10 decis de alavancagem de cada exercício, combinada como a média das DR dos decis ponderada pelo número de empresa-anos de cada decil; bootstrap por companhia (a função congelada do estudo 2), limite inferior unilateral de 95%; todos os exercícios de 2011 a 2024.",
+   "en": "Part A: for v1, v2 and each single signal, the unstratified RD and the RD within the 10 leverage deciles of each fiscal year, combined as the mean of the decile RDs weighted by the number of company-years in each decile; bootstrap by company (the frozen study 2 function), one-sided 95% lower bound; all fiscal years from 2011 to 2024."
+  },
+  {
+   "pt": "Parte B: em 2018 a 2024, a precisão e o lift nos orçamentos de 1%, 5% e 10% (k = ⌈p × n⌉, a função congelada ranking) da ordenação escolhida em 2011 a 2017 e das três linhas de base; a diferença pareada de precisão contra a alavancagem, com bootstrap por companhia; e a DR dentro dos decis de alavancagem do topo de 5% da ordenação escolhida.",
+   "en": "Part B: in 2018 to 2024, precision and lift at budgets of 1%, 5% and 10% (k = ⌈p × n⌉, the frozen ranking function) of the ranking chosen in 2011 to 2017 and of the three baselines; the paired precision difference against leverage, with bootstrap by company; and the RD within the leverage deciles of the top 5% of the chosen ranking."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Decis de alavancagem: 10, dentro de cada exercício, por qcut sobre rank(method=\"first\"); a empresa-ano sem alavancagem fica fora dos decis e é contada.",
+   "en": "Leverage deciles: 10, within each fiscal year, by qcut on rank(method=\"first\"); a company-year without leverage stays outside the deciles and is counted."
+  },
+  {
+   "pt": "Orçamentos: 1%, 5% e 10%; o de 5% decide.",
+   "en": "Budgets: 1%, 5% and 10%; the 5% one decides."
+  },
+  {
+   "pt": "Período de escolha: 2011 a 2017; período de medida: 2018 a 2024.",
+   "en": "Choice period: 2011 to 2017; measurement period: 2018 to 2024."
+  }
+ ],
+ "semente": 20270430,
+ "reamostragens": 10000,
+ "entradas": {
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "submissions": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "Sinais isolados",
+    "en": "Single signals"
+   },
+   "decisao": {
+    "pt": "O alerta de cada sinal: o M-score acima de −1,78 (alerta_mscore), o salto do DPO (alerta_dpo) e o juro implícito (alerta_juro), como no v1; o TATA, o DSRI e o desvio de Benford padronizado (desvio_benford), que não têm limite próprio no estudo, no decil superior do exercício. Valor ausente: fora de alerta, como no v1.",
+    "en": "The alert for each signal: the M-score above −1.78 (alerta_mscore), the DPO jump (alerta_dpo) and implicit interest (alerta_juro), as in v1; TATA, DSRI and the standardized Benford deviation (desvio_benford), which have no threshold of their own in the study, in the top decile of the fiscal year. Missing value: outside alert, as in v1."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Combinação entre os decis (parte A)",
+    "en": "Combination across deciles (part A)"
+   },
+   "decisao": {
+    "pt": "A DR combinada é a média das DR dos decis, ponderada pelo número de empresa-anos de cada decil; um decil sem nenhuma empresa-ano em alerta, ou sem nenhuma fora de alerta, fica fora da combinação e é contado. No bootstrap, os decis ficam fixos (não são refeitos em cada reamostragem).",
+    "en": "The combined RD is the mean of the decile RDs, weighted by the number of company-years in each decile; a decile with no company-year in alert, or none outside alert, stays out of the combination and is counted. In the bootstrap, the deciles stay fixed (they are not redone in each resample)."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Escolhas só em 2011 a 2017 (parte B)",
+    "en": "Choices only in 2011 to 2017 (part B)"
+   },
+   "decisao": {
+    "pt": "Passo 1: a direção de cada sinal sai do sinal da sua DR dentro dos decis em 2011 a 2017 (positiva: o valor maior é o mais incomum); entram os sinais com limite inferior dessa DR acima de zero. Passo 2: as candidatas são o v1 (na ordem do ranking do estudo 2, ordem_do_motor), o v2 (pelo escore), cada sinal que entrou sozinho (pelo valor), o maior percentil dentro do exercício entre os sinais que entraram e a logística do passo 3. Passo 3: a escolhida é a candidata com a maior precisão nos 5% do topo em 2011 a 2017; empate: a de menos sinais e, depois, a ordem alfabética do nome.",
+    "en": "Step 1: the direction of each signal comes from the sign of its within-decile RD in 2011 to 2017 (positive: the larger value is the more unusual); signals whose lower bound of that RD is above zero enter. Step 2: the candidates are v1 (in the order of the study 2 ranking, ordem_do_motor), v2 (by its score), each signal that entered on its own (by its value), the largest within-year percentile among the signals that entered, and the logistic regression of step 3. Step 3: the chosen one is the candidate with the highest precision in the top 5% in 2011 to 2017; tie: the one with fewer signals and then the alphabetical order of the name."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A logística",
+    "en": "The logistic regression"
+   },
+   "decisao": {
+    "pt": "No máximo uma: a probabilidade do desfecho com os dummies dos decis de alavancagem e os percentis, dentro do exercício, dos sinais que entraram no passo 1, ajustada só em 2011 a 2017, com erro agrupado por companhia; empresa-ano sem algum desses sinais fica fora do ajuste e no fim da ordenação. Implementada com numpy (mínimos quadrados reponderados), sem dependência nova, com teste contra um exemplo calculado à mão. Nenhuma variável nova e nenhum aprendizado de máquina.",
+    "en": "At most one: the probability of the outcome with dummies for the leverage deciles and the within-year percentiles of the signals that entered in step 1, fitted only in 2011 to 2017, with errors clustered by company; a company-year without one of those signals stays out of the fit and at the end of the ranking. Implemented with numpy (iteratively reweighted least squares), with no new dependency, with a test against a hand-computed example. No new variable and no machine learning."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Desempate e valores ausentes",
+    "en": "Tie-break and missing values"
+   },
+   "decisao": {
+    "pt": "Em toda ordenação, o desempate é pelo CIK e pelo exercício, crescentes, e a empresa-ano sem valor fica no fim, como nas funções congeladas do estudo 2.",
+    "en": "In every ranking, the tie-break is by CIK and fiscal year, ascending, and a company-year without a value goes to the end, as in the frozen study 2 functions."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"acrescenta\"",
+    "en": "Criterion for \"adds\""
+   },
+   "decisao": {
+    "pt": "A ordenação escolhida acrescenta informação além do endividamento se, em 2018 a 2024, as duas condições valerem: a DR dentro dos decis de alavancagem do seu topo de 5% tem limite inferior acima de zero; e a sua precisão nos 5% do topo supera a da alavancagem, com o limite inferior da diferença pareada acima de zero.",
+    "en": "The chosen ranking adds information beyond leverage if, in 2018 to 2024, both conditions hold: the within-decile RD of its top 5% has a lower bound above zero; and its precision in the top 5% beats leverage's, with the lower bound of the paired difference above zero."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"não acrescenta\"",
+    "en": "Criterion for \"does not add\""
+   },
+   "decisao": {
+    "pt": "Se uma das duas condições falhar em 2018 a 2024, a ordenação escolhida não acrescenta informação além do endividamento, mesmo que a parte A ou os orçamentos de 1% e de 10% mostrem diferença; esses ficam como descrição. Se nenhum sinal entrar no passo 1, a escolhida sai só entre o v1 e o v2, pela mesma regra.",
+    "en": "If either condition fails in 2018 to 2024, the chosen ranking does not add information beyond leverage, even if part A or the 1% and 10% budgets show a difference; those stay as description. If no signal enters in step 1, the chosen one comes only from v1 and v2, by the same rule."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN, com os decis (milhares de companhias cada) e nenhuma lista de companhias, nem no log; a tabela por empresa-ano fica em resultados/laboratorio/, fora do Git.",
+    "en": "Aggregates only, in a JSON in docs/laboratorio/resultados/ and a generated document in PT and EN, with the deciles (thousands of companies each) and no list of companies, not even in the log; the company-year table stays in resultados/laboratorio/, outside Git."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "2018 a 2024 já entrou no resultado registrado como agregado; a divisão no tempo reduz o viés, mas não o elimina. Só o teste nos dados reservados de 2025 confirma.",
+   "en": "2018 to 2024 already entered the registered result as an aggregate; the time split reduces the bias but does not remove it. Only the test on the reserved 2025 data confirms."
+  },
+  {
+   "pt": "A DR dentro dos decis descreve associação, não causa; muitas comparações na parte A, sem correção, descritas como tal.",
+   "en": "The within-decile RD describes association, not cause; many comparisons in part A, without correction, described as such."
+  },
+  {
+   "pt": "O desfecho é a declaração de não confiabilidade; a ausência dele não prova ausência de problema. Nada é chamado de fraude.",
+   "en": "The outcome is the non-reliance statement; its absence does not prove the absence of a problem. Nothing is called fraud."
+  },
+  {
+   "pt": "Exploratório, sobre os mesmos dados do cálculo único; os EUA não valem automaticamente para o Brasil.",
+   "en": "Exploratory, on the same data as the single run; the US does not automatically carry over to Brazil."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}
