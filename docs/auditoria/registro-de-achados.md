@@ -216,6 +216,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Impacto:** nenhum resultado registrado foi afetado (as listas foram lacradas antes); uma repetição leria de novo dados de 2024 e 2025 fora do script do estudo.
 - **Como verificar:** `grep -n ANOS_PADRAO chiocca/montar_base.py`.
 - **Correção proposta:** não mexer no arquivo congelado; um ponto de entrada fora do registro que chame a montagem só com 2010 a 2023, e o aviso no topo do como-reproduzir (decisão de Roberto).
+- **Situação: feito (30/11/2026, portão 2b, `431b76e`).** `python -m chiocca.montar_base_ate_2023` só monta de 2010 a 2023 e não aceita anos; o aviso está no topo do como-reproduzir (PT e EN), os comandos documentados usam o ponto de entrada, e o teste confere. O arquivo congelado não mudou.
 - **Estudos congelados afetados:** nenhum, pelo registro do desvio.
 
 ### BR-02 · "Fraude admitida" no contrato e na demonstração
@@ -225,6 +226,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição e evidência:** `docs/contratos.md`, linha 11, diz que "nenhum campo, rótulo ou texto diz 'fraude'", e a regra de sempre é nunca chamar nada de fraude; a demonstração mostra o tipo de caso público "Fraude admitida". O rótulo descreve um critério do gabarito (a companhia admitiu publicamente), não um alerta do motor.
 - **Impacto:** nenhum resultado; comunicação do produto publicado.
 - **Correção proposta:** Roberto decide se o rótulo dos casos públicos fica, com uma exceção escrita no contrato, ou se muda para um texto neutro (por exemplo, "Reconhecimento público da companhia").
+- **Situação: feito (30/11/2026, portão 2b, `ba53d91`).** O texto exibido passou a PT "Irregularidade admitida pela companhia" e EN "Irregularity admitted by the company", também na frase do modo demonstração e no contrato (PT e EN). O identificador `fraude_confirmada` ficou, porque está no gabarito do estudo 1 (`data/gabarito_casos.csv`), que não muda e a que os registros do estudo 2 remetem; o contrato diz que é um código interno, nunca exibido. Testes de regras e de tela atualizados; a demonstração não foi publicada.
 - **Estudos congelados afetados:** nenhum.
 
 ### BR-03 · Estudo 1 sem reprodução ao vivo neste ambiente
@@ -234,6 +236,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição:** o invariante (9.474 empresa-anos iguais, `docs/motor_v2_invariante.json`, commit `e6d308b`) e a descrição do v2 dentro da amostra só são conferidos pelos JSON gravados; refazer exige montar a base e o armazém de 2010 a 2023.
 - **Impacto:** a reprodução depende de quem tem os dados; o CI nunca roda esses testes.
 - **Correção proposta:** um job manual, fora do CI, que monta a base de 2010 a 2023 e roda os testes que pulam, com o relatório job por job.
+- **Situação: job escrito e testado, não acionado (30/11/2026, portão 2b, `770bf67`).** `.github/workflows/reproducao-manual.yml`: só `workflow_dispatch`, só 2010 a 2023 (nenhum arquivo de 2024 em diante baixado; guarda que falha), sem artefato, log só agregado, testes teste por teste sem traceback, e a contagem do BR-12. Ficam fora três testes que dependem do FRE e do índice do IPE de 2024. O job confere a consistência com os arquivos baixados no dia; nove arquivos locais de 2022 e 2023 já diferem do manifesto (a CVM regera os arquivos), e o passo de conferência lista o que diferir no runner.
 
 ## Gravidade BAIXA
 
@@ -243,6 +246,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Itens (achados pela conferência independente):** a fórmula dos oito componentes do M-score (o pré-registro remete ao catálogo); o lucro que não vira caixa sobre o ativo médio (o estudo 1 cita o sinal sem fórmula); o grupo com uma empresa-ano só no Benford (faixa 0, sem padronização); "contém deprecia" sem diferenciar maiúsculas e acentos; a escala da DVA convertida para reais.
 - **Impacto:** nenhum: o código bate com o catálogo e com os exemplos à mão, que fixavam essas regras antes do código.
 - **Correção proposta:** citar o catálogo e os exemplos à mão como parte das regras nos próximos pré-registros.
+- **Situação:** aceito por Roberto como prática dos próximos pré-registros (30/11/2026); nada muda agora.
 
 ### BR-05 · Confirmação da frase da seção 12 do pré-registro do v2
 
@@ -250,6 +254,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Onde:** `docs/pre-registro-motor-v2.md`, seção 12 ("Roberto leu o texto inteiro…"), escrita no commit de registro `313c52d`.
 - **Descrição:** a frase foi escrita no registro; a confirmação de Roberto, que veio depois, não aparece no repositório.
 - **Correção proposta:** uma linha no plano do v2 com a data da confirmação (o texto registrado não muda).
+- **Situação: feito (30/11/2026, `50d73ab`).** A linha está no plano do v2, em PT e EN.
 
 ### BR-12 · A conta da depreciação da DVA escolhida coluna por coluna
 
@@ -258,6 +263,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição:** o pré-registro do v2 (seção 3.1) diz "a conta 7.04.01, 7.05.01 ou 7.07.01 cujo nome contém 'deprecia', nessa ordem de preferência, do mesmo tipo e da mesma DFP, nas colunas de t e t-1", o que se lê melhor como uma conta só para as duas colunas. O docstring diz que a escolha por coluna segue as descrições sem rótulo; o texto não diz isso.
 - **Impacto:** as duas colunas de uma conta da DFP vêm da mesma linha do plano de contas, com o mesmo código e o mesmo nome; as duas escolhas só divergem se a conta preferida faltar numa coluna e outra candidata existir nela. Se isso acontecer, o DEPI pela DVA do v2 muda naquela empresa-ano. Não contado: exige a base de 2010 a 2023, que não está aqui, e a lista do v2 de 2024 e 2025 é lacrada.
 - **Correção proposta:** uma contagem, sem rótulo e só de 2010 a 2023, das empresa-anos do DEPI pela DVA com contas diferentes em t e t-1, no job manual de BR-03; até lá, só registrar.
+- **Situação:** a contagem está no job (`chiocca/v2/motor_v2_br12.py`), que Roberto aciona; sem leitura antes do resultado dela.
 
 ### BR-13 · Rótulo prospectivo do v2 pela data, sem a hora
 
@@ -266,12 +272,13 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição:** a emenda 5 do estudo 2 (item 8) diz "posterior ao commit"; o `DT_RECEB` é uma data, sem hora, e o código trata a entrega no próprio dia do commit como não prospectiva (a leitura conservadora). A granularidade não está escrita.
 - **Impacto:** nenhum esperado: o commit da lista do v2 é de 23/11/2026, e as DFP de 2026 saem em 2027 (só um exercício que termina antes de novembro poderia ter a DFP no mesmo dia). A avaliação ainda não rodou, e o índice da DFP de 2026 não foi lido.
 - **Correção proposta:** só registrar; se Roberto quiser, a leitura pode ser fixada antes da avaliação de 2027.
+- **Situação: leitura fixada (30/11/2026, `bdbb839`),** numa nota datada nas notas para o relatório da avaliação secundária (plano do v2, PT e EN), antes de qualquer leitura do índice da DFP de 2026: "posterior ao commit" se lê por dia, e a entrega no próprio dia 23/11/2026 não é prospectiva, como o código congelado faz. Não é emenda.
 
 ### BR-06 · Produção
 
 - **Classificação:** ENGINEERING WEAKNESS.
 - **Descrição:** API só local, sem autenticação nem limite de pedidos; quase nenhum log; sem backup além dos manifestos; deploy da API adiado (decisão registrada).
-- **Correção proposta:** só quando o deploy for decidido.
+- **Correção proposta:** só quando o deploy for decidido (confirmado por Roberto em 30/11/2026).
 
 ## Sem achado (passada 2)
 
