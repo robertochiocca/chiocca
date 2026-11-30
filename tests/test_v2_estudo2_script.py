@@ -122,6 +122,10 @@ def test_constantes_do_estudo_e_o_script_fora_do_produto() -> None:
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "estudo2" in (n.module or "")}  # fmt: skip
             assert de_onde == {("chiocca.v2.estudo2.registro", "sha256_registrado")}, caminho
+        elif caminho.startswith("chiocca/laboratorio/"):  # o laboratório dos EUA (30/11/2026), fora do produto
+            de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
+                       for a in n.names if "estudo2" in (n.module or "")}  # fmt: skip
+            assert de_onde <= {("chiocca.v2.estudo2", "secundaria")}, caminho  # só as medidas congeladas
         elif not no_estudo and caminho not in SCRIPT_DO_V2:
             assert not importa_o_estudo.search(texto), caminho
         for no in ast.walk(ast.parse(texto)):

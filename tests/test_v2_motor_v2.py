@@ -349,6 +349,10 @@ def test_produto_nao_importa_o_v2() -> None:
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "motor_v2" in (n.module or "")}  # fmt: skip
             assert de_onde == {("chiocca.v2.motor_v2", x) for x in ("benford", "escore", "motor")}, caminho
+        elif caminho.startswith("chiocca/laboratorio/"):  # o laboratório dos EUA (30/11/2026), fora do produto
+            de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
+                       for a in n.names if "motor_v2" in (n.module or "")}  # fmt: skip
+            assert de_onde <= {("chiocca.v2.motor_v2", "escore")}, caminho  # só a ordem congelada do v2
         elif not caminho.startswith("chiocca/v2/motor_v2"):
             assert not importa.search(texto), caminho
         if caminho.startswith("chiocca/v2/motor_v2/"):
