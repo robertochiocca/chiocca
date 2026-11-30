@@ -46,6 +46,10 @@ ANOS_DA_MEDIDA = tuple(e5.MEDIDA)
 DESENHOS: dict[int, tuple[int, ...]] = {1: (2025,), 2: (2025, 2026), 3: (2025, 2026, 2027)}
 MEDIDAS = ("precisao", "dr_decis", "logistica")
 REPLICAS = 2000
+REPLICAS_NULAS = 1000
+REPLICAS_NO_ANO = 300
+TAMANHO_ACEITO = 0.07  # a taxa de rejeição sem efeito tolerada: 5% e a margem do Monte Carlo
+RAZAO_ACEITA = 1.15  # o desvio dentro do exercício até 15% acima do erro agrupado médio
 SEMENTE = 20270430
 Z95 = 1.6448536269514722  # o quantil de 95% da normal: o teste unilateral de 5%
 Z80 = 0.8416212335729143  # o de 80%: o poder de 80%
@@ -121,15 +125,26 @@ def blocos(anos: tuple[int, ...], k: int) -> list[tuple[int, ...]]:
     return [anos[i : i + k] for i in range(len(anos) - k + 1)]
 
 
-def simula(pop: pd.DataFrame, k: int, replicas: int, semente: int) -> dict[str, Any]:
-    """`replicas` testes de K exercícios: um bloco de K exercícios seguidos ao acaso e as companhias do bloco sorteadas
-    com reposição, cada uma com todas as suas empresa-anos nele."""
-    rng = np.random.default_rng(semente + k)
-    por_bloco = []
-    for b in blocos(ANOS_DA_MEDIDA, k):
-        linhas = np.flatnonzero(pop.exercicio.isin(b).to_numpy())
-        grupos = pd.Series(linhas).groupby(pop.cd_cvm.to_numpy()[linhas]).apply(lambda s: s.to_numpy()).tolist()
-        por_bloco.append(grupos)
+def sem_efeito(sub: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+    """A mesma amostra com o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem: guarda a relação
+    do desfecho com o endividamento e tira a da C1 além dele (a hipótese nula do teste)."""
+    dec = e5.decis(sub, "alavancagem")
+    y = np.array(sub.positiva.to_numpy(bool))
+    chave = sub.exercicio.to_numpy(int) * 100 + dec
+    for c in np.unique(chave):
+        i = np.flatnonzero(chave == c)
+        y[i] = y[rng.permutation(i)]
+    return sub.assign(positiva=y)
+
+
+def _grupos(pop: pd.DataFrame, anos: tuple[int, ...]) -> list[np.ndarray]:
+    linhas = np.flatnonzero(pop.exercicio.isin(anos).to_numpy())
+    return pd.Series(linhas).groupby(pop.cd_cvm.to_numpy()[linhas]).apply(lambda s: s.to_numpy()).tolist()
+
+
+def _replicas(
+    pop: pd.DataFrame, por_bloco: list[list[np.ndarray]], replicas: int, rng: np.random.Generator, nulo: bool
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray], np.ndarray, np.ndarray]:
     est = {m: np.empty(replicas) for m in MEDIDAS}
     erro = {m: np.empty(replicas) for m in MEDIDAS}
     n_ea, n_pos = np.empty(replicas), np.empty(replicas)
@@ -139,14 +154,31 @@ def simula(pop: pd.DataFrame, k: int, replicas: int, semente: int) -> dict[str, 
         idx = np.concatenate([grupos[j] for j in sorteio])
         grupo = np.repeat(np.arange(len(sorteio)), [len(grupos[j]) for j in sorteio])
         sub = pop.iloc[idx].reset_index(drop=True)
+        if nulo:
+            sub = sem_efeito(sub, rng)
         res = medidas(sub, grupo)
         for m in MEDIDAS:
             est[m][r], erro[m][r] = res[m]
         n_ea[r], n_pos[r] = len(sub), float(sub.positiva.sum())
+    return est, erro, n_ea, n_pos
+
+
+def _rejeita(est: np.ndarray, erro: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    ok = np.isfinite(est) & np.isfinite(erro)
+    return (est[ok] - Z95 * erro[ok]) > 0, ok
+
+
+def simula(pop: pd.DataFrame, k: int, replicas: int, semente: int, replicas_nulas: int = 0) -> dict[str, Any]:
+    """`replicas` testes de K exercícios: um bloco de K exercícios seguidos ao acaso e as companhias do bloco sorteadas
+    com reposição, cada uma com todas as suas empresa-anos nele; com `replicas_nulas`, também a taxa de rejeição sem
+    efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem)."""
+    rng = np.random.default_rng(semente + k)
+    por_bloco = [_grupos(pop, b) for b in blocos(ANOS_DA_MEDIDA, k)]
+    est, erro, n_ea, n_pos = _replicas(pop, por_bloco, replicas, rng, nulo=False)
+    nulas = _replicas(pop, por_bloco, replicas_nulas, rng, nulo=True) if replicas_nulas else None
     saida_: dict[str, Any] = {"empresa_anos_media": float(n_ea.mean()), "positivas_media": float(n_pos.mean())}
     for m in MEDIDAS:
-        ok = np.isfinite(est[m]) & np.isfinite(erro[m])
-        rejeita = (est[m][ok] - Z95 * erro[m][ok]) > 0
+        rejeita, ok = _rejeita(est[m], erro[m])
         desvio = float(np.std(est[m][ok], ddof=1))
         saida_[m] = {
             "poder": float(rejeita.mean()),
@@ -158,7 +190,50 @@ def simula(pop: pd.DataFrame, k: int, replicas: int, semente: int) -> dict[str, 
             "efeito_minimo_80": (Z95 + Z80) * desvio,
             "limite_superior_tipico_sem_efeito": Z95 * desvio,
         }
+        if nulas is not None:
+            rej0, ok0 = _rejeita(nulas[0][m], nulas[1][m])
+            saida_[m]["tamanho_sem_efeito"] = float(rej0.mean())
+            saida_[m]["replicas_nulas_validas"] = int(ok0.sum())
     return saida_
+
+
+def calibracao_no_ano(pop: pd.DataFrame, replicas: int, semente: int) -> dict[str, Any]:
+    """Num mesmo exercício (só o sorteio das companhias, sem a variação de um ano para outro): o desvio das estimativas
+    entre réplicas e a média do erro agrupado de cada medida. Razão perto de 1: o erro está calibrado."""
+    rng = np.random.default_rng(semente)
+    celulas = []
+    for ano in ANOS_DA_MEDIDA:
+        est, erro, n_ea, _ = _replicas(pop, [_grupos(pop, (ano,))], replicas, rng, nulo=False)
+        cel: dict[str, Any] = {
+            "exercicio": ano,
+            "companhias": int(pop.cd_cvm[pop.exercicio == ano].nunique()),
+            "empresa_anos": int((pop.exercicio == ano).sum()),
+        }
+        for m in MEDIDAS:
+            ok = np.isfinite(est[m]) & np.isfinite(erro[m])
+            cel[f"{m}_desvio"] = float(np.std(est[m][ok], ddof=1))
+            cel[f"{m}_erro_medio"] = float(erro[m][ok].mean())
+        celulas.append(cel)
+    razao = {m: float(np.mean([c[f"{m}_desvio"] / c[f"{m}_erro_medio"] for c in celulas])) for m in MEDIDAS}
+    return {"celulas": celulas, "celulas_em_outros": 0, "celulas_suprimidas": 0, "razao_media": razao}
+
+
+def efeitos_por_exercicio(pop: pd.DataFrame) -> dict[str, Any]:
+    """O efeito de cada medida em cada exercício de 2018 a 2024 (a variação de um ano para outro)."""
+    celulas = []
+    for ano in ANOS_DA_MEDIDA:
+        sub = pop[pop.exercicio == ano].reset_index(drop=True)
+        res = medidas(sub, sub.cd_cvm.to_numpy())
+        celulas.append(
+            {
+                "exercicio": ano,
+                "companhias": int(sub.cd_cvm.nunique()),
+                "empresa_anos": len(sub),
+                "positivas": int(sub.positiva.sum()),
+                **{m: res[m][0] for m in MEDIDAS},
+            }
+        )
+    return {"celulas": celulas, "celulas_em_outros": 0, "celulas_suprimidas": 0}
 
 
 def populacao(t: pd.DataFrame) -> pd.DataFrame:
@@ -222,14 +297,18 @@ def rodar(replicas: int = REPLICAS) -> int:
                     "exercicios": list(anos),
                     "ultima_janela_fecha": fecha_janela(anos[-1]).isoformat(),
                     "companhias": int(pop.cd_cvm.nunique()),
-                    **simula(pop, k, replicas, SEMENTE),
+                    **simula(pop, k, replicas, SEMENTE, REPLICAS_NULAS),
                 }
                 for k, anos in DESENHOS.items()
             ],
             "celulas_em_outros": 0,
             "celulas_suprimidas": 0,
         },
+        "calibracao_no_ano": calibracao_no_ano(pop, REPLICAS_NO_ANO, SEMENTE),
+        "efeitos_por_exercicio": efeitos_por_exercicio(pop),
         "replicas": replicas,
+        "replicas_nulas": REPLICAS_NULAS,
+        "replicas_no_ano": REPLICAS_NO_ANO,
         "semente": SEMENTE,
         "execucao": {
             "commit": e5._git("rev-parse", "HEAD"),
@@ -276,20 +355,49 @@ def _poder(x: float, lang: str) -> str:
     return f"{round(100 * x)}%"
 
 
+def _taxa(x: float, lang: str) -> str:
+    s = f"{100 * x:.1f}%"
+    return s.replace(".", ",") if lang == "pt" else s
+
+
+def _razao(x: float, lang: str) -> str:
+    s = f"{x:.2f}"
+    return s.replace(".", ",") if lang == "pt" else s
+
+
 def conclusao(res: Mapping[str, Any]) -> dict[str, Any]:
-    """O desenho proposto: para cada medida, o menor número de exercícios com poder de pelo menos 80%; a medida
-    principal é a que chega lá com menos exercícios (empate: o maior poder nesse desenho; depois a ordem das
-    medidas)."""
+    """O desenho proposto, só entre as medidas com o teste calibrado (todas, se nenhuma estiver): para cada medida, o
+    menor número de exercícios com poder de pelo menos 80%; a medida principal é a que chega lá com menos exercícios
+    (empate: o maior poder nesse desenho; depois a ordem das medidas)."""
     desenhos = res["desenhos"]["celulas"]
+    ok = calibradas(res) or list(MEDIDAS)
     menor = {}
-    for m in MEDIDAS:
+    for m in ok:
         menor[m] = next((i for i, c in enumerate(desenhos) if c[m]["poder"] >= META), None)
-    alcancam = [m for m in MEDIDAS if menor[m] is not None]
+    alcancam = [m for m in ok if menor[m] is not None]
     if not alcancam:
-        melhor = max(MEDIDAS, key=lambda m: (desenhos[-1][m]["poder"], -MEDIDAS.index(m)))
+        melhor = max(ok, key=lambda m: (desenhos[-1][m]["poder"], -MEDIDAS.index(m)))
         return {"alcanca": False, "medida": melhor, "desenho": len(desenhos) - 1}
     m = min(alcancam, key=lambda x: (menor[x], -desenhos[menor[x]][x]["poder"], MEDIDAS.index(x)))
     return {"alcanca": True, "medida": m, "desenho": menor[m]}
+
+
+def calibradas(res: Mapping[str, Any]) -> list[str]:
+    """As medidas com o teste calibrado: a razão média dentro do exercício até 1,15 e a taxa de rejeição sem efeito até
+    7% em todos os desenhos."""
+    razao = res["calibracao_no_ano"]["razao_media"]
+    return [
+        m
+        for m in MEDIDAS
+        if razao[m] <= RAZAO_ACEITA
+        and all(c[m]["tamanho_sem_efeito"] <= TAMANHO_ACEITO for c in res["desenhos"]["celulas"])
+    ]
+
+
+def _lista(nomes: list[str], lang: str) -> str:
+    if len(nomes) < 2:
+        return "".join(nomes)
+    return ", ".join(nomes[:-1]) + (" e " if lang == "pt" else " and ") + nomes[-1]
 
 
 def bloco(res: Mapping[str, Any], lang: str) -> str:
@@ -302,6 +410,8 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
     desenhos = res["desenhos"]["celulas"]
     pop = res["populacao"]
     de, ate = pop["exercicios"]
+    razao = res["calibracao_no_ano"]["razao_media"]
+    por_ano = res["efeitos_por_exercicio"]["celulas"]
     linhas = [
         INICIO,
         f"### {t['titulo']}",
@@ -326,6 +436,29 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             l2=e5._pp(lin["dr_decis"]["linearizacao"], lang),
             b2=e5._pp(lin["dr_decis"]["bootstrap"], lang),
         ),
+        "- " + t["primeira"],
+        "- "
+        + t["calibracao"].format(
+            rn=n(res["replicas_no_ano"]),
+            rz=n(res["replicas_nulas"]),
+            **{f"r{i}": _razao(razao[m], lang) for i, m in enumerate(MEDIDAS, 1)},
+            **{
+                f"z{i}a": _taxa(min(c[m]["tamanho_sem_efeito"] for c in desenhos), lang)
+                for i, m in enumerate(MEDIDAS, 1)
+            },
+            **{
+                f"z{i}b": _taxa(max(c[m]["tamanho_sem_efeito"] for c in desenhos), lang)
+                for i, m in enumerate(MEDIDAS, 1)
+            },
+            lista=_lista([t["medida_" + m] for m in calibradas(res)], lang) or t["nenhuma"],
+        ),
+        "- "
+        + t["por_ano"].format(
+            de=de,
+            ate=ate,
+            **{f"a{i}": _valor(m, min(c[m] for c in por_ano), lang) for i, m in enumerate(MEDIDAS, 1)},
+            **{f"b{i}": _valor(m, max(c[m] for c in por_ano), lang) for i, m in enumerate(MEDIDAS, 1)},
+        ),
         "",
         f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['poder']} (i) | {t['poder']} (ii) | "
         f"{t['poder']} (iii) |",
@@ -336,6 +469,15 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             f"| {_desenho(c, lang)} | {_data(c['ultima_janela_fecha'], lang)} | {n(round(c['empresa_anos_media']))} | "
             f"{n(round(c['positivas_media']))} | " + " | ".join(_poder(c[m]["poder"], lang) for m in MEDIDAS) + " |"
         )
+    linhas += [
+        "",
+        f"| {t['desenho']} | {t['sem_efeito']} (i) | {t['sem_efeito']} (ii) | {t['sem_efeito']} (iii) |",
+        "| --- | ---: | ---: | ---: |",
+        *[
+            f"| {_desenho(c, lang)} | " + " | ".join(_taxa(c[m]["tamanho_sem_efeito"], lang) for m in MEDIDAS) + " |"
+            for c in desenhos
+        ],
+    ]
     linhas += [
         "",
         f"| {t['desenho']} | {t['minimo']} (i) | {t['minimo']} (ii) | {t['minimo']} (iii) |",
@@ -359,7 +501,10 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
         )
     else:
         proposta = t["nenhum"].format(
-            m=t["medida_" + cz["medida"]], k=_desenho(d, lang), p=_poder(d[cz["medida"]]["poder"], lang)
+            m=t["medida_" + cz["medida"]],
+            k=_desenho(d, lang),
+            p=_poder(d[cz["medida"]]["poder"], lang),
+            entre=t["entre_calibradas"] if calibradas(res) else "",
         )
     linhas += [
         "",

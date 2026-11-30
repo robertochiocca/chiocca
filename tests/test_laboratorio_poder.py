@@ -44,14 +44,36 @@ def test_medidas_e_simulacao_com_dados_sinteticos() -> None:
     assert set(pop.exercicio) == set(p.ANOS_DA_MEDIDA)
     res = p.medidas(pop, pop.cd_cvm.to_numpy())
     assert set(res) == set(p.MEDIDAS) and all(math.isfinite(x) for par in res.values() for x in par)
-    sim = p.simula(pop, 2, 8, 1)
+    sim = p.simula(pop, 2, 8, 1, replicas_nulas=6)
     for m in p.MEDIDAS:
         assert 0 <= sim[m]["poder"] <= 1 and sim[m]["replicas_validas"] <= 8
+        assert 0 <= sim[m]["tamanho_sem_efeito"] <= 1 and sim[m]["replicas_nulas_validas"] <= 6
         assert math.isclose(sim[m]["efeito_minimo_80"], (p.Z95 + p.Z80) * sim[m]["desvio_da_estimativa"])
     assert sim["empresa_anos_media"] > 0
 
 
-def _resultado(poderes: dict[str, list[float]]) -> dict[str, object]:
+def test_sem_efeito_guarda_as_positivas_de_cada_exercicio_e_decil() -> None:
+    pop = p.populacao(_base(n_por_ano=60))
+    nula = p.sem_efeito(pop, np.random.default_rng(3))
+    dec = e5.decis(pop, "alavancagem")
+    antes = pop.positiva.groupby([pop.exercicio, dec]).sum()
+    assert antes.equals(nula.positiva.groupby([nula.exercicio, dec]).sum())
+    assert (nula.drop(columns="positiva") == pop.drop(columns="positiva")).all().all()
+
+
+def test_calibracao_e_efeitos_por_exercicio() -> None:
+    pop = p.populacao(_base(n_por_ano=60))
+    cal = p.calibracao_no_ano(pop, 5, 1)
+    assert [c["exercicio"] for c in cal["celulas"]] == list(p.ANOS_DA_MEDIDA)
+    assert set(cal["razao_media"]) == set(p.MEDIDAS)
+    por_ano = p.efeitos_por_exercicio(pop)
+    assert saida.problemas(cal) == [] and saida.problemas(por_ano) == []
+    assert all(set(p.MEDIDAS) <= set(c) for c in por_ano["celulas"])
+
+
+def _resultado(
+    poderes: dict[str, list[float]], razao: dict[str, float] | None = None, tamanho: float = 0.05
+) -> dict[str, object]:
     desenhos = []
     for i, (k, anos) in enumerate(p.DESENHOS.items()):
         cel: dict[str, object] = {
@@ -66,6 +88,7 @@ def _resultado(poderes: dict[str, list[float]]) -> dict[str, object]:
                 "poder": poderes[m][i],
                 "efeito_minimo_80": 0.03 / k,
                 "limite_superior_tipico_sem_efeito": 0.02 / k,
+                "tamanho_sem_efeito": tamanho,
             }
         desenhos.append(cel)
     efeitos = [{"medida": m, "companhias": 3924, "efeito": 0.02, "erro_agrupado": 0.01, "limite_inferior": 0.0}
@@ -80,7 +103,23 @@ def _resultado(poderes: dict[str, list[float]]) -> dict[str, object]:
             "dr_decis": {"linearizacao": 0.012, "bootstrap": 0.0124},
         },
         "desenhos": {"celulas": desenhos, "celulas_em_outros": 0, "celulas_suprimidas": 0},
+        "calibracao_no_ano": {
+            "celulas": [],
+            "celulas_em_outros": 0,
+            "celulas_suprimidas": 0,
+            "razao_media": razao or {m: 1.0 for m in p.MEDIDAS},
+        },
+        "efeitos_por_exercicio": {
+            "celulas": [
+                {"exercicio": a, "companhias": 500, **{m: 0.01 * (a - 2020) for m in p.MEDIDAS}}
+                for a in p.ANOS_DA_MEDIDA
+            ],
+            "celulas_em_outros": 0,
+            "celulas_suprimidas": 0,
+        },
         "replicas": 2000,
+        "replicas_nulas": 1000,
+        "replicas_no_ano": 300,
         "semente": p.SEMENTE,
     }
 
@@ -90,6 +129,12 @@ def test_proposta_de_desenho() -> None:
     assert p.conclusao(r) == {"alcanca": True, "medida": "logistica", "desenho": 1}  # empate: o maior poder
     r = _resultado({"precisao": [0.1, 0.2, 0.3], "dr_decis": [0.5, 0.6, 0.7], "logistica": [0.4, 0.5, 0.75]})
     assert p.conclusao(r) == {"alcanca": False, "medida": "logistica", "desenho": 2}
+    # a (ii) com o erro pequeno demais sai da escolha, mesmo com o maior poder
+    poderes = {"precisao": [0.1, 0.2, 0.3], "dr_decis": [0.5, 0.82, 0.9], "logistica": [0.4, 0.6, 0.7]}
+    r = _resultado(poderes, razao={"precisao": 1.0, "dr_decis": 1.5, "logistica": 1.05})
+    assert p.calibradas(r) == ["precisao", "logistica"]
+    assert p.conclusao(r) == {"alcanca": False, "medida": "logistica", "desenho": 2}
+    assert p.calibradas(_resultado(poderes, tamanho=0.09)) == []
 
 
 def test_bloco_em_pt_e_en_com_os_mesmos_numeros_e_as_marcas() -> None:
