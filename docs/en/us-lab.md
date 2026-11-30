@@ -247,7 +247,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
    6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
    7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
 
-   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted.
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; the US-EXP-008 card awaits Roberto's approval.
 
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
