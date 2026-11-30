@@ -92,7 +92,9 @@ def test_fora_do_produto_e_do_readme() -> None:
     importa = re.compile(r"chiocca\.eua(?![\w])|from chiocca import [^\n]*\beua\b")
     for p in sorted((RAIZ / "chiocca").rglob("*.py")):
         caminho = p.relative_to(RAIZ).as_posix()
-        if not caminho.startswith("chiocca/eua/"):
+        # O laboratório dos EUA (aprovado por Roberto em 30/11/2026, docs/laboratorio-eua.md) importa o código dos EUA;
+        # ele também fica fora do produto: nada fora dele o importa (tests/test_laboratorio_barreiras.py).
+        if not caminho.startswith(("chiocca/eua/", "chiocca/laboratorio/")):
             assert not importa.search(p.read_text(encoding="utf-8")), caminho
     for readme in ("README.md", "README.en.md"):
         texto = (RAIZ / readme).read_text(encoding="utf-8")

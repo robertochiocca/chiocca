@@ -25,3 +25,5 @@ data/base/
 data/armazem/
 # Fase 0 dos EUA: dados baixados fora do Git, com o manifesto de SHA-256 versionado (data/eua_manifesto.csv)
 data/eua/
+# Laboratório dos EUA: clone do repositório privado, só neste ambiente (nunca no CI); nada dele vai para o Git
+data/privado/
