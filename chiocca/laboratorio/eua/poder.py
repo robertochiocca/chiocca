@@ -506,6 +506,11 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             p=_poder(d[cz["medida"]]["poder"], lang),
             entre=t["entre_calibradas"] if calibradas(res) else "",
         )
+        i, m = max(((i, m) for i in range(len(desenhos)) for m in MEDIDAS), key=lambda x: desenhos[x[0]][x[1]]["poder"])
+        if m != cz["medida"] or i != cz["desenho"]:
+            proposta += t["maximo"].format(
+                p=_poder(desenhos[i][m]["poder"], lang), m=t["medida_" + m], k=_desenho(desenhos[i], lang)
+            )
     linhas += [
         "",
         f"- **{t['proposta_titulo']}** {proposta}",

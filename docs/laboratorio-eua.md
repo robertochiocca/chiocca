@@ -263,6 +263,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Leitura dos grupos pequenos, para Roberto confirmar ou mudar:** a célula é o grupo de companhias definido pelo setor, pelo quintil ou pelo cruzamento dos dois, e conta-se o número de companhias distintas (CIK) do grupo. Uma contagem de empresa-anos dentro de uma célula com 5 ou mais companhias pode ser pequena (por exemplo, poucas empresa-anos sem uma conta num setor grande).
 - **Decisões de 30/11/2026, na mesma revisão do EUA-03:** a ficha do EUA-03 aprovada como está, com a leitura dos grupos pequenos confirmada; o laboratório redirecionado para a validação empírica (seção 9), com a nova ordem da fila (seção 7); a ficha do US-EXP-005 e, depois dela, a do US-EXP-006 (cobertura) para a aprovação de Roberto; o plano da confirmação (seção 10), só como plano.
 - **Decisões de 30/11/2026, depois do EUA-03:** o resultado do EUA-03 aceito, com a leitura do pior grupo das duas datas aprovada (a conservadora); nos EUA, o M-score quase não foi testado, porque 83,3% das não financeiras não o têm, o que pede o US-EXP-008; a ficha do US-EXP-005 aprovada com três ajustes (a divisão no tempo em 2011 a 2016, 2017 e 2018 a 2024; a direção fixada pelo mecanismo; o decil superior dentro das avaliadas pelo v1) e o v1 e o v2 relatados em 2018 a 2024 como descrição; as datas do plano da confirmação aprovadas (seção 10); a fila atualizada (seção 7); o desenho do rastro do dinheiro aprovado.
+- **Decisões de 30/11/2026, depois do US-EXP-005:** o resultado aceito (pelo critério escrito antes, a ordenação escolhida não acrescenta além do endividamento; a primeira parte da hipótese de trabalho não se confirmou); a ordenação escolhida, o maior percentil entre o TATA, o DSRI e o salto do DPO, anotada como candidata C1 ao teste confirmatório, com a decisão final de Roberto até 26/02/2027; nas próximas fichas, o histórico de 4.02 desempatado pela alavancagem (das mais endividadas para as menos), com a DR dele dentro dos decis de alavancagem como descrição; a ficha do US-EXP-008 aprovada com ajustes (a variante de Beneish trocada pelos valores neutros do próprio artigo, sem modelo de 5 variáveis); o cálculo de poder do teste confirmatório pedido, só como plano (seção 10).
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
@@ -280,6 +281,43 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 
 - **Quando a última janela fecha, pelas regras registradas:** o exercício é o ano da data de referência; o corte é o último dia do quarto mês depois do fim do exercício (`chiocca.corte.data_corte`); a janela vai até o último dia do mesmo mês do ano seguinte (`estudo.fim_da_janela`). O exercício de 2025 que termina em 31/12/2025 tem corte em 30/04/2026, e a última janela fecha em 30/04/2027 (sexta-feira).
 - **A data mais cedo para baixar os 8-K e calcular:** 01/05/2027, quando o `submissions.zip` da SEC já traz as entregas até 30/04/2027. Proposta: calcular no primeiro dia útil, 03/05/2027, baixando nesse dia o `submissions.zip` e os trimestres dos Financial Statement Data Sets até 2026q2, que trazem as entregas até o último corte (30/04/2026).
-- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório.
+- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório. Anotada até agora: a C1 do US-EXP-005 (decisão de Roberto de 30/11/2026; a escolha final é dele, até 26/02/2027).
 - **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
 - **Datas aprovadas por Roberto (30/11/2026):** os candidatos do laboratório escolhidos até 26/02/2027 (sexta-feira); o pré-registro, o congelamento e o carimbo até 31/03/2027 (quarta-feira); o cálculo em 03/05/2027, baixando o `submissions.zip` e os Financial Statement Data Sets até 2026q2 só nesse dia. Até lá, nenhum trimestre novo é baixado.
+
+<!-- poder: inicio do bloco gerado -->
+### Poder do teste confirmatório (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder --documentos` a partir de [`PODER-v1.json`](laboratorio/resultados/PODER-v1.json), a pedido de Roberto (30/11/2026): só plano, para escolher o desenho antes de 26/02/2027. Nenhum dado novo: só a medida de 2018 a 2024 do US-EXP-005 (16.894 empresa-anos, 3.924 companhias, 309 positivas).
+
+- **Como foi simulado:** cada réplica escolhe ao acaso um bloco de 1, 2 ou 3 exercícios seguidos de 2018 a 2024 e sorteia, com reposição, as companhias do bloco, cada uma com todas as suas empresa-anos nele, o que guarda a persistência real das companhias de um ano para o outro; o efeito verdadeiro é, assim, o observado em 2018 a 2024. São 2.000 réplicas por desenho (semente 20270430), cada uma com o teste unilateral de 5% (limite inferior de 95% acima de zero) e o erro agrupado por companhia por linearização, no lugar do bootstrap de 10.000 reamostragens.
+- **A candidata e os efeitos observados em 2018 a 2024 (a C1 contra a alavancagem):** (i) a diferença de precisão nos 5% do topo, +0,71 p.p.; (ii) a DR dentro dos decis de alavancagem, com o topo de 5% da C1 como alerta, +2,64 p.p.; (iii) o coeficiente do percentil da C1 (÷ 100) numa logística com as dummies dos decis de alavancagem, +0,80 (erro agrupado 0,33), calculado agora, só para este plano. Os dois primeiros são os do US-EXP-005.
+- **A linearização contra o bootstrap congelado, na medida inteira:** o limite inferior de (i) fica em -0,75 p.p. (no bootstrap, -0,71 p.p.), e o de (ii) em +1,19 p.p. (no bootstrap, +1,24 p.p.).
+- **A primeira execução (commit `ccb5d86`)** mostrou o desvio das estimativas entre réplicas bem acima do erro agrupado médio; esta acrescenta a taxa de rejeição sem efeito, a calibração dentro de um mesmo exercício e o efeito de cada exercício.
+- **Calibração:** num mesmo exercício (300 réplicas por exercício, só o sorteio das companhias), a razão média entre o desvio das estimativas e o erro agrupado é 1,03 em (i), 1,31 em (ii) e 1,03 em (iii); acima de 1, o erro é pequeno demais quando há efeito, e o limite inferior fica otimista. Sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem, 1.000 réplicas por desenho), a taxa de rejeição de um teste de 5% vai de 0,8% a 2,4% em (i), de 1,3% a 1,7% em (ii) e de 4,5% a 5,5% em (iii). Medidas com o teste calibrado (razão até 1,15 e rejeição sem efeito até 7% em todos os desenhos): a diferença de precisão nos 5% do topo (i) e o coeficiente da C1 na logística com os decis (iii).
+- **De um exercício para outro, o efeito varia muito:** entre 2018 e 2024, de -2,59 p.p. a +4,03 p.p. em (i), de -0,41 p.p. a +6,44 p.p. em (ii) e de -0,27 a +1,51 em (iii). A simulação inclui essa variação, porque o teste de 2025 vai ver um exercício só.
+
+| Desenho | a última janela fecha em | empresa-anos (média) | positivas (média) | poder (i) | poder (ii) | poder (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 2.415 | 44 | 14% | 31% | 26% |
+| 2025 e 2026 | 30/04/2028 | 4.838 | 93 | 25% | 46% | 47% |
+| 2025 a 2027 | 30/04/2029 | 7.288 | 143 | 31% | 67% | 60% |
+
+| Desenho | rejeição sem efeito (i) | rejeição sem efeito (ii) | rejeição sem efeito (iii) |
+| --- | ---: | ---: | ---: |
+| 2025 | 2,4% | 1,5% | 4,5% |
+| 2025 e 2026 | 1,0% | 1,3% | 5,1% |
+| 2025 a 2027 | 0,8% | 1,7% | 5,5% |
+
+| Desenho | efeito mínimo com 80% de poder (i) | efeito mínimo com 80% de poder (ii) | efeito mínimo com 80% de poder (iii) |
+| --- | ---: | ---: | ---: |
+| efeito observado em 2018 a 2024 | +0,71 p.p. | +2,64 p.p. | +0,80 |
+| 2025 | +7,60 p.p. | +8,77 p.p. | +2,98 |
+| 2025 e 2026 | +5,97 p.p. | +6,92 p.p. | +2,09 |
+| 2025 a 2027 | +4,61 p.p. | +5,44 p.p. | +1,51 |
+
+- **Proposta de desenho:** nenhum desenho chega a 80% de poder para o efeito observado entre as medidas com o teste calibrado; o maior poder fica com o coeficiente da C1 na logística com os decis (iii), com os exercícios 2025 a 2027: 60%. Considerando todas as medidas, calibradas ou não, o maior poder é 67%, com a DR dentro dos decis de alavancagem (ii) e os exercícios 2025 a 2027.
+- **O que o teste de 2025 sozinho ainda pode dizer:** com um exercício, o efeito mínimo detectável com 80% de poder é +7,60 p.p. em (i), +8,77 p.p. em (ii) e +2,98 em (iii); se o efeito verdadeiro for zero, o limite superior típico de 95% fica perto de +5,03 p.p., +5,80 p.p. e +1,97, e o teste descarta efeitos desse tamanho ou maiores.
+- **Datas:** o pré-registro, o congelamento e o carimbo podem continuar até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; com mais de um exercício, mudam só a data do cálculo (depois de a última janela fechar) e o tempo que a reserva do laboratório dura (seção 4).
+- **Limites:** o efeito de 2018 a 2024 pode estar inflado, porque a C1 foi anotada como candidata depois de vista a medida (a escolha foi em 2011 a 2016); a taxa do desfecho e o número de companhias de 2025 em diante podem ser outros; a linearização aproxima o bootstrap por companhia; e 2018 a 2024 já entrou no resultado registrado como agregado.
+<!-- poder: fim do bloco gerado -->
