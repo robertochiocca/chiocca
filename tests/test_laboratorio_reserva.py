@@ -183,3 +183,15 @@ def test_tabela_so_da_janela_e_sem_o_desfecho(tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="não usa o desfecho"):
         reserva.le_tabela(["cik", "positiva"], caminho=caminho)
     assert "positiva" in reserva.le_tabela(["positiva"], usa_desfecho=True, caminho=caminho)
+
+
+def test_le_tags_so_da_janela_das_entregas_e_das_tags(trimestre: tuple[Path, Path]) -> None:
+    pasta, manifesto = trimestre
+    num = reserva.le_tags(["Assets"], escolhidos=["2025q4"], pasta=pasta, manifesto=manifesto)
+    assert set(num.adsh) == {"a-2011", "a-2024", "a-2024a"} and set(num.tag) == {"Assets"}
+    assert list(num.columns) == mapa.COLUNAS_NUM
+    num = reserva.le_tags(["Assets", "OutraConta"], entregas={"a-2024", "a-2025"}, escolhidos=["2025q4"], pasta=pasta,
+                          manifesto=manifesto)  # fmt: skip
+    assert set(num.adsh) == {"a-2024"} and set(num.tag) == {"Assets", "OutraConta"}  # a do exercício de 2025 não vem
+    num = reserva.le_tags(["Assets"], aaer=True, escolhidos=["2025q4"], pasta=pasta, manifesto=manifesto)
+    assert set(num.adsh) == {"a-2009", "a-2010", "a-2011", "a-2024", "a-2024a"}

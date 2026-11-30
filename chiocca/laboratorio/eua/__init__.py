@@ -17,8 +17,9 @@ import sys
 
 from chiocca.laboratorio import registro
 
-# O módulo de cada experimento, em chiocca/laboratorio/eua/, só depois da aprovação da ficha (vazio no portão 4).
-EXPERIMENTOS: dict[str, str] = {}
+# O módulo de cada experimento, em chiocca/laboratorio/eua/, só depois da aprovação da ficha (vazio no portão 4; o
+# EUA-03 entrou depois da aprovação de Roberto de 30/11/2026).
+EXPERIMENTOS: dict[str, str] = {"EUA-03": "eua_03"}
 
 
 def main(argv: list[str] | None = None) -> int:

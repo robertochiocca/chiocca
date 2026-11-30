@@ -23,13 +23,15 @@ um trimestre que falte ou cujo SHA-256 não bata com o manifesto faz a leitura r
 
 from __future__ import annotations
 
+import io
+import zipfile
 from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
-from chiocca.eua import estudo, fsds, itens, sec
+from chiocca.eua import estudo, fsds, itens, mapa, sec
 from chiocca.laboratorio import procedencia
 
 EXERCICIOS = range(2011, 2025)
@@ -88,6 +90,39 @@ def le_fsds(aaer: bool = False, escolhidos: Iterable[str] | None = None, pasta: 
     if (sobra := set(e.valores) - set(e.sub.adsh)) or set(e.benford.adsh) - set(e.sub.adsh):
         raise SystemExit(f"reserva: números de entregas fora da janela no que foi lido ({len(sobra)})")
     return e
+
+
+def le_tags(tags: Iterable[str], entregas: Iterable[str] | None = None, aaer: bool = False,
+            escolhidos: Iterable[str] | None = None, pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO,
+            bloco: int = 1_000_000) -> pd.DataFrame:  # fmt: skip
+    """As linhas de `num.txt` das tags pedidas, só das entregas da janela (e, se dadas, só destas entregas), dos 68
+    trimestres ou dos escolhidos entre eles. Como na leitura congelada, o índice `sub.txt` é filtrado pelos exercícios
+    (`estudo.do_exercicio`) antes de abrir `num.txt`, e as linhas das outras entregas saem a cada bloco lido (ficha do
+    EUA-03, aprovada por Roberto em 30/11/2026)."""
+    tags, pedidas = set(tags), None if entregas is None else set(entregas)
+    shas = trimestres(manifesto)
+    lista = list(TRIMESTRES if escolhidos is None else escolhidos)
+    if fora := [t for t in lista if t not in shas]:
+        raise SystemExit(f"reserva: trimestre fora dos 68 do manifesto: {fora[:5]}")
+    partes, periodos = [], []
+    for t in lista:
+        caminho = pasta / f"{t}.zip"
+        procedencia.confere_sha(caminho, shas[t])
+        with zipfile.ZipFile(caminho) as z:
+            sub = pd.read_csv(io.BytesIO(z.read("sub.txt")), sep="\t", dtype=str, keep_default_na=False)
+            fsds.exige(sub.columns, estudo.COLUNAS_SUB, f"{t}.zip/sub.txt")
+            sub = estudo.do_exercicio(sub, exercicios(aaer))
+            alvo = set(sub.adsh) if pedidas is None else set(sub.adsh) & pedidas
+            periodos += list(sub.loc[sub.adsh.isin(alvo), "period"])
+            with z.open("num.txt") as f:
+                cabecalho = f.readline().decode("utf-8").rstrip("\r\n").split("\t")
+            fsds.exige(cabecalho, mapa.COLUNAS_NUM, f"{t}.zip/num.txt")
+            for b in pd.read_csv(z.open("num.txt"), sep="\t", dtype=str, keep_default_na=False,
+                                 usecols=mapa.COLUNAS_NUM, chunksize=bloco, quoting=3):  # fmt: skip
+                partes.append(b[b.adsh.isin(alvo) & b.tag.isin(tags)][mapa.COLUNAS_NUM])
+    confere_exercicios([p[:4] for p in periodos], aaer)
+    num = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=mapa.COLUNAS_NUM)
+    return num
 
 
 def entregas_8k(arquivo: Path | None = None) -> Iterator[dict[str, Any]]:

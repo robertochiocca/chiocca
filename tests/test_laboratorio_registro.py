@@ -175,6 +175,6 @@ def test_fichas_reais_validas_com_documentos_iguais_aos_gerados() -> None:
 
 
 def test_comando_recusa_experimento_sem_modulo(capsys: pytest.CaptureFixture[str]) -> None:
-    assert eua.EXPERIMENTOS == {}  # portão 4: nenhum experimento implementado
-    assert eua.main(["EUA-03", "--rodar"]) == 1
+    assert eua.EXPERIMENTOS == {"EUA-03": "eua_03"}  # só depois da aprovação da ficha
+    assert eua.main(["US-EXP-005", "--rodar"]) == 1
     assert "não tem módulo" in capsys.readouterr().out

@@ -87,7 +87,9 @@ def test_so_a_saida_grava() -> None:
         arvore = ast.parse(p.read_text(encoding="utf-8"))
         for no in ast.walk(arvore):
             if isinstance(no, ast.Call) and getattr(no.func, "attr", getattr(no.func, "id", "")) == "open":
-                modos = [a.value for a in no.args if isinstance(a, ast.Constant) and isinstance(a.value, str)]
+                textos = [a.value for a in [*no.args, *(k.value for k in no.keywords if k.arg == "mode")]
+                          if isinstance(a, ast.Constant) and isinstance(a.value, str)]  # fmt: skip
+                modos = [m for m in textos if re.fullmatch(r"[rwxabt+]{1,3}", m)]  # o nome do arquivo não é modo
                 assert all(set(m) <= {"r", "b", "t"} for m in modos), _rel(p)
         if p.name != "saida.py":
             assert not _nomes(p)[1] & escrita, _rel(p)
