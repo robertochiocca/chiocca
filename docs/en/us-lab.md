@@ -1,6 +1,6 @@
 # US laboratory: approved proposal (gate 3)
 
-> Approved by Roberto on 2026-11-30, with four additions: the data reserve for a future confirmatory test, small groups, one experiment at a time, and the private repository only in this environment. They go into sections 1, 2, 4 and 7, and the decisions are in section 8. Gate 4 implements only the common structure; no experiment runs before its card is approved. Every experiment here is exploratory and carries the label "exploratory, not registered". None of them changes the registered result of the US study or the three reservations documented next to it (EUA-01, EUA-02 and EUA-06e).
+> Redirected by Roberto on 2026-11-30 to empirical validation (section 9), with the new queue order (section 7) and the confirmation plan (section 10). Approved by Roberto on 2026-11-30, with four additions: the data reserve for a future confirmatory test, small groups, one experiment at a time, and the private repository only in this environment. They go into sections 1, 2, 4 and 7, and the decisions are in section 8. Gate 4 implements only the common structure; no experiment runs before its card is approved. Every experiment here is exploratory and carries the label "exploratory, not registered". None of them changes the registered result of the US study or the three reservations documented next to it (EUA-01, EUA-02 and EUA-06e).
 
 ## 1. What the laboratory is, and what it is not
 
@@ -103,6 +103,21 @@ Each experiment has a card in `docs/laboratorio/experimentos/<ID>-v<version>.jso
 
 All with the label "exploratory, not registered". Default universe, unless the card chooses otherwise: the non-financial companies evaluated by v1 from 2011 to 2024, in the public version used by the single run (those only v2 evaluates stay apart, as in the registered result). In all of them, sectors and quintiles follow the small-groups rule (section 2).
 
+### US-EXP-005 · Beyond leverage
+
+- **Objective:** find out whether any signal carries information about restatement beyond leverage (section 9).
+- **Part A:** the RD of each rule (v1, v2) and of each single signal (M-score, TATA, DSRI, DPO jump, implicit interest, Benford) within the leverage deciles of each fiscal year, combined across deciles, with bootstrap by company, next to the unstratified RD.
+- **Part B, with a time split:** every choice (signals, direction, combination, tie-break) only with fiscal years 2011 to 2017. Then a single measure in 2018 to 2024, against the ranking by leverage alone, at budgets of 1%, 5% and 10%, with the paired difference and bootstrap by company.
+- **Baselines:** leverage; the history of 8-Ks with item 4.02 already known at the cutoff date (only 8-Ks before the cutoff of each company-year); a random draw with the same budget.
+- **Models:** rules only and, at most, a logistic regression with the leverage deciles and the signals that already exist, with errors clustered by company; no new variable and no machine learning.
+- **In the card, before running:** the criteria for "adds" and "does not add", written out in full.
+- **Limit:** 2018 to 2024 already entered the registered result as an aggregate; the split reduces the bias but does not remove it.
+
+### US-EXP-006 · Money trail
+
+- **Objective:** measure cash and earnings whose origin the public data themselves do not explain, through the six components of [`docs/rastro-do-dinheiro.md`](../rastro-do-dinheiro.md), after the visible legitimate explainers are deducted.
+- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2017 and one measure in 2018 to 2024).
+
 ### US-EXP-001 · Structural confounding
 
 - **Objective:** see how the alerts of v1, v2, the naive rule and each signal are distributed across structural variables: sales growth, ROA, operating cash flow ÷ assets, gross margin, leverage, size, sector, PP&E intensity and volatility.
@@ -118,6 +133,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - the sector: 2-digit SIC, with the small-groups rule;
   - whether part B runs, and with which seed and how many resamples.
 - **Limits:** the same variables are also associated with restatements, and confounding and mechanism cannot be separated with these data; many comparisons, without correction, described as such.
+- **False-positive questions (2026-11-30):** does the alert concentrate in the most leveraged companies? Does it penalize high growth, PP&E intensity or size? Aggregates only, with a minimum of 5 companies per cell.
 
 ### US-EXP-002 · Stability and alert rate
 
@@ -129,6 +145,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - the sector granularity, with the small-groups rule;
   - how to treat ties in the v2 quantile.
 - **Limits:** stability is not validity; no reading of accuracy.
+- **False-positive question (2026-11-30):** how much the alert persists from one year to the next in the same company. Aggregates only, with a minimum of 5 companies per cell.
 
 ### US-EXP-003 · Fixed investigation budget
 
@@ -148,6 +165,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - the tie-break (CIK and fiscal year) and the position of company-years without a value (at the end);
   - the seed and the number of resamples.
 - **Limits:** the label is the non-reliance statement; many rankings on the same data, so description only.
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2017 and a single measure in 2018 to 2024.
 
 ### US-EXP-004 · Diagnosis and ablation by signal
 
@@ -161,6 +179,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - whether the 90% quantile is redone in each ablation;
   - the metrics, the seed and the number of resamples.
 - **Limits:** ablation on the same data; it does not say which signal "works".
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2017 and a single measure in 2018 to 2024.
 
 ### EUA-02 · Sensitivity to interest paid
 
@@ -197,13 +216,15 @@ All with the label "exploratory, not registered". Default universe, unless the c
 
 ## 7. Order and gates
 
-1. **Gate 4 (isolated implementation of what Roberto approved):** only the common structure: the registry, the reserve, provenance, aggregates-only output, the barriers and the reserve test, with tests and CI reported job by job. No experiment is implemented or run at this gate.
+1. **Gate 4 (isolated implementation of what Roberto approved):** only the common structure: the registry, the reserve, provenance, aggregates-only output, the barriers and the reserve test, with tests and CI reported job by job. Done on 2026-11-30; no experiment runs without an approved card.
 2. **One experiment at a time (addition c):** the card, Roberto's approval, the run, a short report and only then the next card. The registry refuses a new card while the previous one does not have its result and report, and the command refuses to run a card without the recorded approval.
-3. **Order of the experiments:**
-   - first those that do not use the outcome: EUA-03, US-EXP-002 and part A of US-EXP-001;
-   - then those that do: EUA-06e, EUA-02, US-EXP-004, part B of US-EXP-001 and US-EXP-003.
-
-   Describing before measuring reduces the temptation to adjust choices to the result.
+3. **Order of the experiments (redirection of 2026-11-30):**
+   1. EUA-03 (card approved and run on 2026-11-30);
+   2. US-EXP-005 · beyond leverage;
+   3. US-EXP-006 · money trail: coverage first, without the outcome; the evaluation with the outcome only after US-EXP-005, by the same method;
+   4. US-EXP-003 and US-EXP-004, with the same time split;
+   5. US-EXP-001 and US-EXP-002, with the false-positive questions;
+   6. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
 
@@ -216,4 +237,25 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - c) one experiment at a time (section 7);
   - d) the private repository only in this environment, never in GitHub Actions or CI, and no credential in a log (section 4).
 - **Reading of the small-groups rule, for Roberto to confirm or change:** the cell is the group of companies defined by the sector, the quintile or the cross of the two, and what counts is the number of distinct companies (CIK) in the group. A count of company-years inside a cell with 5 or more companies can be small (for example, a few company-years without an account in a large sector).
+- **Decisions of 2026-11-30, in the same review as EUA-03:** the EUA-03 card approved as is, with the reading of the small-groups rule confirmed; the laboratory redirected to empirical validation (section 9), with the new queue order (section 7); the US-EXP-005 card and, after it, the US-EXP-006 card (coverage) for Roberto's approval; the confirmation plan (section 10), as a plan only.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
+
+## 9. Empirical validation: the starting point and the central question (2026-11-30)
+
+The starting point, from the data we already have:
+- in study 1, v1 hit 7 of the 13 cases, and the naive rule, 6;
+- in Brazil, 59.8% of the company-years in alert come from implicit interest;
+- in the US, the v1 RD is +1.55 pp, against +1.48 pp for the naive rule, and the US v1 is almost all DPO and implicit interest.
+
+**Working hypothesis:** v1 measures financial strain more than manipulation. **Central question of the laboratory:** does any signal carry information about restatement beyond leverage? The experiments in the queue (section 7) answer it in that order, one at a time.
+
+## 10. Confirmation plan (plan only)
+
+A US confirmatory test on the reserved data: fiscal years 2025, with the public version at the cutoff and the 8-K item 4.02 outcome within 12 months, by the rules of the US study.
+
+- **When the last window closes, by the registered rules:** the fiscal year is the year of the reference date; the cutoff is the last day of the fourth month after the fiscal year end (`chiocca.corte.data_corte`); the window runs to the last day of the same month of the following year (`estudo.fim_da_janela`). Fiscal year 2025 ending on 2025-12-31 has its cutoff on 2026-04-30, and the last window closes on 2027-04-30 (a Friday).
+- **The earliest date to download the 8-Ks and compute:** 2027-05-01, when the SEC `submissions.zip` already carries the filings up to 2027-04-30. Proposal: compute on the first business day, 2027-05-03, downloading on that day the `submissions.zip` and the Financial Statement Data Sets quarters up to 2026q2, which carry the filings up to the last cutoff (2026-04-30).
+- **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory.
+- **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
+- **Proposed deadline:** 2027-03-31 (a Wednesday) for the pre-registration, the freeze and the timestamp, with the laboratory's two candidates, if any, chosen by 2027-02-26 (a Friday), to give Roberto a month of review before the last window closes.
+
