@@ -1,53 +1,73 @@
-# Laboratório dos EUA: proposta (portão 3)
+# Laboratório dos EUA: proposta aprovada (portão 3)
 
-> Só documento, para a revisão de Roberto (30/11/2026). Nada do laboratório é implementado antes da aprovação (portão 4). Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e). A versão em inglês vem depois da revisão.
+> Aprovada por Roberto em 30/11/2026, com quatro acréscimos: a reserva de dados para um teste confirmatório futuro, os grupos pequenos, um experimento por vez e o repositório privado só neste ambiente. Eles entram nas seções 1, 2, 4 e 7, e as decisões estão na seção 8. O portão 4 implementa só a estrutura comum; nenhum experimento roda antes de a ficha dele ser aprovada. Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e).
 
 ## 1. O que o laboratório é, e o que não é
 
-- **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada. Um teste confirmatório novo nos EUA exigiria dados posteriores ao congelamento e um pré-registro próprio.
+- **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada.
+- **Dados reservados para um teste confirmatório futuro (acréscimo a).** O laboratório só lê:
+  - os exercícios de 2011 a 2024 (o exercício é o ano da data de referência, como no estudo); 2009 e 2010 só para os AAERs, como na seção 8 do pré-registro dos EUA;
+  - os 8-K entregues até 30/04/2026, o horizonte registrado.
+
+  Nenhum 10-K ou 10-K/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do `submissions.zip` de 29/11/2026: o filtro vem antes da leitura (seção 4). Nenhum trimestre novo dos Financial Statement Data Sets é baixado. Um teste confere tudo isso. Qualquer hipótese que sair do laboratório só vira teste num pré-registro novo, com esses dados reservados.
 - **O rótulo é uma declaração, não um problema confirmado.** O desfecho é o 8-K com o item 4.02: a ausência dele não prova ausência de problema, e uma taxa de alerta não é taxa de falso positivo sem um rótulo adequado. Nada é chamado de fraude.
 - **Os EUA não valem automaticamente para o Brasil.** Nada do laboratório muda os estudos brasileiros, os motores congelados ou o produto. Nada novo usa exercícios brasileiros de 2024 em diante; os diagnósticos brasileiros com 2010 a 2023 ficam fora deste documento.
-- **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles.
+- **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles, e um teste confere.
 
 ## 2. Arquitetura e limites
 
-- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem `registro.py` (as fichas dos experimentos e a conferência delas), `procedencia.py` (de onde vem cada dado e o SHA-256 conferido), `saida.py` (a gravação só de agregados) e um módulo por experimento em `chiocca/laboratorio/eua/`.
-- **Reaproveitamento sem mexer:** as funções congeladas entram só por importação, sem cópia nem mudança: o mapa das contas (`chiocca/eua/mapa.py`), os sinais do v1 (`chiocca/sinais/`), o Benford e o escore do v2 (`chiocca/v2/motor_v2/`) e as medidas do estudo 2 (`chiocca/v2/estudo2/secundaria.py`: taxas, DR, bootstrap por companhia, limite inferior e ranking). Quando um experimento precisar de uma variação que a função congelada não oferece (por exemplo, o escore sem um sinal), ela é escrita no laboratório, com um teste que reproduz a função congelada quando a variação é desligada.
+- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem:
+  - `registro.py`: as fichas dos experimentos e a conferência delas;
+  - `reserva.py`: o único caminho de leitura dos dados americanos, com o filtro da reserva (seção 4);
+  - `procedencia.py`: de onde vem cada dado e o SHA-256 conferido;
+  - `saida.py`: a gravação só de agregados, com a regra dos grupos pequenos;
+  - um módulo por experimento em `chiocca/laboratorio/eua/`, só depois da aprovação da ficha.
+- **Reaproveitamento sem mexer:** as funções congeladas entram só por importação, sem cópia nem mudança: a leitura dos dados (`chiocca/eua/estudo.py` e `chiocca/eua/itens.py`), o mapa das contas (`chiocca/eua/mapa.py`), os sinais do v1 (`chiocca/sinais/`), o Benford e o escore do v2 (`chiocca/v2/motor_v2/`) e as medidas do estudo 2 (`chiocca/v2/estudo2/secundaria.py`: taxas, DR, bootstrap por companhia, limite inferior e ranking). Quando um experimento precisar de uma variação que a função congelada não oferece (por exemplo, o escore sem um sinal), ela é escrita no laboratório, com um teste que reproduz a função congelada quando a variação é desligada.
 - **Sem dependência nova:** só o que já está em `requirements-lock.txt` (pandas e numpy).
 - **Barreiras, com teste:**
-  - nenhum código congelado, do produto ou dos estudos importa o laboratório;
+  - nenhum código congelado, do produto ou dos estudos importa o laboratório, e nada do laboratório aparece no README, no site ou na API;
   - o laboratório não escreve em nenhum arquivo registrado, em `docs/eua_*`, em `docs/carimbos/` nem em `resultados/eua/`, que ele só lê;
+  - só `reserva.py` abre os arquivos de dados americanos, e nenhum módulo do laboratório baixa nada da SEC (acréscimo a);
+  - o repositório privado só é lido neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial vai para log (acréscimo d, seção 4);
   - os testes de congelamento e de proteção do resultado (`tests/test_eua_protecao.py`) continuam valendo sem exceção.
 - **Saídas:**
   - as tabelas intermediárias ficam em `resultados/laboratorio/`, fora do Git;
   - no Git, só agregados, em `docs/laboratorio/`, num JSON por execução e num documento gerado dele, com teste de igualdade;
   - nenhum JSON do laboratório tem coluna ou chave por companhia (CIK, código, versão), e um teste confere;
   - nenhuma lista ou ordem de empresas por alerta, nem em log.
-- **Execução:** um comando por experimento (`python -m chiocca.laboratorio.eua US-EXP-001 --rodar`). Ele recusa rodar se:
-  - a ficha do experimento não estiver commitada;
+- **Grupos pequenos (acréscimo b):** nenhum agregado publicado, em `docs/laboratorio/` ou no log, tem menos de 5 companhias distintas (CIK) numa célula: setor, quintil ou o cruzamento dos dois.
+  - A célula de setor com menos de 5 companhias entra em "outros"; se "outros" também ficar com menos de 5, é suprimido.
+  - A célula de quintil, ou de setor cruzado com quintil, com menos de 5 companhias é suprimida.
+  - Cada saída diz quantas células entraram em "outros" e quantas foram suprimidas.
+  - `saida.py` só grava uma tabela em que cada célula traz o número de companhias, e recusa a gravação se alguma célula publicada tiver menos de 5. Um teste confere.
+- **Execução:** um comando por experimento (`python -m chiocca.laboratorio.eua EUA-03 --rodar`). Ele recusa rodar se:
+  - a ficha do experimento não estiver commitada ou não tiver a aprovação de Roberto registrada;
+  - uma ficha anterior ainda não tiver o resultado e o relatório curto (acréscimo c);
   - o código tiver mudança local;
   - um dado não tiver o SHA-256 da ficha;
-  - o resultado já existir. Uma nova versão do experimento exige uma ficha nova, com outro ID de versão.
-- **CI:** os testes do laboratório rodam no CI com dados sintéticos; as execuções reais são manuais, no ambiente que tem os dados.
+  - o resultado já existir. Uma nova versão do experimento exige uma ficha nova, com outro número de versão.
+- **CI:** os testes do laboratório rodam no CI só com dados sintéticos; as execuções reais são manuais, neste ambiente, que tem os dados.
 
 ## 3. Registro de experimentos
 
-Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com o documento gerado ao lado, commitada antes de rodar. Os campos:
+Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>-v<versão>.json`, com o documento gerado ao lado, commitada antes de rodar. Os campos:
 
 | Campo | O que traz |
 | --- | --- |
-| ID e versão | por exemplo, `US-EXP-001`, versão 1 |
+| ID e versão | por exemplo, `EUA-03`, versão 1 |
 | Objetivo e hipótese | a pergunta e o que se espera, escrito antes |
-| Classificação | exploratório, desenvolvimento, validação ou confirmatório; todos os desta fila são exploratórios |
+| Classificação | exploratório, desenvolvimento, validação ou confirmatório; todos os desta fila são exploratórios, com o rótulo "exploratório, não registrado" |
+| Usa o desfecho | sim ou não; sem o desfecho, nenhuma coluna dele é lida |
 | Versões de código e de dados | o commit da ficha e o do código; o SHA-256 de cada entrada (seção 4) |
-| Universo, período, corte e critérios | quem entra, os exercícios, a versão pública no corte do cálculo único, as exclusões |
+| Universo, período, corte e critérios | quem entra, os exercícios (dentro da reserva), a versão pública no corte do cálculo único, as exclusões; se usa 2009 e 2010 para os AAERs |
 | Linhas de base | contra o que se compara (a regra boba, o v1, o v2, um sinal isolado) |
 | Métricas | as medidas, com o intervalo e a regra de leitura |
 | Parâmetros e sementes | quintis, orçamentos, número de reamostragens, semente |
 | Ambiente | Python, o lock e a máquina |
 | Decisões escritas antes de rodar | as da seção 6 para o experimento |
 | O que o resultado não pode dizer | os limites da seção 1 e os próprios |
-| Resultados e limitações | preenchidos só pela execução, num JSON separado (`docs/laboratorio/resultados/<ID>.json`), com o commit, o Python, o SHA-256 do lock e das entradas, a semente e as horas de início e fim |
+| Aprovação | a data e a mensagem de Roberto que aprovou a ficha, gravadas num commit próprio, depois da aprovação |
+| Resultados e limitações | preenchidos só pela execução, num JSON separado (`docs/laboratorio/resultados/<ID>-v<versão>.json`), com o commit, o Python, o SHA-256 do lock e das entradas, a semente e as horas de início e fim, e um relatório curto ao lado |
 
 ## 4. Versionamento e procedência dos dados
 
@@ -55,15 +75,23 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com
 | --- | --- | --- |
 | Tabela por empresa-ano do cálculo único (78 colunas, com alerta por companhia e o desfecho) | `resultados/eua/empresa_anos.csv.gz`, fora do Git; cópia durável no repositório privado `chiocca-dados-privados` (commit `360bb0a`) | SHA-256 registrado em `docs/eua_depois_do_resultado.json`; nunca vai para documento, log, repositório público ou release pública |
 | `submissions.zip` do dia do cálculo (8-K) | `data/eua/edgar/`; cópia durável no repositório privado, em Git LFS | SHA-256 no manifesto (`data/eua_manifesto.csv`) e na execução do resultado; só para experimento que precise das datas dos 8-K além da coluna do desfecho |
-| Financial Statement Data Sets (68 trimestres) | `data/eua/fsds/`, fora do Git | dado público da SEC; SHA-256 no manifesto; os do dia do cálculo eram idênticos aos da Fase 0. Se faltarem, são baixados de novo da SEC e conferidos pelo manifesto |
+| Financial Statement Data Sets (68 trimestres, de 2009q1 a 2025q4) | `data/eua/fsds/`, fora do Git | dado público da SEC; SHA-256 no manifesto; os do dia do cálculo eram idênticos aos da Fase 0. O laboratório não baixa nenhum: se faltar um dos 68, recusa |
 | Tabelas dos AAERs (era-py) | `data/eua/era_py/`, fora do Git | SHA-256 no manifesto |
 | Série DFF | `data/eua_dff.csv`, no Git | SHA-256 no manifesto e no registro do estudo |
 
-**Como o laboratório lê os dados do repositório privado sem expor a tabela por companhia:**
+**A reserva, na leitura (acréscimo a).** Todo dado americano passa por `reserva.py`, que filtra antes de ler:
+1. **Financial Statement Data Sets:** só os 68 trimestres do manifesto. A leitura é a congelada (`estudo.le_trimestre`), com os exercícios da janela: o índice `sub.txt` é filtrado pelo ano da data de referência antes de abrir `num.txt` e `pre.txt`, e só os números das entregas da janela são lidos. Os 10-K e 10-K/A de exercício de 2025 em diante saem no índice; nenhum número deles é lido.
+2. **`submissions.zip`:** a leitura é a congelada (`itens.entregas`), que descarta cada entrega posterior a 30/04/2026 ao percorrer o arquivo, antes de devolvê-la.
+3. **Tabela do cálculo único:** as linhas de 2009 e 2010 saem na leitura, salvo quando a ficha declara o uso para os AAERs; nesse caso, o resultado desses anos só pode ser a contagem dos AAERs.
+4. **Conferência depois da leitura:** nenhum exercício fora de 2011 a 2024 (ou de 2009 a 2024, com os AAERs) e nenhuma data de 8-K depois de 30/04/2026 no que a leitura devolve; se aparecer, recusa.
+
+**Como o laboratório lê os dados do repositório privado sem expor a tabela por companhia (acréscimo d):**
 1. `procedencia.py` procura o arquivo local e confere o SHA-256 registrado.
-2. Se ele faltar, clona o repositório privado com a credencial do ambiente numa pasta fora do Git (`data/privado/`, que entra no `.gitignore`), baixa só o arquivo pedido (`git lfs pull --include`) e confere o SHA-256. Se não bater, recusa.
-3. A tabela é lida em memória. Nenhuma cópia dela vai para `docs/`, para o log ou para um JSON versionado, e o documento só cita o nome do repositório privado, sem link para arquivo.
-4. Cada resultado registra, por entrada, o caminho, o SHA-256 e a origem (local, repositório privado ou SEC).
+2. Se ele faltar, lê do repositório privado, numa pasta fora do Git (`data/privado/`, que entra no `.gitignore`): baixa só o arquivo pedido (`git lfs pull --include`) e confere o SHA-256. Se não bater, recusa.
+3. **Só neste ambiente.** Com a variável `CI` ou `GITHUB_ACTIONS` definida, `procedencia.py` recusa ler o repositório privado e a tabela por companhia; nenhum workflow menciona o repositório privado; os testes do CI usam só dados sintéticos.
+4. **Nenhuma credencial em log.** O endereço do repositório é fixo e sem credencial (o acesso vem do próprio ambiente), e um endereço com credencial é recusado; a saída do git não é impressa, e as mensagens de erro passam por um filtro que apaga qualquer credencial.
+5. A tabela é lida em memória. Nenhuma cópia dela vai para `docs/`, para o log ou para um JSON versionado, e o documento só cita o nome do repositório privado, sem link para arquivo.
+6. Cada resultado registra, por entrada, o caminho, o SHA-256 e a origem (local ou repositório privado).
 
 ## 5. Reprodução das execuções
 
@@ -73,7 +101,7 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com
 
 ## 6. Fila de experimentos candidatos
 
-Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado).
+Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado). Em todos, os setores e os quintis seguem a regra dos grupos pequenos (seção 2).
 
 ### US-EXP-001 · Confusão estrutural
 
@@ -85,9 +113,9 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - a definição de cada variável, pelas contas do mapa congelado na versão usada;
   - a intensidade do imobilizado como imobilizado ÷ ativo: é um desvio declarado da definição de Young, que usa valor de mercado;
-  - a janela da volatilidade (por exemplo, o desvio-padrão do ROA nos até três exercícios anteriores);
+  - a janela da volatilidade (por exemplo, o desvio-padrão do ROA nos até três exercícios anteriores), que não volta antes de 2011, pela reserva;
   - os quintis dentro do exercício (`qcut` sobre `rank(method="first")`), e o que fazer com a variável faltante (fora do quintil, contada);
-  - o setor: SIC de 2 dígitos, com um mínimo de empresa-anos por célula e um grupo "outros";
+  - o setor: SIC de 2 dígitos, com a regra dos grupos pequenos;
   - se a parte B roda, e com que semente e quantas reamostragens.
 - **Limites:** as mesmas variáveis também se associam às republicações, e confusão e mecanismo não se separam com estes dados; muitas comparações, sem correção, descritas como tal.
 
@@ -98,7 +126,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - o par de exercícios seguidos: mesmo CIK, as duas empresa-anos avaliadas;
   - a medida de sobreposição (por exemplo, a fração em comum sobre a união);
-  - a granularidade do setor;
+  - a granularidade do setor, com a regra dos grupos pequenos;
   - como tratar os empates no quantil do v2.
 - **Limites:** estabilidade não é validade; nenhuma leitura de acerto.
 
@@ -164,22 +192,28 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - a lista de tags candidatas de cada conta, escrita antes de qualquer contagem, como nas ampliações da seção 3.1.1 do pré-registro dos EUA, com o critério "do mesmo conceito";
   - o valor e a data (na data de referência, anual quando é fluxo);
-  - os quintis e a granularidade do setor.
+  - os quintis e a granularidade do setor, com a regra dos grupos pequenos.
 - **Limites:** a presença de uma tag não prova o mesmo conceito; o mapa congelado não muda.
 
-## 7. Ordem proposta e portões
+## 7. Ordem e portões
 
-1. **Portão 4 (implementação isolada do que Roberto aprovar):** primeiro a estrutura comum (o registro, a procedência, a saída só de agregados e as barreiras, com testes); depois as fichas. Roberto aprova cada ficha antes de rodar.
-2. **Ordem dos experimentos:**
+1. **Portão 4 (implementação isolada do que Roberto aprovou):** só a estrutura comum: o registro, a reserva, a procedência, a saída só de agregados, as barreiras e o teste da reserva, com testes e o CI relatado job por job. Nenhum experimento é implementado nem roda nesse portão.
+2. **Um experimento por vez (acréscimo c):** a ficha, a aprovação de Roberto, a execução, um relatório curto e só então a próxima ficha. O registro recusa uma ficha nova enquanto a anterior não tiver o resultado e o relatório, e o comando recusa rodar uma ficha sem a aprovação registrada.
+3. **Ordem dos experimentos:**
    - primeiro os que não usam o desfecho: EUA-03, US-EXP-002 e a parte A do US-EXP-001;
    - depois os que usam: EUA-06e, EUA-02, US-EXP-004, a parte B do US-EXP-001 e US-EXP-003.
 
    Descrever antes de medir reduz a tentação de ajustar as escolhas pelo resultado.
-3. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
-4. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
+4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
+5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
 
-## 8. O que fica para a decisão de Roberto
+## 8. Decisões de Roberto (30/11/2026)
 
-- A arquitetura: o pacote `chiocca/laboratorio/`, as pastas `docs/laboratorio/` e `resultados/laboratorio/`, o comando por experimento e a leitura do repositório privado.
-- A fila e a ordem da seção 7.
-- Em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
+- **Aprovado como proposto:** a arquitetura (`chiocca/laboratorio/`, `docs/laboratorio/` e `resultados/laboratorio/`), as barreiras com teste, a ordem da seção 7, o rótulo "exploratório, não registrado" e nada do laboratório no README, no site ou na API.
+- **Os quatro acréscimos:**
+  - a) a reserva de dados para um teste confirmatório futuro (seções 1 e 4);
+  - b) os grupos pequenos: nenhuma célula publicada com menos de 5 companhias (seção 2);
+  - c) um experimento por vez (seção 7);
+  - d) o repositório privado só neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial em log (seção 4).
+- **Leitura dos grupos pequenos, para Roberto confirmar ou mudar:** a célula é o grupo de companhias definido pelo setor, pelo quintil ou pelo cruzamento dos dois, e conta-se o número de companhias distintas (CIK) do grupo. Uma contagem de empresa-anos dentro de uma célula com 5 ou mais companhias pode ser pequena (por exemplo, poucas empresa-anos sem uma conta num setor grande).
+- **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
