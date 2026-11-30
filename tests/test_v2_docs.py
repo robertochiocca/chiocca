@@ -36,6 +36,7 @@ PARES = [
     ("docs/eua-fase-0.md", "docs/en/us-phase-0.md"),
     ("docs/pre-registro-motor-v2.md", "docs/en/engine-v2-preregistration.md"),
     ("docs/estudo-2-emenda-5-rascunho.md", "docs/en/study-2-amendment-5-draft.md"),
+    ("docs/auditoria/correcoes-propostas.md", "docs/en/audit/proposed-corrections.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."
