@@ -1,5 +1,7 @@
 # How to reproduce
 
+> **Warning (audit finding BR-01, 2026-11-30).** The base is always built with `python -m chiocca.montar_base_ate_2023`, which only builds fiscal years 2010 to 2023 and takes no years. Do not call `python -m chiocca.montar_base` directly: the script is frozen and, without years, uses the default of 2010 to 2025, which processes sealed fiscal years (the deviation of 2026-11-23, recorded in the v2 plan). A test checks that the documented commands use the entry point and that no unfrozen code calls the build outside 2010 to 2023.
+
 The full commands and the repository structure, which left the README on 2026-11-21. Installation and tests are in the [README](../../README.en.md), section "How to run".
 
 ## How it works
@@ -24,15 +26,13 @@ Study 1 was generated with pandas 3.0.5 and numpy 2.5.3. Every dependency, inclu
 
 ## Commands
 
-> **Warning.** Outside the study scripts, the base build is always called with the years 2010 to 2023 (`python -m chiocca.montar_base 2010 2023`). Without the years, the script uses the default of 2010 to 2025 and processes sealed fiscal years; `chiocca/montar_base.py` is frozen and does not change, and a test checks that no unfrozen code or documented command calls it without the years.
-
 ```
 python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
 python -m chiocca.dados baixar        # downloads CVM DFP, FCA and registry files to data/brutos/ and writes the manifest
 python -m chiocca.dados verificar     # checks the files against the manifest hashes
-python -m chiocca.montar_base 2010 2023   # builds the base and lists the point-in-time versions that need ENET
+python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
 python -m chiocca.enet data/cache/enet/pendentes.txt   # downloads those versions (consolidated only)
-python -m chiocca.montar_base 2010 2023   # builds again, now with the ENET versions
+python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
 python -m chiocca.sinais_amostra      # signals and alerts for every company-year, in resultados/ (not in git)
 python -m chiocca.emenda5             # amendment 5 secondary analysis, in resultados/
