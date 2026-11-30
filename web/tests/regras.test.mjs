@@ -118,3 +118,60 @@ test("a única exceção a 'fraude': o assunto de documento público, citado ent
   assert.match(componente, /t\.ipe_col_data/);
   assert.match(fonte("lib/textos.ts"), /ipe_col_assunto: "Assunto \(citação do documento\)"/);
 });
+
+test("o limite da régua do resumo em 30 segundos sai do texto da regra e bate com o estudo 1 (mudança 2 da UX)", async () => {
+  // A régua mostra o valor contra o limite escrito antes. O limite é lido do texto da regra que a API manda, e os do
+  // M-score e do juro implícito são as constantes do estudo 1 (chiocca/sinais_amostra.py); o das regras de decil é o
+  // corte na data, que só existe no texto.
+  const { limiteDaRegra, numeroDoTexto, posicoesNaRegua } = await import("../lib/limiar.mjs");
+  const sinais = readFileSync(join(raiz, "..", "chiocca", "sinais_amostra.py"), "utf-8");
+  const corteM = Number(sinais.match(/^CORTE_M = (-?[\d.]+)$/m)[1]);
+  const spread = Number(sinais.match(/^SPREAD_PP = ([\d.]+)$/m)[1]);
+  const exemplos = join(raiz, "..", "docs", "exemplos");
+  for (const arq of readdirSync(exemplos).filter((a) => a.endsWith(".json"))) {
+    const idioma = arq.endsWith("_pt.json") ? "pt" : "en";
+    const regras = JSON.parse(readFileSync(join(exemplos, arq), "utf-8")).achados.possivel_manipulacao.filter(
+      (a) => a.regra && !a.componente_de && a.alerta_v1 !== undefined,
+    );
+    const limite = Object.fromEntries(regras.map((a) => [a.sinal, limiteDaRegra(a.sinal, a.regra, idioma)]));
+    assert.equal(limite.mscore, corteM, arq);
+    assert.equal(limite.juro, spread, arq);
+    assert.ok(Number.isFinite(limite.dpo) && limite.dpo > 0, `${arq}: corte do DPO na data`);
+  }
+  assert.equal(limiteDaRegra("dpo", "sem número no texto", "pt"), null);
+  assert.equal(numeroDoTexto("1.234,5", "pt"), 1234.5);
+  assert.equal(numeroDoTexto("−1.78", "en"), -1.78);
+  const p = posicoesNaRegua(-0.24, -1.78);
+  assert.ok(p.limite < p.valor && p.limite > 0 && p.valor < 100);
+});
+
+test("a página Método linka destinos que existem, e o menu a mostra (mudança 4 da UX)", () => {
+  const textos = fonte("lib/textos.ts");
+  for (const caminho of [...textos.matchAll(/COMO_REPRODUZIR = \{ pt: "([^"]+)", en: "([^"]+)" \}/g)].flatMap((m) => [m[1], m[2]])) {
+    assert.ok(statSync(join(raiz, "..", caminho)).isFile(), caminho);
+  }
+  assert.match(textos, /COMO_REPRODUZIR = \{ pt: "docs\/como-reproduzir\.md", en: "docs\/en\/how-to-reproduce\.md" \}/);
+  const topo = fonte("components/Topo.tsx");
+  assert.equal([...topo.matchAll(/href="\/metodo"/g)].length, 2, "Método no menu do computador e no do celular");
+  // o resultado honesto vem antes dos destinos, e os números vêm do JSON de "Como o motor foi testado"
+  const metodo = fonte("app/metodo/page.tsx");
+  assert.ok(metodo.indexOf('id="resultado"') < metodo.indexOf('id="titulo-destinos"'));
+  assert.match(metodo, /c\.acerto\.acertados_boba/);
+});
+
+test("a prévia da proposta de UX: fora dos buscadores, com a faixa fixa e os dados da demonstração oficial", () => {
+  // Decisão de Roberto de 30/11/2026: a prévia vai para /chiocca/previa/ no gh-pages, com a faixa "prévia, não é o site
+  // oficial", marcada noindex e sem link do site oficial. Tudo depende de NEXT_PUBLIC_PREVIA=1 no build.
+  const layout = fonte("app/layout.tsx");
+  assert.match(layout, /const PREVIA = process\.env\.NEXT_PUBLIC_PREVIA === "1";/);
+  assert.match(layout, /\.\.\.\(PREVIA \? \{ robots: \{ index: false, follow: false \} \} : \{\}\)/);
+  assert.match(layout, /\{PREVIA && <FaixaPrevia \/>\}/);
+  assert.match(fonte("lib/api.ts"), /const DEMO = process\.env\.NEXT_PUBLIC_DEMO_PATH \?\? `\$\{PREFIXO\}\/demo`;/);
+  assert.match(fonte("lib/textos.ts"), /previa: "Prévia, não é o site oficial/);
+  assert.match(fonte("app/globals.css"), /\.faixa-previa\{position:fixed;/);
+  // nenhuma tela do site linka a prévia
+  for (const p of codigo) {
+    const sem = fonte(p).replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!/["'`/]previa\b/.test(sem), `${p} linka a prévia`);
+  }
+});

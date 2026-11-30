@@ -31,6 +31,7 @@ const INV_2024 = "/investigacao/?cd=20990&ex=2021&data=2024-12-31";
 const INV_2022 = "/investigacao/?cd=20990&ex=2021&data=2022-04-30";
 const EMPRESA = "/empresa/?cd=20990";
 const TESTADO = "/como-o-motor-foi-testado/";
+const METODO = "/metodo/";
 const REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/main/";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const CELULAR = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
@@ -113,14 +114,16 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(await tema.getAttribute("aria-label"), pt ? "Tema claro" : "Light theme");
     await (pt ? botaoEn : botaoPt).click();
     assert.equal(await p.evaluate(() => document.documentElement.lang), pt ? "en" : "pt-BR");
-    // rolando a página, o cabeçalho e a faixa da demonstração saem; o aviso fica no topo
+    // a nota da demonstração na mesma linha do aviso, sem faixa separada (mudança 1 da proposta de UX), já na outra língua
+    assert.equal(await p.locator(".faixa-demo").count(), 0);
+    assert.match(await texto(p.locator(".aviso .aviso-longo")), pt ? /advice\. · Demo with fixed data\.$/ : /investimento\. · Demonstração com dados fixos\.$/);
+    // rolando a página, o cabeçalho sai; o aviso fica no topo
     await p.evaluate(() => window.scrollTo(0, 2500));
     await p.waitForFunction(() => window.scrollY > 1500);
     const aviso = await p.locator(".aviso").boundingBox();
     const topo = await p.locator("header.topo").boundingBox();
-    const faixa = await p.locator(".faixa-demo").boundingBox();
     assert.ok(Math.abs(aviso.y) < 1, `aviso no topo: ${aviso.y}`);
-    assert.ok(topo.y + topo.height <= 0 && faixa.y + faixa.height <= 0, "cabeçalho e faixa da demonstração rolam");
+    assert.ok(topo.y + topo.height <= 0, "o cabeçalho rola");
     // no computador, o aviso inteiro numa linha; a versão curta do celular fica escondida
     assert.equal(await p.locator(".aviso .aviso-longo").isVisible(), true);
     assert.equal(await p.locator(".aviso .aviso-curto").isVisible(), false);
@@ -137,18 +140,34 @@ for (const idioma of ["pt", "en"]) {
   test(`página inicial (${idioma})`, async () => {
     const { p, contexto } = await pagina(idioma);
     await abrir(p, "/", ".linha-companhia");
-    await p.locator(".cartao-comece").nth(2).waitFor();
-    assert.equal(await texto(p.locator("h1")), pt ? "Investigar uma companhia aberta, como era numa data" : "Investigate a listed company, as it was on a date");
-    assert.match(await texto(p.locator(".abertura")), pt ? /só entra o que já tinha sido entregue naquele dia/ : /only what had already been filed/);
-    assert.match(await texto(p.locator(".nota-demo")), pt ? /^Demonstração: 2 companhias com caso público, em datas fixas/ : /^Demo: 2 companies/);
+    await p.locator(".cartao-comece").nth(3).waitFor();
+    assert.equal(
+      await texto(p.locator("h1")),
+      pt ? "Veja como uma companhia aberta estava numa data, pelos números que ela mesma publicou" : "See how a listed company stood on a date, from the numbers it published itself",
+    );
+    // mudança 1 da proposta de UX: a busca logo abaixo do título, com a nota da demonstração, e "o que é um alerta" em
+    // três passos, os dois na primeira tela do computador
+    assert.match(await texto(p.locator(".cartao-busca .nota-demo")), pt ? /^Demonstração: 2 companhias com caso público, em datas fixas/ : /^Demo: 2 companies/);
     assert.match(await texto(p.locator(".cartao-busca")), pt ? /Nada é ordenado por alerta/ : /Nothing is ranked by alert/);
+    const passos = (await p.locator("ol.passos li").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+    assert.equal(passos.length, 3);
+    assert.match(passos[0], pt ? /^1\. Números públicos .*só as que já existiam naquela data\.$/ : /^1\. Public numbers .*only those that already existed on that date\.$/);
+    assert.match(passos[2], pt ? /^3\. Alerta quer dizer onde olhar .*Não é prova de irregularidade\.$/ : /^3\. An alert means where to look .*It is not proof of irregularity\.$/);
+    for (const sel of [".cartao-busca form", "ol.passos"]) {
+      const caixa = await p.locator(sel).boundingBox();
+      assert.ok(caixa.y + caixa.height <= 900, `${sel} fora da primeira tela: ${caixa.y + caixa.height}`);
+    }
     const comece = (await p.locator(".cartao-comece").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    assert.match(comece[0], pt ? /AMERICANAS S\.A\., exercício 2021, em 30\/04\/2022\./ : /AMERICANAS S\.A\., fiscal year 2021, on 2022-04-30\./);
+    assert.match(comece[0], pt ? /^Ver um exemplo AMERICANAS S\.A\., exercício 2021, como era em 31\/12\/2024\./ : /^See an example AMERICANAS S\.A\., fiscal year 2021, as it was on 2024-12-31\./);
     assert.match(
-      comece[1],
+      comece[0],
       pt ? /patrimônio líquido de 2021 passa de R\$ 15,9 bilhões para −R\$ 12,6 bilhões no comparativo/ : /2021 equity goes from R\$15\.9 billion to −R\$12\.6 billion/,
     );
-    assert.match(comece[2], pt ? /7 de 13 casos, com alerta em metade das empresas/ : /7 of 13 cases, with alerts on half/);
+    // o exemplo em um clique: a investigação depois da revelação
+    assert.match(await p.locator(".cartao-exemplo a").getAttribute("href"), /\/investigacao\/?\?cd=20990&ex=2021&data=2024-12-31$/);
+    assert.match(comece[1], pt ? /AMERICANAS S\.A\., exercício 2021, em 30\/04\/2022\./ : /AMERICANAS S\.A\., fiscal year 2021, on 2022-04-30\./);
+    assert.match(comece[2], pt ? /acertou 7 de 13; uma regra simples, só pelo endividamento, acertou 6\. O resultado não superou o acaso/ : /caught 7 of 13; a simple rule, based on debt alone, caught 6\. The result did not beat chance/);
+    assert.match(comece[3], pt ? /^Para pesquisadores/ : /^For researchers/);
     // companhias da demonstração: ordem alfabética pelo nome do caso no gabarito, o caso público (tipo com inicial
     // maiúscula, data pública e período afetado, um ano só sem intervalo) e nada de sinal
     const linhas = (await p.locator(".linha-companhia").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
@@ -221,6 +240,44 @@ for (const idioma of ["pt", "en"]) {
       pt ? ["Buscar", "AMERICANAS S.A. - em Recuperação Judicial", "Exercício 2021"] : ["Search", "AMERICANAS S.A. - em Recuperação Judicial", "Fiscal year 2021"],
     );
     assert.equal(await texto(p.locator(".linha-data")), pt ? "Exercício 2021 · como era em 31/12/2024" : "Fiscal year 2021 · as it was on 2024-12-31");
+    // "Resumo em 30 segundos" (mudança 2 da proposta de UX), no cabeçalho, antes das datas e do PDF: o selo e a frase,
+    // uma régua por sinal com limite (o valor contra o limite escrito antes, com o texto ao lado) e "o que quer dizer /
+    // o que não quer dizer"
+    const r30 = p.locator("header.cabecalho-empresa .resumo-30");
+    assert.equal(await texto(r30.locator("h2")), pt ? "Resumo em 30 segundos" : "Summary in 30 seconds");
+    assert.equal(await r30.evaluate((n) => n.nextElementSibling?.className), "datas-e-acoes");
+    assert.equal(
+      await texto(r30.locator(".resumo-30-frase")),
+      pt ? "Em alerta 1 dos 3 sinais com limite escrito antes passou do limite." : "Alert 1 of the 3 signals with a limit written beforehand crossed its limit.",
+    );
+    assert.deepEqual(
+      (await r30.locator(".regua-sinal").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
+      pt
+        ? [
+            "M-score de Beneish −0,24 · limite −1,78 · passou do limite",
+            "Salto do prazo de pagamento a fornecedores (DPO) −6,8 dias · limite 30,3 dias · dentro do limite",
+            "Juro implícito menos CDI médio 9,42 p.p. · limite 10,00 p.p. · dentro do limite",
+          ]
+        : [
+            "Beneish M-score −0.24 · limit −1.78 · crossed the limit",
+            "DPO jump −6.8 days · limit 30.3 days · within the limit",
+            "Implied interest rate minus average CDI 9.42 p.p. · limit 10.00 p.p. · within the limit",
+          ],
+    );
+    // na régua, o ponto do valor do M-score fica à direita da linha do limite; os do DPO e do juro, à esquerda
+    const lados = await r30.locator(".regua-sinal").evaluateAll((ns) =>
+      ns.map((n) => n.querySelector(".regua-valor").getBoundingClientRect().left > n.querySelector(".regua-limite").getBoundingClientRect().left),
+    );
+    assert.deepEqual(lados, [true, false, false]);
+    assert.match(await texto(r30.locator(".quer")), pt ? /^O que quer dizer Vale olhar estas contas com mais cuidado/ : /^What it means These accounts deserve a closer look/);
+    assert.match(await texto(r30.locator(".nao-quer")), pt ? /Não é prova de irregularidade, nem acusação, nem recomendação de investimento\.$/ : /It is not proof of irregularity, an accusation or investment advice\.$/);
+    assert.equal(
+      await texto(r30.locator(".resumo-30-caso")),
+      pt
+        ? "Caso público: irregularidade admitida pela companhia, com data pública em 11/01/2023. O exercício 2021 está dentro do período afetado."
+        : "Public case: irregularity admitted by the company, with a public date of 2023-01-11. Fiscal year 2021 is inside the affected period.",
+    );
+    assert.equal(await r30.locator('a[href="#resumo"]').count(), 1);
     // o aviso de diferenças logo abaixo do cabeçalho, com link para a seção
     const aviso = p.locator(".aviso-topo");
     assert.match(
@@ -265,7 +322,13 @@ for (const idioma of ["pt", "en"]) {
         : /Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021 Fiscal year 2021 is inside the affected period\./,
     );
     const fundoCaso = await p.locator(".cartao-caso").evaluate((n) => getComputedStyle(n).backgroundColor);
-    const azulClaro = await p.locator(".faixa-demo").evaluate((n) => getComputedStyle(n).backgroundColor);
+    const azulClaro = await p.evaluate(() => {
+      const n = document.body.appendChild(document.createElement("div"));
+      n.style.background = "var(--brand-soft)";
+      const cor = getComputedStyle(n).backgroundColor;
+      n.remove();
+      return cor;
+    });
     assert.equal(fundoCaso, azulClaro, "caso do gabarito em fundo azul claro");
     assert.match(await texto(p.locator(".nao-somam")), pt ? /não se somam/ : /do not add up/);
     await p.locator("details.como-ler summary").click();
@@ -498,6 +561,38 @@ for (const idioma of ["pt", "en"]) {
     await contexto.close();
   });
 
+  test(`Método: o resultado honesto primeiro e seis destinos; "Como o motor foi testado" sem caminho na primeira linha (${idioma})`, async () => {
+    const { p, contexto } = await pagina(idioma);
+    await abrir(p, METODO, ".destinos");
+    assert.equal(await texto(p.locator("main h1")), pt ? "Método" : "Method");
+    assert.equal(await texto(p.locator('nav.nav-principal a[aria-current="page"]')), pt ? "Método" : "Method");
+    assert.equal(
+      await texto(p.locator("#resultado .resultado-principal")),
+      pt
+        ? "O motor acertou 7 dos 13 casos que dava para acertar; a regra simples, só pelo endividamento, acertou 6."
+        : "The engine caught 7 of the 13 cases it could catch; the simple rule, based on debt alone, caught 6.",
+    );
+    assert.match(await texto(p.locator("#resultado")), pt ? /o resultado não superou o acaso/ : /the result did not beat chance/);
+    const destinos = await p.locator(".destinos a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    assert.equal(destinos.length, 6);
+    assert.match(destinos[0], /como-o-motor-foi-testado/);
+    for (const alvo of destinos.slice(1)) assert.ok(existsSync(join(RAIZ, alvo.slice(REPOSITORIO.length))), `link quebrado: ${alvo}`);
+    assert.ok(destinos.includes(REPOSITORIO + (pt ? "docs/como-reproduzir.md" : "docs/en/how-to-reproduce.md")));
+    await abrir(p, TESTADO, "table");
+    assert.doesNotMatch(await texto(p.locator("main p.rotulo").first()), /\.json|docs\//);
+    await contexto.close();
+  });
+
+  test(`investigação no celular: o resumo em 30 segundos começa na primeira tela (${idioma})`, async () => {
+    const { p, contexto } = await pagina(idioma, CELULAR);
+    await abrir(p, INV_2024, ".resumo-30");
+    const frase = await p.locator(".resumo-30 .resumo-30-frase").boundingBox();
+    assert.ok(frase.y + frase.height <= 844, `a frase do resumo fora da primeira tela: ${frase.y + frase.height}`);
+    const largura = await p.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(largura <= 390, `a página passa da largura da tela: ${largura}`);
+    await contexto.close();
+  });
+
   test(`menu do celular e o layout no celular (${idioma})`, async () => {
     const { p, contexto } = await pagina(idioma, CELULAR);
     await abrir(p, INV_2024, ".cartao-mscore");
@@ -510,7 +605,10 @@ for (const idioma of ["pt", "en"]) {
     const caixa = await menu.boundingBox();
     assert.ok(caixa.x <= 0 && caixa.y <= 0 && caixa.width >= 390 && caixa.height >= 844, JSON.stringify(caixa));
     const itens = (await menu.locator(".menu-celular-itens a").allInnerTexts()).map((x) => x.replace(" ↗", "").trim());
-    assert.deepEqual(itens, pt ? ["Buscar", "Como o motor foi testado", "Ficha do motor"] : ["Search", "How the engine was tested", "Engine card"]);
+    assert.deepEqual(
+      itens,
+      pt ? ["Buscar", "Método", "Como o motor foi testado", "Ficha do motor"] : ["Search", "Method", "How the engine was tested", "Engine card"],
+    );
     assert.match(await texto(menu.locator(".aviso-menu")), pt ? /Não é acusação/ : /Not an accusation/);
     // idioma e tema como seletores lado a lado, com aria-pressed
     const portugues = menu.getByRole("button", { name: "Português" });
@@ -531,7 +629,7 @@ for (const idioma of ["pt", "en"]) {
     await p.keyboard.press("Escape");
     assert.equal(await p.locator("#menu-celular").count(), 0);
     await botao.click();
-    await p.locator("#menu-celular .menu-celular-itens a").nth(1).click();
+    await p.locator("#menu-celular .menu-celular-itens a").nth(2).click();
     await p.waitForURL(/como-o-motor-foi-testado/);
     assert.equal(await p.locator("#menu-celular").count(), 0);
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains("menu-aberto")), false);
@@ -593,6 +691,8 @@ for (const idioma of ["pt", "en"]) {
         [INV_2022, ".cartao-mscore", COMPUTADOR],
         [INV_LEITURA, "#trechos", COMPUTADOR],
         [TESTADO, "table", COMPUTADOR],
+        [METODO, ".destinos", COMPUTADOR],
+        ["/", ".linha-companhia", CELULAR],
         [INV_2024, ".cartao-mscore", CELULAR],
       ];
       const problemas = [];

@@ -1,9 +1,11 @@
 "use client";
 
-// Página inicial (Fase E2): o que o Chiocca faz e o que quer dizer "como era numa data"; a nota da demonstração; a
-// busca (só por nome, código CVM ou CNPJ, em ordem alfabética, sem nenhum sinal); "Comece por aqui", com três
-// cartões; e as companhias da demonstração em ordem alfabética pelo nome do caso no gabarito, com o tipo do caso, a
-// data pública e o período afetado (e a etiqueta de caso anterior a 2010), nunca o resultado dos sinais.
+// Página inicial (Fase E2, com a mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026): o título; a busca
+// (só por nome, código CVM ou CNPJ, em ordem alfabética, sem nenhum sinal), com a nota da demonstração; "O que é um
+// alerta, em 30 segundos", em três passos; "Comece por aqui", com um exemplo em um clique, a investigação na época, o
+// resultado do motor e o caminho para o método; e as companhias da demonstração em ordem alfabética pelo nome do caso
+// no gabarito, com o tipo do caso, a data pública e o período afetado (e a etiqueta de caso anterior a 2010), nunca o
+// resultado dos sinais.
 // Os números vêm dos JSONs (rota da demonstração e "Como o motor foi testado").
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -77,11 +79,6 @@ export default function PaginaInicial() {
     <>
       <section className="abertura">
         <h1>{t.busca_titulo}</h1>
-        <p>{t.home_p1}</p>
-        <p>{t.home_p2}</p>
-        {(MODO_ESTATICO || demo) && empresas.length > 0 && (
-          <p className="nota-demo">{fmt(t.home_nota_demo, { n: inteiro(empresas.length, idioma) })}</p>
-        )}
       </section>
 
       <section className="cartao cartao-busca" aria-labelledby="titulo-busca">
@@ -97,6 +94,11 @@ export default function PaginaInicial() {
           </button>
         </form>
         <p className="discreto">{t.busca_nota}</p>
+        {(MODO_ESTATICO || demo) && empresas.length > 0 && (
+          <p className="nota-demo">
+            {MODO_ESTATICO ? fmt(t.home_nota_demo, { n: inteiro(empresas.length, idioma) }) : t.demonstracao}
+          </p>
+        )}
         {carregando && <p className="discreto">{t.carregando}</p>}
         {erro && <p className="erro">{erro}</p>}
         {r && (
@@ -121,10 +123,40 @@ export default function PaginaInicial() {
         )}
       </section>
 
+      <section aria-labelledby="titulo-passos">
+        <h2 id="titulo-passos">{t.passos_titulo}</h2>
+        <ol className="passos">
+          <li>
+            <strong>{t.passo1_t}</strong> {t.passo1}
+          </li>
+          <li>
+            <strong>{t.passo2_t}</strong> {t.passo2}
+          </li>
+          <li>
+            <strong>{t.passo3_t}</strong> {t.passo3}
+          </li>
+        </ol>
+      </section>
+
       {d && (
         <section aria-labelledby="titulo-comece">
           <h2 id="titulo-comece">{t.comece}</h2>
           <div className="grade grade-tres">
+            <article className="cartao cartao-comece cartao-exemplo">
+              <h3>{t.exemplo_titulo}</h3>
+              <p>{fmt(t.exemplo_txt, { nome: d.denominacao_na_epoca ?? d.cd_cvm, ex: d.exercicio, d: fdata(d.depois, idioma) })}</p>
+              <p className="discreto">
+                {fmt(t.depois_txt, {
+                  d: fdata(d.depois, idioma),
+                  ex: d.exercicio,
+                  a: bilhoes(d.patrimonio_liquido.valor, idioma),
+                  b: bilhoes(d.patrimonio_liquido.valor_comparativo, idioma),
+                })}
+              </p>
+              <Link className="botao" href={`/investigacao?cd=${d.cd_cvm}&ex=${d.exercicio}&data=${d.depois}`}>
+                {t.exemplo_botao}
+              </Link>
+            </article>
             <article className="cartao cartao-comece">
               <h3>{t.epoca_titulo}</h3>
               <p>{fmt(t.epoca_txt, { nome: d.denominacao_na_epoca ?? d.cd_cvm, ex: d.exercicio, d: fdata(d.na_epoca, idioma) })}</p>
@@ -133,31 +165,28 @@ export default function PaginaInicial() {
                 {t.abrir_investigacao}
               </Link>
             </article>
-            <article className="cartao cartao-comece">
-              <h3>{t.depois_titulo}</h3>
-              <p>
-                {fmt(t.depois_txt, {
-                  d: fdata(d.depois, idioma),
-                  ex: d.exercicio,
-                  a: bilhoes(d.patrimonio_liquido.valor, idioma),
-                  b: bilhoes(d.patrimonio_liquido.valor_comparativo, idioma),
-                })}
-              </p>
-              <Link className="botao leve" href={`/investigacao?cd=${d.cd_cvm}&ex=${d.exercicio}&data=${d.depois}`}>
-                {t.abrir_investigacao}
-              </Link>
-            </article>
             {testado && (
               <article className="cartao cartao-comece">
-                <h3>{t.testado_card_titulo}</h3>
+                <h3>{t.funciona_titulo}</h3>
                 <p>
-                  {fmt(t.testado_card_txt, { a: inteiro(testado.acerto.acertados, idioma), n: inteiro(testado.acerto.acertaveis, idioma) })}
+                  {fmt(t.funciona_txt, {
+                    a: inteiro(testado.acerto.acertados, idioma),
+                    n: inteiro(testado.acerto.acertaveis, idioma),
+                    b: inteiro(testado.acerto.acertados_boba, idioma),
+                  })}
                 </p>
-                <Link className="botao leve" href="/como-o-motor-foi-testado">
-                  {t.ver_como_testado}
+                <Link className="botao leve" href="/metodo#resultado">
+                  {t.ver_resultado}
                 </Link>
               </article>
             )}
+            <article className="cartao cartao-comece">
+              <h3>{t.pesquisadores_titulo}</h3>
+              <p>{t.pesquisadores_txt}</p>
+              <Link className="botao leve" href="/metodo">
+                {t.ir_metodo}
+              </Link>
+            </article>
           </div>
         </section>
       )}

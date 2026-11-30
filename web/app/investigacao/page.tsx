@@ -1,9 +1,10 @@
 "use client";
 
 // A investigação de uma empresa num exercício, como era na data (Fase E2): cabeçalho com caminho, nome na data,
-// histórico de nome, datas como botões, PDF e documento na CVM; resumo no topo (as três famílias, que não se somam, e
-// o caso do gabarito); índice "Nesta página"; e as seções com os cartões dos sinais. O mesmo JSON do contrato (e do
-// PDF). A "Informação de hoje" fica separada, no fim, como no PDF.
+// histórico de nome, o "Resumo em 30 segundos" (mudança 2 da proposta de UX), datas como botões, PDF e documento na CVM;
+// o resumo por família (as três famílias, que não se somam, e o caso do gabarito); índice "Nesta página"; e as seções
+// com os cartões dos sinais. O mesmo JSON do contrato (e do PDF). A "Informação de hoje" fica separada, no fim, como no
+// PDF.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
@@ -12,6 +13,7 @@ import FatosEComunicados from "@/components/FatosEComunicados";
 import LeituraDocumental from "@/components/LeituraDocumental";
 import InformacaoDeHoje from "@/components/InformacaoDeHoje";
 import Resumo from "@/components/Resumo";
+import Resumo30 from "@/components/Resumo30";
 import { CartaoMScore, CartaoSinal } from "@/components/Sinais";
 import TextoComLinks from "@/components/TextoComLinks";
 import { api, FalhaApi, MODO_ESTATICO } from "@/lib/api";
@@ -131,6 +133,7 @@ function Pagina() {
         href={href}
         pdf={api.pdf(inv.empresa.cd_cvm, e0.exercicio, inv.data_referencia, idioma)}
         documento={e0.link}
+        antesDasDatas={<Resumo30 inv={inv} casos={entrada?.casos ?? null} />}
       />
       {mud.comparativo_destacadas.length > 0 && (
         <p className="aviso-topo" role="note">

@@ -63,7 +63,6 @@ ul{padding-left:20px}
 .aviso-curto{display:none}
 .aviso-curto a{font-weight:600;flex:none}
 .aviso-curto-frase{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.faixa-demo{background:var(--brand-soft);font-size:.88rem;padding:8px 0;border-bottom:1px solid var(--line)}
 
 /* menu do celular: diálogo de tela cheia, fundo sólido */
 .menu-celular{position:fixed;inset:0;z-index:100;background:var(--paper);display:flex;flex-direction:column;gap:14px;
@@ -273,3 +272,49 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .tabela-ipe{max-height:28rem;overflow:auto}
 .tabela-ipe td.nowrap{white-space:nowrap}
 .aviso-link{font-size:.75rem;white-space:normal}
+
+/* proposta de UX (docs/ux-proposta.md), mudanças 1, 2 e 4, aprovadas por Roberto em 30/11/2026 */
+/* 1. início: "o que é um alerta" em três passos e o exemplo em destaque */
+.passos{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+.passos li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.passos strong{display:block;margin-bottom:4px}
+.cartao-exemplo{border-color:var(--brand);border-width:2px}
+@media (max-width:760px){.passos{grid-template-columns:1fr}}
+/* 2. "Resumo em 30 segundos": o selo e a frase, uma régua por sinal (valor contra o limite, com o texto ao lado) e
+   "o que quer dizer / o que não quer dizer" */
+.resumo-30{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);
+  padding:14px 18px;margin:12px 0;box-shadow:var(--shadow)}
+.resumo-30 h2{margin:0 0 8px;font-size:1.2rem}
+.resumo-30 h3{font-size:.95rem;margin:0 0 4px}
+.resumo-30-frase{font-size:1.08rem;margin:0 0 10px}
+.reguas{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.regua-sinal{display:grid;grid-template-columns:minmax(12rem,1.2fr) minmax(8rem,1fr) minmax(12rem,1.3fr);gap:6px 14px;align-items:center}
+.regua-nome{font-weight:600}
+.regua{position:relative;display:block;height:14px;border:1px solid var(--line);border-radius:999px;background:var(--paper)}
+.regua-faixa{position:absolute;top:0;bottom:0;right:0;border-radius:0 999px 999px 0;
+  background:repeating-linear-gradient(135deg,var(--brand-soft) 0 4px,transparent 4px 8px)}
+.regua-limite{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.regua-valor{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--brand);
+  border:2px solid var(--card);transform:translate(-50%,-50%)}
+.regua-sinal.passou .regua-texto{font-weight:650}
+.regua-legenda{margin:6px 0 0}
+.quer-dizer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px}
+.quer-dizer>div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.quer-dizer p{margin:0}
+.resumo-30-caso{margin:8px 0 4px}
+@media (max-width:760px){
+  .regua-sinal{grid-template-columns:1fr;gap:4px}
+  .quer-dizer{grid-template-columns:1fr}
+}
+/* 4. "Método": o resultado honesto primeiro e os seis destinos */
+.resultado-principal{font-size:1.15rem;font-weight:650}
+.resultado-honesto p{margin:6px 0}
+.destinos{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.destinos a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:10px;
+  background:var(--card);text-decoration:none;color:var(--ink)}
+.destinos a:hover{background:var(--brand-soft)}
+
+/* a faixa fixa da prévia (só no build com NEXT_PUBLIC_PREVIA=1) */
+.faixa-previa{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--ink);color:var(--paper);text-align:center;
+  font-weight:650;font-size:.9rem;padding:8px 16px}
+body:has(.faixa-previa){padding-bottom:56px}
