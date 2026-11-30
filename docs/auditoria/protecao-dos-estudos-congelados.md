@@ -49,11 +49,11 @@ Nesta passada, um script independente dos testes recalculou o SHA-256 de cada ar
 
 | Item | Proteção | Lacuna |
 | --- | --- | --- |
-| Lacre do produto (`ULTIMO_EXERCICIO_LIBERADO = 2023`, data máxima 31/12/2024) | todo acesso do v2 passa por `garantir_liberado` ou `so_liberados`; `comparativo.leitura_seguinte` recusa t+1 acima de 2023; o monitor só registra metadados e hash depois de 31/12/2024 (decisão de 07/11/2026) | os scripts do estudo 1 são anteriores ao lacre; o padrão do `montar_base` lê até 2025 (BR-01) |
+| Lacre do produto (`ULTIMO_EXERCICIO_LIBERADO = 2023`, data máxima 31/12/2024) | todo acesso do v2 passa por `garantir_liberado` ou `so_liberados`; `comparativo.leitura_seguinte` recusa t+1 acima de 2023; o monitor só registra metadados e hash depois de 31/12/2024 (decisão de 07/11/2026) | os scripts do estudo 1 são anteriores ao lacre; o padrão do `montar_base` lê até 2025 (BR-01: desde 30/11/2026, o ponto de entrada `montar_base_ate_2023` e o aviso no topo do como-reproduzir) |
 | Bloco do estudo em `lacre.py` (2024 e 2025 só para os scripts dos estudos) | lido só por `estudo2/abertura.py` e `motor_v2/abertura.py`; os registros guardam o lacre sem o bloco | nenhuma encontrada |
 | Brutos de 2024 em diante no disco (DFP 2024 a 2026; FCA 2024 a 2026; FRE e IPE 2024) | manifesto versionado desde 07/11/2026; leitura só pelos caminhos acima | a proteção é por código, não por ausência dos arquivos |
 | Código do v1 e do estudo 2 | `docs/estudo_2_codigo_congelado.json` e o teste do script | — |
-| Motor v2 | registro, exemplo à mão, invariante registrado, lista lacrada e carimbos | o invariante só é refeito com os dados do estudo 1 (BR-03) |
+| Motor v2 | registro, exemplo à mão, invariante registrado, lista lacrada e carimbos | o invariante só é refeito com os dados do estudo 1 (BR-03: o job manual de 2010 a 2023, escrito em 30/11/2026, refaz quando Roberto acionar) |
 | Leitor | dois registros, com a regra do interruptor e a conferência até a medida | — |
 | Gabarito, parte 1 | registro e carimbo | — |
 
