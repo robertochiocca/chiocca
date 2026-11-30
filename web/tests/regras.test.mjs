@@ -73,6 +73,21 @@ test("textos em PT e EN com as mesmas chaves e sem 'fraude'", async () => {
   assert.match(t, /fraude_confirmada: "Irregularity admitted by the company"/);
 });
 
+test("documentos gerados que o produto linka, sem 'fraude' (complemento do BR-02, decisão de Roberto de 30/11/2026)", () => {
+  // Os documentos de "Como o motor foi testado" (chiocca/v2/api.py, como_o_motor_foi_testado), gerados por script.
+  const documentos = ["docs/ficha-do-motor.md", "docs/en/engine-card.md", "docs/resumo.md", "docs/summary.md",
+    "docs/analises-pos-estudo-1.md", "docs/en/post-study-1-analyses.md"];
+  const api = readFileSync(join(raiz, "..", "chiocca", "v2", "api.py"), "utf-8");
+  for (const d of documentos) {
+    assert.ok(api.includes(`"${d}"`), `${d} não é mais um documento linkado pela API`);
+    assert.ok(!/fraude|fraud|suspeit|suspect/i.test(readFileSync(join(raiz, "..", d), "utf-8")), d);
+  }
+  const ficha = readFileSync(join(raiz, "..", "docs", "ficha-do-motor.md"), "utf-8");
+  assert.match(ficha, /condenação da CVM ou irregularidade admitida pela companhia/);
+  assert.match(readFileSync(join(raiz, "..", "docs", "en", "engine-card.md"), "utf-8"),
+    /CVM conviction or irregularity admitted by the company/);
+});
+
 test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regra .selo-alerta (pedido de 11/11/2026)", () => {
   const css = fonte("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
   const usos = [...css.matchAll(/([^{}]+)\{([^{}]*var\(--amber-[^{}]*)\}/g)].map((m) => m[1].trim());

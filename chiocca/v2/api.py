@@ -12,8 +12,9 @@ Rotas (todas GET, todas com a data de referência e o aviso fixo):
 
 Modo demonstração (Fase E, ligado por `CHIOCCA_MODO_DEMONSTRACAO=1` ou por `criar_app(modo_demonstracao=True)`):
 a busca e as rotas por empresa só aceitam as companhias dos casos do gabarito (`data/gabarito_casos.csv`, todos com
-condenação da CVM ou fraude admitida, pela regra do pré-registro), sem os casos em observação; as outras são
-recusadas com o motivo (403). Padrão inspirado no modo demonstração do FraudShield (MIT), sem código copiado.
+condenação da CVM ou irregularidade admitida pela companhia, pela regra do pré-registro), sem os casos em observação;
+as outras são recusadas com o motivo (403). Padrão inspirado no modo demonstração do FraudShield (MIT), sem código
+copiado.
 
 As mesmas validações do contrato: data de referência de 30/04/2011 a 31/12/2024 e exercício até 2023 (lacre), com
 o motivo na recusa. Regra de 09/11/2026: nenhuma rota lista empresas ordenadas por alerta, percentil ou escore, e
@@ -72,8 +73,9 @@ class ForaDaDemonstracao(PermissionError):
 
 
 def empresas_da_demonstracao(raiz: Any = base.RAIZ) -> set[str]:
-    """Companhias dos casos do gabarito (condenação da CVM ou fraude admitida) com data pública, sem os casos em
-    observação. Caso sem data pública no gabarito não entra na demonstração (decisão de 11/11/2026)."""
+    """Companhias dos casos do gabarito (condenação da CVM ou irregularidade admitida pela companhia) com data
+    pública, sem os casos em observação. Caso sem data pública no gabarito não entra na demonstração (decisão de
+    11/11/2026)."""
     gab = pd.read_csv(raiz / "data" / "gabarito_casos.csv", dtype=str)
     gab = gab[gab.data_publica.fillna("").str.strip() != ""]
     obs = pd.read_csv(raiz / "data" / "casos_em_observacao.csv", dtype=str)

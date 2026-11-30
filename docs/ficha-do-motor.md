@@ -25,7 +25,7 @@ Gerada por `python -m chiocca.v2.ficha_do_motor` a partir de `docs/resultados_nu
 
 - Demonstrações financeiras padronizadas (DFP) da CVM, dos dados abertos e, para versões antigas, do ENET, lidas "como eram": em cada data, só o que tinha sido entregue até ela.
 - Exercícios de 2010 a 2023; os de 2024 em diante estão lacrados e reservados ao estudo 2.
-- Amostra do estudo 1: 6.938 empresa-anos não financeiras e 517 financeiras; gabarito de 42 casos públicos (condenação da CVM ou fraude admitida), 13 deles acertáveis.
+- Amostra do estudo 1: 6.938 empresa-anos não financeiras e 517 financeiras; gabarito de 42 casos públicos (condenação da CVM ou irregularidade admitida pela companhia), 13 deles acertáveis.
 
 ## Avaliação (estudo 1)
 
