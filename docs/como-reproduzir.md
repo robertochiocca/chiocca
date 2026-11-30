@@ -1,5 +1,7 @@
 # Como reproduzir
 
+> **Aviso (achado BR-01 da auditoria, 30/11/2026).** A base é montada sempre com `python -m chiocca.montar_base_ate_2023`, que só monta os exercícios de 2010 a 2023 e não aceita anos. Não chame `python -m chiocca.montar_base` direto: o script é congelado e, sem anos, usa o padrão de 2010 a 2025, que processa exercícios lacrados (o desvio de 23/11/2026, registrado no plano do v2). Um teste confere que os comandos documentados usam o ponto de entrada e que nenhum código não congelado chama a montagem fora de 2010 a 2023.
+
 Os comandos completos e a estrutura do repositório, que saíram do README em 21/11/2026. A instalação e os testes estão no [README](../README.md), seção "Como rodar".
 
 ## Como funciona
@@ -24,15 +26,13 @@ O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, in
 
 ## Comandos
 
-> **Aviso.** Fora dos scripts dos estudos, a montagem da base é sempre chamada com os anos de 2010 a 2023 (`python -m chiocca.montar_base 2010 2023`). Sem os anos, o script usa o padrão de 2010 a 2025 e processa exercícios lacrados; o `chiocca/montar_base.py` é congelado e não muda, e um teste confere que nenhum código não congelado nem comando documentado o chama sem os anos.
-
 ```
 python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
 python -m chiocca.dados baixar        # baixa DFP, FCA e cadastro da CVM para data/brutos/ e grava o manifesto
 python -m chiocca.dados verificar     # confere os arquivos contra os hashes do manifesto
-python -m chiocca.montar_base 2010 2023   # monta a base e lista as versões da época que precisam do ENET
+python -m chiocca.montar_base_ate_2023   # monta a base (2010 a 2023) e lista as versões da época que precisam do ENET
 python -m chiocca.enet data/cache/enet/pendentes.txt   # baixa essas versões (só consolidado)
-python -m chiocca.montar_base 2010 2023   # monta de novo, agora com as versões do ENET
+python -m chiocca.montar_base_ate_2023   # monta de novo, agora com as versões do ENET
 python -m chiocca.relatorio_base      # gera docs/base.md e docs/en/base.md
 python -m chiocca.sinais_amostra      # sinais e alertas de todas as empresa-anos, em resultados/ (fora do git)
 python -m chiocca.emenda5             # secundária da emenda 5, em resultados/
@@ -58,6 +58,14 @@ make demo                       # na raiz: a demonstração no computador, com o
 python -m chiocca.v2.gh_pages PASTA_DO_GH_PAGES --varredura varredura.json   # monta o branch gh-pages (veja o módulo)
 python -m pytest                      # testes sem rede
 ```
+
+## Reprodução manual de 2010 a 2023 (achado BR-03)
+
+O workflow `.github/workflows/reproducao-manual.yml` monta a base e o armazém de 2010 a 2023 num runner do GitHub e roda os testes que, sem esses dados, pulam no CI. Só roda por acionamento manual, nunca no CI automático, e só com o último exercício 2023: qualquer outro pedido faz o job falhar, e nenhum arquivo de 2024 em diante é baixado. Não guarda artefato, e o log só traz contagens agregadas e o resultado dos testes, teste por teste, sem traceback. No fim, conta para o BR-12 as empresa-anos em que a depreciação da DVA do DEPI do v2 vem de contas diferentes em t e em t-1.
+
+- **Como acionar:** o workflow precisa estar no branch padrão (o GitHub só aciona `workflow_dispatch` de lá). Depois, em Actions, "Reprodução manual (2010 a 2023)", "Run workflow", com o último exercício 2023; ou `gh workflow run reproducao-manual.yml -f ultimo_exercicio=2023`.
+- **O que ele confere:** a consistência entre a base, os sinais do estudo 1, o armazém e a lista do estudo 2, todos dos arquivos baixados no dia. A CVM regera os arquivos: o passo de conferência lista os que diferem do manifesto versionado, e um teste que compara com um número registrado pode refletir essa troca.
+- **O que fica de fora:** o exemplo em 31/12/2024 (PT e EN) e a amostra da demonstração contra a API dependem do FRE de 2024 (o do exercício de 2023) e do índice do IPE de 2024, que o job não baixa. O teste do leitor nos documentos reais pula se o ENET não responder ao runner.
 
 ## Estrutura
 

@@ -1,0 +1,62 @@
+{
+ "o_que_e": "contagens da auditoria do estudo dos EUA depois do resultado, sem o desfecho (EUA-03, EUA-06 e a regra da conta repetida da emenda 8 do estudo 1)",
+ "a_10kt": {
+  "entregas_10kt": 332,
+  "empresa_anos_com_10kt": 308,
+  "empresa_anos_so_com_10kt": 302
+ },
+ "b_sic_nao_numerica": {
+  "empresa_anos_com_versao": 385,
+  "na_amostra_2011_2024": 385,
+  "nao_financeiras_na_amostra": 6
+ },
+ "d_8k_de_varias_companhias": {
+  "entregas_com_o_item": 9297,
+  "entregas_de_mais_de_um_cik": 51,
+  "linhas_companhia_entrega_nessas": 199
+ },
+ "e_passivo_e_repetidas": {
+  "nao_financeiras_na_amostra": 50255,
+  "regra_do_passivo_total": {
+   "Liabilities": 37765,
+   "diferenca_com_minoritarios": 4728,
+   "diferenca_sem_minoritarios": 6961,
+   "nao_calculavel": 801
+  },
+  "reserva_sem_minoritarios": 6961,
+  "reserva_sem_minoritarios_com_minoritarios_em_outra_tag": 132,
+  "com_tag_do_mapa_repetida_com_valores_diferentes": 0
+ },
+ "composicao_do_v1": {
+  "nao_financeiras": 50255,
+  "mscore_calculavel": 8406,
+  "sem_emprestimos_lp": 25427,
+  "sem_despesas_vendas": 26653,
+  "mscore_acima_de_menos_1_78": 560,
+  "avaliadas_v1": 34984,
+  "em_alerta_v1": 4798,
+  "so_dpo": 2867,
+  "so_juro": 1268,
+  "so_mscore": 429,
+  "mais_de_um": 234,
+  "sem_regra": 0
+ },
+ "mscore_no_brasil": {
+  "nao_financeiras": 6938,
+  "mscore_calculavel": 5390
+ },
+ "tags_minoritarios": [
+  "MinorityInterest",
+  "RedeemableNoncontrollingInterestEquityCarryingAmount",
+  "RedeemableNoncontrollingInterestEquityCommonCarryingAmount",
+  "RedeemableNoncontrollingInterestEquityPreferredCarryingAmount",
+  "MinorityInterestInLimitedPartnerships",
+  "MinorityInterestInOperatingPartnerships",
+  "MinorityInterestInPreferredUnitHolders",
+  "MinorityInterestInJointVentures"
+ ],
+ "execucao": {
+  "inicio_utc": "2026-11-29T19:34:40+00:00",
+  "tabela_sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ }
+}

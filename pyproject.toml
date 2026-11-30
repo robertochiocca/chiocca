@@ -72,4 +72,7 @@ addopts = "-q"
 "chiocca/eua/pre_registro.py" = ["E501"]  # pré-registro dos EUA, em prosa
 "chiocca/eua/notas.py" = ["E501"]  # notas de procedimento dos EUA, em prosa
 "chiocca/eua/relatorio.py" = ["E501"]  # relatório do estudo dos EUA, em prosa
+"chiocca/eua/depois_do_resultado.py" = ["E501"]  # documento depois do resultado dos EUA, em prosa
+"chiocca/eua/contagens_depois.py" = ["E501"]  # contagens da auditoria dos EUA
+"tests/test_eua_contagens_depois.py" = ["E501"]  # linhas sintéticas
 "tests/referencia/gerar_exemplo_resolvido.py" = ["E501"]  # script do planejamento, mantido como veio

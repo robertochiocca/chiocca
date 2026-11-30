@@ -26,6 +26,7 @@ PARES = [
     ("docs/pre-registro-eua.md", "docs/en/us-preregistration.md"),
     ("docs/eua-notas-de-procedimento.md", "docs/en/us-procedure-notes.md"),
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
+    ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
     ("README.md", "README.en.md"),
     ("docs/historico.md", "docs/en/history.md"),
     ("docs/como-reproduzir.md", "docs/en/how-to-reproduce.md"),
@@ -35,6 +36,12 @@ PARES = [
     ("docs/eua-fase-0.md", "docs/en/us-phase-0.md"),
     ("docs/pre-registro-motor-v2.md", "docs/en/engine-v2-preregistration.md"),
     ("docs/estudo-2-emenda-5-rascunho.md", "docs/en/study-2-amendment-5-draft.md"),
+    ("docs/auditoria/correcoes-propostas.md", "docs/en/audit/proposed-corrections.md"),
+    ("docs/auditoria/protecao-dos-estudos-congelados.md", "docs/en/audit/frozen-studies-protection.md"),
+    ("docs/auditoria/mapa-literatura-engenharia.md", "docs/en/audit/literature-engineering-map.md"),
+    ("docs/auditoria/autoanalise.md", "docs/en/audit/self-review.md"),
+    ("docs/auditoria/relatorio.md", "docs/en/audit/report.md"),
+    ("docs/auditoria/registro-de-achados.md", "docs/en/audit/findings-register.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."

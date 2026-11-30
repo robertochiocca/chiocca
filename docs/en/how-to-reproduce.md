@@ -1,5 +1,7 @@
 # How to reproduce
 
+> **Warning (audit finding BR-01, 2026-11-30).** The base is always built with `python -m chiocca.montar_base_ate_2023`, which only builds fiscal years 2010 to 2023 and takes no years. Do not call `python -m chiocca.montar_base` directly: the script is frozen and, without years, uses the default of 2010 to 2025, which processes sealed fiscal years (the deviation of 2026-11-23, recorded in the v2 plan). A test checks that the documented commands use the entry point and that no unfrozen code calls the build outside 2010 to 2023.
+
 The full commands and the repository structure, which left the README on 2026-11-21. Installation and tests are in the [README](../../README.en.md), section "How to run".
 
 ## How it works
@@ -24,15 +26,13 @@ Study 1 was generated with pandas 3.0.5 and numpy 2.5.3. Every dependency, inclu
 
 ## Commands
 
-> **Warning.** Outside the study scripts, the base build is always called with the years 2010 to 2023 (`python -m chiocca.montar_base 2010 2023`). Without the years, the script uses the default of 2010 to 2025 and processes sealed fiscal years; `chiocca/montar_base.py` is frozen and does not change, and a test checks that no unfrozen code or documented command calls it without the years.
-
 ```
 python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
 python -m chiocca.dados baixar        # downloads CVM DFP, FCA and registry files to data/brutos/ and writes the manifest
 python -m chiocca.dados verificar     # checks the files against the manifest hashes
-python -m chiocca.montar_base 2010 2023   # builds the base and lists the point-in-time versions that need ENET
+python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
 python -m chiocca.enet data/cache/enet/pendentes.txt   # downloads those versions (consolidated only)
-python -m chiocca.montar_base 2010 2023   # builds again, now with the ENET versions
+python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
 python -m chiocca.sinais_amostra      # signals and alerts for every company-year, in resultados/ (not in git)
 python -m chiocca.emenda5             # amendment 5 secondary analysis, in resultados/
@@ -58,6 +58,14 @@ make demo                       # at the root: the demo on your computer, with t
 python -m chiocca.v2.gh_pages GH_PAGES_FOLDER --varredura varredura.json   # assembles the gh-pages branch (see the module)
 python -m pytest                      # offline tests
 ```
+
+## Manual reproduction from 2010 to 2023 (audit finding BR-03)
+
+The workflow `.github/workflows/reproducao-manual.yml` builds the base and the store from 2010 to 2023 on a GitHub runner and runs the tests that, without those data, skip in CI. It only runs when triggered by hand, never in the automatic CI, and only with 2023 as the last fiscal year: any other request makes the job fail, and no file from 2024 on is downloaded. It keeps no artifact, and the log only carries aggregate counts and the test results, test by test, with no traceback. At the end, it counts for BR-12 the company-years in which the DVA depreciation of the v2 DEPI comes from different accounts in t and t-1.
+
+- **How to trigger:** the workflow has to be on the default branch (GitHub only triggers `workflow_dispatch` from there). Then, in Actions, "Reprodução manual (2010 a 2023)", "Run workflow", with 2023 as the last fiscal year; or `gh workflow run reproducao-manual.yml -f ultimo_exercicio=2023`.
+- **What it checks:** consistency between the base, the study 1 signals, the store and the study 2 list, all from the files downloaded on the day. The CVM regenerates its files: the checking step lists those that differ from the versioned manifest, and a test that compares with a registered number may reflect that change.
+- **What stays out:** the example on 2024-12-31 (PT and EN) and the demo sample against the API depend on the 2024 FRE (the one for fiscal year 2023) and the 2024 IPE index, which the job does not download. The reader test on the real documents skips if ENET does not answer the runner.
 
 ## Structure
 

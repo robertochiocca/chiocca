@@ -1,0 +1,14 @@
+{
+ "o_que_e": "registro de SHA-256 do que veio depois do resultado dos EUA e não estava em registro nenhum (achado EUA-10, aprovado por Roberto): o gerador do relatório, os scripts da contagem corrigida e das contagens, os JSON depois do resultado e o carimbo como âncora",
+ "registrado_em_utc": "2026-11-29T20:30:13+00:00",
+ "commit_anterior": "8d30ebc4dcb3a33c86a3dad4252717557f8c8b90",
+ "arquivos": {
+  "chiocca/eua/relatorio.py": "76653a7360b47b8771f980cd4767dac2ec3c88ef5bb02cc5daf6e28e5fcfc989",
+  "chiocca/eua/depois_do_resultado.py": "52fd482c15216b43cee241e33023525947be02da0343b00f56ee4da9e9d75b79",
+  "chiocca/eua/contagens_depois.py": "e21755a04877d2e16a892bc3e68f466701f827928724db730a972a01a6cb1a9a",
+  "docs/eua_depois_do_resultado.json": "7d9c7c27575046e4742606eee53cc5fb6b3a7bd8bee4484d713cecc61bbfbbc8",
+  "docs/eua_depois_do_resultado_contagens.json": "64e9d70547490129e3a1ff65194827b950171468a7b97bd55d14a2f3e4294041",
+  "docs/eua_depois_do_resultado_minoritarios.json": "90047e907e125e7e9f3966adce1e40c2774c7755211dbff70f090303e63a7324",
+  "docs/carimbos/eua-resultado.txt": "eeff06183cadea88b233a8ae3fab8e728c4d1b6c264be9ede2af6e3f63abb8b4"
+ }
+}

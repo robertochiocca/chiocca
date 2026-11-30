@@ -109,8 +109,11 @@ def test_arredondamento_meio_para_cima() -> None:
 
 # ---- o resultado do cálculo único ----
 
+CARIMBO = RAIZ / "docs" / "carimbos" / "eua-resultado.txt"
 RESULTADO = json.loads(relatorio.RESULTADO.read_text(encoding="utf-8")) if relatorio.RESULTADO.exists() else None
-pede_resultado = pytest.mark.skipif(RESULTADO is None, reason="antes do cálculo único")
+# Só pula antes do cálculo único. Com o carimbo do resultado no repositório, o JSON tem de existir: se ele sumir, os
+# testes falham em vez de pular (achado EUA-10 da auditoria, aprovado por Roberto).
+pede_resultado = pytest.mark.skipif(RESULTADO is None and not CARIMBO.exists(), reason="antes do cálculo único")
 
 
 @pede_resultado
@@ -141,7 +144,6 @@ def test_resultado_so_com_agregados_e_a_execucao_registrada() -> None:
     assert len([a for a in e["arquivos"] if a.startswith("fsds/")]) == 68 and "edgar/submissions.zip" in e["arquivos"]
 
 
-CARIMBO = RAIZ / "docs" / "carimbos" / "eua-resultado.txt"
 COMMIT_DO_RESULTADO = "9be6a9777f6994826f4aaeb38ae1c55e9d0733e8"
 
 
