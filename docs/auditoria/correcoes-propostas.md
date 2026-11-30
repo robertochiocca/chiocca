@@ -24,14 +24,14 @@
 
 ## Passada 2: o resto
 
-| Prioridade | Achado | Correção proposta | Exige |
+| Prioridade | Achado | Correção | Situação (30/11/2026, portão 2b) |
 | --- | --- | --- | --- |
-| 1 | BR-01 · padrão do `montar_base` (MÉDIA) | um ponto de entrada fora do registro que só monta de 2010 a 2023, e o aviso no topo do como-reproduzir; o arquivo congelado não muda | nada (engenharia fora do código congelado) |
-| 2 | BR-02 · "Fraude admitida" (MÉDIA) | Roberto decide: exceção escrita no contrato para o critério dos casos públicos, ou um rótulo neutro na demonstração | decisão de Roberto; mudança de produto, fora dos estudos |
-| 3 | BR-03 · reprodução do estudo 1 (MÉDIA) | um job manual que monta a base de 2010 a 2023 e roda os testes que pulam | nada (engenharia) |
-| 4 | BR-04 · regras só no catálogo (BAIXA) | citar o catálogo e os exemplos à mão nos próximos pré-registros | nada |
-| 5 | BR-05 · confirmação da seção 12 (BAIXA) | uma linha no plano do v2 com a data da confirmação | nada |
-| 6 | BR-06 · produção (BAIXA) | só quando o deploy for decidido | nada |
-| 7 | Testes (seção 4.7 do registro) | os testes propostos na tabela do registro de achados | nada (testes novos, depois do portão 2b) |
-| 8 | BR-12 · conta da DVA por coluna (BAIXA, não verificada) | uma contagem sem rótulo, de 2010 a 2023, das empresa-anos do DEPI pela DVA com contas diferentes em t e t-1, no job manual de BR-03 | nada (diagnóstico); se houver casos, decisão de Roberto |
-| 9 | BR-13 · rótulo prospectivo pela data (BAIXA) | só registrar; se Roberto quiser, fixar a leitura antes da avaliação de 2027 | nada, ou emenda antes da avaliação |
+| 1 | BR-01 · padrão do `montar_base` (MÉDIA) | ponto de entrada `chiocca/montar_base_ate_2023.py`, fora do registro, e o aviso no topo do como-reproduzir | feito (`431b76e`); o arquivo congelado não mudou |
+| 2 | BR-02 · "Fraude admitida" (MÉDIA) | texto neutro: "Irregularidade admitida pela companhia"; o identificador `fraude_confirmada` fica como código interno herdado do gabarito do estudo 1 | feito (`ba53d91`); demonstração não publicada |
+| 3 | BR-03 · reprodução do estudo 1 (MÉDIA) | job manual (`workflow_dispatch`), só 2010 a 2023, sem artefato, log agregado | escrito e testado (`770bf67`); Roberto aciona |
+| 4 | BR-04 · regras só no catálogo (BAIXA) | citar o catálogo e os exemplos à mão nos próximos pré-registros | aceito como prática; nada muda agora |
+| 5 | BR-05 · confirmação da seção 12 (BAIXA) | uma linha no plano do v2 | feito (`50d73ab`) |
+| 6 | BR-06 · produção (BAIXA) | só quando o deploy for decidido | adiado |
+| 7 | Testes (seção 4.7 do registro) | os testes propostos na tabela do registro de achados | depois do portão 2b |
+| 8 | BR-12 · conta da DVA por coluna (BAIXA, não verificada) | a contagem no job manual (`chiocca/v2/motor_v2_br12.py`) | no job; sem leitura antes do resultado |
+| 9 | BR-13 · rótulo prospectivo pela data (BAIXA) | nota datada com a leitura por dia, antes da avaliação de 2027 | feito (`bdbb839`); não é emenda |
