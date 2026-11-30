@@ -182,3 +182,25 @@ def test_resultado_real_com_documentos_iguais_aos_gerados() -> None:
     for lang, destino in e.DOCUMENTOS.items():
         assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
     assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
+    assert e.premissas_da_leitura(res) == []
+    for lang, destino in e.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
+    pt, en = e.relatorio(res, "pt"), e.relatorio(res, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert "**exploratório, não registrado.**" in pt and "**exploratory, not registered.**" in en
+    assert "**não acrescenta**" in pt and "**does not add**" in en
+
+
+def test_relatorio_recusa_resultado_que_muda_a_leitura() -> None:
+    caminho = registro.RESULTADOS / f"{e.ID}-v1.json"
+    if not caminho.exists():
+        pytest.skip("o US-EXP-005 ainda não rodou")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    res["parte_b"]["criterio"]["acrescenta"] = True
+    assert "a escolhida não acrescenta" in e.premissas_da_leitura(res)
+    with pytest.raises(ValueError, match="não vale para este resultado"):
+        e.relatorio(res, "pt")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    v1 = next(x for x in res["parte_a"]["regras_e_sinais"]["celulas"] if x["regra"] == "v1")
+    v1["dr_decis"] = v1["dr"] / 2  # a DR do v1 encolhendo à metade pediria outra leitura
+    assert any("quase não encolhe" in x for x in e.premissas_da_leitura(res))

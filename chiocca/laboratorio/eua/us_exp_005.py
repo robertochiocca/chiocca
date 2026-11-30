@@ -729,10 +729,117 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     return "\n".join(linhas)
 
 
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+
+
+def _lista(nomes: list[str], lang: str) -> str:
+    if len(nomes) < 2:
+        return "".join(nomes)
+    return ", ".join(nomes[:-1]) + (" e " if lang == "pt" else " and ") + nomes[-1]
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números, conferidas no resultado. A leitura foi escrita para
+    este resultado: se uma premissa falhar, o relatório não é gerado (um resultado diferente pede outra leitura)."""
+    a, b = res["parte_a"], res["parte_b"]
+    regra = {x["regra"]: x for x in a["regras_e_sinais"]["celulas"]}
+    med = {x["ordenacao"]: x for x in b["medida"]["celulas"]}
+    lg = b["logistica"] or {"variaveis": [], "coeficientes": [], "erros_agrupados": []}
+    v1 = regra["v1"]
+    cond = {
+        "a conferência com o registrado bate": res["conferencia_com_o_registrado"]["igual"],
+        "a escolhida é o maior percentil": b["escolhida"] == "maior_percentil",
+        "a escolhida não acrescenta": not b["criterio"]["acrescenta"],
+        "passa a DR nos decis e falha a precisão": b["criterio"]["dr_decis_topo_5_limite_inferior"]
+        > 0
+        >= b["criterio"]["dif_precisao_5_limite_inferior"],
+        "nenhuma ordenação supera a alavancagem com limite acima de zero": all(
+            x.get("dif_precisao_5_limite_inferior", -1) <= 0 for x in b["medida"]["celulas"]
+        ),
+        "a DR do v1 quase não encolhe nos decis (menos de um quarto)": v1["dr_decis_limite_inferior"] > 0
+        and v1["dr"] - v1["dr_decis"] < v1["dr"] / 4,
+        "a DR do v2 cai nos decis": regra["v2"]["dr_decis"] < regra["v2"]["dr"],
+        "o v1 e o v2 abaixo da alavancagem nos 5%": max(med["v1"]["precisao_5%"], med["v2"]["precisao_5%"])
+        < med["alavancagem"]["precisao_5%"],
+        "nenhum coeficiente de percentil passa de duas vezes o erro": all(
+            abs(c) < 2 * e
+            for v, c, e in zip(lg["variaveis"], lg["coeficientes"], lg["erros_agrupados"], strict=True)
+            if v.startswith("percentil_")
+        ),
+        "a escolhida é a de maior precisão nos 5% na escolha": max(
+            b["candidatas"]["celulas"], key=lambda x: x["precisao_5"]
+        )["candidata"]
+        == b["escolhida"],
+    }
+    return [k for k, ok in cond.items() if not ok]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do US-EXP-005, com os números do JSON do resultado."""
+    from chiocca.laboratorio.eua.us_exp_005_textos import TEXTO_DO_RELATORIO
+
+    falhas = premissas_da_leitura(res)
+    if falhas:
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    a, b = res["parte_a"], res["parte_b"]
+    n, pp, pct = (lambda x: _n(x, lang)), (lambda x: _pp(x, lang)), (lambda x: _pct(x, lang))
+    regra = {x["regra"]: x for x in a["regras_e_sinais"]["celulas"]}
+    med = {x["ordenacao"]: x for x in b["medida"]["celulas"]}
+    cand = {x["candidata"]: x for x in b["candidatas"]["celulas"]}
+    sinais = [x for x in a["regras_e_sinais"]["celulas"] if x["regra"] in SINAIS]
+    sim = [_nome(x["regra"], lang) for x in sinais if x["dr_decis_limite_inferior"] > 0]
+    nao = [_nome(x["regra"], lang) for x in sinais if not x["dr_decis_limite_inferior"] > 0]
+    outras = [x for x in b["candidatas"]["celulas"] if x["candidata"] != b["escolhida"]]
+    seg = max(outras, key=lambda x: (x["precisao_5"], x["candidata"]))
+    esc, me, mp, esco = med["escolhida"], b["medida_periodo"], b["medida_periodo"]["exercicios"], b["escolha"]
+    f = {
+        "n": n(res["conferencia_com_o_registrado"]["empresa_anos"]),
+        "c": n(res["conferencia_com_o_registrado"]["companhias"]),
+        "t0": TODOS.start,
+        "t1": TODOS.stop - 1,
+        "v1": pp(regra["v1"]["dr"]),
+        "v1d": pp(regra["v1"]["dr_decis"]),
+        "v1dl": pp(regra["v1"]["dr_decis_limite_inferior"]),
+        "v2": pp(regra["v2"]["dr"]),
+        "v2d": pp(regra["v2"]["dr_decis"]),
+        "v2dl": pp(regra["v2"]["dr_decis_limite_inferior"]),
+        "sinais_sim": _lista(sim, lang),
+        "sinais_nao": _lista(nao, lang),
+        "ms": n(regra["mscore"]["em_alerta"]),
+        "e0": esco["exercicios"][0],
+        "e1": esco["exercicios"][1],
+        "ea_e": n(esco["empresa_anos"]),
+        "pos_e": n(esco["positivas"]),
+        "entraram": _lista([_nome(x, lang) for x in b["entraram"]], lang),
+        "prec_e": pct(cand[b["escolhida"]]["precisao_5"]),
+        "seg": _nome(seg["candidata"], lang),
+        "prec_seg": pct(seg["precisao_5"]),
+        "prec_log": pct(cand["logistica"]["precisao_5"]),
+        "m0": mp[0],
+        "m1": mp[1],
+        "ea_m": n(me["empresa_anos"]),
+        "c_m": n(me["companhias"]),
+        "p_m": n(me["positivas"]),
+        "taxa": pct(med["sorteio"]["precisao_5%"]),
+        "prec5": pct(esc["precisao_5%"]),
+        "prec5_alav": pct(med["alavancagem"]["precisao_5%"]),
+        "dif": pp(esc["dif_precisao_5_contra_alavancagem"]),
+        "difl": pp(esc["dif_precisao_5_limite_inferior"]),
+        "drd5": pp(esc["dr_decis_topo_5"]),
+        "drd5l": pp(esc["dr_decis_topo_5_limite_inferior"]),
+        "v1p5": pct(med["v1"]["precisao_5%"]),
+        "v2p5": pct(med["v2"]["precisao_5%"]),
+    }
+    return TEXTO_DO_RELATORIO[lang].format(**f)
+
+
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":
