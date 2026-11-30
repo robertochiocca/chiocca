@@ -1,6 +1,6 @@
 # Laboratório dos EUA: proposta aprovada (portão 3)
 
-> Aprovada por Roberto em 30/11/2026, com quatro acréscimos: a reserva de dados para um teste confirmatório futuro, os grupos pequenos, um experimento por vez e o repositório privado só neste ambiente. Eles entram nas seções 1, 2, 4 e 7, e as decisões estão na seção 8. O portão 4 implementa só a estrutura comum; nenhum experimento roda antes de a ficha dele ser aprovada. Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e).
+> Redirecionada por Roberto em 30/11/2026 para a validação empírica (seção 9), com a nova ordem da fila (seção 7) e o plano da confirmação (seção 10). Aprovada por Roberto em 30/11/2026, com quatro acréscimos: a reserva de dados para um teste confirmatório futuro, os grupos pequenos, um experimento por vez e o repositório privado só neste ambiente. Eles entram nas seções 1, 2, 4 e 7, e as decisões estão na seção 8. O portão 4 implementa só a estrutura comum; nenhum experimento roda antes de a ficha dele ser aprovada. Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e).
 
 ## 1. O que o laboratório é, e o que não é
 
@@ -103,6 +103,21 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>-v<versão>
 
 Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado). Em todos, os setores e os quintis seguem a regra dos grupos pequenos (seção 2).
 
+### US-EXP-005 · Além do endividamento
+
+- **Objetivo:** saber se algum sinal traz informação sobre a republicação além do endividamento (seção 9).
+- **Parte A:** a DR de cada regra (v1, v2) e de cada sinal isolado (M-score, TATA, DSRI, salto do DPO, juro implícito, Benford) dentro dos decis de alavancagem de cada exercício, combinada entre os decis, com bootstrap por companhia, ao lado da DR sem estratificar.
+- **Parte B, com divisão no tempo:** toda escolha (sinais, direção, combinação, desempate) só com os exercícios de 2011 a 2017. Depois, uma única medida em 2018 a 2024, contra a ordenação só pela alavancagem, nos orçamentos de 1%, 5% e 10%, com a diferença pareada e o bootstrap por companhia.
+- **Linhas de base:** a alavancagem; o histórico de 8-K com o item 4.02 já conhecido na data de corte (só os 8-K anteriores ao corte de cada empresa-ano); o sorteio com o mesmo orçamento.
+- **Modelos:** só regras e, no máximo, uma logística com os decis de alavancagem e os sinais que já existem, com erro agrupado por companhia; nenhuma variável nova e nenhum aprendizado de máquina.
+- **Na ficha, antes de rodar:** os critérios de "acrescenta" e de "não acrescenta", por extenso.
+- **Limite:** 2018 a 2024 já entrou no resultado registrado como agregado; a divisão reduz o viés, mas não o elimina.
+
+### US-EXP-006 · Rastro do dinheiro
+
+- **Objetivo:** medir caixa e lucro cuja origem os próprios dados públicos não explicam, pelos seis componentes de [`docs/rastro-do-dinheiro.md`](rastro-do-dinheiro.md), descontados os explicadores legítimos visíveis.
+- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2017 e uma medida em 2018 a 2024).
+
 ### US-EXP-001 · Confusão estrutural
 
 - **Objetivo:** ver como os alertas do v1, do v2, da regra boba e de cada sinal se distribuem pelas variáveis de estrutura: crescimento das vendas, ROA, caixa operacional ÷ ativo, margem bruta, alavancagem, tamanho, setor, intensidade do imobilizado e volatilidade.
@@ -118,6 +133,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - o setor: SIC de 2 dígitos, com a regra dos grupos pequenos;
   - se a parte B roda, e com que semente e quantas reamostragens.
 - **Limites:** as mesmas variáveis também se associam às republicações, e confusão e mecanismo não se separam com estes dados; muitas comparações, sem correção, descritas como tal.
+- **Perguntas de falsos positivos (30/11/2026):** o alerta se concentra nas mais endividadas? Pune crescimento alto, intensidade de imobilizado ou porte? Só agregados, com o mínimo de 5 companhias por célula.
 
 ### US-EXP-002 · Estabilidade e taxa de alerta
 
@@ -129,6 +145,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - a granularidade do setor, com a regra dos grupos pequenos;
   - como tratar os empates no quantil do v2.
 - **Limites:** estabilidade não é validade; nenhuma leitura de acerto.
+- **Pergunta de falsos positivos (30/11/2026):** quanto o alerta persiste de um ano para o outro na mesma companhia. Só agregados, com o mínimo de 5 companhias por célula.
 
 ### US-EXP-003 · Orçamento fixo de investigação
 
@@ -148,6 +165,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - o desempate (CIK e exercício) e a posição das empresa-anos sem valor (no fim);
   - a semente e o número de reamostragens.
 - **Limites:** o rótulo é a declaração de não confiabilidade; muitas ordenações sobre os mesmos dados, então só descrição.
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2017 e uma única medida em 2018 a 2024.
 
 ### US-EXP-004 · Diagnóstico e ablação por sinal
 
@@ -161,6 +179,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - se o quantil de 90% é refeito em cada ablação;
   - as métricas, a semente e o número de reamostragens.
 - **Limites:** ablação sobre os mesmos dados; não diz qual sinal "funciona".
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2017 e uma única medida em 2018 a 2024.
 
 ### EUA-02 · Sensibilidade aos juros pagos
 
@@ -197,13 +216,15 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 
 ## 7. Ordem e portões
 
-1. **Portão 4 (implementação isolada do que Roberto aprovou):** só a estrutura comum: o registro, a reserva, a procedência, a saída só de agregados, as barreiras e o teste da reserva, com testes e o CI relatado job por job. Nenhum experimento é implementado nem roda nesse portão.
+1. **Portão 4 (implementação isolada do que Roberto aprovou):** só a estrutura comum: o registro, a reserva, a procedência, a saída só de agregados, as barreiras e o teste da reserva, com testes e o CI relatado job por job. Feito em 30/11/2026; nenhum experimento roda sem a ficha aprovada.
 2. **Um experimento por vez (acréscimo c):** a ficha, a aprovação de Roberto, a execução, um relatório curto e só então a próxima ficha. O registro recusa uma ficha nova enquanto a anterior não tiver o resultado e o relatório, e o comando recusa rodar uma ficha sem a aprovação registrada.
-3. **Ordem dos experimentos:**
-   - primeiro os que não usam o desfecho: EUA-03, US-EXP-002 e a parte A do US-EXP-001;
-   - depois os que usam: EUA-06e, EUA-02, US-EXP-004, a parte B do US-EXP-001 e US-EXP-003.
-
-   Descrever antes de medir reduz a tentação de ajustar as escolhas pelo resultado.
+3. **Ordem dos experimentos (redirecionamento de 30/11/2026):**
+   1. EUA-03 (ficha aprovada e rodada em 30/11/2026);
+   2. US-EXP-005 · além do endividamento;
+   3. US-EXP-006 · rastro do dinheiro: primeiro a cobertura, sem o desfecho; a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método;
+   4. US-EXP-003 e US-EXP-004, com a mesma divisão no tempo;
+   5. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos;
+   6. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
 
@@ -216,4 +237,24 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - c) um experimento por vez (seção 7);
   - d) o repositório privado só neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial em log (seção 4).
 - **Leitura dos grupos pequenos, para Roberto confirmar ou mudar:** a célula é o grupo de companhias definido pelo setor, pelo quintil ou pelo cruzamento dos dois, e conta-se o número de companhias distintas (CIK) do grupo. Uma contagem de empresa-anos dentro de uma célula com 5 ou mais companhias pode ser pequena (por exemplo, poucas empresa-anos sem uma conta num setor grande).
+- **Decisões de 30/11/2026, na mesma revisão do EUA-03:** a ficha do EUA-03 aprovada como está, com a leitura dos grupos pequenos confirmada; o laboratório redirecionado para a validação empírica (seção 9), com a nova ordem da fila (seção 7); a ficha do US-EXP-005 e, depois dela, a do US-EXP-006 (cobertura) para a aprovação de Roberto; o plano da confirmação (seção 10), só como plano.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
+
+## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
+
+O ponto de partida, pelos dados que já temos:
+- no estudo 1, o v1 acertou 7 dos 13 casos, e a regra boba, 6;
+- no Brasil, 59,8% das empresa-anos em alerta vêm do juro implícito;
+- nos EUA, a DR do v1 é de +1,55 p.p., contra +1,48 p.p. da regra boba, e o v1 americano é quase todo DPO e juro implícito.
+
+**Hipótese de trabalho:** o v1 mede aperto financeiro mais do que manipulação. **Pergunta central do laboratório:** algum sinal traz informação sobre a republicação além do endividamento? Os experimentos da fila (seção 7) respondem a ela nessa ordem, um por vez.
+
+## 10. Plano da confirmação (só plano)
+
+Um teste confirmatório americano nos dados reservados: os exercícios de 2025, com a versão pública no corte e o desfecho 8-K com o item 4.02 em 12 meses, pelas regras do estudo dos EUA.
+
+- **Quando a última janela fecha, pelas regras registradas:** o exercício é o ano da data de referência; o corte é o último dia do quarto mês depois do fim do exercício (`chiocca.corte.data_corte`); a janela vai até o último dia do mesmo mês do ano seguinte (`estudo.fim_da_janela`). O exercício de 2025 que termina em 31/12/2025 tem corte em 30/04/2026, e a última janela fecha em 30/04/2027 (sexta-feira).
+- **A data mais cedo para baixar os 8-K e calcular:** 01/05/2027, quando o `submissions.zip` da SEC já traz as entregas até 30/04/2027. Proposta: calcular no primeiro dia útil, 03/05/2027, baixando nesse dia o `submissions.zip` e os trimestres dos Financial Statement Data Sets até 2026q2, que trazem as entregas até o último corte (30/04/2026).
+- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório.
+- **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
+- **Data-limite proposta:** 31/03/2027 (quarta-feira) para o pré-registro, o congelamento e o carimbo, com os dois candidatos do laboratório, se houver, escolhidos até 26/02/2027 (sexta-feira), para dar um mês à revisão de Roberto antes do fechamento da última janela.
