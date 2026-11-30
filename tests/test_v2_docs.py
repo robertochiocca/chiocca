@@ -40,6 +40,7 @@ PARES = [
     ("docs/auditoria/protecao-dos-estudos-congelados.md", "docs/en/audit/frozen-studies-protection.md"),
     ("docs/auditoria/mapa-literatura-engenharia.md", "docs/en/audit/literature-engineering-map.md"),
     ("docs/auditoria/autoanalise.md", "docs/en/audit/self-review.md"),
+    ("docs/auditoria/relatorio.md", "docs/en/audit/report.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."
