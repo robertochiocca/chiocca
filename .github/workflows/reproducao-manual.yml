@@ -1,11 +1,14 @@
-# Reprodução manual dos estudos brasileiros de 2010 a 2023 (achado BR-03 da auditoria, decisão de Roberto de
-# 30/11/2026). Só por acionamento manual (workflow_dispatch), nunca no CI automático, e só quem tem permissão de escrita
-# no repositório pode acionar. Limites (chiocca/v2/reproducao_manual.py e tests/test_v2_reproducao_manual.py):
-# - só exercícios de 2010 a 2023: o pedido é conferido antes de tudo, nenhum arquivo de 2024 em diante é baixado, e o
-#   job falha se algum aparecer; a busca no ENET passa pelas regras do lacre do código;
+# Reprodução manual dos estudos brasileiros (achado BR-03 da auditoria; decisões de Roberto de 30/11/2026). Só por
+# acionamento manual (workflow_dispatch), nunca no CI automático, e só quem tem permissão de escrita no repositório
+# pode acionar. Limites (chiocca/v2/reproducao_manual.py e tests/test_v2_reproducao_manual.py):
+# - quem decide o que entra é o lacre do produto (chiocca/v2/lacre.py): DFP e FCA de exercícios até 2023; índice do
+#   IPE e FRE até 2024, só o que foi entregue até 31/12/2024 é usado (segunda execução); o job falha se aparecer DFP
+#   ou ITR de exercício de 2024 em diante, conteúdo do IPE entregue depois de 31/12/2024 ou qualquer arquivo de 2025;
 # - o repositório é público: nenhum artefato (nenhum upload de arquivo), e o log só traz "ok" ou o código de saída de
-#   cada passo, contagens agregadas e o resultado dos testes, teste por teste, sem traceback;
-# - monta a base e o armazém de 2010 a 2023, roda os testes que hoje pulam sem esses dados e a contagem do BR-12.
+#   cada passo, contagens agregadas, os nomes das seções dos exemplos que diferem (sem valores) e o resultado dos
+#   testes, teste por teste, sem traceback;
+# - monta a base e o armazém de 2010 a 2023, copia a demonstração pública do gh-pages (lista do leitor e testes da
+#   demonstração), baixa os documentos do leitor, roda o diagnóstico dos exemplos, a contagem do BR-12 e os testes.
 # Não usa segredos nem faz deploy.
 name: Reprodução manual (2010 a 2023)
 
@@ -35,9 +38,9 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-lock.txt
       - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
-      - name: Pedido (só 2010 a 2023)
+      - name: Pedido (só até o exercício de 2023)
         run: python -m chiocca.v2.reproducao_manual guarda "$ULTIMO_EXERCICIO"
-      - name: Dados da CVM de 2010 a 2023 (DFP, FCA, FRE, índice do IPE, cadastro)
+      - name: Dados da CVM pelo lacre (DFP e FCA até 2023; índice do IPE e FRE até 2024; cadastro)
         run: python -m chiocca.v2.reproducao_manual baixar
       - name: Conferência com o manifesto versionado (a CVM regera arquivos)
         run: python -m chiocca.v2.reproducao_manual conferir
@@ -53,18 +56,23 @@ jobs:
         run: python -m chiocca.v2.reproducao_manual passo armazem
       - name: Versões que a data máxima do produto precisa (exercícios até 2023)
         run: python -m chiocca.v2.reproducao_manual passo buscar_enet
+      - name: Demonstração pública (gh-pages), só a pasta demo/
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages-demo
+          sparse-checkout: demo
+          persist-credentials: false
+      - name: Demonstração conferida pelo manifesto do gh-pages e copiada para web/public/demo
+        run: python -m chiocca.v2.reproducao_manual demonstracao gh-pages-demo/demo && rm -rf gh-pages-demo
       - name: Documentos do leitor usados pela demonstração
         run: python -m chiocca.v2.reproducao_manual passo leitor
         continue-on-error: true  # sem o ENET, o teste do leitor pula, e o relatório diz qual
-      - name: Guarda do lacre (nada de 2024 em diante)
+      - name: Guarda do lacre (nada fora dele)
         run: python -m chiocca.v2.reproducao_manual guarda-arquivos
+      - name: Diagnóstico dos exemplos (só os nomes das seções que diferem, sem valores)
+        run: python -m chiocca.v2.reproducao_manual diagnostico-exemplos
       - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
         run: python -m chiocca.v2.motor_v2_br12
-      # Três testes ficam fora: dependem do FRE de 2024 (o do exercício de 2023) e do índice do IPE de 2024 (entregas
-      # até a data máxima do produto), que este job não baixa, pelo limite de 2010 a 2023.
       - name: Testes, teste por teste, sem traceback
-        run: >-
-          python -m pytest -p no:cacheprovider -q -rA --tb=no
-          --deselect "tests/test_v2_investigacao.py::test_exemplo_da_americanas_regenerado_igual_ao_guardado[2024-12-31-pt]"
-          --deselect "tests/test_v2_investigacao.py::test_exemplo_da_americanas_regenerado_igual_ao_guardado[2024-12-31-en]"
-          --deselect "tests/test_v2_demonstracao_estatica.py::test_amostra_da_demonstracao_real_igual_a_api"
+        run: python -m pytest -p no:cacheprovider -q -rA --tb=no
