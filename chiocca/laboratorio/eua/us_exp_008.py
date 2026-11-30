@@ -744,10 +744,132 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     return "\n".join(linhas)
 
 
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+
+
+def _cel(tab: Mapping[str, Any], chave: str, valor: Any) -> Mapping[str, Any]:
+    return next(c for c in tab["celulas"] if c[chave] == valor)
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números, conferidas no resultado. A leitura foi escrita para
+    este resultado: se uma premissa falhar, o relatório não é gerado."""
+    if "parou_na_cobertura" in res:
+        return ["a execução parou na cobertura"]
+    p1, p2, p3 = res["parte_1"], res["parte_2"], res["parte_3"]
+    nf = _cel(p1["total"], "universo", "nao_financeiras")
+    q1 = _cel(p1["por_quintil"], "quintil", "1")
+    comp = p1["completadas"]["celulas"][0]
+    alerta = {x["regra"]: x for x in p2["regras_e_sinais"]["celulas"]}
+    passo = {x["variante"]: x for x in p3["passo_1"]["celulas"]}
+    med = {x["ordenacao"]: x for x in p3["medida"]["celulas"]}
+    cr = p3["criterio"]
+    d = _cel(p1["componentes_que_faltam"], "variante", "d")
+    cond = {
+        "a (a) acrescenta menos que a (b)": nf["a_acrescenta"] < nf["b_acrescenta"],
+        "a dívida quase nunca se completa (menos de um décimo da SG&A)": comp["lp_em_t"] < comp["sga_em_t"] / 10,
+        "no quintil menor, a (b) cobre mais que a (a)": q1["b"] > q1["a"] > q1["congelado"],
+        "depois da (d), faltam mais o LVGI, o GMI e o DSRI": sorted(COMPONENTES, key=lambda k: -d[k])[:3]
+        == ["LVGI", "GMI", "DSRI"],
+        "o congelado sem DR nos decis acima de zero": not e5._positivo(alerta["congelado"]["dr_decis_limite_inferior"]),
+        "cada variante com DR nos decis acima de zero": all(
+            e5._positivo(alerta[v]["dr_decis_limite_inferior"]) for v in VARIANTES
+        ),
+        "as quatro entraram no passo 1": all(passo[v]["entrou"] for v in VARIANTES),
+        "a (b) e a (d) empatam, e a ordem escolhe a (b)": res["parte_3"]["escolhida"] == "b"
+        and passo["b"]["precisao_5"] == passo["d"]["precisao_5"]
+        and passo["b"]["precisao_5"] >= max(passo[v]["precisao_5"] for v in VARIANTES),
+        "não acrescenta: passa a DR e falha a precisão": not cr["acrescenta"]
+        and e5._positivo(cr["dr_decis_topo_5_limite_inferior"])
+        and not e5._positivo(cr["dif_precisao_5_limite_inferior"]),
+        "a escolhida abaixo da C1": med["escolhida"]["precisao_5%"] < med["c1"]["precisao_5%"],
+        "o histórico com a precisão da alavancagem e topos diferentes": med["historico_402"]["precisao_5%"]
+        == med["alavancagem"]["precisao_5%"]
+        and (med["historico_402"]["dif_precisao_5_limite_inferior"] or 0) < 0,
+    }
+    return [k for k, ok in cond.items() if not ok]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do US-EXP-008, com os números do JSON do resultado."""
+    from chiocca.laboratorio.eua.us_exp_008_textos import TEXTO_DO_RELATORIO
+
+    if falhas := premissas_da_leitura(res):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    n, pp, pct = (lambda x: e5._n(x, lang)), (lambda x: e5._pp(x, lang)), (lambda x: e5._pct(x, lang))
+    p1, p2, p3 = res["parte_1"], res["parte_2"], res["parte_3"]
+    nf = _cel(p1["total"], "universo", "nao_financeiras")
+    ev = _cel(p1["total"], "universo", "avaliadas_pelo_v1")
+    q1 = _cel(p1["por_quintil"], "quintil", "1")
+    comp = p1["completadas"]["celulas"][0]
+    d = _cel(p1["componentes_que_faltam"], "variante", "d")
+    alerta = {x["regra"]: x for x in p2["regras_e_sinais"]["celulas"]}
+    acr = [x["dr_decis"] for x in p2["so_as_acrescentadas"]["celulas"]]
+    med = {x["ordenacao"]: x for x in p3["medida"]["celulas"]}
+    passo = {x["variante"]: x for x in p3["passo_1"]["celulas"]}
+    mp, cr = p3["medida_periodo"], p3["criterio"]
+    f = {
+        "nf": n(nf["empresa_anos"]),
+        "ev": n(ev["empresa_anos"]),
+        "m0": n(nf["congelado"]),
+        "p0": pct(nf["congelado"] / nf["empresa_anos"]),
+        "ma": n(nf["a"]),
+        "mb": n(nf["b"]),
+        "mc": n(nf["c"]),
+        "md": n(nf["d"]),
+        "pd": pct(nf["d"] / nf["empresa_anos"]),
+        "e0": pct(ev["congelado"] / ev["empresa_anos"]),
+        "ed": pct(ev["d"] / ev["empresa_anos"]),
+        "lp": n(comp["lp_em_t"]),
+        "sga": n(comp["sga_em_t"]),
+        "zero": n(comp["zero_de_divida"]),
+        "nsgai": n(comp["neutro_c_SGAI"]),
+        "ndepi": n(comp["neutro_c_DEPI"]),
+        "naqi": n(comp["neutro_c_AQI"]),
+        "q0": pct(q1["congelado"] / q1["empresa_anos"]),
+        "qa": pct(q1["a"] / q1["empresa_anos"]),
+        "qb": pct(q1["b"] / q1["empresa_anos"]),
+        "lvgi": n(d["LVGI"]),
+        "gmi": n(d["GMI"]),
+        "dsri": n(d["DSRI"]),
+        "dc": pp(alerta["congelado"]["dr_decis"]),
+        "dcl": pp(alerta["congelado"]["dr_decis_limite_inferior"]),
+        **{f"d{k}": pp(alerta[v]["dr_decis"]) for k, v in (("a", "a"), ("b", "b"), ("cc", "c"), ("d", "d"))},
+        **{
+            f"d{k}l": pp(alerta[v]["dr_decis_limite_inferior"])
+            for k, v in (("a", "a"), ("b", "b"), ("cc", "c"), ("d", "d"))
+        },
+        "amin": pp(min(acr)),
+        "amax": pp(max(acr)),
+        "dh": pp(alerta["historico_402"]["dr_decis"]),
+        "dhl": pp(alerta["historico_402"]["dr_decis_limite_inferior"]),
+        "prec": pct(passo["b"]["precisao_5"]),
+        "ea": n(mp["empresa_anos"]),
+        "pos": n(mp["positivas"]),
+        "pb": pct(med["escolhida"]["precisao_5%"]),
+        "pa": pct(med["alavancagem"]["precisao_5%"]),
+        "dif": pp(med["escolhida"]["dif_precisao_5_contra_alavancagem"]),
+        "difl": pp(cr["dif_precisao_5_limite_inferior"]),
+        "drd": pp(med["escolhida"]["dr_decis_topo_5"]),
+        "drdl": pp(cr["dr_decis_topo_5_limite_inferior"]),
+        "pc1": pct(med["c1"]["precisao_5%"]),
+        "pv1": pct(med["v1"]["precisao_5%"]),
+        "pm0": pct(med["congelado"]["precisao_5%"]),
+        "ph": pct(med["historico_402"]["precisao_5%"]),
+        "hl": pp(med["historico_402"]["dif_precisao_5_limite_inferior"]),
+    }
+    return TEXTO_DO_RELATORIO[lang].format(**f)
+
+
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    if "parou_na_cobertura" in res:
+        return feitos
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":

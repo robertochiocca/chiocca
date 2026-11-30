@@ -231,3 +231,26 @@ def test_universo_pela_linha_com_duas_empresa_anos_no_mesmo_exercicio() -> None:
     m = e.valores_no_universo(s, linhas)
     assert all(len(m[v]) == len(s) for v in e.TODAS)
     assert list(m["congelado"]) == list(t.index.to_numpy(float)) and list(m["a"]) == list(2 * t.index.to_numpy(float))
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    import json
+
+    caminho = registro.RESULTADOS / f"{e.ID}-v1.json"
+    if not caminho.exists():
+        pytest.skip("o US-EXP-008 ainda não rodou")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO
+    for lang, destino in e.DOCUMENTOS.items():
+        assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
+    assert e.premissas_da_leitura(res) == []
+    for lang, destino in e.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
+    pt, en = e.relatorio(res, "pt"), e.relatorio(res, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
+    assert "**não acrescenta**" in pt and "**does not add**" in en and "p.p.." not in pt
+    # um resultado que mudasse a leitura não gera o relatório
+    res["parte_3"]["criterio"]["acrescenta"] = True
+    with pytest.raises(ValueError, match="não vale para este resultado"):
+        e.relatorio(res, "pt")
