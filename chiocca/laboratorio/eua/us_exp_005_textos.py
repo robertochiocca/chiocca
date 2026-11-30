@@ -123,3 +123,22 @@ TEXTO_DO_RELATORIO = {
 - **Next:** the US-EXP-008 card (the M-score with extended coverage), for Roberto's approval; the variant with the 5 variables of Beneish (1999) only runs with the article in the environment.
 """,
 }
+
+# As notas posteriores do relatório curto, com os campos que `us_exp_005.relatorio` preenche do JSON da nota (decisões de
+# Roberto de 30/11/2026, depois do resultado).
+TEXTO_DAS_NOTAS = {
+    "pt": """
+## Notas posteriores
+
+- **Histórico de 4.02 na medida ({d}, depois do relatório):** em {m0} a {m1}, {ea} das {n} empresa-anos ({c} companhias) tinham algum 8-K com o item 4.02 entregue antes do corte. A contagem foi feita fora do JSON do resultado: primeiro com um comando avulso nesta sessão, depois pelo comando `{cmd}`, que lê a tabela por empresa-ano (fora do Git, SHA-256 `{sha}…`) e dá os mesmos números ([`{arq}`](../resultados/{arq})). Ela explica a ressalva acima: os 5% e os 10% do topo ({k5} e {k10} empresa-anos) ficam inteiros dentro das que têm histórico, na ordem do CIK.
+- **Candidata C1 (decisão de Roberto de {d}):** a ordenação escolhida, o maior percentil entre o TATA, o DSRI e o salto do DPO, fica anotada como candidata C1 ao teste confirmatório; a decisão final é de Roberto, até 26/02/2027. Nas próximas fichas, o histórico de 4.02 é desempatado pela alavancagem (das mais endividadas para as menos), e a DR dele dentro dos decis de alavancagem entra como descrição.
+- **A variante de Beneish (1999) do US-EXP-008 mudou ({d}):** na leitura de Roberto da versão corrigida de 2004, o artigo só traz o modelo de 8 variáveis, sem modelo de 5 variáveis com coeficientes e corte próprios; a variante nova usa os valores neutros do próprio artigo para as contas que faltam (a ficha do US-EXP-008).
+""",
+    "en": """
+## Later notes
+
+- **4.02 history in the measurement period ({d}, after the report):** in {m0} to {m1}, {ea} of the {n} company-years ({c} companies) had some 8-K with item 4.02 filed before the cutoff. The count was made outside the result JSON: first with an ad hoc command in this session, then by the command `{cmd}`, which reads the company-year table (outside Git, SHA-256 `{sha}…`) and gives the same figures ([`{arq}`](../../../laboratorio/resultados/{arq})). It explains the caveat above: the top 5% and 10% ({k5} and {k10} company-years) fall entirely within those with a history, in CIK order.
+- **Candidate C1 (Roberto's decision of {d}):** the chosen ranking, the largest percentile among TATA, DSRI and the DPO jump, is noted as candidate C1 for the confirmatory test; the final decision is Roberto's, by 2027-02-26. In the next cards, the 4.02 history is tie-broken by leverage (from the most to the least indebted), and its RD within the leverage deciles is reported as description.
+- **The Beneish (1999) variant of US-EXP-008 changed ({d}):** in Roberto's reading of the corrected 2004 version, the article only has the 8-variable model, with no 5-variable model with its own coefficients and cutoff; the new variant uses the article's own neutral values for the missing accounts (the US-EXP-008 card).
+""",
+}

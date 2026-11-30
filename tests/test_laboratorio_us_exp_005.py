@@ -183,9 +183,12 @@ def test_resultado_real_com_documentos_iguais_aos_gerados() -> None:
         assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
     assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
     assert e.premissas_da_leitura(res) == []
+    nota = e.le_nota()
+    if nota is not None:
+        assert saida.problemas(nota) == [] and nota["rotulo"] == registro.ROTULO
     for lang, destino in e.RELATORIOS.items():
-        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
-    pt, en = e.relatorio(res, "pt"), e.relatorio(res, "en")
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang, nota)
+    pt, en = e.relatorio(res, "pt", nota), e.relatorio(res, "en", nota)
     assert numeros(pt, "pt") == numeros(en, "en")
     assert "**exploratório, não registrado.**" in pt and "**exploratory, not registered.**" in en
     assert "**não acrescenta**" in pt and "**does not add**" in en
@@ -204,3 +207,25 @@ def test_relatorio_recusa_resultado_que_muda_a_leitura() -> None:
     v1 = next(x for x in res["parte_a"]["regras_e_sinais"]["celulas"] if x["regra"] == "v1")
     v1["dr_decis"] = v1["dr"] / 2  # a DR do v1 encolhendo à metade pediria outra leitura
     assert any("quase não encolhe" in x for x in e.premissas_da_leitura(res))
+
+
+def test_nota_do_historico_com_dados_sinteticos() -> None:
+    # a contagem da nota posterior (decisão de Roberto de 30/11/2026): só o período de medida, só agregados
+    t = pd.DataFrame(
+        {
+            "cik": [1, 1, 2, 3, 4, 5, 6, 7, 8],
+            "exercicio": [2017, 2018, 2018, 2019, 2020, 2021, 2022, 2023, 2024],
+            "historico_402": [True, True, False, True, True, True, True, True, False],
+        }
+    )
+    nota = e.nota_do_historico(t, "f" * 64, "2026-11-30")
+    c = nota["historico_402_na_medida"]["celulas"][0]
+    assert (c["de"], c["ate"], c["empresa_anos"], c["companhias"], c["empresa_anos_no_periodo"]) == (
+        2018,
+        2024,
+        6,
+        6,
+        8,
+    )
+    assert saida.problemas(nota) == [] and nota["comando"] == e.COMANDO_DA_NOTA
+    assert "cik" not in json.dumps(nota)

@@ -195,3 +195,14 @@ def test_le_tags_so_da_janela_das_entregas_e_das_tags(trimestre: tuple[Path, Pat
     assert set(num.adsh) == {"a-2024"} and set(num.tag) == {"Assets", "OutraConta"}  # a do exercício de 2025 não vem
     num = reserva.le_tags(["Assets"], aaer=True, escolhidos=["2025q4"], pasta=pasta, manifesto=manifesto)
     assert set(num.adsh) == {"a-2009", "a-2010", "a-2011", "a-2024", "a-2024a"}
+
+
+def test_le_intermediario_com_o_sha_e_so_na_janela(tmp_path: Path) -> None:
+    from chiocca.laboratorio import procedencia
+
+    (tmp_path / "x.csv").write_text("exercicio,v\n2018,1\n2024,2\n", encoding="utf-8")
+    t, sha = reserva.le_intermediario("x.csv", tmp_path)
+    assert list(t.v) == [1, 2] and sha == procedencia.sha256(tmp_path / "x.csv")
+    (tmp_path / "y.csv").write_text("exercicio,v\n2025,1\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        reserva.le_intermediario("y.csv", tmp_path)

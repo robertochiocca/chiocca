@@ -12,6 +12,7 @@ Só agregados vão para `docs/laboratorio/resultados/`; a tabela por empresa-ano
 
 Uso: python -m chiocca.laboratorio.eua US-EXP-005 --rodar
      python -m chiocca.laboratorio.eua.us_exp_005 --documentos
+     python -m chiocca.laboratorio.eua.us_exp_005 --nota-historico   (a nota posterior do histórico de 4.02)
 """
 
 from __future__ import annotations
@@ -776,9 +777,10 @@ def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
     return [k for k, ok in cond.items() if not ok]
 
 
-def relatorio(res: Mapping[str, Any], lang: str) -> str:
-    """O relatório curto do US-EXP-005, com os números do JSON do resultado."""
-    from chiocca.laboratorio.eua.us_exp_005_textos import TEXTO_DO_RELATORIO
+def relatorio(res: Mapping[str, Any], lang: str, nota: Mapping[str, Any] | None = None) -> str:
+    """O relatório curto do US-EXP-005, com os números do JSON do resultado e, se houver, as notas posteriores (com os
+    números do JSON da nota)."""
+    from chiocca.laboratorio.eua.us_exp_005_textos import TEXTO_DAS_NOTAS, TEXTO_DO_RELATORIO
 
     falhas = premissas_da_leitura(res)
     if falhas:
@@ -832,19 +834,84 @@ def relatorio(res: Mapping[str, Any], lang: str) -> str:
         "v1p5": pct(med["v1"]["precisao_5%"]),
         "v2p5": pct(med["v2"]["precisao_5%"]),
     }
-    return TEXTO_DO_RELATORIO[lang].format(**f)
+    texto = TEXTO_DO_RELATORIO[lang].format(**f)
+    if nota is None:
+        return texto
+    h = nota["historico_402_na_medida"]["celulas"][0]
+    k = {p: math.ceil(p * h["empresa_anos_no_periodo"]) for p in (0.05, 0.10)}
+    if not max(k.values()) < h["empresa_anos"]:
+        raise ValueError("a nota diz que o topo fica dentro das empresa-anos com histórico, e isso não vale")
+    data = nota["data"] if lang == "en" else f"{nota['data'][8:10]}/{nota['data'][5:7]}/{nota['data'][:4]}"
+    return texto + TEXTO_DAS_NOTAS[lang].format(
+        d=data,
+        m0=h["de"],
+        m1=h["ate"],
+        ea=n(h["empresa_anos"]),
+        n=n(h["empresa_anos_no_periodo"]),
+        c=n(h["companhias"]),
+        cmd=nota["comando"],
+        sha=nota["fonte"]["sha256"][:12],
+        arq=NOTA_HISTORICO.name,
+        k5=n(k[0.05]),
+        k10=n(k[0.10]),
+    )
+
+
+# ---- as notas posteriores ao relatório curto (decisões de Roberto de 30/11/2026, depois do resultado) ----
+
+NOTA_HISTORICO = registro.RESULTADOS / f"{ID}-v{VERSAO}-nota-historico.json"
+COMANDO_DA_NOTA = "python -m chiocca.laboratorio.eua.us_exp_005 --nota-historico"
+
+
+def nota_do_historico(tabela: pd.DataFrame, sha: str, dia: str) -> dict[str, Any]:
+    """A contagem das empresa-anos com histórico de 4.02 no corte no período de medida, tirada da tabela por empresa-ano
+    (fora do Git) depois do relatório curto: só agregados, com o SHA-256 da tabela e o comando."""
+    m = tabela[tabela.exercicio.between(MEDIDA.start, MEDIDA.stop - 1)]
+    h = m[m.historico_402.astype(bool)]
+    return {
+        "id": ID,
+        "versao_da_ficha": VERSAO,
+        "rotulo": dict(registro.ROTULO),
+        "nota": "contagem posterior ao relatório curto, fora do JSON do resultado",
+        "data": dia,
+        "comando": COMANDO_DA_NOTA,
+        "fonte": {"arquivo": f"resultados/laboratorio/{INTERMEDIARIA}", "sha256": sha},
+        "historico_402_na_medida": {
+            "por": ["de", "ate"],
+            "celulas": [
+                {
+                    "de": MEDIDA.start,
+                    "ate": MEDIDA.stop - 1,
+                    "companhias": int(h.cik.nunique()),
+                    "empresa_anos": len(h),
+                    "empresa_anos_no_periodo": len(m),
+                }
+            ],
+            "celulas_em_outros": 0,
+            "celulas_suprimidas": 0,
+        },
+    }
+
+
+def le_nota() -> dict[str, Any] | None:
+    return json.loads(NOTA_HISTORICO.read_text(encoding="utf-8")) if NOTA_HISTORICO.exists() else None
 
 
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
     feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
-    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
+    nota = le_nota()
+    return feitos + [saida.grava_documento(relatorio(res, lang, nota), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--documentos"]:
         for p in gera_documentos():
             print(p.relative_to(RAIZ))
+    elif sys.argv[1:] == ["--nota-historico"]:
+        tabela, sha = reserva.le_intermediario(INTERMEDIARIA)
+        nota = nota_do_historico(tabela, sha, datetime.now(timezone.utc).date().isoformat())
+        print(saida.grava(nota, NOTA_HISTORICO).relative_to(RAIZ))
     else:
         print(__doc__)

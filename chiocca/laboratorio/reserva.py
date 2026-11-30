@@ -155,3 +155,16 @@ def le_tabela(colunas: Iterable[str], usa_desfecho: bool = False, aaer: bool = F
     t = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=pedidas)
     confere_exercicios(t.exercicio, aaer)
     return t
+
+
+def le_intermediario(nome: str, pasta: Path | None = None) -> tuple[pd.DataFrame, str]:
+    """Uma tabela intermediária que um experimento gravou em `resultados/laboratorio/` (fora do Git, por companhia),
+    com o SHA-256 do arquivo; a reserva continua a única que lê dados: a tabela só vale nos exercícios da janela."""
+    from chiocca.laboratorio import saida
+
+    pasta = saida.INTERMEDIARIOS if pasta is None else pasta
+    caminho = pasta / Path(nome).name
+    t = pd.read_csv(caminho)
+    if "exercicio" in t:
+        confere_exercicios(t.exercicio)
+    return t, procedencia.sha256(caminho)
