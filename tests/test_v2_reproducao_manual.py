@@ -84,3 +84,15 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
     assert passos[0].strip().endswith('guarda "$ULTIMO_EXERCICIO"')  # o pedido conferido antes de tudo
     assert not re.search(r"run:.*\$\{\{\s*inputs", texto)  # o pedido entra por variável de ambiente, não no comando
     assert "python -m chiocca.montar_base " not in texto and "dados baixar" not in texto
+    # O env do job só aceita os contextos github, needs, strategy, matrix, vars, secrets e inputs; com outro (como
+    # runner), o GitHub não valida o arquivo e registra uma execução com falha a cada push.
+    env_do_job = texto[texto.index("    env:\n") : texto.index("    steps:")]
+    assert set(re.findall(r"\$\{\{\s*(\w+)\.", env_do_job)) <= {
+        "github",
+        "needs",
+        "strategy",
+        "matrix",
+        "vars",
+        "secrets",
+        "inputs",
+    }

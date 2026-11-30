@@ -27,7 +27,6 @@ jobs:
     timeout-minutes: 360
     env:
       ULTIMO_EXERCICIO: ${{ inputs.ultimo_exercicio }}
-      CHIOCCA_LOGS: ${{ runner.temp }}/chiocca-reproducao
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
