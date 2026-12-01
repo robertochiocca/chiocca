@@ -1,0 +1,66 @@
+/* Protótipo de UX (rascunho, fora do gh-pages; docs/ux-proposta.md). Pensado primeiro para celular: letra de 18px,
+   contraste de pelo menos 4,5:1, uma cor de destaque só para o selo de alerta, como no site atual. */
+:root {
+  --tinta: #13222e; --tinta-suave: #44515c; --papel: #f6f4ee; --cartao: #ffffff; --linha: #d9d4c7;
+  --azul: #1d4e74; --azul-claro: #e3ecf4; --ambar: #8a5a00; --ambar-claro: #fbefd2; --verde: #1f6b4f;
+  --raio: 14px; --largura: 68rem;
+}
+* { box-sizing: border-box; }
+html { font-size: 18px; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--tinta);
+  background: var(--papel); line-height: 1.55; }
+a { color: var(--azul); }
+.topo { display: flex; align-items: center; justify-content: space-between; padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--linha); background: var(--cartao); }
+.marca { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em;
+  color: var(--tinta); text-decoration: none; }
+.marca .ovo { width: 1.4rem; height: 1.7rem; border-radius: 50% 50% 46% 46% / 60% 60% 40% 40%; background: var(--azul);
+  display: inline-block; }
+.idioma { font-size: 0.85rem; color: var(--tinta-suave); }
+.aviso { background: var(--ambar-claro); color: #4d3500; font-size: 0.8rem; padding: 0.45rem 1rem; }
+main { max-width: var(--largura); margin: 0 auto; padding: 1rem; }
+h1 { font-size: 1.6rem; line-height: 1.2; margin: 0.6rem 0; letter-spacing: -0.01em; }
+h2 { font-size: 1.2rem; margin: 1.6rem 0 0.6rem; }
+.sub { color: var(--tinta-suave); margin: 0 0 1rem; }
+.busca { display: flex; gap: 0.5rem; margin: 1rem 0 1.2rem; }
+.busca input { flex: 1; min-width: 0; font: inherit; padding: 0.7rem 0.8rem; border: 2px solid var(--linha); border-radius: 10px; }
+.busca button, .botao { font: inherit; font-weight: 700; background: var(--azul); color: #fff; border: 0;
+  border-radius: 10px; padding: 0.7rem 1rem; text-decoration: none; display: inline-block; }
+.passos { display: grid; gap: 0.7rem; grid-template-columns: 1fr; margin: 0; padding: 0; list-style: none; }
+.passos li { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 0.9rem; }
+.passos b { display: block; }
+.cartao { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); padding: 1rem;
+  margin: 0.8rem 0; }
+.cartao.destaque { border: 2px solid var(--azul); }
+.selo { display: inline-block; font-weight: 800; font-size: 0.85rem; padding: 0.15rem 0.6rem; border-radius: 999px; }
+.selo.alerta { background: var(--ambar-claro); color: var(--ambar); border: 1px solid #d9b25a; }
+.selo.contexto { background: var(--azul-claro); color: var(--azul); }
+.frase { font-size: 1.15rem; font-weight: 650; margin: 0.5rem 0; }
+.duas { display: grid; gap: 0.6rem; grid-template-columns: 1fr; }
+.duas div { border-radius: 10px; padding: 0.7rem; }
+.sim { background: #eef6f1; } .nao { background: #f6efef; }
+details { background: var(--cartao); border: 1px solid var(--linha); border-radius: var(--raio); margin: 0.6rem 0;
+  padding: 0.2rem 1rem; }
+summary { cursor: pointer; font-weight: 700; padding: 0.7rem 0; }
+.termo { border-bottom: 2px dotted var(--azul); cursor: help; }
+.glossario { font-size: 0.85rem; color: var(--tinta-suave); background: var(--azul-claro); border-radius: 8px;
+  padding: 0.5rem 0.7rem; margin: 0.4rem 0; }
+.linha-do-tempo { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-bottom: 0.4rem; }
+.linha-do-tempo span { flex: 0 0 auto; background: var(--cartao); border: 1px solid var(--linha); border-radius: 999px;
+  padding: 0.3rem 0.8rem; font-size: 0.85rem; }
+.linha-do-tempo .atual { background: var(--azul); color: #fff; border-color: var(--azul); }
+.mapa { display: grid; gap: 0.5rem; }
+.mapa .barra { height: 1.6rem; border-radius: 6px; background: repeating-linear-gradient(45deg, #dfe6ec, #dfe6ec 8px,
+  #eef2f5 8px, #eef2f5 16px); display: flex; align-items: center; padding: 0 0.6rem; font-size: 0.8rem; color: var(--tinta-suave); }
+.rascunho { font-size: 0.8rem; color: #6b4b00; background: #fff6df; border: 1px dashed #d9b25a; border-radius: 8px;
+  padding: 0.4rem 0.7rem; }
+.grade { display: grid; gap: 0.8rem; grid-template-columns: 1fr; }
+footer { max-width: var(--largura); margin: 2rem auto 1rem; padding: 0 1rem; font-size: 0.8rem; color: var(--tinta-suave); }
+@media (min-width: 760px) {
+  html { font-size: 17px; }
+  .passos { grid-template-columns: repeat(3, 1fr); }
+  .duas { grid-template-columns: 1fr 1fr; }
+  .grade { grid-template-columns: repeat(2, 1fr); }
+  h1 { font-size: 2rem; }
+}
+@media (min-width: 1100px) { .grade.tres { grid-template-columns: repeat(3, 1fr); } }

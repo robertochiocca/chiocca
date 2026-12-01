@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chiocca · protótipo da página inicial</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header class="topo"><a class="marca" href="inicio.html"><span class="ovo" aria-hidden="true"></span>Chiocca</a>
+  <span class="idioma">PT · EN</span></header>
+<div class="aviso">Sinal estatístico, não acusação nem recomendação de investimento. <a href="#">Saiba mais</a></div>
+<main>
+  <p class="rascunho">Protótipo de rascunho (docs/ux-proposta.md, mudança 1): não está publicado.</p>
+  <h1>Veja como uma companhia aberta estava, numa data, pelos números que ela mesma publicou.</h1>
+  <form class="busca" role="search" onsubmit="return false"><label class="sr" for="q" hidden>Companhia</label>
+    <input id="q" placeholder="Nome, código CVM ou CNPJ"><button>Buscar</button></form>
+  <p class="sub">Demonstração: 32 companhias com caso público, em datas fixas.</p>
+
+  <h2>O que é um alerta, em 30 segundos</h2>
+  <ol class="passos">
+    <li><b>1. Números públicos</b>As demonstrações que a companhia entregou à CVM, só as que já existiam naquela data.</li>
+    <li><b>2. Regras escritas antes</b>Quatro sinais com limites fixados antes de olhar os resultados, iguais para todas.</li>
+    <li><b>3. Alerta = onde olhar</b>Um alerta diz que vale olhar com mais cuidado. Não é prova de irregularidade.</li>
+  </ol>
+
+  <div class="cartao destaque"><b>Ver um exemplo</b><br>Americanas, exercício 2021, como era em 31/12/2024.
+    <br><a class="botao" href="investigacao.html" style="margin-top:.6rem">Abrir o exemplo</a></div>
+
+  <div class="grade">
+    <div class="cartao"><b>O motor funciona?</b><br>Em casos reais, acertou 7 de 13; uma regra simples, só pelo
+      endividamento, acertou 6. <a href="pesquisadores.html#resultado">Ver o resultado explicado</a></div>
+    <div class="cartao"><b>Para pesquisadores</b><br>Método, pré-registros, resultados e como reproduzir.
+      <a href="pesquisadores.html">Ir para o método</a></div>
+  </div>
+</main>
+<footer>Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.</footer>
+</body></html>

@@ -13,6 +13,7 @@ import pytest
 from chiocca.cvm import Fontes
 from chiocca.v2 import armazem, comparativo, exemplos, investigacao, limites, modelos, pdf_investigacao
 from chiocca.v2 import leitura_secao as leitor_secao  # noqa: E402  (Fase F1: a seção só vem com o leitor ligado)
+from chiocca.v2.reproducao_manual import sem_campos_volateis
 from tests.test_base import mundo  # noqa: F401  (fixture)
 from tests.test_v2_armazem import mundo_c1  # noqa: F401  (fixture)
 
@@ -97,7 +98,8 @@ def test_pdf_do_exemplo_regenerado_do_json(nome: str) -> None:
 def test_exemplo_da_americanas_regenerado_igual_ao_guardado(data: str, lang: str) -> None:
     guardado = json.loads((exemplos.PASTA / f"{exemplos.nome(lang, data)}.json").read_text(encoding="utf-8"))
     novo = exemplos.gerar(lang, gerado_em=guardado["gerado_em"], data=data)
-    assert novo == guardado
+    # sem os dois campos voláteis do download dos documentos do leitor (BR-03, decisão de Roberto de 30/11/2026)
+    assert sem_campos_volateis(novo) == sem_campos_volateis(guardado)
 
 
 def test_exemplos_existem_nas_duas_linguas() -> None:

@@ -1,0 +1,110 @@
+"""As barreiras do laboratório dos EUA (seção 2 da proposta aprovada em 30/11/2026), conferidas no código: nada fora
+dele o importa; nada dele aparece no README, no site ou na API; só a reserva abre os dados americanos; nenhum módulo
+baixa nada; só a saída grava; o repositório privado nunca no GitHub Actions nem no CI; e o laboratório fica fora dos
+registros de SHA-256 dos estudos congelados."""
+
+from __future__ import annotations
+
+import ast
+import json
+import re
+from pathlib import Path
+
+from chiocca.base import RAIZ
+
+LAB = RAIZ / "chiocca" / "laboratorio"
+MODULOS = sorted(LAB.rglob("*.py"))
+REGISTROS = ["docs/estudo_2_codigo_congelado.json", "docs/motor_v2_codigo_congelado.json",
+             "docs/eua_codigo_congelado.json", "docs/leitor_congelado.json", "docs/leitor_congelado_f1_2.json",
+             "docs/estudo_2_gabarito_parte_1_congelado.json", "docs/eua_protecao_registro.json"]  # fmt: skip
+
+
+def _nomes(caminho: Path) -> tuple[set[str], set[str]]:
+    """Os módulos importados e os nomes e atributos usados num arquivo."""
+    arvore = ast.parse(caminho.read_text(encoding="utf-8"))
+    importados, usados = set(), set()
+    for no in ast.walk(arvore):
+        if isinstance(no, ast.Import):
+            importados |= {a.name for a in no.names}
+        elif isinstance(no, ast.ImportFrom):
+            importados |= {f"{no.module}.{a.name}" for a in no.names} | {no.module or ""}
+        elif isinstance(no, ast.Attribute):
+            usados.add(no.attr)
+        elif isinstance(no, ast.Name):
+            usados.add(no.id)
+    return importados, usados
+
+
+def _rel(p: Path) -> str:
+    return p.relative_to(RAIZ).as_posix()
+
+
+def test_o_pacote_existe_com_a_estrutura_comum() -> None:
+    nomes = {_rel(p) for p in MODULOS}
+    for m in ("__init__", "reserva", "procedencia", "saida", "registro", "eua/__init__", "eua/__main__"):
+        assert f"chiocca/laboratorio/{m}.py" in nomes
+
+
+def test_nada_fora_do_laboratorio_o_importa() -> None:
+    padrao = re.compile(r"chiocca\.laboratorio|from chiocca import laboratorio")
+    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents]
+    fora += list((RAIZ / "scripts").rglob("*.py"))
+    for pasta in ("app", "lib", "components", "tests"):
+        fora += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".mjs", ".js")]
+    assert [_rel(p) for p in fora if padrao.search(p.read_text(encoding="utf-8"))] == []
+
+
+def test_fora_do_readme_do_site_e_da_api() -> None:
+    lugares = [RAIZ / x for x in ("README.md", "README.en.md", "chiocca/v2/api.py", "chiocca/v2/textos_readme.py")]
+    for pasta in ("app", "lib", "components"):
+        lugares += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".css", ".json")]
+    padrao = re.compile(r"laborat|us-lab|\blab\b", re.IGNORECASE)
+    assert [_rel(p) for p in lugares if padrao.search(p.read_text(encoding="utf-8"))] == []
+
+
+def test_so_a_reserva_abre_os_dados_americanos() -> None:
+    leituras = {"read_csv", "read_parquet", "read_table", "read_json", "le_trimestre", "entregas", "datas_dos_8k",
+                "submissoes", "ZipFile"}  # fmt: skip
+    for p in MODULOS:
+        if p.name == "reserva.py":
+            continue
+        importados, usados = _nomes(p)
+        assert "zipfile" not in importados and not usados & leituras, _rel(p)
+
+
+def test_nenhum_modulo_baixa_nada() -> None:
+    rede = ("urllib.request", "requests", "http", "httpx", "socket", "ftplib")  # urllib.parse só separa um endereço
+    for p in MODULOS:
+        importados, usados = _nomes(p)
+        assert not [m for m in importados if m == "urllib" or m.startswith(rede)], _rel(p)
+        assert not usados & {"baixar", "baixar_de_novo", "Cliente", "urlopen", "agente", "grava_manifesto"}, _rel(p)
+
+
+def test_so_a_saida_grava() -> None:
+    escrita = {"write_text", "write_bytes", "to_csv", "to_json", "to_parquet", "dump", "mkdir", "unlink", "rmtree",
+               "rename", "touch", "copy", "copyfile", "copytree", "move"}  # fmt: skip
+    for p in MODULOS:
+        arvore = ast.parse(p.read_text(encoding="utf-8"))
+        for no in ast.walk(arvore):
+            if isinstance(no, ast.Call) and getattr(no.func, "attr", getattr(no.func, "id", "")) == "open":
+                textos = [a.value for a in [*no.args, *(k.value for k in no.keywords if k.arg == "mode")]
+                          if isinstance(a, ast.Constant) and isinstance(a.value, str)]  # fmt: skip
+                modos = [m for m in textos if re.fullmatch(r"[rwxabt+]{1,3}", m)]  # o nome do arquivo não é modo
+                assert all(set(m) <= {"r", "b", "t"} for m in modos), _rel(p)
+        if p.name != "saida.py":
+            assert not _nomes(p)[1] & escrita, _rel(p)
+
+
+def test_repositorio_privado_nunca_no_actions_nem_no_ci() -> None:
+    workflows = [p for p in (RAIZ / ".github").rglob("*") if p.is_file()]
+    padrao = re.compile(r"chiocca-dados-privados|laboratorio|data/privado", re.IGNORECASE)
+    assert workflows and [_rel(p) for p in workflows if padrao.search(p.read_text(encoding="utf-8"))] == []
+    texto = (LAB / "procedencia.py").read_text(encoding="utf-8")
+    assert 'VARIAVEIS_DE_CI = ("CI", "GITHUB_ACTIONS")' in texto
+
+
+def test_fora_dos_registros_dos_estudos_congelados() -> None:
+    for r in REGISTROS:
+        texto = (RAIZ / r).read_text(encoding="utf-8")
+        json.loads(texto)
+        assert "laboratorio" not in texto, r

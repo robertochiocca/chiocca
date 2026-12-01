@@ -3,7 +3,8 @@
 // "Como o motor foi testado", a página de explicação (Fase E2): o que o estudo 1 testou, a tabela das quatro regras
 // de alerta e seus cortes, os resultados (acertos, alarmes por acerto, teste contra o acaso e antecedência), os
 // limites e os links para o pré-registro e a ficha do motor. Os números vêm da API, que os lê do mesmo JSON do
-// resumo (docs/resultados_numeros.json), os mesmos da ficha do motor; nada é escrito à mão.
+// resumo (docs/resultados_numeros.json), os mesmos da ficha do motor; nada é escrito à mão. A primeira linha diz o que a
+// página traz, em linguagem simples; a fonte dos números fica no fim, nos documentos (mudança 4 da proposta de UX).
 import { useEffect, useState } from "react";
 import TextoComLinks from "@/components/TextoComLinks";
 import { api, FalhaApi } from "@/lib/api";
@@ -165,6 +166,9 @@ export default function PaginaComoTestado() {
             <a href={`${REPOSITORIO}${doc.analises}`}>{doc.analises}</a>
           </li>
         </ul>
+        <p className="discreto">
+          <TextoComLinks texto={t.testado_fonte} />
+        </p>
         <p className="discreto">
           {c.motor.v1} · {c.motor.v2}
         </p>

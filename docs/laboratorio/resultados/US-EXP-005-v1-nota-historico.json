@@ -1,0 +1,32 @@
+{
+ "id": "US-EXP-005",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "nota": "contagem posterior ao relatório curto, fora do JSON do resultado",
+ "data": "2026-11-30",
+ "comando": "python -m chiocca.laboratorio.eua.us_exp_005 --nota-historico",
+ "fonte": {
+  "arquivo": "resultados/laboratorio/US-EXP-005-v1_empresa_anos.csv",
+  "sha256": "0d6d77a407eaebb0ed1f1e540e29c936c055a43f663d8a4c4e05cb05eb5a0ab1"
+ },
+ "historico_402_na_medida": {
+  "por": [
+   "de",
+   "ate"
+  ],
+  "celulas": [
+   {
+    "de": 2018,
+    "ate": 2024,
+    "companhias": 1173,
+    "empresa_anos": 4512,
+    "empresa_anos_no_periodo": 16894
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ }
+}

@@ -1,0 +1,395 @@
+# US laboratory: approved proposal (gate 3)
+
+> Redirected by Roberto on 2026-11-30 to empirical validation (section 9), with the new queue order (section 7) and the confirmation plan (section 10). Approved by Roberto on 2026-11-30, with four additions: the data reserve for a future confirmatory test, small groups, one experiment at a time, and the private repository only in this environment. They go into sections 1, 2, 4 and 7, and the decisions are in section 8. Gate 4 implements only the common structure; no experiment runs before its card is approved. Every experiment here is exploratory and carries the label "exploratory, not registered". None of them changes the registered result of the US study or the three reservations documented next to it (EUA-01, EUA-02 and EUA-06e).
+
+## 1. What the laboratory is, and what it is not
+
+- **Same data as the confirmatory test.** The experiments use the data of the single run of 2026-11-29, so they confirm nothing.
+- **Data reserved for a future confirmatory test (addition a).** The laboratory reads only:
+  - fiscal years 2011 to 2024 (the fiscal year is the year of the reference date, as in the study); 2009 and 2010 only for the AAERs, as in section 8 of the US pre-registration;
+  - the 8-Ks filed up to 2026-04-30, the registered horizon;
+  - the 10-Qs and 10-Q/As for fiscal years 2011 to 2024, only for R5 of US-EXP-006 (extension approved by Roberto on 2026-11-30).
+
+  No 10-K, 10-K/A, 10-Q or 10-Q/A for fiscal year 2025 onward and no 8-K filed after 2026-04-30 is read, not even from the `submissions.zip` of 2026-11-29: the filter comes before the reading (section 4). No new quarter of the Financial Statement Data Sets is downloaded. A test checks all of this. Any hypothesis that comes out of the laboratory only becomes a test in a new pre-registration, with these reserved data.
+- **The label is a statement, not a confirmed problem.** The outcome is the 8-K with item 4.02: its absence does not prove the absence of a problem, and an alert rate is not a false positive rate without an adequate label. Nothing is called fraud.
+- **The US does not automatically carry over to Brazil.** Nothing in the laboratory changes the Brazilian studies, the frozen engines or the product. Nothing new uses Brazilian fiscal years from 2024 onward; Brazilian diagnostics with 2010 to 2023 are outside this document.
+- **Outside the product.** The US front stays out of the README, the site and the API; nothing in the laboratory is connected to them, and a test checks this.
+
+## 2. Architecture and limits
+
+- **Where the code lives:** a new package, `chiocca/laboratorio/`, outside every SHA-256 registry. It has:
+  - `registro.py`: the experiment cards and their checks;
+  - `reserva.py`: the only reading path for the US data, with the reserve filter (section 4);
+  - `procedencia.py`: where each input comes from and the checked SHA-256;
+  - `saida.py`: writing aggregates only, with the small-groups rule;
+  - one module per experiment in `chiocca/laboratorio/eua/`, only after its card is approved.
+- **Reuse without touching:** the frozen functions come in only by import, with no copy or change: data reading (`chiocca/eua/estudo.py` and `chiocca/eua/itens.py`), the account map (`chiocca/eua/mapa.py`), the v1 signals (`chiocca/sinais/`), the v2 Benford and score (`chiocca/v2/motor_v2/`) and the study 2 measures (`chiocca/v2/estudo2/secundaria.py`: rates, RD, bootstrap by company, lower bound and ranking). When an experiment needs a variation that the frozen function does not offer (for example, the score without one signal), it is written in the laboratory, with a test that reproduces the frozen function when the variation is switched off.
+- **No new dependency:** only what is already in `requirements-lock.txt` (pandas and numpy).
+- **Barriers, with tests:**
+  - no frozen, product or study code imports the laboratory, and nothing from the laboratory appears in the README, the site or the API;
+  - the laboratory does not write to any registered file, to `docs/eua_*`, to `docs/carimbos/` or to `resultados/eua/`, which it only reads;
+  - only `reserva.py` opens the US data files, and no laboratory module downloads anything from the SEC (addition a);
+  - the private repository is read only in this environment, never in GitHub Actions or CI, and no credential goes into a log (addition d, section 4);
+  - the freeze tests and the result protection tests (`tests/test_eua_protecao.py`) keep applying with no exception.
+- **Outputs:**
+  - intermediate tables stay in `resultados/laboratorio/`, outside Git;
+  - in Git, only aggregates, in `docs/laboratorio/`, one JSON per run and a document generated from it, with an equality test;
+  - no laboratory JSON has a per-company column or key (CIK, code, version), and a test checks this;
+  - no list or ranking of companies by alert, not even in a log.
+- **Small groups (addition b):** no published aggregate, in `docs/laboratorio/` or in the log, has fewer than 5 distinct companies (CIK) in a cell: sector, quintile or the cross of the two.
+  - A sector cell with fewer than 5 companies goes into "other"; if "other" also has fewer than 5, it is suppressed.
+  - A quintile cell, or a sector-by-quintile cell, with fewer than 5 companies is suppressed.
+  - Each output says how many cells went into "other" and how many were suppressed.
+  - `saida.py` only writes a table in which every cell carries its number of companies, and refuses to write if any published cell has fewer than 5. A test checks this.
+- **Running:** one command per experiment (`python -m chiocca.laboratorio.eua EUA-03 --rodar`). It refuses to run if:
+  - the experiment card is not committed or does not have Roberto's approval recorded;
+  - an earlier card does not yet have its result and short report (addition c);
+  - the code has local changes;
+  - an input does not have the SHA-256 in the card;
+  - the result already exists. A new version of the experiment requires a new card, with another version number.
+- **CI:** the laboratory tests run in CI with synthetic data only; real runs are manual, in this environment, which has the data.
+
+## 3. Experiment registry
+
+Each experiment has a card in `docs/laboratorio/experimentos/<ID>-v<version>.json`, with the generated document next to it, committed before running. The fields:
+
+| Field | What it holds |
+| --- | --- |
+| ID and version | for example, `EUA-03`, version 1 |
+| Objective and hypothesis | the question and what is expected, written beforehand |
+| Classification | exploratory, development, validation or confirmatory; everything in this queue is exploratory, with the label "exploratory, not registered" |
+| Uses the outcome | yes or no; without the outcome, none of its columns is read |
+| Code and data versions | the commit of the card and of the code; the SHA-256 of each input (section 4) |
+| Universe, period, cutoff and criteria | who is in, the fiscal years (inside the reserve), the public version at the cutoff of the single run, the exclusions; whether it uses 2009 and 2010 for the AAERs |
+| Baselines | what it is compared against (the naive rule, v1, v2, a single signal) |
+| Metrics | the measures, with the interval and the reading rule |
+| Parameters and seeds | quintiles, budgets, number of resamples, seed |
+| Environment | Python, the lock and the machine |
+| Decisions written before running | those in section 6 for the experiment |
+| What the result cannot say | the limits in section 1 and its own |
+| Approval | the date and the message from Roberto that approved the card, recorded in a commit of its own, after the approval |
+| Results and limitations | filled in only by the run, in a separate JSON (`docs/laboratorio/resultados/<ID>-v<version>.json`), with the commit, Python, the SHA-256 of the lock and of the inputs, the seed and the start and end times, and a short report next to it |
+
+## 4. Data versioning and provenance
+
+| Input | Where it is | Provenance and check |
+| --- | --- | --- |
+| Company-year table of the single run (78 columns, with per-company alerts and the outcome) | `resultados/eua/empresa_anos.csv.gz`, outside Git; durable copy in the private repository `chiocca-dados-privados` (commit `360bb0a`) | SHA-256 registered in `docs/eua_depois_do_resultado.json`; it never goes into a document, a log, a public repository or a public release |
+| `submissions.zip` from the day of the run (8-K) | `data/eua/edgar/`; durable copy in the private repository, in Git LFS | SHA-256 in the manifest (`data/eua_manifesto.csv`) and in the result run; only for an experiment that needs the 8-K dates beyond the outcome column |
+| Financial Statement Data Sets (68 quarters, from 2009q1 to 2025q4) | `data/eua/fsds/`, outside Git | public SEC data; SHA-256 in the manifest; those of the day of the run were identical to those of Phase 0. The laboratory downloads none: if one of the 68 is missing, it refuses |
+| AAER tables (era-py) | `data/eua/era_py/`, outside Git | SHA-256 in the manifest |
+| DFF series | `data/eua_dff.csv`, in Git | SHA-256 in the manifest and in the study registry |
+
+**The reserve, at reading time (addition a).** Every US input goes through `reserva.py`, which filters before reading:
+1. **Financial Statement Data Sets:** only the 68 quarters in the manifest. The reading is the frozen one (`estudo.le_trimestre`), with the fiscal years of the window: the `sub.txt` index is filtered by the year of the reference date before `num.txt` and `pre.txt` are opened, and only the numbers of the filings in the window are read. The 10-Ks and 10-K/As for fiscal year 2025 onward drop out in the index; none of their numbers is read. The 10-Qs (`reserva.le_tags_10q`) go through the same index before `num.txt` is opened: only those for fiscal years 2011 to 2024 stay, with `fy` up to 2024, the date up to 2024-12-31 and the fiscal year end within 10 days of the reference date of a company-year of the table for the same company, which leaves out the 52- or 53-week fiscal years ending in January 2025.
+2. **`submissions.zip`:** the reading is the frozen one (`itens.entregas`), which drops each filing after 2026-04-30 while going through the file, before returning it.
+3. **Table of the single run:** the rows for 2009 and 2010 drop out at reading time, except when the card declares their use for the AAERs; in that case, the result for those years can only be the AAER count.
+4. **Check after reading:** no fiscal year outside 2011 to 2024 (or 2009 to 2024, with the AAERs) and no 8-K date after 2026-04-30 in what the reading returns; if one appears, it refuses.
+
+**How the laboratory reads data from the private repository without exposing the per-company table (addition d):**
+1. `procedencia.py` looks for the local file and checks the registered SHA-256.
+2. If it is missing, it reads from the private repository, in a folder outside Git (`data/privado/`, added to `.gitignore`): it fetches only the requested file (`git lfs pull --include`) and checks the SHA-256. If it does not match, it refuses.
+3. **Only in this environment.** With the `CI` or `GITHUB_ACTIONS` variable set, `procedencia.py` refuses to read the private repository and the per-company table; no workflow mentions the private repository; CI tests use synthetic data only.
+4. **No credential in a log.** The repository address is fixed and has no credential (access comes from the environment itself), and an address with a credential is refused; git output is not printed, and error messages go through a filter that erases any credential.
+5. The table is read in memory. No copy of it goes into `docs/`, a log or a versioned JSON, and the document only names the private repository, with no link to a file.
+6. Each result records, per input, the path, the SHA-256 and the origin (local or private repository).
+
+## 5. Reproducing the runs
+
+- **Determinism:** each card fixes the seed, the row order and the number of resamples. The bootstrap uses the frozen study 2 function, by company.
+- **Environment:** Python 3.13 and the repository lock. The result keeps the SHA-256 of the lock and of each input, enough to run again and compare byte by byte.
+- **Check:** a test runs the code of each experiment on a synthetic base, with the expected result written by hand. A second real run only serves to check reproduction and does not replace the first.
+
+## 6. Queue of candidate experiments
+
+All with the label "exploratory, not registered". Default universe, unless the card chooses otherwise: the non-financial companies evaluated by v1 from 2011 to 2024, in the public version used by the single run (those only v2 evaluates stay apart, as in the registered result). In all of them, sectors and quintiles follow the small-groups rule (section 2). From the US-EXP-006 evaluation and the US-EXP-007 card on, the RD is also reported within the deciles of Altman's Z'', as description written beforehand (section 8); the "adds" criterion is still leverage.
+
+### US-EXP-005 · Beyond leverage
+
+- **Objective:** find out whether any signal carries information about restatement beyond leverage (section 9).
+- **Part A:** the RD of each rule (v1, v2) and of each single signal (M-score, TATA, DSRI, DPO jump, implicit interest, Benford) within the leverage deciles of each fiscal year, combined across deciles, with bootstrap by company, next to the unstratified RD.
+- **Part B, with a time split:** every choice (signals, combination, tie-break) only with fiscal years 2011 to 2016, with 2017 as a gap (Roberto's adjustment of 2026-11-30: a label only enters a choice if its window closed before the first cutoff of the measurement period), and the direction fixed by the mechanism. Then a single measure in 2018 to 2024, against the ranking by leverage alone, at budgets of 1%, 5% and 10%, with the paired difference and bootstrap by company.
+- **Baselines:** leverage; the history of 8-Ks with item 4.02 already known at the cutoff date (only 8-Ks before the cutoff of each company-year); a random draw with the same budget.
+- **Models:** rules only and, at most, a logistic regression with the leverage deciles and the signals that already exist, with errors clustered by company; no new variable and no machine learning.
+- **In the card, before running:** the criteria for "adds" and "does not add", written out in full.
+- **Limit:** 2018 to 2024 already entered the registered result as an aggregate; the split reduces the bias but does not remove it.
+
+### US-EXP-006 · Money trail
+
+- **Objective:** measure cash and earnings whose origin the public data themselves do not explain, through the six components of [`docs/rastro-do-dinheiro.md`](../rastro-do-dinheiro.md), after the visible legitimate explainers are deducted.
+- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). The card was approved with adjustments on 2026-11-30 (section 8); the reserve comes to cover 10-Qs, for R5, in the implementation commit, with the fiscal-year filter and a test that no 10-Q for fiscal year 2025 onward is read. The coverage was accepted on 2026-12-01; the evaluation card (US-EXP-006, version 2) awaits Roberto's approval.
+
+### US-EXP-008 · M-score with extended coverage
+
+- **Reason:** EUA-03 showed that the M-score exists for only 16.7% of the US non-financial companies; of those without SG&A, 42.2% carry the same concept as the sum of general and administrative and selling expenses; of those without long-term debt, 9,625 also have no interest.
+- **Variants, all written before any count with the outcome:**
+  - a) the eight-variable M-score with the accounts completed only by the same concept (EUA-03 group 1: SG&A as the sum; long-term debt as total debt minus the current portion);
+  - b) variant (a) plus long-term debt equal to zero when the company has no debt tag and no interest tag in t and in t−1, an assumption declared as such;
+  - c) Beneish's own five-variable version (1999), only with the article's coefficients and cutoff, checked in the text with the page. The article is not in the environment (checked on 2026-11-30): without it, the variant does not run, the card says so, and Roberto provides the PDF.
+- **Order:** first the coverage of each variant, without the outcome; then the evaluation by the US-EXP-005 method (the same time split, within the leverage deciles, against leverage and the 4.02 history).
+- **Limit:** the frozen map does not change; the variants are candidates for the confirmatory test. The card comes after the US-EXP-005 result.
+
+### US-EXP-007 · Bao-style baseline
+
+- **Objective:** the upper benchmark, how much an algorithm without theory gets from the same numbers; the naive rule is the lower benchmark.
+- **Input:** the same company-years, with about 28 raw numbers from the statements in the public version at the cutoff (cash, receivables, inventories, assets, current liabilities, debt, revenue, cost, earnings and others), with no hand-built ratios, as in Bao et al. (2020).
+- **Model:** an ensemble of trees for rare events, like Bao's RUSBoost, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024.
+- **Walker's lesson (Econ Journal Watch, 2021):** each episode counts once, and a company that had already restated does not inflate the result; the 4.02 history is a baseline.
+- **Comparison:** in the same table and at the same budgets, with leverage, the 4.02 history, v1, v2, the US-EXP-008 variants and the money-trail components; metrics: precision at the top, lift and NDCG@k.
+- **Limits:** it never enters the product (it is a black box), does not touch the engines and is not comparable with the numbers in Bao's article (another outcome, another period, another source).
+- **Dependency:** the card proposes the library (for example, scikit-learn), the version and the reason, restricted to the laboratory; no dependency comes in before Roberto approves the card.
+
+### US-EXP-001 · Structural confounding
+
+- **Objective:** see how the alerts of v1, v2, the naive rule and each signal are distributed across structural variables: sales growth, ROA, operating cash flow ÷ assets, gross margin, leverage, size, sector, PP&E intensity and volatility.
+- **Hypothesis:** alerts concentrate in the extreme quintiles of growth and leverage (Collins and Young, in the [literature map](audit/literature-engineering-map.md)).
+- **Parts:**
+  - A, without the outcome: the alert rate by quintile;
+  - B, with the outcome, only if Roberto approves part A: the RD within each quintile, with bootstrap by company.
+- **Decisions to write before running:**
+  - the definition of each variable, from the accounts of the frozen map in the version used;
+  - PP&E intensity as PP&E ÷ assets: a declared deviation from Young's definition, which uses market value;
+  - the volatility window (for example, the standard deviation of ROA over up to three previous fiscal years), which does not go back before 2011, because of the reserve;
+  - quintiles within the fiscal year (`qcut` on `rank(method="first")`), and what to do with a missing variable (outside the quintile, counted);
+  - the sector: 2-digit SIC, with the small-groups rule;
+  - whether part B runs, and with which seed and how many resamples.
+- **Limits:** the same variables are also associated with restatements, and confounding and mechanism cannot be separated with these data; many comparisons, without correction, described as such.
+- **False-positive questions (2026-11-30):** does the alert concentrate in the most leveraged companies? Does it penalize high growth, PP&E intensity or size? Aggregates only, with a minimum of 5 companies per cell.
+
+### US-EXP-002 · Stability and alert rate
+
+- **Objective:** measure the alert rate by fiscal year, by number of computable signals and by sector; the persistence of the alert from one fiscal year to the next in the same company; and the overlap between v1, v2 and the naive rule. Without the outcome.
+- **Hypothesis:** the US v1 is stable because it depends mostly on DPO and implicit interest (EUA-03); v2 varies less with coverage, because the decile comes from the construction.
+- **Decisions to write before running:**
+  - the pair of consecutive fiscal years: same CIK, both company-years evaluated;
+  - the overlap measure (for example, the fraction in common over the union);
+  - the sector granularity, with the small-groups rule;
+  - how to treat ties in the v2 quantile.
+- **Limits:** stability is not validity; no reading of accuracy.
+- **False-positive question (2026-11-30):** how much the alert persists from one year to the next in the same company. Aggregates only, with a minimum of 5 companies per cell.
+
+### US-EXP-003 · Fixed investigation budget
+
+- **Objective:** with a budget to investigate 1%, 5% or 10% of company-years, how many with an 8-K 4.02 each ranking would find. Baselines and candidates:
+  - leverage, continuous;
+  - the M-score, continuous;
+  - the M-score indices on their own;
+  - v1, in the order of the study 2 ranking;
+  - v2, by its score;
+  - single signals: DPO jump, implicit interest and standardized Benford deviation.
+- **Hypothesis:** no ranking separates much better than leverage, as the registered result suggests for v1 and the naive rule (difference of +0.07 pp).
+- **Metrics:** precision and lift at the top and NDCG@k, with the frozen study 2 functions, with bootstrap by company and paired differences against leverage.
+- **Decisions to write before running:**
+  - k = ⌈p × n⌉, as in study 2 amendment 2;
+  - the whole period as the main measure and each fiscal year only as description;
+  - the direction of each index (which value is "more unusual");
+  - the tie-break (CIK and fiscal year) and the position of company-years without a value (at the end);
+  - the seed and the number of resamples.
+- **Limits:** the label is the non-reliance statement; many rankings on the same data, so description only.
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2016, 2017 as a gap and a single measure in 2018 to 2024.
+
+### US-EXP-004 · Diagnosis and ablation by signal
+
+- **Objective:** know how much each signal weighs in the alert and in separation. Three parts:
+  1. the composition of the v2 alert by the signal that defines the score, next to that of v1 (EUA-03);
+  2. ablation: v1 without each of its three signals and v2 without each of its four, with percentiles and quantile redone, measuring the alert rate, the RD and precision at the top;
+  3. v2 with and without Benford.
+- **Hypothesis:** the separation of the US v1 comes mostly from DPO and implicit interest; Benford changes v2 little.
+- **Decisions to write before running:**
+  - how the score without one signal is redone (the largest percentile among those left, with the frozen percentile function) and the test that reproduces the frozen v2 with all signals;
+  - whether the 90% quantile is redone in each ablation;
+  - the metrics, the seed and the number of resamples.
+- **Limits:** ablation on the same data; it does not say which signal "works".
+- **Time split (2026-11-30):** as in US-EXP-005, every choice only with fiscal years 2011 to 2016, 2017 as a gap and a single measure in 2018 to 2024.
+
+### EUA-02 · Sensitivity to interest paid
+
+- **Objective:** measure the effect of moving interest paid to financing, v1 rule 4.1, on US operating cash flow, TATA, the M-score, the v1 and v2 alerts and the RDs. It is never called a correction.
+- **Hypothesis:** with the adjustment, operating cash flow rises, TATA and the M-score fall and the M-score alerts less; the direction of the effect on the RD is unknown.
+- **Decisions to write before running:**
+  - the tags (those of the Phase 0 proposal, `InterestPaidNet` and then `InterestPaid`), the annual value at the reference date and the sign;
+  - what to do when the tags are missing: cash flow as reported, with a flag, or not computable;
+  - the coverage count, without the outcome, before any measure;
+  - the measures (the v1 and v2 RDs and the paired differences), side by side with the registered ones, with the study seed.
+- **Limits:** under US GAAP interest paid stays in operating activities by standard; missing tags; the same data.
+
+### EUA-06e · Sensitivity to noncontrolling interests in the naive rule
+
+- **Objective:** redo the naive rule with equity including noncontrolling interests in the company-years of the liabilities fallback (6,961, of which 39 with noncontrolling interest inside equity).
+- **Hypothesis:** the effect is small, because it touches at most 39 company-years; its size is unknown.
+- **Decisions to write before running:**
+  - the tags that count as equity noncontrolling interest: the proposal is the same classification written before the split, `MinorityInterest` and the four `MinorityInterestIn…`, with the "redeemable" ones out, as temporary equity;
+  - whether there is a variant with the "redeemable" ones in;
+  - the value at the reference date, of the company itself, in dollars, us-gaap;
+  - the decile redone in each fiscal year;
+  - the measures: the RD of the naive rule, the paired differences v1 − naive rule and v2 − naive rule, and the naive rule count in the AAERs, side by side with the registered ones.
+- **Limits:** it decides after the result which tags count, so it stays exploratory; the same data.
+
+### EUA-03 · Missing account or another tag in the M-score
+
+- **Objective:** in the company-years without long-term debt (LVGI) or without SG&A (SGAI), find out how many carry another us-gaap tag for the same concept, and how M-score coverage varies by size quintile and by sector. Without the outcome.
+- **Hypothesis:** part of the "missing" accounts are in other tags; another part belongs to companies that do not have the account (no debt, or no separate SG&A).
+- **Decisions to write before running:**
+  - the list of candidate tags for each account, written before any count, as in the extensions of section 3.1.1 of the US pre-registration, with the "same concept" criterion;
+  - the value and the date (at the reference date, annual when it is a flow);
+  - the quintiles and the sector granularity, with the small-groups rule.
+- **Limits:** the presence of a tag does not prove the same concept; the frozen map does not change.
+
+## 7. Order and gates
+
+1. **Gate 4 (isolated implementation of what Roberto approved):** only the common structure: the registry, the reserve, provenance, aggregates-only output, the barriers and the reserve test, with tests and CI reported job by job. Done on 2026-11-30; no experiment runs without an approved card.
+2. **One experiment at a time (addition c):** the card, Roberto's approval, the run, a short report and only then the next card. The registry refuses a new card while the previous one does not have its result and report, and the command refuses to run a card without the recorded approval.
+3. **Order of the experiments (queue updated by Roberto on 2026-11-30, after EUA-03):**
+   1. US-EXP-005 · beyond leverage (card approved with three adjustments);
+   2. US-EXP-008 · M-score with extended coverage (card after the US-EXP-005 result);
+   3. US-EXP-006 · money trail: coverage and then the evaluation, by the same method;
+   4. US-EXP-007 · Bao-style baseline;
+   5. US-EXP-003 and US-EXP-004, with the same time split;
+   6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
+   7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
+
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30 and ran on 2026-12-01, with the result and the short report; the money-trail evaluation card (US-EXP-006, version 2), with the outcome, awaits Roberto's approval.
+
+4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
+5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
+
+## 8. Roberto's decisions (2026-11-30)
+
+- **Approved as proposed:** the architecture (`chiocca/laboratorio/`, `docs/laboratorio/` and `resultados/laboratorio/`), the barriers with tests, the order in section 7, the label "exploratory, not registered" and nothing from the laboratory in the README, the site or the API.
+- **The four additions:**
+  - a) the data reserve for a future confirmatory test (sections 1 and 4);
+  - b) small groups: no published cell with fewer than 5 companies (section 2);
+  - c) one experiment at a time (section 7);
+  - d) the private repository only in this environment, never in GitHub Actions or CI, and no credential in a log (section 4).
+- **Reading of the small-groups rule, for Roberto to confirm or change:** the cell is the group of companies defined by the sector, the quintile or the cross of the two, and what counts is the number of distinct companies (CIK) in the group. A count of company-years inside a cell with 5 or more companies can be small (for example, a few company-years without an account in a large sector).
+- **Decisions of 2026-11-30, in the same review as EUA-03:** the EUA-03 card approved as is, with the reading of the small-groups rule confirmed; the laboratory redirected to empirical validation (section 9), with the new queue order (section 7); the US-EXP-005 card and, after it, the US-EXP-006 card (coverage) for Roberto's approval; the confirmation plan (section 10), as a plan only.
+- **Decisions of 2026-11-30, after EUA-03:** the EUA-03 result accepted, with the worst-group-of-the-two-dates reading approved (the conservative one); in the US, the M-score was barely tested, because 83.3% of the non-financial companies do not have it, which calls for US-EXP-008; the US-EXP-005 card approved with three adjustments (the time split in 2011 to 2016, 2017 and 2018 to 2024; the direction fixed by the mechanism; the top decile within the companies evaluated by v1) and v1 and v2 reported in 2018 to 2024 as description; the confirmation plan dates approved (section 10); the queue updated (section 7); the money-trail design approved.
+- **Decisions of 2026-11-30, after US-EXP-005:** the result accepted (by the criterion written beforehand, the chosen ranking does not add beyond leverage; the first part of the working hypothesis was not confirmed); the chosen ranking, the largest percentile among TATA, DSRI and the DPO jump, noted as candidate C1 for the confirmatory test, with Roberto's final decision by 2027-02-26; in the next cards, the 4.02 history tie-broken by leverage (from the most to the least indebted), with its RD within the leverage deciles as description; the US-EXP-008 card approved with adjustments (the Beneish variant replaced by the article's own neutral values, with no 5-variable model); the power calculation of the confirmatory test requested, as a plan only (section 10).
+- **Decisions of 2026-11-30, after US-EXP-008:**
+  - the result accepted, with this description: with the coverage completed, the M-score alert links to restatements within the leverage deciles in all four variants (lower bounds of +0.68 to +1.24 pp), which did not happen with the frozen M-score (-0.44 pp);
+  - variants (b) and (d) noted as possible candidates for the confirmatory test, with Roberto's decision on the candidates by 2027-02-26;
+  - the question of the confirmatory test changed (section 10, plan only): the principal question becomes the frozen v1 alert within the leverage deciles; the variant (d) alert may enter as a second principal question, with the Holm correction; C1 against leverage stays as a secondary question; the interim readings only describe;
+  - the US-EXP-006 card approved with adjustments: the hypothesis recorded as the laboratory's proposal, approved; R5 in this version, with the reserve extended to 10-Qs in the implementation commit; two cash tolerances (the strict one, the larger of US$1 thousand and 0.1% of assets; the wide one, 1% of assets), with the differences explained by restricted cash set apart and the three counts reported; the history of 2 of the 3 previous fiscal years and R6 from 2012;
+  - Altman's Z'' as a second control: from the US-EXP-006 evaluation and the US-EXP-007 card on, the RD also within the Z'' deciles, as description written beforehand, by the product's formula (Altman, Hartzell and Peck, 1995) with the frozen map accounts; the "adds" criterion is still leverage.
+- **Decisions of 2026-12-01, after US-EXP-006 (coverage) and the power calculation:**
+  - the US-EXP-006 coverage accepted; the money-trail evaluation card (US-EXP-006, version 2) requested without running, by the method of US-EXP-005 and US-EXP-008, with signals R2a, R2b, R3, R4 (strict), R5 and R6, R1 only as description and the direction of each fixed by mechanism; the US-EXP-007 card comes after the result of that evaluation;
+  - the provisional confirmation design (section 10): a single main question, the v1 alert within the leverage deciles, with no Holm; (d) and C1 as secondary questions, with the power of each; the simulation extended to 4 and 5 fiscal years, with the variation of the effect between fiscal years in each design; the rule for interim readings; Roberto's final choice by 2027-02-26.
+- **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
+
+## 9. Empirical validation: the starting point and the central question (2026-11-30)
+
+The starting point, from the data we already have:
+- in study 1, v1 hit 7 of the 13 cases, and the naive rule, 6;
+- in Brazil, 59.8% of the company-years in alert come from implicit interest;
+- in the US, the v1 RD is +1.55 pp, against +1.48 pp for the naive rule, and the US v1 is almost all DPO and implicit interest.
+
+**Working hypothesis:** v1 measures financial strain more than manipulation. **Central question of the laboratory:** does any signal carry information about restatement beyond leverage? The experiments in the queue (section 7) answer it in that order, one at a time.
+
+## 10. Confirmation plan (dates approved)
+
+A US confirmatory test on the reserved data: fiscal years 2025, with the public version at the cutoff and the 8-K item 4.02 outcome within 12 months, by the rules of the US study.
+
+- **When the last window closes, by the registered rules:** the fiscal year is the year of the reference date; the cutoff is the last day of the fourth month after the fiscal year end (`chiocca.corte.data_corte`); the window runs to the last day of the same month of the following year (`estudo.fim_da_janela`). Fiscal year 2025 ending on 2025-12-31 has its cutoff on 2026-04-30, and the last window closes on 2027-04-30 (a Friday).
+- **The earliest date to download the 8-Ks and compute:** 2027-05-01, when the SEC `submissions.zip` already carries the filings up to 2027-04-30. Proposal: compute on the first business day, 2027-05-03, downloading on that day the `submissions.zip` and the Financial Statement Data Sets quarters up to 2026q2, which carry the filings up to the last cutoff (2026-04-30).
+- **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory. Noted so far: C1 from US-EXP-005 and, as possible candidates, variants (b) and (d) from US-EXP-008 (Roberto's decisions of 2026-11-30; the final choice is his, by 2027-02-26).
+- **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
+- **Dates approved by Roberto (2026-11-30):** the laboratory candidates chosen by 2027-02-26 (a Friday); the pre-registration, the freeze and the timestamp by 2027-03-31 (a Wednesday); the computation on 2027-05-03, downloading the `submissions.zip` and the Financial Statement Data Sets up to 2026q2 only on that day. Until then, no new quarter is downloaded.
+- **Provisional design (Roberto's decision of 2026-12-01, plan only; it replaces the questions of 2026-11-30, which stay in section 8):**
+  - **a single main question, with no Holm correction:** "the frozen v1 alert links to restatements within the leverage deciles", by the within-decile RD with the calibrated error (the bootstrap by company that redoes the deciles at each resample). Reference: +1.45 pp, with a lower bound of +0.98 pp, in 2011 to 2024 (US-EXP-005);
+  - **two secondary questions, with the power of each written down:** the alert of US-EXP-008's M-score variant (d), by the same measure, and "C1 beats leverage", by C1's coefficient in the logistic regression with the leverage deciles. The pre-registration says that neither of the two, alone, is conclusive;
+  - **the rule for interim readings:** one per year, when each fiscal year's window closes (the 2025 one in 05/2027, the 2026 one in 05/2028, and so on up to the last fiscal year of the design); descriptive only, deciding nothing and changing neither the design, the number of fiscal years nor the questions. The pre-registration says so;
+  - **the final choice** (the number of fiscal years, from 1 to 5, and the secondary questions) is Roberto's, by 2027-02-26. The pre-registration, the freeze and the timestamp keep their 2027-03-31 deadline;
+  - the power of each question, from 1 to 5 fiscal years, with the date the last window closes and what a null result would say and would not say in each design, is in the second generated block below; the first one has the detail for C1. The computation date in the item above holds for the 1-fiscal-year design; with more fiscal years, the final computation comes after the last window closes.
+
+<!-- poder: inicio do bloco gerado -->
+### The secondary C1 against leverage: power by simulation, from 1 to 5 fiscal years (exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder --documentos` from [`PODER-v2.json`](../laboratorio/resultados/PODER-v2.json), at Roberto's request (2026-11-30; extended to 4 and 5 fiscal years on 2026-12-01, with C1 as a secondary question): a plan only, to choose the design before 2027-02-26. No new data: only the 2018 to 2024 measurement of US-EXP-005 (16,894 company-years, 3,924 companies, 309 positives).
+
+- **How it was simulated:** each replicate picks at random a block of consecutive fiscal years from 2018 to 2024 (from 1 to 5, depending on the design) and draws, with replacement, the companies in the block, each with all its company-years in it, which keeps the real persistence of companies from one year to the next; the true effect is thus the one observed in 2018 to 2024. There are 2,000 replicates per design (seed 20270430; the designs with 1 to 3 fiscal years repeat exactly those of version 1), each with the one-sided 5% test (95% lower bound above zero) and the error clustered by company by linearization, instead of the 10,000-resample bootstrap.
+- **C1, now secondary, and the effects observed in 2018 to 2024 (against leverage):** (i) the precision difference in the top 5%, +0.71 pp; (ii) the RD within the leverage deciles, with C1's top 5% as the alert, +2.64 pp; (iii) the coefficient of C1's percentile (÷ 100) in a logistic regression with the leverage decile dummies, +0.80 (clustered error 0.33), computed now, for this plan only. The first two are those of US-EXP-005.
+- **The linearization against the frozen bootstrap, on the whole measurement:** the lower bound of (i) is -0.75 pp (in the bootstrap, -0.71 pp), and that of (ii) is +1.19 pp (in the bootstrap, +1.24 pp).
+- **The first run (commit `ccb5d86`)** showed the deviation of the estimates across replicates well above the mean clustered error; this one adds the rejection rate without an effect, the calibration within a single fiscal year and the effect of each fiscal year.
+- **Calibration:** within a single fiscal year (300 replicates per fiscal year, company sampling only), the mean ratio between the deviation of the estimates and the clustered error is 1.03 in (i), 1.31 in (ii) and 1.03 in (iii); above 1, the error is too small when there is an effect, and the lower bound is optimistic. Without an effect (the outcome redrawn within each fiscal year and leverage decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 0.2% to 2.4% in (i), from 1.3% to 2.4% in (ii) and from 4.5% to 6.7% in (iii). Measures with a calibrated test (ratio up to 1.15 and rejection without an effect up to 7% in every design): the precision difference in the top 5% (i) and C1's coefficient in the logistic regression with the deciles (iii).
+- **From one fiscal year to the next, the effect varies a lot:** between 2018 and 2024, from -2.59 pp to +4.03 pp in (i), from -0.41 pp to +6.44 pp in (ii) and from -0.27 to +1.51 in (iii). The simulation includes this variation, because the 2025 test will see a single fiscal year.
+
+| Design | the last window closes on | company-years (mean) | positives (mean) | power (i) | power (ii) | power (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 2027-04-30 | 2,415 | 44 | 14% | 31% | 26% |
+| 2025 and 2026 | 2028-04-30 | 4,838 | 93 | 25% | 46% | 47% |
+| 2025 to 2027 | 2029-04-30 | 7,288 | 143 | 31% | 67% | 60% |
+| 2025 to 2028 | 2030-04-30 | 9,761 | 193 | 35% | 82% | 70% |
+| 2025 to 2029 | 2031-04-30 | 12,158 | 239 | 34% | 90% | 79% |
+
+| Design | rejection without an effect (i) | rejection without an effect (ii) | rejection without an effect (iii) |
+| --- | ---: | ---: | ---: |
+| 2025 | 2.4% | 1.5% | 4.5% |
+| 2025 and 2026 | 1.0% | 1.3% | 5.1% |
+| 2025 to 2027 | 0.8% | 1.7% | 5.5% |
+| 2025 to 2028 | 0.6% | 2.4% | 4.6% |
+| 2025 to 2029 | 0.2% | 1.7% | 6.7% |
+
+| Design | minimum effect with 80% power (i) | minimum effect with 80% power (ii) | minimum effect with 80% power (iii) |
+| --- | ---: | ---: | ---: |
+| effect observed in 2018 to 2024 | +0.71 pp | +2.64 pp | +0.80 |
+| 2025 | +7.60 pp | +8.77 pp | +2.98 |
+| 2025 and 2026 | +5.97 pp | +6.92 pp | +2.09 |
+| 2025 to 2027 | +4.61 pp | +5.44 pp | +1.51 |
+| 2025 to 2028 | +3.51 pp | +3.95 pp | +1.28 |
+| 2025 to 2029 | +2.76 pp | +3.13 pp | +1.09 |
+
+- **The variation of the effect between fiscal years, in each design (iii):** the coefficient in each block of consecutive fiscal years from 2018 to 2024, on the whole population of the block (no resampling), and the ratio between the deviation of the estimates across replicates and the mean clustered error.
+
+| Design | blocks | (iii) across the blocks | deviation across the blocks (iii) | deviation of the estimates ÷ clustered error (iii) |
+| --- | ---: | --- | ---: | ---: |
+| 2025 | 7 | -0.27 to +1.51 | 0.70 | 1.31 |
+| 2025 and 2026 | 6 | -0.17 to +1.38 | 0.56 | 1.33 |
+| 2025 to 2027 | 5 | +0.31 to +1.23 | 0.39 | 1.20 |
+| 2025 to 2028 | 4 | +0.50 to +1.25 | 0.32 | 1.19 |
+| 2025 to 2029 | 3 | +0.69 to +1.12 | 0.23 | 1.12 |
+
+- **C1 as a secondary question (Roberto's decision of 2026-12-01):** it enters by the coefficient in the logistic regression with the deciles (iii), one of the measures with a calibrated test; its power goes from 26% with 2025 to 79% with 2025 to 2029. The pre-registration says that, alone, it is not conclusive.
+- **What the 2025 test alone can still say:** with one fiscal year, the minimum effect detectable with 80% power is +7.60 pp in (i), +8.77 pp in (ii) and +2.98 in (iii); if the true effect is zero, the typical 95% upper bound is close to +5.03 pp, +5.80 pp and +1.97, and the test rules out effects of that size or larger.
+- **Dates:** the pre-registration, the freeze and the timestamp can stay by 2027-03-31 in any design, because they come before any reading of the reserved data; with more than one fiscal year, only the computation date (after the last window closes) and how long the laboratory reserve lasts (section 4) change.
+- **Limits:** the 2018 to 2024 effect may be inflated, because C1 was noted as a candidate after the measurement was seen (the choice was made in 2011 to 2016); the outcome rate and the number of companies from 2025 on may differ; the linearization approximates the bootstrap by company; and 2018 to 2024 already entered the registered result as an aggregate.
+<!-- poder: fim do bloco gerado -->
+
+<!-- poder-alerta: inicio do bloco gerado -->
+### Provisional confirmation design: the power of the main question and of the secondary ones, from 1 to 5 fiscal years (simulation; exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder_alerta --documentos` from [`PODER-ALERTA-v2.json`](../laboratorio/resultados/PODER-ALERTA-v2.json) and, for C1, from [`PODER-v2.json`](../laboratorio/resultados/PODER-v2.json), at Roberto's request (2026-12-01): a plan only; the final choice of the number of fiscal years and of the secondary questions is his, by 2027-02-26. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives), the M-score of US-EXP-008's variant (d) and, for C1, the 2018 to 2024 measurement of US-EXP-005.
+
+- **The questions (Roberto's provisional design, 2026-12-01):** a single main question, with no correction for several questions: the frozen v1 alert is associated with restatements within the leverage deciles, by the within-decile RD. Two secondary questions, with the power of each written down: the same measure for the alert of the M-score variant (d) (M > −1.78) and C1's coefficient in the logistic regression with the leverage deciles (measure (iii) of the previous block).
+- **How it was simulated:** blocks of consecutive fiscal years from 2011 to 2024 (from 1 to 5, depending on the design) and the companies in the block drawn with replacement, each with all its company-years in it; 2,000 replicates per design, with seed 20270430 (the designs with 1 to 3 fiscal years repeat exactly those of version 1, checked in the run). The error of each replicate is the deviation of a bootstrap by company, with 100 resamples, that redoes the deciles each time; the test is one-sided at 5%.
+- **The effects of 2011 to 2024:** the within-decile RD of the v1 alert is +1.45 pp (that of US-EXP-005), and that of (d), +2.09 pp (that of US-EXP-008). From one fiscal year to the next, it goes from -0.35 pp to +5.05 pp for v1 and from -1.02 pp to +7.62 pp for (d).
+- **Calibration of the error:** within a single fiscal year (200 replicates per fiscal year), the mean ratio between the deviation of the estimates and the bootstrap error is 1.02 for v1 and 1.07 for (d); close to 1, the error is calibrated. Without an effect (the outcome redrawn within each fiscal year and leverage decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 1.8% to 4.4% for v1 and from 1.0% to 3.3% for (d), depending on the design.
+
+| Design | the last window closes on | company-years (mean) | positives (mean) | power of the main question (v1) | power of the secondary (d) | power of the secondary C1 (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 2027-04-30 | 2,496 | 49 | 34% | 22% | 26% |
+| 2025 and 2026 | 2028-04-30 | 5,015 | 95 | 59% | 41% | 47% |
+| 2025 to 2027 | 2029-04-30 | 7,548 | 142 | 71% | 49% | 60% |
+| 2025 to 2028 | 2030-04-30 | 10,054 | 184 | 77% | 53% | 70% |
+| 2025 to 2029 | 2031-04-30 | 12,520 | 223 | 84% | 54% | 79% |
+
+- **The variation of the effect between fiscal years, in each design:** the within-decile RD in each block of consecutive fiscal years from 2011 to 2024, on the whole population of the block (no resampling), and the ratio between the deviation of the estimates across replicates and the mean bootstrap error. Above 1, the difference is the variation from one block of fiscal years to another, which the error of a test with given fiscal years does not measure and which the simulation puts into the power. For C1, the same table is in the previous block.
+
+| Design | blocks | v1: from block to block | v1: deviation across the blocks | v1: deviation of the estimates ÷ error | (d): from block to block | (d): deviation across the blocks | (d): deviation of the estimates ÷ error |
+| --- | ---: | --- | ---: | ---: | --- | ---: | ---: |
+| 2025 | 14 | -0.35 pp to +5.05 pp | 1.39 pp | 1.63 | -1.02 pp to +7.62 pp | 2.66 pp | 1.84 |
+| 2025 and 2026 | 13 | -0.17 pp to +3.07 pp | 0.95 pp | 1.61 | -0.51 pp to +5.71 pp | 2.13 pp | 1.98 |
+| 2025 to 2027 | 12 | +0.08 pp to +2.24 pp | 0.70 pp | 1.48 | -0.50 pp to +4.94 pp | 1.83 pp | 2.05 |
+| 2025 to 2028 | 11 | +0.28 pp to +2.40 pp | 0.61 pp | 1.48 | -0.46 pp to +3.95 pp | 1.53 pp | 2.03 |
+| 2025 to 2029 | 10 | +0.76 pp to +2.07 pp | 0.50 pp | 1.47 | -0.43 pp to +3.80 pp | 1.32 pp | 1.97 |
+
+- **What a null result for the main question would say and would not say, in each design** (null: the 95% lower bound of the v1 within-decile RD at or below zero; the minimum effect uses the deviation of the estimates, which includes the variation between fiscal years, and the upper bound uses the error of the test itself):
+  - **2025** (the last window closes on 2027-04-30): it would say that a mean effect of +4.43 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.79 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 66% of the time.
+  - **2025 and 2026** (the last window closes on 2028-04-30): it would say that a mean effect of +3.07 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.26 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 41% of the time.
+  - **2025 to 2027** (the last window closes on 2029-04-30): it would say that a mean effect of +2.25 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.00 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 29% of the time.
+  - **2025 to 2028** (the last window closes on 2030-04-30): it would say that a mean effect of +1.92 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +0.86 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 23% of the time.
+  - **2025 to 2029** (the last window closes on 2031-04-30): it would say that a mean effect of +1.70 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +0.76 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 16% of the time.
+  - **In no design** would a null say anything about manipulation, about other fiscal years or about Brazil, nor would it decide the secondary questions; and a positive result would not prove manipulation either, because the outcome is the declared restatement (8-K, item 4.02), and the alert is not an accusation.
+- **For Roberto's choice:** the smallest design with at least 80% power for the main question has fiscal years 2025 to 2029: 84%, with the computation after the last window closes, on 2031-04-30. The interim readings follow the rule written above.
+- **Dates:** the pre-registration, the freeze and the timestamp stay by 2027-03-31 in any design, because they come before any reading of the reserved data; the number of fiscal years only sets the computation date (the one in the table) and how long the laboratory reserve lasts (section 4).
+- **Limits:** the effect of each fiscal year from 2011 to 2024 may not hold from 2025 on; with 4 and 5 fiscal years, the blocks in 2011 to 2024 are few (11 and 10) and overlap, and those for C1, in 2018 to 2024, are even fewer (4 and 3); (d) was noted after the US-EXP-008 data were seen, and C1 after the 2018 to 2024 measurement was seen; and everything here is a plan, without reading any reserved data.
+<!-- poder-alerta: fim do bloco gerado -->

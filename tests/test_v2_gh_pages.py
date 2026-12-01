@@ -84,3 +84,18 @@ def test_demonstracao_publicada_tem_de_ser_identica(tmp_path: Path) -> None:
     with pytest.raises(SystemExit, match="não é a publicada"):
         gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40)
     assert (destino / "demo" / "investigacoes" / "pt.pdf").read_bytes() == b"%PDF-1.4 teste"  # nada foi trocado
+
+
+def test_segundo_reaproveitamento_guarda_o_commit_que_gerou_a_demonstracao(tmp_path: Path) -> None:
+    """Se a montagem anterior já reaproveitou a demonstração, o commit que a gerou é o que ela registrou, não o
+    commit do site anterior (correção de 30/11/2026)."""
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    anterior = {"origem": {"commit": "e" * 40}, "demonstracao_publicada": {"gerada_do_commit": "a" * 40}}
+    (destino / "manifesto.json").write_text(json.dumps(anterior), encoding="utf-8")
+    origem = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}
+    m = gh_pages.montar(site, destino, origem, "2026-11-30T00:00:00+00:00", VARREDURA, publicada="d" * 40)
+    assert m["demonstracao_publicada"]["gerada_do_commit"] == "a" * 40
+    assert m["demonstracao_publicada"]["gh_pages_commit"] == "d" * 40

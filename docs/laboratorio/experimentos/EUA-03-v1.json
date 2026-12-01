@@ -1,0 +1,196 @@
+{
+ "id": "EUA-03",
+ "versao": 1,
+ "sequencia": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "conta ausente ou outra tag no M-score",
+  "en": "missing account or another tag in the M-score"
+ },
+ "objetivo": {
+  "pt": "Nas não financeiras de 2011 a 2024 em que o M-score não é calculável porque falta a dívida de longo prazo (LVGI) ou a SG&A (SGAI), saber quantas trazem a conta em outra tag us-gaap, do mesmo conceito ou de conceito próximo, e quantas não trazem nenhuma; e como a cobertura do M-score varia por quintil de tamanho e por setor. Sem o desfecho.",
+  "en": "In the non-financial companies from 2011 to 2024 whose M-score is not computable because long-term debt (LVGI) or SG&A (SGAI) is missing, find out how many carry the account in another us-gaap tag, of the same or a nearby concept, and how many carry none; and how M-score coverage varies by size quintile and by sector. Without the outcome."
+ },
+ "hipotese": {
+  "pt": "Parte das contas ausentes está em outras tags (a dívida de longo prazo pela total menos a parcela corrente; a SG&A pela soma das despesas gerais e administrativas e das de vendas); outra parte é de companhias que não têm a conta (sem dívida, ou sem SG&A separada). A cobertura do M-score cresce com o tamanho.",
+  "en": "Part of the missing accounts are in other tags (long-term debt as the total minus the current portion; SG&A as the sum of general and administrative and selling expenses); another part belongs to companies that do not have the account (no debt, or no separate SG&A). M-score coverage grows with size."
+ },
+ "universo": {
+  "pt": "As empresa-anos da tabela do cálculo único com amostra igual a não financeira e exercício de 2011 a 2024 (50.255 no registro do EUA-03), na versão pública usada pelo cálculo único; as contas ausentes são as dos motivos congelados (conta_ausente:emprestimos_lp no LVGI, 25.427, e conta_ausente:despesas_vendas no SGAI, 26.653).",
+  "en": "The company-years in the table of the single run with sample equal to non-financial and fiscal year from 2011 to 2024 (50,255 in the EUA-03 record), in the public version used by the single run; the missing accounts are those of the frozen reasons (conta_ausente:emprestimos_lp in LVGI, 25,427, and conta_ausente:despesas_vendas in SGAI, 26,653)."
+ },
+ "usa_desfecho": false,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "Antes de qualquer contagem nova, a execução refaz da tabela as contagens registradas do EUA-03 (50.255 não financeiras, 8.406 com o M-score calculável, 25.427 sem a dívida de longo prazo e 26.653 sem a SG&A); se uma não bater, para e não conta mais nada.",
+   "en": "Before any new count, the run recomputes from the table the registered EUA-03 counts (50,255 non-financial, 8,406 with a computable M-score, 25,427 without long-term debt and 26,653 without SG&A); if one does not match, it stops and counts nothing else."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Para cada conta ausente, o número e a fração de empresa-anos em cada grupo da classificação (decisões abaixo), no período todo e por quintil de tamanho.",
+   "en": "For each missing account, the number and share of company-years in each group of the classification (decisions below), over the whole period and by size quintile."
+  },
+  {
+   "pt": "Quantas empresa-anos ausentes trazem cada tag candidata (contagem por tag, sem companhia), e quantas dessas trazem o valor zero.",
+   "en": "How many missing company-years carry each candidate tag (count by tag, no company), and how many of those carry the value zero."
+  },
+  {
+   "pt": "A cobertura do M-score (fração de empresa-anos com o M-score calculável) por quintil de tamanho e por setor, no período todo, e por exercício só como descrição.",
+   "en": "M-score coverage (share of company-years with a computable M-score) by size quintile and by sector, over the whole period, and by fiscal year only as description."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Quintis de tamanho: 5, dentro de cada exercício.",
+   "en": "Size quintiles: 5, within each fiscal year."
+  },
+  {
+   "pt": "Setor: SIC de 2 dígitos da versão usada.",
+   "en": "Sector: 2-digit SIC of the version used."
+  },
+  {
+   "pt": "Mínimo de 5 companhias distintas por célula publicada (regra dos grupos pequenos).",
+   "en": "Minimum of 5 distinct companies per published cell (small-groups rule)."
+  }
+ ],
+ "semente": null,
+ "reamostragens": null,
+ "entradas": {
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "Colunas da tabela",
+    "en": "Table columns"
+   },
+   "decisao": {
+    "pt": "Só cik, exercicio, amostra, sic, versao, periodo, data_anterior, mscore, LVGI_motivo e SGAI_motivo; a coluna do desfecho não é lida (a reserva recusa).",
+    "en": "Only cik, exercicio, amostra, sic, versao, periodo, data_anterior, mscore, LVGI_motivo and SGAI_motivo; the outcome column is not read (the reserve refuses it)."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura das tags candidatas",
+    "en": "Reading the candidate tags"
+   },
+   "decisao": {
+    "pt": "Uma função nova da reserva, escrita com teste só depois da aprovação desta ficha, lê dos 68 trimestres, só nas entregas da janela (o índice filtrado antes dos números, como a leitura congelada), as linhas de num.txt das tags candidatas, da própria companhia (sem co-registrante nem segmento), em dólar, na taxonomia us-gaap, como o mapa congelado (regra (i)); só na versão usada de cada empresa-ano.",
+    "en": "A new reserve function, written with a test only after this card is approved, reads from the 68 quarters, only in the filings of the window (the index filtered before the numbers, as in the frozen reading), the num.txt rows of the candidate tags, of the company itself (no co-registrant or segment), in dollars, in the us-gaap taxonomy, as in the frozen map (rule (i)); only in the version used for each company-year."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Valor e data",
+    "en": "Value and date"
+   },
+   "decisao": {
+    "pt": "Saldos (dívida) na data de referência e na de t-1 do mesmo 10-K (qtrs 0); despesas (SG&A) anuais, de quatro trimestres (qtrs 4), terminando nessas datas. A busca é nas datas em que a conta do mapa falta (t, t-1 ou as duas), pela própria leitura congelada. Presença é um valor numérico, zero incluído; os zeros são contados à parte.",
+    "en": "Balances (debt) at the reference date and at the t-1 date of the same 10-K (qtrs 0); expenses (SG&A) annual, over four quarters (qtrs 4), ending at those dates. The search is at the dates where the map account is missing (t, t-1 or both), by the frozen reading itself. Presence is a numeric value, zero included; zeros are counted apart."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Tags candidatas da dívida de longo prazo, escritas antes de qualquer contagem",
+    "en": "Candidate tags for long-term debt, written before any count"
+   },
+   "decisao": {
+    "pt": "Grupo 1, o mesmo conceito pela diferença: LongTermDebt ou LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities (a dívida total, com a parcela corrente) menos LongTermDebtCurrent ou LongTermDebtAndCapitalLeaseObligationsCurrent, com as duas presentes, ou a total presente e igual a zero. Grupo 2, só partes não circulantes da dívida: LongTermNotesPayable, LongTermLineOfCredit, SeniorLongTermNotes, ConvertibleLongTermNotesPayable, LongTermLoansPayable, SecuredLongTermDebt, UnsecuredLongTermDebt, OtherLongTermDebtNoncurrent, NotesPayableRelatedPartiesNoncurrent e FinanceLeaseLiabilityNoncurrent. Grupo 3, só um conceito mais largo, sem a parcela corrente para descontar: LongTermDebt, LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities, DebtLongtermAndShorttermCombinedAmount e DebtInstrumentCarryingAmount. Grupo 4: nenhuma delas; à parte, quantas também não têm nenhuma tag de juros do mapa congelado no exercício, o que é coerente com não ter dívida.",
+    "en": "Group 1, the same concept by difference: LongTermDebt or LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities (total debt, with the current portion) minus LongTermDebtCurrent or LongTermDebtAndCapitalLeaseObligationsCurrent, with both present, or the total present and equal to zero. Group 2, only noncurrent parts of debt: LongTermNotesPayable, LongTermLineOfCredit, SeniorLongTermNotes, ConvertibleLongTermNotesPayable, LongTermLoansPayable, SecuredLongTermDebt, UnsecuredLongTermDebt, OtherLongTermDebtNoncurrent, NotesPayableRelatedPartiesNoncurrent and FinanceLeaseLiabilityNoncurrent. Group 3, only a wider concept, with no current portion to subtract: LongTermDebt, LongTermDebtAndCapitalLeaseObligationsIncludingCurrentMaturities, DebtLongtermAndShorttermCombinedAmount and DebtInstrumentCarryingAmount. Group 4: none of them; apart, how many also have no interest tag of the frozen map in the fiscal year, which is consistent with having no debt."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Tags candidatas da SG&A, escritas antes de qualquer contagem",
+    "en": "Candidate tags for SG&A, written before any count"
+   },
+   "decisao": {
+    "pt": "Grupo 1, o mesmo conceito pela soma das duas linhas que o v1 soma na DFP: GeneralAndAdministrativeExpense mais uma tag de vendas (SellingAndMarketingExpense, SellingExpense, MarketingAndAdvertisingExpense ou MarketingExpense, nessa ordem), as duas presentes. Grupo 2, só uma das partes: só GeneralAndAdministrativeExpense, só uma tag de vendas, ou só OtherSellingGeneralAndAdministrativeExpense. Grupo 3, só um conceito mais largo: OperatingExpenses ou CostsAndExpenses. Grupo 4: nenhuma delas.",
+    "en": "Group 1, the same concept as the sum of the two lines v1 adds in the DFP: GeneralAndAdministrativeExpense plus a selling tag (SellingAndMarketingExpense, SellingExpense, MarketingAndAdvertisingExpense or MarketingExpense, in that order), both present. Group 2, only one of the parts: only GeneralAndAdministrativeExpense, only a selling tag, or only OtherSellingGeneralAndAdministrativeExpense. Group 3, only a wider concept: OperatingExpenses or CostsAndExpenses. Group 4: none of them."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Classificação",
+    "en": "Classification"
+   },
+   "decisao": {
+    "pt": "Cada empresa-ano ausente conta uma vez, no primeiro grupo que se aplica (1, 2, 3, 4), nas datas em que falta; a lista de candidatas é a final: nenhuma tag entra depois de vista a contagem, e uma tag que não aparecer nos dados conta zero.",
+    "en": "Each missing company-year counts once, in the first group that applies (1, 2, 3, 4), at the dates where it is missing; the candidate list is final: no tag enters after the count is seen, and a tag that does not appear in the data counts zero."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quintis de tamanho",
+    "en": "Size quintiles"
+   },
+   "decisao": {
+    "pt": "O tamanho é o ativo total do mapa congelado (Assets) na data de referência da versão usada; quintis dentro do exercício, nas 50.255 não financeiras, por qcut sobre rank(method=\"first\"); a empresa-ano sem ativo fica fora dos quintis e é contada.",
+    "en": "Size is total assets from the frozen map (Assets) at the reference date of the version used; quintiles within the fiscal year, over the 50,255 non-financial companies, by qcut on rank(method=\"first\"); a company-year without assets stays outside the quintiles and is counted."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Setor e grupos pequenos",
+    "en": "Sector and small groups"
+   },
+   "decisao": {
+    "pt": "SIC de 2 dígitos da versão usada; o setor com menos de 5 companhias distintas entra em \"outros\", e a célula com menos de 5 é suprimida, com a contagem das células em \"outros\" e suprimidas; sem o cruzamento de setor e quintil nesta versão.",
+    "en": "2-digit SIC of the version used; a sector with fewer than 5 distinct companies goes into \"other\", and a cell with fewer than 5 is suppressed, with the count of cells in \"other\" and suppressed; no sector-by-quintile cross in this version."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN; a tabela por empresa-ano das tags fica em resultados/laboratorio/, fora do Git; nenhuma lista de companhias, nem no log.",
+    "en": "Aggregates only, in a JSON in docs/laboratorio/resultados/ and a generated document in PT and EN; the company-year table of tags stays in resultados/laboratorio/, outside Git; no list of companies, not even in the log."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "A presença de uma tag não prova o mesmo conceito, e a soma das partes pode estar incompleta; o grupo 4 é coerente com não ter a conta, mas não a prova.",
+   "en": "The presence of a tag does not prove the same concept, and the sum of parts may be incomplete; group 4 is consistent with not having the account, but does not prove it."
+  },
+  {
+   "pt": "Sem o desfecho, nada aqui diz se o M-score separaria melhor com outras tags.",
+   "en": "Without the outcome, nothing here says whether the M-score would separate better with other tags."
+  },
+  {
+   "pt": "O mapa congelado não muda: qualquer ampliação só entra num pré-registro novo, testado com os dados reservados.",
+   "en": "The frozen map does not change: any extension only enters a new pre-registration, tested with the reserved data."
+  },
+  {
+   "pt": "Exploratório, sobre os mesmos dados do cálculo único; não confirma nada.",
+   "en": "Exploratory, on the same data as the single run; it confirms nothing."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-11-30",
+  "mensagem": {
+   "pt": "aprovada como está (EUA-03-v1); primeiro passo, refazer as contagens registradas e parar se uma não bater; só contagens, sem o desfecho; a leitura dos grupos pequenos confirmada.",
+   "en": "approved as is (EUA-03-v1); first step, recompute the registered counts and stop if one does not match; counts only, without the outcome; the reading of the small-groups rule confirmed."
+  }
+ }
+}

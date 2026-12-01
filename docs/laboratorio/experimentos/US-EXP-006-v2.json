@@ -1,0 +1,269 @@
+{
+ "id": "US-EXP-006",
+ "versao": 2,
+ "sequencia": 5,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "a avaliação do rastro do dinheiro",
+  "en": "money-trail evaluation"
+ },
+ "objetivo": {
+  "pt": "Saber se algum componente do rastro do dinheiro (docs/rastro-do-dinheiro.md, seção 2: R2a, R2b, R3, R4, R5 e R6; o R1 só como descrição) traz informação sobre a republicação (o 8-K com o item 4.02 nos 12 meses depois do corte) além do endividamento, pelo método do US-EXP-005 e do US-EXP-008: as escolhas só com os exercícios de 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024. A cobertura (US-EXP-006 v1) foi aceita por Roberto em 01/12/2026.",
+  "en": "Find out whether any money-trail component (docs/rastro-do-dinheiro.md, section 2: R2a, R2b, R3, R4, R5 and R6; R1 only as description) carries information about restatement (the 8-K with item 4.02 in the 12 months after the cutoff) beyond leverage, by the method of US-EXP-005 and US-EXP-008: the choices only with fiscal years 2011 to 2016, 2017 as a gap and a single measure in 2018 to 2024. The coverage (US-EXP-006 v1) was accepted by Roberto on 2026-12-01."
+ },
+ "hipotese": {
+  "pt": "Proposta de Claude, para a aprovação de Roberto: pelo mecanismo, o R4 (variação de balanço sem fluxo) e o R6 (valores do ano anterior mudados sem aviso) são os componentes mais ligados à republicação, e o R6 pode repetir em parte o histórico de 4.02 já anunciado antes do corte; o R2a e o R2b podem repetir o salto do DPO e o DSRI, que já estão no v1 e na C1, e acrescentar pouco além deles. Não há expectativa escrita para o critério de \"acrescenta\", que nem o US-EXP-005 nem o US-EXP-008 atingiram.",
+  "en": "Claude's proposal, for Roberto's approval: by mechanism, R4 (balance sheet change without a flow) and R6 (prior-year values changed without notice) are the components most linked to restatement, and R6 may partly repeat the 4.02 history already announced before the cutoff; R2a and R2b may repeat the DPO jump and DSRI, which are already in v1 and C1, and add little beyond them. There is no written expectation for the \"adds\" criterion, which neither US-EXP-005 nor US-EXP-008 met."
+ },
+ "universo": {
+  "pt": "As avaliadas pelo v1 de 2011 a 2024 (34.984 empresa-anos, 5.959 companhias), como no US-EXP-005, com os componentes calculáveis pelas regras da cobertura (US-EXP-006 v1). O R3 e o R5 só existem de 2013 em diante (o histórico de 2 dos 3 exercícios anteriores dentro da reserva), e o R6, de 2012 em diante; no período de escolha, eles contam só com os exercícios em que existem.",
+  "en": "The companies evaluated by v1 from 2011 to 2024 (34,984 company-years, 5,959 companies), as in US-EXP-005, with the components computable by the coverage rules (US-EXP-006 v1). R3 and R5 only exist from 2013 on (the history of 2 of the 3 previous fiscal years inside the reserve), and R6 from 2012 on; in the choice period, they count only with the fiscal years in which they exist."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A alavancagem: a ordenação pelo passivo total ÷ ativo total da tabela (a da regra boba), com o desempate da função congelada ordem_da_regra_boba do estudo 2, como no US-EXP-005.",
+   "en": "Leverage: the ranking by total liabilities ÷ total assets from the table (that of the naive rule), with the tie-break of the frozen function ordem_da_regra_boba of study 2, as in US-EXP-005."
+  },
+  {
+   "pt": "O histórico de 4.02 conhecido no corte, desempatado pela alavancagem: primeiro as empresa-anos cuja companhia já tem algum 8-K ou 8-K/A com o item 4.02 entregue antes do corte, das mais endividadas para as menos; depois as outras, também pela alavancagem. A DR dele dentro dos decis de alavancagem é relatada como descrição.",
+   "en": "The 4.02 history known at the cutoff, tie-broken by leverage: first the company-years whose company already has some 8-K or 8-K/A with item 4.02 filed before the cutoff, from the most to the least indebted; then the others, also by leverage. Its RD within the leverage deciles is reported as description."
+  },
+  {
+   "pt": "O v1, na ordem do ranking do estudo 2 (ordem_do_motor), e a C1 do US-EXP-005 (o maior percentil, dentro do exercício, entre o TATA, o DSRI e o salto do DPO), refeita pelas mesmas funções.",
+   "en": "v1, in the order of the study 2 ranking (ordem_do_motor), and US-EXP-005's C1 (the largest percentile, within the fiscal year, among TATA, DSRI and the DPO jump), redone by the same functions."
+  },
+  {
+   "pt": "A variante (d) do M-score do US-EXP-008: a ordenação pelo valor do M-score da (d), o maior primeiro e sem valor no fim, lida da tabela intermediária do US-EXP-008 pela reserva do laboratório; o alerta é M > −1,78.",
+   "en": "US-EXP-008's M-score variant (d): the ranking by the (d) M-score value, the largest first and missing values last, read from the US-EXP-008 intermediate table through the laboratory reserve; the alert is M > −1.78."
+  },
+  {
+   "pt": "O sorteio com o mesmo orçamento: a precisão esperada é a taxa do desfecho no período de medida (analítica, sem semente).",
+   "en": "The draw with the same budget: the expected precision is the outcome rate in the measurement period (analytical, no seed)."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Parte A (descrição, 2011 a 2024): para o alerta de cada componente e para o v1, a DR sem estratificar e a DR dentro dos 10 decis de alavancagem de cada exercício, combinada como no US-EXP-005, com o bootstrap por companhia (a função congelada do estudo 2) e o limite inferior unilateral de 95%; e, como descrição escrita antes, a mesma DR dentro dos 10 decis do Z'' de Altman de cada exercício.",
+   "en": "Part A (description, 2011 to 2024): for each component's alert and for v1, the unstratified RD and the RD within the 10 leverage deciles of each fiscal year, combined as in US-EXP-005, with the bootstrap by company (the frozen study 2 function) and the one-sided 95% lower bound; and, as description written beforehand, the same RD within the 10 deciles of Altman's Z'' of each fiscal year."
+  },
+  {
+   "pt": "Parte B, escolha (2011 a 2016): a DR dentro dos decis de alavancagem do alerta de cada componente (passo 1) e a precisão nos 5% do topo de cada candidata (passos 2 e 3).",
+   "en": "Part B, choice (2011 to 2016): the RD within the leverage deciles of each component's alert (step 1) and the precision in the top 5% of each candidate (steps 2 and 3)."
+  },
+  {
+   "pt": "Parte B, medida única (2018 a 2024): a precisão e o lift nos orçamentos de 1%, 5% e 10% (k = ⌈p × n⌉, a função congelada ranking) da escolhida e das linhas de base; a diferença pareada de precisão contra a alavancagem, com o bootstrap por companhia; a DR dentro dos decis de alavancagem do topo de 5% da escolhida; e, como descrição, a mesma DR dentro dos decis do Z''. O v1, a C1, a (d) e o histórico de 4.02 são relatados com as mesmas métricas, como descrição.",
+   "en": "Part B, single measure (2018 to 2024): the precision and lift at the 1%, 5% and 10% budgets (k = ⌈p × n⌉, the frozen ranking function) of the chosen ranking and of the baselines; the paired precision difference against leverage, with the bootstrap by company; the RD within the leverage deciles of the chosen ranking's top 5%; and, as description, the same RD within the Z'' deciles. v1, C1, (d) and the 4.02 history are reported with the same metrics, as description."
+  },
+  {
+   "pt": "Descrição escrita antes: as empresa-anos que saem do R4 porque o caixa não bate na tolerância estrita, contadas à parte como manda o desenho (seção 2): empresa-anos, companhias e taxa do desfecho, contra a das demais avaliadas, em 2011 a 2024 e em 2018 a 2024.",
+   "en": "Description written beforehand: the company-years that leave R4 because cash does not match at the strict tolerance, counted apart as the design requires (section 2): company-years, companies and outcome rate, against that of the other evaluated company-years, in 2011 to 2024 and in 2018 to 2024."
+  },
+  {
+   "pt": "Descrição: o R1 (fontes e usos do caixa), como a participação média de cada linha nas fontes e nos usos, nas empresa-anos com e sem o desfecho, em 2011 a 2024; sem alerta e fora de qualquer escolha.",
+   "en": "Description: R1 (sources and uses of cash), as the mean share of each line in sources and in uses, in the company-years with and without the outcome, in 2011 to 2024; with no alert and outside any choice."
+  },
+  {
+   "pt": "A cobertura de cada componente no universo da avaliação, por exercício, e quantas empresa-anos têm a segunda parte do R5 (o caixa dos 10-Q), que a cobertura não contou.",
+   "en": "The coverage of each component in the evaluation universe, by fiscal year, and how many company-years have the second part of R5 (the 10-Q cash), which the coverage did not count."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Decis de alavancagem e do Z'': 10, dentro de cada exercício, por qcut sobre rank(method=\"first\"); a empresa-ano sem o valor fica fora dos decis e é contada.",
+   "en": "Leverage and Z'' deciles: 10, within each fiscal year, by qcut on rank(method=\"first\"); a company-year without the value stays out of the deciles and is counted."
+  },
+  {
+   "pt": "Alerta de cada componente: o decil superior do exercício, calculado dentro das avaliadas pelo v1 que têm o componente (qcut sobre rank(method=\"first\")); sem o componente, fora de alerta.",
+   "en": "Alert of each component: the top decile of the fiscal year, computed within the companies evaluated by v1 that have the component (qcut on rank(method=\"first\")); without the component, out of alert."
+  },
+  {
+   "pt": "Orçamentos: 1%, 5% e 10%; o de 5% decide. Períodos: escolha em 2011 a 2016; intervalo em 2017; medida em 2018 a 2024.",
+   "en": "Budgets: 1%, 5% and 10%; the 5% one decides. Periods: choice in 2011 to 2016; gap in 2017; measurement in 2018 to 2024."
+  },
+  {
+   "pt": "Tolerância do caixa do R4: a estrita (o maior entre US$ 1 mil e 0,1% do ativo total), com as diferenças explicadas pelo caixa restrito tratadas como caixa que bate, como na cobertura.",
+   "en": "R4 cash tolerance: the strict one (the larger of US$1 thousand and 0.1% of total assets), with the differences explained by restricted cash treated as matching cash, as in the coverage."
+  }
+ ],
+ "semente": 20270430,
+ "reamostragens": 10000,
+ "entradas": {
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "submissions": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "Os componentes e as contas",
+    "en": "The components and the accounts"
+   },
+   "decisao": {
+    "pt": "As contas e as tags são as da cobertura (US-EXP-006 v1), lidas pela reserva do laboratório (só exercícios de 2011 a 2024, com o filtro antes da leitura); ativo médio = (ativo total em t + ativo total em t−1) ÷ 2. R2a = [(fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × (custo em t − custo em t−1) ÷ custo em t−1] ÷ ativo médio. R2b = [recebíveis em t−1 × (receita em t − receita em t−1) ÷ receita em t−1 − (recebíveis em t − recebíveis em t−1)] ÷ ativo médio. Custo ou receita de t−1 iguais a zero: o componente fica sem valor e é contado.",
+    "en": "The accounts and tags are those of the coverage (US-EXP-006 v1), read through the laboratory reserve (only fiscal years 2011 to 2024, with the filter before reading); average assets = (total assets at t + total assets at t−1) ÷ 2. R2a = [(payables at t − payables at t−1) − payables at t−1 × (cost at t − cost at t−1) ÷ cost at t−1] ÷ average assets. R2b = [receivables at t−1 × (revenue at t − revenue at t−1) ÷ revenue at t−1 − (receivables at t − receivables at t−1)] ÷ average assets. Cost or revenue at t−1 equal to zero: the component has no value and is counted."
+   }
+  },
+  {
+   "tema": {
+    "pt": "R3",
+    "en": "R3"
+   },
+   "decisao": {
+    "pt": "Investimento = PaymentsToAcquirePropertyPlantAndEquipment mais PaymentsToDevelopSoftware quando existe (o imobilizado mais o intangível desenvolvido, como no desenho). R3 = investimento ÷ receita em t menos a média da mesma razão nos exercícios anteriores disponíveis (pelo menos 2 dos 3, como na cobertura). A receita parada já aparece no valor: se a receita cresce junto com o investimento, a razão não sobe; nenhum corte de crescimento é aplicado.",
+    "en": "Investment = PaymentsToAcquirePropertyPlantAndEquipment plus PaymentsToDevelopSoftware when present (PP&E plus developed intangibles, as in the design). R3 = investment ÷ revenue at t minus the mean of the same ratio in the available previous fiscal years (at least 2 of the 3, as in the coverage). Flat revenue already shows in the value: if revenue grows with investment, the ratio does not rise; no growth cut is applied."
+   }
+  },
+  {
+   "tema": {
+    "pt": "R4",
+    "en": "R4"
+   },
+   "decisao": {
+    "pt": "Resíduo de cada conta = variação do saldo no balanço − fluxo na DFC: recebíveis, estoques e fornecedores contra IncreaseDecreaseInAccountsReceivable, IncreaseDecreaseInInventories e IncreaseDecreaseInAccountsPayable; imobilizado contra o investimento em imobilizado menos a depreciação do mapa e menos ProceedsFromSaleOfPropertyPlantAndEquipment, quando existe; dívida contra ProceedsFromIssuanceOfLongTermDebt − RepaymentsOfLongTermDebt (a que faltar conta como zero, se a outra existir); caixa contra a variação do período. R4 = (soma dos resíduos absolutos das contas disponíveis, pelo menos 4 das 6, − soma dos valores absolutos dos explicadores com valor: aquisição ou venda de negócio, câmbio, descontinuadas, conversões e itens não caixa, juros capitalizados), com piso em zero, ÷ ativo total em t. A empresa-ano com mudança de exercício (fora de 350 a 380 dias) fica sem R4 e é contada; o ano de adoção de norma (2018 e 2019) não muda o cálculo e é descrito à parte. Caixa que não bate na tolerância estrita: sem R4, contada à parte (erro de dado, não sinal).",
+    "en": "Residual of each account = balance sheet change − cash flow statement flow: receivables, inventories and payables against IncreaseDecreaseInAccountsReceivable, IncreaseDecreaseInInventories and IncreaseDecreaseInAccountsPayable; PP&E against PP&E investment minus the map's depreciation and minus ProceedsFromSaleOfPropertyPlantAndEquipment, when present; debt against ProceedsFromIssuanceOfLongTermDebt − RepaymentsOfLongTermDebt (the missing one counts as zero if the other exists); cash against the period change. R4 = (sum of the absolute residuals of the available accounts, at least 4 of the 6, − sum of the absolute values of the explainers with a value: business acquisition or sale, exchange rates, discontinued operations, conversions and non-cash items, capitalized interest), floored at zero, ÷ total assets at t. A company-year with a change of fiscal year (outside 350 to 380 days) has no R4 and is counted; the standard adoption year (2018 and 2019) does not change the computation and is described apart. Cash that does not match at the strict tolerance: no R4, counted apart (a data error, not a signal)."
+   }
+  },
+  {
+   "tema": {
+    "pt": "R5",
+    "en": "R5"
+   },
+   "decisao": {
+    "pt": "Duas partes, pelos 10-Q da reserva estendida (só exercícios de 2011 a 2024): (i) a participação do 4º trimestre na receita (receita do 10-K menos a acumulada até o Q3, ÷ receita do 10-K) menos a média da mesma participação nos exercícios anteriores disponíveis (pelo menos 2 dos 3); (ii) o caixa do balanço no fechamento menos a média do caixa nos fechamentos do Q1, do Q2 e do Q3, ÷ ativo médio (CashAndCashEquivalentsAtCarryingValue nos 10-Q). R5 = o maior entre os percentis, dentro do exercício, das duas partes; sem a (ii), o percentil da (i). As partes de recebíveis e de fornecedores do desenho ficam fora desta versão, pela lista de direções de Roberto.",
+    "en": "Two parts, through the 10-Qs of the extended reserve (only fiscal years 2011 to 2024): (i) the share of the 4th quarter in revenue (10-K revenue minus revenue accumulated to Q3, ÷ 10-K revenue) minus the mean of the same share in the available previous fiscal years (at least 2 of the 3); (ii) balance sheet cash at year end minus the mean cash at the Q1, Q2 and Q3 closes, ÷ average assets (CashAndCashEquivalentsAtCarryingValue in the 10-Qs). R5 = the larger of the percentiles, within the fiscal year, of the two parts; without (ii), the percentile of (i). The receivables and payables parts of the design stay out of this version, per Roberto's list of directions."
+   }
+  },
+  {
+   "tema": {
+    "pt": "R6",
+    "en": "R6"
+   },
+   "decisao": {
+    "pt": "R6 = soma, nas contas do mapa congelado presentes nas duas versões de t−1 (pelo menos 5, como na cobertura), de |valor de t−1 no 10-K de t − valor no 10-K original de t−1|, ÷ ativo total do 10-K original de t−1. Os dois 10-K são os públicos no corte de cada empresa-ano. Ativo original igual a zero ou ausente: sem valor, contado.",
+    "en": "R6 = sum, over the frozen map accounts present in both versions of t−1 (at least 5, as in the coverage), of |t−1 value in the t 10-K − value in the original t−1 10-K|, ÷ total assets of the original t−1 10-K. Both 10-Ks are those public at each company-year's cutoff. Original assets equal to zero or missing: no value, counted."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A direção de cada componente (pelo mecanismo)",
+    "en": "The direction of each component (by mechanism)"
+   },
+   "decisao": {
+    "pt": "Decisão de Roberto de 01/12/2026, fixada antes de qualquer contagem com o desfecho e sem inverter pelo sinal da DR: R2a, mais caixa vindo de fornecedores é mais incomum (o valor maior); R2b, mais caixa puxado de recebíveis é mais incomum (o valor maior); R3, mais investimento sobre a receita, acima do histórico, é mais incomum (o valor maior); R4, resíduo maior é mais incomum; R5, mais peso do 4º trimestre e caixa maior no fechamento são mais incomuns (o percentil maior); R6, revisão maior em valor absoluto é mais incomum.",
+    "en": "Roberto's decision of 2026-12-01, fixed before any count with the outcome and without inverting by the sign of the RD: R2a, more cash coming from suppliers is more unusual (the larger value); R2b, more cash pulled from receivables is more unusual (the larger value); R3, more investment over revenue, above history, is more unusual (the larger value); R4, a larger residual is more unusual; R5, more weight in the 4th quarter and more cash at year end are more unusual (the larger percentile); R6, a larger revision in absolute value is more unusual."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O alerta: por exercício (ponto para a aprovação)",
+    "en": "The alert: by fiscal year (point for approval)"
+   },
+   "decisao": {
+    "pt": "O decil superior do exercício, dentro das avaliadas pelo v1, como na decisão de Roberto de 01/12/2026. O desenho do rastro (seção 4) previa os percentis dentro de exercício × setor; esta ficha segue a decisão mais recente e deixa o setor de fora. Se Roberto preferir o desenho, a única mudança é calcular o decil e os percentis dentro de exercício × setor (SIC de 2 dígitos, com os grupos de menos de 5 companhias juntados em \"outros\").",
+    "en": "The top decile of the fiscal year, within the companies evaluated by v1, as in Roberto's decision of 2026-12-01. The money-trail design (section 4) planned the percentiles within fiscal year × sector; this card follows the latest decision and leaves the sector out. If Roberto prefers the design, the only change is to compute the decile and percentiles within fiscal year × sector (2-digit SIC, with groups of fewer than 5 companies pooled into \"other\")."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A escolha em 2011 a 2016 (parte B)",
+    "en": "The choice in 2011 to 2016 (part B)"
+   },
+   "decisao": {
+    "pt": "Passo 1: entram os componentes cujo alerta tem a DR dentro dos decis de alavancagem com limite inferior acima de zero em 2011 a 2016. Passo 2: as candidatas são cada componente que entrou, sozinho (pelo valor, ou pelo percentil no R5), e, se entraram pelo menos dois, as duas combinações sem pesos ajustados: a contagem de componentes que entraram no decil superior (desempatada pelo maior percentil entre eles) e o maior percentil, dentro do exercício, entre os componentes que entraram. Passo 3: a escolhida é a candidata com a maior precisão nos 5% do topo em 2011 a 2016; empate: a de menos componentes e, depois, a ordem alfabética do nome. Se nenhum componente entrar no passo 1, nada é medido em 2018 a 2024 além da descrição, e o resultado é \"não acrescenta\".",
+    "en": "Step 1: the components whose alert has the RD within the leverage deciles with a lower bound above zero in 2011 to 2016 enter. Step 2: the candidates are each component that entered, alone (by value, or by percentile for R5), and, if at least two entered, the two combinations without fitted weights: the count of entered components in the top decile (tie-broken by the largest percentile among them) and the largest percentile, within the fiscal year, among the entered components. Step 3: the chosen ranking is the candidate with the highest precision in the top 5% in 2011 to 2016; tie: the one with fewer components and then the alphabetical order of the name. If no component enters step 1, nothing is measured in 2018 to 2024 beyond the description, and the result is \"does not add\"."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Divisão no tempo",
+    "en": "Time split"
+   },
+   "decisao": {
+    "pt": "A do US-EXP-005: um rótulo só entra numa escolha se a janela dele fechou antes do primeiro corte do período de medida; por isso, 2011 a 2016 para escolher, 2017 de intervalo e 2018 a 2024 para medir, uma única vez. A parte A continua descritiva, com todos os exercícios.",
+    "en": "That of US-EXP-005: a label only enters a choice if its window closed before the first cutoff of the measurement period; hence 2011 to 2016 to choose, 2017 as a gap and 2018 to 2024 to measure, a single time. Part A stays descriptive, with all fiscal years."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"acrescenta\"",
+    "en": "\"Adds\" criterion"
+   },
+   "decisao": {
+    "pt": "O do US-EXP-005, por extenso: a ordenação escolhida acrescenta informação além do endividamento se, em 2018 a 2024, as duas condições valerem: a DR dentro dos decis de alavancagem do seu topo de 5% tem limite inferior acima de zero; e a sua precisão nos 5% do topo supera a da alavancagem, com o limite inferior da diferença pareada acima de zero.",
+    "en": "That of US-EXP-005, in full: the chosen ranking adds information beyond leverage if, in 2018 to 2024, both conditions hold: the RD within the leverage deciles of its top 5% has a lower bound above zero; and its precision in the top 5% beats that of leverage, with the lower bound of the paired difference above zero."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"não acrescenta\"",
+    "en": "\"Does not add\" criterion"
+   },
+   "decisao": {
+    "pt": "O do US-EXP-005, por extenso: se uma das duas condições falhar em 2018 a 2024, a ordenação escolhida não acrescenta informação além do endividamento, mesmo que a parte A, os orçamentos de 1% e de 10% ou os decis do Z'' mostrem diferença; esses ficam como descrição. A comparação com o histórico de 4.02, o v1, a C1 e a (d) é descrição.",
+    "en": "That of US-EXP-005, in full: if either condition fails in 2018 to 2024, the chosen ranking does not add information beyond leverage, even if part A, the 1% and 10% budgets or the Z'' deciles show a difference; those stay as description. The comparison with the 4.02 history, v1, C1 and (d) is description."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O Z'' de Altman: contas que o mapa não tem (ponto para a aprovação)",
+    "en": "Altman's Z'': accounts the map does not have (point for approval)"
+   },
+   "decisao": {
+    "pt": "A fórmula do produto (Altman, Hartzell e Peck, 1995; chiocca/v2/contexto.py): Z'' = 6,56 × X1 + 3,26 × X2 + 6,72 × X3 + 1,05 × X4, com X1 = (ativo circulante − passivo circulante) ÷ ativo total, X2 = lucros retidos ÷ ativo total, X3 = EBIT ÷ ativo total e X4 = patrimônio líquido ÷ passivo total. O mapa congelado dos EUA traz o ativo total, o ativo e o passivo circulantes, o patrimônio líquido e o passivo total, mas não os lucros retidos nem o EBIT. Proposta, escrita antes: os lucros retidos por RetainedEarningsAccumulatedDeficit; o EBIT por OperatingIncomeLoss e, se ausente, pelo lucro líquido do mapa mais os juros do mapa mais IncomeTaxExpenseBenefit, quando os três existem. Sem algum dos quatro X, sem Z'', contado. Só descrição: o critério de \"acrescenta\" continua o da alavancagem.",
+    "en": "The product's formula (Altman, Hartzell and Peck, 1995; chiocca/v2/contexto.py): Z'' = 6.56 × X1 + 3.26 × X2 + 6.72 × X3 + 1.05 × X4, with X1 = (current assets − current liabilities) ÷ total assets, X2 = retained earnings ÷ total assets, X3 = EBIT ÷ total assets and X4 = equity ÷ total liabilities. The frozen US map carries total assets, current assets and liabilities, equity and total liabilities, but not retained earnings or EBIT. Proposal, written beforehand: retained earnings by RetainedEarningsAccumulatedDeficit; EBIT by OperatingIncomeLoss and, if missing, by the map's net income plus the map's interest plus IncomeTaxExpenseBenefit, when all three exist. Without any of the four X, no Z'', counted. Description only: the \"adds\" criterion is still leverage."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Desempate e valores ausentes",
+    "en": "Tie-breaks and missing values"
+   },
+   "decisao": {
+    "pt": "Em toda ordenação, o desempate é pelo CIK e pelo exercício, crescentes, e a empresa-ano sem valor fica no fim, como nas funções congeladas do estudo 2. Componente sem valor: fora de alerta e sem percentil; na contagem e no maior percentil, só os componentes disponíveis.",
+    "en": "In every ranking, the tie-break is by CIK and fiscal year, ascending, and a company-year without a value goes last, as in the frozen study 2 functions. Component without a value: out of alert and without a percentile; in the count and the largest percentile, only the available components."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN, com os decis (milhares de companhias cada) e nenhuma lista de companhias, nem no log; nenhum valor de componente por companhia; a tabela por empresa-ano fica em resultados/laboratorio/, fora do Git. Depois, um relatório curto; a ficha do US-EXP-007 vem só depois do resultado desta avaliação.",
+    "en": "Aggregates only, in a JSON in docs/laboratorio/resultados/ and a document generated in PT and EN, with the deciles (thousands of companies each) and no list of companies, not even in the log; no component value per company; the per-company-year table stays in resultados/laboratorio/, outside Git. Then a short report; the US-EXP-007 card comes only after the result of this evaluation."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "2018 a 2024 já entrou no resultado registrado como agregado, e a cobertura (v1) foi vista antes desta ficha; a divisão no tempo reduz o viés, mas não o elimina. Só o teste nos dados reservados confirma.",
+   "en": "2018 to 2024 already entered the registered result as an aggregate, and the coverage (v1) was seen before this card; the time split reduces the bias but does not remove it. Only the test on the reserved data confirms."
+  },
+  {
+   "pt": "As fórmulas do R4 e do R5 são escolhas escritas antes, sem teste de sensibilidade; a tag não prova o mesmo conceito entre companhias; e o R6 pode repetir uma republicação já anunciada antes do corte, por isso a comparação com o histórico de 4.02.",
+   "en": "The R4 and R5 formulas are choices written beforehand, with no sensitivity test; a tag does not prove the same concept across companies; and R6 may repeat a restatement already announced before the cutoff, hence the comparison with the 4.02 history."
+  },
+  {
+   "pt": "A DR dentro dos decis descreve associação, não causa; o desfecho é a declaração de não confiabilidade, e a ausência dele não prova ausência de problema. Um alerta não é acusação, e nada é chamado de fraude. Os EUA não valem automaticamente para o Brasil.",
+   "en": "The RD within the deciles describes association, not cause; the outcome is the non-reliance statement, and its absence does not prove the absence of a problem. An alert is not an accusation, and nothing is called fraud. The US does not automatically carry over to Brazil."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}

@@ -1,10 +1,12 @@
 "use client";
 
 // Cabeçalho de todas as telas (Fase E2): marca, navegação, idioma "PT | EN" lado a lado (aria-pressed) e tema, com
-// ícone e rótulo acessível. Só o aviso fica fixo, numa linha compacta (no celular, a versão curta com "Saiba mais",
-// que leva ao texto completo no rodapé); a faixa da demonstração fica no topo da página, sem ficar fixa. No celular, o menu é um diálogo de tela cheia: Buscar, Como o motor foi testado, Ficha do motor,
-// "Idioma: Português | English" e "Tema: Claro | Escuro", com o aviso no pé; fecha ao navegar, ao tocar fora dos
-// itens, com Esc e com o botão de fechar.
+// ícone e rótulo acessível. Só o aviso fica fixo, numa linha compacta: no computador, o aviso e, na demonstração, a
+// nota curta dela, na mesma linha (mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026: a faixa separada da
+// demonstração saiu, e a nota completa fica na página inicial, junto da busca); no celular, a versão curta com "Saiba
+// mais", que leva ao texto completo no rodapé. No celular, o menu é um diálogo de tela cheia: Buscar, Método, Como o
+// motor foi testado, Ficha do motor, "Idioma: Português | English" e "Tema: Claro | Escuro", com o aviso no pé; fecha
+// ao navegar, ao tocar fora dos itens, com Esc e com o botão de fechar.
 // Origem do padrão de tema e do menu compacto: DireitoAberto (github.com/robertochiocca/DireitoAberto),
 // web/components/Nav.tsx e web/app/layout.tsx, commit 102e3e2d9d70e87249d8df9215737e2d98b6358d, licença MIT.
 import Link from "next/link";
@@ -70,6 +72,9 @@ function Barra() {
             <Link href="/" aria-current={caminho === "/" ? "page" : undefined}>
               {t.nav_buscar}
             </Link>
+            <Link href="/metodo" aria-current={caminho?.startsWith("/metodo") ? "page" : undefined}>
+              {t.nav_metodo}
+            </Link>
             <Link href="/como-o-motor-foi-testado" aria-current={caminho?.startsWith("/como") ? "page" : undefined}>
               {t.nav_testado}
             </Link>
@@ -132,6 +137,9 @@ function Barra() {
             <Link href="/" onClick={() => fechar()}>
               {t.nav_buscar}
             </Link>
+            <Link href="/metodo" onClick={() => fechar()}>
+              {t.nav_metodo}
+            </Link>
             <Link href="/como-o-motor-foi-testado" onClick={() => fechar()}>
               {t.nav_testado}
             </Link>
@@ -170,17 +178,13 @@ function Barra() {
         <div className="wrap">
           <span className="aviso-longo">
             <strong>{t.aviso_rotulo}:</strong> {AVISO[idioma]}
+            {(MODO_ESTATICO || demo) && <span className="aviso-demo"> · {t.aviso_demo}</span>}
           </span>
           <span className="aviso-curto">
             <span className="aviso-curto-frase">{t.aviso_curto}</span> <a href="#aviso-completo">{t.saiba_mais}</a>
           </span>
         </div>
       </div>
-      {(MODO_ESTATICO || demo) && (
-        <div className="faixa-demo" role="status">
-          <div className="wrap">{MODO_ESTATICO ? t.estatico_busca : t.demonstracao}</div>
-        </div>
-      )}
     </>
   );
 }

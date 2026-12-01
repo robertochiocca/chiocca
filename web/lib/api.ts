@@ -16,7 +16,9 @@ import type { Busca, ComoTestado, Demonstracao, EmpresaNaData, ErroApi, Idioma, 
 export const MODO_ESTATICO = process.env.NEXT_PUBLIC_MODO_ESTATICO === "1";
 const PREFIXO = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const BASE = "/api/v1";
-const DEMO = `${PREFIXO}/demo`;
+// Os dados da demonstração: por padrão, em <prefixo>/demo. A prévia da proposta de UX (NEXT_PUBLIC_PREVIA=1, publicada
+// em /chiocca/previa/) lê os dados da demonstração oficial (NEXT_PUBLIC_DEMO_PATH=/chiocca/demo), sem cópia.
+const DEMO = process.env.NEXT_PUBLIC_DEMO_PATH ?? `${PREFIXO}/demo`;
 
 export class FalhaApi extends Error {
   constructor(

@@ -4,13 +4,19 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Rodape from "@/components/Rodape";
+import FaixaPrevia from "@/components/FaixaPrevia";
 import Topo from "@/components/Topo";
 import { ProvedorIdioma } from "@/lib/idioma";
+
+// A prévia da proposta de UX (NEXT_PUBLIC_PREVIA=1): fora dos buscadores e com a faixa fixa "prévia, não é o site
+// oficial" (decisão de Roberto de 30/11/2026). O site oficial não muda e não linka a prévia.
+const PREVIA = process.env.NEXT_PUBLIC_PREVIA === "1";
 
 export const metadata: Metadata = {
   title: "Chiocca — alerta, não acusação",
   description:
     "Sinais estatísticos sobre demonstrações financeiras públicas de companhias abertas brasileiras, como eram em cada data. Não é acusação, não é recomendação de investimento.",
+  ...(PREVIA ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
@@ -55,6 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </main>
           <Rodape />
+          {PREVIA && <FaixaPrevia />}
         </ProvedorIdioma>
       </body>
     </html>

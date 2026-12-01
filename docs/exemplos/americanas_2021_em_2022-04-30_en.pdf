@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4075 >>
+<< /Length 4215 >>
 stream
 BT
 13 TL
@@ -663,58 +663,61 @@ T*
 (fact documents and 119 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2020-05-01 to 2022-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2020-05-01 to 2022-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2022-02-01: Criação da Vem Conveniência) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2022-01-28: Programa de Recompra de Ações AMER3) Tj
+(- 2022-02-01: “Criação da Vem Conveniência”) Tj
 T*
 /F1 9 Tf
-(- 2021-11-03: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia \(versions 1) Tj
+(- 2022-01-28: “Programa de Recompra de Ações AMER3”) Tj
+T*
+/F1 9 Tf
+(- 2021-11-03: “Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia” \(versions 1) Tj
 T*
 /F1 9 Tf
 (  and 2\)) Tj
 T*
 /F1 9 Tf
-(- 2021-11-01: Conclusão da aquisição do Hortifruti Natural da Terra) Tj
+(- 2021-11-01: “Conclusão da aquisição do Hortifruti Natural da Terra”) Tj
 T*
 /F1 9 Tf
-(- 2021-10-18: Potencial combinação das bases acionárias) Tj
+(- 2021-10-18: “Potencial combinação das bases acionárias”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Divulgação de Projeções de Sinergias) Tj
+(- 2021-08-12: “Divulgação de Projeções de Sinergias”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Programa de Recompra de Ações AMER3) Tj
+(- 2021-08-12: “Programa de Recompra de Ações AMER3”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Contratação de Formador de Mercado) Tj
+(- 2021-08-12: “Contratação de Formador de Mercado”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-11: Aquisição Hortifruti Natural da Terra) Tj
+(- 2021-08-11: “Aquisição Hortifruti Natural da Terra”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-05: Vazamento de Informação) Tj
+(- 2021-08-05: “Vazamento de Informação”) Tj
 T*
 /F1 9 Tf
-(- 2021-05-10: Eleição de Conselho de Administração||Reforma Estatutária) Tj
+(- 2021-05-10: “Eleição de Conselho de Administração||Reforma Estatutária”) Tj
 T*
 /F1 9 Tf
-(- 2021-04-28: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia \(version 2\)) Tj
+(- 2021-04-28: “Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2021-02-19: Potencial combinação operacional de negócios) Tj
+(- 2021-02-19: “Potencial combinação operacional de negócios”) Tj
 T*
 /F1 9 Tf
 (- 2020-12-29: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2020-07-06: Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
+(- 2020-07-06: “Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
 T*
 /F1 9 Tf
-(  privada) Tj
+(  privada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -739,8 +742,6 @@ T*
 T*
 /F1 9 Tf
 (category and subject appear on a single line, with a link to each one.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -758,11 +759,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5012 >>
+<< /Length 4912 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Data quality) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  \(p. 40, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions; balances] “- Aluguel Sede, Centros de distribuição e diversos -) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5127 >>
+<< /Length 5130 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions; balances] “- Aluguel Sede, Centros de distribuição e diversos -) Tj
 T*
 /F1 9 Tf
 (  \(7.092\) \(10.681\) \(18.713\)” \(p. 40, original excerpt in Portuguese\)) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (  e consolidada do valor adicionado \(DVA\) referentes ao exercício findo em 31 de dezembro de) Tj
-T*
-/F1 9 Tf
-(  2021, elaboradas sob a responsabilidade da administração da Companhia e apresentadas como) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4133 >>
+<< /Length 4242 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  2021, elaboradas sob a responsabilidade da administração da Companhia e apresentadas como) Tj
 T*
 /F1 9 Tf
 (  informação suplementar para fins de IFRS, foram submetidas a procedimentos de auditoria) Tj
@@ -1323,16 +1326,16 @@ xref
 0000007914 00000 n 
 0000011553 00000 n 
 0000011701 00000 n 
-0000015829 00000 n 
-0000015977 00000 n 
-0000021042 00000 n 
-0000021190 00000 n 
-0000026370 00000 n 
-0000026518 00000 n 
-0000030704 00000 n 
-0000030852 00000 n 
+0000015969 00000 n 
+0000016117 00000 n 
+0000021082 00000 n 
+0000021230 00000 n 
+0000026413 00000 n 
+0000026561 00000 n 
+0000030856 00000 n 
+0000031004 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-30902
+31054
 %%EOF

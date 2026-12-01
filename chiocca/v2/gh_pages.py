@@ -105,7 +105,11 @@ def conferir_demonstracao_publicada(site: Path, destino: Path, commit_publicado:
             f"a demonstração do site não é a publicada: {len(diferentes)} arquivos diferem {diferentes[:5]}"
         )
     anterior = json.loads((destino / MANIFESTO).read_text(encoding="utf-8")) if (destino / MANIFESTO).exists() else {}
-    return {"gh_pages_commit": commit_publicado, "gerada_do_commit": anterior.get("origem", {}).get("commit"),
+    # O commit que gerou a demonstração: se a montagem anterior já a reaproveitou, é o que ela registrou, não o
+    # commit do site anterior (correção de 30/11/2026).
+    reaproveitada_antes = anterior.get("demonstracao_publicada", {}).get("gerada_do_commit")
+    gerada = reaproveitada_antes or anterior.get("origem", {}).get("commit")
+    return {"gh_pages_commit": commit_publicado, "gerada_do_commit": gerada,
             "arquivos_identicos": len(antes), "bytes": sum((site / a).stat().st_size for a in antes)}  # fmt: skip
 
 

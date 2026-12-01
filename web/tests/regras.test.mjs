@@ -73,10 +73,105 @@ test("textos em PT e EN com as mesmas chaves e sem 'fraude'", async () => {
   assert.match(t, /fraude_confirmada: "Irregularity admitted by the company"/);
 });
 
+test("documentos gerados que o produto linka, sem 'fraude' (complemento do BR-02, decisão de Roberto de 30/11/2026)", () => {
+  // Os documentos de "Como o motor foi testado" (chiocca/v2/api.py, como_o_motor_foi_testado), gerados por script.
+  const documentos = ["docs/ficha-do-motor.md", "docs/en/engine-card.md", "docs/resumo.md", "docs/summary.md",
+    "docs/analises-pos-estudo-1.md", "docs/en/post-study-1-analyses.md"];
+  const api = readFileSync(join(raiz, "..", "chiocca", "v2", "api.py"), "utf-8");
+  for (const d of documentos) {
+    assert.ok(api.includes(`"${d}"`), `${d} não é mais um documento linkado pela API`);
+    assert.ok(!/fraude|fraud|suspeit|suspect/i.test(readFileSync(join(raiz, "..", d), "utf-8")), d);
+  }
+  const ficha = readFileSync(join(raiz, "..", "docs", "ficha-do-motor.md"), "utf-8");
+  assert.match(ficha, /condenação da CVM ou irregularidade admitida pela companhia/);
+  assert.match(readFileSync(join(raiz, "..", "docs", "en", "engine-card.md"), "utf-8"),
+    /CVM conviction or irregularity admitted by the company/);
+});
+
 test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regra .selo-alerta (pedido de 11/11/2026)", () => {
   const css = fonte("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
   const usos = [...css.matchAll(/([^{}]+)\{([^{}]*var\(--amber-[^{}]*)\}/g)].map((m) => m[1].trim());
   assert.deepEqual(usos, [".selo-alerta"]);
   for (const p of codigo) assert.ok(!/amber/.test(fonte(p)), `${p} usa âmbar fora do CSS do selo`);
   assert.match(css, /\.etiqueta-faixa\{[^}]*background:var\(--brand-soft\);color:var\(--brand\)/);
+});
+
+test("a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {
+  // Os exemplos (docs/exemplos/) trazem a palavra só no assunto de um fato relevante, como a companhia o entregou à
+  // CVM: é citação de documento público, não texto do Chiocca (decisão de Roberto de 30/11/2026). Na tela, o assunto
+  // sai entre aspas (<q>), na tabela com a data de entrega e o link do documento; no PDF, entre aspas, com a data.
+  const exemplos = join(raiz, "..", "docs", "exemplos");
+  const ondeAparece = [];
+  const varre = (x, caminho) => {
+    if (typeof x === "string") {
+      if (/fraude|fraud|suspeit|suspect/i.test(x)) ondeAparece.push(caminho);
+    } else if (Array.isArray(x)) x.forEach((y) => varre(y, `${caminho}[]`));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) varre(v, `${caminho}.${k}`);
+  };
+  for (const arq of readdirSync(exemplos).filter((a) => a.endsWith(".json"))) {
+    varre(JSON.parse(readFileSync(join(exemplos, arq), "utf-8")), "");
+  }
+  assert.ok(ondeAparece.length > 0);
+  assert.deepEqual([...new Set(ondeAparece)], [".o_que_se_sabia.fatos_e_comunicados.itens[].assunto"]);
+  const componente = fonte("components/FatosEComunicados.tsx");
+  assert.match(componente, /<q className="citacao">\{x\.assunto\}<\/q>/);
+  assert.match(componente, /t\.ipe_col_data/);
+  assert.match(fonte("lib/textos.ts"), /ipe_col_assunto: "Assunto \(citação do documento\)"/);
+});
+
+test("o limite da régua do resumo em 30 segundos sai do texto da regra e bate com o estudo 1 (mudança 2 da UX)", async () => {
+  // A régua mostra o valor contra o limite escrito antes. O limite é lido do texto da regra que a API manda, e os do
+  // M-score e do juro implícito são as constantes do estudo 1 (chiocca/sinais_amostra.py); o das regras de decil é o
+  // corte na data, que só existe no texto.
+  const { limiteDaRegra, numeroDoTexto, posicoesNaRegua } = await import("../lib/limiar.mjs");
+  const sinais = readFileSync(join(raiz, "..", "chiocca", "sinais_amostra.py"), "utf-8");
+  const corteM = Number(sinais.match(/^CORTE_M = (-?[\d.]+)$/m)[1]);
+  const spread = Number(sinais.match(/^SPREAD_PP = ([\d.]+)$/m)[1]);
+  const exemplos = join(raiz, "..", "docs", "exemplos");
+  for (const arq of readdirSync(exemplos).filter((a) => a.endsWith(".json"))) {
+    const idioma = arq.endsWith("_pt.json") ? "pt" : "en";
+    const regras = JSON.parse(readFileSync(join(exemplos, arq), "utf-8")).achados.possivel_manipulacao.filter(
+      (a) => a.regra && !a.componente_de && a.alerta_v1 !== undefined,
+    );
+    const limite = Object.fromEntries(regras.map((a) => [a.sinal, limiteDaRegra(a.sinal, a.regra, idioma)]));
+    assert.equal(limite.mscore, corteM, arq);
+    assert.equal(limite.juro, spread, arq);
+    assert.ok(Number.isFinite(limite.dpo) && limite.dpo > 0, `${arq}: corte do DPO na data`);
+  }
+  assert.equal(limiteDaRegra("dpo", "sem número no texto", "pt"), null);
+  assert.equal(numeroDoTexto("1.234,5", "pt"), 1234.5);
+  assert.equal(numeroDoTexto("−1.78", "en"), -1.78);
+  const p = posicoesNaRegua(-0.24, -1.78);
+  assert.ok(p.limite < p.valor && p.limite > 0 && p.valor < 100);
+});
+
+test("a página Método linka destinos que existem, e o menu a mostra (mudança 4 da UX)", () => {
+  const textos = fonte("lib/textos.ts");
+  for (const caminho of [...textos.matchAll(/COMO_REPRODUZIR = \{ pt: "([^"]+)", en: "([^"]+)" \}/g)].flatMap((m) => [m[1], m[2]])) {
+    assert.ok(statSync(join(raiz, "..", caminho)).isFile(), caminho);
+  }
+  assert.match(textos, /COMO_REPRODUZIR = \{ pt: "docs\/como-reproduzir\.md", en: "docs\/en\/how-to-reproduce\.md" \}/);
+  const topo = fonte("components/Topo.tsx");
+  assert.equal([...topo.matchAll(/href="\/metodo"/g)].length, 2, "Método no menu do computador e no do celular");
+  // o resultado honesto vem antes dos destinos, e os números vêm do JSON de "Como o motor foi testado"
+  const metodo = fonte("app/metodo/page.tsx");
+  assert.ok(metodo.indexOf('id="resultado"') < metodo.indexOf('id="titulo-destinos"'));
+  assert.match(metodo, /c\.acerto\.acertados_boba/);
+});
+
+test("a prévia da proposta de UX: fora dos buscadores, com a faixa fixa e os dados da demonstração oficial", () => {
+  // Decisão de Roberto de 30/11/2026: a prévia vai para /chiocca/previa/ no gh-pages, com a faixa "prévia, não é o site
+  // oficial", marcada noindex e sem link do site oficial. Tudo depende de NEXT_PUBLIC_PREVIA=1 no build.
+  const layout = fonte("app/layout.tsx");
+  assert.match(layout, /const PREVIA = process\.env\.NEXT_PUBLIC_PREVIA === "1";/);
+  assert.match(layout, /\.\.\.\(PREVIA \? \{ robots: \{ index: false, follow: false \} \} : \{\}\)/);
+  assert.match(layout, /\{PREVIA && <FaixaPrevia \/>\}/);
+  assert.match(fonte("lib/api.ts"), /const DEMO = process\.env\.NEXT_PUBLIC_DEMO_PATH \?\? `\$\{PREFIXO\}\/demo`;/);
+  assert.match(fonte("lib/textos.ts"), /previa: "Prévia, não é o site oficial/);
+  assert.match(fonte("app/globals.css"), /\.faixa-previa\{position:fixed;/);
+  // nenhuma tela do site linka a prévia
+  for (const p of codigo) {
+    const sem = fonte(p).replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.ok(!/["'`/]previa\b/.test(sem), `${p} linka a prévia`);
+  }
 });

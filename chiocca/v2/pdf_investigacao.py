@@ -421,14 +421,16 @@ def _trechos(xs: list[dict[str, Any]], t: dict[str, Any], lang: str) -> list[str
 FATOS: dict[str, dict[str, str]] = {
     "pt": {"resumo": "Fatos relevantes e comunicados ao mercado entregues até a data (dados abertos do IPE, desde 2010): "
                      "{f} documentos de fato relevante e {c} documentos de comunicado ao mercado.",
-           "janela": "Fatos relevantes entregues nos 24 meses antes da data (de {a} a {b}):",
+           "janela": "Fatos relevantes entregues nos 24 meses antes da data (de {a} a {b}), com o assunto entre aspas, como "
+                      "entregue à CVM (citação do documento, não texto do Chiocca):",
            "sem_janela": "Nenhum fato relevante entregue nos 24 meses antes da data (de {a} a {b}).",
            "versao": "versão {v}", "versoes": "versões {v}", "documentos": "{n} documentos", "e": " e ",
            "resto": "Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no JSON "
                     "e na tela."},
     "en": {"resumo": "Material facts and market notices filed by the date (IPE open data, since 2010): {f} material "
                      "fact documents and {c} market notice documents.",
-           "janela": "Material facts filed in the 24 months before the date (from {a} to {b}):",
+           "janela": "Material facts filed in the 24 months before the date (from {a} to {b}), with the subject in quotation "
+                      "marks, as filed with the CVM (quoted from the filing, not Chiocca's text):",
            "sem_janela": "No material fact filed in the 24 months before the date (from {a} to {b}).",
            "versao": "version {v}", "versoes": "versions {v}", "documentos": "{n} documents", "e": " and ",
            "resto": "Older material facts, the market notices and the link to each document are in the JSON and on "
@@ -487,7 +489,10 @@ def _fatos(fc: dict[str, Any], data_referencia: str, lang: str) -> list[str]:
         out.append(t["janela"].format(**datas))
         for g in linhas_ipe(janela):
             marca = marca_ipe(g, t)
-            out.append(f"- {data(g[0]['data_entrega'], lang)}: {g[0]['assunto']}" + (f" ({marca})" if marca else ""))
+            assunto = (
+                g[0]["assunto"] if g[0].get("assunto_omitido") or g[0].get("assunto_vazio") else f"“{g[0]['assunto']}”"
+            )
+            out.append(f"- {data(g[0]['data_entrega'], lang)}: {assunto}" + (f" ({marca})" if marca else ""))
     else:
         out.append(t["sem_janela"].format(**datas))
     return out + [t["resto"], fc["nota"]]

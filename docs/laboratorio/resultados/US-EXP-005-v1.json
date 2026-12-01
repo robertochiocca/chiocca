@@ -1,0 +1,506 @@
+{
+ "id": "US-EXP-005",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "divisao_no_tempo": {
+  "escolha": [
+   2011,
+   2016
+  ],
+  "intervalo": 2017,
+  "medida": [
+   2018,
+   2024
+  ],
+  "primeiro_corte_da_medida": "2018-05-31",
+  "ultima_janela_da_escolha": "2018-04-30",
+  "primeira_janela_do_intervalo": "2018-05-31"
+ },
+ "conferencia_com_o_registrado": {
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "igual": true
+ },
+ "parte_a": {
+  "regras_e_sinais": {
+   "celulas": [
+    {
+     "regra": "v1",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 4798,
+     "positivas_em_alerta": 157,
+     "dr": 0.015528566572121542,
+     "dr_limite_inferior": 0.011115465310864799,
+     "dr_decis": 0.01446388114171934,
+     "dr_decis_limite_inferior": 0.009775978132247266,
+     "decis_fora": 0
+    },
+    {
+     "regra": "v2",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 4027,
+     "positivas_em_alerta": 103,
+     "dr": 0.00706780736954523,
+     "dr_limite_inferior": 0.0028062398326005587,
+     "dr_decis": 0.005175573972357155,
+     "dr_decis_limite_inferior": 0.0008263364990116338,
+     "decis_fora": 0
+    },
+    {
+     "regra": "mscore",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 560,
+     "positivas_em_alerta": 14,
+     "dr": 0.0057692307692307696,
+     "dr_limite_inferior": -0.004733267653461297,
+     "dr_decis": 0.00682317107147767,
+     "dr_decis_limite_inferior": -0.0043828297415786375,
+     "decis_fora": 0
+    },
+    {
+     "regra": "TATA",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 3420,
+     "positivas_em_alerta": 125,
+     "dr": 0.019093111480174688,
+     "dr_limite_inferior": 0.013783632957078401,
+     "dr_decis": 0.018472886533266893,
+     "dr_decis_limite_inferior": 0.013075007053543279,
+     "decis_fora": 0
+    },
+    {
+     "regra": "DSRI",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 3055,
+     "positivas_em_alerta": 110,
+     "dr": 0.018279715237659828,
+     "dr_limite_inferior": 0.012594368325992027,
+     "dr_decis": 0.01841165456752982,
+     "dr_decis_limite_inferior": 0.01254577282638679,
+     "decis_fora": 0
+    },
+    {
+     "regra": "dpo",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 3024,
+     "positivas_em_alerta": 106,
+     "dr": 0.01721811656104522,
+     "dr_limite_inferior": 0.011699436473394626,
+     "dr_decis": 0.01698403070306161,
+     "dr_decis_limite_inferior": 0.010423556160010995,
+     "decis_fora": 0
+    },
+    {
+     "regra": "juro",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 1452,
+     "positivas_em_alerta": 44,
+     "dr": 0.011455362403710253,
+     "dr_limite_inferior": 0.003894374826006976,
+     "dr_decis": 0.007897319118289076,
+     "dr_decis_limite_inferior": 0.0007049768644619619,
+     "decis_fora": 0
+    },
+    {
+     "regra": "benford",
+     "companhias": 5959,
+     "empresa_anos": 34984,
+     "em_alerta": 3503,
+     "positivas_em_alerta": 77,
+     "dr": 0.002953809176509576,
+     "dr_limite_inferior": -0.0012687300667648112,
+     "dr_decis": 0.0023563001504478234,
+     "dr_decis_limite_inferior": -0.00212508241840488,
+     "decis_fora": 0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "decis": {
+   "celulas": [
+    {
+     "decil": 1,
+     "companhias": 1130,
+     "empresa_anos": 3468,
+     "positivas": 76
+    },
+    {
+     "decil": 2,
+     "companhias": 1421,
+     "empresa_anos": 3462,
+     "positivas": 51
+    },
+    {
+     "decil": 3,
+     "companhias": 1544,
+     "empresa_anos": 3463,
+     "positivas": 66
+    },
+    {
+     "decil": 4,
+     "companhias": 1592,
+     "empresa_anos": 3460,
+     "positivas": 66
+    },
+    {
+     "decil": 5,
+     "companhias": 1604,
+     "empresa_anos": 3463,
+     "positivas": 56
+    },
+    {
+     "decil": 6,
+     "companhias": 1582,
+     "empresa_anos": 3461,
+     "positivas": 47
+    },
+    {
+     "decil": 7,
+     "companhias": 1548,
+     "empresa_anos": 3459,
+     "positivas": 57
+    },
+    {
+     "decil": 8,
+     "companhias": 1480,
+     "empresa_anos": 3464,
+     "positivas": 52
+    },
+    {
+     "decil": 9,
+     "companhias": 1487,
+     "empresa_anos": 3461,
+     "positivas": 89
+    },
+    {
+     "decil": 10,
+     "companhias": 1475,
+     "empresa_anos": 3465,
+     "positivas": 109
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "sem_alavancagem": 358,
+  "positivas": 676
+ },
+ "parte_b": {
+  "escolha": {
+   "exercicios": [
+    2011,
+    2016
+   ],
+   "empresa_anos": 15638,
+   "companhias": 4207,
+   "positivas": 326
+  },
+  "intervalo": {
+   "exercicio": 2017,
+   "empresa_anos": 2452
+  },
+  "medida_periodo": {
+   "exercicios": [
+    2018,
+    2024
+   ],
+   "empresa_anos": 16894,
+   "companhias": 3924,
+   "positivas": 309
+  },
+  "passo_1": {
+   "celulas": [
+    {
+     "sinal": "mscore",
+     "companhias": 4207,
+     "dr_decis": 0.017622761624478255,
+     "dr_decis_limite_inferior": -0.0032021472631689907,
+     "entrou": false
+    },
+    {
+     "sinal": "TATA",
+     "companhias": 4207,
+     "dr_decis": 0.016609282874619265,
+     "dr_decis_limite_inferior": 0.008628468983752108,
+     "entrou": true
+    },
+    {
+     "sinal": "DSRI",
+     "companhias": 4207,
+     "dr_decis": 0.015318174644249689,
+     "dr_decis_limite_inferior": 0.006851487207801642,
+     "entrou": true
+    },
+    {
+     "sinal": "dpo",
+     "companhias": 4207,
+     "dr_decis": 0.018935783448723823,
+     "dr_decis_limite_inferior": 0.00877115800586497,
+     "entrou": true
+    },
+    {
+     "sinal": "juro",
+     "companhias": 4207,
+     "dr_decis": 0.005593699474795786,
+     "dr_decis_limite_inferior": -0.0033863232039080594,
+     "entrou": false
+    },
+    {
+     "sinal": "benford",
+     "companhias": 4207,
+     "dr_decis": 0.006835382634094151,
+     "dr_decis_limite_inferior": -0.0009018948660818795,
+     "entrou": false
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "entraram": [
+   "TATA",
+   "DSRI",
+   "dpo"
+  ],
+  "candidatas": {
+   "celulas": [
+    {
+     "candidata": "v1",
+     "sinais": 3,
+     "precisao_5": 0.026854219948849106,
+     "companhias": 4207
+    },
+    {
+     "candidata": "v2",
+     "sinais": 4,
+     "precisao_5": 0.03964194373401535,
+     "companhias": 4207
+    },
+    {
+     "candidata": "sinal_TATA",
+     "sinais": 1,
+     "precisao_5": 0.04731457800511509,
+     "companhias": 4207
+    },
+    {
+     "candidata": "sinal_DSRI",
+     "sinais": 1,
+     "precisao_5": 0.03580562659846547,
+     "companhias": 4207
+    },
+    {
+     "candidata": "sinal_dpo",
+     "sinais": 1,
+     "precisao_5": 0.034526854219948847,
+     "companhias": 4207
+    },
+    {
+     "candidata": "maior_percentil",
+     "sinais": 3,
+     "precisao_5": 0.049872122762148335,
+     "companhias": 4207
+    },
+    {
+     "candidata": "logistica",
+     "sinais": 3,
+     "precisao_5": 0.028132992327365727,
+     "companhias": 4207
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "escolhida": "maior_percentil",
+  "logistica": {
+   "variaveis": [
+    "constante",
+    "decil_2",
+    "decil_3",
+    "decil_4",
+    "decil_5",
+    "decil_6",
+    "decil_7",
+    "decil_8",
+    "decil_9",
+    "decil_10",
+    "percentil_TATA",
+    "percentil_DSRI",
+    "percentil_dpo"
+   ],
+   "coeficientes": [
+    -3.8741697890469906,
+    -0.25639218882671583,
+    0.10693188136891121,
+    0.027879750324522817,
+    -0.26731309348245824,
+    -0.32269904081946876,
+    0.2714705393588307,
+    0.058021989417102,
+    0.4759303578357428,
+    0.1543435431231515,
+    -0.140907472898321,
+    0.03217429074174341,
+    0.021108596330350782
+   ],
+   "erros_agrupados": [
+    0.30095558361049474,
+    0.2920279191654503,
+    0.2799786650560669,
+    0.29633628086853314,
+    0.32571710125708536,
+    0.3318949912854952,
+    0.2804203289068791,
+    0.3081931422660445,
+    0.27177694310781836,
+    0.31035830504388345,
+    0.29418848665187786,
+    0.2820515007699971,
+    0.26991110897853393
+   ],
+   "empresa_anos": 11185,
+   "companhias_no_ajuste": 3025
+  },
+  "medida": {
+   "celulas": [
+    {
+     "ordenacao": "escolhida",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.029585798816568046,
+     "lift_1%": 1.6175484958158595,
+     "ndcg_1%": 0.02589870466219531,
+     "precisao_5%": 0.040236686390532544,
+     "lift_5%": 2.199865954309569,
+     "ndcg_5%": 0.0834959890966207,
+     "precisao_10%": 0.0378698224852071,
+     "lift_10%": 2.0704620746443,
+     "ndcg_10%": 0.1435773356169955,
+     "dif_precisao_5_contra_alavancagem": 0.00710059171597633,
+     "dif_precisao_5_limite_inferior": -0.007117437722419927,
+     "dr_decis_topo_5": 0.026421390479254472,
+     "dr_decis_topo_5_limite_inferior": 0.012393745488087126
+    },
+    {
+     "ordenacao": "v1",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.023668639053254437,
+     "lift_1%": 1.2940387966526876,
+     "ndcg_1%": 0.02087793969252963,
+     "precisao_5%": 0.027218934911242602,
+     "lift_5%": 1.4881446161505907,
+     "ndcg_5%": 0.05759304400423484,
+     "precisao_10%": 0.028994082840236687,
+     "lift_10%": 1.5851975258995423,
+     "ndcg_10%": 0.109497316749627,
+     "dif_precisao_5_contra_alavancagem": -0.005917159763313612,
+     "dif_precisao_5_limite_inferior": -0.020023557126030624,
+     "dr_decis_topo_5": 0.009752212756863493,
+     "dr_decis_topo_5_limite_inferior": 0.00023517273026003467
+    },
+    {
+     "ordenacao": "v2",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.005917159763313609,
+     "lift_1%": 0.3235096991631719,
+     "ndcg_1%": 0.005081301994193005,
+     "precisao_5%": 0.021301775147928994,
+     "lift_5%": 1.1646349169874188,
+     "ndcg_5%": 0.04201307994442593,
+     "precisao_10%": 0.0242603550295858,
+     "lift_10%": 1.3263897665690048,
+     "ndcg_10%": 0.08806943312628782,
+     "dif_precisao_5_contra_alavancagem": -0.01183431952662722,
+     "dif_precisao_5_limite_inferior": -0.024881516587677725,
+     "dr_decis_topo_5": 0.001136790184834709,
+     "dr_decis_topo_5_limite_inferior": -0.007014215129795799
+    },
+    {
+     "ordenacao": "alavancagem",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.023668639053254437,
+     "lift_1%": 1.2940387966526876,
+     "ndcg_1%": 0.02496988418499608,
+     "precisao_5%": 0.033136094674556214,
+     "lift_5%": 1.8116543153137628,
+     "ndcg_5%": 0.0713823362195831,
+     "precisao_10%": 0.033136094674556214,
+     "lift_10%": 1.8116543153137628,
+     "ndcg_10%": 0.1279569425561161
+    },
+    {
+     "ordenacao": "historico_402",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.005917159763313609,
+     "lift_1%": 0.3235096991631719,
+     "ndcg_1%": 0.005741468416407539,
+     "precisao_5%": 0.007100591715976331,
+     "lift_5%": 0.38821163899580624,
+     "ndcg_5%": 0.014821862516118911,
+     "precisao_10%": 0.015976331360946745,
+     "lift_10%": 0.873476187740564,
+     "ndcg_10%": 0.0566890475948792,
+     "dif_precisao_5_contra_alavancagem": -0.026035502958579884,
+     "dif_precisao_5_limite_inferior": -0.0378698224852071
+    },
+    {
+     "ordenacao": "sorteio",
+     "companhias": 3924,
+     "empresa_anos": 16894,
+     "positivas": 309,
+     "precisao_1%": 0.01829051734343554,
+     "lift_1%": 1.0,
+     "precisao_5%": 0.01829051734343554,
+     "lift_5%": 1.0,
+     "precisao_10%": 0.01829051734343554,
+     "lift_10%": 1.0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "criterio": {
+   "dr_decis_topo_5_limite_inferior": 0.012393745488087126,
+   "dif_precisao_5_limite_inferior": -0.007117437722419927,
+   "acrescenta": false
+  }
+ },
+ "execucao": {
+  "commit": "e664e851053fcba26edf97a026c35ae7ef5abf78",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-11-30T17:01:36+00:00",
+  "semente": 20270430,
+  "reamostragens": 10000,
+  "fim": "2026-11-30T17:04:49+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "submissions": {
+    "sha256": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
+    "origem": "local"
+   }
+  }
+ }
+}

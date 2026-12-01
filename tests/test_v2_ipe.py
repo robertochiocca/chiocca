@@ -153,15 +153,16 @@ def test_pdf_fatos_relevantes_dos_24_meses_e_o_resto_no_json(brutos: Path) -> No
     resumo = pdf_investigacao.FATOS["pt"]["resumo"].format(f="3", c="2")
     assert "3 documentos de fato relevante e 2 documentos de comunicado ao mercado" in resumo
     assert resumo.startswith("Fatos relevantes e comunicados ao mercado entregues até a data") and resumo in ls
-    i = ls.index("Fatos relevantes entregues nos 24 meses antes da data (de 01/05/2020 a 30/04/2022):")
-    assert ls[i + 1] == "- 12/03/2021: Aumento de capital (reapresentação) (versão 2)"
+    # o assunto sai entre aspas, como citação do documento (complemento do BR-02, 30/11/2026)
+    i = ls.index(pdf_investigacao.FATOS["pt"]["janela"].format(a="01/05/2020", b="30/04/2022"))
+    assert ls[i + 1] == "- 12/03/2021: “Aumento de capital (reapresentação)” (versão 2)"
     assert ls[i + 2].startswith("- 10/03/2021: ")
     assert not any("Apresentação de resultados" in x for x in ls)  # comunicado: só a contagem no PDF
     assert pdf_investigacao.FATOS["pt"]["resto"] in ls
     fc = ipe.lista("777", date(2024, 12, 31), "en", brutos)
     ls = pdf_investigacao.linhas(_inv_com(fc, "2024-12-31", "en"))
-    i = ls.index("Material facts filed in the 24 months before the date (from 2023-01-01 to 2024-12-31):")
-    assert ls[i + 1] == "- 2024-06-01: Recuperação judicial ajuizada" and not ls[i + 2].startswith("- 2021")
+    i = ls.index(pdf_investigacao.FATOS["en"]["janela"].format(a="2023-01-01", b="2024-12-31"))
+    assert ls[i + 1] == "- 2024-06-01: “Recuperação judicial ajuizada”" and not ls[i + 2].startswith("- 2021")
 
 
 def test_pdf_sem_fato_relevante_na_janela(brutos: Path) -> None:
@@ -266,8 +267,8 @@ def test_versoes_e_repetidos_numa_linha_e_links_antigos(tmp_path: Path) -> None:
     assert not any(x["link_pode_nao_abrir"] for x in fc["itens"] if x["protocolo"] != "P10")
     ls = pdf_investigacao.linhas(_inv_com(fc, "2023-12-31"))
     assert "- 20/01/2023: sem assunto nos dados abertos; ver o documento na CVM (versões 1 e 2)" in ls
-    assert "- 13/01/2023: Tutela de urgência cautelar (versões 1 e 2)" in ls
-    assert "- 12/01/2023: Esclarecimentos sobre notícia (2 documentos)" in ls
+    assert "- 13/01/2023: “Tutela de urgência cautelar” (versões 1 e 2)" in ls
+    assert "- 12/01/2023: “Esclarecimentos sobre notícia” (2 documentos)" in ls
     assert sum(1 for x in ls if "Tutela de urgência cautelar" in x) == 1
 
 

@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from chiocca import base
 from chiocca.cvm import Fontes
-from chiocca.v2 import api, armazem, demonstracao, demonstracao_estatica, pdf_investigacao
+from chiocca.v2 import api, armazem, demonstracao, demonstracao_estatica, pdf_investigacao, reproducao_manual
 from chiocca.v2.linhagem import Localizador
 from tests.test_base import mundo  # noqa: F401  (fixture)
 from tests.test_v2_api import sem_rede  # noqa: F401  (fixture)
@@ -126,8 +126,7 @@ DEMO = demonstracao_estatica.DESTINO
 )
 def test_amostra_da_demonstracao_real_igual_a_api() -> None:
     indice = json.loads((DEMO / "indice.json").read_text(encoding="utf-8"))
-    entradas = [(e["cd_cvm"], d, exs[-1]) for e in indice["empresas"] for d, exs in e["datas"].items()]
-    amostra = [entradas[0], entradas[len(entradas) // 2], entradas[-1]]  # três entradas fixas, sem sorteio
+    amostra = reproducao_manual.entradas_da_amostra(indice)  # três entradas fixas, sem sorteio
     fa = armazem.FontesArmazem()
     loc = Localizador(base.BRUTOS, fa.cache_enet, base.RAIZ / "data" / "manifesto_brutos.csv")
     with TestClient(api.criar_app(lambda: fa, loc, modo_demonstracao=True)) as c:
@@ -137,7 +136,9 @@ def test_amostra_da_demonstracao_real_igual_a_api() -> None:
                 arquivo = json.loads((pasta / f"{lang}.json").read_text(encoding="utf-8"))
                 q = {"data_referencia": data, "idioma": lang}
                 da_api = c.get(f"/api/v1/investigacoes/{cd}/{ex}", params=q).json()
-                assert sem_carimbos(arquivo) == sem_carimbos(da_api)
+                # sem os dois campos voláteis do download dos documentos do leitor (BR-03, 30/11/2026)
+                volateis = reproducao_manual.sem_campos_volateis
+                assert volateis(sem_carimbos(arquivo)) == volateis(sem_carimbos(da_api))
                 assert (pasta / f"{lang}.pdf").read_bytes() == pdf_investigacao.gerar(arquivo)
 
 

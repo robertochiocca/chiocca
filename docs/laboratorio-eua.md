@@ -1,53 +1,74 @@
-# Laboratório dos EUA: proposta (portão 3)
+# Laboratório dos EUA: proposta aprovada (portão 3)
 
-> Só documento, para a revisão de Roberto (30/11/2026). Nada do laboratório é implementado antes da aprovação (portão 4). Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e). A versão em inglês vem depois da revisão.
+> Redirecionada por Roberto em 30/11/2026 para a validação empírica (seção 9), com a nova ordem da fila (seção 7) e o plano da confirmação (seção 10). Aprovada por Roberto em 30/11/2026, com quatro acréscimos: a reserva de dados para um teste confirmatório futuro, os grupos pequenos, um experimento por vez e o repositório privado só neste ambiente. Eles entram nas seções 1, 2, 4 e 7, e as decisões estão na seção 8. O portão 4 implementa só a estrutura comum; nenhum experimento roda antes de a ficha dele ser aprovada. Todo experimento daqui é exploratório e leva o rótulo "exploratório, não registrado". Nenhum muda o resultado registrado do estudo dos EUA nem as três ressalvas documentadas ao lado dele (EUA-01, EUA-02 e EUA-06e).
 
 ## 1. O que o laboratório é, e o que não é
 
-- **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada. Um teste confirmatório novo nos EUA exigiria dados posteriores ao congelamento e um pré-registro próprio.
+- **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada.
+- **Dados reservados para um teste confirmatório futuro (acréscimo a).** O laboratório só lê:
+  - os exercícios de 2011 a 2024 (o exercício é o ano da data de referência, como no estudo); 2009 e 2010 só para os AAERs, como na seção 8 do pré-registro dos EUA;
+  - os 8-K entregues até 30/04/2026, o horizonte registrado;
+  - os 10-Q e 10-Q/A de exercícios de 2011 a 2024, só para o R5 do US-EXP-006 (extensão aprovada por Roberto em 30/11/2026).
+
+  Nenhum 10-K, 10-K/A, 10-Q ou 10-Q/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do `submissions.zip` de 29/11/2026: o filtro vem antes da leitura (seção 4). Nenhum trimestre novo dos Financial Statement Data Sets é baixado. Um teste confere tudo isso. Qualquer hipótese que sair do laboratório só vira teste num pré-registro novo, com esses dados reservados.
 - **O rótulo é uma declaração, não um problema confirmado.** O desfecho é o 8-K com o item 4.02: a ausência dele não prova ausência de problema, e uma taxa de alerta não é taxa de falso positivo sem um rótulo adequado. Nada é chamado de fraude.
 - **Os EUA não valem automaticamente para o Brasil.** Nada do laboratório muda os estudos brasileiros, os motores congelados ou o produto. Nada novo usa exercícios brasileiros de 2024 em diante; os diagnósticos brasileiros com 2010 a 2023 ficam fora deste documento.
-- **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles.
+- **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles, e um teste confere.
 
 ## 2. Arquitetura e limites
 
-- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem `registro.py` (as fichas dos experimentos e a conferência delas), `procedencia.py` (de onde vem cada dado e o SHA-256 conferido), `saida.py` (a gravação só de agregados) e um módulo por experimento em `chiocca/laboratorio/eua/`.
-- **Reaproveitamento sem mexer:** as funções congeladas entram só por importação, sem cópia nem mudança: o mapa das contas (`chiocca/eua/mapa.py`), os sinais do v1 (`chiocca/sinais/`), o Benford e o escore do v2 (`chiocca/v2/motor_v2/`) e as medidas do estudo 2 (`chiocca/v2/estudo2/secundaria.py`: taxas, DR, bootstrap por companhia, limite inferior e ranking). Quando um experimento precisar de uma variação que a função congelada não oferece (por exemplo, o escore sem um sinal), ela é escrita no laboratório, com um teste que reproduz a função congelada quando a variação é desligada.
+- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem:
+  - `registro.py`: as fichas dos experimentos e a conferência delas;
+  - `reserva.py`: o único caminho de leitura dos dados americanos, com o filtro da reserva (seção 4);
+  - `procedencia.py`: de onde vem cada dado e o SHA-256 conferido;
+  - `saida.py`: a gravação só de agregados, com a regra dos grupos pequenos;
+  - um módulo por experimento em `chiocca/laboratorio/eua/`, só depois da aprovação da ficha.
+- **Reaproveitamento sem mexer:** as funções congeladas entram só por importação, sem cópia nem mudança: a leitura dos dados (`chiocca/eua/estudo.py` e `chiocca/eua/itens.py`), o mapa das contas (`chiocca/eua/mapa.py`), os sinais do v1 (`chiocca/sinais/`), o Benford e o escore do v2 (`chiocca/v2/motor_v2/`) e as medidas do estudo 2 (`chiocca/v2/estudo2/secundaria.py`: taxas, DR, bootstrap por companhia, limite inferior e ranking). Quando um experimento precisar de uma variação que a função congelada não oferece (por exemplo, o escore sem um sinal), ela é escrita no laboratório, com um teste que reproduz a função congelada quando a variação é desligada.
 - **Sem dependência nova:** só o que já está em `requirements-lock.txt` (pandas e numpy).
 - **Barreiras, com teste:**
-  - nenhum código congelado, do produto ou dos estudos importa o laboratório;
+  - nenhum código congelado, do produto ou dos estudos importa o laboratório, e nada do laboratório aparece no README, no site ou na API;
   - o laboratório não escreve em nenhum arquivo registrado, em `docs/eua_*`, em `docs/carimbos/` nem em `resultados/eua/`, que ele só lê;
+  - só `reserva.py` abre os arquivos de dados americanos, e nenhum módulo do laboratório baixa nada da SEC (acréscimo a);
+  - o repositório privado só é lido neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial vai para log (acréscimo d, seção 4);
   - os testes de congelamento e de proteção do resultado (`tests/test_eua_protecao.py`) continuam valendo sem exceção.
 - **Saídas:**
   - as tabelas intermediárias ficam em `resultados/laboratorio/`, fora do Git;
   - no Git, só agregados, em `docs/laboratorio/`, num JSON por execução e num documento gerado dele, com teste de igualdade;
   - nenhum JSON do laboratório tem coluna ou chave por companhia (CIK, código, versão), e um teste confere;
   - nenhuma lista ou ordem de empresas por alerta, nem em log.
-- **Execução:** um comando por experimento (`python -m chiocca.laboratorio.eua US-EXP-001 --rodar`). Ele recusa rodar se:
-  - a ficha do experimento não estiver commitada;
+- **Grupos pequenos (acréscimo b):** nenhum agregado publicado, em `docs/laboratorio/` ou no log, tem menos de 5 companhias distintas (CIK) numa célula: setor, quintil ou o cruzamento dos dois.
+  - A célula de setor com menos de 5 companhias entra em "outros"; se "outros" também ficar com menos de 5, é suprimido.
+  - A célula de quintil, ou de setor cruzado com quintil, com menos de 5 companhias é suprimida.
+  - Cada saída diz quantas células entraram em "outros" e quantas foram suprimidas.
+  - `saida.py` só grava uma tabela em que cada célula traz o número de companhias, e recusa a gravação se alguma célula publicada tiver menos de 5. Um teste confere.
+- **Execução:** um comando por experimento (`python -m chiocca.laboratorio.eua EUA-03 --rodar`). Ele recusa rodar se:
+  - a ficha do experimento não estiver commitada ou não tiver a aprovação de Roberto registrada;
+  - uma ficha anterior ainda não tiver o resultado e o relatório curto (acréscimo c);
   - o código tiver mudança local;
   - um dado não tiver o SHA-256 da ficha;
-  - o resultado já existir. Uma nova versão do experimento exige uma ficha nova, com outro ID de versão.
-- **CI:** os testes do laboratório rodam no CI com dados sintéticos; as execuções reais são manuais, no ambiente que tem os dados.
+  - o resultado já existir. Uma nova versão do experimento exige uma ficha nova, com outro número de versão.
+- **CI:** os testes do laboratório rodam no CI só com dados sintéticos; as execuções reais são manuais, neste ambiente, que tem os dados.
 
 ## 3. Registro de experimentos
 
-Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com o documento gerado ao lado, commitada antes de rodar. Os campos:
+Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>-v<versão>.json`, com o documento gerado ao lado, commitada antes de rodar. Os campos:
 
 | Campo | O que traz |
 | --- | --- |
-| ID e versão | por exemplo, `US-EXP-001`, versão 1 |
+| ID e versão | por exemplo, `EUA-03`, versão 1 |
 | Objetivo e hipótese | a pergunta e o que se espera, escrito antes |
-| Classificação | exploratório, desenvolvimento, validação ou confirmatório; todos os desta fila são exploratórios |
+| Classificação | exploratório, desenvolvimento, validação ou confirmatório; todos os desta fila são exploratórios, com o rótulo "exploratório, não registrado" |
+| Usa o desfecho | sim ou não; sem o desfecho, nenhuma coluna dele é lida |
 | Versões de código e de dados | o commit da ficha e o do código; o SHA-256 de cada entrada (seção 4) |
-| Universo, período, corte e critérios | quem entra, os exercícios, a versão pública no corte do cálculo único, as exclusões |
+| Universo, período, corte e critérios | quem entra, os exercícios (dentro da reserva), a versão pública no corte do cálculo único, as exclusões; se usa 2009 e 2010 para os AAERs |
 | Linhas de base | contra o que se compara (a regra boba, o v1, o v2, um sinal isolado) |
 | Métricas | as medidas, com o intervalo e a regra de leitura |
 | Parâmetros e sementes | quintis, orçamentos, número de reamostragens, semente |
 | Ambiente | Python, o lock e a máquina |
 | Decisões escritas antes de rodar | as da seção 6 para o experimento |
 | O que o resultado não pode dizer | os limites da seção 1 e os próprios |
-| Resultados e limitações | preenchidos só pela execução, num JSON separado (`docs/laboratorio/resultados/<ID>.json`), com o commit, o Python, o SHA-256 do lock e das entradas, a semente e as horas de início e fim |
+| Aprovação | a data e a mensagem de Roberto que aprovou a ficha, gravadas num commit próprio, depois da aprovação |
+| Resultados e limitações | preenchidos só pela execução, num JSON separado (`docs/laboratorio/resultados/<ID>-v<versão>.json`), com o commit, o Python, o SHA-256 do lock e das entradas, a semente e as horas de início e fim, e um relatório curto ao lado |
 
 ## 4. Versionamento e procedência dos dados
 
@@ -55,15 +76,23 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com
 | --- | --- | --- |
 | Tabela por empresa-ano do cálculo único (78 colunas, com alerta por companhia e o desfecho) | `resultados/eua/empresa_anos.csv.gz`, fora do Git; cópia durável no repositório privado `chiocca-dados-privados` (commit `360bb0a`) | SHA-256 registrado em `docs/eua_depois_do_resultado.json`; nunca vai para documento, log, repositório público ou release pública |
 | `submissions.zip` do dia do cálculo (8-K) | `data/eua/edgar/`; cópia durável no repositório privado, em Git LFS | SHA-256 no manifesto (`data/eua_manifesto.csv`) e na execução do resultado; só para experimento que precise das datas dos 8-K além da coluna do desfecho |
-| Financial Statement Data Sets (68 trimestres) | `data/eua/fsds/`, fora do Git | dado público da SEC; SHA-256 no manifesto; os do dia do cálculo eram idênticos aos da Fase 0. Se faltarem, são baixados de novo da SEC e conferidos pelo manifesto |
+| Financial Statement Data Sets (68 trimestres, de 2009q1 a 2025q4) | `data/eua/fsds/`, fora do Git | dado público da SEC; SHA-256 no manifesto; os do dia do cálculo eram idênticos aos da Fase 0. O laboratório não baixa nenhum: se faltar um dos 68, recusa |
 | Tabelas dos AAERs (era-py) | `data/eua/era_py/`, fora do Git | SHA-256 no manifesto |
 | Série DFF | `data/eua_dff.csv`, no Git | SHA-256 no manifesto e no registro do estudo |
 
-**Como o laboratório lê os dados do repositório privado sem expor a tabela por companhia:**
+**A reserva, na leitura (acréscimo a).** Todo dado americano passa por `reserva.py`, que filtra antes de ler:
+1. **Financial Statement Data Sets:** só os 68 trimestres do manifesto. A leitura é a congelada (`estudo.le_trimestre`), com os exercícios da janela: o índice `sub.txt` é filtrado pelo ano da data de referência antes de abrir `num.txt` e `pre.txt`, e só os números das entregas da janela são lidos. Os 10-K e 10-K/A de exercício de 2025 em diante saem no índice; nenhum número deles é lido. Os 10-Q (`reserva.le_tags_10q`) passam pelo mesmo índice antes de abrir o `num.txt`: ficam só os de exercício de 2011 a 2024, com o `fy` até 2024, a data até 31/12/2024 e o fim do exercício a até 10 dias da data de referência de uma empresa-ano da tabela da mesma companhia, o que deixa de fora os exercícios de 52 ou 53 semanas que terminam em janeiro de 2025.
+2. **`submissions.zip`:** a leitura é a congelada (`itens.entregas`), que descarta cada entrega posterior a 30/04/2026 ao percorrer o arquivo, antes de devolvê-la.
+3. **Tabela do cálculo único:** as linhas de 2009 e 2010 saem na leitura, salvo quando a ficha declara o uso para os AAERs; nesse caso, o resultado desses anos só pode ser a contagem dos AAERs.
+4. **Conferência depois da leitura:** nenhum exercício fora de 2011 a 2024 (ou de 2009 a 2024, com os AAERs) e nenhuma data de 8-K depois de 30/04/2026 no que a leitura devolve; se aparecer, recusa.
+
+**Como o laboratório lê os dados do repositório privado sem expor a tabela por companhia (acréscimo d):**
 1. `procedencia.py` procura o arquivo local e confere o SHA-256 registrado.
-2. Se ele faltar, clona o repositório privado com a credencial do ambiente numa pasta fora do Git (`data/privado/`, que entra no `.gitignore`), baixa só o arquivo pedido (`git lfs pull --include`) e confere o SHA-256. Se não bater, recusa.
-3. A tabela é lida em memória. Nenhuma cópia dela vai para `docs/`, para o log ou para um JSON versionado, e o documento só cita o nome do repositório privado, sem link para arquivo.
-4. Cada resultado registra, por entrada, o caminho, o SHA-256 e a origem (local, repositório privado ou SEC).
+2. Se ele faltar, lê do repositório privado, numa pasta fora do Git (`data/privado/`, que entra no `.gitignore`): baixa só o arquivo pedido (`git lfs pull --include`) e confere o SHA-256. Se não bater, recusa.
+3. **Só neste ambiente.** Com a variável `CI` ou `GITHUB_ACTIONS` definida, `procedencia.py` recusa ler o repositório privado e a tabela por companhia; nenhum workflow menciona o repositório privado; os testes do CI usam só dados sintéticos.
+4. **Nenhuma credencial em log.** O endereço do repositório é fixo e sem credencial (o acesso vem do próprio ambiente), e um endereço com credencial é recusado; a saída do git não é impressa, e as mensagens de erro passam por um filtro que apaga qualquer credencial.
+5. A tabela é lida em memória. Nenhuma cópia dela vai para `docs/`, para o log ou para um JSON versionado, e o documento só cita o nome do repositório privado, sem link para arquivo.
+6. Cada resultado registra, por entrada, o caminho, o SHA-256 e a origem (local ou repositório privado).
 
 ## 5. Reprodução das execuções
 
@@ -73,7 +102,42 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>.json`, com
 
 ## 6. Fila de experimentos candidatos
 
-Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado).
+Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado). Em todos, os setores e os quintis seguem a regra dos grupos pequenos (seção 2). Da avaliação do US-EXP-006 e da ficha do US-EXP-007 em diante, a DR também é relatada dentro dos decis do Z'' de Altman, como descrição escrita antes (seção 8); o critério de "acrescenta" continua sendo a alavancagem.
+
+### US-EXP-005 · Além do endividamento
+
+- **Objetivo:** saber se algum sinal traz informação sobre a republicação além do endividamento (seção 9).
+- **Parte A:** a DR de cada regra (v1, v2) e de cada sinal isolado (M-score, TATA, DSRI, salto do DPO, juro implícito, Benford) dentro dos decis de alavancagem de cada exercício, combinada entre os decis, com bootstrap por companhia, ao lado da DR sem estratificar.
+- **Parte B, com divisão no tempo:** toda escolha (sinais, combinação, desempate) só com os exercícios de 2011 a 2016, com 2017 de intervalo (ajuste de Roberto de 30/11/2026: um rótulo só entra numa escolha se a janela dele fechou antes do primeiro corte do período de medida), e a direção fixada pelo mecanismo. Depois, uma única medida em 2018 a 2024, contra a ordenação só pela alavancagem, nos orçamentos de 1%, 5% e 10%, com a diferença pareada e o bootstrap por companhia.
+- **Linhas de base:** a alavancagem; o histórico de 8-K com o item 4.02 já conhecido na data de corte (só os 8-K anteriores ao corte de cada empresa-ano); o sorteio com o mesmo orçamento.
+- **Modelos:** só regras e, no máximo, uma logística com os decis de alavancagem e os sinais que já existem, com erro agrupado por companhia; nenhuma variável nova e nenhum aprendizado de máquina.
+- **Na ficha, antes de rodar:** os critérios de "acrescenta" e de "não acrescenta", por extenso.
+- **Limite:** 2018 a 2024 já entrou no resultado registrado como agregado; a divisão reduz o viés, mas não o elimina.
+
+### US-EXP-006 · Rastro do dinheiro
+
+- **Objetivo:** medir caixa e lucro cuja origem os próprios dados públicos não explicam, pelos seis componentes de [`docs/rastro-do-dinheiro.md`](rastro-do-dinheiro.md), descontados os explicadores legítimos visíveis.
+- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A ficha foi aprovada com ajustes em 30/11/2026 (seção 8); a reserva passa a cobrir os 10-Q, para o R5, no commit da implementação, com o filtro por exercício e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido. A cobertura foi aceita em 01/12/2026; a ficha da avaliação (US-EXP-006, versão 2) espera a aprovação de Roberto.
+
+### US-EXP-008 · M-score com cobertura ampliada
+
+- **Motivo:** o EUA-03 mostrou que o M-score só existe em 16,7% das não financeiras americanas; das sem SG&A, 42,2% trazem o mesmo conceito pela soma das despesas gerais e administrativas com as de vendas; das sem dívida de longo prazo, 9.625 também não têm juros.
+- **Variantes, todas escritas antes de qualquer contagem com o desfecho:**
+  - a) o M-score de oito variáveis com as contas completadas só pelo mesmo conceito (o grupo 1 do EUA-03: a SG&A pela soma; a dívida de longo prazo pela dívida total menos a parcela corrente);
+  - b) a variante (a) mais a dívida de longo prazo igual a zero quando a companhia não tem nenhuma tag de dívida nem de juros em t e em t−1, uma suposição declarada como tal;
+  - c) a versão de cinco variáveis do próprio Beneish (1999), só com os coeficientes e o corte do artigo, conferidos no texto com página. O artigo não está no ambiente (verificado em 30/11/2026): sem ele, a variante não roda, a ficha diz isso, e Roberto providencia o PDF.
+- **Ordem:** primeiro a cobertura de cada variante, sem o desfecho; depois a avaliação pelo método do US-EXP-005 (a mesma divisão no tempo, dentro dos decis de alavancagem, contra a alavancagem e o histórico de 4.02).
+- **Limite:** o mapa congelado não muda; as variantes são candidatas ao teste confirmatório. A ficha vem depois do resultado do US-EXP-005.
+
+### US-EXP-007 · Linha de base no estilo Bao
+
+- **Objetivo:** a régua de cima, o quanto um algoritmo sem teoria tira dos mesmos números; a regra boba é a régua de baixo.
+- **Entrada:** as mesmas empresa-anos, com cerca de 28 números brutos das demonstrações na versão pública no corte (caixa, recebíveis, estoques, ativo, passivo circulante, dívida, receita, custo, lucro e outros), sem índices montados à mão, como em Bao e outros (2020).
+- **Modelo:** um conjunto de árvores para eventos raros, como o RUSBoost de Bao, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024.
+- **A lição de Walker (Econ Journal Watch, 2021):** cada episódio conta uma vez, e uma companhia que já tinha republicado não infla o resultado; o histórico de 4.02 é linha de base.
+- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o histórico de 4.02, o v1, o v2, as variantes do US-EXP-008 e os componentes do rastro; métricas: precisão no topo, lift e NDCG@k.
+- **Limites:** nunca entra no produto (é caixa-preta), não mexe nos motores e não é comparável com os números do artigo de Bao (outro desfecho, outro período, outra fonte).
+- **Dependência:** a ficha propõe a biblioteca (por exemplo, scikit-learn), a versão e o motivo, restrita ao laboratório; nenhuma dependência entra antes da aprovação da ficha por Roberto.
 
 ### US-EXP-001 · Confusão estrutural
 
@@ -85,11 +149,12 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - a definição de cada variável, pelas contas do mapa congelado na versão usada;
   - a intensidade do imobilizado como imobilizado ÷ ativo: é um desvio declarado da definição de Young, que usa valor de mercado;
-  - a janela da volatilidade (por exemplo, o desvio-padrão do ROA nos até três exercícios anteriores);
+  - a janela da volatilidade (por exemplo, o desvio-padrão do ROA nos até três exercícios anteriores), que não volta antes de 2011, pela reserva;
   - os quintis dentro do exercício (`qcut` sobre `rank(method="first")`), e o que fazer com a variável faltante (fora do quintil, contada);
-  - o setor: SIC de 2 dígitos, com um mínimo de empresa-anos por célula e um grupo "outros";
+  - o setor: SIC de 2 dígitos, com a regra dos grupos pequenos;
   - se a parte B roda, e com que semente e quantas reamostragens.
 - **Limites:** as mesmas variáveis também se associam às republicações, e confusão e mecanismo não se separam com estes dados; muitas comparações, sem correção, descritas como tal.
+- **Perguntas de falsos positivos (30/11/2026):** o alerta se concentra nas mais endividadas? Pune crescimento alto, intensidade de imobilizado ou porte? Só agregados, com o mínimo de 5 companhias por célula.
 
 ### US-EXP-002 · Estabilidade e taxa de alerta
 
@@ -98,9 +163,10 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - o par de exercícios seguidos: mesmo CIK, as duas empresa-anos avaliadas;
   - a medida de sobreposição (por exemplo, a fração em comum sobre a união);
-  - a granularidade do setor;
+  - a granularidade do setor, com a regra dos grupos pequenos;
   - como tratar os empates no quantil do v2.
 - **Limites:** estabilidade não é validade; nenhuma leitura de acerto.
+- **Pergunta de falsos positivos (30/11/2026):** quanto o alerta persiste de um ano para o outro na mesma companhia. Só agregados, com o mínimo de 5 companhias por célula.
 
 ### US-EXP-003 · Orçamento fixo de investigação
 
@@ -120,6 +186,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - o desempate (CIK e exercício) e a posição das empresa-anos sem valor (no fim);
   - a semente e o número de reamostragens.
 - **Limites:** o rótulo é a declaração de não confiabilidade; muitas ordenações sobre os mesmos dados, então só descrição.
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024.
 
 ### US-EXP-004 · Diagnóstico e ablação por sinal
 
@@ -133,6 +200,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
   - se o quantil de 90% é refeito em cada ablação;
   - as métricas, a semente e o número de reamostragens.
 - **Limites:** ablação sobre os mesmos dados; não diz qual sinal "funciona".
+- **Divisão no tempo (30/11/2026):** como no US-EXP-005, toda escolha só com os exercícios de 2011 a 2016, 2017 de intervalo e uma única medida em 2018 a 2024.
 
 ### EUA-02 · Sensibilidade aos juros pagos
 
@@ -164,22 +232,164 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões a escrever antes de rodar:**
   - a lista de tags candidatas de cada conta, escrita antes de qualquer contagem, como nas ampliações da seção 3.1.1 do pré-registro dos EUA, com o critério "do mesmo conceito";
   - o valor e a data (na data de referência, anual quando é fluxo);
-  - os quintis e a granularidade do setor.
+  - os quintis e a granularidade do setor, com a regra dos grupos pequenos.
 - **Limites:** a presença de uma tag não prova o mesmo conceito; o mapa congelado não muda.
 
-## 7. Ordem proposta e portões
+## 7. Ordem e portões
 
-1. **Portão 4 (implementação isolada do que Roberto aprovar):** primeiro a estrutura comum (o registro, a procedência, a saída só de agregados e as barreiras, com testes); depois as fichas. Roberto aprova cada ficha antes de rodar.
-2. **Ordem dos experimentos:**
-   - primeiro os que não usam o desfecho: EUA-03, US-EXP-002 e a parte A do US-EXP-001;
-   - depois os que usam: EUA-06e, EUA-02, US-EXP-004, a parte B do US-EXP-001 e US-EXP-003.
+1. **Portão 4 (implementação isolada do que Roberto aprovou):** só a estrutura comum: o registro, a reserva, a procedência, a saída só de agregados, as barreiras e o teste da reserva, com testes e o CI relatado job por job. Feito em 30/11/2026; nenhum experimento roda sem a ficha aprovada.
+2. **Um experimento por vez (acréscimo c):** a ficha, a aprovação de Roberto, a execução, um relatório curto e só então a próxima ficha. O registro recusa uma ficha nova enquanto a anterior não tiver o resultado e o relatório, e o comando recusa rodar uma ficha sem a aprovação registrada.
+3. **Ordem dos experimentos (fila atualizada por Roberto em 30/11/2026, depois do EUA-03):**
+   1. US-EXP-005 · além do endividamento (ficha aprovada com três ajustes);
+   2. US-EXP-008 · M-score com cobertura ampliada (ficha depois do resultado do US-EXP-005);
+   3. US-EXP-006 · rastro do dinheiro: a cobertura e depois a avaliação, pelo mesmo método;
+   4. US-EXP-007 · linha de base no estilo Bao;
+   5. US-EXP-003 e US-EXP-004, com a mesma divisão no tempo;
+   6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
+   7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 
-   Descrever antes de medir reduz a tentação de ajustar as escolhas pelo resultado.
-3. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
-4. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a ficha da avaliação do rastro (US-EXP-006, versão 2), com o desfecho, espera a aprovação de Roberto.
 
-## 8. O que fica para a decisão de Roberto
+4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
+5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
 
-- A arquitetura: o pacote `chiocca/laboratorio/`, as pastas `docs/laboratorio/` e `resultados/laboratorio/`, o comando por experimento e a leitura do repositório privado.
-- A fila e a ordem da seção 7.
-- Em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
+## 8. Decisões de Roberto (30/11/2026)
+
+- **Aprovado como proposto:** a arquitetura (`chiocca/laboratorio/`, `docs/laboratorio/` e `resultados/laboratorio/`), as barreiras com teste, a ordem da seção 7, o rótulo "exploratório, não registrado" e nada do laboratório no README, no site ou na API.
+- **Os quatro acréscimos:**
+  - a) a reserva de dados para um teste confirmatório futuro (seções 1 e 4);
+  - b) os grupos pequenos: nenhuma célula publicada com menos de 5 companhias (seção 2);
+  - c) um experimento por vez (seção 7);
+  - d) o repositório privado só neste ambiente, nunca no GitHub Actions nem no CI, e nenhuma credencial em log (seção 4).
+- **Leitura dos grupos pequenos, para Roberto confirmar ou mudar:** a célula é o grupo de companhias definido pelo setor, pelo quintil ou pelo cruzamento dos dois, e conta-se o número de companhias distintas (CIK) do grupo. Uma contagem de empresa-anos dentro de uma célula com 5 ou mais companhias pode ser pequena (por exemplo, poucas empresa-anos sem uma conta num setor grande).
+- **Decisões de 30/11/2026, na mesma revisão do EUA-03:** a ficha do EUA-03 aprovada como está, com a leitura dos grupos pequenos confirmada; o laboratório redirecionado para a validação empírica (seção 9), com a nova ordem da fila (seção 7); a ficha do US-EXP-005 e, depois dela, a do US-EXP-006 (cobertura) para a aprovação de Roberto; o plano da confirmação (seção 10), só como plano.
+- **Decisões de 30/11/2026, depois do EUA-03:** o resultado do EUA-03 aceito, com a leitura do pior grupo das duas datas aprovada (a conservadora); nos EUA, o M-score quase não foi testado, porque 83,3% das não financeiras não o têm, o que pede o US-EXP-008; a ficha do US-EXP-005 aprovada com três ajustes (a divisão no tempo em 2011 a 2016, 2017 e 2018 a 2024; a direção fixada pelo mecanismo; o decil superior dentro das avaliadas pelo v1) e o v1 e o v2 relatados em 2018 a 2024 como descrição; as datas do plano da confirmação aprovadas (seção 10); a fila atualizada (seção 7); o desenho do rastro do dinheiro aprovado.
+- **Decisões de 30/11/2026, depois do US-EXP-005:** o resultado aceito (pelo critério escrito antes, a ordenação escolhida não acrescenta além do endividamento; a primeira parte da hipótese de trabalho não se confirmou); a ordenação escolhida, o maior percentil entre o TATA, o DSRI e o salto do DPO, anotada como candidata C1 ao teste confirmatório, com a decisão final de Roberto até 26/02/2027; nas próximas fichas, o histórico de 4.02 desempatado pela alavancagem (das mais endividadas para as menos), com a DR dele dentro dos decis de alavancagem como descrição; a ficha do US-EXP-008 aprovada com ajustes (a variante de Beneish trocada pelos valores neutros do próprio artigo, sem modelo de 5 variáveis); o cálculo de poder do teste confirmatório pedido, só como plano (seção 10).
+- **Decisões de 30/11/2026, depois do US-EXP-008:**
+  - o resultado aceito, com esta descrição: com a cobertura completada, o alerta do M-score se liga às republicações dentro dos decis de alavancagem nas quatro variantes (limites inferiores de +0,68 a +1,24 p.p.), o que não acontecia com o M-score congelado (-0,44 p.p.);
+  - as variantes (b) e (d) anotadas como possíveis candidatas ao teste confirmatório, com a decisão de Roberto sobre os candidatos até 26/02/2027;
+  - a pergunta do teste confirmatório mudada (seção 10, só plano): a principal passa a ser o alerta do v1 congelado dentro dos decis de alavancagem; o alerta da variante (d) pode entrar como segunda principal, com a correção de Holm; a C1 contra a alavancagem fica como secundária; as leituras intermediárias só descrevem;
+  - a ficha do US-EXP-006 aprovada com ajustes: a hipótese registrada como proposta do laboratório, aprovada; o R5 nesta versão, com a reserva estendida aos 10-Q no commit da implementação; duas tolerâncias do caixa (a estrita, o maior entre US$ 1 mil e 0,1% do ativo; a larga, 1% do ativo), com as diferenças explicadas pelo caixa restrito à parte e as três contagens relatadas; o histórico de 2 dos 3 exercícios anteriores e o R6 a partir de 2012;
+  - o Z'' de Altman como segundo controle: da avaliação do US-EXP-006 e da ficha do US-EXP-007 em diante, a DR também dentro dos decis do Z'', como descrição escrita antes, pela fórmula do produto (Altman, Hartzell e Peck, 1995) com as contas do mapa congelado; o critério de "acrescenta" continua sendo a alavancagem.
+- **Decisões de 01/12/2026, depois do US-EXP-006 (cobertura) e do cálculo de poder:**
+  - a cobertura do US-EXP-006 aceita; a ficha da avaliação do rastro (US-EXP-006, versão 2) pedida sem rodar, pelo método do US-EXP-005 e do US-EXP-008, com os sinais R2a, R2b, R3, R4 (estrita), R5 e R6, o R1 só como descrição e a direção de cada um fixada pelo mecanismo; a ficha do US-EXP-007 vem depois do resultado dessa avaliação;
+  - o desenho provisório da confirmação (seção 10): uma pergunta principal só, o alerta do v1 dentro dos decis de alavancagem, sem Holm; a (d) e a C1 como secundárias, com o poder de cada uma; a simulação estendida a 4 e 5 exercícios, com a variação do efeito entre exercícios em cada desenho; a regra das leituras intermediárias; a escolha final de Roberto até 26/02/2027.
+- **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
+
+## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
+
+O ponto de partida, pelos dados que já temos:
+- no estudo 1, o v1 acertou 7 dos 13 casos, e a regra boba, 6;
+- no Brasil, 59,8% das empresa-anos em alerta vêm do juro implícito;
+- nos EUA, a DR do v1 é de +1,55 p.p., contra +1,48 p.p. da regra boba, e o v1 americano é quase todo DPO e juro implícito.
+
+**Hipótese de trabalho:** o v1 mede aperto financeiro mais do que manipulação. **Pergunta central do laboratório:** algum sinal traz informação sobre a republicação além do endividamento? Os experimentos da fila (seção 7) respondem a ela nessa ordem, um por vez.
+
+## 10. Plano da confirmação (datas aprovadas)
+
+Um teste confirmatório americano nos dados reservados: os exercícios de 2025, com a versão pública no corte e o desfecho 8-K com o item 4.02 em 12 meses, pelas regras do estudo dos EUA.
+
+- **Quando a última janela fecha, pelas regras registradas:** o exercício é o ano da data de referência; o corte é o último dia do quarto mês depois do fim do exercício (`chiocca.corte.data_corte`); a janela vai até o último dia do mesmo mês do ano seguinte (`estudo.fim_da_janela`). O exercício de 2025 que termina em 31/12/2025 tem corte em 30/04/2026, e a última janela fecha em 30/04/2027 (sexta-feira).
+- **A data mais cedo para baixar os 8-K e calcular:** 01/05/2027, quando o `submissions.zip` da SEC já traz as entregas até 30/04/2027. Proposta: calcular no primeiro dia útil, 03/05/2027, baixando nesse dia o `submissions.zip` e os trimestres dos Financial Statement Data Sets até 2026q2, que trazem as entregas até o último corte (30/04/2026).
+- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório. Anotadas até agora: a C1 do US-EXP-005 e, como possíveis candidatas, as variantes (b) e (d) do US-EXP-008 (decisões de Roberto de 30/11/2026; a escolha final é dele, até 26/02/2027).
+- **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
+- **Datas aprovadas por Roberto (30/11/2026):** os candidatos do laboratório escolhidos até 26/02/2027 (sexta-feira); o pré-registro, o congelamento e o carimbo até 31/03/2027 (quarta-feira); o cálculo em 03/05/2027, baixando o `submissions.zip` e os Financial Statement Data Sets até 2026q2 só nesse dia. Até lá, nenhum trimestre novo é baixado.
+- **Desenho provisório (decisão de Roberto de 01/12/2026, só plano; substitui as perguntas de 30/11/2026, que ficam na seção 8):**
+  - **uma pergunta principal só, sem correção de Holm:** "o alerta do v1 (congelado) se liga às republicações dentro dos decis de alavancagem", pela DR dentro dos decis com o erro calibrado (o bootstrap por companhia que refaz os decis a cada reamostragem). Referência: +1,45 p.p., com limite inferior de +0,98 p.p., em 2011 a 2024 (US-EXP-005);
+  - **duas secundárias, com o poder de cada uma escrito:** o alerta da variante (d) do M-score do US-EXP-008, pela mesma medida, e "a C1 supera a alavancagem", pelo coeficiente da C1 na logística com os decis de alavancagem. O pré-registro diz que nenhuma das duas, sozinha, é conclusiva;
+  - **a regra das leituras intermediárias:** uma por ano, quando a janela de cada exercício fechar (a de 2025 em 05/2027, a de 2026 em 05/2028, e assim por diante até o último exercício do desenho); só descritiva, sem decidir nada e sem mudar o desenho, o número de exercícios nem as perguntas. O pré-registro diz isso;
+  - **a escolha final** (o número de exercícios, de 1 a 5, e as secundárias) é de Roberto, até 26/02/2027. O pré-registro, o congelamento e o carimbo continuam com prazo em 31/03/2027;
+  - o poder de cada pergunta, de 1 a 5 exercícios, com a data em que a última janela fecha e o que um resultado nulo diria e não diria em cada desenho, está no segundo bloco gerado abaixo; o primeiro traz o detalhe da C1. A data do cálculo do item acima vale para o desenho de 1 exercício; com mais exercícios, o cálculo final fica para depois de a última janela fechar.
+
+<!-- poder: inicio do bloco gerado -->
+### A secundária C1 contra a alavancagem: poder por simulação, de 1 a 5 exercícios (exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder --documentos` a partir de [`PODER-v2.json`](laboratorio/resultados/PODER-v2.json), a pedido de Roberto (30/11/2026; estendido a 4 e 5 exercícios em 01/12/2026, com a C1 como secundária): só plano, para escolher o desenho antes de 26/02/2027. Nenhum dado novo: só a medida de 2018 a 2024 do US-EXP-005 (16.894 empresa-anos, 3.924 companhias, 309 positivas).
+
+- **Como foi simulado:** cada réplica escolhe ao acaso um bloco de exercícios seguidos de 2018 a 2024 (de 1 a 5, conforme o desenho) e sorteia, com reposição, as companhias do bloco, cada uma com todas as suas empresa-anos nele, o que guarda a persistência real das companhias de um ano para o outro; o efeito verdadeiro é, assim, o observado em 2018 a 2024. São 2.000 réplicas por desenho (semente 20270430; os desenhos de 1 a 3 exercícios repetem exatamente os da versão 1), cada uma com o teste unilateral de 5% (limite inferior de 95% acima de zero) e o erro agrupado por companhia por linearização, no lugar do bootstrap de 10.000 reamostragens.
+- **A C1, agora secundária, e os efeitos observados em 2018 a 2024 (contra a alavancagem):** (i) a diferença de precisão nos 5% do topo, +0,71 p.p.; (ii) a DR dentro dos decis de alavancagem, com o topo de 5% da C1 como alerta, +2,64 p.p.; (iii) o coeficiente do percentil da C1 (÷ 100) numa logística com as dummies dos decis de alavancagem, +0,80 (erro agrupado 0,33), calculado agora, só para este plano. Os dois primeiros são os do US-EXP-005.
+- **A linearização contra o bootstrap congelado, na medida inteira:** o limite inferior de (i) fica em -0,75 p.p. (no bootstrap, -0,71 p.p.), e o de (ii) em +1,19 p.p. (no bootstrap, +1,24 p.p.).
+- **A primeira execução (commit `ccb5d86`)** mostrou o desvio das estimativas entre réplicas bem acima do erro agrupado médio; esta acrescenta a taxa de rejeição sem efeito, a calibração dentro de um mesmo exercício e o efeito de cada exercício.
+- **Calibração:** num mesmo exercício (300 réplicas por exercício, só o sorteio das companhias), a razão média entre o desvio das estimativas e o erro agrupado é 1,03 em (i), 1,31 em (ii) e 1,03 em (iii); acima de 1, o erro é pequeno demais quando há efeito, e o limite inferior fica otimista. Sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem, 1.000 réplicas por desenho), a taxa de rejeição de um teste de 5% vai de 0,2% a 2,4% em (i), de 1,3% a 2,4% em (ii) e de 4,5% a 6,7% em (iii). Medidas com o teste calibrado (razão até 1,15 e rejeição sem efeito até 7% em todos os desenhos): a diferença de precisão nos 5% do topo (i) e o coeficiente da C1 na logística com os decis (iii).
+- **De um exercício para outro, o efeito varia muito:** entre 2018 e 2024, de -2,59 p.p. a +4,03 p.p. em (i), de -0,41 p.p. a +6,44 p.p. em (ii) e de -0,27 a +1,51 em (iii). A simulação inclui essa variação, porque o teste de 2025 vai ver um exercício só.
+
+| Desenho | a última janela fecha em | empresa-anos (média) | positivas (média) | poder (i) | poder (ii) | poder (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 2.415 | 44 | 14% | 31% | 26% |
+| 2025 e 2026 | 30/04/2028 | 4.838 | 93 | 25% | 46% | 47% |
+| 2025 a 2027 | 30/04/2029 | 7.288 | 143 | 31% | 67% | 60% |
+| 2025 a 2028 | 30/04/2030 | 9.761 | 193 | 35% | 82% | 70% |
+| 2025 a 2029 | 30/04/2031 | 12.158 | 239 | 34% | 90% | 79% |
+
+| Desenho | rejeição sem efeito (i) | rejeição sem efeito (ii) | rejeição sem efeito (iii) |
+| --- | ---: | ---: | ---: |
+| 2025 | 2,4% | 1,5% | 4,5% |
+| 2025 e 2026 | 1,0% | 1,3% | 5,1% |
+| 2025 a 2027 | 0,8% | 1,7% | 5,5% |
+| 2025 a 2028 | 0,6% | 2,4% | 4,6% |
+| 2025 a 2029 | 0,2% | 1,7% | 6,7% |
+
+| Desenho | efeito mínimo com 80% de poder (i) | efeito mínimo com 80% de poder (ii) | efeito mínimo com 80% de poder (iii) |
+| --- | ---: | ---: | ---: |
+| efeito observado em 2018 a 2024 | +0,71 p.p. | +2,64 p.p. | +0,80 |
+| 2025 | +7,60 p.p. | +8,77 p.p. | +2,98 |
+| 2025 e 2026 | +5,97 p.p. | +6,92 p.p. | +2,09 |
+| 2025 a 2027 | +4,61 p.p. | +5,44 p.p. | +1,51 |
+| 2025 a 2028 | +3,51 p.p. | +3,95 p.p. | +1,28 |
+| 2025 a 2029 | +2,76 p.p. | +3,13 p.p. | +1,09 |
+
+- **A variação do efeito entre exercícios, em cada desenho (iii):** o coeficiente em cada bloco de exercícios seguidos de 2018 a 2024, na população inteira do bloco (sem sorteio), e a razão entre o desvio das estimativas nas réplicas e o erro agrupado médio.
+
+| Desenho | blocos | (iii) entre os blocos | desvio entre os blocos (iii) | desvio das estimativas ÷ erro agrupado (iii) |
+| --- | ---: | --- | ---: | ---: |
+| 2025 | 7 | -0,27 a +1,51 | 0,70 | 1,31 |
+| 2025 e 2026 | 6 | -0,17 a +1,38 | 0,56 | 1,33 |
+| 2025 a 2027 | 5 | +0,31 a +1,23 | 0,39 | 1,20 |
+| 2025 a 2028 | 4 | +0,50 a +1,25 | 0,32 | 1,19 |
+| 2025 a 2029 | 3 | +0,69 a +1,12 | 0,23 | 1,12 |
+
+- **A C1 como pergunta secundária (decisão de Roberto de 01/12/2026):** entra pelo coeficiente na logística com os decis (iii), uma das medidas com o teste calibrado; o poder dela vai de 26% com 2025 a 79% com 2025 a 2029. O pré-registro diz que, sozinha, ela não é conclusiva.
+- **O que o teste de 2025 sozinho ainda pode dizer:** com um exercício, o efeito mínimo detectável com 80% de poder é +7,60 p.p. em (i), +8,77 p.p. em (ii) e +2,98 em (iii); se o efeito verdadeiro for zero, o limite superior típico de 95% fica perto de +5,03 p.p., +5,80 p.p. e +1,97, e o teste descarta efeitos desse tamanho ou maiores.
+- **Datas:** o pré-registro, o congelamento e o carimbo podem continuar até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; com mais de um exercício, mudam só a data do cálculo (depois de a última janela fechar) e o tempo que a reserva do laboratório dura (seção 4).
+- **Limites:** o efeito de 2018 a 2024 pode estar inflado, porque a C1 foi anotada como candidata depois de vista a medida (a escolha foi em 2011 a 2016); a taxa do desfecho e o número de companhias de 2025 em diante podem ser outros; a linearização aproxima o bootstrap por companhia; e 2018 a 2024 já entrou no resultado registrado como agregado.
+<!-- poder: fim do bloco gerado -->
+
+<!-- poder-alerta: inicio do bloco gerado -->
+### Desenho provisório da confirmação: o poder da pergunta principal e das secundárias, de 1 a 5 exercícios (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_alerta --documentos` a partir de [`PODER-ALERTA-v2.json`](laboratorio/resultados/PODER-ALERTA-v2.json) e, para a C1, de [`PODER-v2.json`](laboratorio/resultados/PODER-v2.json), a pedido de Roberto (01/12/2026): só plano; a escolha final do número de exercícios e das secundárias é dele, até 26/02/2027. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas), o M-score da variante (d) do US-EXP-008 e, para a C1, a medida de 2018 a 2024 do US-EXP-005.
+
+- **As perguntas (desenho provisório de Roberto, 01/12/2026):** uma pergunta principal só, sem correção para várias perguntas: o alerta do v1 (congelado) se liga às republicações dentro dos decis de alavancagem, pela DR dentro dos decis. Duas secundárias, com o poder de cada uma escrito: a mesma medida para o alerta da variante (d) do M-score (M > −1,78) e o coeficiente da C1 na logística com os decis de alavancagem (a medida (iii) do bloco anterior).
+- **Como foi simulado:** blocos de exercícios seguidos de 2011 a 2024 (de 1 a 5, conforme o desenho) e as companhias do bloco sorteadas com reposição, cada uma com todas as suas empresa-anos nele; 2.000 réplicas por desenho, com a semente 20270430 (os desenhos de 1 a 3 exercícios repetem exatamente os da versão 1, conferido na execução). O erro de cada réplica é o desvio de um bootstrap por companhia, com 100 reamostragens, que refaz os decis a cada vez; o teste é unilateral de 5%.
+- **Os efeitos de 2011 a 2024:** a DR dentro dos decis do alerta do v1 é +1,45 p.p. (a do US-EXP-005), e a da (d), +2,09 p.p. (a do US-EXP-008). De um exercício para outro, ela vai de -0,35 p.p. a +5,05 p.p. no v1 e de -1,02 p.p. a +7,62 p.p. na (d).
+- **Calibração do erro:** num mesmo exercício (200 réplicas por exercício), a razão média entre o desvio das estimativas e o erro do bootstrap é 1,02 no v1 e 1,07 na (d); perto de 1, o erro está calibrado. Sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem, 1.000 réplicas por desenho), a taxa de rejeição de um teste de 5% vai de 1,8% a 4,4% no v1 e de 1,0% a 3,3% na (d), conforme o desenho.
+
+| Desenho | a última janela fecha em | empresa-anos (média) | positivas (média) | poder da principal (v1) | poder da secundária (d) | poder da secundária C1 (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 2.496 | 49 | 34% | 22% | 26% |
+| 2025 e 2026 | 30/04/2028 | 5.015 | 95 | 59% | 41% | 47% |
+| 2025 a 2027 | 30/04/2029 | 7.548 | 142 | 71% | 49% | 60% |
+| 2025 a 2028 | 30/04/2030 | 10.054 | 184 | 77% | 53% | 70% |
+| 2025 a 2029 | 30/04/2031 | 12.520 | 223 | 84% | 54% | 79% |
+
+- **A variação do efeito entre exercícios, em cada desenho:** a DR dentro dos decis em cada bloco de exercícios seguidos de 2011 a 2024, na população inteira do bloco (sem sorteio), e a razão entre o desvio das estimativas nas réplicas e o erro médio do bootstrap. Acima de 1, a diferença é a variação de um bloco de exercícios para outro, que o erro de um teste com exercícios dados não mede e que a simulação põe no poder. Para a C1, a mesma tabela está no bloco anterior.
+
+| Desenho | blocos | v1: de bloco a bloco | v1: desvio entre os blocos | v1: desvio das estimativas ÷ erro | (d): de bloco a bloco | (d): desvio entre os blocos | (d): desvio das estimativas ÷ erro |
+| --- | ---: | --- | ---: | ---: | --- | ---: | ---: |
+| 2025 | 14 | -0,35 p.p. a +5,05 p.p. | 1,39 p.p. | 1,63 | -1,02 p.p. a +7,62 p.p. | 2,66 p.p. | 1,84 |
+| 2025 e 2026 | 13 | -0,17 p.p. a +3,07 p.p. | 0,95 p.p. | 1,61 | -0,51 p.p. a +5,71 p.p. | 2,13 p.p. | 1,98 |
+| 2025 a 2027 | 12 | +0,08 p.p. a +2,24 p.p. | 0,70 p.p. | 1,48 | -0,50 p.p. a +4,94 p.p. | 1,83 p.p. | 2,05 |
+| 2025 a 2028 | 11 | +0,28 p.p. a +2,40 p.p. | 0,61 p.p. | 1,48 | -0,46 p.p. a +3,95 p.p. | 1,53 p.p. | 2,03 |
+| 2025 a 2029 | 10 | +0,76 p.p. a +2,07 p.p. | 0,50 p.p. | 1,47 | -0,43 p.p. a +3,80 p.p. | 1,32 p.p. | 1,97 |
+
+- **O que um resultado nulo da principal diria e o que não diria, em cada desenho** (nulo: o limite inferior de 95% da DR do v1 dentro dos decis em zero ou abaixo; o efeito mínimo usa o desvio das estimativas, que inclui a variação entre exercícios, e o limite superior usa o erro do próprio teste):
+  - **2025** (a última janela fecha em 30/04/2027): diria que um efeito médio de +4,43 p.p. ou mais é improvável, porque seria visto com 80% de chance, e que a DR desses exercícios fica, tipicamente, abaixo de +1,79 p.p. (o limite superior de 95% que o teste daria com a estimativa em zero). Não diria que o alerta não se liga às republicações: com o efeito de referência (+1,45 p.p.), um nulo aparece em 66% das vezes.
+  - **2025 e 2026** (a última janela fecha em 30/04/2028): diria que um efeito médio de +3,07 p.p. ou mais é improvável, porque seria visto com 80% de chance, e que a DR desses exercícios fica, tipicamente, abaixo de +1,26 p.p. (o limite superior de 95% que o teste daria com a estimativa em zero). Não diria que o alerta não se liga às republicações: com o efeito de referência (+1,45 p.p.), um nulo aparece em 41% das vezes.
+  - **2025 a 2027** (a última janela fecha em 30/04/2029): diria que um efeito médio de +2,25 p.p. ou mais é improvável, porque seria visto com 80% de chance, e que a DR desses exercícios fica, tipicamente, abaixo de +1,00 p.p. (o limite superior de 95% que o teste daria com a estimativa em zero). Não diria que o alerta não se liga às republicações: com o efeito de referência (+1,45 p.p.), um nulo aparece em 29% das vezes.
+  - **2025 a 2028** (a última janela fecha em 30/04/2030): diria que um efeito médio de +1,92 p.p. ou mais é improvável, porque seria visto com 80% de chance, e que a DR desses exercícios fica, tipicamente, abaixo de +0,86 p.p. (o limite superior de 95% que o teste daria com a estimativa em zero). Não diria que o alerta não se liga às republicações: com o efeito de referência (+1,45 p.p.), um nulo aparece em 23% das vezes.
+  - **2025 a 2029** (a última janela fecha em 30/04/2031): diria que um efeito médio de +1,70 p.p. ou mais é improvável, porque seria visto com 80% de chance, e que a DR desses exercícios fica, tipicamente, abaixo de +0,76 p.p. (o limite superior de 95% que o teste daria com a estimativa em zero). Não diria que o alerta não se liga às republicações: com o efeito de referência (+1,45 p.p.), um nulo aparece em 16% das vezes.
+  - **Em nenhum desenho** um nulo diria algo sobre manipulação, sobre outros exercícios ou sobre o Brasil, nem decidiria as secundárias; e um resultado positivo também não provaria manipulação, porque o desfecho é a republicação declarada (8-K, item 4.02), e o alerta não é acusação.
+- **Para a escolha de Roberto:** o menor desenho com pelo menos 80% de poder na principal tem os exercícios 2025 a 2029: 84%, com o cálculo depois de a última janela fechar, em 30/04/2031. As leituras intermediárias seguem a regra escrita acima.
+- **Datas:** o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; o número de exercícios define só a data do cálculo (a da tabela) e o tempo que a reserva do laboratório dura (seção 4).
+- **Limites:** o efeito de cada exercício de 2011 a 2024 pode não valer de 2025 em diante; com 4 e 5 exercícios, os blocos de 2011 a 2024 são poucos (11 e 10) e se sobrepõem, e os da C1, em 2018 a 2024, são ainda menos (4 e 3); a (d) foi anotada depois de vistos os dados do US-EXP-008, e a C1 depois de vista a medida de 2018 a 2024; e tudo aqui é plano, sem ler nenhum dado reservado.
+<!-- poder-alerta: fim do bloco gerado -->

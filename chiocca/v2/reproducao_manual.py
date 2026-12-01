@@ -1,59 +1,78 @@
-"""Reprodução manual dos estudos brasileiros de 2010 a 2023 (achado BR-03 da auditoria, decisão de Roberto de
-30/11/2026).
+"""Reprodução manual dos estudos brasileiros (achado BR-03 da auditoria; decisões de Roberto de 30/11/2026).
 
 Roda só pelo workflow `.github/workflows/reproducao-manual.yml`, acionado à mão (`workflow_dispatch`), nunca no CI
 automático. Os limites, conferidos por `tests/test_v2_reproducao_manual.py`:
 
-- **Só exercícios de 2010 a 2023.** O pedido é conferido antes de tudo (`guarda`): qualquer outro último exercício faz
-  o job falhar. Nenhum arquivo com ano de 2024 em diante no nome é baixado (nem DFP, FCA, FRE ou índice do IPE), e
-  `guarda-arquivos` falha se algum aparecer nos brutos, na base ou nos sinais. A busca no ENET passa pelas regras do
-  lacre do próprio código (só exercícios liberados).
+- **Quem decide o que entra é o lacre do produto (`chiocca/v2/lacre.py`), não uma lista nova.** O pedido continua sendo
+  o último exercício 2023 (`guarda`). Os documentos por exercício (DFP e FCA) vão até `ULTIMO_EXERCICIO_LIBERADO`
+  (2023); os documentos por entrega (índice do IPE e FRE), até o ano de `DATA_REFERENCIA_MAXIMA` (2024), como o
+  produto e o registro do leitor já usaram (segunda execução: o índice do IPE de 2024 e o FRE de 2024 liberados).
+- **Continua barrado, e o job falha se aparecer** (`guarda-arquivos`): DFP ou ITR de exercício de 2024 em diante, FCA
+  de 2024 em diante, qualquer arquivo de 2025 em diante, conteúdo do IPE entregue depois de 31/12/2024, exercício de
+  2024 em diante na base ou nos sinais, e investigação da demonstração fora do lacre. O FRE dos dados abertos só tem a
+  última versão de cada formulário; as versões recebidas depois de 31/12/2024 ficam no arquivo, o produto não as usa
+  (`leitor/formulario.py` recusa versão recebida depois da data de referência), e o log mostra quantas são.
 - **Repositório público.** O job não guarda artefato. A saída de cada passo vai para um arquivo do runner, que não é
   publicado; o log só traz "ok" ou o código de saída, contagens agregadas (por exercício e situação, nunca por
-  companhia) e o resultado dos testes, teste por teste, sem traceback.
+  companhia), os nomes das seções dos exemplos que diferem (sem valores) e o resultado dos testes, sem traceback.
 - **O que roda:** a base pelo ponto de entrada de 2010 a 2023, as versões da época do ENET (só consolidado), os sinais
-  do estudo 1, o armazém, a busca do que a data máxima do produto precisa (exercícios até 2023), os documentos do
-  leitor usados pela demonstração e, por fim, os testes.
-- **BR-12:** a contagem fica em `chiocca/v2/motor_v2_br12.py` (o produto e este módulo não importam o v2), que o
-  workflow chama depois da guarda.
+  do estudo 1, o armazém, a busca do que a data máxima do produto precisa, a demonstração pública do gh-pages (para a
+  lista do leitor e os testes da demonstração), os documentos do leitor, o diagnóstico dos exemplos e os testes.
+- **BR-12:** a contagem fica em `chiocca/v2/motor_v2_br12.py`; na primeira execução (30/11/2026) deu zero.
 
 Uso (no workflow):
   python -m chiocca.v2.reproducao_manual guarda 2023
   python -m chiocca.v2.reproducao_manual baixar
   python -m chiocca.v2.reproducao_manual conferir
   python -m chiocca.v2.reproducao_manual passo montar|enet|sinais|armazem|buscar_enet|leitor
+  python -m chiocca.v2.reproducao_manual demonstracao <pasta demo/ do gh-pages>
+  python -m chiocca.v2.reproducao_manual diagnostico-exemplos   (os exemplos e a amostra da demonstração)
   python -m chiocca.v2.reproducao_manual guarda-arquivos
 """
 
 from __future__ import annotations
 
 import csv
+import hashlib
+import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from chiocca import base, dados
+from chiocca.v2.lacre import DATA_REFERENCIA_MAXIMA, ULTIMO_EXERCICIO_LIBERADO
 
-PRIMEIRO, ULTIMO = 2010, 2023
+PRIMEIRO, ULTIMO = 2010, ULTIMO_EXERCICIO_LIBERADO
 EXERCICIOS = range(PRIMEIRO, ULTIMO + 1)
+ULTIMO_ANO_DE_ENTREGA = DATA_REFERENCIA_MAXIMA.year
+# O último ano de arquivo de cada documento, pelo lacre: por exercício (DFP, ITR e FCA) ou por entrega (IPE e FRE).
+LIMITE_DO_ANO = {"dfp": ULTIMO, "itr": ULTIMO, "fca": ULTIMO, "fre": ULTIMO_ANO_DE_ENTREGA,
+                 "ipe": ULTIMO_ANO_DE_ENTREGA}  # fmt: skip
+BAIXADOS = ("dfp", "fca", "fre", "ipe")
 ANO_NO_NOME = re.compile(r"_(\d{4})\.(?:zip|csv)$")
+DOC_NO_NOME = re.compile(r"^(dfp|itr|fca|fre|ipe)_cia_aberta_(\d{4})\.zip$")
+INVESTIGACAO = re.compile(r"investigacoes/[^/]+/(\d{4})/(\d{4}-\d{2}-\d{2})/")
 SINAIS = base.RAIZ / "resultados" / "sinais_empresa_ano.csv"
 EMPRESA_ANO = base.RAIZ / "data" / "base" / "empresa_ano.csv"
 PENDENTES = base.RAIZ / "data" / "cache" / "enet" / "pendentes.txt"
+DEMO = base.RAIZ / "web" / "public" / "demo"
 LOGS = Path(os.environ.get("CHIOCCA_LOGS", Path(tempfile.gettempdir()) / "chiocca-reproducao"))
 PASSOS: dict[str, list[str]] = {
     "montar": ["-m", "chiocca.montar_base_ate_2023"],
     "enet": ["-m", "chiocca.enet", "data/cache/enet/pendentes.txt"],
     "sinais": ["-m", "chiocca.sinais_amostra"],
     "armazem": ["-m", "chiocca.v2.armazem"],
-    "buscar_enet": ["-m", "chiocca.v2.buscar_enet", "2024-12-31", *(str(a) for a in EXERCICIOS)],
+    "buscar_enet": ["-m", "chiocca.v2.buscar_enet", DATA_REFERENCIA_MAXIMA.isoformat(), *(str(a) for a in EXERCICIOS)],
     "leitor": ["-m", "chiocca.v2.leitor.baixar"],
 }
 
@@ -65,17 +84,18 @@ def guarda(ultimo: str) -> None:
 
 
 def urls() -> list[str]:
-    """Os arquivos da CVM de 2010 a 2023: DFP, FCA, FRE e índice do IPE de cada ano, o cadastro e os dicionários."""
+    """Os arquivos da CVM: DFP e FCA de 2010 a 2023, índice do IPE e FRE de 2010 a 2024 (pelo lacre), o cadastro e os
+    dicionários."""
     b = dados.BASE
     fixos = [f"{b}/DOC/DFP/META/meta_dfp_cia_aberta_txt.zip", f"{b}/DOC/FCA/META/fca_cia_aberta.zip",
              f"{b}/CAD/DADOS/cad_cia_aberta.csv", f"{b}/CAD/META/meta_cad_cia_aberta.txt"]  # fmt: skip
-    por_ano = [f"{b}/DOC/{doc}/DADOS/{doc.lower()}_cia_aberta_{a}.zip" for doc in ("DFP", "FCA", "FRE", "IPE")
-               for a in EXERCICIOS]  # fmt: skip
+    por_ano = [f"{b}/DOC/{doc.upper()}/DADOS/{doc}_cia_aberta_{a}.zip" for doc in BAIXADOS
+               for a in range(PRIMEIRO, LIMITE_DO_ANO[doc] + 1)]  # fmt: skip
     lista = fixos + por_ano
     for u in lista:
-        m = ANO_NO_NOME.search(u)
-        if m and not PRIMEIRO <= int(m.group(1)) <= ULTIMO:
-            raise SystemExit(f"arquivo fora de 2010 a 2023: {u}")
+        m = DOC_NO_NOME.match(u.rsplit("/", 1)[1])
+        if m and not PRIMEIRO <= int(m.group(2)) <= LIMITE_DO_ANO[m.group(1)]:
+            raise SystemExit(f"arquivo fora do lacre: {u}")
     return lista
 
 
@@ -88,7 +108,7 @@ def baixar(pasta: Path = dados.BRUTOS) -> None:
         conteudo = dados._baixa(url)
         (pasta / url.rsplit("/", 1)[1]).write_bytes(conteudo)
         total += len(conteudo)
-    print(f"baixados {len(lista)} arquivos da CVM de {PRIMEIRO} a {ULTIMO} ({total:,} bytes)")
+    print(f"baixados {len(lista)} arquivos da CVM ({total:,} bytes)")
 
 
 def conferir(pasta: Path = dados.BRUTOS, manifesto: Path = dados.MANIFESTO) -> dict[str, Any]:
@@ -107,16 +127,201 @@ def conferir(pasta: Path = dados.BRUTOS, manifesto: Path = dados.MANIFESTO) -> d
     return {"iguais_ao_manifesto": iguais, "diferentes_do_manifesto": diferentes, "sem_linha_no_manifesto": sem_linha}
 
 
-def guarda_arquivos(pasta: Path = dados.BRUTOS) -> list[str]:
-    """Problemas: arquivo com ano de 2024 em diante nos brutos, ou exercício de 2024 em diante na base ou nos sinais."""
-    problemas = [f"bruto fora de 2010 a 2023: {p.name}" for p in sorted(pasta.glob("*"))
-                 if (m := ANO_NO_NOME.search(p.name)) and int(m.group(1)) > ULTIMO]  # fmt: skip
+def _csv_do_zip(caminho: Path, escolhe: Any) -> list[dict[str, str]]:
+    with zipfile.ZipFile(caminho) as z:
+        nome = next(n for n in z.namelist() if escolhe(n))
+        texto = z.read(nome).decode("latin1")
+    return list(csv.DictReader(io.StringIO(texto), delimiter=";"))
+
+
+def ipe_depois_da_data_maxima(caminho: Path) -> int:
+    """Linhas do índice do IPE entregues depois de 31/12/2024 (o job falha se houver alguma)."""
+    linhas = _csv_do_zip(caminho, lambda n: n.endswith(".csv"))
+    return sum(x["Data_Entrega"][:10] > DATA_REFERENCIA_MAXIMA.isoformat() for x in linhas)
+
+
+def fre_depois_da_data_maxima(caminho: Path) -> tuple[int, int]:
+    """(versões no índice do FRE, quantas recebidas depois de 31/12/2024): ficam no arquivo e o produto não as usa."""
+    linhas = _csv_do_zip(caminho, lambda n: n.startswith("fre_cia_aberta_2") and n.count("_") == 3)
+    return len(linhas), sum(x["DT_RECEB"][:10] > DATA_REFERENCIA_MAXIMA.isoformat() for x in linhas)
+
+
+def guarda_arquivos(pasta: Path = dados.BRUTOS, demo: Path = DEMO) -> list[str]:
+    """Problemas: arquivo fora do lacre nos brutos, conteúdo do IPE entregue depois de 31/12/2024, exercício de 2024 em
+    diante na base ou nos sinais, ou investigação da demonstração fora do lacre."""
+    problemas = []
+    for p in sorted(pasta.glob("*")):
+        m, ano = DOC_NO_NOME.match(p.name), ANO_NO_NOME.search(p.name)
+        if m and int(m.group(2)) > LIMITE_DO_ANO[m.group(1)]:
+            problemas.append(f"bruto fora do lacre: {p.name}")
+        elif not m and ano and int(ano.group(1)) > ULTIMO:
+            problemas.append(f"bruto fora do lacre: {p.name}")
+        elif m and m.group(1) == "ipe" and (n := ipe_depois_da_data_maxima(p)):
+            problemas.append(f"{p.name}: {n} linhas entregues depois de {DATA_REFERENCIA_MAXIMA.isoformat()}")
     for tabela in (EMPRESA_ANO, SINAIS):
         if tabela.exists():
             ex = pd.read_csv(tabela, usecols=["exercicio"]).exercicio
             if (ex > ULTIMO).any() or (ex < PRIMEIRO).any():
-                problemas.append(f"{tabela.relative_to(base.RAIZ)} tem exercício fora de 2010 a 2023")
-    return problemas
+                problemas.append(f"{tabela.relative_to(base.RAIZ)} tem exercício fora de {PRIMEIRO} a {ULTIMO}")
+    return problemas + demonstracao_fora_do_lacre(demo)
+
+
+def demonstracao_fora_do_lacre(demo: Path = DEMO) -> list[str]:
+    """Investigação da demonstração com exercício acima do lacre ou data depois de 31/12/2024 (a primeira achada)."""
+    for p in sorted(demo.rglob("*.json")) if demo.exists() else []:
+        m = INVESTIGACAO.search(p.relative_to(demo).as_posix() + "/")
+        if m and (int(m.group(1)) > ULTIMO or m.group(2) > DATA_REFERENCIA_MAXIMA.isoformat()):
+            return [f"investigação da demonstração fora do lacre: {m.group(1)} em {m.group(2)}"]
+    return []
+
+
+def arquivos_do_ano(ano: int, pasta: Path = dados.BRUTOS) -> list[str]:
+    """Os arquivos dos brutos com um ano no nome (para conferir quais de 2024 entraram)."""
+    return sorted(p.name for p in pasta.glob("*") if (m := ANO_NO_NOME.search(p.name)) and int(m.group(1)) == ano)
+
+
+def demonstracao(origem: Path, destino: Path = DEMO) -> dict[str, int]:
+    """Copia a pasta demo/ do gh-pages (a demonstração pública) para `web/public/demo/`, conferindo cada arquivo pelo
+    SHA-256 do manifesto do próprio gh-pages e que nenhuma investigação fica fora do lacre."""
+    manifesto = json.loads((origem.parent / "manifesto.json").read_text(encoding="utf-8"))["arquivos"]
+    arquivos = sorted(p for p in origem.rglob("*") if p.is_file())
+    for p in arquivos:
+        nome = "demo/" + p.relative_to(origem).as_posix()
+        if manifesto.get(nome) != hashlib.sha256(p.read_bytes()).hexdigest():
+            raise SystemExit(f"a demonstração do gh-pages não confere com o manifesto dele: {nome}")
+    if len(arquivos) != sum(a.startswith("demo/") for a in manifesto):
+        raise SystemExit("a demonstração do gh-pages não tem todos os arquivos do manifesto dele")
+    if destino.exists():
+        shutil.rmtree(destino)
+    shutil.copytree(origem, destino)
+    if problemas := demonstracao_fora_do_lacre(destino):
+        shutil.rmtree(destino)
+        raise SystemExit(problemas[0])
+    investigacoes = len(list(destino.glob("investigacoes/*/*/*/pt.json")))
+    return {"arquivos": len(arquivos), "investigacoes": investigacoes}
+
+
+def diferencas(a: Any, b: Any, prefixo: str = "", profundidade: int = 4) -> list[str]:
+    """Os nomes (caminhos de chaves) em que dois JSON diferem, sem nenhum valor; listas viram `[]`."""
+    if a == b:
+        return []
+    if profundidade == 0 or type(a) is not type(b) or not isinstance(a, (dict, list)):
+        return [prefixo or "(raiz)"]
+    if isinstance(a, dict):
+        out = []
+        for k in sorted(set(a) | set(b)):
+            caminho = f"{prefixo}.{k}" if prefixo else str(k)
+            out += [caminho] if k not in a or k not in b else diferencas(a[k], b[k], caminho, profundidade - 1)
+        return out
+    if len(a) != len(b):
+        return [f"{prefixo}[] (tamanho)"]
+    return sorted({d for x, y in zip(a, b, strict=True) for d in diferencas(x, y, f"{prefixo}[]", profundidade - 1)})
+
+
+# Os dois campos que mudam a cada download dos documentos do leitor, ignorados só na comparação dos testes dos exemplos
+# e da amostra da demonstração (decisão de Roberto de 30/11/2026, BR-03): a hora do download e o parâmetro `Hash=` do
+# link da CVM, gerado a cada acesso. Os exemplos versionados e os arquivos gerados não mudam.
+CAMPOS_VOLATEIS = ("baixado_em_utc",)
+_HASH = re.compile(r"([?&])Hash=[^&#]*(&?)")
+
+
+def sem_hash(url: str) -> str:
+    """O link sem o parâmetro `Hash=`, tirado só ele; o resto do link fica como está."""
+    return _HASH.sub(lambda m: m.group(1) if m.group(2) else "", url)
+
+
+def sem_campos_volateis(x: Any) -> Any:
+    """A mesma estrutura sem a hora do download (`baixado_em_utc`) e sem o `Hash=` dos links (`url`); o resto do link,
+    o SHA-256, o tamanho e as páginas de cada documento e todos os números continuam na comparação."""
+    if isinstance(x, dict):
+        return {
+            k: sem_hash(v) if k == "url" and isinstance(v, str) else sem_campos_volateis(v)
+            for k, v in x.items()
+            if k not in CAMPOS_VOLATEIS
+        }
+    if isinstance(x, list):
+        return [sem_campos_volateis(v) for v in x]
+    return x
+
+
+def _linha_do_diagnostico(rotulo: str, guardado: Any, novo: Any) -> str:
+    d = diferencas(guardado, novo)
+    if not d:
+        return f"{rotulo}: igual ao guardado"
+    v = diferencas(sem_campos_volateis(guardado), sem_campos_volateis(novo))
+    resto = "igual" if not v else "difere em " + ", ".join(v)
+    return f"{rotulo}: difere em {', '.join(d)}; sem os campos voláteis do download: {resto}"
+
+
+def diagnostico_exemplos() -> list[str]:
+    """Para cada exemplo guardado (docs/exemplos/), os nomes das seções que diferem do regenerado, sem valores, com e
+    sem os campos voláteis do download."""
+    from chiocca.v2 import exemplos
+
+    linhas = []
+    for data, lang in exemplos.PARES:
+        guardado = json.loads((exemplos.PASTA / f"{exemplos.nome(lang, data)}.json").read_text(encoding="utf-8"))
+        try:
+            novo = exemplos.gerar(lang, gerado_em=guardado["gerado_em"], data=data)
+        except Exception as e:  # noqa: BLE001 - o diagnóstico mostra só o tipo do erro, nunca a mensagem
+            linhas.append(f"exemplo {data} {lang}: não gerado ({type(e).__name__})")
+            continue
+        linhas.append(_linha_do_diagnostico(f"exemplo {data} {lang}", guardado, novo))
+    return linhas
+
+
+def entradas_da_amostra(indice: Mapping[str, Any]) -> list[tuple[str, str, int]]:
+    """As três entradas fixas da amostra da demonstração (a primeira, a do meio e a última do índice, sem sorteio), as
+    mesmas do teste `test_amostra_da_demonstracao_real_igual_a_api`."""
+    entradas = [(e["cd_cvm"], d, exs[-1]) for e in indice["empresas"] for d, exs in e["datas"].items()]
+    return [entradas[0], entradas[len(entradas) // 2], entradas[-1]]
+
+
+def diagnostico_amostra(
+    demo: Path | None = None, gerar: Callable[[str, int, str, str], Any] | None = None
+) -> list[str]:
+    """Para cada entrada da amostra da demonstração, nas duas línguas, os nomes dos campos que diferem da investigação
+    da API, sem valores e sem identificar a companhia (só a posição na amostra), com e sem os campos voláteis."""
+    from chiocca.v2 import demonstracao_estatica
+
+    demo = demonstracao_estatica.DESTINO if demo is None else demo
+    indice = json.loads((demo / "indice.json").read_text(encoding="utf-8"))
+    amostra = entradas_da_amostra(indice)
+    if gerar is None:
+        gerar = _gerador_da_api()
+    linhas = []
+    for i, (cd, data, ex) in enumerate(amostra, 1):
+        for lang in ("pt", "en"):
+            rotulo = f"amostra da demonstração {i}/{len(amostra)} {lang}"
+            pasta = demo / f"investigacoes/{cd}/{ex}/{data}"
+            guardado = demonstracao_estatica._sem_carimbos(
+                json.loads((pasta / f"{lang}.json").read_text(encoding="utf-8"))
+            )
+            try:
+                novo = demonstracao_estatica._sem_carimbos(gerar(cd, ex, data, lang))
+            except Exception as e:  # noqa: BLE001 - só o tipo do erro, nunca a mensagem
+                linhas.append(f"{rotulo}: não gerada ({type(e).__name__})")
+                continue
+            linhas.append(_linha_do_diagnostico(rotulo, guardado, novo))
+    return linhas
+
+
+def _gerador_da_api() -> Callable[[str, int, str, str], Any]:
+    """A investigação pela mesma API, em processo, como no teste da amostra."""
+    from fastapi.testclient import TestClient
+
+    from chiocca import base
+    from chiocca.v2 import api, armazem
+    from chiocca.v2.linhagem import Localizador
+
+    fa = armazem.FontesArmazem()
+    loc = Localizador(base.BRUTOS, fa.cache_enet, base.RAIZ / "data" / "manifesto_brutos.csv")
+    cliente = TestClient(api.criar_app(lambda: fa, loc, modo_demonstracao=True))
+
+    def gerar(cd: str, ex: int, data: str, lang: str) -> Any:
+        return cliente.get(f"/api/v1/investigacoes/{cd}/{ex}", params={"data_referencia": data, "idioma": lang}).json()
+
+    return gerar
 
 
 def resumo(nome: str) -> str:
@@ -142,6 +347,9 @@ def passo(nome: str) -> int:
     print(f"passo {nome}: " + ("ok" if codigo == 0 else f"falhou (código {codigo}; o log do passo não é publicado)"))
     if codigo == 0 and (texto := resumo(nome)):
         print(texto)
+    if nome == "leitor" and codigo == 0:
+        ultima = [x for x in (LOGS / "leitor.log").read_text(encoding="utf-8").splitlines() if x.startswith("{")]
+        print(ultima[-1] if ultima else "o leitor não informou contagens")  # só contagens: documentos, notas, falhas
     return codigo
 
 
@@ -150,7 +358,8 @@ def main(argv: list[str] | None = None) -> int:
     comando, resto = (argv[0], argv[1:]) if argv else ("", [])
     if comando == "guarda" and len(resto) == 1:
         guarda(resto[0])
-        print(f"pedido conferido: exercícios de {PRIMEIRO} a {ULTIMO}")
+        maxima = DATA_REFERENCIA_MAXIMA.isoformat()
+        print(f"pedido conferido: exercícios de {PRIMEIRO} a {ULTIMO}; entregas até {maxima}")
         return 0
     if comando == "baixar" and not resto:
         baixar()
@@ -158,9 +367,21 @@ def main(argv: list[str] | None = None) -> int:
     if comando == "conferir" and not resto:
         print(json.dumps(conferir(), ensure_ascii=False, indent=1))
         return 0
+    if comando == "demonstracao" and len(resto) == 1:
+        print("demonstração pública copiada e conferida:", json.dumps(demonstracao(Path(resto[0]))))
+        return 0
+    if comando == "diagnostico-exemplos" and not resto:
+        print("\n".join(diagnostico_exemplos() + diagnostico_amostra()))
+        return 0
     if comando == "guarda-arquivos" and not resto:
         problemas = guarda_arquivos()
-        print("\n".join(problemas) if problemas else "nenhum arquivo, exercício ou sinal de 2024 em diante")
+        print(f"arquivos de {ULTIMO_ANO_DE_ENTREGA} nos brutos: {arquivos_do_ano(ULTIMO_ANO_DE_ENTREGA)}")
+        fre = dados.BRUTOS / f"fre_cia_aberta_{ULTIMO_ANO_DE_ENTREGA}.zip"
+        if fre.exists():
+            total, depois = fre_depois_da_data_maxima(fre)
+            print(f"FRE de {ULTIMO_ANO_DE_ENTREGA}: {depois} de {total} versões recebidas depois de "
+                  f"{DATA_REFERENCIA_MAXIMA.isoformat()} (ficam no arquivo; o produto não as usa)")  # fmt: skip
+        print("\n".join(problemas) if problemas else "nada fora do lacre")
         return 1 if problemas else 0
     if comando == "passo" and len(resto) == 1 and resto[0] in PASSOS:
         return passo(resto[0])
