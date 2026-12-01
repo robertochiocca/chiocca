@@ -271,6 +271,9 @@ All with the label "exploratory, not registered". Default universe, unless the c
   - the question of the confirmatory test changed (section 10, plan only): the principal question becomes the frozen v1 alert within the leverage deciles; the variant (d) alert may enter as a second principal question, with the Holm correction; C1 against leverage stays as a secondary question; the interim readings only describe;
   - the US-EXP-006 card approved with adjustments: the hypothesis recorded as the laboratory's proposal, approved; R5 in this version, with the reserve extended to 10-Qs in the implementation commit; two cash tolerances (the strict one, the larger of US$1 thousand and 0.1% of assets; the wide one, 1% of assets), with the differences explained by restricted cash set apart and the three counts reported; the history of 2 of the 3 previous fiscal years and R6 from 2012;
   - Altman's Z'' as a second control: from the US-EXP-006 evaluation and the US-EXP-007 card on, the RD also within the Z'' deciles, as description written beforehand, by the product's formula (Altman, Hartzell and Peck, 1995) with the frozen map accounts; the "adds" criterion is still leverage.
+- **Decisions of 2026-12-01, after US-EXP-006 (coverage) and the power calculation:**
+  - the US-EXP-006 coverage accepted; the money-trail evaluation card (US-EXP-006, version 2) requested without running, by the method of US-EXP-005 and US-EXP-008, with signals R2a, R2b, R3, R4 (strict), R5 and R6, R1 only as description and the direction of each fixed by mechanism; the US-EXP-007 card comes after the result of that evaluation;
+  - the provisional confirmation design (section 10): a single main question, the v1 alert within the leverage deciles, with no Holm; (d) and C1 as secondary questions, with the power of each; the simulation extended to 4 and 5 fiscal years, with the variation of the effect between fiscal years in each design; the rule for interim readings; Roberto's final choice by 2027-02-26.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)
@@ -291,23 +294,23 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 - **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory. Noted so far: C1 from US-EXP-005 and, as possible candidates, variants (b) and (d) from US-EXP-008 (Roberto's decisions of 2026-11-30; the final choice is his, by 2027-02-26).
 - **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
 - **Dates approved by Roberto (2026-11-30):** the laboratory candidates chosen by 2027-02-26 (a Friday); the pre-registration, the freeze and the timestamp by 2027-03-31 (a Wednesday); the computation on 2027-05-03, downloading the `submissions.zip` and the Financial Statement Data Sets up to 2026q2 only on that day. Until then, no new quarter is downloaded.
-- **The questions of the test (Roberto's decision of 2026-11-30, plan only):**
-  - **principal:** "the frozen v1 alert links to restatements within the leverage deciles", by the within-decile RD with a calibrated error: in the first power calculation (below), the company-clustered error of the within-decile RD was too small when there is an effect (a ratio of 1.31 between the spread of the estimates and the error), and the pre-registration uses an error that corrects this, such as the bootstrap by company and fiscal year, with the calibration also shown without an effect. Reference: +1.45 pp, with a lower bound of +0.98 pp, in 2011 to 2024 (US-EXP-005);
-  - **possible second principal question:** the variant (d) alert from US-EXP-008, by the same measure; if both enter, with the Holm correction;
-  - **secondary:** "C1 beats leverage", by the C1 coefficient in the logistic regression with the leverage deciles (measure (iii) of the first power calculation, below); its power goes into the pre-registration, which says it is not conclusive alone;
-  - **interim readings:** the 2025 one, in 05/2027, and the 2026 one, in 05/2028, only describe and decide nothing, and the pre-registration says so;
-  - the power of the principal question, with 1, 2 and 3 fiscal years, is in the second generated block below; the pre-registration deadline is still 2027-03-31.
+- **Provisional design (Roberto's decision of 2026-12-01, plan only; it replaces the questions of 2026-11-30, which stay in section 8):**
+  - **a single main question, with no Holm correction:** "the frozen v1 alert links to restatements within the leverage deciles", by the within-decile RD with the calibrated error (the bootstrap by company that redoes the deciles at each resample). Reference: +1.45 pp, with a lower bound of +0.98 pp, in 2011 to 2024 (US-EXP-005);
+  - **two secondary questions, with the power of each written down:** the alert of US-EXP-008's M-score variant (d), by the same measure, and "C1 beats leverage", by C1's coefficient in the logistic regression with the leverage deciles. The pre-registration says that neither of the two, alone, is conclusive;
+  - **the rule for interim readings:** one per year, when each fiscal year's window closes (the 2025 one in 05/2027, the 2026 one in 05/2028, and so on up to the last fiscal year of the design); descriptive only, deciding nothing and changing neither the design, the number of fiscal years nor the questions. The pre-registration says so;
+  - **the final choice** (the number of fiscal years, from 1 to 5, and the secondary questions) is Roberto's, by 2027-02-26. The pre-registration, the freeze and the timestamp keep their 2027-03-31 deadline;
+  - the power of each question, from 1 to 5 fiscal years, with the date the last window closes and what a null result would say and would not say in each design, is in the second generated block below; the first one has the detail for C1. The computation date in the item above holds for the 1-fiscal-year design; with more fiscal years, the final computation comes after the last window closes.
 
 <!-- poder: inicio do bloco gerado -->
-### Power of the confirmatory test (simulation; exploratory, not registered)
+### The secondary C1 against leverage: power by simulation, from 1 to 5 fiscal years (exploratory, not registered)
 
-> Generated by `python -m chiocca.laboratorio.eua.poder --documentos` from [`PODER-v1.json`](../laboratorio/resultados/PODER-v1.json), at Roberto's request (2026-11-30): a plan only, to choose the design before 2027-02-26. No new data: only the 2018 to 2024 measurement of US-EXP-005 (16,894 company-years, 3,924 companies, 309 positives).
+> Generated by `python -m chiocca.laboratorio.eua.poder --documentos` from [`PODER-v2.json`](../laboratorio/resultados/PODER-v2.json), at Roberto's request (2026-11-30; extended to 4 and 5 fiscal years on 2026-12-01, with C1 as a secondary question): a plan only, to choose the design before 2027-02-26. No new data: only the 2018 to 2024 measurement of US-EXP-005 (16,894 company-years, 3,924 companies, 309 positives).
 
-- **How it was simulated:** each replicate picks at random a block of 1, 2 or 3 consecutive fiscal years from 2018 to 2024 and draws, with replacement, the companies in the block, each with all its company-years in it, which keeps the real persistence of companies from one year to the next; the true effect is thus the one observed in 2018 to 2024. There are 2,000 replicates per design (seed 20270430), each with the one-sided 5% test (95% lower bound above zero) and the error clustered by company by linearization, instead of the 10,000-resample bootstrap.
-- **The candidate and the effects observed in 2018 to 2024 (C1 against leverage):** (i) the precision difference in the top 5%, +0.71 pp; (ii) the RD within the leverage deciles, with C1's top 5% as the alert, +2.64 pp; (iii) the coefficient of C1's percentile (÷ 100) in a logistic regression with the leverage decile dummies, +0.80 (clustered error 0.33), computed now, for this plan only. The first two are those of US-EXP-005.
+- **How it was simulated:** each replicate picks at random a block of consecutive fiscal years from 2018 to 2024 (from 1 to 5, depending on the design) and draws, with replacement, the companies in the block, each with all its company-years in it, which keeps the real persistence of companies from one year to the next; the true effect is thus the one observed in 2018 to 2024. There are 2,000 replicates per design (seed 20270430; the designs with 1 to 3 fiscal years repeat exactly those of version 1), each with the one-sided 5% test (95% lower bound above zero) and the error clustered by company by linearization, instead of the 10,000-resample bootstrap.
+- **C1, now secondary, and the effects observed in 2018 to 2024 (against leverage):** (i) the precision difference in the top 5%, +0.71 pp; (ii) the RD within the leverage deciles, with C1's top 5% as the alert, +2.64 pp; (iii) the coefficient of C1's percentile (÷ 100) in a logistic regression with the leverage decile dummies, +0.80 (clustered error 0.33), computed now, for this plan only. The first two are those of US-EXP-005.
 - **The linearization against the frozen bootstrap, on the whole measurement:** the lower bound of (i) is -0.75 pp (in the bootstrap, -0.71 pp), and that of (ii) is +1.19 pp (in the bootstrap, +1.24 pp).
 - **The first run (commit `ccb5d86`)** showed the deviation of the estimates across replicates well above the mean clustered error; this one adds the rejection rate without an effect, the calibration within a single fiscal year and the effect of each fiscal year.
-- **Calibration:** within a single fiscal year (300 replicates per fiscal year, company sampling only), the mean ratio between the deviation of the estimates and the clustered error is 1.03 in (i), 1.31 in (ii) and 1.03 in (iii); above 1, the error is too small when there is an effect, and the lower bound is optimistic. Without an effect (the outcome redrawn within each fiscal year and leverage decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 0.8% to 2.4% in (i), from 1.3% to 1.7% in (ii) and from 4.5% to 5.5% in (iii). Measures with a calibrated test (ratio up to 1.15 and rejection without an effect up to 7% in every design): the precision difference in the top 5% (i) and C1's coefficient in the logistic regression with the deciles (iii).
+- **Calibration:** within a single fiscal year (300 replicates per fiscal year, company sampling only), the mean ratio between the deviation of the estimates and the clustered error is 1.03 in (i), 1.31 in (ii) and 1.03 in (iii); above 1, the error is too small when there is an effect, and the lower bound is optimistic. Without an effect (the outcome redrawn within each fiscal year and leverage decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 0.2% to 2.4% in (i), from 1.3% to 2.4% in (ii) and from 4.5% to 6.7% in (iii). Measures with a calibrated test (ratio up to 1.15 and rejection without an effect up to 7% in every design): the precision difference in the top 5% (i) and C1's coefficient in the logistic regression with the deciles (iii).
 - **From one fiscal year to the next, the effect varies a lot:** between 2018 and 2024, from -2.59 pp to +4.03 pp in (i), from -0.41 pp to +6.44 pp in (ii) and from -0.27 to +1.51 in (iii). The simulation includes this variation, because the 2025 test will see a single fiscal year.
 
 | Design | the last window closes on | company-years (mean) | positives (mean) | power (i) | power (ii) | power (iii) |
@@ -315,12 +318,16 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 | 2025 | 2027-04-30 | 2,415 | 44 | 14% | 31% | 26% |
 | 2025 and 2026 | 2028-04-30 | 4,838 | 93 | 25% | 46% | 47% |
 | 2025 to 2027 | 2029-04-30 | 7,288 | 143 | 31% | 67% | 60% |
+| 2025 to 2028 | 2030-04-30 | 9,761 | 193 | 35% | 82% | 70% |
+| 2025 to 2029 | 2031-04-30 | 12,158 | 239 | 34% | 90% | 79% |
 
 | Design | rejection without an effect (i) | rejection without an effect (ii) | rejection without an effect (iii) |
 | --- | ---: | ---: | ---: |
 | 2025 | 2.4% | 1.5% | 4.5% |
 | 2025 and 2026 | 1.0% | 1.3% | 5.1% |
 | 2025 to 2027 | 0.8% | 1.7% | 5.5% |
+| 2025 to 2028 | 0.6% | 2.4% | 4.6% |
+| 2025 to 2029 | 0.2% | 1.7% | 6.7% |
 
 | Design | minimum effect with 80% power (i) | minimum effect with 80% power (ii) | minimum effect with 80% power (iii) |
 | --- | ---: | ---: | ---: |
@@ -328,31 +335,61 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 | 2025 | +7.60 pp | +8.77 pp | +2.98 |
 | 2025 and 2026 | +5.97 pp | +6.92 pp | +2.09 |
 | 2025 to 2027 | +4.61 pp | +5.44 pp | +1.51 |
+| 2025 to 2028 | +3.51 pp | +3.95 pp | +1.28 |
+| 2025 to 2029 | +2.76 pp | +3.13 pp | +1.09 |
 
-- **Proposed design:** no design reaches 80% power for the observed effect among the measures with a calibrated test; the highest power is that of C1's coefficient in the logistic regression with the deciles (iii), with fiscal years 2025 to 2027: 60%. Considering every measure, calibrated or not, the highest power is 67%, with the RD within the leverage deciles (ii) and fiscal years 2025 to 2027.
+- **The variation of the effect between fiscal years, in each design (iii):** the coefficient in each block of consecutive fiscal years from 2018 to 2024, on the whole population of the block (no resampling), and the ratio between the deviation of the estimates across replicates and the mean clustered error.
+
+| Design | blocks | (iii) across the blocks | deviation across the blocks (iii) | deviation of the estimates ÷ clustered error (iii) |
+| --- | ---: | --- | ---: | ---: |
+| 2025 | 7 | -0.27 to +1.51 | 0.70 | 1.31 |
+| 2025 and 2026 | 6 | -0.17 to +1.38 | 0.56 | 1.33 |
+| 2025 to 2027 | 5 | +0.31 to +1.23 | 0.39 | 1.20 |
+| 2025 to 2028 | 4 | +0.50 to +1.25 | 0.32 | 1.19 |
+| 2025 to 2029 | 3 | +0.69 to +1.12 | 0.23 | 1.12 |
+
+- **C1 as a secondary question (Roberto's decision of 2026-12-01):** it enters by the coefficient in the logistic regression with the deciles (iii), one of the measures with a calibrated test; its power goes from 26% with 2025 to 79% with 2025 to 2029. The pre-registration says that, alone, it is not conclusive.
 - **What the 2025 test alone can still say:** with one fiscal year, the minimum effect detectable with 80% power is +7.60 pp in (i), +8.77 pp in (ii) and +2.98 in (iii); if the true effect is zero, the typical 95% upper bound is close to +5.03 pp, +5.80 pp and +1.97, and the test rules out effects of that size or larger.
 - **Dates:** the pre-registration, the freeze and the timestamp can stay by 2027-03-31 in any design, because they come before any reading of the reserved data; with more than one fiscal year, only the computation date (after the last window closes) and how long the laboratory reserve lasts (section 4) change.
 - **Limits:** the 2018 to 2024 effect may be inflated, because C1 was noted as a candidate after the measurement was seen (the choice was made in 2011 to 2016); the outcome rate and the number of companies from 2025 on may differ; the linearization approximates the bootstrap by company; and 2018 to 2024 already entered the registered result as an aggregate.
 <!-- poder: fim do bloco gerado -->
 
 <!-- poder-alerta: inicio do bloco gerado -->
-### Power of the main question: the alert within the leverage deciles (simulation; exploratory, not registered)
+### Provisional confirmation design: the power of the main question and of the secondary ones, from 1 to 5 fiscal years (simulation; exploratory, not registered)
 
-> Generated by `python -m chiocca.laboratorio.eua.poder_alerta --documentos` from [`PODER-ALERTA-v1.json`](../laboratorio/resultados/PODER-ALERTA-v1.json), at Roberto's request (2026-11-30), after the first calculation showed that no design gives 80% power for C1 against leverage: a plan only. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives) and the M-score of US-EXP-008's variant (d).
+> Generated by `python -m chiocca.laboratorio.eua.poder_alerta --documentos` from [`PODER-ALERTA-v2.json`](../laboratorio/resultados/PODER-ALERTA-v2.json) and, for C1, from [`PODER-v2.json`](../laboratorio/resultados/PODER-v2.json), at Roberto's request (2026-12-01): a plan only; the final choice of the number of fiscal years and of the secondary questions is his, by 2027-02-26. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives), the M-score of US-EXP-008's variant (d) and, for C1, the 2018 to 2024 measurement of US-EXP-005.
 
-- **The questions (Roberto's decision):** the main one is whether the v1 (frozen) alert is associated with restatements within the leverage deciles, by the within-decile RD; the possible second main one is the same for the alert of the M-score variant (d) (M > −1.78), with the Holm correction if both enter; the secondary one is whether C1 beats leverage, by the logistic regression of the previous block.
-- **How it was simulated:** as in the previous block (blocks of consecutive fiscal years, here from 2011 to 2024, and the companies in the block drawn with replacement), with 2,000 replicates per design (seed 20270430). The error of each replicate is the deviation of a bootstrap by company, with 100 resamples, that redoes the deciles each time, instead of the linearization, which held them fixed; the test is one-sided at 5%.
+- **The questions (Roberto's provisional design, 2026-12-01):** a single main question, with no correction for several questions: the frozen v1 alert is associated with restatements within the leverage deciles, by the within-decile RD. Two secondary questions, with the power of each written down: the same measure for the alert of the M-score variant (d) (M > −1.78) and C1's coefficient in the logistic regression with the leverage deciles (measure (iii) of the previous block).
+- **How it was simulated:** blocks of consecutive fiscal years from 2011 to 2024 (from 1 to 5, depending on the design) and the companies in the block drawn with replacement, each with all its company-years in it; 2,000 replicates per design, with seed 20270430 (the designs with 1 to 3 fiscal years repeat exactly those of version 1, checked in the run). The error of each replicate is the deviation of a bootstrap by company, with 100 resamples, that redoes the deciles each time; the test is one-sided at 5%.
 - **The effects of 2011 to 2024:** the within-decile RD of the v1 alert is +1.45 pp (that of US-EXP-005), and that of (d), +2.09 pp (that of US-EXP-008). From one fiscal year to the next, it goes from -0.35 pp to +5.05 pp for v1 and from -1.02 pp to +7.62 pp for (d).
-- **Calibration:** within a single fiscal year (200 replicates per fiscal year), the mean ratio between the deviation of the estimates and the error is 1.02 with the bootstrap and 1.05 with the linearization for v1, and 1.07 and 1.20 for (d); close to 1, the error is calibrated. Without an effect (the outcome redrawn within each fiscal year and decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 1.8% to 4.0% for v1 alone and from 0.8% to 2.4% for the family with Holm (rejecting at least one of the two). Across the replicates of each design, which also change the fiscal years drawn, the deviation of the estimates is 1.48 to 1.63 times the mean bootstrap error for v1, and 1.84 to 2.05 for (d): this is the variation of the effect from one fiscal year to the next, which the error of a test with given fiscal years does not measure and which the simulation puts into the power.
+- **Calibration of the error:** within a single fiscal year (200 replicates per fiscal year), the mean ratio between the deviation of the estimates and the bootstrap error is 1.02 for v1 and 1.07 for (d); close to 1, the error is calibrated. Without an effect (the outcome redrawn within each fiscal year and leverage decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 1.8% to 4.4% for v1 and from 1.0% to 3.3% for (d), depending on the design.
 
-| Design | the last window closes on | company-years (mean) | positives (mean) | power of v1 alone | power of (d) alone | power of v1 with Holm | power of (d) with Holm | power of at least one, with Holm |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 2025 | 2027-04-30 | 2,496 | 49 | 34% | 22% | 28% | 17% | 33% |
-| 2025 and 2026 | 2028-04-30 | 5,015 | 95 | 59% | 41% | 53% | 37% | 59% |
-| 2025 to 2027 | 2029-04-30 | 7,548 | 142 | 71% | 49% | 66% | 48% | 70% |
+| Design | the last window closes on | company-years (mean) | positives (mean) | power of the main question (v1) | power of the secondary (d) | power of the secondary C1 (iii) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 2027-04-30 | 2,496 | 49 | 34% | 22% | 26% |
+| 2025 and 2026 | 2028-04-30 | 5,015 | 95 | 59% | 41% | 47% |
+| 2025 to 2027 | 2029-04-30 | 7,548 | 142 | 71% | 49% | 60% |
+| 2025 to 2028 | 2030-04-30 | 10,054 | 184 | 77% | 53% | 70% |
+| 2025 to 2029 | 2031-04-30 | 12,520 | 223 | 84% | 54% | 79% |
 
-- **Proposed design:** no design gives 80% power to the main question; the highest is that of 2025 to 2027, 71%. The smallest number of fiscal years with 80% is thus above three, and this simulation does not go beyond three. With (d) as a second main question, by the Holm correction, the same design gives 66% to v1, 48% to (d) and 70% to at least one of the two.
-- **The secondary question (C1 beats leverage, by the logistic regression):** its power is written in the pre-registration, with the figures of the previous block, and the text says from the start that, alone, it is not conclusive.
-- **Dates:** the pre-registration, the freeze and the timestamp stay by 2027-03-31; the chosen design only sets the computation date and how long the laboratory reserve lasts.
-- **Limits:** the effect of each fiscal year from 2011 to 2024 may not hold from 2025 on; the error does not count the variation from one fiscal year to the next, which enters the power through the simulation; (d) was noted after the US-EXP-008 data were seen; and everything here is a plan, without reading any reserved data.
+- **The variation of the effect between fiscal years, in each design:** the within-decile RD in each block of consecutive fiscal years from 2011 to 2024, on the whole population of the block (no resampling), and the ratio between the deviation of the estimates across replicates and the mean bootstrap error. Above 1, the difference is the variation from one block of fiscal years to another, which the error of a test with given fiscal years does not measure and which the simulation puts into the power. For C1, the same table is in the previous block.
+
+| Design | blocks | v1: from block to block | v1: deviation across the blocks | v1: deviation of the estimates ÷ error | (d): from block to block | (d): deviation across the blocks | (d): deviation of the estimates ÷ error |
+| --- | ---: | --- | ---: | ---: | --- | ---: | ---: |
+| 2025 | 14 | -0.35 pp to +5.05 pp | 1.39 pp | 1.63 | -1.02 pp to +7.62 pp | 2.66 pp | 1.84 |
+| 2025 and 2026 | 13 | -0.17 pp to +3.07 pp | 0.95 pp | 1.61 | -0.51 pp to +5.71 pp | 2.13 pp | 1.98 |
+| 2025 to 2027 | 12 | +0.08 pp to +2.24 pp | 0.70 pp | 1.48 | -0.50 pp to +4.94 pp | 1.83 pp | 2.05 |
+| 2025 to 2028 | 11 | +0.28 pp to +2.40 pp | 0.61 pp | 1.48 | -0.46 pp to +3.95 pp | 1.53 pp | 2.03 |
+| 2025 to 2029 | 10 | +0.76 pp to +2.07 pp | 0.50 pp | 1.47 | -0.43 pp to +3.80 pp | 1.32 pp | 1.97 |
+
+- **What a null result for the main question would say and would not say, in each design** (null: the 95% lower bound of the v1 within-decile RD at or below zero; the minimum effect uses the deviation of the estimates, which includes the variation between fiscal years, and the upper bound uses the error of the test itself):
+  - **2025** (the last window closes on 2027-04-30): it would say that a mean effect of +4.43 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.79 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 66% of the time.
+  - **2025 and 2026** (the last window closes on 2028-04-30): it would say that a mean effect of +3.07 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.26 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 41% of the time.
+  - **2025 to 2027** (the last window closes on 2029-04-30): it would say that a mean effect of +2.25 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +1.00 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 29% of the time.
+  - **2025 to 2028** (the last window closes on 2030-04-30): it would say that a mean effect of +1.92 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +0.86 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 23% of the time.
+  - **2025 to 2029** (the last window closes on 2031-04-30): it would say that a mean effect of +1.70 pp or more is unlikely, because it would be seen with an 80% chance, and that the RD of those fiscal years is, typically, below +0.76 pp (the 95% upper bound the test would give with the estimate at zero). It would not say that the alert is not associated with restatements: with the reference effect (+1.45 pp), a null appears 16% of the time.
+  - **In no design** would a null say anything about manipulation, about other fiscal years or about Brazil, nor would it decide the secondary questions; and a positive result would not prove manipulation either, because the outcome is the declared restatement (8-K, item 4.02), and the alert is not an accusation.
+- **For Roberto's choice:** the smallest design with at least 80% power for the main question has fiscal years 2025 to 2029: 84%, with the computation after the last window closes, on 2031-04-30. The interim readings follow the rule written above.
+- **Dates:** the pre-registration, the freeze and the timestamp stay by 2027-03-31 in any design, because they come before any reading of the reserved data; the number of fiscal years only sets the computation date (the one in the table) and how long the laboratory reserve lasts (section 4).
+- **Limits:** the effect of each fiscal year from 2011 to 2024 may not hold from 2025 on; with 4 and 5 fiscal years, the blocks in 2011 to 2024 are few (11 and 10) and overlap, and those for C1, in 2018 to 2024, are even fewer (4 and 3); (d) was noted after the US-EXP-008 data were seen, and C1 after the 2018 to 2024 measurement was seen; and everything here is a plan, without reading any reserved data.
 <!-- poder-alerta: fim do bloco gerado -->

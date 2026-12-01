@@ -13,6 +13,7 @@ import pandas as pd
 import pytest
 
 from chiocca.laboratorio import registro, saida
+from chiocca.laboratorio.eua import poder
 from chiocca.laboratorio.eua import poder_alerta as pa
 from chiocca.laboratorio.eua import us_exp_005 as e5
 from tests.test_laboratorio_poder import _resultado as _resultado_c1
@@ -155,6 +156,8 @@ def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
     if not pa.DESTINO.exists():
         pytest.skip("o cálculo de poder da pergunta principal ainda não rodou")
     res = json.loads(pa.DESTINO.read_text(encoding="utf-8"))
+    c1 = json.loads(poder.DESTINO.read_text(encoding="utf-8"))
     assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO
+    assert poder.repetiu(res) and poder.repetiu(c1)  # os desenhos de 1 a 3 exercícios iguais aos da versão 1
     for lang, caminho in pa.SECOES.items():
-        assert pa.bloco(res, lang) in caminho.read_text(encoding="utf-8")
+        assert pa.bloco(res, lang, c1) in caminho.read_text(encoding="utf-8")
