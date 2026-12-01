@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4955 >>
+<< /Length 4980 >>
 stream
 BT
 13 TL
@@ -588,16 +588,19 @@ T*
 (fact documents and 51 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-01-24: Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Petrobras) Tj
+(- 2013-01-24: “Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
 T*
 /F1 9 Tf
-(- 2012-10-29: Associação Innovida) Tj
+(  Petrobras”) Tj
+T*
+/F1 9 Tf
+(- 2012-10-29: “Associação Innovida”) Tj
 T*
 /F1 9 Tf
 (- 2012-07-23: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -606,25 +609,25 @@ T*
 (- 2012-04-04: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2011-11-24: Cisão Parcial da sociedade controlada Penta Participações e Investimentos Ltda.) Tj
+(- 2011-11-24: “Cisão Parcial da sociedade controlada Penta Participações e Investimentos Ltda.”) Tj
 T*
 /F1 9 Tf
-(- 2011-11-04: Reorganização Societária - Incorporação) Tj
+(- 2011-11-04: “Reorganização Societária - Incorporação”) Tj
 T*
 /F1 9 Tf
-(- 2011-10-11: Incorporação Inepar Energia S.A.) Tj
+(- 2011-10-11: “Incorporação Inepar Energia S.A.”) Tj
 T*
 /F1 9 Tf
-(- 2011-09-23: Incorporação da Inepar Energia S.A. \(2 documents\)) Tj
+(- 2011-09-23: “Incorporação da Inepar Energia S.A.” \(2 documents\)) Tj
 T*
 /F1 9 Tf
-(- 2011-09-01: Contratação de avaliadores||Formação de Comitê Independente Parecer de Orientação) Tj
+(- 2011-09-01: “Contratação de avaliadores||Formação de Comitê Independente Parecer de Orientação) Tj
 T*
 /F1 9 Tf
 (  CVM 35/08||Incorporação da Companhia controlada Inepar Energia S.A.||Reestruturação) Tj
 T*
 /F1 9 Tf
-(  organizacional) Tj
+(  organizacional”) Tj
 T*
 /F1 9 Tf
 (- 2011-08-23: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (How the reader was tested: 22 held-out cases, a single measurement with the frozen reader) Tj
-T*
-/F1 9 Tf
-(\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5113 >>
+<< /Length 5162 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
 T*
 /F1 9 Tf
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- Excerpt omitted; see page 50 of the document) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4771 >>
+<< /Length 4737 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Excerpt omitted; see page 50 of the document) Tj
 T*
 /F1 9 Tf
 (- [balances] “IESA - Óleo & Gás S.A \(a\) - 128.897 136.9058.008” \(p. 50, original excerpt in) Tj
@@ -1109,9 +1112,6 @@ T*
 T*
 /F1 9 Tf
 (  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
-T*
-/F1 9 Tf
-(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 ET
 BT
 50 50 Td
@@ -1129,11 +1129,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1363 >>
+<< /Length 1461 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
@@ -1218,16 +1221,16 @@ xref
 0000007549 00000 n 
 0000010931 00000 n 
 0000011079 00000 n 
-0000016087 00000 n 
-0000016235 00000 n 
-0000021401 00000 n 
-0000021549 00000 n 
-0000026373 00000 n 
-0000026521 00000 n 
-0000027937 00000 n 
-0000028085 00000 n 
+0000016112 00000 n 
+0000016260 00000 n 
+0000021475 00000 n 
+0000021623 00000 n 
+0000026413 00000 n 
+0000026561 00000 n 
+0000028075 00000 n 
+0000028223 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-28135
+28273
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4901 >>
+<< /Length 4916 >>
 stream
 BT
 13 TL
@@ -579,13 +579,16 @@ T*
 (documents and 21 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-05-09: Fato Relevante) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2012-01-02: Atualização de Informações) Tj
+(- 2012-05-09: “Fato Relevante”) Tj
+T*
+/F1 9 Tf
+(- 2012-01-02: “Atualização de Informações”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  demonstrados conforme abaixo:” \(p. 7, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] “Ativo - realizável a longo prazo Partes relacionadas - contrato de mútuo” \(p. 7,) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4226 >>
+<< /Length 4314 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] “Ativo - realizável a longo prazo Partes relacionadas - contrato de mútuo” \(p. 7,) Tj
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
@@ -916,9 +919,6 @@ T*
 (location.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Engine) Tj
 ET
 BT
 50 50 Td
@@ -936,11 +936,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 797 >>
+<< /Length 822 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Engine) Tj
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
@@ -995,14 +998,14 @@ xref
 0000007831 00000 n 
 0000011496 00000 n 
 0000011644 00000 n 
-0000016598 00000 n 
-0000016746 00000 n 
-0000021025 00000 n 
-0000021173 00000 n 
-0000022022 00000 n 
-0000022170 00000 n 
+0000016613 00000 n 
+0000016761 00000 n 
+0000021128 00000 n 
+0000021276 00000 n 
+0000022150 00000 n 
+0000022298 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22220
+22348
 %%EOF

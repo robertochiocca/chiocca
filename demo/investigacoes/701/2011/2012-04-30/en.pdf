@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4535 >>
+<< /Length 4548 >>
 stream
 BT
 13 TL
@@ -228,10 +228,13 @@ T*
 (documents and 6 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2010-07-08: Celebração ou Extinção de Contrato) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2010-07-08: “Celebração ou Extinção de Contrato”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [terms and conditions] “Juros 1.309 1.309” \(p. 8, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions; terms and conditions] “A controladora é credora da controlada de) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4034 >>
+<< /Length 4147 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions; terms and conditions] “A controladora é credora da controlada de) Tj
 T*
 /F1 9 Tf
 (  um mútuo. O prazo de pagamento do mutuo é por” \(p. 8, original excerpt in Portuguese\)) Tj
@@ -573,12 +576,12 @@ xref
 0000000423 00000 n 
 0000003985 00000 n 
 0000004131 00000 n 
-0000008718 00000 n 
-0000008864 00000 n 
-0000012951 00000 n 
-0000013099 00000 n 
+0000008731 00000 n 
+0000008877 00000 n 
+0000013077 00000 n 
+0000013225 00000 n 
 trailer
 << /Size 13 /Root 12 0 R >>
 startxref
-13149
+13275
 %%EOF

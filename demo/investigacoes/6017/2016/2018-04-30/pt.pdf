@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4699 >>
+<< /Length 4701 >>
 stream
 BT
 13 TL
@@ -624,13 +624,16 @@ T*
 (2010\): 5 documentos de fato relevante e 16 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2016 a 30/04/2018\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2016 a 30/04/2018\), com o) Tj
 T*
 /F1 9 Tf
-(- 02/08/2017: Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  transmissão de bens imóveis, de propriedade da Cia.) Tj
+(- 02/08/2017: “Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+T*
+/F1 9 Tf
+(  transmissão de bens imóveis, de propriedade da Cia.”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (pode prestar serviços a um mesmo cliente por mais de cinco exercícios sociais consecutivos, com) Tj
-T*
-/F1 9 Tf
-(intervalo mínimo de três exercícios sociais para a recontratação; pelo art. 31-A, o prazo é de) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4414 >>
+<< /Length 4514 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(intervalo mínimo de três exercícios sociais para a recontratação; pelo art. 31-A, o prazo é de) Tj
 T*
 /F1 9 Tf
 (até dez exercícios sociais consecutivos quando a companhia tem Comitê de Auditoria Estatutário) Tj
@@ -919,8 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  Por isso as três famílias não se somam.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -938,11 +939,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1180 >>
+<< /Length 1192 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limitações) Tj
@@ -1022,14 +1025,14 @@ xref
 0000007687 00000 n 
 0000011370 00000 n 
 0000011518 00000 n 
-0000016270 00000 n 
-0000016418 00000 n 
-0000020885 00000 n 
-0000021033 00000 n 
-0000022266 00000 n 
-0000022414 00000 n 
+0000016272 00000 n 
+0000016420 00000 n 
+0000020987 00000 n 
+0000021135 00000 n 
+0000022380 00000 n 
+0000022528 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22464
+22578
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4882 >>
+<< /Length 4898 >>
 stream
 BT
 13 TL
@@ -609,19 +609,22 @@ T*
 (2010\): 13 documentos de fato relevante e 86 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/04/2024: Incorporação Societária) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 29/04/2024: Aprovação do grupamento e desdobramento das ações ordinárias) Tj
+(- 29/04/2024: “Incorporação Societária”) Tj
 T*
 /F1 9 Tf
-(- 04/04/2024: Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.) Tj
+(- 29/04/2024: “Aprovação do grupamento e desdobramento das ações ordinárias”) Tj
 T*
 /F1 9 Tf
-(- 25/02/2023: Acordo de transação/Parcelamento) Tj
+(- 04/04/2024: “Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.”) Tj
+T*
+/F1 9 Tf
+(- 25/02/2023: “Acordo de transação/Parcelamento”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (01/04/2021 \(art. 41\); antes, a regra equivalente estava nos arts. 31 e 31-A da Instrução CVM nº) Tj
-T*
-/F1 9 Tf
-(308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5289 >>
+<< /Length 5283 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
 T*
 /F1 9 Tf
 T*
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações] “A empresa Zhepar pagará a Mundial o referido valor em 204 \(duzentas) Tj
-T*
-/F1 9 Tf
-(  e quatro\) parcelas iguais e sucessivas, iniciando com o valor de R$10, ao mês o qual será) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5102 >>
+<< /Length 5148 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  e quatro\) parcelas iguais e sucessivas, iniciando com o valor de R$10, ao mês o qual será) Tj
 T*
 /F1 9 Tf
 (  acrescido de R$5, a cada 06 \(seis\) meses até a exaustão do montante nominal do crédito.” \(p.) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (- Parte relacionada \(nome omitido\) · Controlada · Contrato de mútuo com prazo indeterminado. ·) Tj
-T*
-/F1 9 Tf
-(  1246780.47 · em 31/12/2013 - R$ 1.246.780,47) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4185 >>
+<< /Length 4221 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  1246780.47 · em 31/12/2013 - R$ 1.246.780,47) Tj
 T*
 /F1 9 Tf
 (- Parte relacionada \(nome omitido\) · Controlada · Contrato de Mútuo com prazo indeterminado. ·) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F2 11 Tf
 (Anexo: lista completa das diferenças do comparativo do ano seguinte \(R$) Tj
-T*
-/F2 11 Tf
-(milhões\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 345 >>
+<< /Length 373 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(milhões\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.02.01 Fornecedores Nacionais: 40,1 na versão usada, 0,0 no comparativo \(diferença) Tj
@@ -1359,18 +1362,18 @@ xref
 0000007544 00000 n 
 0000011192 00000 n 
 0000011340 00000 n 
-0000016275 00000 n 
-0000016423 00000 n 
-0000021765 00000 n 
-0000021913 00000 n 
-0000027068 00000 n 
-0000027216 00000 n 
-0000031454 00000 n 
-0000031602 00000 n 
-0000031999 00000 n 
-0000032147 00000 n 
+0000016291 00000 n 
+0000016439 00000 n 
+0000021775 00000 n 
+0000021923 00000 n 
+0000027124 00000 n 
+0000027272 00000 n 
+0000031546 00000 n 
+0000031694 00000 n 
+0000032119 00000 n 
+0000032267 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-32197
+32317
 %%EOF

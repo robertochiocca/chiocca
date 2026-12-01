@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4667 >>
+<< /Length 4675 >>
 stream
 BT
 13 TL
@@ -618,22 +618,25 @@ T*
 (2010\): 8 documentos de fato relevante e 9 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2015 a 30/04/2017\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2015 a 30/04/2017\), com o) Tj
+T*
+/F1 9 Tf
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
 (- 28/12/2016: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 19/09/2016: Venda da totalidade das ações que possui na Metro Eastwest LLC) Tj
+(- 19/09/2016: “Venda da totalidade das ações que possui na Metro Eastwest LLC”) Tj
 T*
 /F1 9 Tf
-(- 22/03/2016: Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
+(- 22/03/2016: “Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
 T*
 /F1 9 Tf
-(  Amazônia S.A.) Tj
+(  Amazônia S.A.”) Tj
 T*
 /F1 9 Tf
-(- 29/10/2015: Divulgação de procedimentos e cronograma para enquadrar cotações de ações) Tj
+(- 29/10/2015: “Divulgação de procedimentos e cronograma para enquadrar cotações de ações”) Tj
 T*
 /F1 9 Tf
 (- 23/10/2015: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F2 11 Tf
 (Trechos dos documentos \(copiados; não gera alerta\)) Tj
-T*
-/F1 9 Tf
-(Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3870 >>
+<< /Length 3885 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
 T*
 /F1 9 Tf
 (família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
@@ -915,9 +918,6 @@ T*
 T*
 /F2 11 Tf
 (Informação de hoje \(fora da data de referência\)) Tj
-T*
-/F1 9 Tf
-(Situação no cadastro: CANCELADA. Fonte: cadastro de companhias abertas da CVM) Tj
 ET
 BT
 50 50 Td
@@ -935,11 +935,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 360 >>
+<< /Length 455 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Situação no cadastro: CANCELADA. Fonte: cadastro de companhias abertas da CVM) Tj
 T*
 /F1 9 Tf
 (\(cad_cia_aberta.csv\), na versão baixada para o projeto, não na data de referência.) Tj
@@ -980,14 +983,14 @@ xref
 0000007792 00000 n 
 0000011496 00000 n 
 0000011644 00000 n 
-0000016364 00000 n 
-0000016512 00000 n 
-0000020435 00000 n 
-0000020583 00000 n 
-0000020995 00000 n 
-0000021143 00000 n 
+0000016372 00000 n 
+0000016520 00000 n 
+0000020458 00000 n 
+0000020606 00000 n 
+0000021113 00000 n 
+0000021261 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21193
+21311
 %%EOF

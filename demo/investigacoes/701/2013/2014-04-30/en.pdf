@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4424 >>
+<< /Length 4441 >>
 stream
 BT
 13 TL
@@ -234,10 +234,13 @@ T*
 (documents and 9 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-04-30: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2014-04-30: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- Excerpt omitted; see page 8 of the document) Tj
-T*
-/F1 9 Tf
-(- [balances] “Débitos com controladas 4.120 4.120” \(p. 8, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4252 >>
+<< /Length 4336 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] “Débitos com controladas 4.120 4.120” \(p. 8, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [amount of the transactions; terms and conditions] “A controladora é devedora da controlada de) Tj
@@ -544,9 +547,6 @@ T*
 (location.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Engine) Tj
 ET
 BT
 50 50 Td
@@ -564,11 +564,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 766 >>
+<< /Length 791 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Engine) Tj
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
@@ -619,14 +622,14 @@ xref
 0000000430 00000 n 
 0000003991 00000 n 
 0000004137 00000 n 
-0000008613 00000 n 
-0000008759 00000 n 
-0000013064 00000 n 
-0000013212 00000 n 
-0000014030 00000 n 
-0000014178 00000 n 
+0000008630 00000 n 
+0000008776 00000 n 
+0000013165 00000 n 
+0000013313 00000 n 
+0000014156 00000 n 
+0000014304 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-14228
+14354
 %%EOF

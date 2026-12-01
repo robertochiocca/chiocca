@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5009 >>
+<< /Length 5012 >>
 stream
 BT
 13 TL
@@ -588,16 +588,19 @@ T*
 (2010\): 8 documentos de fato relevante e 71 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 25/04/2016: Cancelamento de Registro de Companhia Aberta) Tj
+(assunto entre aspas, como entregue ‡ CVM \(citaÁ„o do documento, n„o texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 21/12/2015: Cancelamento de Registro de Companhia Aberta) Tj
+(- 25/04/2016: ìCancelamento de Registro de Companhia Abertaî) Tj
 T*
 /F1 9 Tf
-(- 26/11/2015: Cancelamento de Registro de Companhia Aberta \(vers„o 2\)) Tj
+(- 21/12/2015: ìCancelamento de Registro de Companhia Abertaî) Tj
+T*
+/F1 9 Tf
+(- 26/11/2015: ìCancelamento de Registro de Companhia Abertaî \(vers„o 2\)) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento est„o no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  origem na operaÁ„o deî \(p. 17\)) Tj
-T*
-/F1 9 Tf
-(- [controladas] ìcompra em 1988 das unidades de talheres, baixelas e cutelaria \(Fabricas 2 e 8\)) Tj
 ET
 BT
 50 50 Td
@@ -760,6 +760,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [controladas] ìcompra em 1988 das unidades de talheres, baixelas e cutelaria \(Fabricas 2 e 8\)) Tj
 T*
 /F1 9 Tf
 (  da ent„o controlada Eberle S.A,î \(p. 17\)) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  anteriormente por nÛs auditados de acordo com as normas de auditoria vigentes por ocasi„o da) Tj
-T*
-/F1 9 Tf
-(  emiss„o do relatÛrio em 14.05.2010, que conteve as mesmas Ínfases acima mencionadas.î \(cortado) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 3994 >>
+<< /Length 4003 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  emiss„o do relatÛrio em 14.05.2010, que conteve as mesmas Ínfases acima mencionadas.î \(cortado) Tj
 T*
 /F1 9 Tf
 (  no fim da frase\)) Tj
@@ -1104,9 +1107,6 @@ T*
 T*
 /F1 9 Tf
 (Å8,4 no comparativo \(diferenÁa de 1,7\)) Tj
-T*
-/F1 9 Tf
-(\(a\) BPP 2.03 PatrimÙnio LÌquido Consolidado: 92,0 na vers„o usada, 92,0 no comparativo) Tj
 ET
 BT
 50 50 Td
@@ -1124,11 +1124,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4751 >>
+<< /Length 4819 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(a\) BPP 2.03 PatrimÙnio LÌquido Consolidado: 92,0 na vers„o usada, 92,0 no comparativo) Tj
 T*
 /F1 9 Tf
 (\(diferenÁa de Å0,0\)) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.05.02.01 Dividendos e JCP a Pagar: 0,0 na vers„o usada, 1,7 no comparativo) Tj
-T*
-/F1 9 Tf
-(\(diferenÁa de 1,7\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 3486 >>
+<< /Length 3524 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(diferenÁa de 1,7\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPP 2.02.02 Outras ObrigaÁıes: 383,1 na vers„o usada, 381,4 no comparativo \(diferenÁa de) Tj
@@ -1476,18 +1479,18 @@ xref
 0000007516 00000 n 
 0000011163 00000 n 
 0000011311 00000 n 
-0000016373 00000 n 
-0000016521 00000 n 
-0000021952 00000 n 
-0000022100 00000 n 
-0000026147 00000 n 
-0000026295 00000 n 
-0000031099 00000 n 
-0000031247 00000 n 
-0000034786 00000 n 
-0000034934 00000 n 
+0000016376 00000 n 
+0000016524 00000 n 
+0000021955 00000 n 
+0000022103 00000 n 
+0000026159 00000 n 
+0000026307 00000 n 
+0000031179 00000 n 
+0000031327 00000 n 
+0000034904 00000 n 
+0000035052 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-34984
+35102
 %%EOF

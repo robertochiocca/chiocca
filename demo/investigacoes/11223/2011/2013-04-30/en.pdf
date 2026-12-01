@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4780 >>
+<< /Length 4849 >>
 stream
 BT
 13 TL
@@ -582,16 +582,19 @@ T*
 (documents and 26 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-12-18: Cancelamento da Linha de Subscrição de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2012-10-26: Ajuizamento de Ação de Recuperação Judicial) Tj
+(- 2012-12-18: “Cancelamento da Linha de Subscrição de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2012-03-07: Subscrição de Ações) Tj
+(- 2012-10-26: “Ajuizamento de Ação de Recuperação Judicial”) Tj
+T*
+/F1 9 Tf
+(- 2012-03-07: “Subscrição de Ações”) Tj
 T*
 /F1 9 Tf
 (- 2011-11-09: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [key management personnel] “Remuneração de Conselheiros e Diretores 3.388 2.859 3.388 2.859”) Tj
-T*
-/F1 9 Tf
-(  \(p. 33, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4095 >>
+<< /Length 4144 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  \(p. 33, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [key management personnel] “3.388 2.859 3.388 2.859” \(p. 33, original excerpt in Portuguese\)) Tj
@@ -917,8 +920,6 @@ T*
 T*
 /F1 9 Tf
 (location.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -936,11 +937,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 848 >>
+<< /Length 860 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Engine) Tj
@@ -998,14 +1001,14 @@ xref
 0000007514 00000 n 
 0000011001 00000 n 
 0000011149 00000 n 
-0000015982 00000 n 
-0000016130 00000 n 
-0000020278 00000 n 
-0000020426 00000 n 
-0000021326 00000 n 
-0000021474 00000 n 
+0000016051 00000 n 
+0000016199 00000 n 
+0000020396 00000 n 
+0000020544 00000 n 
+0000021456 00000 n 
+0000021604 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21524
+21654
 %%EOF

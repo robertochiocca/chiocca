@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4767 >>
+<< /Length 4834 >>
 stream
 BT
 13 TL
@@ -324,13 +324,16 @@ T*
 (documents and 21 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-05-09: Fato Relevante) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2012-01-02: AtualizaÁ„o de InformaÁıes) Tj
+(- 2012-05-09: ìFato Relevanteî) Tj
+T*
+/F1 9 Tf
+(- 2012-01-02: ìAtualizaÁ„o de InformaÁıesî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -366,9 +369,6 @@ T*
 T*
 /F1 9 Tf
 (- Cash flow closing balance = cash and cash equivalents on the balance sheet \(⁄LTIMO\):) Tj
-T*
-/F1 9 Tf
-(  difference above the tolerance of R$2,000) Tj
 ET
 BT
 50 50 Td
@@ -386,11 +386,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5037 >>
+<< /Length 4984 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  difference above the tolerance of R$2,000) Tj
 T*
 /F1 9 Tf
 (- Cash flow opening balance = cash and cash equivalents on the prior balance sheet \(⁄LTIMO\):) Tj
@@ -553,9 +556,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances; terms and conditions] ìb\) Mutuo ñ As transaÁıes e saldos representados por) Tj
-T*
-/F1 9 Tf
-(  contratos de mutuo remunerados ‡ taxa equivalente ‡ variaÁ„o da LIBOR, adicionados de juros de) Tj
 ET
 BT
 50 50 Td
@@ -573,11 +573,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4251 >>
+<< /Length 4248 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  contratos de mutuo remunerados ‡ taxa equivalente ‡ variaÁ„o da LIBOR, adicionados de juros de) Tj
 T*
 /F1 9 Tf
 (  3% aa.î \(p. 7, original excerpt in Portuguese\)) Tj
@@ -734,9 +737,6 @@ T*
 T*
 /F2 11 Tf
 (Engine) Tj
-T*
-/F1 9 Tf
-(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 ET
 BT
 50 50 Td
@@ -754,11 +754,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4603 >>
+<< /Length 4680 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
@@ -922,9 +925,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPP 2.02.04.02 Outras Provisıes: 0.1 in the version used, 70.9 in the comparative) Tj
-T*
-/F1 9 Tf
-(\(difference of 70.8\)) Tj
 ET
 BT
 50 50 Td
@@ -942,11 +942,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4627 >>
+<< /Length 4628 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(difference of 70.8\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DRE 3.06.02 Despesas Financeiras: Å0.1 in the version used, Å70.4 in the comparative) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DRE 3.04 Despesas/Receitas Operacionais: 0.0 in the version used, 2.3 in the comparative) Tj
-T*
-/F1 9 Tf
-(\(difference of 2.3\)) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 2226 >>
+<< /Length 2265 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(difference of 2.3\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DRE 3.05 Resultado Antes do Resultado Financeiro e dos Tributos: 0.0 in the version used,) Tj
@@ -1239,20 +1242,20 @@ xref
 0000000451 00000 n 
 0000004165 00000 n 
 0000004311 00000 n 
-0000009130 00000 n 
-0000009276 00000 n 
-0000014366 00000 n 
-0000014514 00000 n 
-0000018818 00000 n 
-0000018966 00000 n 
-0000023622 00000 n 
-0000023770 00000 n 
-0000028450 00000 n 
-0000028598 00000 n 
-0000030877 00000 n 
-0000031025 00000 n 
+0000009197 00000 n 
+0000009343 00000 n 
+0000014380 00000 n 
+0000014528 00000 n 
+0000018829 00000 n 
+0000018977 00000 n 
+0000023710 00000 n 
+0000023858 00000 n 
+0000028539 00000 n 
+0000028687 00000 n 
+0000031005 00000 n 
+0000031153 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-31075
+31203
 %%EOF

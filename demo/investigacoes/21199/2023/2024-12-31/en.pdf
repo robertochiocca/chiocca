@@ -200,7 +200,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4782 >>
+<< /Length 4801 >>
 stream
 BT
 13 TL
@@ -243,10 +243,13 @@ T*
 (fact documents and 182 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-11-09: Aquisição de Ações de Emissão da Própria Companhia) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2023-11-09: “Aquisição de Ações de Emissão da Própria Companhia”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -367,9 +370,6 @@ T*
 T*
 /F1 9 Tf
 (Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
-T*
-/F1 9 Tf
-(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 ET
 BT
 50 50 Td
@@ -387,11 +387,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4970 >>
+<< /Length 4969 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 T*
 /F1 9 Tf
 (absence.) Tj
@@ -556,9 +559,6 @@ T*
 T*
 /F1 9 Tf
 (  in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [terms and conditions] “,Too Seguros S.A. Sem prazo 31.910 23.121 - -” \(p. 39, original) Tj
 ET
 BT
 50 50 Td
@@ -576,11 +576,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5035 >>
+<< /Length 5091 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [terms and conditions] “,Too Seguros S.A. Sem prazo 31.910 23.121 - -” \(p. 39, original) Tj
 T*
 /F1 9 Tf
 (  excerpt in Portuguese\)) Tj
@@ -746,9 +749,6 @@ T*
 T*
 /F1 9 Tf
 (- [amount of the transactions] “Outras despesas administrativas - - \(45.626\) \(90.134\)” \(p. 40,) Tj
-T*
-/F1 9 Tf
-(  original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -771,6 +771,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [amount of the transactions] “,Too Seguros S.A. - - - \(2.375\) \(3.587\)” \(p. 40, original) Tj
@@ -936,9 +939,6 @@ T*
 T*
 /F1 9 Tf
 (- [amount of the transactions] “Receita de prestação de serviços - - 210.939 140.460” \(p. 41,) Tj
-T*
-/F1 9 Tf
-(  original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -956,11 +956,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5083 >>
+<< /Length 5101 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [amount of the transactions] “,Too Seguros S.A. \(h\) - - - 210.939 140.460” \(p. 41, original) Tj
@@ -1124,9 +1127,6 @@ T*
 (agreements in the notes of this DFP. Absence of mention does not prove absence of the operation.) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Auditor's report) Tj
 ET
 BT
 50 50 Td
@@ -1144,11 +1144,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4943 >>
+<< /Length 4947 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Auditor's report) Tj
 T*
 /F1 9 Tf
 (Type of opinion: unqualified) Tj
@@ -1309,9 +1312,6 @@ T*
 (  the three families are not added up.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Limitations) Tj
 ET
 BT
 50 50 Td
@@ -1329,11 +1329,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 1105 >>
+<< /Length 1135 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Limitations) Tj
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
@@ -1403,22 +1406,22 @@ xref
 0000000458 00000 n 
 0000003735 00000 n 
 0000003881 00000 n 
-0000008715 00000 n 
-0000008861 00000 n 
-0000013884 00000 n 
-0000014032 00000 n 
-0000019120 00000 n 
-0000019268 00000 n 
-0000024304 00000 n 
-0000024452 00000 n 
-0000029588 00000 n 
-0000029736 00000 n 
-0000034732 00000 n 
-0000034880 00000 n 
-0000036038 00000 n 
-0000036186 00000 n 
+0000008734 00000 n 
+0000008880 00000 n 
+0000013902 00000 n 
+0000014050 00000 n 
+0000019194 00000 n 
+0000019342 00000 n 
+0000024378 00000 n 
+0000024526 00000 n 
+0000029680 00000 n 
+0000029828 00000 n 
+0000034828 00000 n 
+0000034976 00000 n 
+0000036164 00000 n 
+0000036312 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-36236
+36362
 %%EOF

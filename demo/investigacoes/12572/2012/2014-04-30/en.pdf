@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4743 >>
+<< /Length 4756 >>
 stream
 BT
 13 TL
@@ -585,10 +585,13 @@ T*
 (documents and 36 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-08-09: Acordo Comercial Operacional) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2012-08-09: “Acordo Comercial Operacional”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions] “Receitas de Vendas Receitas - - - - -” \(p. 7, original excerpt) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4390 >>
+<< /Length 4476 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions] “Receitas de Vendas Receitas - - - - -” \(p. 7, original excerpt) Tj
 T*
 /F1 9 Tf
 (  in Portuguese\)) Tj
@@ -917,9 +920,6 @@ T*
 T*
 /F1 9 Tf
 (Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
-T*
-/F1 9 Tf
-(location.) Tj
 ET
 BT
 50 50 Td
@@ -937,11 +937,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 796 >>
+<< /Length 823 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(location.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1001,14 +1004,14 @@ xref
 0000007523 00000 n 
 0000010906 00000 n 
 0000011054 00000 n 
-0000015850 00000 n 
-0000015998 00000 n 
-0000020441 00000 n 
-0000020589 00000 n 
-0000021437 00000 n 
-0000021585 00000 n 
+0000015863 00000 n 
+0000016011 00000 n 
+0000020540 00000 n 
+0000020688 00000 n 
+0000021563 00000 n 
+0000021711 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21635
+21761
 %%EOF

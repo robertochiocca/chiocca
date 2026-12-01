@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4157 >>
+<< /Length 4183 >>
 stream
 BT
 13 TL
@@ -636,31 +636,34 @@ T*
 (fact documents and 155 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-04: AlienaÁ„o de terrenos) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-11-04: Juros Sobre o Capital PrÛprio) Tj
+(- 2024-11-04: ìAlienaÁ„o de terrenosî) Tj
 T*
 /F1 9 Tf
-(- 2023-12-04: Assinatura do Contrato de Concess„o de IP) Tj
+(- 2024-11-04: ìJuros Sobre o Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2023-10-10: Dividendos Intercalares e JSCP) Tj
+(- 2023-12-04: ìAssinatura do Contrato de Concess„o de IPî) Tj
 T*
 /F1 9 Tf
-(- 2023-09-22: SolicitaÁ„o de antecipaÁ„o de distribuiÁ„o de dividendos) Tj
+(- 2023-10-10: ìDividendos Intercalares e JSCPî) Tj
 T*
 /F1 9 Tf
-(- 2023-08-25: Bloqueio judicial) Tj
+(- 2023-09-22: ìSolicitaÁ„o de antecipaÁ„o de distribuiÁ„o de dividendosî) Tj
 T*
 /F1 9 Tf
-(- 2023-06-21: AprovaÁ„o do PL 3069 - Concess„o de IP) Tj
+(- 2023-08-25: ìBloqueio judicialî) Tj
 T*
 /F1 9 Tf
-(- 2023-06-05: Decis„o Judicial) Tj
+(- 2023-06-21: ìAprovaÁ„o do PL 3069 - Concess„o de IPî) Tj
+T*
+/F1 9 Tf
+(- 2023-06-05: ìDecis„o Judicialî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (  and end dates in the FCA. The change coincides with the end of the 5-fiscal-year term and is) Tj
-T*
-/F1 9 Tf
-(  compatible with the rotation rule \(art. 31 of CVM Instruction No. 308/1999, in force when the) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5225 >>
+<< /Length 5235 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  compatible with the rotation rule \(art. 31 of CVM Instruction No. 308/1999, in force when the) Tj
 T*
 /F1 9 Tf
 (  new firm started\).) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] ìEmprÈstimos 1.355 8.667î \(p. 67, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìCEB Lajeado S/A i 1.355 8.667î \(p. 67, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5097 >>
+<< /Length 5189 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìCEB Lajeado S/A i 1.355 8.667î \(p. 67, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] ìCEB DistribuiÁ„o S/A j 544 1.556î \(p. 67, original excerpt in Portuguese\)) Tj
@@ -1112,8 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) ∑ CONTROLADA ∑ M⁄TUO ∑ 16000000.00 ∑ R$ 1.355.000,00) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -1131,11 +1132,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4214 >>
+<< /Length 4185 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Limits of this section:) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.01.02 ObrigaÁıes Trabalhistas: 75.8 in the version used, 22.7 in the comparative) Tj
-T*
-/F1 9 Tf
-(\(difference of Å53.1\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4362 >>
+<< /Length 4403 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(difference of Å53.1\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.01.02.03 BenefÌcio a Empregados: 53.1 in the version used, 0.0 in the comparative) Tj
@@ -1512,18 +1515,18 @@ xref
 0000007636 00000 n 
 0000011536 00000 n 
 0000011684 00000 n 
-0000015894 00000 n 
-0000016042 00000 n 
-0000021320 00000 n 
-0000021468 00000 n 
-0000026618 00000 n 
-0000026766 00000 n 
-0000031033 00000 n 
-0000031181 00000 n 
-0000035596 00000 n 
-0000035744 00000 n 
+0000015920 00000 n 
+0000016068 00000 n 
+0000021356 00000 n 
+0000021504 00000 n 
+0000026746 00000 n 
+0000026894 00000 n 
+0000031132 00000 n 
+0000031280 00000 n 
+0000035736 00000 n 
+0000035884 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-35794
+35934
 %%EOF

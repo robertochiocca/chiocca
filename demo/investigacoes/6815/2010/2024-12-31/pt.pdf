@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4774 >>
+<< /Length 4852 >>
 stream
 BT
 13 TL
@@ -672,43 +672,46 @@ T*
 (2010\): 56 documentos de fato relevante e 161 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 12/06/2023: Cancelamento de Registro de Companhia Aberta) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 20/05/2023: Sentença que declarou o encerramento da Recuperação Judicial da Companhia) Tj
+(- 12/06/2023: “Cancelamento de Registro de Companhia Aberta”) Tj
 T*
 /F1 9 Tf
-(- 04/05/2023: Resultado do Leilão da OPA) Tj
+(- 20/05/2023: “Sentença que declarou o encerramento da Recuperação Judicial da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 02/05/2023: Esclarecimentos aos Acionistas sobre a OPA) Tj
+(- 04/05/2023: “Resultado do Leilão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 03/04/2023: Disponibilização do Edital da OPA) Tj
+(- 02/05/2023: “Esclarecimentos aos Acionistas sobre a OPA”) Tj
 T*
 /F1 9 Tf
-(- 30/03/2023: Revogação da suspensão da OPA) Tj
+(- 03/04/2023: “Disponibilização do Edital da OPA”) Tj
 T*
 /F1 9 Tf
-(- 17/03/2023: Alteração do Valor da Ação de acordo com o novo Laudo) Tj
+(- 30/03/2023: “Revogação da suspensão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 17/03/2023: Novo Laudo) Tj
+(- 17/03/2023: “Alteração do Valor da Ação de acordo com o novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 03/03/2023: Esclarecimentos aos Acionistas e ao Mercado) Tj
+(- 17/03/2023: “Novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 06/02/2023: Esclarecimentos OPA) Tj
+(- 03/03/2023: “Esclarecimentos aos Acionistas e ao Mercado”) Tj
 T*
 /F1 9 Tf
-(- 02/02/2023: Esclarecimentos aos Acionistas) Tj
+(- 06/02/2023: “Esclarecimentos OPA”) Tj
 T*
 /F1 9 Tf
-(- 16/01/2023: Suspensão da OPA) Tj
+(- 02/02/2023: “Esclarecimentos aos Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 16/01/2023: “Suspensão da OPA”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -738,9 +741,6 @@ T*
 T*
 /F2 11 Tf
 (Qualidade dos dados) Tj
-T*
-/F1 9 Tf
-(53 conferências aplicáveis; 0 com falha.) Tj
 ET
 BT
 50 50 Td
@@ -758,11 +758,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5329 >>
+<< /Length 5272 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(53 conferências aplicáveis; 0 com falha.) Tj
 T*
 /F1 9 Tf
 T*
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  Ltda. 1.441 Celtra S.A. 82” \(p. 7\)) Tj
-T*
-/F1 9 Tf
-(- [montante das transações] “\(i\) Refere-se substancialmente à compra do eurobônus mencionada na) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4062 >>
+<< /Length 4135 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [montante das transações] “\(i\) Refere-se substancialmente à compra do eurobônus mencionada na) Tj
 T*
 /F1 9 Tf
 (  Nota 11.” \(p. 7\)) Tj
@@ -1106,9 +1109,6 @@ T*
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
-T*
-/F1 9 Tf
-(\(demo/manifesto.json\).) Tj
 ET
 BT
 50 50 Td
@@ -1126,11 +1126,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4618 >>
+<< /Length 4545 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(diferença de 18,8\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPP 2.01.03.01.01 Imposto de Renda e Contribuição Social a Pagar: 0,0 na versão usada, 18,8) Tj
 ET
 BT
 50 50 Td
@@ -1319,6 +1319,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPP 2.01.03.01.01 Imposto de Renda e Contribuição Social a Pagar: 0,0 na versão usada, 18,8) Tj
 T*
 /F1 9 Tf
 (no comparativo \(diferença de 18,8\)) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (\(diferença de 0,4\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(método indireto\) 6.05.01 Saldo Inicial de Caixa e Equivalentes: 0,0 na versão usada,) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 751 >>
+<< /Length 866 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(método indireto\) 6.05.01 Saldo Inicial de Caixa e Equivalentes: 0,0 na versão usada,) Tj
 T*
 /F1 9 Tf
 (0,4 no comparativo \(diferença de 0,4\)) Tj
@@ -1564,20 +1567,20 @@ xref
 0000007824 00000 n 
 0000011898 00000 n 
 0000012046 00000 n 
-0000016873 00000 n 
-0000017021 00000 n 
-0000022403 00000 n 
-0000022551 00000 n 
-0000026666 00000 n 
-0000026814 00000 n 
-0000031485 00000 n 
-0000031633 00000 n 
-0000036417 00000 n 
-0000036565 00000 n 
-0000037368 00000 n 
-0000037516 00000 n 
+0000016951 00000 n 
+0000017099 00000 n 
+0000022424 00000 n 
+0000022572 00000 n 
+0000026760 00000 n 
+0000026908 00000 n 
+0000031506 00000 n 
+0000031654 00000 n 
+0000036438 00000 n 
+0000036586 00000 n 
+0000037504 00000 n 
+0000037652 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-37566
+37702
 %%EOF

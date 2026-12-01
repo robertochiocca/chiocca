@@ -200,7 +200,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4687 >>
+<< /Length 4724 >>
 stream
 BT
 13 TL
@@ -219,67 +219,70 @@ T*
 (2010\): 24 documentos de fato relevante e 85 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2018 a 30/04/2020\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2018 a 30/04/2020\), com o) Tj
 T*
 /F1 9 Tf
-(- 22/04/2020: Modificação de Projeções Divulgadas) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 20/04/2020: Alteração do Conselho de Administração) Tj
+(- 22/04/2020: “Modificação de Projeções Divulgadas”) Tj
 T*
 /F1 9 Tf
-(- 25/03/2020: Cancelamento AGOE \(versão 2\)) Tj
+(- 20/04/2020: “Alteração do Conselho de Administração”) Tj
+T*
+/F1 9 Tf
+(- 25/03/2020: “Cancelamento AGOE” \(versão 2\)) Tj
 T*
 /F1 9 Tf
 (- 23/03/2020: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 16/03/2020: Indicação CEO interino) Tj
+(- 16/03/2020: “Indicação CEO interino”) Tj
 T*
 /F1 9 Tf
-(- 04/03/2020: Renúncias) Tj
+(- 04/03/2020: “Renúncias”) Tj
 T*
 /F1 9 Tf
-(- 19/02/2020: Aquisição de Ações de Emissão da Própria Companhia) Tj
+(- 19/02/2020: “Aquisição de Ações de Emissão da Própria Companhia”) Tj
 T*
 /F1 9 Tf
-(- 18/02/2020: Guidance para 2020) Tj
+(- 18/02/2020: “Guidance para 2020”) Tj
 T*
 /F1 9 Tf
-(- 19/09/2019: Desdobramento de ações) Tj
+(- 19/09/2019: “Desdobramento de ações”) Tj
 T*
 /F1 9 Tf
-(- 05/08/2019: subscrição de 8,93% das ações da B3i) Tj
+(- 05/08/2019: “subscrição de 8,93% das ações da B3i”) Tj
 T*
 /F1 9 Tf
-(- 05/08/2019: Modificação de Projeções Divulgadas) Tj
+(- 05/08/2019: “Modificação de Projeções Divulgadas”) Tj
 T*
 /F1 9 Tf
-(- 23/07/2019: Celebração, Alteração ou Rescisão de Acordo de Acionistas) Tj
+(- 23/07/2019: “Celebração, Alteração ou Rescisão de Acordo de Acionistas”) Tj
 T*
 /F1 9 Tf
-(- 19/07/2019: Oferta Publica) Tj
+(- 19/07/2019: “Oferta Publica”) Tj
 T*
 /F1 9 Tf
-(- 10/07/2019: Oferta pública com esforços restritos de distribuição secundária) Tj
+(- 10/07/2019: “Oferta pública com esforços restritos de distribuição secundária”) Tj
 T*
 /F1 9 Tf
-(- 02/05/2019: Projeções \(versão 2\)) Tj
+(- 02/05/2019: “Projeções” \(versão 2\)) Tj
 T*
 /F1 9 Tf
-(- 14/03/2019: Deliberações AGO/E \(versão 2\)) Tj
+(- 14/03/2019: “Deliberações AGO/E” \(versão 2\)) Tj
 T*
 /F1 9 Tf
-(- 26/02/2019: Conclusão do procedimento de bookbuilding da oferta pública) Tj
+(- 26/02/2019: “Conclusão do procedimento de bookbuilding da oferta pública”) Tj
 T*
 /F1 9 Tf
-(- 15/02/2019: Início de oferta pública com esforços restritos de distribuição secundária) Tj
+(- 15/02/2019: “Início de oferta pública com esforços restritos de distribuição secundária”) Tj
 T*
 /F1 9 Tf
-(- 07/02/2019: Projeções 2019) Tj
+(- 07/02/2019: “Projeções 2019”) Tj
 T*
 /F1 9 Tf
-(- 31/10/2018: Modificação de Projeções Divulgadas) Tj
+(- 31/10/2018: “Modificação de Projeções Divulgadas”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -367,9 +370,6 @@ T*
 T*
 /F1 9 Tf
 (família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
-T*
-/F1 9 Tf
-(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 ET
 BT
 50 50 Td
@@ -387,11 +387,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5318 >>
+<< /Length 5322 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 T*
 /F1 9 Tf
 (precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
@@ -556,9 +559,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações; termos e condições] “de ações restritas reconhecida no resultado com) Tj
-T*
-/F1 9 Tf
-(  contrapartida do patrimônio líquido em conta específica de reserva de capital. O montante) Tj
 ET
 BT
 50 50 Td
@@ -576,11 +576,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4771 >>
+<< /Length 4852 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  contrapartida do patrimônio líquido em conta específica de reserva de capital. O montante) Tj
 T*
 /F1 9 Tf
 (  registrado a título de encargos no exercício foi de R$ 1.918.” \(p. 53\)) Tj
@@ -740,9 +743,6 @@ T*
 T*
 /F1 9 Tf
 (  mais poder rejeitou 'sem manipulação' em só 28,1% de 32 empresas punidas pela SEC \(Tabela 7,) Tj
-T*
-/F1 9 Tf
-(  p. 32\).) Tj
 ET
 BT
 50 50 Td
@@ -760,11 +760,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 2047 >>
+<< /Length 2075 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  p. 32\).) Tj
 T*
 /F1 9 Tf
 (- No estudo 1, 49,9% das empresa-anos não financeiras avaliadas \(48,3% incluindo as financeiras\)) Tj
@@ -869,16 +872,16 @@ xref
 0000000437 00000 n 
 0000003749 00000 n 
 0000003895 00000 n 
-0000008634 00000 n 
-0000008780 00000 n 
-0000014151 00000 n 
-0000014299 00000 n 
-0000019123 00000 n 
-0000019271 00000 n 
-0000021371 00000 n 
-0000021519 00000 n 
+0000008671 00000 n 
+0000008817 00000 n 
+0000014192 00000 n 
+0000014340 00000 n 
+0000019245 00000 n 
+0000019393 00000 n 
+0000021521 00000 n 
+0000021669 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-21569
+21719
 %%EOF

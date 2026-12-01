@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4811 >>
+<< /Length 4888 >>
 stream
 BT
 13 TL
@@ -585,13 +585,16 @@ T*
 (2010\): 4 documentos de fato relevante e 32 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 18/12/2012: Cancelamento da Linha de Subscrição de Ações) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 26/10/2012: Ajuizamento de Ação de Recuperação Judicial) Tj
+(- 18/12/2012: “Cancelamento da Linha de Subscrição de Ações”) Tj
+T*
+/F1 9 Tf
+(- 26/10/2012: “Ajuizamento de Ação de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [saldos] “Passivo Circulante Passivo Não Circulante Mútuos Mútuos 31/12/12 31/12/11 31/12/12) Tj
-T*
-/F1 9 Tf
-(  31/12/11” \(p. 30\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4404 >>
+<< /Length 4431 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  31/12/11” \(p. 30\)) Tj
 T*
 /F1 9 Tf
 (Condições de mercado) Tj
@@ -918,8 +921,6 @@ T*
 T*
 /F1 9 Tf
 (  projeto e não geram alerta) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -937,11 +938,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1033 >>
+<< /Length 1045 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Evidências no JSON: 38 linhas da DFP, cada uma com documento, versão, data de entrega, conta e) Tj
@@ -1010,14 +1013,14 @@ xref
 0000007533 00000 n 
 0000010982 00000 n 
 0000011130 00000 n 
-0000015994 00000 n 
-0000016142 00000 n 
-0000020599 00000 n 
-0000020747 00000 n 
-0000021833 00000 n 
-0000021981 00000 n 
+0000016071 00000 n 
+0000016219 00000 n 
+0000020703 00000 n 
+0000020851 00000 n 
+0000021949 00000 n 
+0000022097 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22031
+22147
 %%EOF

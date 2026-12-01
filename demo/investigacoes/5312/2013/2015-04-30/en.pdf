@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4481 >>
+<< /Length 4595 >>
 stream
 BT
 13 TL
@@ -612,13 +612,16 @@ T*
 (documents and 68 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-12-13: Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  talheres) Tj
+(- 2013-12-13: “Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+T*
+/F1 9 Tf
+(  talheres”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,8 +739,6 @@ T*
 T*
 /F1 9 Tf
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -755,11 +756,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5478 >>
+<< /Length 5374 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Explanatory notes · Related parties) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [amount of the transactions] “A empresa Zhepar pagará a Mundial o referido valor em 204) Tj
-T*
-/F1 9 Tf
-(  \(duzentas e quatro\) parcelas iguais e sucessivas, iniciando com o valor de R$10, ao mês o qual) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5196 >>
+<< /Length 5202 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  \(duzentas e quatro\) parcelas iguais e sucessivas, iniciando com o valor de R$10, ao mês o qual) Tj
 T*
 /F1 9 Tf
 (  será acrescido de R$5, a cada 06 \(seis\) meses até a exaustão do montante nominal do crédito.”) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (  6634879.58 · Em 31/12/2013 - R$ 6.634.879,58) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) · Controlada · Contrato de mútuo com prazo indeterminado. ·) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4235 >>
+<< /Length 4317 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) · Controlada · Contrato de mútuo com prazo indeterminado. ·) Tj
 T*
 /F1 9 Tf
 (  1246780.47 · em 31/12/2013 - R$ 1.246.780,47) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F2 11 Tf
 (Annex: full list of differences in the following year's comparative \(R$) Tj
-T*
-/F2 11 Tf
-(million\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 346 >>
+<< /Length 374 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(million\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.02.01 Fornecedores Nacionais: 40.1 in the version used, 0.0 in the comparative) Tj
@@ -1359,18 +1362,18 @@ xref
 0000007522 00000 n 
 0000011145 00000 n 
 0000011293 00000 n 
-0000015827 00000 n 
-0000015975 00000 n 
-0000021506 00000 n 
-0000021654 00000 n 
-0000026903 00000 n 
-0000027051 00000 n 
-0000031339 00000 n 
-0000031487 00000 n 
-0000031885 00000 n 
-0000032033 00000 n 
+0000015941 00000 n 
+0000016089 00000 n 
+0000021516 00000 n 
+0000021664 00000 n 
+0000026919 00000 n 
+0000027067 00000 n 
+0000031437 00000 n 
+0000031585 00000 n 
+0000032011 00000 n 
+0000032159 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-32083
+32209
 %%EOF

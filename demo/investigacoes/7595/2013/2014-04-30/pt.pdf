@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4995 >>
+<< /Length 5003 >>
 stream
 BT
 13 TL
@@ -582,31 +582,34 @@ T*
 (2010\): 21 documentos de fato relevante e 73 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 11/02/2014: Acordo ou Contrato de Transferência do Controle Acionário) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 18/09/2013: Celebração ou Extinção de Contrato) Tj
+(- 11/02/2014: “Acordo ou Contrato de Transferência do Controle Acionário”) Tj
+T*
+/F1 9 Tf
+(- 18/09/2013: “Celebração ou Extinção de Contrato”) Tj
 T*
 /F1 9 Tf
 (- 18/07/2013: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 04/07/2013: Conclusão da venda da totalidade das ações da empresa Bric Brazilian Intermodal) Tj
+(- 04/07/2013: “Conclusão da venda da totalidade das ações da empresa Bric Brazilian Intermodal) Tj
 T*
 /F1 9 Tf
-(  Complex S.A.) Tj
+(  Complex S.A.”) Tj
 T*
 /F1 9 Tf
-(- 24/01/2013: Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
+(- 24/01/2013: “Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
 T*
 /F1 9 Tf
-(  Petrobras) Tj
+(  Petrobras”) Tj
 T*
 /F1 9 Tf
-(- 29/10/2012: Associação Innovida) Tj
+(- 29/10/2012: “Associação Innovida”) Tj
 T*
 /F1 9 Tf
 (- 23/07/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [controladora; controladas; coligadas] “Mútuos: a tabela a seguir, apresenta a movimentação de) Tj
-T*
-/F1 9 Tf
-(  Mútuos com empresas controladas, coligadas e da controladora, e demonstra a variação monetária) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4837 >>
+<< /Length 4843 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Mútuos com empresas controladas, coligadas e da controladora, e demonstra a variação monetária) Tj
 T*
 /F1 9 Tf
 (  líquida dos saldos de contratos remanescentes. As taxas utilizadas nos contratos de mútuo são) Tj
@@ -922,9 +925,6 @@ T*
 T*
 /F1 9 Tf
 (Formulário de Referência) Tj
-T*
-/F1 9 Tf
-(O Formulário de Referência deste exercício não estava disponível na data. É a única versão) Tj
 ET
 BT
 50 50 Td
@@ -942,11 +942,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2926 >>
+<< /Length 3034 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(O Formulário de Referência deste exercício não estava disponível na data. É a única versão) Tj
 T*
 /F1 9 Tf
 (disponível nos dados abertos; as versões anteriores não estão lá.) Tj
@@ -1094,14 +1097,14 @@ xref
 0000007503 00000 n 
 0000010958 00000 n 
 0000011106 00000 n 
-0000016154 00000 n 
-0000016302 00000 n 
-0000021192 00000 n 
-0000021340 00000 n 
-0000024319 00000 n 
-0000024467 00000 n 
+0000016162 00000 n 
+0000016310 00000 n 
+0000021206 00000 n 
+0000021354 00000 n 
+0000024441 00000 n 
+0000024589 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-24517
+24639
 %%EOF

@@ -386,7 +386,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3638 >>
+<< /Length 3647 >>
 stream
 BT
 13 TL
@@ -551,7 +551,7 @@ T*
 (documents and 8 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2009-05-01 to 2011-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2009-05-01 to 2011-04-30\), with the) Tj
 ET
 BT
 50 50 Td
@@ -569,17 +569,20 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4952 >>
+<< /Length 4976 >>
 stream
 BT
 13 TL
 50 800 Td
 T*
 /F1 9 Tf
-(- 2011-04-26: Conclusão do Programa de Reestruturação) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2010-05-25: Homologação da Recuperação Extrajudicial) Tj
+(- 2011-04-26: “Conclusão do Programa de Reestruturação”) Tj
+T*
+/F1 9 Tf
+(- 2010-05-25: “Homologação da Recuperação Extrajudicial”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] “Passivo – circulante Partes relacionadas - contrato de mútuo Pókios Armazéns) Tj
-T*
-/F1 9 Tf
-(  Gerais Ltda. 1.441 Celtra S.A. 82” \(p. 7, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4218 >>
+<< /Length 4301 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Gerais Ltda. 1.441 Celtra S.A. 82” \(p. 7, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [amount of the transactions] “\(i\) Refere-se substancialmente à compra do eurobônus mencionada) Tj
@@ -916,8 +919,6 @@ T*
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -935,11 +936,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 550 >>
+<< /Length 562 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Today's information \(outside the reference date\)) Tj
@@ -984,16 +987,16 @@ xref
 0000004054 00000 n 
 0000007707 00000 n 
 0000007853 00000 n 
-0000011544 00000 n 
-0000011692 00000 n 
-0000016697 00000 n 
-0000016845 00000 n 
-0000021116 00000 n 
-0000021264 00000 n 
-0000021866 00000 n 
-0000022014 00000 n 
+0000011553 00000 n 
+0000011701 00000 n 
+0000016730 00000 n 
+0000016878 00000 n 
+0000021232 00000 n 
+0000021380 00000 n 
+0000021994 00000 n 
+0000022142 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22064
+22192
 %%EOF

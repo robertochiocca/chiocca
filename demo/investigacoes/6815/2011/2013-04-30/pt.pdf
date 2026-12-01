@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4766 >>
+<< /Length 4851 >>
 stream
 BT
 13 TL
@@ -324,13 +324,16 @@ T*
 (2010\): 4 documentos de fato relevante e 21 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 T*
 /F1 9 Tf
-(- 09/05/2012: Fato Relevante) Tj
+(assunto entre aspas, como entregue ‡ CVM \(citaÁ„o do documento, n„o texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 02/01/2012: AtualizaÁ„o de InformaÁıes) Tj
+(- 09/05/2012: ìFato Relevanteî) Tj
+T*
+/F1 9 Tf
+(- 02/01/2012: ìAtualizaÁ„o de InformaÁıesî) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento est„o no) Tj
@@ -366,9 +369,6 @@ T*
 T*
 /F1 9 Tf
 (- Saldo final da DFC = caixa e equivalentes do balanÁo \(⁄LTIMO\): diferenÁa acima da toler‚ncia) Tj
-T*
-/F1 9 Tf
-(  de R$ 2.000) Tj
 ET
 BT
 50 50 Td
@@ -386,11 +386,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5026 >>
+<< /Length 5010 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  de R$ 2.000) Tj
 T*
 /F1 9 Tf
 (- Saldo inicial da DFC = caixa e equivalentes do balanÁo anterior \(⁄LTIMO\): diferenÁa acima da) Tj
@@ -551,9 +554,6 @@ T*
 T*
 /F1 9 Tf
 (RelatÛrio do auditor) Tj
-T*
-/F1 9 Tf
-(Tipo de opini„o: com ressalva) Tj
 ET
 BT
 50 50 Td
@@ -571,11 +571,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4250 >>
+<< /Length 4285 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Tipo de opini„o: com ressalva) Tj
 T*
 /F1 9 Tf
 (- [base para a opini„o] ìBase para opini„o com ressalva sobre as demonstraÁıes financeiras) Tj
@@ -733,8 +736,6 @@ T*
 T*
 /F1 9 Tf
 (Nome no cadastro de hoje: IGB ELETR‘NICA S.A. - EM RECUPERA«√O JUDICIAL.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -752,11 +753,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4581 >>
+<< /Length 4534 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Anexo: lista completa das diferenÁas do comparativo do ano seguinte \(R$) Tj
@@ -922,9 +925,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DFC \(mÈtodo indireto\) 6.04 VariaÁ„o Cambial s/ Caixa e Equivalentes: 0,0 na vers„o usada,) Tj
-T*
-/F1 9 Tf
-(37,8 no comparativo \(diferenÁa de 37,8\)) Tj
 ET
 BT
 50 50 Td
@@ -942,11 +942,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4767 >>
+<< /Length 4708 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(37,8 no comparativo \(diferenÁa de 37,8\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DRE 3.07 Resultado Antes dos Tributos sobre o Lucro: Å0,0 na vers„o usada, Å37,8 no) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (de 1,0\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(mÈtodo indireto\) 6.05 Aumento \(ReduÁ„o\) de Caixa e Equivalentes: 0,8 na vers„o usada,) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 895 >>
+<< /Length 1013 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(mÈtodo indireto\) 6.05 Aumento \(ReduÁ„o\) de Caixa e Equivalentes: 0,8 na vers„o usada,) Tj
 T*
 /F1 9 Tf
 (Å0,2 no comparativo \(diferenÁa de Å0,9\)) Tj
@@ -1194,20 +1197,20 @@ xref
 0000000451 00000 n 
 0000004168 00000 n 
 0000004314 00000 n 
-0000009132 00000 n 
-0000009278 00000 n 
-0000014357 00000 n 
-0000014505 00000 n 
-0000018808 00000 n 
-0000018956 00000 n 
-0000023590 00000 n 
-0000023738 00000 n 
-0000028558 00000 n 
-0000028706 00000 n 
-0000029653 00000 n 
-0000029801 00000 n 
+0000009217 00000 n 
+0000009363 00000 n 
+0000014426 00000 n 
+0000014574 00000 n 
+0000018912 00000 n 
+0000019060 00000 n 
+0000023647 00000 n 
+0000023795 00000 n 
+0000028556 00000 n 
+0000028704 00000 n 
+0000029770 00000 n 
+0000029918 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-29851
+29968
 %%EOF

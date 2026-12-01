@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4273 >>
+<< /Length 4352 >>
 stream
 BT
 13 TL
@@ -240,22 +240,25 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
 T*
 /F1 9 Tf
-(- 2014-04-30: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-04-30: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Explanatory notes · Related parties) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3623 >>
+<< /Length 3676 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Explanatory notes · Related parties) Tj
 T*
 /F1 9 Tf
 (The reader found no note with "partes relacionadas" \(related parties\) in the title.) Tj
@@ -561,12 +564,12 @@ xref
 0000000423 00000 n 
 0000003982 00000 n 
 0000004128 00000 n 
-0000008453 00000 n 
-0000008599 00000 n 
-0000012275 00000 n 
-0000012423 00000 n 
+0000008532 00000 n 
+0000008678 00000 n 
+0000012407 00000 n 
+0000012555 00000 n 
 trailer
 << /Size 13 /Root 12 0 R >>
 startxref
-12473
+12605
 %%EOF

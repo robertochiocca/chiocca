@@ -386,7 +386,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3682 >>
+<< /Length 3683 >>
 stream
 BT
 13 TL
@@ -545,13 +545,13 @@ T*
 (2010\): 1 documentos de fato relevante e 20 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\), com o) Tj
 T*
 /F1 9 Tf
-(- 06/04/2011: Ajuizamento de Ação de Recuperação Judicial) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
+(- 06/04/2011: “Ajuizamento de Ação de Recuperação Judicial”) Tj
 ET
 BT
 50 50 Td
@@ -569,11 +569,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4859 >>
+<< /Length 4858 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
 T*
 /F1 9 Tf
 (JSON e na tela.) Tj
@@ -733,9 +736,6 @@ T*
 T*
 /F1 9 Tf
 (  na assembléia geral em 19 de outubro de 2011. Posteriormente, em 07 de novembro de 2011, o) Tj
-T*
-/F1 9 Tf
-(  juízo da recuperação judicial ratificou a aprovação do plano pela assembléia geral, e concedeu) Tj
 ET
 BT
 50 50 Td
@@ -753,11 +753,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3361 >>
+<< /Length 3475 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  juízo da recuperação judicial ratificou a aprovação do plano pela assembléia geral, e concedeu) Tj
 T*
 /F1 9 Tf
 (  a recuperação judicial de forma retroativa à data da assembléia geral. Até a presente data, as) Tj
@@ -920,14 +923,14 @@ xref
 0000003866 00000 n 
 0000007334 00000 n 
 0000007480 00000 n 
-0000011215 00000 n 
-0000011363 00000 n 
+0000011216 00000 n 
+0000011364 00000 n 
 0000016275 00000 n 
 0000016423 00000 n 
-0000019837 00000 n 
-0000019985 00000 n 
+0000019951 00000 n 
+0000020099 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-20035
+20149
 %%EOF

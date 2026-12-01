@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4477 >>
+<< /Length 4530 >>
 stream
 BT
 13 TL
@@ -246,28 +246,31 @@ T*
 (2010\): 19 documentos de fato relevante e 25 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
+T*
+/F1 9 Tf
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
 (- 19/03/2015: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 03/12/2014: Negociação de Ativo) Tj
+(- 03/12/2014: “Negociação de Ativo”) Tj
 T*
 /F1 9 Tf
-(- 26/11/2014: Alteração do Artigo 5º Estatuto Social||Grupamento de Ações) Tj
+(- 26/11/2014: “Alteração do Artigo 5º Estatuto Social||Grupamento de Ações”) Tj
 T*
 /F1 9 Tf
-(- 17/07/2014: Assinatura de Memorando de Entendimentos) Tj
+(- 17/07/2014: “Assinatura de Memorando de Entendimentos”) Tj
 T*
 /F1 9 Tf
-(- 02/07/2014: Aprovação e ampliação da Política de Divulgação.) Tj
+(- 02/07/2014: “Aprovação e ampliação da Política de Divulgação.”) Tj
 T*
 /F1 9 Tf
-(- 05/06/2014: Aprovação, Alteração ou Desistência de Projeto) Tj
+(- 05/06/2014: “Aprovação, Alteração ou Desistência de Projeto”) Tj
 T*
 /F1 9 Tf
-(- 20/03/2014: Termo de Confidencialidade) Tj
+(- 20/03/2014: “Termo de Confidencialidade”) Tj
 T*
 /F1 9 Tf
 (- 09/05/2013: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -364,9 +367,6 @@ T*
 (308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 ET
 BT
 50 50 Td
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4806 >>
+<< /Length 4775 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 T*
 /F1 9 Tf
 (Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
@@ -548,9 +551,6 @@ T*
 T*
 /F1 9 Tf
 (No estudo 1, o motor v1 acertou 7 de 13 casos acertáveis, com 108,3 alarmes por acerto no) Tj
-T*
-/F1 9 Tf
-(período inteiro e taxa de alerta de 49,9% nas empresa-anos não financeiras avaliadas) Tj
 ET
 BT
 50 50 Td
@@ -568,11 +568,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2114 >>
+<< /Length 2216 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(período inteiro e taxa de alerta de 49,9% nas empresa-anos não financeiras avaliadas) Tj
 T*
 /F1 9 Tf
 (\(docs/resumo.md\).) Tj
@@ -685,14 +688,14 @@ xref
 0000000430 00000 n 
 0000004008 00000 n 
 0000004154 00000 n 
-0000008683 00000 n 
-0000008829 00000 n 
-0000013688 00000 n 
-0000013836 00000 n 
-0000016003 00000 n 
-0000016151 00000 n 
+0000008736 00000 n 
+0000008882 00000 n 
+0000013710 00000 n 
+0000013858 00000 n 
+0000016127 00000 n 
+0000016275 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16201
+16325
 %%EOF

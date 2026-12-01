@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4681 >>
+<< /Length 4705 >>
 stream
 BT
 13 TL
@@ -243,31 +243,34 @@ T*
 (fact documents and 98 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-14: Alteração de Marca Corporativa) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-09-30: Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
+(- 2024-11-14: “Alteração de Marca Corporativa”) Tj
 T*
 /F1 9 Tf
-(  Acordo de Acionistas) Tj
+(- 2024-09-30: “Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
 T*
 /F1 9 Tf
-(- 2023-10-30: Divulgação de Operação) Tj
+(  Acordo de Acionistas”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Reapresentação - Correção de data para "18 de agosto de 2023" no documento) Tj
+(- 2023-10-30: “Divulgação de Operação”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Distrato do Acordo de Acionistas da Escola Mais) Tj
+(- 2023-08-23: “Reapresentação - Correção de data para "18 de agosto de 2023" no documento”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-05: Celebração, Alteração ou Rescisão de Acordo de Acionistas) Tj
+(- 2023-08-23: “Distrato do Acordo de Acionistas da Escola Mais”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-14: Aprovação de Aumento de Capital dentro do limite autorizado) Tj
+(- 2023-05-05: “Celebração, Alteração ou Rescisão de Acordo de Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-04-14: “Aprovação de Aumento de Capital dentro do limite autorizado”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (consecutive fiscal years when the company has a statutory audit committee in permanent operation) Tj
-T*
-/F1 9 Tf
-(and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4516 >>
+<< /Length 4520 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
 T*
 /F1 9 Tf
 (that, the equivalent rule was in arts. 31 and 31-A of CVM Instruction No. 308/1999, revoked by) Tj
@@ -548,9 +551,6 @@ T*
 T*
 /F1 9 Tf
 (In study 1, engine v1 detected 7 of 13 detectable cases, with 108.3 false alarms per detected) Tj
-T*
-/F1 9 Tf
-(case over the whole period and an alert rate of 49.9% among evaluated non-financial company-) Tj
 ET
 BT
 50 50 Td
@@ -568,11 +568,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2097 >>
+<< /Length 2207 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(case over the whole period and an alert rate of 49.9% among evaluated non-financial company-) Tj
 T*
 /F1 9 Tf
 (years \(docs/summary.md\).) Tj
@@ -682,14 +685,14 @@ xref
 0000000430 00000 n 
 0000004049 00000 n 
 0000004195 00000 n 
-0000008928 00000 n 
-0000009074 00000 n 
-0000013643 00000 n 
-0000013791 00000 n 
-0000015941 00000 n 
-0000016089 00000 n 
+0000008952 00000 n 
+0000009098 00000 n 
+0000013671 00000 n 
+0000013819 00000 n 
+0000016079 00000 n 
+0000016227 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16139
+16277
 %%EOF

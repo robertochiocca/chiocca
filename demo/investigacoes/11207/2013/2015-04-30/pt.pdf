@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5015 >>
+<< /Length 5031 >>
 stream
 BT
 13 TL
@@ -600,28 +600,31 @@ T*
 (2010\): 10 documentos de fato relevante e 27 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/07/2014: ALIENAÇÃO DE PARTICIPAÇÃO ACIONÁRIA RELEVANTE) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 03/06/2014: Resposta ao Ofício BOVESPA - falência) Tj
+(- 29/07/2014: “ALIENAÇÃO DE PARTICIPAÇÃO ACIONÁRIA RELEVANTE”) Tj
 T*
 /F1 9 Tf
-(- 15/04/2014: Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
+(- 03/06/2014: “Resposta ao Ofício BOVESPA - falência”) Tj
 T*
 /F1 9 Tf
-(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral) Tj
+(- 15/04/2014: “Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
 T*
 /F1 9 Tf
-(- 11/09/2013: Criação de Subsidiária Integral - processo de registro na JUCERJA) Tj
+(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral”) Tj
 T*
 /F1 9 Tf
-(- 14/08/2013: Homologação em 13/08/2013 do Plano de Recuperação Judicial) Tj
+(- 11/09/2013: “Criação de Subsidiária Integral - processo de registro na JUCERJA”) Tj
 T*
 /F1 9 Tf
-(- 24/07/2013: COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL) Tj
+(- 14/08/2013: “Homologação em 13/08/2013 do Plano de Recuperação Judicial”) Tj
+T*
+/F1 9 Tf
+(- 24/07/2013: “COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
-T*
-/F1 9 Tf
-(precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4288 >>
+<< /Length 4350 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
 T*
 /F1 9 Tf
 (pessoa física \(docs/leitor_medida_f1_2.json\).) Tj
@@ -918,9 +921,6 @@ T*
 T*
 /F1 9 Tf
 (- Indicadores de contexto \(Altman Z'' e Piotroski F\) não foram validados no Brasil por este) Tj
-T*
-/F1 9 Tf
-(  projeto e não geram alerta) Tj
 ET
 BT
 50 50 Td
@@ -938,11 +938,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1013 >>
+<< /Length 1059 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  projeto e não geram alerta) Tj
 T*
 /F1 9 Tf
 T*
@@ -1013,14 +1016,14 @@ xref
 0000007595 00000 n 
 0000011057 00000 n 
 0000011205 00000 n 
-0000016273 00000 n 
-0000016421 00000 n 
-0000020762 00000 n 
-0000020910 00000 n 
-0000021976 00000 n 
-0000022124 00000 n 
+0000016289 00000 n 
+0000016437 00000 n 
+0000020840 00000 n 
+0000020988 00000 n 
+0000022100 00000 n 
+0000022248 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22174
+22298
 %%EOF

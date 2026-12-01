@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4097 >>
+<< /Length 4138 >>
 stream
 BT
 13 TL
@@ -645,58 +645,61 @@ T*
 (fact documents and 219 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-12-19: Mudança na Diretoria e Conselho de Administração) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2024-12-19: “Mudança na Diretoria e Conselho de Administração”) Tj
 T*
 /F1 9 Tf
 (- 2024-09-26: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2024-09-23: Dilação do prazo e data de vencimento das notas comerciais emitidas pela Cia entre) Tj
+(- 2024-09-23: “Dilação do prazo e data de vencimento das notas comerciais emitidas pela Cia) Tj
 T*
 /F1 9 Tf
-(  junho/2023 e abril/2024.) Tj
+(  entre junho/2023 e abril/2024.”) Tj
 T*
 /F1 9 Tf
-(- 2024-06-20: Dilação do prazo e data de vencimento das notas comerciais emitidas pela Cia entre) Tj
+(- 2024-06-20: “Dilação do prazo e data de vencimento das notas comerciais emitidas pela Cia) Tj
 T*
 /F1 9 Tf
-(  junho/2023 e abril/2024.) Tj
+(  entre junho/2023 e abril/2024.”) Tj
 T*
 /F1 9 Tf
-(- 2024-04-23: Homologação Plano de Recuperação Judicial) Tj
+(- 2024-04-23: “Homologação Plano de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (- 2024-04-09: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2024-04-01: Alteração de Mercado de Negociação \(2 documents\)) Tj
+(- 2024-04-01: “Alteração de Mercado de Negociação” \(2 documents\)) Tj
 T*
 /F1 9 Tf
-(- 2024-02-21: Alteração de Mercado de Negociação \(2 documents\)) Tj
+(- 2024-02-21: “Alteração de Mercado de Negociação” \(2 documents\)) Tj
 T*
 /F1 9 Tf
-(- 2023-12-07: Aprovação do Plano de Recuperação Judicial) Tj
+(- 2023-12-07: “Aprovação do Plano de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
-(- 2023-11-13: Assembleia Geral de Credores da Companhia instalada) Tj
+(- 2023-11-13: “Assembleia Geral de Credores da Companhia instalada”) Tj
 T*
 /F1 9 Tf
-(- 2023-10-02: Edital de Convocação AGC) Tj
+(- 2023-10-02: “Edital de Convocação AGC”) Tj
 T*
 /F1 9 Tf
-(- 2023-06-28: Aprovação Financiamento debtor-in-possession) Tj
+(- 2023-06-28: “Aprovação Financiamento debtor-in-possession”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-24: Apresentação Plano de Recuperação Judicial) Tj
+(- 2023-04-24: “Apresentação Plano de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-15: Deferimento Petição de Recuperação Judicial) Tj
+(- 2023-02-15: “Deferimento Petição de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-14: Pedido de Recuperação Judicial) Tj
+(- 2023-02-14: “Pedido de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (Auditor's report: Sem Ressalva \(unqualified\).) Tj
-T*
-/F1 9 Tf
-(Excerpt checked literally: "Em nossa opinião, essas demonstrações do valor adicionado foram) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5218 >>
+<< /Length 5275 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Excerpt checked literally: "Em nossa opinião, essas demonstrações do valor adicionado foram) Tj
 T*
 /F1 9 Tf
 (adequadamente elaboradas, em todos os aspectos relevantes, segundo os critérios definidos nesse) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [parent company] “Global Consultoria Imobiliária Ltda. 31/12/2019 18.635 8.620” \(p. 31,) Tj
-T*
-/F1 9 Tf
-(  original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5105 >>
+<< /Length 5048 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [parent company] “LBR Brokers Negócios Imobiliários Ltda. 31/08/2019 86 -” \(p. 31, original) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [terms and conditions] “MF Consultoria Imobiliária Ltda. 29/12/2019 5.907 3.719” \(p. 31,) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5176 >>
+<< /Length 5243 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [terms and conditions] “MF Consultoria Imobiliária Ltda. 29/12/2019 5.907 3.719” \(p. 31,) Tj
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
@@ -1302,9 +1305,6 @@ T*
 T*
 /F1 9 Tf
 (- Frema Consultoria de Imóveis Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
-T*
-/F1 9 Tf
-(  295452.00 · 306.028,63) Tj
 ET
 BT
 50 50 Td
@@ -1322,11 +1322,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4630 >>
+<< /Length 4557 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  295452.00 · 306.028,63) Tj
 T*
 /F1 9 Tf
 (- Global Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
@@ -1492,9 +1495,6 @@ T*
 T*
 /F1 9 Tf
 (  529237.05 · 537.416,53) Tj
-T*
-/F1 9 Tf
-(- MF Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) · 24451.20) Tj
 ET
 BT
 50 50 Td
@@ -1512,11 +1512,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 4501 >>
+<< /Length 4584 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- MF Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) · 24451.20) Tj
 T*
 /F1 9 Tf
 (  · 24.831,30) Tj
@@ -1682,9 +1685,6 @@ T*
 T*
 /F1 9 Tf
 (- MF Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) · 175233.60) Tj
-T*
-/F1 9 Tf
-(  · 204.346,63) Tj
 ET
 BT
 50 50 Td
@@ -1702,11 +1702,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
 endobj
 24 0 obj
-<< /Length 4484 >>
+<< /Length 4474 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  · 204.346,63) Tj
 T*
 /F1 9 Tf
 (- MF Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) · 290358.00) Tj
@@ -1872,9 +1875,6 @@ T*
 T*
 /F1 9 Tf
 (- Global Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
-T*
-/F1 9 Tf
-(  354542.40 · 412.068,49) Tj
 ET
 BT
 50 50 Td
@@ -1897,6 +1897,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  354542.40 · 412.068,49) Tj
 T*
 /F1 9 Tf
 (- Global Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
@@ -2062,9 +2065,6 @@ T*
 T*
 /F1 9 Tf
 (- Abreu Brokers Serviços Imobiliários Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
-T*
-/F1 9 Tf
-(  220060.80 · 250.636,84) Tj
 ET
 BT
 50 50 Td
@@ -2087,6 +2087,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  220060.80 · 250.636,84) Tj
 T*
 /F1 9 Tf
 (- Abreu Brokers Serviços Imobiliários Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
@@ -2252,9 +2255,6 @@ T*
 T*
 /F1 9 Tf
 (- Frema Consultoria de Imóveis Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
-T*
-/F1 9 Tf
-(  804347.29 · 925.879,97) Tj
 ET
 BT
 50 50 Td
@@ -2272,11 +2272,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 28 0 R >>
 endobj
 30 0 obj
-<< /Length 4591 >>
+<< /Length 4525 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  804347.29 · 925.879,97) Tj
 T*
 /F1 9 Tf
 (- Global Consultoria Imobiliária Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
@@ -2442,9 +2445,6 @@ T*
 T*
 /F1 9 Tf
 (  907241.40 · 949.383,94) Tj
-T*
-/F1 9 Tf
-(- Frema Consultoria de Imóveis Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
 ET
 BT
 50 50 Td
@@ -2462,11 +2462,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 30 0 R >>
 endobj
 32 0 obj
-<< /Length 4348 >>
+<< /Length 4349 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Frema Consultoria de Imóveis Ltda. · Controlada · text omitted \(natural-person name\) ·) Tj
 T*
 /F1 9 Tf
 (  125312.40 · 131.046,51) Tj
@@ -2627,9 +2630,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -2647,11 +2647,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 32 0 R >>
 endobj
 34 0 obj
-<< /Length 864 >>
+<< /Length 971 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -2714,32 +2717,32 @@ xref
 0000008153 00000 n 
 0000011922 00000 n 
 0000012070 00000 n 
-0000016220 00000 n 
-0000016368 00000 n 
-0000021639 00000 n 
-0000021787 00000 n 
-0000026945 00000 n 
-0000027093 00000 n 
-0000032322 00000 n 
-0000032470 00000 n 
-0000037153 00000 n 
-0000037301 00000 n 
-0000041855 00000 n 
-0000042003 00000 n 
-0000046540 00000 n 
-0000046688 00000 n 
-0000051142 00000 n 
-0000051290 00000 n 
-0000055813 00000 n 
-0000055961 00000 n 
-0000060605 00000 n 
-0000060753 00000 n 
-0000065154 00000 n 
-0000065302 00000 n 
-0000066218 00000 n 
-0000066366 00000 n 
+0000016261 00000 n 
+0000016409 00000 n 
+0000021737 00000 n 
+0000021885 00000 n 
+0000026986 00000 n 
+0000027134 00000 n 
+0000032430 00000 n 
+0000032578 00000 n 
+0000037188 00000 n 
+0000037336 00000 n 
+0000041973 00000 n 
+0000042121 00000 n 
+0000046648 00000 n 
+0000046796 00000 n 
+0000051250 00000 n 
+0000051398 00000 n 
+0000055921 00000 n 
+0000056069 00000 n 
+0000060647 00000 n 
+0000060795 00000 n 
+0000065197 00000 n 
+0000065345 00000 n 
+0000066368 00000 n 
+0000066516 00000 n 
 trailer
 << /Size 37 /Root 36 0 R >>
 startxref
-66416
+66566
 %%EOF

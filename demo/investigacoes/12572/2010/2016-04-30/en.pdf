@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4780 >>
+<< /Length 4851 >>
 stream
 BT
 13 TL
@@ -585,22 +585,25 @@ T*
 (documents and 55 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2015-11-27: Liminar Efeito Suspensivo) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-07-14: Operação Imobiliária Parque Industrial) Tj
+(- 2015-11-27: “Liminar Efeito Suspensivo”) Tj
 T*
 /F1 9 Tf
-(- 2015-06-11: ATUALIZAÇÃO DA SITUAÇÃO DA OPERAÇÃO ATIVO IMOBILIÁRIO) Tj
+(- 2015-07-14: “Operação Imobiliária Parque Industrial”) Tj
 T*
 /F1 9 Tf
-(- 2015-03-19: Operação Ativo Imobiliário) Tj
+(- 2015-06-11: “ATUALIZAÇÃO DA SITUAÇÃO DA OPERAÇÃO ATIVO IMOBILIÁRIO”) Tj
 T*
 /F1 9 Tf
-(- 2014-08-25: ADESÃO AO REFIS DA COPA - Lei 12.996/14) Tj
+(- 2015-03-19: “Operação Ativo Imobiliário”) Tj
+T*
+/F1 9 Tf
+(- 2014-08-25: “ADESÃO AO REFIS DA COPA - Lei 12.996/14”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- Excerpt omitted; see page 8 of the document) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4527 >>
+<< /Length 4476 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Excerpt omitted; see page 8 of the document) Tj
 T*
 /F1 9 Tf
 (Fields of item 18 of CPC 05 \(R1\)) Tj
@@ -918,9 +921,6 @@ T*
 T*
 /F2 11 Tf
 (Limitations) Tj
-T*
-/F1 9 Tf
-(- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
 ET
 BT
 50 50 Td
@@ -938,11 +938,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1856 >>
+<< /Length 1970 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
 T*
 /F1 9 Tf
 (  and do not trigger alerts) Tj
@@ -1048,14 +1051,14 @@ xref
 0000007505 00000 n 
 0000011129 00000 n 
 0000011277 00000 n 
-0000016110 00000 n 
-0000016258 00000 n 
-0000020838 00000 n 
-0000020986 00000 n 
-0000022895 00000 n 
-0000023043 00000 n 
+0000016181 00000 n 
+0000016329 00000 n 
+0000020858 00000 n 
+0000021006 00000 n 
+0000023029 00000 n 
+0000023177 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-23093
+23227
 %%EOF

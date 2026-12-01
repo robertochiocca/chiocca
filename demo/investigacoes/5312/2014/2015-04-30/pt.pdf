@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4912 >>
+<< /Length 4927 >>
 stream
 BT
 13 TL
@@ -591,13 +591,16 @@ T*
 (2010\): 5 documentos de fato relevante e 68 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 13/12/2013: Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  talheres) Tj
+(- 13/12/2013: “Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+T*
+/F1 9 Tf
+(  talheres”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [controladora] “Saldos patrimoniais Debêntures Contas a receber Ativo por mútuo e Passivo por) Tj
-T*
-/F1 9 Tf
-(  mútuo Controladora por vendas conta corrente e conta corrente Outras” \(p. 18\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5043 >>
+<< /Length 5041 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  mútuo Controladora por vendas conta corrente e conta corrente Outras” \(p. 18\)) Tj
 T*
 /F1 9 Tf
 (- Trecho omitido; ver página 18 do documento) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [saldos] “de R$ 389.007, que foram subscritas no seu total à vista pelo saldo decorrente conta) Tj
-T*
-/F1 9 Tf
-(  de mútuo por conta corrente, conforme descrito na nota explicativa 13.” \(p. 21\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4618 >>
+<< /Length 4608 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  de mútuo por conta corrente, conforme descrito na nota explicativa 13.” \(p. 21\)) Tj
 T*
 /F1 9 Tf
 (- [montante das transações] “Em novembro de 2014 a Zhepar Participações rescindiu o contrato) Tj
@@ -1108,9 +1111,6 @@ T*
 T*
 /F2 11 Tf
 (Limitações) Tj
-T*
-/F1 9 Tf
-(- Indicadores de contexto \(Altman Z'' e Piotroski F\) não foram validados no Brasil por este) Tj
 ET
 BT
 50 50 Td
@@ -1128,11 +1128,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1049 >>
+<< /Length 1160 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Indicadores de contexto \(Altman Z'' e Piotroski F\) não foram validados no Brasil por este) Tj
 T*
 /F1 9 Tf
 (  projeto e não geram alerta) Tj
@@ -1206,16 +1209,16 @@ xref
 0000007493 00000 n 
 0000010892 00000 n 
 0000011040 00000 n 
-0000016005 00000 n 
-0000016153 00000 n 
-0000021249 00000 n 
-0000021397 00000 n 
-0000026068 00000 n 
-0000026216 00000 n 
-0000027318 00000 n 
-0000027466 00000 n 
+0000016020 00000 n 
+0000016168 00000 n 
+0000021262 00000 n 
+0000021410 00000 n 
+0000026071 00000 n 
+0000026219 00000 n 
+0000027432 00000 n 
+0000027580 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27516
+27630
 %%EOF

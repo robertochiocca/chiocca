@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4688 >>
+<< /Length 4720 >>
 stream
 BT
 13 TL
@@ -309,31 +309,34 @@ T*
 (fact documents and 98 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-14: AlteraÁ„o de Marca Corporativa) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-09-30: Aporte de Capital em Empresa Investida||CelebraÁ„o, AlteraÁ„o ou Rescis„o de) Tj
+(- 2024-11-14: ìAlteraÁ„o de Marca Corporativaî) Tj
 T*
 /F1 9 Tf
-(  Acordo de Acionistas) Tj
+(- 2024-09-30: ìAporte de Capital em Empresa Investida||CelebraÁ„o, AlteraÁ„o ou Rescis„o de) Tj
 T*
 /F1 9 Tf
-(- 2023-10-30: DivulgaÁ„o de OperaÁ„o) Tj
+(  Acordo de Acionistasî) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: ReapresentaÁ„o - CorreÁ„o de data para "18 de agosto de 2023" no documento) Tj
+(- 2023-10-30: ìDivulgaÁ„o de OperaÁ„oî) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Distrato do Acordo de Acionistas da Escola Mais) Tj
+(- 2023-08-23: ìReapresentaÁ„o - CorreÁ„o de data para "18 de agosto de 2023" no documentoî) Tj
 T*
 /F1 9 Tf
-(- 2023-05-05: CelebraÁ„o, AlteraÁ„o ou Rescis„o de Acordo de Acionistas) Tj
+(- 2023-08-23: ìDistrato do Acordo de Acionistas da Escola Maisî) Tj
 T*
 /F1 9 Tf
-(- 2023-04-14: AprovaÁ„o de Aumento de Capital dentro do limite autorizado) Tj
+(- 2023-05-05: ìCelebraÁ„o, AlteraÁ„o ou Rescis„o de Acordo de Acionistasî) Tj
+T*
+/F1 9 Tf
+(- 2023-04-14: ìAprovaÁ„o de Aumento de Capital dentro do limite autorizadoî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -366,9 +369,6 @@ T*
 T*
 /F1 9 Tf
 (53 applicable checks; 3 failed.) Tj
-T*
-/F1 9 Tf
-(- Cash flow closing balance = cash and cash equivalents on the balance sheet \(⁄LTIMO\):) Tj
 ET
 BT
 50 50 Td
@@ -386,11 +386,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4592 >>
+<< /Length 4686 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Cash flow closing balance = cash and cash equivalents on the balance sheet \(⁄LTIMO\):) Tj
 T*
 /F1 9 Tf
 (  difference above the tolerance of R$2,000) Tj
@@ -550,8 +553,6 @@ T*
 T*
 /F1 9 Tf
 (  R$29.667.380,98) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -569,11 +570,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4235 >>
+<< /Length 4207 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Limits of this section:) Tj
@@ -732,9 +735,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DRE 3.06.01.02 Outras Receitas Financeiras: 3.0 in the version used, 0.0 in the comparative) Tj
-T*
-/F1 9 Tf
-(\(difference of Å3.0\)) Tj
 ET
 BT
 50 50 Td
@@ -752,11 +752,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4818 >>
+<< /Length 4744 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(difference of Å3.0\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.02 Caixa LÌquido Atividades de Investimento: 6.7 in the version) Tj
@@ -922,9 +925,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of 0.2\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(indirect method\) 6.01.02.04 VariaÁ„o no Passivo N„o Circulante: Å1.5 in the version) Tj
 ET
 BT
 50 50 Td
@@ -942,11 +942,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1728 >>
+<< /Length 1842 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(indirect method\) 6.01.02.04 VariaÁ„o no Passivo N„o Circulante: Å1.5 in the version) Tj
 T*
 /F1 9 Tf
 (used, Å1.8 in the comparative \(difference of Å0.2\)) Tj
@@ -1031,18 +1034,18 @@ xref
 0000000444 00000 n 
 0000004033 00000 n 
 0000004179 00000 n 
-0000008919 00000 n 
-0000009065 00000 n 
-0000013710 00000 n 
-0000013858 00000 n 
-0000018146 00000 n 
-0000018294 00000 n 
-0000023165 00000 n 
-0000023313 00000 n 
-0000025094 00000 n 
-0000025242 00000 n 
+0000008951 00000 n 
+0000009097 00000 n 
+0000013836 00000 n 
+0000013984 00000 n 
+0000018244 00000 n 
+0000018392 00000 n 
+0000023189 00000 n 
+0000023337 00000 n 
+0000025232 00000 n 
+0000025380 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-25292
+25430
 %%EOF

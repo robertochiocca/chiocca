@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4902 >>
+<< /Length 4901 >>
 stream
 BT
 13 TL
@@ -615,13 +615,16 @@ T*
 (2010\): 5 documentos de fato relevante e 16 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2016 a 30/04/2018\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2016 a 30/04/2018\), com o) Tj
 T*
 /F1 9 Tf
-(- 02/08/2017: Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  transmissão de bens imóveis, de propriedade da Cia.) Tj
+(- 02/08/2017: “Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+T*
+/F1 9 Tf
+(  transmissão de bens imóveis, de propriedade da Cia.”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (em funcionamento permanente e o auditor é pessoa jurídica. A Resolução está em vigor desde) Tj
-T*
-/F1 9 Tf
-(01/04/2021 \(art. 41\); antes, a regra equivalente estava nos arts. 31 e 31-A da Instrução CVM nº) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4686 >>
+<< /Length 4789 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(01/04/2021 \(art. 41\); antes, a regra equivalente estava nos arts. 31 e 31-A da Instrução CVM nº) Tj
 T*
 /F1 9 Tf
 (308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
@@ -920,8 +923,6 @@ T*
 T*
 /F1 9 Tf
 (\(docs/resumo.md\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -939,11 +940,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2058 >>
+<< /Length 2070 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limites) Tj
@@ -1055,14 +1058,14 @@ xref
 0000007708 00000 n 
 0000011393 00000 n 
 0000011541 00000 n 
-0000016496 00000 n 
-0000016644 00000 n 
-0000021383 00000 n 
-0000021531 00000 n 
-0000023642 00000 n 
-0000023790 00000 n 
+0000016495 00000 n 
+0000016643 00000 n 
+0000021485 00000 n 
+0000021633 00000 n 
+0000023756 00000 n 
+0000023904 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-23840
+23954
 %%EOF

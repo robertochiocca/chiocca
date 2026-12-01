@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4290 >>
+<< /Length 4308 >>
 stream
 BT
 13 TL
@@ -633,28 +633,31 @@ T*
 (fact documents and 101 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2019-05-01 to 2021-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2019-05-01 to 2021-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2021-04-28: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia \(version 2\)) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2021-02-19: Potencial combinação operacional de negócios) Tj
+(- 2021-04-28: “Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia” \(version 2\)) Tj
+T*
+/F1 9 Tf
+(- 2021-02-19: “Potencial combinação operacional de negócios”) Tj
 T*
 /F1 9 Tf
 (- 2020-12-29: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2020-07-06: Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
+(- 2020-07-06: “Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
 T*
 /F1 9 Tf
-(  privada) Tj
+(  privada”) Tj
 T*
 /F1 9 Tf
-(- 2019-12-20: Exclusão do ICMS da base de cálculo do PIS/COFINS) Tj
+(- 2019-12-20: “Exclusão do ICMS da base de cálculo do PIS/COFINS”) Tj
 T*
 /F1 9 Tf
-(- 2019-07-30: Estrutura Societária da Ame) Tj
+(- 2019-07-30: “Estrutura Societária da Ame”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (- 2019: KPMG Auditores Independentes -> PricewaterhouseCoopers Auditores Independentes. The) Tj
-T*
-/F1 9 Tf
-(  outgoing firm audited 3 consecutive fiscal years \(2016 to 2018\), by the start and end dates in) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5023 >>
+<< /Length 5024 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  outgoing firm audited 3 consecutive fiscal years \(2016 to 2018\), by the start and end dates in) Tj
 T*
 /F1 9 Tf
 (  the FCA.) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] “Demais contas a receber 6.596 6.837 - -” \(p. 32, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] “Demais contas a pagar \(55\) \(161\) - -” \(p. 32, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5503 >>
+<< /Length 5509 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] “Demais contas a pagar \(55\) \(161\) - -” \(p. 32, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Ativo Circulante – Controladora 6.662 50.267” \(p. 32, original excerpt in) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (  nesse Pronunciamento Técnico e são consistentes em relação às demonstrações contábeis) Tj
-T*
-/F1 9 Tf
-(  individuais e consolidadas tomadas em conjunto.” \(cut at the end of a sentence, original) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 3114 >>
+<< /Length 3223 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  individuais e consolidadas tomadas em conjunto.” \(cut at the end of a sentence, original) Tj
 T*
 /F1 9 Tf
 (  excerpt in Portuguese\)) Tj
@@ -1293,16 +1296,16 @@ xref
 0000007762 00000 n 
 0000011443 00000 n 
 0000011591 00000 n 
-0000015934 00000 n 
-0000016082 00000 n 
-0000021158 00000 n 
-0000021306 00000 n 
-0000026862 00000 n 
-0000027010 00000 n 
-0000030177 00000 n 
-0000030325 00000 n 
+0000015952 00000 n 
+0000016100 00000 n 
+0000021177 00000 n 
+0000021325 00000 n 
+0000026887 00000 n 
+0000027035 00000 n 
+0000030311 00000 n 
+0000030459 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-30375
+30509
 %%EOF

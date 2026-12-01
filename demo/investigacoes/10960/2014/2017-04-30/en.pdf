@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5010 >>
+<< /Length 5027 >>
 stream
 BT
 13 TL
@@ -594,22 +594,25 @@ T*
 (documents and 9 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2015-05-01 to 2017-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2015-05-01 to 2017-04-30\), with the) Tj
+T*
+/F1 9 Tf
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
 (- 2016-12-28: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2016-09-19: Venda da totalidade das ações que possui na Metro Eastwest LLC) Tj
+(- 2016-09-19: “Venda da totalidade das ações que possui na Metro Eastwest LLC”) Tj
 T*
 /F1 9 Tf
-(- 2016-03-22: Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
+(- 2016-03-22: “Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
 T*
 /F1 9 Tf
-(  Amazônia S.A.) Tj
+(  Amazônia S.A.”) Tj
 T*
 /F1 9 Tf
-(- 2015-10-29: Divulgação de procedimentos e cronograma para enquadrar cotações de ações) Tj
+(- 2015-10-29: “Divulgação de procedimentos e cronograma para enquadrar cotações de ações”) Tj
 T*
 /F1 9 Tf
 (- 2015-10-23: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (How the reader was tested: 22 held-out cases, a single measurement with the frozen reader) Tj
-T*
-/F1 9 Tf
-(\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4120 >>
+<< /Length 4116 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
 T*
 /F1 9 Tf
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
@@ -916,9 +919,6 @@ T*
 T*
 /F2 11 Tf
 (Engine) Tj
-T*
-/F1 9 Tf
-(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 ET
 BT
 50 50 Td
@@ -936,11 +936,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 646 >>
+<< /Length 763 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
@@ -992,14 +995,14 @@ xref
 0000007502 00000 n 
 0000010990 00000 n 
 0000011138 00000 n 
-0000016201 00000 n 
-0000016349 00000 n 
-0000020522 00000 n 
-0000020670 00000 n 
-0000021368 00000 n 
-0000021516 00000 n 
+0000016218 00000 n 
+0000016366 00000 n 
+0000020535 00000 n 
+0000020683 00000 n 
+0000021498 00000 n 
+0000021646 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21566
+21696
 %%EOF

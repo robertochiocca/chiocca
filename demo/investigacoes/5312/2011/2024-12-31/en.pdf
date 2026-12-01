@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4446 >>
+<< /Length 4467 >>
 stream
 BT
 13 TL
@@ -633,19 +633,22 @@ T*
 (fact documents and 86 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-04-29: IncorporaÁ„o Societ·ria) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-04-29: AprovaÁ„o do grupamento e desdobramento das aÁıes ordin·rias) Tj
+(- 2024-04-29: ìIncorporaÁ„o Societ·riaî) Tj
 T*
 /F1 9 Tf
-(- 2024-04-04: Proposta de grupamento e desdobramento simult‚neos de suas aÁıes ordin·rias.) Tj
+(- 2024-04-29: ìAprovaÁ„o do grupamento e desdobramento das aÁıes ordin·riasî) Tj
 T*
 /F1 9 Tf
-(- 2023-02-25: Acordo de transaÁ„o/Parcelamento) Tj
+(- 2024-04-04: ìProposta de grupamento e desdobramento simult‚neos de suas aÁıes ordin·rias.î) Tj
+T*
+/F1 9 Tf
+(- 2023-02-25: ìAcordo de transaÁ„o/Parcelamentoî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (  fiscal years \(2012 to 2016\), by the start and end dates in the FCA. The change coincides with) Tj
-T*
-/F1 9 Tf
-(  the end of the 5-fiscal-year term and is compatible with the rotation rule \(art. 31 of CVM) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4973 >>
+<< /Length 4971 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  the end of the 5-fiscal-year term and is compatible with the rotation rule \(art. 31 of CVM) Tj
 T*
 /F1 9 Tf
 (  Instruction No. 308/1999, in force when the new firm started\).) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] ì279364.475 309.605 275.375 .436î \(p. 14, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìPassivo Circulante 3.864 342 5.056 342î \(p. 14, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5052 >>
+<< /Length 5055 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìPassivo Circulante 3.864 342 5.056 342î \(p. 14, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] ìPassivo N„o Circulante 8.804 10.149 249 -î \(p. 14, original excerpt in Portuguese\)) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (  306408187.75 ∑ Em 31/12/2011 - R$ 306.408.187,75) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) ∑ Controlada ∑ Contrato de m˙tuo com prazo indeterminado. ∑) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4308 >>
+<< /Length 4310 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) ∑ Controlada ∑ Contrato de m˙tuo com prazo indeterminado. ∑) Tj
 T*
 /F1 9 Tf
 (  6945801.38 ∑ Em 31/12/2011 - R$ 6.945.801,38) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(a\) BPA 1 Ativo Total: 887.5 in the version used, 842.6 in the comparative \(difference of Å44.9\)) Tj
-T*
-/F1 9 Tf
-(\(a\) BPP 2.02 Passivo N„o Circulante: 480.3 in the version used, 435.4 in the comparative) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4708 >>
+<< /Length 4700 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(a\) BPP 2.02 Passivo N„o Circulante: 480.3 in the version used, 435.4 in the comparative) Tj
 T*
 /F1 9 Tf
 (\(difference of Å44.9\)) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (the comparative \(difference of 12.7\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(indirect method\) 6.01.01 Caixa Gerado nas OperaÁıes: Å3.5 in the version used, 8.5 in) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 3012 >>
+<< /Length 3128 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(indirect method\) 6.01.01 Caixa Gerado nas OperaÁıes: Å3.5 in the version used, 8.5 in) Tj
 T*
 /F1 9 Tf
 (the comparative \(difference of 12.0\)) Tj
@@ -1648,20 +1651,20 @@ xref
 0000007544 00000 n 
 0000011573 00000 n 
 0000011721 00000 n 
-0000016220 00000 n 
-0000016368 00000 n 
-0000021394 00000 n 
-0000021542 00000 n 
-0000026647 00000 n 
-0000026795 00000 n 
-0000031156 00000 n 
-0000031304 00000 n 
-0000036065 00000 n 
-0000036213 00000 n 
-0000039278 00000 n 
-0000039426 00000 n 
+0000016241 00000 n 
+0000016389 00000 n 
+0000021413 00000 n 
+0000021561 00000 n 
+0000026669 00000 n 
+0000026817 00000 n 
+0000031180 00000 n 
+0000031328 00000 n 
+0000036081 00000 n 
+0000036229 00000 n 
+0000039410 00000 n 
+0000039558 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-39476
+39608
 %%EOF

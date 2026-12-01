@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4629 >>
+<< /Length 4635 >>
 stream
 BT
 13 TL
@@ -621,10 +621,13 @@ T*
 (2010\): 4 documentos de fato relevante e 11 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 03/11/2014: Recuperação Judicial) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 03/11/2014: “Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
-T*
-/F1 9 Tf
-(precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3597 >>
+<< /Length 3705 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
 T*
 /F1 9 Tf
 (pessoa física \(docs/leitor_medida_f1_2.json\).) Tj
@@ -946,12 +949,12 @@ xref
 0000007681 00000 n 
 0000011361 00000 n 
 0000011509 00000 n 
-0000016191 00000 n 
-0000016339 00000 n 
-0000019989 00000 n 
-0000020137 00000 n 
+0000016197 00000 n 
+0000016345 00000 n 
+0000020103 00000 n 
+0000020251 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-20187
+20301
 %%EOF

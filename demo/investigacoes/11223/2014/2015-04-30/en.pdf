@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4904 >>
+<< /Length 4919 >>
 stream
 BT
 13 TL
@@ -594,13 +594,16 @@ T*
 (documents and 34 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-11-12: PAGAMENTO DO PASSIVO TRABALHISTA PREVISTO NO PLANO DE RECUPERAÇÃO.) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2014-09-22: Alteração na forma de publicação de Atos e Fatos Relevantes) Tj
+(- 2014-11-12: “PAGAMENTO DO PASSIVO TRABALHISTA PREVISTO NO PLANO DE RECUPERAÇÃO.”) Tj
+T*
+/F1 9 Tf
+(- 2014-09-22: “Alteração na forma de publicação de Atos e Fatos Relevantes”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  05 - Divulgação Sobre Partes” \(p. 23, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [key management personnel] “Remuneração do Conselho Fiscal 122 180 122 180” \(p. 23, original) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4580 >>
+<< /Length 4637 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [key management personnel] “Remuneração do Conselho Fiscal 122 180 122 180” \(p. 23, original) Tj
 T*
 /F1 9 Tf
 (  excerpt in Portuguese\)) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
-T*
-/F1 9 Tf
-(  the three families are not added up.) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1207 >>
+<< /Length 1263 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  the three families are not added up.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1022,14 +1025,14 @@ xref
 0000007537 00000 n 
 0000010992 00000 n 
 0000011140 00000 n 
-0000016097 00000 n 
-0000016245 00000 n 
-0000020878 00000 n 
-0000021026 00000 n 
-0000022286 00000 n 
-0000022434 00000 n 
+0000016112 00000 n 
+0000016260 00000 n 
+0000020950 00000 n 
+0000021098 00000 n 
+0000022414 00000 n 
+0000022562 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22484
+22612
 %%EOF

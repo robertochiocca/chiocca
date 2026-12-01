@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4600 >>
+<< /Length 4612 >>
 stream
 BT
 13 TL
@@ -633,13 +633,16 @@ T*
 (fact documents and 118 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2018-04-02: Procedimentos e cronograma que serão adotados para enquadrar a cotação das ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  aos parâmetros determinados pela B3.) Tj
+(- 2018-04-02: “Procedimentos e cronograma que serão adotados para enquadrar a cotação das ações) Tj
+T*
+/F1 9 Tf
+(  aos parâmetros determinados pela B3.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (consecutive fiscal years when the company has a statutory audit committee in permanent operation) Tj
-T*
-/F1 9 Tf
-(and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4823 >>
+<< /Length 4902 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
 T*
 /F1 9 Tf
 (that, the equivalent rule was in arts. 31 and 31-A of CVM Instruction No. 308/1999, revoked by) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [key management personnel] “definido pelo Conselho de Administração.” \(p. 30, original excerpt) Tj
-T*
-/F1 9 Tf
-(  in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5402 >>
+<< /Length 5324 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [parent company; subsidiaries] “A Companhia possui serviços compartilhados referentes ao) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (  acrescido de 1% ao ano.” \(p. 29, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions; balances; terms and conditions] “A receita financeira apropriada) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5470 >>
+<< /Length 5472 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions; balances; terms and conditions] “A receita financeira apropriada) Tj
 T*
 /F1 9 Tf
 (  em 31 de dezembro de 2017 foi de R$ 1.212 \(R$ 2.956 em” \(p. 29, original excerpt in) Tj
@@ -1302,9 +1305,6 @@ T*
 T*
 /F1 9 Tf
 (Reference Form) Tj
-T*
-/F1 9 Tf
-(The Reference Form for this fiscal year was not available on the date. It is the only version) Tj
 ET
 BT
 50 50 Td
@@ -1322,11 +1322,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 2925 >>
+<< /Length 3036 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(The Reference Form for this fiscal year was not available on the date. It is the only version) Tj
 T*
 /F1 9 Tf
 (available in the open data; earlier versions are not there.) Tj
@@ -1471,18 +1474,18 @@ xref
 0000008073 00000 n 
 0000011861 00000 n 
 0000012009 00000 n 
-0000016662 00000 n 
-0000016810 00000 n 
-0000021686 00000 n 
-0000021834 00000 n 
-0000027289 00000 n 
-0000027437 00000 n 
-0000032960 00000 n 
-0000033108 00000 n 
-0000036086 00000 n 
-0000036234 00000 n 
+0000016674 00000 n 
+0000016822 00000 n 
+0000021777 00000 n 
+0000021925 00000 n 
+0000027302 00000 n 
+0000027450 00000 n 
+0000032975 00000 n 
+0000033123 00000 n 
+0000036212 00000 n 
+0000036360 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-36284
+36410
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4716 >>
+<< /Length 4782 >>
 stream
 BT
 13 TL
@@ -591,43 +591,46 @@ T*
 (2010\): 11 documentos de fato relevante e 30 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
+T*
+/F1 9 Tf
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
 (- 26/04/2013: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 02/01/2013: Aporte de Capital na subsidiária integral CEB Distribuição S.A.) Tj
+(- 02/01/2013: “Aporte de Capital na subsidiária integral CEB Distribuição S.A.”) Tj
 T*
 /F1 9 Tf
-(- 28/12/2012: Aporte de Capital pelo Acionista Majoritário.) Tj
+(- 28/12/2012: “Aporte de Capital pelo Acionista Majoritário.”) Tj
 T*
 /F1 9 Tf
 (- 08/11/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 19/10/2012: Mudança de Agente Escriturador) Tj
+(- 19/10/2012: “Mudança de Agente Escriturador”) Tj
 T*
 /F1 9 Tf
-(- 01/08/2012: Aporte de Capital) Tj
+(- 01/08/2012: “Aporte de Capital”) Tj
 T*
 /F1 9 Tf
-(- 23/07/2012: Aporte de Capital de Acionista Controlador) Tj
+(- 23/07/2012: “Aporte de Capital de Acionista Controlador”) Tj
 T*
 /F1 9 Tf
-(- 22/12/2011: Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
+(- 22/12/2011: “Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
 T*
 /F1 9 Tf
-(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.) Tj
+(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.”) Tj
 T*
 /F1 9 Tf
-(- 20/12/2011: Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.) Tj
+(- 20/12/2011: “Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.”) Tj
 T*
 /F1 9 Tf
-(- 28/09/2011: Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
+(- 28/09/2011: “Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
 T*
 /F1 9 Tf
-(  Desenvolvimento Econômico e Social - BNDES) Tj
+(  Desenvolvimento Econômico e Social - BNDES”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [controladora] “\(a\) Controladora final” \(p. 80\)) Tj
-T*
-/F1 9 Tf
-(- Trecho omitido; ver página 80 do documento) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4811 >>
+<< /Length 4803 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Trecho omitido; ver página 80 do documento) Tj
 T*
 /F1 9 Tf
 (- [pessoal-chave da administração] “\(b\) Remuneração do pessoal-chave da Administração” \(p. 80\)) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [saldos] “Corumbá Concessões S/A a 270 291” \(p. 82\)) Tj
-T*
-/F1 9 Tf
-(- [saldos] “Dividendos/JSCP c 8.503 2.727” \(p. 82\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4422 >>
+<< /Length 4433 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [saldos] “Dividendos/JSCP c 8.503 2.727” \(p. 82\)) Tj
 T*
 /F1 9 Tf
 (- [saldos] “Passivo 60.136 75.684” \(p. 83\)) Tj
@@ -1109,9 +1112,6 @@ T*
 T*
 /F1 9 Tf
 (- Os modelos de risco usam números que podem estar manipulados \(Pereira e Martins 2015, p. 29\).) Tj
-T*
-/F1 9 Tf
-(  Por isso as três famílias não se somam.) Tj
 ET
 BT
 50 50 Td
@@ -1129,11 +1129,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1206 >>
+<< /Length 1265 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Por isso as três famílias não se somam.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1215,16 +1218,16 @@ xref
 0000007535 00000 n 
 0000010931 00000 n 
 0000011079 00000 n 
-0000015848 00000 n 
-0000015996 00000 n 
-0000020860 00000 n 
-0000021008 00000 n 
-0000025483 00000 n 
-0000025631 00000 n 
-0000026890 00000 n 
-0000027038 00000 n 
+0000015914 00000 n 
+0000016062 00000 n 
+0000020918 00000 n 
+0000021066 00000 n 
+0000025552 00000 n 
+0000025700 00000 n 
+0000027018 00000 n 
+0000027166 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27088
+27216
 %%EOF

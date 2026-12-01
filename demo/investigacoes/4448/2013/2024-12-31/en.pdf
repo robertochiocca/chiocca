@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4750 >>
+<< /Length 4824 >>
 stream
 BT
 13 TL
@@ -591,10 +591,13 @@ T*
 (documents and 4 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-09-16: ARREMATAÇÃO DO ÚNICO IMÓVEL - SEDE DA CIA) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2024-09-16: “ARREMATAÇÃO DO ÚNICO IMÓVEL - SEDE DA CIA”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (Note: NOTA 4 – TRANSAÇÕES COM PARTES RELACIONADAS \(pages 3 to 3\)) Tj
-T*
-/F1 9 Tf
-(Fields of item 18 of CPC 05 \(R1\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4810 >>
+<< /Length 4756 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Fields of item 18 of CPC 05 \(R1\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Operação de mútuo - saldo credor Fornasa 373.386 328.758” \(p. 3, original excerpt) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  \(Table 7, p. 32\).) Tj
-T*
-/F1 9 Tf
-(- In study 1, 49.9% of evaluated non-financial company-years \(48.3% including financial) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1634 >>
+<< /Length 1740 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- In study 1, 49.9% of evaluated non-financial company-years \(48.3% including financial) Tj
 T*
 /F1 9 Tf
 (  companies\) were in alert, and the number of detections did not beat chance in a descriptive) Tj
@@ -1037,14 +1040,14 @@ xref
 0000007508 00000 n 
 0000010942 00000 n 
 0000011090 00000 n 
-0000015893 00000 n 
-0000016041 00000 n 
-0000020904 00000 n 
-0000021052 00000 n 
-0000022739 00000 n 
-0000022887 00000 n 
+0000015967 00000 n 
+0000016115 00000 n 
+0000020924 00000 n 
+0000021072 00000 n 
+0000022865 00000 n 
+0000023013 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22937
+23063
 %%EOF

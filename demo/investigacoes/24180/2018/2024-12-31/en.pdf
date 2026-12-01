@@ -201,7 +201,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4181 >>
+<< /Length 4207 >>
 stream
 BT
 13 TL
@@ -258,31 +258,34 @@ T*
 (fact documents and 273 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-12-12: EleiÁ„o de Diretor Vice-Presidente Financeiro) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-04-08: Resgate antecipado da totalidade das debÍntures da 3™ \(terceira\) emiss„o) Tj
+(- 2024-12-12: ìEleiÁ„o de Diretor Vice-Presidente Financeiroî) Tj
 T*
 /F1 9 Tf
-(- 2024-04-01: AlteraÁ„o do Diretor Vice-Presidente Financeiro) Tj
+(- 2024-04-08: ìResgate antecipado da totalidade das debÍntures da 3™ \(terceira\) emiss„oî) Tj
 T*
 /F1 9 Tf
-(- 2023-08-15: EleiÁ„o CFO) Tj
+(- 2024-04-01: ìAlteraÁ„o do Diretor Vice-Presidente Financeiroî) Tj
 T*
 /F1 9 Tf
-(- 2023-06-02: Acordos DOJ-SEC \(version 2\)) Tj
+(- 2023-08-15: ìEleiÁ„o CFOî) Tj
 T*
 /F1 9 Tf
-(- 2023-05-11: Acordo - SEC) Tj
+(- 2023-06-02: ìAcordos DOJ-SECî \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2023-04-24: Acordo com DOJ) Tj
+(- 2023-05-11: ìAcordo - SECî) Tj
 T*
 /F1 9 Tf
-(- 2023-03-09: Afastamento do CFO) Tj
+(- 2023-04-24: ìAcordo com DOJî) Tj
+T*
+/F1 9 Tf
+(- 2023-03-09: ìAfastamento do CFOî) Tj
 T*
 /F1 9 Tf
 (- 2023-01-19: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -368,9 +371,6 @@ T*
 T*
 /F1 9 Tf
 (of three fiscal years before being hired again; under art. 31-A, the term is up to ten) Tj
-T*
-/F1 9 Tf
-(consecutive fiscal years when the company has a statutory audit committee in permanent operation) Tj
 ET
 BT
 50 50 Td
@@ -388,11 +388,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5253 >>
+<< /Length 5335 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(consecutive fiscal years when the company has a statutory audit committee in permanent operation) Tj
 T*
 /F1 9 Tf
 (and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
@@ -556,9 +559,6 @@ T*
 T*
 /F1 9 Tf
 (  em condiÁıes normais de mercado est„o apresentadas a seguir:î \(p. 54, original excerpt in) Tj
-T*
-/F1 9 Tf
-(  Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -576,11 +576,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4466 >>
+<< /Length 4392 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Portuguese\)) Tj
 T*
 /F1 9 Tf
 (The sentence about market terms is recorded as a fact, without proof \(CPC 05 \(R1\), item 23\).) Tj
@@ -738,9 +741,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 2 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -758,11 +758,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4401 >>
+<< /Length 4402 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 2 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (comparative \(difference of Å195.3\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DRE 3.03 Resultado Bruto: 1,334.1 in the version used, 1,138.7 in the comparative) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4776 >>
+<< /Length 4773 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DRE 3.03 Resultado Bruto: 1,334.1 in the version used, 1,138.7 in the comparative) Tj
 T*
 /F1 9 Tf
 (\(difference of Å195.3\)) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of Å5.7\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPP 2.01.02.01.04 Outros dÈbitos operacionais: 35.5 in the version used, 38.6 in the) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 471 >>
+<< /Length 579 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPP 2.01.02.01.04 Outros dÈbitos operacionais: 35.5 in the version used, 38.6 in the) Tj
 T*
 /F1 9 Tf
 (comparative \(difference of 3.1\)) Tj
@@ -1179,20 +1182,20 @@ xref
 0000000451 00000 n 
 0000004458 00000 n 
 0000004604 00000 n 
-0000008837 00000 n 
-0000008983 00000 n 
-0000014289 00000 n 
-0000014437 00000 n 
-0000018956 00000 n 
-0000019104 00000 n 
-0000023558 00000 n 
-0000023706 00000 n 
-0000028535 00000 n 
-0000028683 00000 n 
-0000029206 00000 n 
-0000029354 00000 n 
+0000008863 00000 n 
+0000009009 00000 n 
+0000014397 00000 n 
+0000014545 00000 n 
+0000018990 00000 n 
+0000019138 00000 n 
+0000023593 00000 n 
+0000023741 00000 n 
+0000028567 00000 n 
+0000028715 00000 n 
+0000029346 00000 n 
+0000029494 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-29404
+29544
 %%EOF

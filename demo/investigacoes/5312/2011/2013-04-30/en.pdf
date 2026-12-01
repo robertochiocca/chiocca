@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4405 >>
+<< /Length 4426 >>
 stream
 BT
 13 TL
@@ -630,13 +630,16 @@ T*
 (documents and 61 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-01-20: Conversıes de AÁıes, Direito de Retirada e MigraÁ„o NM.) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2011-06-29: MigraÁ„o para o Novo Mercado) Tj
+(- 2012-01-20: ìConversıes de AÁıes, Direito de Retirada e MigraÁ„o NM.î) Tj
+T*
+/F1 9 Tf
+(- 2011-06-29: ìMigraÁ„o para o Novo Mercadoî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
-T*
-/F1 9 Tf
-(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4957 >>
+<< /Length 4950 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 T*
 /F1 9 Tf
 (absence.) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìem 1988 das unidades de talheres, baixelas e cutelaria \(F·bricas 2 e 8\) da ent„o) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4520 >>
+<< /Length 4527 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìem 1988 das unidades de talheres, baixelas e cutelaria \(F·bricas 2 e 8\) da ent„o) Tj
 T*
 /F1 9 Tf
 (  controlada Eberle S.A., hoje,î \(p. 14, original excerpt in Portuguese\)) Tj
@@ -1107,9 +1110,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -1127,11 +1127,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4443 >>
+<< /Length 4465 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.01.02.06 Outras Contas a Receber - Circulante e N„o Circulante: 21.6) Tj
-T*
-/F1 9 Tf
-(in the version used, 1.3 in the comparative \(difference of Å20.3\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4285 >>
+<< /Length 4370 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(in the version used, 1.3 in the comparative \(difference of Å20.3\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.01.02.03 Titulos a Receber: Å21.3 in the version used, Å1.4 in the) Tj
@@ -1503,18 +1506,18 @@ xref
 0000007557 00000 n 
 0000011546 00000 n 
 0000011694 00000 n 
-0000016152 00000 n 
-0000016300 00000 n 
-0000021310 00000 n 
-0000021458 00000 n 
-0000026031 00000 n 
-0000026179 00000 n 
-0000030675 00000 n 
-0000030823 00000 n 
-0000035161 00000 n 
-0000035309 00000 n 
+0000016173 00000 n 
+0000016321 00000 n 
+0000021324 00000 n 
+0000021472 00000 n 
+0000026052 00000 n 
+0000026200 00000 n 
+0000030718 00000 n 
+0000030866 00000 n 
+0000035289 00000 n 
+0000035437 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-35359
+35487
 %%EOF

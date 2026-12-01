@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4644 >>
+<< /Length 4746 >>
 stream
 BT
 13 TL
@@ -219,10 +219,13 @@ T*
 (2010\): 2 documentos de fato relevante e 6 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\), com o) Tj
 T*
 /F1 9 Tf
-(- 08/07/2010: Celebração ou Extinção de Contrato) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 08/07/2010: “Celebração ou Extinção de Contrato”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,8 +366,6 @@ T*
 T*
 /F1 9 Tf
 (  amortizados conforme as necessidades de caixa das empresas.” \(p. 9\)) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -382,11 +383,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3587 >>
+<< /Length 3599 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Notas explicativas · Risco sacado e forfait) Tj
@@ -564,12 +567,12 @@ xref
 0000000423 00000 n 
 0000003903 00000 n 
 0000004049 00000 n 
-0000008745 00000 n 
-0000008891 00000 n 
-0000012531 00000 n 
-0000012679 00000 n 
+0000008847 00000 n 
+0000008993 00000 n 
+0000012645 00000 n 
+0000012793 00000 n 
 trailer
 << /Size 13 /Root 12 0 R >>
 startxref
-12729
+12843
 %%EOF

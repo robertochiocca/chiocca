@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4701 >>
+<< /Length 4781 >>
 stream
 BT
 13 TL
@@ -591,28 +591,31 @@ T*
 (documents and 19 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2011-12-22: Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.) Tj
+(- 2011-12-22: “Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
 T*
 /F1 9 Tf
-(- 2011-12-20: Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.) Tj
+(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.”) Tj
 T*
 /F1 9 Tf
-(- 2011-09-28: Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
+(- 2011-12-20: “Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.”) Tj
 T*
 /F1 9 Tf
-(  Desenvolvimento Econômico e Social - BNDES) Tj
+(- 2011-09-28: “Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
 T*
 /F1 9 Tf
-(- 2010-05-17: Encerramento do Termo de Confidencialidade CEBxCEMIG||Regovação Decreto 30.434/09) Tj
+(  Desenvolvimento Econômico e Social - BNDES”) Tj
 T*
 /F1 9 Tf
-(  - Grupo de Trabalho para estudos operação no mercado) Tj
+(- 2010-05-17: “Encerramento do Termo de Confidencialidade CEBxCEMIG||Regovação Decreto 30.434/09) Tj
+T*
+/F1 9 Tf
+(  - Grupo de Trabalho para estudos operação no mercado”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  empréstimos ou outras transações com diretores/conselheiros ou familiares imediatos.” \(p. 67,) Tj
-T*
-/F1 9 Tf
-(  original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5423 >>
+<< /Length 5463 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [subsidiaries; key management personnel] “As remunerações dos administradores, responsáveis) Tj
@@ -925,8 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  in Portuguese\)) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -944,11 +945,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4505 >>
+<< /Length 4400 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Explanatory notes · Reverse factoring and forfaiting) Tj
@@ -1106,9 +1109,6 @@ T*
 T*
 /F2 11 Tf
 (Engine) Tj
-T*
-/F1 9 Tf
-(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 ET
 BT
 50 50 Td
@@ -1126,11 +1126,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 669 >>
+<< /Length 786 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
@@ -1182,16 +1185,16 @@ xref
 0000007563 00000 n 
 0000010944 00000 n 
 0000011092 00000 n 
-0000015846 00000 n 
-0000015994 00000 n 
-0000021470 00000 n 
-0000021618 00000 n 
-0000026176 00000 n 
-0000026324 00000 n 
-0000027045 00000 n 
-0000027193 00000 n 
+0000015926 00000 n 
+0000016074 00000 n 
+0000021590 00000 n 
+0000021738 00000 n 
+0000026191 00000 n 
+0000026339 00000 n 
+0000027177 00000 n 
+0000027325 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27243
+27375
 %%EOF

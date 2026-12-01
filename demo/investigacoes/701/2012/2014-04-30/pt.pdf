@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4612 >>
+<< /Length 4668 >>
 stream
 BT
 13 TL
@@ -246,10 +246,13 @@ T*
 (2010\): 3 documentos de fato relevante e 9 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 30/04/2014: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 30/04/2014: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 (pessoa física \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Notas explicativas · Partes relacionadas) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4026 >>
+<< /Length 4038 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Notas explicativas · Partes relacionadas) Tj
 T*
 /F1 9 Tf
 (Nota: NOTA 9. PARTES RELACIONADAS \(páginas 9 a 10\)) Tj
@@ -546,9 +549,6 @@ T*
 T*
 /F1 9 Tf
 (- Indicadores de contexto \(Altman Z'' e Piotroski F\) não foram validados no Brasil por este) Tj
-T*
-/F1 9 Tf
-(  projeto e não geram alerta) Tj
 ET
 BT
 50 50 Td
@@ -566,11 +566,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2387 >>
+<< /Length 2433 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  projeto e não geram alerta) Tj
 T*
 /F1 9 Tf
 T*
@@ -693,14 +696,14 @@ xref
 0000000430 00000 n 
 0000004209 00000 n 
 0000004355 00000 n 
-0000009019 00000 n 
-0000009165 00000 n 
-0000013244 00000 n 
-0000013392 00000 n 
-0000015832 00000 n 
-0000015980 00000 n 
+0000009075 00000 n 
+0000009221 00000 n 
+0000013312 00000 n 
+0000013460 00000 n 
+0000015946 00000 n 
+0000016094 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16030
+16144
 %%EOF

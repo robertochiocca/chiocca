@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4060 >>
+<< /Length 4085 >>
 stream
 BT
 13 TL
@@ -654,31 +654,34 @@ T*
 (fact documents and 155 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-04: AlienaÁ„o de terrenos) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-11-04: Juros Sobre o Capital PrÛprio) Tj
+(- 2024-11-04: ìAlienaÁ„o de terrenosî) Tj
 T*
 /F1 9 Tf
-(- 2023-12-04: Assinatura do Contrato de Concess„o de IP) Tj
+(- 2024-11-04: ìJuros Sobre o Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2023-10-10: Dividendos Intercalares e JSCP) Tj
+(- 2023-12-04: ìAssinatura do Contrato de Concess„o de IPî) Tj
 T*
 /F1 9 Tf
-(- 2023-09-22: SolicitaÁ„o de antecipaÁ„o de distribuiÁ„o de dividendos) Tj
+(- 2023-10-10: ìDividendos Intercalares e JSCPî) Tj
 T*
 /F1 9 Tf
-(- 2023-08-25: Bloqueio judicial) Tj
+(- 2023-09-22: ìSolicitaÁ„o de antecipaÁ„o de distribuiÁ„o de dividendosî) Tj
 T*
 /F1 9 Tf
-(- 2023-06-21: AprovaÁ„o do PL 3069 - Concess„o de IP) Tj
+(- 2023-08-25: ìBloqueio judicialî) Tj
 T*
 /F1 9 Tf
-(- 2023-06-05: Decis„o Judicial) Tj
+(- 2023-06-21: ìAprovaÁ„o do PL 3069 - Concess„o de IPî) Tj
+T*
+/F1 9 Tf
+(- 2023-06-05: ìDecis„o Judicialî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (- 2014: KPMG Auditores Independentes -> BDO RCS Auditores Independentes SS. The outgoing firm) Tj
-T*
-/F1 9 Tf
-(  audited 5 consecutive fiscal years \(2009 to 2013\), by the start and end dates in the FCA. The) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5310 >>
+<< /Length 5312 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  audited 5 consecutive fiscal years \(2009 to 2013\), by the start and end dates in the FCA. The) Tj
 T*
 /F1 9 Tf
 (  change coincides with the end of the 5-fiscal-year term and is compatible with the rotation) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (Fields of item 18 of CPC 05 \(R1\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìOs saldos e as transaÁıes com partes relacionadas da Companhia est„o demonstrados) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5311 >>
+<< /Length 5312 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìOs saldos e as transaÁıes com partes relacionadas da Companhia est„o demonstrados) Tj
 T*
 /F1 9 Tf
 (  conforme a seguir.î \(p. 81, original excerpt in Portuguese\)) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances; terms and conditions] ìc\) Representa valores a receber de dividendos declarados e) Tj
-T*
-/F1 9 Tf
-(  Juros sobre o Capital PrÛprio sobre o resultado das coligadas.î \(p. 83, original excerpt in) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 3965 >>
+<< /Length 4052 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Juros sobre o Capital PrÛprio sobre o resultado das coligadas.î \(p. 83, original excerpt in) Tj
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
@@ -1296,9 +1299,6 @@ T*
 (location.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Engine) Tj
 ET
 BT
 50 50 Td
@@ -1321,6 +1321,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Engine) Tj
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPP 2 Passivo Total: 2,424.4 in the version used, 2,391.9 in the comparative \(difference of) Tj
-T*
-/F1 9 Tf
-(Å32.5\)) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 4726 >>
+<< /Length 4692 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Å32.5\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPA 1.02 Ativo N„o Circulante: 1,853.9 in the version used, 1,823.7 in the comparative) Tj
@@ -1674,9 +1677,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPA 1.02.01.01 AplicaÁıes Financeiras Avaliadas a Valor Justo: 1.7 in the version used, 0.0) Tj
-T*
-/F1 9 Tf
-(in the comparative \(difference of Å1.7\)) Tj
 ET
 BT
 50 50 Td
@@ -1694,11 +1694,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
 endobj
 24 0 obj
-<< /Length 4886 >>
+<< /Length 4829 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(in the comparative \(difference of Å1.7\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPA 1.02.01.01.01 TÌtulos para NegociaÁ„o: 1.7 in the version used, 0.0 in the comparative) Tj
@@ -1864,9 +1867,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of 0.0\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPA 1.01.03.01 Clientes: 308.1 in the version used, 308.1 in the comparative \(difference of) Tj
 ET
 BT
 50 50 Td
@@ -1884,11 +1884,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 24 0 R >>
 endobj
 26 0 obj
-<< /Length 854 >>
+<< /Length 970 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPA 1.01.03.01 Clientes: 308.1 in the version used, 308.1 in the comparative \(difference of) Tj
 T*
 /F1 9 Tf
 (0.0\)) Tj
@@ -1950,24 +1953,24 @@ xref
 0000007660 00000 n 
 0000011622 00000 n 
 0000011770 00000 n 
-0000015883 00000 n 
-0000016031 00000 n 
-0000021394 00000 n 
-0000021542 00000 n 
-0000026906 00000 n 
-0000027054 00000 n 
-0000031072 00000 n 
-0000031220 00000 n 
-0000035746 00000 n 
-0000035894 00000 n 
-0000040673 00000 n 
-0000040821 00000 n 
-0000045760 00000 n 
-0000045908 00000 n 
-0000046814 00000 n 
-0000046962 00000 n 
+0000015908 00000 n 
+0000016056 00000 n 
+0000021421 00000 n 
+0000021569 00000 n 
+0000026934 00000 n 
+0000027082 00000 n 
+0000031187 00000 n 
+0000031335 00000 n 
+0000035861 00000 n 
+0000036009 00000 n 
+0000040754 00000 n 
+0000040902 00000 n 
+0000045784 00000 n 
+0000045932 00000 n 
+0000046954 00000 n 
+0000047102 00000 n 
 trailer
 << /Size 29 /Root 28 0 R >>
 startxref
-47012
+47152
 %%EOF

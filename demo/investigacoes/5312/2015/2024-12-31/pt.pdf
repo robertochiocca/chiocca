@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4143 >>
+<< /Length 4151 >>
 stream
 BT
 13 TL
@@ -660,19 +660,22 @@ T*
 (2010\): 13 documentos de fato relevante e 86 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/04/2024: Incorporação Societária) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 29/04/2024: Aprovação do grupamento e desdobramento das ações ordinárias) Tj
+(- 29/04/2024: “Incorporação Societária”) Tj
 T*
 /F1 9 Tf
-(- 04/04/2024: Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.) Tj
+(- 29/04/2024: “Aprovação do grupamento e desdobramento das ações ordinárias”) Tj
 T*
 /F1 9 Tf
-(- 25/02/2023: Acordo de transação/Parcelamento) Tj
+(- 04/04/2024: “Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.”) Tj
+T*
+/F1 9 Tf
+(- 25/02/2023: “Acordo de transação/Parcelamento”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (- 2012: Grant Thornton Auditores Independentes -> KPMG Auditores Independentes \(transição: duas) Tj
-T*
-/F1 9 Tf
-(  firmas no FCA de 2012\). A firma que saiu auditou 3 exercícios sociais consecutivos \(2009 a) Tj
 ET
 BT
 50 50 Td
@@ -762,6 +762,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  firmas no FCA de 2012\). A firma que saiu auditou 3 exercícios sociais consecutivos \(2009 a) Tj
 T*
 /F1 9 Tf
 (  2011\), pelas datas de início e fim no FCA.) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  de 2014, assim” \(p. 17\)) Tj
-T*
-/F1 9 Tf
-(- [montante das transações] “As transações comerciais de compra e venda de produtos, matérias-) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4918 >>
+<< /Length 4930 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [montante das transações] “As transações comerciais de compra e venda de produtos, matérias-) Tj
 T*
 /F1 9 Tf
 (  primas e contratação de serviços são realizadas em condições específicas acordadas entre as) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (Formulário de 2016, versão 5, entregue em 04/05/2017.) Tj
-T*
-/F1 9 Tf
-(É a única versão disponível nos dados abertos; as versões anteriores não estão lá.) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4614 >>
+<< /Length 4612 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(É a única versão disponível nos dados abertos; as versões anteriores não estão lá.) Tj
 T*
 /F1 9 Tf
 (- Parte relacionada \(nome omitido\) · Controlada · Contrato de mútuo com prazo indeterminado ·) Tj
@@ -1300,9 +1303,6 @@ T*
 T*
 /F1 9 Tf
 (No estudo 1, o motor v1 acertou 7 de 13 casos acertáveis, com 108,3 alarmes por acerto no) Tj
-T*
-/F1 9 Tf
-(período inteiro e taxa de alerta de 49,9% nas empresa-anos não financeiras avaliadas) Tj
 ET
 BT
 50 50 Td
@@ -1320,11 +1320,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 3183 >>
+<< /Length 3285 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(período inteiro e taxa de alerta de 49,9% nas empresa-anos não financeiras avaliadas) Tj
 T*
 /F1 9 Tf
 (\(docs/resumo.md\).) Tj
@@ -1485,18 +1488,18 @@ xref
 0000007794 00000 n 
 0000011463 00000 n 
 0000011611 00000 n 
-0000015807 00000 n 
-0000015955 00000 n 
-0000021240 00000 n 
-0000021388 00000 n 
-0000026359 00000 n 
-0000026507 00000 n 
-0000031174 00000 n 
-0000031322 00000 n 
-0000034558 00000 n 
-0000034706 00000 n 
+0000015815 00000 n 
+0000015963 00000 n 
+0000021248 00000 n 
+0000021396 00000 n 
+0000026379 00000 n 
+0000026527 00000 n 
+0000031192 00000 n 
+0000031340 00000 n 
+0000034678 00000 n 
+0000034826 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-34756
+34876
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4263 >>
+<< /Length 4330 >>
 stream
 BT
 13 TL
@@ -606,73 +606,76 @@ T*
 (fact documents and 347 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-03-15: Plano de NegÛcios 2013-2017) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2013-01-10: Reservas Provadas da Petrobras em 2012) Tj
+(- 2013-03-15: ìPlano de NegÛcios 2013-2017î) Tj
 T*
 /F1 9 Tf
-(- 2012-06-14: Plano de NegÛcios 2012-2016) Tj
+(- 2013-01-10: ìReservas Provadas da Petrobras em 2012î) Tj
 T*
 /F1 9 Tf
-(- 2012-05-28: Pagamento de Juros sobre Capital PrÛprio) Tj
+(- 2012-06-14: ìPlano de NegÛcios 2012-2016î) Tj
 T*
 /F1 9 Tf
-(- 2012-05-14: Pagamento de Dividendos) Tj
+(- 2012-05-28: ìPagamento de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2012-04-27: DistribuiÁ„o de Juros sobre Capital PrÛprio) Tj
+(- 2012-05-14: ìPagamento de Dividendosî) Tj
 T*
 /F1 9 Tf
-(- 2012-02-24: Pagamento de Juros sobre Capital PrÛprio) Tj
+(- 2012-04-27: ìDistribuiÁ„o de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2012-01-11: Reservas Provadas Petrobras em 2011) Tj
+(- 2012-02-24: ìPagamento de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2011-12-23: DistribuiÁ„o de Juros sobre Capital PrÛprio) Tj
+(- 2012-01-11: ìReservas Provadas Petrobras em 2011î) Tj
+T*
+/F1 9 Tf
+(- 2011-12-23: ìDistribuiÁ„o de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
 (- 2011-12-22: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2011-12-09: AquisiÁ„o da Companhia de RecuperaÁ„o Secund·ria) Tj
+(- 2011-12-09: ìAquisiÁ„o da Companhia de RecuperaÁ„o Secund·riaî) Tj
 T*
 /F1 9 Tf
-(- 2011-11-25: Pagamento de Juros sobre Capital PrÛprio) Tj
+(- 2011-11-25: ìPagamento de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2011-11-11: IncorporaÁ„o das Companhias Termorio S.A, Usina TermelÈtrica de Juiz de Fora S.A.) Tj
+(- 2011-11-11: ìIncorporaÁ„o das Companhias Termorio S.A, Usina TermelÈtrica de Juiz de Fora S.A.) Tj
 T*
 /F1 9 Tf
-(  e Fafen Energia S.A.) Tj
+(  e Fafen Energia S.A.î) Tj
 T*
 /F1 9 Tf
-(- 2011-10-28: DistribuiÁ„o de Juros sobre Capital PrÛprio) Tj
+(- 2011-10-28: ìDistribuiÁ„o de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2011-10-03: Ren˙ncia de Conselheiro) Tj
+(- 2011-10-03: ìRen˙ncia de Conselheiroî) Tj
 T*
 /F1 9 Tf
-(- 2011-08-24: Pagamento de Juros sobre Capital PrÛprio) Tj
+(- 2011-08-24: ìPagamento de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2011-07-22: Plano de NegÛcios 2011 - 2015) Tj
+(- 2011-07-22: ìPlano de NegÛcios 2011 - 2015î) Tj
 T*
 /F1 9 Tf
-(- 2011-07-22: DistribuiÁ„o de Juros Sobre Capital PrÛprio) Tj
+(- 2011-07-22: ìDistribuiÁ„o de Juros Sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
-(- 2011-06-22: Pagamento de Dividendos) Tj
+(- 2011-06-22: ìPagamento de Dividendosî) Tj
 T*
 /F1 9 Tf
-(- 2011-06-10: Ren˙ncia de Conselheiro) Tj
+(- 2011-06-10: ìRen˙ncia de Conselheiroî) Tj
 T*
 /F1 9 Tf
-(- 2011-05-25: Pagamento de Juros sobre Capital PrÛprio) Tj
+(- 2011-05-25: ìPagamento de Juros sobre Capital PrÛprioî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (Auditor in the 2012 FCA: PricewaterhouseCoopers Auditores Independentes.) Tj
-T*
-/F1 9 Tf
-(Auditor changes \(one line per change, canonical name by the firm's CVM code\):) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4966 >>
+<< /Length 5020 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Auditor changes \(one line per change, canonical name by the firm's CVM code\):) Tj
 T*
 /F1 9 Tf
 (- 2012: KPMG Auditores Independentes -> PricewaterhouseCoopers Auditores Independentes. The) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  Controladora\) \(Em milhıes de reais, exceto quando indicado em contr·rio\)î \(p. 46, original) Tj
-T*
-/F1 9 Tf
-(  excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -950,6 +950,9 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [subsidiaries] ìEm 31 de dezembro de 2011, as operaÁıes financeiras realizadas por estas) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (  Resultado Circulante N„o circulante Total Circulante N„o circulante Totalî \(p. 43, original) Tj
-T*
-/F1 9 Tf
-(  excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5194 >>
+<< /Length 5127 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] ì18.1.2. Por conta Controladora 2011 Ativo Passivoî \(p. 44, original excerpt in) Tj
@@ -1305,9 +1308,6 @@ T*
 T*
 /F1 9 Tf
 (  registrados como outros ativos circulantes.î \(p. 45, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìAs cessıes de direitos creditÛrios performados est„o classificadas como outros) Tj
 ET
 BT
 50 50 Td
@@ -1325,11 +1325,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 5020 >>
+<< /Length 5023 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìAs cessıes de direitos creditÛrios performados est„o classificadas como outros) Tj
 T*
 /F1 9 Tf
 (  ativos circulantes, enquanto n„o compensados. As cessıes de direitos creditÛrios n„o) Tj
@@ -1495,9 +1498,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] ìPassivo N„o Circulante - 56.901 - 47.758î \(p. 47, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìFinanciamentos - 56.786 - 47.634î \(p. 47, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -1515,11 +1515,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 5136 >>
+<< /Length 5141 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìFinanciamentos - 56.786 - 47.634î \(p. 47, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] ìOutros passivos n„o circulantes - 115 - 124î \(p. 47, original excerpt in) Tj
@@ -1682,9 +1685,6 @@ T*
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) ∑ Controlada ∑ EmprÈstimo ∑ 1277761439.00 ∑ R$ 0,00) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) ∑ Controlada ∑ EmprÈstimo ∑ 1085581264.72 ∑ R$ 0,00) Tj
 ET
 BT
 50 50 Td
@@ -1702,11 +1702,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
 endobj
 24 0 obj
-<< /Length 5499 >>
+<< /Length 5509 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) ∑ Controlada ∑ EmprÈstimo ∑ 1085581264.72 ∑ R$ 0,00) Tj
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) ∑ Controlada ∑ EmprÈstimo ∑ 45536670000.00 ∑ R$ 0,00) Tj
@@ -1872,9 +1875,6 @@ T*
 T*
 /F1 9 Tf
 (  fim de ser utilizada na perfuraÁ„o de poÁos de petrÛleo e/ou g·s, na plataforma continental) Tj
-T*
-/F1 9 Tf
-(  brasileira ou em ·guas internacionais ∑ 906898754.58 ∑ R$ 564.225.794,36) Tj
 ET
 BT
 50 50 Td
@@ -1892,11 +1892,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 24 0 R >>
 endobj
 26 0 obj
-<< /Length 5465 >>
+<< /Length 5464 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  brasileira ou em ·guas internacionais ∑ 906898754.58 ∑ R$ 564.225.794,36) Tj
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) ∑ Controlada ∑ Afretamento, pela Petrobras, da UNIDADE P XVIII a) Tj
@@ -2062,9 +2065,6 @@ T*
 T*
 /F1 9 Tf
 (  condiÁıes que regular„o o fornecimento de Ûleo diesel da REFAP para a Petrobras, com entrega) Tj
-T*
-/F1 9 Tf
-(  na regi„o geogr·fica de influÍncia da UN-REPAR. ∑ 1200000000.00 ∑ R$ 0,00) Tj
 ET
 BT
 50 50 Td
@@ -2082,11 +2082,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 26 0 R >>
 endobj
 28 0 obj
-<< /Length 5251 >>
+<< /Length 5232 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  na regi„o geogr·fica de influÍncia da UN-REPAR. ∑ 1200000000.00 ∑ R$ 0,00) Tj
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) ∑ Subsidi·ria integral e Controlada ∑ text omitted \(natural-) Tj
@@ -2252,9 +2255,6 @@ T*
 T*
 /F1 9 Tf
 (  person name\) ∑ 9929581000.00 ∑ R$ 9.200.000.000,00) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) ∑ Subsidi·ria integral e Controlada ∑ text omitted \(natural-) Tj
 ET
 BT
 50 50 Td
@@ -2272,11 +2272,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 28 0 R >>
 endobj
 30 0 obj
-<< /Length 5051 >>
+<< /Length 5047 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) ∑ Subsidi·ria integral e Controlada ∑ text omitted \(natural-) Tj
 T*
 /F1 9 Tf
 (  person name\) ∑ 25480800000.00 ∑ R$ 21.900.000.000,00) Tj
@@ -2442,9 +2445,6 @@ T*
 T*
 /F1 9 Tf
 (  QAV ∑ 7220000000.00 ∑ R$ 962.576.151,91) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) ∑ Subsidi·ria integral ∑ Compra e venda de querosene de aviaÁ„o -) Tj
 ET
 BT
 50 50 Td
@@ -2462,11 +2462,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 30 0 R >>
 endobj
 32 0 obj
-<< /Length 4537 >>
+<< /Length 4546 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) ∑ Subsidi·ria integral ∑ Compra e venda de querosene de aviaÁ„o -) Tj
 T*
 /F1 9 Tf
 (  QAV ∑ 10200000000.00 ∑ R$ 0,00) Tj
@@ -2627,9 +2630,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 39 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -2647,11 +2647,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 32 0 R >>
 endobj
 34 0 obj
-<< /Length 4623 >>
+<< /Length 4625 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 39 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -2814,9 +2817,6 @@ T*
 T*
 /F1 9 Tf
 (comparative \(difference of 850.4\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPA 1.02.04 IntangÌvel: 82,284.0 in the version used, 81,433.6 in the comparative) Tj
 ET
 BT
 50 50 Td
@@ -2834,11 +2834,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 34 0 R >>
 endobj
 36 0 obj
-<< /Length 4131 >>
+<< /Length 4236 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPA 1.02.04 IntangÌvel: 82,284.0 in the version used, 81,433.6 in the comparative) Tj
 T*
 /F1 9 Tf
 (\(difference of Å850.4\)) Tj
@@ -3020,34 +3023,34 @@ xref
 0000007969 00000 n 
 0000011697 00000 n 
 0000011845 00000 n 
-0000016161 00000 n 
-0000016309 00000 n 
-0000021328 00000 n 
-0000021476 00000 n 
-0000026572 00000 n 
-0000026720 00000 n 
-0000031967 00000 n 
-0000032115 00000 n 
-0000037188 00000 n 
-0000037336 00000 n 
-0000042525 00000 n 
-0000042673 00000 n 
-0000048225 00000 n 
-0000048373 00000 n 
-0000053891 00000 n 
-0000054039 00000 n 
-0000059343 00000 n 
-0000059491 00000 n 
-0000064595 00000 n 
-0000064743 00000 n 
-0000069333 00000 n 
-0000069481 00000 n 
-0000074157 00000 n 
-0000074305 00000 n 
-0000078489 00000 n 
-0000078637 00000 n 
+0000016228 00000 n 
+0000016376 00000 n 
+0000021449 00000 n 
+0000021597 00000 n 
+0000026693 00000 n 
+0000026841 00000 n 
+0000032021 00000 n 
+0000032169 00000 n 
+0000037245 00000 n 
+0000037393 00000 n 
+0000042587 00000 n 
+0000042735 00000 n 
+0000048297 00000 n 
+0000048445 00000 n 
+0000053962 00000 n 
+0000054110 00000 n 
+0000059395 00000 n 
+0000059543 00000 n 
+0000064643 00000 n 
+0000064791 00000 n 
+0000069390 00000 n 
+0000069538 00000 n 
+0000074216 00000 n 
+0000074364 00000 n 
+0000078653 00000 n 
+0000078801 00000 n 
 trailer
 << /Size 39 /Root 38 0 R >>
 startxref
-78687
+78851
 %%EOF

@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4588 >>
+<< /Length 4596 >>
 stream
 BT
 13 TL
@@ -237,16 +237,19 @@ T*
 (2010\): 3 documentos de fato relevante e 16 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\), com o) Tj
 T*
 /F1 9 Tf
-(- 02/01/2012: Atualização de Informações) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 26/04/2011: Conclusão do Programa de Reestruturação) Tj
+(- 02/01/2012: “Atualização de Informações”) Tj
 T*
 /F1 9 Tf
-(- 25/05/2010: Homologação da Recuperação Extrajudicial) Tj
+(- 26/04/2011: “Conclusão do Programa de Reestruturação”) Tj
+T*
+/F1 9 Tf
+(- 25/05/2010: “Homologação da Recuperação Extrajudicial”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (  decorrem de transações entre a sociedade e suas controladas e seus controladores.” \(p. 7\)) Tj
-T*
-/F1 9 Tf
-(- [controladas] “milhões, sujeitos a juros, inicialmente de 9,5/8% a.a., e atualmente de 10%) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4716 >>
+<< /Length 4713 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [controladas] “milhões, sujeitos a juros, inicialmente de 9,5/8% a.a., e atualmente de 10%) Tj
 T*
 /F1 9 Tf
 (  a.a., pagáveis semestralmente, e que contêm cláusulas restritivas convencionais relativas a) Tj
@@ -547,9 +550,6 @@ T*
 T*
 /F1 9 Tf
 (- Não ter alerta não é atestado. Em Dechow, Sloan e Sweeney \(1995\), o modelo de accruals com) Tj
-T*
-/F1 9 Tf
-(  mais poder rejeitou 'sem manipulação' em só 28,1% de 32 empresas punidas pela SEC \(Tabela 7,) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2098 >>
+<< /Length 2211 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  mais poder rejeitou 'sem manipulação' em só 28,1% de 32 empresas punidas pela SEC \(Tabela 7,) Tj
 T*
 /F1 9 Tf
 (  p. 32\).) Tj
@@ -679,14 +682,14 @@ xref
 0000000430 00000 n 
 0000004135 00000 n 
 0000004281 00000 n 
-0000008921 00000 n 
-0000009067 00000 n 
-0000013836 00000 n 
-0000013984 00000 n 
-0000016135 00000 n 
-0000016283 00000 n 
+0000008929 00000 n 
+0000009075 00000 n 
+0000013841 00000 n 
+0000013989 00000 n 
+0000016253 00000 n 
+0000016401 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16333
+16451
 %%EOF

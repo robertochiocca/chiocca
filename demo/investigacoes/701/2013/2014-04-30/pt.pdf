@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4495 >>
+<< /Length 4537 >>
 stream
 BT
 13 TL
@@ -231,10 +231,13 @@ T*
 (2010\): 3 documentos de fato relevante e 9 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 30/04/2014: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 30/04/2014: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações; termos e condições] “A controladora é devedora da controlada de um) Tj
-T*
-/F1 9 Tf
-(  mútuo. O prazo de pagamento do mutuo é por” \(p. 8\)) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4094 >>
+<< /Length 4124 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  mútuo. O prazo de pagamento do mutuo é por” \(p. 8\)) Tj
 T*
 /F1 9 Tf
 (- [termos e condições] “tempo indeterminado e incidiu encargos de 0,89% a.m. e juros de 0,12%) Tj
@@ -544,9 +547,6 @@ T*
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
-T*
-/F1 9 Tf
-(\(demo/manifesto.json\).) Tj
 ET
 BT
 50 50 Td
@@ -564,11 +564,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 538 >>
+<< /Length 580 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -613,14 +616,14 @@ xref
 0000000430 00000 n 
 0000004025 00000 n 
 0000004171 00000 n 
-0000008718 00000 n 
-0000008864 00000 n 
-0000013011 00000 n 
-0000013159 00000 n 
-0000013749 00000 n 
-0000013897 00000 n 
+0000008760 00000 n 
+0000008906 00000 n 
+0000013083 00000 n 
+0000013231 00000 n 
+0000013863 00000 n 
+0000014011 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-13947
+14061
 %%EOF

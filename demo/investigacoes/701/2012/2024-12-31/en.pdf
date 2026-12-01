@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4709 >>
+<< /Length 4746 >>
 stream
 BT
 13 TL
@@ -255,31 +255,34 @@ T*
 (fact documents and 98 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-14: Alteração de Marca Corporativa) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-09-30: Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
+(- 2024-11-14: “Alteração de Marca Corporativa”) Tj
 T*
 /F1 9 Tf
-(  Acordo de Acionistas) Tj
+(- 2024-09-30: “Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
 T*
 /F1 9 Tf
-(- 2023-10-30: Divulgação de Operação) Tj
+(  Acordo de Acionistas”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Reapresentação - Correção de data para "18 de agosto de 2023" no documento) Tj
+(- 2023-10-30: “Divulgação de Operação”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Distrato do Acordo de Acionistas da Escola Mais) Tj
+(- 2023-08-23: “Reapresentação - Correção de data para "18 de agosto de 2023" no documento”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-05: Celebração, Alteração ou Rescisão de Acordo de Acionistas) Tj
+(- 2023-08-23: “Distrato do Acordo de Acionistas da Escola Mais”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-14: Aprovação de Aumento de Capital dentro do limite autorizado) Tj
+(- 2023-05-05: “Celebração, Alteração ou Rescisão de Acordo de Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-04-14: “Aprovação de Aumento de Capital dentro do limite autorizado”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (- 2016: BKS Auditores -> Grant Thornton Auditores Independentes Ltda. The outgoing firm audited 1) Tj
-T*
-/F1 9 Tf
-(  consecutive fiscal years \(2015 to 2015\), by the start and end dates in the FCA.) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4617 >>
+<< /Length 4658 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  consecutive fiscal years \(2015 to 2015\), by the start and end dates in the FCA.) Tj
 T*
 /F1 9 Tf
 (- 2019: Grant Thornton Auditores Independentes Ltda -> KPMG Auditores Independentes. The outgoing) Tj
@@ -549,9 +552,6 @@ T*
 T*
 /F1 9 Tf
 (- In real documents, about 22% of the excerpts come out omitted by the name detector, including) Tj
-T*
-/F1 9 Tf
-(  names of companies outside the registry.) Tj
 ET
 BT
 50 50 Td
@@ -569,11 +569,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4104 >>
+<< /Length 4164 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  names of companies outside the registry.) Tj
 T*
 /F1 9 Tf
 (- In tables, a header line \(years, column titles\) may still come out as an excerpt: in the) Tj
@@ -762,14 +765,14 @@ xref
 0000000430 00000 n 
 0000004009 00000 n 
 0000004155 00000 n 
-0000008916 00000 n 
-0000009062 00000 n 
-0000013732 00000 n 
-0000013880 00000 n 
-0000018037 00000 n 
-0000018185 00000 n 
+0000008953 00000 n 
+0000009099 00000 n 
+0000013810 00000 n 
+0000013958 00000 n 
+0000018175 00000 n 
+0000018323 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-18235
+18373
 %%EOF

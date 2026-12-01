@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4750 >>
+<< /Length 4824 >>
 stream
 BT
 13 TL
@@ -591,10 +591,13 @@ T*
 (documents and 4 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-09-16: ARREMATAÇÃO DO ÚNICO IMÓVEL - SEDE DA CIA) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2024-09-16: “ARREMATAÇÃO DO ÚNICO IMÓVEL - SEDE DA CIA”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (Note: NOTA 5 - TRANSAÇÕES COM PARTES RELACIONADAS \(pages 4 to 4\)) Tj
-T*
-/F1 9 Tf
-(Fields of item 18 of CPC 05 \(R1\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4693 >>
+<< /Length 4733 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Fields of item 18 of CPC 05 \(R1\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Operação de mútuo - saldo credor Fornasa 421.806 373.386” \(p. 4, original excerpt) Tj
@@ -919,8 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  the three families are not added up.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -938,11 +939,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1131 >>
+<< /Length 1143 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limitations) Tj
@@ -1019,14 +1022,14 @@ xref
 0000007528 00000 n 
 0000010962 00000 n 
 0000011110 00000 n 
-0000015913 00000 n 
-0000016061 00000 n 
-0000020807 00000 n 
-0000020955 00000 n 
-0000022139 00000 n 
-0000022287 00000 n 
+0000015987 00000 n 
+0000016135 00000 n 
+0000020921 00000 n 
+0000021069 00000 n 
+0000022265 00000 n 
+0000022413 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22337
+22463
 %%EOF

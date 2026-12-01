@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4764 >>
+<< /Length 4824 >>
 stream
 BT
 13 TL
@@ -603,16 +603,19 @@ T*
 (2010\): 8 documentos de fato relevante e 71 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 25/04/2016: Cancelamento de Registro de Companhia Aberta) Tj
+(assunto entre aspas, como entregue ‡ CVM \(citaÁ„o do documento, n„o texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 21/12/2015: Cancelamento de Registro de Companhia Aberta) Tj
+(- 25/04/2016: ìCancelamento de Registro de Companhia Abertaî) Tj
 T*
 /F1 9 Tf
-(- 26/11/2015: Cancelamento de Registro de Companhia Aberta \(vers„o 2\)) Tj
+(- 21/12/2015: ìCancelamento de Registro de Companhia Abertaî) Tj
+T*
+/F1 9 Tf
+(- 26/11/2015: ìCancelamento de Registro de Companhia Abertaî \(vers„o 2\)) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento est„o no) Tj
@@ -735,9 +738,6 @@ T*
 (pessoa fÌsica \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Notas explicativas ∑ Partes relacionadas) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5205 >>
+<< /Length 5153 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Notas explicativas ∑ Partes relacionadas) Tj
 T*
 /F1 9 Tf
 (Nota: 12. Partes relacionadas \(p·ginas 18 a 20\)) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  explicativas n∫ 20 e 21, a Companhia mantÍm saldos cont·beis relativos ‡s suas obrigaÁıes) Tj
-T*
-/F1 9 Tf
-(  fiscais e sociais de impostos. Os valores apresentados pelos Ûrg„os fiscais, relativos aos) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5583 >>
+<< /Length 5624 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  fiscais e sociais de impostos. Os valores apresentados pelos Ûrg„os fiscais, relativos aos) Tj
 T*
 /F1 9 Tf
 (  impostos a recolher apresentam valores divergentes em relaÁ„o aos saldos cont·beis da) Tj
@@ -1112,9 +1115,6 @@ T*
 T*
 /F1 9 Tf
 (- Parte relacionada \(nome omitido\) ∑ Controlada ∑ Contrato de m˙tuo com prazo indeterminado. ∑) Tj
-T*
-/F1 9 Tf
-(  Å2291860.99 ∑ Em 31/12/2012 - R$ \(2.291.860,99\)) Tj
 ET
 BT
 50 50 Td
@@ -1132,11 +1132,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 3887 >>
+<< /Length 3956 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Å2291860.99 ∑ Em 31/12/2012 - R$ \(2.291.860,99\)) Tj
 T*
 /F1 9 Tf
 (- Parte relacionada \(nome omitido\) ∑ Controlada ∑ Contrato de M˙tuo com prazo indeterminado. ∑) Tj
@@ -1325,16 +1328,16 @@ xref
 0000007530 00000 n 
 0000011176 00000 n 
 0000011324 00000 n 
-0000016141 00000 n 
-0000016289 00000 n 
-0000021547 00000 n 
-0000021695 00000 n 
-0000027331 00000 n 
-0000027479 00000 n 
-0000031419 00000 n 
-0000031567 00000 n 
+0000016201 00000 n 
+0000016349 00000 n 
+0000021555 00000 n 
+0000021703 00000 n 
+0000027380 00000 n 
+0000027528 00000 n 
+0000031537 00000 n 
+0000031685 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-31617
+31735
 %%EOF

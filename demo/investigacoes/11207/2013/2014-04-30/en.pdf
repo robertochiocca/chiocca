@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4799 >>
+<< /Length 4911 >>
 stream
 BT
 13 TL
@@ -600,31 +600,34 @@ T*
 (documents and 10 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-04-15: Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral) Tj
+(- 2014-04-15: “Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
 T*
 /F1 9 Tf
-(- 2013-09-11: Criação de Subsidiária Integral - processo de registro na JUCERJA) Tj
+(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral”) Tj
 T*
 /F1 9 Tf
-(- 2013-08-14: Homologação em 13/08/2013 do Plano de Recuperação Judicial) Tj
+(- 2013-09-11: “Criação de Subsidiária Integral - processo de registro na JUCERJA”) Tj
 T*
 /F1 9 Tf
-(- 2013-07-24: COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL) Tj
+(- 2013-08-14: “Homologação em 13/08/2013 do Plano de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
-(- 2012-08-03: PEDIDO DE RECUPERAÇÃO JUDICIAL) Tj
+(- 2013-07-24: “COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL”) Tj
 T*
 /F1 9 Tf
-(- 2012-07-24: Errata do FATO RELEVANTE divulgado em 21/06/2012) Tj
+(- 2012-08-03: “PEDIDO DE RECUPERAÇÃO JUDICIAL”) Tj
 T*
 /F1 9 Tf
-(- 2012-06-21: Subscrição de Ações) Tj
+(- 2012-07-24: “Errata do FATO RELEVANTE divulgado em 21/06/2012”) Tj
+T*
+/F1 9 Tf
+(- 2012-06-21: “Subscrição de Ações”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
-T*
-/F1 9 Tf
-(absence.) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4455 >>
+<< /Length 4451 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(absence.) Tj
 T*
 /F1 9 Tf
 (How the reader was tested: 22 held-out cases, a single measurement with the frozen reader) Tj
@@ -918,9 +921,6 @@ T*
 (  the three families are not added up.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Limitations) Tj
 ET
 BT
 50 50 Td
@@ -938,11 +938,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1133 >>
+<< /Length 1163 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Limitations) Tj
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
@@ -1016,14 +1019,14 @@ xref
 0000007556 00000 n 
 0000011005 00000 n 
 0000011153 00000 n 
-0000016005 00000 n 
-0000016153 00000 n 
-0000020661 00000 n 
-0000020809 00000 n 
-0000021995 00000 n 
-0000022143 00000 n 
+0000016117 00000 n 
+0000016265 00000 n 
+0000020769 00000 n 
+0000020917 00000 n 
+0000022133 00000 n 
+0000022281 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22193
+22331
 %%EOF

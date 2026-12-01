@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4819 >>
+<< /Length 4839 >>
 stream
 BT
 13 TL
@@ -582,19 +582,22 @@ T*
 (documents and 15 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2011-10-13: Aquisição da totalidade do capital social de empresa metalúrgica) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2011-07-08: Crédito de Ações aos Acionistas em Decorrência da Reestruturação) Tj
+(- 2011-10-13: “Aquisição da totalidade do capital social de empresa metalúrgica”) Tj
 T*
 /F1 9 Tf
-(- 2011-05-10: Reestruturação Societária) Tj
+(- 2011-07-08: “Crédito de Ações aos Acionistas em Decorrência da Reestruturação”) Tj
 T*
 /F1 9 Tf
-(- 2010-06-30: Crédito de Juros sobre o Capital Próprio) Tj
+(- 2011-05-10: “Reestruturação Societária”) Tj
+T*
+/F1 9 Tf
+(- 2010-06-30: “Crédito de Juros sobre o Capital Próprio”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  administração, que contempla a” \(p. 53, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [key management personnel] “Direção e o Conselho de Administração da Companhia, totalizou R$) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5321 >>
+<< /Length 5325 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [key management personnel] “Direção e o Conselho de Administração da Companhia, totalizou R$) Tj
 T*
 /F1 9 Tf
 (  26.894 \(R$ 33.026 em 31 de” \(p. 53, original excerpt in Portuguese\)) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  a controladora” \(p. 53, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [terms and conditions] “Todos os contratos de mútuo entre as partes relacionadas possuem) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4761 >>
+<< /Length 4813 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [terms and conditions] “Todos os contratos de mútuo entre as partes relacionadas possuem) Tj
 T*
 /F1 9 Tf
 (  vencimento no longo prazo.” \(p. 53, original excerpt in Portuguese\)) Tj
@@ -1109,9 +1112,6 @@ T*
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
-T*
-/F1 9 Tf
-(  the three families are not added up.) Tj
 ET
 BT
 50 50 Td
@@ -1129,11 +1129,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1148 >>
+<< /Length 1204 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  the three families are not added up.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1212,16 +1215,16 @@ xref
 0000007502 00000 n 
 0000010936 00000 n 
 0000011084 00000 n 
-0000015956 00000 n 
-0000016104 00000 n 
-0000021478 00000 n 
-0000021626 00000 n 
-0000026440 00000 n 
-0000026588 00000 n 
-0000027789 00000 n 
-0000027937 00000 n 
+0000015976 00000 n 
+0000016124 00000 n 
+0000021502 00000 n 
+0000021650 00000 n 
+0000026516 00000 n 
+0000026664 00000 n 
+0000027921 00000 n 
+0000028069 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27987
+28119
 %%EOF

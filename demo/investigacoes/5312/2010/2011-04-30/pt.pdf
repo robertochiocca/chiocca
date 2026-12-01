@@ -386,7 +386,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3734 >>
+<< /Length 3737 >>
 stream
 BT
 13 TL
@@ -542,16 +542,16 @@ T*
 (2010\): 2 documentos de fato relevante e 10 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2009 a 30/04/2011\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2009 a 30/04/2011\), com o) Tj
 T*
 /F1 9 Tf
-(- 14/02/2011: Processo de Adjudicação no Estado do RGS de imóvel) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 25/08/2010: Adesão ao Programa de parcelamento de Débitos de ICMS do RGS) Tj
+(- 14/02/2011: “Processo de Adjudicação no Estado do RGS de imóvel”) Tj
 T*
 /F1 9 Tf
-(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
+(- 25/08/2010: “Adesão ao Programa de parcelamento de Débitos de ICMS do RGS”) Tj
 ET
 BT
 50 50 Td
@@ -569,11 +569,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4979 >>
+<< /Length 5015 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
 T*
 /F1 9 Tf
 (JSON e na tela.) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações; saldos] “Saldo ativo por Receitas Consolidado mútuo e conta) Tj
-T*
-/F1 9 Tf
-(  financeiras corrente Hercules S.A - Fábrica de” \(p. 16\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5031 >>
+<< /Length 5001 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  financeiras corrente Hercules S.A - Fábrica de” \(p. 16\)) Tj
 T*
 /F1 9 Tf
 (- [saldos] “Saldo em 31/12/10 275.436 30.293” \(p. 16\)) Tj
@@ -920,9 +923,6 @@ T*
 T*
 /F2 11 Tf
 (Como o motor foi testado) Tj
-T*
-/F1 9 Tf
-(No estudo 1, o motor v1 acertou 7 de 13 casos acertáveis, com 108,3 alarmes por acerto no) Tj
 ET
 BT
 50 50 Td
@@ -940,11 +940,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2218 >>
+<< /Length 2325 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(No estudo 1, o motor v1 acertou 7 de 13 casos acertáveis, com 108,3 alarmes por acerto no) Tj
 T*
 /F1 9 Tf
 (período inteiro e taxa de alerta de 49,9% nas empresa-anos não financeiras avaliadas) Tj
@@ -1062,16 +1065,16 @@ xref
 0000003900 00000 n 
 0000007356 00000 n 
 0000007502 00000 n 
-0000011289 00000 n 
-0000011437 00000 n 
-0000016469 00000 n 
-0000016617 00000 n 
-0000021701 00000 n 
-0000021849 00000 n 
-0000024120 00000 n 
-0000024268 00000 n 
+0000011292 00000 n 
+0000011440 00000 n 
+0000016508 00000 n 
+0000016656 00000 n 
+0000021710 00000 n 
+0000021858 00000 n 
+0000024236 00000 n 
+0000024384 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-24318
+24434
 %%EOF

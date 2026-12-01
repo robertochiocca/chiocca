@@ -13,7 +13,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
 endobj
 5 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
 endobj
 6 0 obj
 << /Length 3400 >>
@@ -189,7 +189,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 1 of 3) Tj
+(Page 1 of 4) Tj
 ET
 endstream
 endobj
@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4529 >>
+<< /Length 4552 >>
 stream
 BT
 13 TL
@@ -222,10 +222,13 @@ T*
 (documents and 6 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2010-07-08: Celebração ou Extinção de Contrato) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2010-07-08: “Celebração ou Extinção de Contrato”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [amount of the transactions; terms and conditions] “A controladora é credora da controlada de) Tj
-T*
-/F1 9 Tf
-(  um mútuo. O prazo de pagamento do mutuo é” \(p. 9, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -375,7 +375,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 2 of 3) Tj
+(Page 2 of 4) Tj
 ET
 endstream
 endobj
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4040 >>
+<< /Length 4080 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  um mútuo. O prazo de pagamento do mutuo é” \(p. 9, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [terms and conditions] “por tempo indeterminado e incide encargos de 100% do CDI mensal e) Tj
@@ -543,6 +546,28 @@ T*
 T*
 /F1 9 Tf
 (version downloaded for the project, not on the reference date.) Tj
+ET
+BT
+50 50 Td
+/F1 7.5 Tf
+(Statistical signal based on public financial statements. Not an accusation, not investment advice.) Tj
+ET
+BT
+50 40 Td
+/F1 7.5 Tf
+(Page 3 of 4) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 257 >>
+stream
+BT
+13 TL
+50 800 Td
 T*
 /F1 9 Tf
 (Name in today's registry: BIOMA EDUCAÇÃO S.A.) Tj
@@ -555,33 +580,35 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 3 of 3) Tj
+(Page 4 of 4) Tj
 ET
 endstream
 endobj
-11 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
+13 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
-12 0 obj
+14 0 obj
 << /Type /Catalog /Pages 5 0 R >>
 endobj
 xref
-0 13
+0 15
 0000000000 65535 f 
 0000000015 00000 n 
 0000000109 00000 n 
 0000000195 00000 n 
 0000000286 00000 n 
 0000000353 00000 n 
-0000000423 00000 n 
-0000003875 00000 n 
-0000004021 00000 n 
-0000008602 00000 n 
-0000008748 00000 n 
-0000012841 00000 n 
-0000012989 00000 n 
+0000000430 00000 n 
+0000003882 00000 n 
+0000004028 00000 n 
+0000008632 00000 n 
+0000008778 00000 n 
+0000012911 00000 n 
+0000013059 00000 n 
+0000013368 00000 n 
+0000013516 00000 n 
 trailer
-<< /Size 13 /Root 12 0 R >>
+<< /Size 15 /Root 14 0 R >>
 startxref
-13039
+13566
 %%EOF

@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4325 >>
+<< /Length 4404 >>
 stream
 BT
 13 TL
@@ -246,22 +246,25 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
 T*
 /F1 9 Tf
-(- 2014-04-30: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-04-30: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Explanatory notes · Related parties) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4345 >>
+<< /Length 4386 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Explanatory notes · Related parties) Tj
 T*
 /F1 9 Tf
 (Note: NOTA 9. PARTES RELACIONADAS \(pages 8 to 8\)) Tj
@@ -546,8 +549,6 @@ T*
 T*
 /F1 9 Tf
 (  and do not trigger alerts) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -565,11 +566,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2753 >>
+<< /Length 2765 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Evidence in the JSON: 36 DFP lines, each with document, version, filing date, account and) Tj
@@ -702,14 +705,14 @@ xref
 0000000430 00000 n 
 0000004103 00000 n 
 0000004249 00000 n 
-0000008626 00000 n 
-0000008772 00000 n 
-0000013170 00000 n 
-0000013318 00000 n 
-0000016124 00000 n 
-0000016272 00000 n 
+0000008705 00000 n 
+0000008851 00000 n 
+0000013290 00000 n 
+0000013438 00000 n 
+0000016256 00000 n 
+0000016404 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16322
+16454
 %%EOF

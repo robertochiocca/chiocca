@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4874 >>
+<< /Length 5010 >>
 stream
 BT
 13 TL
@@ -678,43 +678,46 @@ T*
 (fact documents and 161 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-06-12: Cancelamento de Registro de Companhia Aberta) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2023-05-20: SentenÁa que declarou o encerramento da RecuperaÁ„o Judicial da Companhia) Tj
+(- 2023-06-12: ìCancelamento de Registro de Companhia Abertaî) Tj
 T*
 /F1 9 Tf
-(- 2023-05-04: Resultado do Leil„o da OPA) Tj
+(- 2023-05-20: ìSentenÁa que declarou o encerramento da RecuperaÁ„o Judicial da Companhiaî) Tj
 T*
 /F1 9 Tf
-(- 2023-05-02: Esclarecimentos aos Acionistas sobre a OPA) Tj
+(- 2023-05-04: ìResultado do Leil„o da OPAî) Tj
 T*
 /F1 9 Tf
-(- 2023-04-03: DisponibilizaÁ„o do Edital da OPA) Tj
+(- 2023-05-02: ìEsclarecimentos aos Acionistas sobre a OPAî) Tj
 T*
 /F1 9 Tf
-(- 2023-03-30: RevogaÁ„o da suspens„o da OPA) Tj
+(- 2023-04-03: ìDisponibilizaÁ„o do Edital da OPAî) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: AlteraÁ„o do Valor da AÁ„o de acordo com o novo Laudo) Tj
+(- 2023-03-30: ìRevogaÁ„o da suspens„o da OPAî) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: Novo Laudo) Tj
+(- 2023-03-17: ìAlteraÁ„o do Valor da AÁ„o de acordo com o novo Laudoî) Tj
 T*
 /F1 9 Tf
-(- 2023-03-03: Esclarecimentos aos Acionistas e ao Mercado) Tj
+(- 2023-03-17: ìNovo Laudoî) Tj
 T*
 /F1 9 Tf
-(- 2023-02-06: Esclarecimentos OPA) Tj
+(- 2023-03-03: ìEsclarecimentos aos Acionistas e ao Mercadoî) Tj
 T*
 /F1 9 Tf
-(- 2023-02-02: Esclarecimentos aos Acionistas) Tj
+(- 2023-02-06: ìEsclarecimentos OPAî) Tj
 T*
 /F1 9 Tf
-(- 2023-01-16: Suspens„o da OPA) Tj
+(- 2023-02-02: ìEsclarecimentos aos Acionistasî) Tj
+T*
+/F1 9 Tf
+(- 2023-01-16: ìSuspens„o da OPAî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -739,8 +742,6 @@ T*
 T*
 /F1 9 Tf
 (category and subject appear on a single line, with a link to each one.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -758,11 +759,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5215 >>
+<< /Length 5114 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Data quality) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  demonstrados conforme abaixo:î \(p. 7, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] ìAtivo - realiz·vel a longo prazo Partes relacionadas - contrato de m˙tuoî \(p. 7,) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4262 >>
+<< /Length 4363 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] ìAtivo - realiz·vel a longo prazo Partes relacionadas - contrato de m˙tuoî \(p. 7,) Tj
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
@@ -1107,8 +1110,6 @@ T*
 T*
 /F1 9 Tf
 (location.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -1126,11 +1127,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4587 >>
+<< /Length 4529 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Engine) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.02 Caixa LÌquido Atividades de Investimento: 0.0 in the version) Tj
-T*
-/F1 9 Tf
-(used, 23.0 in the comparative \(difference of 23.0\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4708 >>
+<< /Length 4755 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(used, 23.0 in the comparative \(difference of 23.0\)) Tj
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.01.02 VariaÁıes nos Ativos e Passivos: Å0.0 in the version used,) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPA 1.01.03 Contas a Receber: 0.0 in the version used, 2.1 in the comparative \(difference of) Tj
-T*
-/F1 9 Tf
-(2.1\)) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 1762 >>
+<< /Length 1785 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(2.1\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPA 1.01.03.01 Clientes: 0.0 in the version used, 1.7 in the comparative \(difference of 1.7\)) Tj
@@ -1600,20 +1603,20 @@ xref
 0000007857 00000 n 
 0000011812 00000 n 
 0000011960 00000 n 
-0000016887 00000 n 
-0000017035 00000 n 
-0000022303 00000 n 
-0000022451 00000 n 
-0000026766 00000 n 
-0000026914 00000 n 
-0000031554 00000 n 
-0000031702 00000 n 
-0000036463 00000 n 
-0000036611 00000 n 
-0000038426 00000 n 
+0000017023 00000 n 
+0000017171 00000 n 
+0000022338 00000 n 
+0000022486 00000 n 
+0000026902 00000 n 
+0000027050 00000 n 
+0000031632 00000 n 
+0000031780 00000 n 
+0000036588 00000 n 
+0000036736 00000 n 
 0000038574 00000 n 
+0000038722 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-38624
+38772
 %%EOF

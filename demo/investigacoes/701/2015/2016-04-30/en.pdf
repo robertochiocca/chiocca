@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4466 >>
+<< /Length 4507 >>
 stream
 BT
 13 TL
@@ -243,25 +243,28 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-04-29: Plano de Outorga de Opção de Compra de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-05-01: Renúncia de membros do Conselho de Administração) Tj
+(- 2016-04-29: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 2015-05-01: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (that, the equivalent rule was in arts. 31 and 31-A of CVM Instruction No. 308/1999, revoked by) Tj
-T*
-/F1 9 Tf
-(the Resolution \(art. 40, I\). A change of auditor is a fact, not an alert.) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3946 >>
+<< /Length 3921 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(the Resolution \(art. 40, I\). A change of auditor is a fact, not an alert.) Tj
 T*
 /F1 9 Tf
 T*
@@ -544,9 +547,6 @@ T*
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
-T*
-/F1 9 Tf
-(leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
 ET
 BT
 50 50 Td
@@ -564,11 +564,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 531 >>
+<< /Length 649 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -613,14 +616,14 @@ xref
 0000000430 00000 n 
 0000004062 00000 n 
 0000004208 00000 n 
-0000008726 00000 n 
-0000008872 00000 n 
-0000012871 00000 n 
-0000013019 00000 n 
-0000013602 00000 n 
-0000013750 00000 n 
+0000008767 00000 n 
+0000008913 00000 n 
+0000012887 00000 n 
+0000013035 00000 n 
+0000013736 00000 n 
+0000013884 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-13800
+13934
 %%EOF

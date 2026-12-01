@@ -1,4 +1,0 @@
-:HL["/chiocca/previa/_next/static/chunks/3b7ztfs594z_p.css","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"metodo","h":96,"c":"$Q2"}]]
-0:{"b":"Jg4AZdsa8zxljI9pl_C11","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4673 >>
+<< /Length 4751 >>
 stream
 BT
 13 TL
@@ -579,13 +579,16 @@ T*
 (2010\): 4 documentos de fato relevante e 42 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 19/03/2015: Operação Ativo Imobiliário) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 25/08/2014: ADESÃO AO REFIS DA COPA - Lei 12.996/14) Tj
+(- 19/03/2015: “Operação Ativo Imobiliário”) Tj
+T*
+/F1 9 Tf
+(- 25/08/2014: “ADESÃO AO REFIS DA COPA - Lei 12.996/14”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -733,9 +736,6 @@ T*
 (desta DFP. Ausência de menção não prova ausência da operação.) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Relatório do auditor) Tj
 ET
 BT
 50 50 Td
@@ -753,11 +753,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4287 >>
+<< /Length 4257 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Relatório do auditor) Tj
 T*
 /F1 9 Tf
 (Tipo de opinião: sem ressalva) Tj
@@ -915,9 +918,6 @@ T*
 (\(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Informação de hoje \(fora da data de referência\)) Tj
 ET
 BT
 50 50 Td
@@ -935,11 +935,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1258 >>
+<< /Length 1326 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Informação de hoje \(fora da data de referência\)) Tj
 T*
 /F1 9 Tf
 (Situação no cadastro: ATIVO. Fonte: cadastro de companhias abertas da CVM \(cad_cia_aberta.csv\),) Tj
@@ -1015,14 +1018,14 @@ xref
 0000007484 00000 n 
 0000011252 00000 n 
 0000011400 00000 n 
-0000016126 00000 n 
-0000016274 00000 n 
-0000020614 00000 n 
-0000020762 00000 n 
-0000022073 00000 n 
-0000022221 00000 n 
+0000016204 00000 n 
+0000016352 00000 n 
+0000020662 00000 n 
+0000020810 00000 n 
+0000022189 00000 n 
+0000022337 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22271
+22387
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4708 >>
+<< /Length 4784 >>
 stream
 BT
 13 TL
@@ -591,13 +591,16 @@ T*
 (documents and 32 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-12-18: Cancelamento da Linha de Subscrição de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2012-10-26: Ajuizamento de Ação de Recuperação Judicial) Tj
+(- 2012-12-18: “Cancelamento da Linha de Subscrição de Ações”) Tj
+T*
+/F1 9 Tf
+(- 2012-10-26: “Ajuizamento de Ação de Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  Administração e Fiscal, e Diretores.” \(p. 31, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(Fields of item 18 of CPC 05 \(R1\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4699 >>
+<< /Length 4695 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Fields of item 18 of CPC 05 \(R1\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Ativo Circulante Ativo Não Circulante Mútuos Mútuos 31/12/12 31/12/11 31/12/12) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
-T*
-/F1 9 Tf
-(  the three families are not added up.) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1207 >>
+<< /Length 1263 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  the three families are not added up.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1022,14 +1025,14 @@ xref
 0000007531 00000 n 
 0000010983 00000 n 
 0000011131 00000 n 
-0000015892 00000 n 
-0000016040 00000 n 
-0000020792 00000 n 
-0000020940 00000 n 
-0000022200 00000 n 
-0000022348 00000 n 
+0000015968 00000 n 
+0000016116 00000 n 
+0000020864 00000 n 
+0000021012 00000 n 
+0000022328 00000 n 
+0000022476 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22398
+22526
 %%EOF

@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4325 >>
+<< /Length 4434 >>
 stream
 BT
 13 TL
@@ -645,70 +645,73 @@ T*
 (fact documents and 357 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-12-02: BLACK FRIDAY 2024) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-06-19: Homologação Recuperação Extrajudicial) Tj
+(- 2024-12-02: “BLACK FRIDAY 2024”) Tj
 T*
 /F1 9 Tf
-(- 2024-06-05: Atualização sobre o Processo de Recuperação Extrajudicial) Tj
+(- 2024-06-19: “Homologação Recuperação Extrajudicial”) Tj
 T*
 /F1 9 Tf
-(- 2024-04-28: Continuação do Reperfilamento da Dívida Financeira da Companhia) Tj
+(- 2024-06-05: “Atualização sobre o Processo de Recuperação Extrajudicial”) Tj
 T*
 /F1 9 Tf
-(- 2024-03-18: Conclusão do Alongamento do Perfil da Dívida) Tj
+(- 2024-04-28: “Continuação do Reperfilamento da Dívida Financeira da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2024-02-29: Alongamento do Perfil da Dívida, Liquidez, Posição de Caixa e Cronograma de) Tj
+(- 2024-03-18: “Conclusão do Alongamento do Perfil da Dívida”) Tj
 T*
 /F1 9 Tf
-(  Amortização do 4T23) Tj
+(- 2024-02-29: “Alongamento do Perfil da Dívida, Liquidez, Posição de Caixa e Cronograma de) Tj
 T*
 /F1 9 Tf
-(- 2023-12-18: Não declaração de vencimento antecipado da 8ª Emissão de Debêntures e dos CRI.) Tj
+(  Amortização do 4T23”) Tj
 T*
 /F1 9 Tf
-(- 2023-12-07: Alteração do tratamento de frações resultantes do grupamento de ações.) Tj
+(- 2023-12-18: “Não declaração de vencimento antecipado da 8ª Emissão de Debêntures e dos CRI.”) Tj
+T*
+/F1 9 Tf
+(- 2023-12-07: “Alteração do tratamento de frações resultantes do grupamento de ações.”) Tj
 T*
 /F1 9 Tf
 (- 2023-11-24: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2023-11-08: Atualização da estruturação do fundo de investimento em direitos creditórios) Tj
+(- 2023-11-08: “Atualização da estruturação do fundo de investimento em direitos creditórios) Tj
 T*
 /F1 9 Tf
-(  \(FIDC\).) Tj
+(  \(FIDC\).”) Tj
 T*
 /F1 9 Tf
-(- 2023-10-03: Não declaração de vencimento antecipado da emissão de CRI) Tj
+(- 2023-10-03: “Não declaração de vencimento antecipado da emissão de CRI”) Tj
 T*
 /F1 9 Tf
-(- 2023-09-14: Fixação do Preço de Emissão das Ações da Companhia) Tj
+(- 2023-09-14: “Fixação do Preço de Emissão das Ações da Companhia”) Tj
 T*
 /F1 9 Tf
 (- 2023-09-13: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2023-09-05: Lançamento de oferta primária de ações de emissão da Via S.A.) Tj
+(- 2023-09-05: “Lançamento de oferta primária de ações de emissão da Via S.A.”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-31: Potencial Oferta \(version 2\)) Tj
+(- 2023-08-31: “Potencial Oferta” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2023-08-10: Estruturação de FIDC para otimizar a operação de crediário da Companhia) Tj
+(- 2023-08-10: “Estruturação de FIDC para otimizar a operação de crediário da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-10: Plano de Transformação da Via) Tj
+(- 2023-08-10: “Plano de Transformação da Via”) Tj
 T*
 /F1 9 Tf
-(- 2023-06-21: Transição de cargo de Diretor Financeiro da Companhia) Tj
+(- 2023-06-21: “Transição de cargo de Diretor Financeiro da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-31: Eleição de Novo Diretor Presidente \(version 2\)) Tj
+(- 2023-03-31: “Eleição de Novo Diretor Presidente” \(version 2\)) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -738,9 +741,6 @@ T*
 T*
 /F2 11 Tf
 (Data quality) Tj
-T*
-/F1 9 Tf
-(53 applicable checks; 0 failed.) Tj
 ET
 BT
 50 50 Td
@@ -758,11 +758,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5017 >>
+<< /Length 4958 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(53 applicable checks; 0 failed.) Tj
 T*
 /F1 9 Tf
 T*
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [key management personnel] “As despesas relativas à remuneração total do pessoal da alta) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5420 >>
+<< /Length 5413 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [key management personnel] “As despesas relativas à remuneração total do pessoal da alta) Tj
 T*
 /F1 9 Tf
 (  Administração \(diretores estatutários e membros do Conselho de Administração\), registradas na) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (  Administração \(diretores estatutários e membros do Conselho de Administração\), registradas na) Tj
-T*
-/F1 9 Tf
-(  Demonstração do resultado dos exercícios findos em 31 de dezembro” \(p. 19, original excerpt in) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5068 >>
+<< /Length 5072 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Demonstração do resultado dos exercícios findos em 31 de dezembro” \(p. 19, original excerpt in) Tj
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
@@ -1303,9 +1306,6 @@ T*
 T*
 /F1 9 Tf
 (- [emphasis of matter] “Ênfase – recuperabilidade do imposto de renda e contribuição social) Tj
-T*
-/F1 9 Tf
-(  diferidos ativos Chamamos a atenção para a nota explicativa 17 às demonstrações financeiras) Tj
 ET
 BT
 50 50 Td
@@ -1323,11 +1323,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4891 >>
+<< /Length 4895 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  diferidos ativos Chamamos a atenção para a nota explicativa 17 às demonstrações financeiras) Tj
 T*
 /F1 9 Tf
 (  individuais e consolidadas, que descreve a projeção de realização do imposto de renda e) Tj
@@ -1487,9 +1490,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 39 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -1507,11 +1507,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 860 >>
+<< /Length 967 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 39 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -1574,20 +1577,20 @@ xref
 0000007794 00000 n 
 0000011353 00000 n 
 0000011501 00000 n 
-0000015879 00000 n 
-0000016027 00000 n 
-0000021097 00000 n 
-0000021245 00000 n 
-0000026718 00000 n 
-0000026866 00000 n 
-0000031987 00000 n 
-0000032135 00000 n 
-0000037079 00000 n 
-0000037227 00000 n 
-0000038139 00000 n 
-0000038287 00000 n 
+0000015988 00000 n 
+0000016136 00000 n 
+0000021147 00000 n 
+0000021295 00000 n 
+0000026761 00000 n 
+0000026909 00000 n 
+0000032034 00000 n 
+0000032182 00000 n 
+0000037130 00000 n 
+0000037278 00000 n 
+0000038297 00000 n 
+0000038445 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-38337
+38495
 %%EOF

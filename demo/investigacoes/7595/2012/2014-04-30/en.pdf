@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4533 >>
+<< /Length 4590 >>
 stream
 BT
 13 TL
@@ -675,31 +675,34 @@ T*
 (fact documents and 73 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-02-11: Acordo ou Contrato de TransferÍncia do Controle Acion·rio) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2013-09-18: CelebraÁ„o ou ExtinÁ„o de Contrato) Tj
+(- 2014-02-11: ìAcordo ou Contrato de TransferÍncia do Controle Acion·rioî) Tj
+T*
+/F1 9 Tf
+(- 2013-09-18: ìCelebraÁ„o ou ExtinÁ„o de Contratoî) Tj
 T*
 /F1 9 Tf
 (- 2013-07-18: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2013-07-04: Conclus„o da venda da totalidade das aÁıes da empresa Bric Brazilian Intermodal) Tj
+(- 2013-07-04: ìConclus„o da venda da totalidade das aÁıes da empresa Bric Brazilian Intermodal) Tj
 T*
 /F1 9 Tf
-(  Complex S.A.) Tj
+(  Complex S.A.î) Tj
 T*
 /F1 9 Tf
-(- 2013-01-24: Inepar S.A., por meio da controlada Iesa ”leo e G·s S.A., firma contrato com a) Tj
+(- 2013-01-24: ìInepar S.A., por meio da controlada Iesa ”leo e G·s S.A., firma contrato com a) Tj
 T*
 /F1 9 Tf
-(  Petrobras) Tj
+(  Petrobrasî) Tj
 T*
 /F1 9 Tf
-(- 2012-10-29: AssociaÁ„o Innovida) Tj
+(- 2012-10-29: ìAssociaÁ„o Innovidaî) Tj
 T*
 /F1 9 Tf
 (- 2012-07-23: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -737,9 +740,6 @@ T*
 (53 applicable checks; 0 failed.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Auditor's report and auditor \(factual section; no alert\)) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5185 >>
+<< /Length 5230 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Auditor's report and auditor \(factual section; no alert\)) Tj
 T*
 /F1 9 Tf
 (Auditor's report: Com Ressalva \(qualified\).) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [key management personnel] ìTotal 2.200 3.355 13.914 16.669î \(p. 56, original excerpt in) Tj
-T*
-/F1 9 Tf
-(  Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5226 >>
+<< /Length 5151 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [key management personnel] ì56î \(p. 56, original excerpt in Portuguese\)) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (  utilizaÁ„o destes tÌtulos na compensaÁ„o de tributos e contribuiÁıes federais. O) Tj
-T*
-/F1 9 Tf
-(  reconhecimento e a conseq¸ente realizaÁ„o do valor atribuÌdo a estes ativos financeiros) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4108 >>
+<< /Length 4099 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  reconhecimento e a conseq¸ente realizaÁ„o do valor atribuÌdo a estes ativos financeiros) Tj
 T*
 /F1 9 Tf
 (  dependem de decisıes judiciais que est„o em curso.î \(cut at the end of a sentence, original) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of Å392.6\)) Tj
-T*
-/F1 9 Tf
-(\(a\) BPP 2.03 PatrimÙnio LÌquido Consolidado: 548.4 in the version used, 295.2 in the comparative) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4707 >>
+<< /Length 4709 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(a\) BPP 2.03 PatrimÙnio LÌquido Consolidado: 548.4 in the version used, 295.2 in the comparative) Tj
 T*
 /F1 9 Tf
 (\(difference of Å253.2\)) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (comparative \(difference of Å169.8\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPA 1.01.08 Outros Ativos Circulantes: 495.9 in the version used, 329.1 in the comparative) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 4824 >>
+<< /Length 4823 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPA 1.01.08 Outros Ativos Circulantes: 495.9 in the version used, 329.1 in the comparative) Tj
 T*
 /F1 9 Tf
 (\(difference of Å166.8\)) Tj
@@ -1674,9 +1677,6 @@ T*
 T*
 /F1 9 Tf
 (Å73.6\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPA 1.02.04 IntangÌvel: 509.4 in the version used, 436.0 in the comparative \(difference of) Tj
 ET
 BT
 50 50 Td
@@ -1694,11 +1694,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
 endobj
 24 0 obj
-<< /Length 4830 >>
+<< /Length 4837 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPA 1.02.04 IntangÌvel: 509.4 in the version used, 436.0 in the comparative \(difference of) Tj
 T*
 /F1 9 Tf
 (Å73.4\)) Tj
@@ -1864,9 +1867,6 @@ T*
 T*
 /F1 9 Tf
 (comparative \(difference of Å35.5\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPP 2.02.01.01 EmprÈstimos e Financiamentos: 380.0 in the version used, 346.9 in the) Tj
 ET
 BT
 50 50 Td
@@ -1884,11 +1884,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 24 0 R >>
 endobj
 26 0 obj
-<< /Length 4816 >>
+<< /Length 4872 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPP 2.02.01.01 EmprÈstimos e Financiamentos: 380.0 in the version used, 346.9 in the) Tj
 T*
 /F1 9 Tf
 (comparative \(difference of Å33.2\)) Tj
@@ -2054,9 +2057,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPP 2.01.06.02.04 Provis„o de Custos e Encargos: 51.6 in the version used, 46.5 in the) Tj
-T*
-/F1 9 Tf
-(comparative \(difference of Å5.1\)) Tj
 ET
 BT
 50 50 Td
@@ -2074,11 +2074,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 26 0 R >>
 endobj
 28 0 obj
-<< /Length 4010 >>
+<< /Length 4062 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(comparative \(difference of Å5.1\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPP 2.02.02.01.01 DÈbitos com Coligadas: 13.9 in the version used, 9.1 in the comparative) Tj
@@ -2254,26 +2257,26 @@ xref
 0000007587 00000 n 
 0000011659 00000 n 
 0000011807 00000 n 
-0000016393 00000 n 
-0000016541 00000 n 
-0000021779 00000 n 
-0000021927 00000 n 
-0000027206 00000 n 
-0000027354 00000 n 
-0000031515 00000 n 
-0000031663 00000 n 
-0000036423 00000 n 
-0000036571 00000 n 
-0000041448 00000 n 
-0000041596 00000 n 
-0000046479 00000 n 
-0000046627 00000 n 
-0000051496 00000 n 
-0000051644 00000 n 
-0000055707 00000 n 
-0000055855 00000 n 
+0000016450 00000 n 
+0000016598 00000 n 
+0000021881 00000 n 
+0000022029 00000 n 
+0000027233 00000 n 
+0000027381 00000 n 
+0000031533 00000 n 
+0000031681 00000 n 
+0000036443 00000 n 
+0000036591 00000 n 
+0000041467 00000 n 
+0000041615 00000 n 
+0000046505 00000 n 
+0000046653 00000 n 
+0000051578 00000 n 
+0000051726 00000 n 
+0000055841 00000 n 
+0000055989 00000 n 
 trailer
 << /Size 31 /Root 30 0 R >>
 startxref
-55905
+56039
 %%EOF

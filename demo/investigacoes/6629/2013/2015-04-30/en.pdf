@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4729 >>
+<< /Length 4825 >>
 stream
 BT
 13 TL
@@ -594,13 +594,16 @@ T*
 (documents and 16 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-12-13: Aquisição das Debêntures emitidas na AGE 13 de dezembro de 2013.) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2013-11-14: Emissão privada de Debentures simples, não conversíveis em ações.) Tj
+(- 2013-12-13: “Aquisição das Debêntures emitidas na AGE 13 de dezembro de 2013.”) Tj
+T*
+/F1 9 Tf
+(- 2013-11-14: “Emissão privada de Debentures simples, não conversíveis em ações.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] “Saldo ativo por mútuo e conta corrente - - - 261 261” \(p. 11, original excerpt in) Tj
-T*
-/F1 9 Tf
-(  Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5128 >>
+<< /Length 5052 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Saldo passivo por mútuo e conta corrente - 2.966 - - 2.966” \(p. 11, original) Tj
@@ -922,9 +925,6 @@ T*
 T*
 /F1 9 Tf
 (  261000.00 · em 31/12/2013 - R$ 261.000,00) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) · Coligada · Contrato de mútuo com prazo indeterminado. ·) Tj
 ET
 BT
 50 50 Td
@@ -942,11 +942,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2896 >>
+<< /Length 3004 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) · Coligada · Contrato de mútuo com prazo indeterminado. ·) Tj
 T*
 /F1 9 Tf
 (  2966375.61 · Em 31/12/2013 - R$ 2.996.375,61) Tj
@@ -1091,14 +1094,14 @@ xref
 0000007566 00000 n 
 0000010999 00000 n 
 0000011147 00000 n 
-0000015929 00000 n 
-0000016077 00000 n 
-0000021258 00000 n 
-0000021406 00000 n 
-0000024355 00000 n 
-0000024503 00000 n 
+0000016025 00000 n 
+0000016173 00000 n 
+0000021278 00000 n 
+0000021426 00000 n 
+0000024483 00000 n 
+0000024631 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-24553
+24681
 %%EOF

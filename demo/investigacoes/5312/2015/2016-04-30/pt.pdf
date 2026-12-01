@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4125 >>
+<< /Length 4172 >>
 stream
 BT
 13 TL
@@ -639,16 +639,19 @@ T*
 (2010\): 8 documentos de fato relevante e 71 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 25/04/2016: Cancelamento de Registro de Companhia Aberta) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 21/12/2015: Cancelamento de Registro de Companhia Aberta) Tj
+(- 25/04/2016: “Cancelamento de Registro de Companhia Aberta”) Tj
 T*
 /F1 9 Tf
-(- 26/11/2015: Cancelamento de Registro de Companhia Aberta \(versão 2\)) Tj
+(- 21/12/2015: “Cancelamento de Registro de Companhia Aberta”) Tj
+T*
+/F1 9 Tf
+(- 26/11/2015: “Cancelamento de Registro de Companhia Aberta” \(versão 2\)) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -736,9 +739,6 @@ T*
 (308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5218 >>
+<< /Length 5200 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 T*
 /F1 9 Tf
 (Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  receitas financeiras serviços Controladora” \(p. 19\)) Tj
-T*
-/F1 9 Tf
-(- [saldos] “Saldo em 31/12/2015 90.975 3.804 5.345 \(1.283\)” \(p. 19\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4450 >>
+<< /Length 4511 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [saldos] “Saldo em 31/12/2015 90.975 3.804 5.345 \(1.283\)” \(p. 19\)) Tj
 T*
 /F1 9 Tf
 (- [montante das transações] “Resultado Venda de Variação produtos e cambial Outras serviços” \(p.) Tj
@@ -1109,9 +1112,6 @@ T*
 T*
 /F1 9 Tf
 (  mais poder rejeitou 'sem manipulação' em só 28,1% de 32 empresas punidas pela SEC \(Tabela 7,) Tj
-T*
-/F1 9 Tf
-(  p. 32\).) Tj
 ET
 BT
 50 50 Td
@@ -1129,11 +1129,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1788 >>
+<< /Length 1816 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  p. 32\).) Tj
 T*
 /F1 9 Tf
 (- No estudo 1, 49,9% das empresa-anos não financeiras avaliadas \(48,3% incluindo as financeiras\)) Tj
@@ -1233,16 +1236,16 @@ xref
 0000007808 00000 n 
 0000011481 00000 n 
 0000011629 00000 n 
-0000015807 00000 n 
-0000015955 00000 n 
-0000021226 00000 n 
-0000021374 00000 n 
-0000025877 00000 n 
-0000026025 00000 n 
-0000027866 00000 n 
-0000028014 00000 n 
+0000015854 00000 n 
+0000016002 00000 n 
+0000021255 00000 n 
+0000021403 00000 n 
+0000025967 00000 n 
+0000026115 00000 n 
+0000027984 00000 n 
+0000028132 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-28064
+28182
 %%EOF

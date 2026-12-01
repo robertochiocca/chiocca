@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4929 >>
+<< /Length 4996 >>
 stream
 BT
 13 TL
@@ -594,22 +594,25 @@ T*
 (documents and 9 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-03-22: Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Amazônia S.A.) Tj
+(- 2016-03-22: “Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
 T*
 /F1 9 Tf
-(- 2015-10-29: Divulgação de procedimentos e cronograma para enquadrar cotações de ações) Tj
+(  Amazônia S.A.”) Tj
+T*
+/F1 9 Tf
+(- 2015-10-29: “Divulgação de procedimentos e cronograma para enquadrar cotações de ações”) Tj
 T*
 /F1 9 Tf
 (- 2015-10-23: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2015-04-13: Venda de participação societária em controlada) Tj
+(- 2015-04-13: “Venda de participação societária em controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
-T*
-/F1 9 Tf
-(person name \(docs/leitor_medida_f1_2.json\).) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4126 >>
+<< /Length 4177 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -916,8 +919,6 @@ T*
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -935,11 +936,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 516 >>
+<< /Length 528 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Today's information \(outside the reference date\)) Tj
@@ -986,14 +989,14 @@ xref
 0000007502 00000 n 
 0000010990 00000 n 
 0000011138 00000 n 
-0000016120 00000 n 
-0000016268 00000 n 
-0000020447 00000 n 
-0000020595 00000 n 
-0000021163 00000 n 
-0000021311 00000 n 
+0000016187 00000 n 
+0000016335 00000 n 
+0000020565 00000 n 
+0000020713 00000 n 
+0000021293 00000 n 
+0000021441 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21361
+21491
 %%EOF

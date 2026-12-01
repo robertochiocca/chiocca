@@ -13,7 +13,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
 endobj
 5 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R] /Count 4 >>
 endobj
 6 0 obj
 << /Length 3542 >>
@@ -189,7 +189,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Página 1 de 3) Tj
+(Página 1 de 4) Tj
 ET
 endstream
 endobj
@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4524 >>
+<< /Length 4533 >>
 stream
 BT
 13 TL
@@ -240,25 +240,28 @@ T*
 (2010\): 8 documentos de fato relevante e 13 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/04/2016: Plano de Outorga de Opção de Compra de Ações) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 01/05/2015: Renúncia de membros do Conselho de Administração) Tj
+(- 29/04/2016: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 31/07/2014: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 01/05/2015: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 31/07/2014: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 15/07/2014: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 01/07/2014: Início dos estudos para incorporação de controlada) Tj
+(- 15/07/2014: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 01/07/2014: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -364,9 +367,6 @@ T*
 T*
 /F1 9 Tf
 (família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
-T*
-/F1 9 Tf
-(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 ET
 BT
 50 50 Td
@@ -376,7 +376,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Página 2 de 3) Tj
+(Página 2 de 4) Tj
 ET
 endstream
 endobj
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3806 >>
+<< /Length 3856 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 T*
 /F1 9 Tf
 (precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
@@ -543,6 +546,28 @@ T*
 T*
 /F1 9 Tf
 (na versão baixada para o projeto, não na data de referência.) Tj
+ET
+BT
+50 50 Td
+/F1 7.5 Tf
+(Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.) Tj
+ET
+BT
+50 40 Td
+/F1 7.5 Tf
+(Página 3 de 4) Tj
+ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Length 265 >>
+stream
+BT
+13 TL
+50 800 Td
 T*
 /F1 9 Tf
 (Nome no cadastro de hoje: BIOMA EDUCAÇÃO S.A.) Tj
@@ -555,33 +580,35 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Página 3 de 3) Tj
+(Página 4 de 4) Tj
 ET
 endstream
 endobj
-11 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
+13 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
-12 0 obj
+14 0 obj
 << /Type /Catalog /Pages 5 0 R >>
 endobj
 xref
-0 13
+0 15
 0000000000 65535 f 
 0000000015 00000 n 
 0000000109 00000 n 
 0000000195 00000 n 
 0000000286 00000 n 
 0000000353 00000 n 
-0000000423 00000 n 
-0000004017 00000 n 
-0000004163 00000 n 
-0000008739 00000 n 
-0000008885 00000 n 
-0000012744 00000 n 
-0000012892 00000 n 
+0000000430 00000 n 
+0000004024 00000 n 
+0000004170 00000 n 
+0000008755 00000 n 
+0000008901 00000 n 
+0000012810 00000 n 
+0000012958 00000 n 
+0000013275 00000 n 
+0000013423 00000 n 
 trailer
-<< /Size 13 /Root 12 0 R >>
+<< /Size 15 /Root 14 0 R >>
 startxref
-12942
+13473
 %%EOF

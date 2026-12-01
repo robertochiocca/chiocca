@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4993 >>
+<< /Length 5001 >>
 stream
 BT
 13 TL
@@ -582,7 +582,10 @@ T*
 (2010\): 23 documentos de fato relevante e 63 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
+T*
+/F1 9 Tf
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
 (- 17/10/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -591,22 +594,22 @@ T*
 (- 13/08/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 28/06/2012: OSX anuncia novo Diretor Presidente) Tj
+(- 28/06/2012: “OSX anuncia novo Diretor Presidente”) Tj
 T*
 /F1 9 Tf
 (- 15/06/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 27/04/2012: NOVO DIRETOR FINANCEIRO E DE RELAÇÕES COM INVESTIDORES DA OSX) Tj
+(- 27/04/2012: “NOVO DIRETOR FINANCEIRO E DE RELAÇÕES COM INVESTIDORES DA OSX”) Tj
 T*
 /F1 9 Tf
 (- 19/04/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 14/03/2012: PLANO DE CAPITALIZAÇÃO DA OSX BRASIL S/A) Tj
+(- 14/03/2012: “PLANO DE CAPITALIZAÇÃO DA OSX BRASIL S/A”) Tj
 T*
 /F1 9 Tf
-(- 31/10/2011: Desdobramento das ações ordinárias) Tj
+(- 31/10/2011: “Desdobramento das ações ordinárias”) Tj
 T*
 /F1 9 Tf
 (- 27/06/2011: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (Nota: 20. Partes relacionadas \(páginas 44 a 53\)) Tj
-T*
-/F1 9 Tf
-(- [controladas] “operações com partes relacionadas, bem como as transações que influenciaram o) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5383 >>
+<< /Length 5387 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [controladas] “operações com partes relacionadas, bem como as transações que influenciaram o) Tj
 T*
 /F1 9 Tf
 (  resultado do período, são decorrentes de transações da Companhia com empresas controladas e) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  Ltda. e a EBX Holding Ltda., por meio do qual estas empresas executam serviços de) Tj
-T*
-/F1 9 Tf
-(  administração de caixa e administração financeira, serviços legais, seguros e auditorias) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4593 >>
+<< /Length 4677 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  administração de caixa e administração financeira, serviços legais, seguros e auditorias) Tj
 T*
 /F1 9 Tf
 (  internas, governança corporativa, comunicações, compras e recursos humanos, entre outros.) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (- [termos e condições] “valor de USD 19.900 mil, a uma taxa de juros de Libor + 2,90% a.a..” \(p.) Tj
-T*
-/F1 9 Tf
-(  49\)) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4571 >>
+<< /Length 4481 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  49\)) Tj
 T*
 /F1 9 Tf
 (- [termos e condições] “no valor de USD 19.200 mil, a uma taxa de juros de Libor + 2,90% a.a..”) Tj
@@ -1303,9 +1306,6 @@ T*
 T*
 /F1 9 Tf
 (  controladas em conjunto pelo método de equivalência patrimonial, enquanto que para fins de) Tj
-T*
-/F1 9 Tf
-(  IFRS seria custo ou valor justo. Nossa opinião não está ressalvada em função desse assunto. As) Tj
 ET
 BT
 50 50 Td
@@ -1323,11 +1323,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 3870 >>
+<< /Length 3984 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  IFRS seria custo ou valor justo. Nossa opinião não está ressalvada em função desse assunto. As) Tj
 T*
 /F1 9 Tf
 (  demonstrações financeiras foram preparadas considerando a continuidade normal dos negócios da) Tj
@@ -1507,18 +1510,18 @@ xref
 0000007516 00000 n 
 0000010971 00000 n 
 0000011119 00000 n 
-0000016165 00000 n 
-0000016313 00000 n 
-0000021749 00000 n 
-0000021897 00000 n 
-0000026543 00000 n 
-0000026691 00000 n 
-0000031315 00000 n 
-0000031463 00000 n 
-0000035386 00000 n 
-0000035534 00000 n 
+0000016173 00000 n 
+0000016321 00000 n 
+0000021761 00000 n 
+0000021909 00000 n 
+0000026639 00000 n 
+0000026787 00000 n 
+0000031321 00000 n 
+0000031469 00000 n 
+0000035506 00000 n 
+0000035654 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-35584
+35704
 %%EOF

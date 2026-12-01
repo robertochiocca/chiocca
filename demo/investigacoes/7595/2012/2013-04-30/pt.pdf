@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4969 >>
+<< /Length 5037 >>
 stream
 BT
 13 TL
@@ -582,16 +582,19 @@ T*
 (2010\): 17 documentos de fato relevante e 51 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 T*
 /F1 9 Tf
-(- 24/01/2013: Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  Petrobras) Tj
+(- 24/01/2013: “Inepar S.A., por meio da controlada Iesa Óleo e Gás S.A., firma contrato com a) Tj
 T*
 /F1 9 Tf
-(- 29/10/2012: Associação Innovida) Tj
+(  Petrobras”) Tj
+T*
+/F1 9 Tf
+(- 29/10/2012: “Associação Innovida”) Tj
 T*
 /F1 9 Tf
 (- 23/07/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -600,25 +603,25 @@ T*
 (- 04/04/2012: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 24/11/2011: Cisão Parcial da sociedade controlada Penta Participações e Investimentos Ltda.) Tj
+(- 24/11/2011: “Cisão Parcial da sociedade controlada Penta Participações e Investimentos Ltda.”) Tj
 T*
 /F1 9 Tf
-(- 04/11/2011: Reorganização Societária - Incorporação) Tj
+(- 04/11/2011: “Reorganização Societária - Incorporação”) Tj
 T*
 /F1 9 Tf
-(- 11/10/2011: Incorporação Inepar Energia S.A.) Tj
+(- 11/10/2011: “Incorporação Inepar Energia S.A.”) Tj
 T*
 /F1 9 Tf
-(- 23/09/2011: Incorporação da Inepar Energia S.A. \(2 documentos\)) Tj
+(- 23/09/2011: “Incorporação da Inepar Energia S.A.” \(2 documentos\)) Tj
 T*
 /F1 9 Tf
-(- 01/09/2011: Contratação de avaliadores||Formação de Comitê Independente Parecer de Orientação) Tj
+(- 01/09/2011: “Contratação de avaliadores||Formação de Comitê Independente Parecer de Orientação) Tj
 T*
 /F1 9 Tf
 (  CVM 35/08||Incorporação da Companhia controlada Inepar Energia S.A.||Reestruturação) Tj
 T*
 /F1 9 Tf
-(  organizacional) Tj
+(  organizacional”) Tj
 T*
 /F1 9 Tf
 (- 23/08/2011: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -735,9 +738,6 @@ T*
 (pessoa física \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Notas explicativas · Partes relacionadas) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5265 >>
+<< /Length 5311 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Notas explicativas · Partes relacionadas) Tj
 T*
 /F1 9 Tf
 (Nota: NOTA 23 - PARTES RELACIONADAS \(páginas 49 a 51\)) Tj
@@ -925,8 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  compensação de tributos tenha uma sentença” \(p. 50\)) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -949,6 +950,8 @@ stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Notas explicativas · Risco sacado e forfait) Tj
@@ -1106,8 +1109,6 @@ T*
 T*
 /F1 9 Tf
 (\(demo/manifesto.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -1125,11 +1126,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 567 >>
+<< /Length 579 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Informação de hoje \(fora da data de referência\)) Tj
@@ -1176,16 +1179,16 @@ xref
 0000007528 00000 n 
 0000010982 00000 n 
 0000011130 00000 n 
-0000016152 00000 n 
-0000016300 00000 n 
-0000021618 00000 n 
-0000021766 00000 n 
-0000026052 00000 n 
-0000026200 00000 n 
-0000026819 00000 n 
-0000026967 00000 n 
+0000016220 00000 n 
+0000016368 00000 n 
+0000021732 00000 n 
+0000021880 00000 n 
+0000026166 00000 n 
+0000026314 00000 n 
+0000026945 00000 n 
+0000027093 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27017
+27143
 %%EOF

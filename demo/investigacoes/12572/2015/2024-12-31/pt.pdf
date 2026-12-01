@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4324 >>
+<< /Length 4336 >>
 stream
 BT
 13 TL
@@ -630,28 +630,31 @@ T*
 (2010\): 40 documentos de fato relevante e 130 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 13/12/2024: Remodelação Fabril) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 30/04/2024: Grupamento de Ações) Tj
+(- 13/12/2024: “Remodelação Fabril”) Tj
 T*
 /F1 9 Tf
-(- 28/04/2023: Homologação do Aumento de Capital) Tj
+(- 30/04/2024: “Grupamento de Ações”) Tj
 T*
 /F1 9 Tf
-(- 24/03/2023: Fato Relevante - Atualização acerca de Aumento de Capital e Proposta de) Tj
+(- 28/04/2023: “Homologação do Aumento de Capital”) Tj
 T*
 /F1 9 Tf
-(  Homologação) Tj
+(- 24/03/2023: “Fato Relevante - Atualização acerca de Aumento de Capital e Proposta de) Tj
 T*
 /F1 9 Tf
-(- 13/03/2023: Desempenho Operacional 2022) Tj
+(  Homologação”) Tj
 T*
 /F1 9 Tf
-(- 02/03/2023: Transação Tributária Lei nro 13.988/2020 e Portaria PGFN nro 6.757/2022) Tj
+(- 13/03/2023: “Desempenho Operacional 2022”) Tj
+T*
+/F1 9 Tf
+(- 02/03/2023: “Transação Tributária Lei nro 13.988/2020 e Portaria PGFN nro 6.757/2022”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (  pelas datas de início e fim no FCA. A troca coincide com o fim do prazo de 5 exercícios e é) Tj
-T*
-/F1 9 Tf
-(  compatível com o rodízio \(art. 31 da Instrução CVM nº 308/1999, vigente quando a firma nova) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4628 >>
+<< /Length 4627 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  compatível com o rodízio \(art. 31 da Instrução CVM nº 308/1999, vigente quando a firma nova) Tj
 T*
 /F1 9 Tf
 (  começou\).) Tj
@@ -921,9 +924,6 @@ T*
 T*
 /F1 9 Tf
 (Limites desta seção:) Tj
-T*
-/F1 9 Tf
-(- Em documentos reais, cerca de 22% dos trechos saem omitidos pelo detector de nomes, inclusive) Tj
 ET
 BT
 50 50 Td
@@ -941,11 +941,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2632 >>
+<< /Length 2745 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Em documentos reais, cerca de 22% dos trechos saem omitidos pelo detector de nomes, inclusive) Tj
 T*
 /F1 9 Tf
 (  nomes de empresas fora do cadastro.) Tj
@@ -1082,14 +1085,14 @@ xref
 0000007816 00000 n 
 0000011488 00000 n 
 0000011636 00000 n 
-0000016013 00000 n 
-0000016161 00000 n 
-0000020842 00000 n 
-0000020990 00000 n 
-0000023675 00000 n 
-0000023823 00000 n 
+0000016025 00000 n 
+0000016173 00000 n 
+0000020853 00000 n 
+0000021001 00000 n 
+0000023799 00000 n 
+0000023947 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-23873
+23997
 %%EOF

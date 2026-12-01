@@ -386,7 +386,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3678 >>
+<< /Length 3684 >>
 stream
 BT
 13 TL
@@ -551,7 +551,7 @@ T*
 (2010\): 4 documentos de fato relevante e 21 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 ET
 BT
 50 50 Td
@@ -569,17 +569,20 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4957 >>
+<< /Length 5029 >>
 stream
 BT
 13 TL
 50 800 Td
 T*
 /F1 9 Tf
-(- 09/05/2012: Fato Relevante) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 02/01/2012: Atualização de Informações) Tj
+(- 09/05/2012: “Fato Relevante”) Tj
+T*
+/F1 9 Tf
+(- 02/01/2012: “Atualização de Informações”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações] “\(i\) Refere-se substancialmente à compra do eurobônus mencionada na) Tj
-T*
-/F1 9 Tf
-(  Nota 11.” \(p. 7\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4025 >>
+<< /Length 3995 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Nota 11.” \(p. 7\)) Tj
 T*
 /F1 9 Tf
 T*
@@ -915,9 +918,6 @@ T*
 (\(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Informação de hoje \(fora da data de referência\)) Tj
 ET
 BT
 50 50 Td
@@ -935,11 +935,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 489 >>
+<< /Length 557 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Informação de hoje \(fora da data de referência\)) Tj
 T*
 /F1 9 Tf
 (Situação no cadastro: CANCELADA. Fonte: cadastro de companhias abertas da CVM) Tj
@@ -981,16 +984,16 @@ xref
 0000004006 00000 n 
 0000007671 00000 n 
 0000007817 00000 n 
-0000011548 00000 n 
-0000011696 00000 n 
-0000016706 00000 n 
-0000016854 00000 n 
-0000020932 00000 n 
-0000021080 00000 n 
-0000021621 00000 n 
-0000021769 00000 n 
+0000011554 00000 n 
+0000011702 00000 n 
+0000016784 00000 n 
+0000016932 00000 n 
+0000020980 00000 n 
+0000021128 00000 n 
+0000021737 00000 n 
+0000021885 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21819
+21935
 %%EOF

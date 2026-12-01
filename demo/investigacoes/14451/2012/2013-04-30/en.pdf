@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4561 >>
+<< /Length 4648 >>
 stream
 BT
 13 TL
@@ -597,43 +597,46 @@ T*
 (fact documents and 30 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
+T*
+/F1 9 Tf
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
 (- 2013-04-26: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2013-01-02: Aporte de Capital na subsidiária integral CEB Distribuição S.A.) Tj
+(- 2013-01-02: “Aporte de Capital na subsidiária integral CEB Distribuição S.A.”) Tj
 T*
 /F1 9 Tf
-(- 2012-12-28: Aporte de Capital pelo Acionista Majoritário.) Tj
+(- 2012-12-28: “Aporte de Capital pelo Acionista Majoritário.”) Tj
 T*
 /F1 9 Tf
 (- 2012-11-08: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2012-10-19: Mudança de Agente Escriturador) Tj
+(- 2012-10-19: “Mudança de Agente Escriturador”) Tj
 T*
 /F1 9 Tf
-(- 2012-08-01: Aporte de Capital) Tj
+(- 2012-08-01: “Aporte de Capital”) Tj
 T*
 /F1 9 Tf
-(- 2012-07-23: Aporte de Capital de Acionista Controlador) Tj
+(- 2012-07-23: “Aporte de Capital de Acionista Controlador”) Tj
 T*
 /F1 9 Tf
-(- 2011-12-22: Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
+(- 2011-12-22: “Aporte de Capital CEB Distribuição S.A.||Aporte de Capital contabilizado como) Tj
 T*
 /F1 9 Tf
-(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.) Tj
+(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.”) Tj
 T*
 /F1 9 Tf
-(- 2011-12-20: Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.) Tj
+(- 2011-12-20: “Lei Nº 4.697 de 16 de dezembro de 2011, que destina crédito especial à CEB.”) Tj
 T*
 /F1 9 Tf
-(- 2011-09-28: Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
+(- 2011-09-28: “Informações sobre a contratação de empréstimo junto ao Banco Nacional de) Tj
 T*
 /F1 9 Tf
-(  Desenvolvimento Econômico e Social - BNDES) Tj
+(  Desenvolvimento Econômico e Social - BNDES”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Explanatory notes · Related parties) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5482 >>
+<< /Length 5427 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Explanatory notes · Related parties) Tj
 T*
 /F1 9 Tf
 (Note: 27 TRANSAÇÕES COM PARTES RELACIONADAS \(pages 80 to 84\)) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [amount of the transactions] “Outras Despesas 37 36” \(p. 81, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions] “CEB Distribuição S.A i 37 36” \(p. 81, original excerpt in) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4613 >>
+<< /Length 4608 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions] “CEB Distribuição S.A i 37 36” \(p. 81, original excerpt in) Tj
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
@@ -1111,9 +1114,6 @@ T*
 T*
 /F1 9 Tf
 (Limits of this section:) Tj
-T*
-/F1 9 Tf
-(- In real documents, about 22% of the excerpts come out omitted by the name detector, including) Tj
 ET
 BT
 50 50 Td
@@ -1131,11 +1131,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 2670 >>
+<< /Length 2783 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- In real documents, about 22% of the excerpts come out omitted by the name detector, including) Tj
 T*
 /F1 9 Tf
 (  names of companies outside the registry.) Tj
@@ -1269,16 +1272,16 @@ xref
 0000007563 00000 n 
 0000010942 00000 n 
 0000011090 00000 n 
-0000015704 00000 n 
-0000015852 00000 n 
-0000021387 00000 n 
-0000021535 00000 n 
-0000026201 00000 n 
-0000026349 00000 n 
-0000029072 00000 n 
-0000029220 00000 n 
+0000015791 00000 n 
+0000015939 00000 n 
+0000021419 00000 n 
+0000021567 00000 n 
+0000026228 00000 n 
+0000026376 00000 n 
+0000029212 00000 n 
+0000029360 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-29270
+29410
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4880 >>
+<< /Length 5000 >>
 stream
 BT
 13 TL
@@ -588,7 +588,10 @@ T*
 (fact documents and 63 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2011-05-01 to 2013-04-30\), with the) Tj
+T*
+/F1 9 Tf
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
 (- 2012-10-17: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -597,22 +600,22 @@ T*
 (- 2012-08-13: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2012-06-28: OSX anuncia novo Diretor Presidente) Tj
+(- 2012-06-28: “OSX anuncia novo Diretor Presidente”) Tj
 T*
 /F1 9 Tf
 (- 2012-06-15: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2012-04-27: NOVO DIRETOR FINANCEIRO E DE RELAÇÕES COM INVESTIDORES DA OSX) Tj
+(- 2012-04-27: “NOVO DIRETOR FINANCEIRO E DE RELAÇÕES COM INVESTIDORES DA OSX”) Tj
 T*
 /F1 9 Tf
 (- 2012-04-19: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2012-03-14: PLANO DE CAPITALIZAÇÃO DA OSX BRASIL S/A) Tj
+(- 2012-03-14: “PLANO DE CAPITALIZAÇÃO DA OSX BRASIL S/A”) Tj
 T*
 /F1 9 Tf
-(- 2011-10-31: Desdobramento das ações ordinárias) Tj
+(- 2011-10-31: “Desdobramento das ações ordinárias”) Tj
 T*
 /F1 9 Tf
 (- 2011-06-27: subject omitted \(possible person's name\); see the document at the CVM) Tj
@@ -736,8 +739,6 @@ T*
 T*
 /F1 9 Tf
 (person name \(docs/leitor_medida_f1_2.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -755,11 +756,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5550 >>
+<< /Length 5489 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Explanatory notes · Related parties) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  onerosa Resultado 31/12/2012 31/12/2011 31/12/2012 31/12/2011 31/12/2012 31/12/2011 31/12/2012) Tj
-T*
-/F1 9 Tf
-(  31/12/2011” \(p. 45, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5388 >>
+<< /Length 5354 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  31/12/2011” \(p. 45, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Os principais saldos de ativos e passivos em 31 de dezembro de 2012,” \(p. 45,) Tj
@@ -1115,9 +1118,6 @@ T*
 T*
 /F1 9 Tf
 (- [terms and conditions] “juros.” \(p. 48, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [terms and conditions] “de USD 5.000 mil, a uma taxa de juros de Libor + 2,90% a.a.. Em) Tj
 ET
 BT
 50 50 Td
@@ -1135,11 +1135,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5040 >>
+<< /Length 5077 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [terms and conditions] “de USD 5.000 mil, a uma taxa de juros de Libor + 2,90% a.a.. Em) Tj
 T*
 /F1 9 Tf
 (  setembro de” \(p. 48, original excerpt in Portuguese\)) Tj
@@ -1304,9 +1307,6 @@ T*
 (The sentence about market terms is recorded as a fact, without proof \(CPC 05 \(R1\), item 23\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Explanatory notes · Reverse factoring and forfaiting) Tj
 ET
 BT
 50 50 Td
@@ -1324,11 +1324,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4538 >>
+<< /Length 4490 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Explanatory notes · Reverse factoring and forfaiting) Tj
 T*
 /F1 9 Tf
 (The reader found no mention of reverse factoring \(risco sacado\), forfaiting or supplier) Tj
@@ -1486,9 +1489,6 @@ T*
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
-T*
-/F1 9 Tf
-(leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
 ET
 BT
 50 50 Td
@@ -1506,11 +1506,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 554 >>
+<< /Length 672 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -1559,20 +1562,20 @@ xref
 0000007544 00000 n 
 0000010927 00000 n 
 0000011075 00000 n 
-0000016008 00000 n 
-0000016156 00000 n 
-0000021759 00000 n 
-0000021907 00000 n 
-0000027348 00000 n 
-0000027496 00000 n 
-0000032589 00000 n 
-0000032737 00000 n 
-0000037328 00000 n 
-0000037476 00000 n 
-0000038082 00000 n 
-0000038230 00000 n 
+0000016128 00000 n 
+0000016276 00000 n 
+0000021818 00000 n 
+0000021966 00000 n 
+0000027373 00000 n 
+0000027521 00000 n 
+0000032651 00000 n 
+0000032799 00000 n 
+0000037342 00000 n 
+0000037490 00000 n 
+0000038214 00000 n 
+0000038362 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-38280
+38412
 %%EOF

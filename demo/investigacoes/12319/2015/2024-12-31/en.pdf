@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4518 >>
+<< /Length 4529 >>
 stream
 BT
 13 TL
@@ -267,10 +267,13 @@ T*
 (fact documents and 114 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-01-24: Extinta divida tributária de 1.2bi) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2023-01-24: “Extinta divida tributária de 1.2bi”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (- 2018: Audifisco Auditores Independentes S/S - EPP -> Parker Randall Brasil \(transition: two) Tj
-T*
-/F1 9 Tf
-(  firms in the 2018 FCA\). The outgoing firm audited 1 consecutive fiscal years \(2016 to 2016\),) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4876 >>
+<< /Length 4883 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  firms in the 2018 FCA\). The outgoing firm audited 1 consecutive fiscal years \(2016 to 2016\),) Tj
 T*
 /F1 9 Tf
 (  by the start and end dates in the FCA.) Tj
@@ -550,9 +553,6 @@ T*
 T*
 /F1 9 Tf
 (  Contabilidade · 19327912.61 · —) Tj
-T*
-/F1 9 Tf
-(- Related party \(name omitted\) · Controladora · Contrato de Mutuo conforme registrado na) Tj
 ET
 BT
 50 50 Td
@@ -570,11 +570,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3438 >>
+<< /Length 3546 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Related party \(name omitted\) · Controladora · Contrato de Mutuo conforme registrado na) Tj
 T*
 /F1 9 Tf
 (  Contabilidade · 13610615.25 · —) Tj
@@ -738,14 +741,14 @@ xref
 0000000430 00000 n 
 0000004098 00000 n 
 0000004244 00000 n 
-0000008814 00000 n 
-0000008960 00000 n 
-0000013889 00000 n 
-0000014037 00000 n 
-0000017528 00000 n 
-0000017676 00000 n 
+0000008825 00000 n 
+0000008971 00000 n 
+0000013907 00000 n 
+0000014055 00000 n 
+0000017654 00000 n 
+0000017802 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-17726
+17852
 %%EOF

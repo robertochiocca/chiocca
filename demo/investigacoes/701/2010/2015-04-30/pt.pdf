@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4649 >>
+<< /Length 4701 >>
 stream
 BT
 13 TL
@@ -219,22 +219,25 @@ T*
 (2010\): 6 documentos de fato relevante e 13 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 31/07/2014: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 31/07/2014: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 15/07/2014: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 01/07/2014: Início dos estudos para incorporação de controlada) Tj
+(- 15/07/2014: “Incorporação de controlada”) Tj
 T*
 /F1 9 Tf
-(- 30/04/2014: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(- 01/07/2014: “Início dos estudos para incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 30/04/2014: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [montante das transações; termos e condições] “A controladora é credora da controlada de um) Tj
-T*
-/F1 9 Tf
-(  mútuo. O prazo de pagamento do mutuo é” \(p. 9\)) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3879 >>
+<< /Length 3869 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  mútuo. O prazo de pagamento do mutuo é” \(p. 9\)) Tj
 T*
 /F1 9 Tf
 (- [termos e condições] “por tempo indeterminado e incide encargos de 100% do CDI mensal e juros) Tj
@@ -543,9 +546,6 @@ T*
 T*
 /F1 9 Tf
 (Situação no cadastro: ATIVO. Fonte: cadastro de companhias abertas da CVM \(cad_cia_aberta.csv\),) Tj
-T*
-/F1 9 Tf
-(na versão baixada para o projeto, não na data de referência.) Tj
 ET
 BT
 50 50 Td
@@ -563,11 +563,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 265 >>
+<< /Length 343 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(na versão baixada para o projeto, não na data de referência.) Tj
 T*
 /F1 9 Tf
 (Nome no cadastro de hoje: BIOMA EDUCAÇÃO S.A.) Tj
@@ -601,14 +604,14 @@ xref
 0000000430 00000 n 
 0000003910 00000 n 
 0000004056 00000 n 
-0000008757 00000 n 
-0000008903 00000 n 
-0000012835 00000 n 
-0000012983 00000 n 
-0000013300 00000 n 
-0000013448 00000 n 
+0000008809 00000 n 
+0000008955 00000 n 
+0000012877 00000 n 
+0000013025 00000 n 
+0000013420 00000 n 
+0000013568 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-13498
+13618
 %%EOF

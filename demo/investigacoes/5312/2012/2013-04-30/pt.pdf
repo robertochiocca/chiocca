@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5084 >>
+<< /Length 5086 >>
 stream
 BT
 13 TL
@@ -585,13 +585,16 @@ T*
 (2010\): 4 documentos de fato relevante e 61 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 T*
 /F1 9 Tf
-(- 20/01/2012: Conversões de Ações, Direito de Retirada e Migração NM.) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 29/06/2011: Migração para o Novo Mercado) Tj
+(- 20/01/2012: “Conversões de Ações, Direito de Retirada e Migração NM.”) Tj
+T*
+/F1 9 Tf
+(- 29/06/2011: “Migração para o Novo Mercado”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  coligadas e controladas estão demonstrados a seguir:” \(p. 18\)) Tj
-T*
-/F1 9 Tf
-(- [controladora] “Contas a Ativo por Passivo por Venda de Controladora receber por mútuo e mútuo) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5321 >>
+<< /Length 5323 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [controladora] “Contas a Ativo por Passivo por Venda de Controladora receber por mútuo e mútuo) Tj
 T*
 /F1 9 Tf
 (  e produtos e Receitas Despesas Variação vendas conta conta serviços financeiras financeiras) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  consolidado de R$ 6.008 mil durante o exercício findo em 31 de dezembro de 2012, apresenta) Tj
-T*
-/F1 9 Tf
-(  alto endividamento de curto prazo e passivo tributário em processo de revisão conforme notas) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4805 >>
+<< /Length 4887 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  alto endividamento de curto prazo e passivo tributário em processo de revisão conforme notas) Tj
 T*
 /F1 9 Tf
 (  explicativas nº20 e nº.21. Além disso, possui créditos a receber de empresa relacionada no) Tj
@@ -1107,9 +1110,6 @@ T*
 T*
 /F1 9 Tf
 (Evidências no JSON: 38 linhas da DFP, cada uma com documento, versão, data de entrega, conta e) Tj
-T*
-/F1 9 Tf
-(localização.) Tj
 ET
 BT
 50 50 Td
@@ -1127,11 +1127,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 849 >>
+<< /Length 879 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(localização.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1194,16 +1197,16 @@ xref
 0000007530 00000 n 
 0000010929 00000 n 
 0000011077 00000 n 
-0000016214 00000 n 
-0000016362 00000 n 
-0000021736 00000 n 
-0000021884 00000 n 
-0000026742 00000 n 
-0000026890 00000 n 
-0000027791 00000 n 
-0000027939 00000 n 
+0000016216 00000 n 
+0000016364 00000 n 
+0000021740 00000 n 
+0000021888 00000 n 
+0000026828 00000 n 
+0000026976 00000 n 
+0000027907 00000 n 
+0000028055 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27989
+28105
 %%EOF

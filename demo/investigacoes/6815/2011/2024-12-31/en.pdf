@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4161 >>
+<< /Length 4197 >>
 stream
 BT
 13 TL
@@ -276,43 +276,46 @@ T*
 (fact documents and 161 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-06-12: Cancelamento de Registro de Companhia Aberta) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2023-05-20: Sentença que declarou o encerramento da Recuperação Judicial da Companhia) Tj
+(- 2023-06-12: “Cancelamento de Registro de Companhia Aberta”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-04: Resultado do Leilão da OPA) Tj
+(- 2023-05-20: “Sentença que declarou o encerramento da Recuperação Judicial da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-02: Esclarecimentos aos Acionistas sobre a OPA) Tj
+(- 2023-05-04: “Resultado do Leilão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-03: Disponibilização do Edital da OPA) Tj
+(- 2023-05-02: “Esclarecimentos aos Acionistas sobre a OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-30: Revogação da suspensão da OPA) Tj
+(- 2023-04-03: “Disponibilização do Edital da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: Alteração do Valor da Ação de acordo com o novo Laudo) Tj
+(- 2023-03-30: “Revogação da suspensão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: Novo Laudo) Tj
+(- 2023-03-17: “Alteração do Valor da Ação de acordo com o novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-03: Esclarecimentos aos Acionistas e ao Mercado) Tj
+(- 2023-03-17: “Novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-06: Esclarecimentos OPA) Tj
+(- 2023-03-03: “Esclarecimentos aos Acionistas e ao Mercado”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-02: Esclarecimentos aos Acionistas) Tj
+(- 2023-02-06: “Esclarecimentos OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-01-16: Suspensão da OPA) Tj
+(- 2023-02-02: “Esclarecimentos aos Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-01-16: “Suspensão da OPA”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (posição patrimonial e financeira da IGB Eletrônica S.A. em 31 de dezembro de 2011, o desempenho) Tj
-T*
-/F1 9 Tf
-(de suas operações e os seus fluxos de caixa para o exercício findo naquela data, de acordo com) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5310 >>
+<< /Length 5309 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(de suas operações e os seus fluxos de caixa para o exercício findo naquela data, de acordo com) Tj
 T*
 /F1 9 Tf
 (as práticas contábeis adotadas no Brasil.") Tj
@@ -553,9 +556,6 @@ T*
 T*
 /F1 9 Tf
 (Fields of item 18 of CPC 05 \(R1\)) Tj
-T*
-/F1 9 Tf
-(- [balances] “Os principais saldos de ativos e passivos em 31 de Dezembro de 2011 e de 31” \(p.) Tj
 ET
 BT
 50 50 Td
@@ -573,11 +573,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4506 >>
+<< /Length 4574 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] “Os principais saldos de ativos e passivos em 31 de Dezembro de 2011 e de 31” \(p.) Tj
 T*
 /F1 9 Tf
 (  7, original excerpt in Portuguese\)) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
-T*
-/F1 9 Tf
-(  and do not trigger alerts) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 1479 >>
+<< /Length 1524 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
 T*
@@ -844,16 +847,16 @@ xref
 0000000437 00000 n 
 0000004102 00000 n 
 0000004248 00000 n 
-0000008461 00000 n 
-0000008607 00000 n 
-0000013970 00000 n 
-0000014118 00000 n 
-0000018677 00000 n 
-0000018825 00000 n 
-0000020357 00000 n 
+0000008497 00000 n 
+0000008643 00000 n 
+0000014005 00000 n 
+0000014153 00000 n 
+0000018780 00000 n 
+0000018928 00000 n 
 0000020505 00000 n 
+0000020653 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-20555
+20703
 %%EOF

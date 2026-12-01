@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4857 >>
+<< /Length 4885 >>
 stream
 BT
 13 TL
@@ -228,31 +228,34 @@ T*
 (fact documents and 98 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-14: Alteração de Marca Corporativa) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-09-30: Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
+(- 2024-11-14: “Alteração de Marca Corporativa”) Tj
 T*
 /F1 9 Tf
-(  Acordo de Acionistas) Tj
+(- 2024-09-30: “Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
 T*
 /F1 9 Tf
-(- 2023-10-30: Divulgação de Operação) Tj
+(  Acordo de Acionistas”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Reapresentação - Correção de data para "18 de agosto de 2023" no documento) Tj
+(- 2023-10-30: “Divulgação de Operação”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Distrato do Acordo de Acionistas da Escola Mais) Tj
+(- 2023-08-23: “Reapresentação - Correção de data para "18 de agosto de 2023" no documento”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-05: Celebração, Alteração ou Rescisão de Acordo de Acionistas) Tj
+(- 2023-08-23: “Distrato do Acordo de Acionistas da Escola Mais”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-14: Aprovação de Aumento de Capital dentro do limite autorizado) Tj
+(- 2023-05-05: “Celebração, Alteração ou Rescisão de Acordo de Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-04-14: “Aprovação de Aumento de Capital dentro do limite autorizado”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -364,9 +367,6 @@ T*
 T*
 /F2 11 Tf
 (Document excerpts \(copied; no alert\)) Tj
-T*
-/F1 9 Tf
-(Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
 ET
 BT
 50 50 Td
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4235 >>
+<< /Length 4233 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
 T*
 /F1 9 Tf
 (signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
@@ -547,9 +550,6 @@ T*
 T*
 /F1 9 Tf
 (- In study 1, 49.9% of evaluated non-financial company-years \(48.3% including financial) Tj
-T*
-/F1 9 Tf
-(  companies\) were in alert, and the number of detections did not beat chance in a descriptive) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 1529 >>
+<< /Length 1641 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  companies\) were in alert, and the number of detections did not beat chance in a descriptive) Tj
 T*
 /F1 9 Tf
 (  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
@@ -658,14 +661,14 @@ xref
 0000000430 00000 n 
 0000003927 00000 n 
 0000004073 00000 n 
-0000008982 00000 n 
-0000009128 00000 n 
-0000013416 00000 n 
-0000013564 00000 n 
-0000015146 00000 n 
-0000015294 00000 n 
+0000009010 00000 n 
+0000009156 00000 n 
+0000013442 00000 n 
+0000013590 00000 n 
+0000015284 00000 n 
+0000015432 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-15344
+15482
 %%EOF

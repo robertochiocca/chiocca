@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4783 >>
+<< /Length 4802 >>
 stream
 BT
 13 TL
@@ -591,13 +591,16 @@ T*
 (documents and 12 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2012-05-01 to 2014-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-12-13: Aquisição das Debêntures emitidas na AGE 13 de dezembro de 2013.) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2013-11-14: Emissão privada de Debentures simples, não conversíveis em ações.) Tj
+(- 2013-12-13: “Aquisição das Debêntures emitidas na AGE 13 de dezembro de 2013.”) Tj
+T*
+/F1 9 Tf
+(- 2013-11-14: “Emissão privada de Debentures simples, não conversíveis em ações.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [balances] “Saldo passivo por mútuo e conta corrente - 2.966 - - 2.966” \(p. 11, original) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5055 >>
+<< /Length 5058 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [balances] “Saldo passivo por mútuo e conta corrente - 2.966 - - 2.966” \(p. 11, original) Tj
 T*
 /F1 9 Tf
 (  excerpt in Portuguese\)) Tj
@@ -921,9 +924,6 @@ T*
 T*
 /F1 9 Tf
 (- In tables, a header line \(years, column titles\) may still come out as an excerpt: in the) Tj
-T*
-/F1 9 Tf
-(  reader's measurement, 1 of 19 header texts of the held-out cases came out as excerpts.) Tj
 ET
 BT
 50 50 Td
@@ -941,11 +941,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2390 >>
+<< /Length 2496 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  reader's measurement, 1 of 19 header texts of the held-out cases came out as excerpts.) Tj
 T*
 /F1 9 Tf
 T*
@@ -1070,14 +1073,14 @@ xref
 0000007566 00000 n 
 0000010999 00000 n 
 0000011147 00000 n 
-0000015983 00000 n 
-0000016131 00000 n 
-0000021239 00000 n 
-0000021387 00000 n 
-0000023830 00000 n 
-0000023978 00000 n 
+0000016002 00000 n 
+0000016150 00000 n 
+0000021261 00000 n 
+0000021409 00000 n 
+0000023958 00000 n 
+0000024106 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-24028
+24156
 %%EOF

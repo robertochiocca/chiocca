@@ -13,7 +13,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
 endobj
 5 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R] /Count 5 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R] /Count 6 >>
 endobj
 6 0 obj
 << /Length 3325 >>
@@ -190,7 +190,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 1 of 5) Tj
+(Page 1 of 6) Tj
 ET
 endstream
 endobj
@@ -378,7 +378,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 2 of 5) Tj
+(Page 2 of 6) Tj
 ET
 endstream
 endobj
@@ -562,7 +562,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 3 of 5) Tj
+(Page 3 of 6) Tj
 ET
 endstream
 endobj
@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4423 >>
+<< /Length 4442 >>
 stream
 BT
 13 TL
@@ -627,10 +627,13 @@ T*
 (documents and 11 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-11-03: Recuperação Judicial) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2014-11-03: “Recuperação Judicial”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
-T*
-/F1 9 Tf
-(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 ET
 BT
 50 50 Td
@@ -748,7 +748,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 4 of 5) Tj
+(Page 4 of 6) Tj
 ET
 endstream
 endobj
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3896 >>
+<< /Length 3938 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
 T*
 /F1 9 Tf
 (absence.) Tj
@@ -915,6 +918,28 @@ T*
 T*
 /F1 9 Tf
 (the version downloaded for the project, not on the reference date.) Tj
+ET
+BT
+50 50 Td
+/F1 7.5 Tf
+(Statistical signal based on public financial statements. Not an accusation, not investment advice.) Tj
+ET
+BT
+50 40 Td
+/F1 7.5 Tf
+(Page 5 of 6) Tj
+ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
+endobj
+16 0 obj
+<< /Length 259 >>
+stream
+BT
+13 TL
+50 800 Td
 T*
 /F1 9 Tf
 (Name in today's registry: FIBAM CIA INDUSTRIAL.) Tj
@@ -927,37 +952,39 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 5 of 5) Tj
+(Page 6 of 6) Tj
 ET
 endstream
 endobj
-15 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
+17 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
-16 0 obj
+18 0 obj
 << /Type /Catalog /Pages 5 0 R >>
 endobj
 xref
-0 17
+0 19
 0000000000 65535 f 
 0000000015 00000 n 
 0000000109 00000 n 
 0000000195 00000 n 
 0000000286 00000 n 
 0000000353 00000 n 
-0000000437 00000 n 
-0000003814 00000 n 
-0000003960 00000 n 
-0000007520 00000 n 
-0000007666 00000 n 
-0000011334 00000 n 
-0000011482 00000 n 
-0000015958 00000 n 
-0000016106 00000 n 
-0000020055 00000 n 
-0000020203 00000 n 
+0000000444 00000 n 
+0000003821 00000 n 
+0000003967 00000 n 
+0000007527 00000 n 
+0000007673 00000 n 
+0000011341 00000 n 
+0000011489 00000 n 
+0000015984 00000 n 
+0000016132 00000 n 
+0000020123 00000 n 
+0000020271 00000 n 
+0000020582 00000 n 
+0000020730 00000 n 
 trailer
-<< /Size 17 /Root 16 0 R >>
+<< /Size 19 /Root 18 0 R >>
 startxref
-20253
+20780
 %%EOF

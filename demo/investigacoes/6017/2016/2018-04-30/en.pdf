@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4518 >>
+<< /Length 4533 >>
 stream
 BT
 13 TL
@@ -630,13 +630,16 @@ T*
 (documents and 16 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2017-08-02: Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  transmissão de bens imóveis, de propriedade da Cia.) Tj
+(- 2017-08-02: “Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+T*
+/F1 9 Tf
+(  transmissão de bens imóveis, de propriedade da Cia.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (  audited 1 consecutive fiscal years \(2015 to 2015\), by the start and end dates in the FCA.) Tj
-T*
-/F1 9 Tf
-(Auditor rotation: under CVM Resolution No. 23/2021, art. 31, the same independent auditor may) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4547 >>
+<< /Length 4560 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Auditor rotation: under CVM Resolution No. 23/2021, art. 31, the same independent auditor may) Tj
 T*
 /F1 9 Tf
 (not serve the same client for more than five consecutive fiscal years, with a minimum interval) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
-T*
-/F1 9 Tf
-(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1328 >>
+<< /Length 1426 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
@@ -1028,14 +1031,14 @@ xref
 0000007674 00000 n 
 0000011343 00000 n 
 0000011491 00000 n 
-0000016062 00000 n 
-0000016210 00000 n 
-0000020810 00000 n 
-0000020958 00000 n 
-0000022339 00000 n 
-0000022487 00000 n 
+0000016077 00000 n 
+0000016225 00000 n 
+0000020838 00000 n 
+0000020986 00000 n 
+0000022465 00000 n 
+0000022613 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22537
+22663
 %%EOF

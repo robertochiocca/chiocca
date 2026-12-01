@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4374 >>
+<< /Length 4390 >>
 stream
 BT
 13 TL
@@ -639,31 +639,34 @@ T*
 (fact documents and 138 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2017-05-01 to 2019-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2017-05-01 to 2019-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2019-04-30: Detalhes da Oferta Pública \(version 2\)) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2019-04-26: aprovaram a 1ª \(primeira\) emissão de debêntures, conversíveis em ações ordinárias) Tj
+(- 2019-04-30: “Detalhes da Oferta Pública” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(  da Companhia) Tj
+(- 2019-04-26: “aprovaram a 1ª \(primeira\) emissão de debêntures, conversíveis em ações ordinárias) Tj
+T*
+/F1 9 Tf
+(  da Companhia”) Tj
 T*
 /F1 9 Tf
 (- 2019-03-27: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2018-07-16: Proposta de grupamento da totalidade das ações de emissão da Companhia à) Tj
+(- 2018-07-16: “Proposta de grupamento da totalidade das ações de emissão da Companhia à) Tj
 T*
 /F1 9 Tf
-(  Assembleia Geral Extraordinária da Companhia) Tj
+(  Assembleia Geral Extraordinária da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2018-04-02: Procedimentos e cronograma que serão adotados para enquadrar a cotação das ações) Tj
+(- 2018-04-02: “Procedimentos e cronograma que serão adotados para enquadrar a cotação das ações) Tj
 T*
 /F1 9 Tf
-(  aos parâmetros determinados pela B3.) Tj
+(  aos parâmetros determinados pela B3.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (- 2012: Ernst & Young Auditores Independentes S.S. -> KPMG Auditores Independentes. The outgoing) Tj
-T*
-/F1 9 Tf
-(  firm audited 2 consecutive fiscal years \(2010 to 2011\), by the start and end dates in the FCA.) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5123 >>
+<< /Length 5132 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  firm audited 2 consecutive fiscal years \(2010 to 2011\), by the start and end dates in the FCA.) Tj
 T*
 /F1 9 Tf
 (- 2016: KPMG Auditores Independentes -> Grant Thornton Auditores Independentes. The outgoing firm) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  acesso a determinado recurso compartilhado e aferição do uso efetivo de determinado recurso) Tj
-T*
-/F1 9 Tf
-(  compartilhado. Suportados pela controladora e repassados as suas controladas.” \(p. 32,) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4754 >>
+<< /Length 4815 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  compartilhado. Suportados pela controladora e repassados as suas controladas.” \(p. 32,) Tj
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (Auditor's report) Tj
-T*
-/F1 9 Tf
-(Type of opinion: unqualified) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 5059 >>
+<< /Length 5060 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Type of opinion: unqualified) Tj
 T*
 /F1 9 Tf
 (- [key audit matters] “Principais assuntos de auditoria \(PAA\) são aqueles que, em nosso) Tj
@@ -1298,9 +1301,6 @@ T*
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
-T*
-/F1 9 Tf
-(  and do not trigger alerts) Tj
 ET
 BT
 50 50 Td
@@ -1318,11 +1318,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 981 >>
+<< /Length 1026 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
 T*
@@ -1390,18 +1393,18 @@ xref
 0000008097 00000 n 
 0000011902 00000 n 
 0000012050 00000 n 
-0000016477 00000 n 
-0000016625 00000 n 
-0000021801 00000 n 
-0000021949 00000 n 
-0000026756 00000 n 
-0000026904 00000 n 
-0000032016 00000 n 
-0000032164 00000 n 
-0000033197 00000 n 
-0000033345 00000 n 
+0000016493 00000 n 
+0000016641 00000 n 
+0000021826 00000 n 
+0000021974 00000 n 
+0000026842 00000 n 
+0000026990 00000 n 
+0000032103 00000 n 
+0000032251 00000 n 
+0000033330 00000 n 
+0000033478 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-33395
+33528
 %%EOF

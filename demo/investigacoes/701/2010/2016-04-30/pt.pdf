@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4688 >>
+<< /Length 4758 >>
 stream
 BT
 13 TL
@@ -219,25 +219,28 @@ T*
 (2010\): 8 documentos de fato relevante e 13 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/04/2016: Plano de Outorga de Opção de Compra de Ações) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 01/05/2015: Renúncia de membros do Conselho de Administração) Tj
+(- 29/04/2016: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 31/07/2014: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 01/05/2015: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 31/07/2014: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 15/07/2014: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 01/07/2014: Início dos estudos para incorporação de controlada) Tj
+(- 15/07/2014: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 01/07/2014: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (  pagamento do mutuo é” \(p. 9\)) Tj
-T*
-/F1 9 Tf
-(Campos do item 18 do CPC 05 \(R1\)) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4005 >>
+<< /Length 3956 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Campos do item 18 do CPC 05 \(R1\)) Tj
 T*
 /F1 9 Tf
 (- Trecho omitido; ver página 9 do documento) Tj
@@ -544,9 +547,6 @@ T*
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
-T*
-/F1 9 Tf
-(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 ET
 BT
 50 50 Td
@@ -564,11 +564,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 580 >>
+<< /Length 681 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 T*
 /F1 9 Tf
 (\(demo/manifesto.json\).) Tj
@@ -616,14 +619,14 @@ xref
 0000000430 00000 n 
 0000003910 00000 n 
 0000004056 00000 n 
-0000008796 00000 n 
-0000008942 00000 n 
-0000013000 00000 n 
-0000013148 00000 n 
-0000013780 00000 n 
-0000013928 00000 n 
+0000008866 00000 n 
+0000009012 00000 n 
+0000013021 00000 n 
+0000013169 00000 n 
+0000013902 00000 n 
+0000014050 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-13978
+14100
 %%EOF

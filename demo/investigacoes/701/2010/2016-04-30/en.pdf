@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4551 >>
+<< /Length 4653 >>
 stream
 BT
 13 TL
@@ -222,25 +222,28 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-04-29: Plano de Outorga de Opção de Compra de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-05-01: Renúncia de membros do Conselho de Administração) Tj
+(- 2016-04-29: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 2015-05-01: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [subsidiaries] “Não Circulante Créditos com controladas 14.427” \(p. 9, original excerpt in) Tj
-T*
-/F1 9 Tf
-(  Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4241 >>
+<< /Length 4166 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [parent company; subsidiaries] “A controladora é credora da controlada de um mútuo. O prazo de) Tj
@@ -545,9 +548,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 36 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -565,11 +565,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 830 >>
+<< /Length 937 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 36 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -628,14 +631,14 @@ xref
 0000000430 00000 n 
 0000003882 00000 n 
 0000004028 00000 n 
-0000008631 00000 n 
-0000008777 00000 n 
-0000013071 00000 n 
-0000013219 00000 n 
-0000014101 00000 n 
-0000014249 00000 n 
+0000008733 00000 n 
+0000008879 00000 n 
+0000013098 00000 n 
+0000013246 00000 n 
+0000014235 00000 n 
+0000014383 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-14299
+14433
 %%EOF

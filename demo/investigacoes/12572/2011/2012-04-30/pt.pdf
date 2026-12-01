@@ -386,7 +386,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3698 >>
+<< /Length 3699 >>
 stream
 BT
 13 TL
@@ -545,13 +545,13 @@ T*
 (2010\): 1 documentos de fato relevante e 25 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2010 a 30/04/2012\), com o) Tj
 T*
 /F1 9 Tf
-(- 22/10/2010: Convocação de AGE para deliberar acerca de Aumento de Capital) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
+(- 22/10/2010: “Convocação de AGE para deliberar acerca de Aumento de Capital”) Tj
 ET
 BT
 50 50 Td
@@ -569,11 +569,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4316 >>
+<< /Length 4374 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
 T*
 /F1 9 Tf
 (JSON e na tela.) Tj
@@ -731,9 +734,6 @@ T*
 T*
 /F1 9 Tf
 (- Em documentos reais, cerca de 22% dos trechos saem omitidos pelo detector de nomes, inclusive) Tj
-T*
-/F1 9 Tf
-(  nomes de empresas fora do cadastro.) Tj
 ET
 BT
 50 50 Td
@@ -751,11 +751,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 2577 >>
+<< /Length 2632 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  nomes de empresas fora do cadastro.) Tj
 T*
 /F1 9 Tf
 (- Em tabelas, uma linha de cabeçalho \(anos, títulos de coluna\) ainda pode sair como trecho: na) Tj
@@ -887,14 +890,14 @@ xref
 0000003874 00000 n 
 0000007330 00000 n 
 0000007476 00000 n 
-0000011227 00000 n 
-0000011375 00000 n 
-0000015744 00000 n 
-0000015892 00000 n 
-0000018522 00000 n 
-0000018670 00000 n 
+0000011228 00000 n 
+0000011376 00000 n 
+0000015803 00000 n 
+0000015951 00000 n 
+0000018636 00000 n 
+0000018784 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-18720
+18834
 %%EOF

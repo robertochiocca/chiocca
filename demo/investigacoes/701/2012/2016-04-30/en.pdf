@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4691 >>
+<< /Length 4713 >>
 stream
 BT
 13 TL
@@ -249,25 +249,28 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-04-29: Plano de Outorga de Opção de Compra de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-05-01: Renúncia de membros do Conselho de Administração) Tj
+(- 2016-04-29: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 2015-05-01: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (and the auditor is a firm. The Resolution has been in force since 2021-04-01 \(art. 41\); before) Tj
-T*
-/F1 9 Tf
-(that, the equivalent rule was in arts. 31 and 31-A of CVM Instruction No. 308/1999, revoked by) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4187 >>
+<< /Length 4183 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(that, the equivalent rule was in arts. 31 and 31-A of CVM Instruction No. 308/1999, revoked by) Tj
 T*
 /F1 9 Tf
 (the Resolution \(art. 40, I\). A change of auditor is a fact, not an alert.) Tj
@@ -547,9 +550,6 @@ T*
 T*
 /F2 11 Tf
 (Limits) Tj
-T*
-/F1 9 Tf
-(- No alert is not a clean bill of health. In Dechow, Sloan and Sweeney \(1995\), the most powerful) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3414 >>
+<< /Length 3530 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- No alert is not a clean bill of health. In Dechow, Sloan and Sweeney \(1995\), the most powerful) Tj
 T*
 /F1 9 Tf
 (  accruals model rejected 'no manipulation' for only 28.1% of 32 companies sanctioned by the SEC) Tj
@@ -732,14 +735,14 @@ xref
 0000000430 00000 n 
 0000004103 00000 n 
 0000004249 00000 n 
-0000008992 00000 n 
-0000009138 00000 n 
-0000013378 00000 n 
-0000013526 00000 n 
-0000016993 00000 n 
-0000017141 00000 n 
+0000009014 00000 n 
+0000009160 00000 n 
+0000013396 00000 n 
+0000013544 00000 n 
+0000017127 00000 n 
+0000017275 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-17191
+17325
 %%EOF

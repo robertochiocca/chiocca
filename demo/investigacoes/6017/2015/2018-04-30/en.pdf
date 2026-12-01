@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4344 >>
+<< /Length 4356 >>
 stream
 BT
 13 TL
@@ -660,13 +660,16 @@ T*
 (documents and 16 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2016-05-01 to 2018-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2017-08-02: Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  transmissão de bens imóveis, de propriedade da Cia.) Tj
+(- 2017-08-02: “Concluída a negociação para liquidação do empréstimo, através da efetiva) Tj
+T*
+/F1 9 Tf
+(  transmissão de bens imóveis, de propriedade da Cia.”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (  start and end dates in the FCA.) Tj
-T*
-/F1 9 Tf
-(- 2015: Binah Sp Auditores Independentes -> Apice Auditores Independentes S/S. The outgoing firm) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4358 >>
+<< /Length 4442 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- 2015: Binah Sp Auditores Independentes -> Apice Auditores Independentes S/S. The outgoing firm) Tj
 T*
 /F1 9 Tf
 (  audited 2 consecutive fiscal years \(2013 to 2014\), by the start and end dates in the FCA.) Tj
@@ -918,9 +921,6 @@ T*
 (  the three families are not added up.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Limitations) Tj
 ET
 BT
 50 50 Td
@@ -938,11 +938,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2146 >>
+<< /Length 2176 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Limitations) Tj
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
@@ -1054,14 +1057,14 @@ xref
 0000007673 00000 n 
 0000011338 00000 n 
 0000011486 00000 n 
-0000015883 00000 n 
-0000016031 00000 n 
-0000020442 00000 n 
-0000020590 00000 n 
-0000022789 00000 n 
-0000022937 00000 n 
+0000015895 00000 n 
+0000016043 00000 n 
+0000020538 00000 n 
+0000020686 00000 n 
+0000022915 00000 n 
+0000023063 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22987
+23113
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4977 >>
+<< /Length 5008 >>
 stream
 BT
 13 TL
@@ -588,13 +588,16 @@ T*
 (2010\): 5 documentos de fato relevante e 66 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 13/12/2013: Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  talheres) Tj
+(- 13/12/2013: “Aquisição de Debentures Simples emitidas pela empresa Hercules S/A - Fábrica de) Tj
+T*
+/F1 9 Tf
+(  talheres”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [controladora; controladas; coligadas] “Os impactos das transações entre controladora,) Tj
-T*
-/F1 9 Tf
-(  coligadas e controladas estão demonstrados a seguir:” \(p. 16\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5161 >>
+<< /Length 5134 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  coligadas e controladas estão demonstrados a seguir:” \(p. 16\)) Tj
 T*
 /F1 9 Tf
 (- [controladora] “Contas a Ativo por Passivo por Venda de Debêntures receber por mútuo e mútuo e) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  e sociais de impostos. Os valores apresentados pelos órgãos fiscais, relativos aos impostos a) Tj
-T*
-/F1 9 Tf
-(  recolher apresentam divergências em relação aos saldos contábeis da Companhia. A Companhia) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4632 >>
+<< /Length 4641 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  recolher apresentam divergências em relação aos saldos contábeis da Companhia. A Companhia) Tj
 T*
 /F1 9 Tf
 (  está em processo de revisão dos saldos tributários divergentes com as posições dos órgãos) Tj
@@ -1106,9 +1109,6 @@ T*
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
-T*
-/F1 9 Tf
-(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 ET
 BT
 50 50 Td
@@ -1126,11 +1126,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 595 >>
+<< /Length 696 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 T*
 /F1 9 Tf
 (\(demo/manifesto.json\).) Tj
@@ -1182,16 +1185,16 @@ xref
 0000007494 00000 n 
 0000010893 00000 n 
 0000011041 00000 n 
-0000016071 00000 n 
-0000016219 00000 n 
-0000021433 00000 n 
-0000021581 00000 n 
-0000026266 00000 n 
-0000026414 00000 n 
-0000027061 00000 n 
-0000027209 00000 n 
+0000016102 00000 n 
+0000016250 00000 n 
+0000021437 00000 n 
+0000021585 00000 n 
+0000026279 00000 n 
+0000026427 00000 n 
+0000027175 00000 n 
+0000027323 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-27259
+27373
 %%EOF

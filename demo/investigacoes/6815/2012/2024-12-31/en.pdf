@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4073 >>
+<< /Length 4124 >>
 stream
 BT
 13 TL
@@ -633,43 +633,46 @@ T*
 (fact documents and 161 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-06-12: Cancelamento de Registro de Companhia Aberta) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2023-05-20: Sentença que declarou o encerramento da Recuperação Judicial da Companhia) Tj
+(- 2023-06-12: “Cancelamento de Registro de Companhia Aberta”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-04: Resultado do Leilão da OPA) Tj
+(- 2023-05-20: “Sentença que declarou o encerramento da Recuperação Judicial da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-02: Esclarecimentos aos Acionistas sobre a OPA) Tj
+(- 2023-05-04: “Resultado do Leilão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-03: Disponibilização do Edital da OPA) Tj
+(- 2023-05-02: “Esclarecimentos aos Acionistas sobre a OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-30: Revogação da suspensão da OPA) Tj
+(- 2023-04-03: “Disponibilização do Edital da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: Alteração do Valor da Ação de acordo com o novo Laudo) Tj
+(- 2023-03-30: “Revogação da suspensão da OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-17: Novo Laudo) Tj
+(- 2023-03-17: “Alteração do Valor da Ação de acordo com o novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-03: Esclarecimentos aos Acionistas e ao Mercado) Tj
+(- 2023-03-17: “Novo Laudo”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-06: Esclarecimentos OPA) Tj
+(- 2023-03-03: “Esclarecimentos aos Acionistas e ao Mercado”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-02: Esclarecimentos aos Acionistas) Tj
+(- 2023-02-06: “Esclarecimentos OPA”) Tj
 T*
 /F1 9 Tf
-(- 2023-01-16: Suspensão da OPA) Tj
+(- 2023-02-02: “Esclarecimentos aos Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-01-16: “Suspensão da OPA”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (Auditor in the 2023 FCA: Grant Thornton Auditores Independentes Ltda.) Tj
-T*
-/F1 9 Tf
-(Auditor changes \(one line per change, canonical name by the firm's CVM code\):) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5179 >>
+<< /Length 5174 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Auditor changes \(one line per change, canonical name by the firm's CVM code\):) Tj
 T*
 /F1 9 Tf
 (- 2013: BC Control Auditores Independentes -> individual auditor \(name omitted\). The outgoing) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  equivalência patrimonial ou possíveis efeitos que pudessem gerar a revisão dos balanços) Tj
-T*
-/F1 9 Tf
-(  daquelas companhias em 31 de dezembro de 2012.” \(original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4558 >>
+<< /Length 4547 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  daquelas companhias em 31 de dezembro de 2012.” \(original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- Excerpt omitted; see the auditor's report in the document) Tj
@@ -1105,9 +1108,6 @@ T*
 T*
 /F2 11 Tf
 (Today's information \(outside the reference date\)) Tj
-T*
-/F1 9 Tf
-(Registry status: CANCELADA. Source: CVM registry of listed companies \(cad_cia_aberta.csv\), in) Tj
 ET
 BT
 50 50 Td
@@ -1125,11 +1125,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1763 >>
+<< /Length 1876 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Registry status: CANCELADA. Source: CVM registry of listed companies \(cad_cia_aberta.csv\), in) Tj
 T*
 /F1 9 Tf
 (the version downloaded for the project, not on the reference date.) Tj
@@ -1226,16 +1229,16 @@ xref
 0000007720 00000 n 
 0000011633 00000 n 
 0000011781 00000 n 
-0000015907 00000 n 
-0000016055 00000 n 
-0000021287 00000 n 
-0000021435 00000 n 
-0000026046 00000 n 
-0000026194 00000 n 
-0000028010 00000 n 
+0000015958 00000 n 
+0000016106 00000 n 
+0000021333 00000 n 
+0000021481 00000 n 
+0000026081 00000 n 
+0000026229 00000 n 
 0000028158 00000 n 
+0000028306 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-28208
+28356
 %%EOF

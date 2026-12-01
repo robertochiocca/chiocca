@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4974 >>
+<< /Length 5080 >>
 stream
 BT
 13 TL
@@ -585,22 +585,25 @@ T*
 (2010\): 6 documentos de fato relevante e 9 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 22/03/2016: Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  Amazônia S.A.) Tj
+(- 22/03/2016: “Venda da totalidade das ações que possui da Controlada Springer Plásticos da) Tj
 T*
 /F1 9 Tf
-(- 29/10/2015: Divulgação de procedimentos e cronograma para enquadrar cotações de ações) Tj
+(  Amazônia S.A.”) Tj
+T*
+/F1 9 Tf
+(- 29/10/2015: “Divulgação de procedimentos e cronograma para enquadrar cotações de ações”) Tj
 T*
 /F1 9 Tf
 (- 23/10/2015: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
 T*
 /F1 9 Tf
-(- 13/04/2015: Venda de participação societária em controlada) Tj
+(- 13/04/2015: “Venda de participação societária em controlada”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,8 +738,6 @@ T*
 T*
 /F1 9 Tf
 (O leitor não encontrou nota com "partes relacionadas" no título.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -754,11 +755,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4103 >>
+<< /Length 4020 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Notas explicativas · Risco sacado e forfait) Tj
@@ -915,9 +918,6 @@ T*
 T*
 /F2 11 Tf
 (Informação de hoje \(fora da data de referência\)) Tj
-T*
-/F1 9 Tf
-(Situação no cadastro: CANCELADA. Fonte: cadastro de companhias abertas da CVM) Tj
 ET
 BT
 50 50 Td
@@ -935,11 +935,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 360 >>
+<< /Length 455 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Situação no cadastro: CANCELADA. Fonte: cadastro de companhias abertas da CVM) Tj
 T*
 /F1 9 Tf
 (\(cad_cia_aberta.csv\), na versão baixada para o projeto, não na data de referência.) Tj
@@ -980,14 +983,14 @@ xref
 0000007485 00000 n 
 0000010995 00000 n 
 0000011143 00000 n 
-0000016170 00000 n 
-0000016318 00000 n 
-0000020474 00000 n 
-0000020622 00000 n 
-0000021034 00000 n 
-0000021182 00000 n 
+0000016276 00000 n 
+0000016424 00000 n 
+0000020497 00000 n 
+0000020645 00000 n 
+0000021152 00000 n 
+0000021300 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21232
+21350
 %%EOF

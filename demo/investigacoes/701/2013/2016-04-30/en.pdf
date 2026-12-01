@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4495 >>
+<< /Length 4566 >>
 stream
 BT
 13 TL
@@ -237,25 +237,28 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-04-29: Plano de Outorga de Opção de Compra de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-05-01: Renúncia de membros do Conselho de Administração) Tj
+(- 2016-04-29: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 2015-05-01: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -364,9 +367,6 @@ T*
 T*
 /F1 9 Tf
 (\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
-T*
-/F1 9 Tf
-(person name \(docs/leitor_medida_f1_2.json\).) Tj
 ET
 BT
 50 50 Td
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4491 >>
+<< /Length 4456 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -547,9 +550,6 @@ T*
 T*
 /F1 9 Tf
 (  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
-T*
-/F1 9 Tf
-(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 1322 >>
+<< /Length 1420 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
@@ -652,14 +655,14 @@ xref
 0000000430 00000 n 
 0000003991 00000 n 
 0000004137 00000 n 
-0000008684 00000 n 
-0000008830 00000 n 
-0000013374 00000 n 
-0000013522 00000 n 
-0000014897 00000 n 
-0000015045 00000 n 
+0000008755 00000 n 
+0000008901 00000 n 
+0000013410 00000 n 
+0000013558 00000 n 
+0000015031 00000 n 
+0000015179 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-15095
+15229
 %%EOF

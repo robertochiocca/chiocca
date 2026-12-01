@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4882 >>
+<< /Length 4894 >>
 stream
 BT
 13 TL
@@ -606,28 +606,31 @@ T*
 (2010\): 10 documentos de fato relevante e 27 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/07/2014: ALIENAÇÃO DE PARTICIPAÇÃO ACIONÁRIA RELEVANTE) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 03/06/2014: Resposta ao Ofício BOVESPA - falência) Tj
+(- 29/07/2014: “ALIENAÇÃO DE PARTICIPAÇÃO ACIONÁRIA RELEVANTE”) Tj
 T*
 /F1 9 Tf
-(- 15/04/2014: Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
+(- 03/06/2014: “Resposta ao Ofício BOVESPA - falência”) Tj
 T*
 /F1 9 Tf
-(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral) Tj
+(- 15/04/2014: “Conquista de nova e expressiva carteira de serviços||Demonstrações Financeiras) Tj
 T*
 /F1 9 Tf
-(- 11/09/2013: Criação de Subsidiária Integral - processo de registro na JUCERJA) Tj
+(  2012 e 2013||Ratifica Plano de Recuperação e criação Subsidiária Integral”) Tj
 T*
 /F1 9 Tf
-(- 14/08/2013: Homologação em 13/08/2013 do Plano de Recuperação Judicial) Tj
+(- 11/09/2013: “Criação de Subsidiária Integral - processo de registro na JUCERJA”) Tj
 T*
 /F1 9 Tf
-(- 24/07/2013: COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL) Tj
+(- 14/08/2013: “Homologação em 13/08/2013 do Plano de Recuperação Judicial”) Tj
+T*
+/F1 9 Tf
+(- 24/07/2013: “COMUNICAÇÃO FATO RELEVANTE - APROVAÇÃO RECUPERAÇÃO JUDICIAL”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
-T*
-/F1 9 Tf
-(família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4423 >>
+<< /Length 4523 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
 T*
 /F1 9 Tf
 (Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
@@ -919,8 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  Por isso as três famílias não se somam.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -938,11 +939,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1199 >>
+<< /Length 1211 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limitações) Tj
@@ -1022,14 +1025,14 @@ xref
 0000007576 00000 n 
 0000011037 00000 n 
 0000011185 00000 n 
-0000016120 00000 n 
-0000016268 00000 n 
-0000020744 00000 n 
-0000020892 00000 n 
-0000022144 00000 n 
-0000022292 00000 n 
+0000016132 00000 n 
+0000016280 00000 n 
+0000020856 00000 n 
+0000021004 00000 n 
+0000022268 00000 n 
+0000022416 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22342
+22466
 %%EOF

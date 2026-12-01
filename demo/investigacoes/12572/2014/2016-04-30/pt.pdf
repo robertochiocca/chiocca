@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4906 >>
+<< /Length 4948 >>
 stream
 BT
 13 TL
@@ -579,22 +579,25 @@ T*
 (2010\): 7 documentos de fato relevante e 55 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 27/11/2015: Liminar Efeito Suspensivo) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 14/07/2015: Operação Imobiliária Parque Industrial) Tj
+(- 27/11/2015: “Liminar Efeito Suspensivo”) Tj
 T*
 /F1 9 Tf
-(- 11/06/2015: ATUALIZAÇÃO DA SITUAÇÃO DA OPERAÇÃO ATIVO IMOBILIÁRIO) Tj
+(- 14/07/2015: “Operação Imobiliária Parque Industrial”) Tj
 T*
 /F1 9 Tf
-(- 19/03/2015: Operação Ativo Imobiliário) Tj
+(- 11/06/2015: “ATUALIZAÇÃO DA SITUAÇÃO DA OPERAÇÃO ATIVO IMOBILIÁRIO”) Tj
 T*
 /F1 9 Tf
-(- 25/08/2014: ADESÃO AO REFIS DA COPA - Lei 12.996/14) Tj
+(- 19/03/2015: “Operação Ativo Imobiliário”) Tj
+T*
+/F1 9 Tf
+(- 25/08/2014: “ADESÃO AO REFIS DA COPA - Lei 12.996/14”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [saldos; provisão para créditos de liquidação duvidosa] “\(-\) Provisão para Perdas Ativo Não) Tj
-T*
-/F1 9 Tf
-(  Circulante \(7.201\) - \(403\) \(297\) \(7.901\) -” \(p. 7\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4255 >>
+<< /Length 4323 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Circulante \(7.201\) - \(403\) \(297\) \(7.901\) -” \(p. 7\)) Tj
 T*
 /F1 9 Tf
 (- Trecho omitido; ver página 7 do documento) Tj
@@ -917,8 +920,6 @@ T*
 T*
 /F1 9 Tf
 (localização.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -936,11 +937,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 815 >>
+<< /Length 827 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Motor) Tj
@@ -1001,14 +1004,14 @@ xref
 0000007486 00000 n 
 0000011008 00000 n 
 0000011156 00000 n 
-0000016115 00000 n 
-0000016263 00000 n 
-0000020571 00000 n 
-0000020719 00000 n 
-0000021586 00000 n 
-0000021734 00000 n 
+0000016157 00000 n 
+0000016305 00000 n 
+0000020681 00000 n 
+0000020829 00000 n 
+0000021708 00000 n 
+0000021856 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21784
+21906
 %%EOF

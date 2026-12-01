@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4355 >>
+<< /Length 4375 >>
 stream
 BT
 13 TL
@@ -237,22 +237,25 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
 T*
 /F1 9 Tf
-(- 2014-04-30: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-04-30: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (- [subsidiaries] “Débitos com controladas 4.120 4.120” \(p. 8, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [parent company; subsidiaries] “A controladora é devedora da controlada de um mútuo. O prazo) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4461 >>
+<< /Length 4459 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [parent company; subsidiaries] “A controladora é devedora da controlada de um mútuo. O prazo) Tj
 T*
 /F1 9 Tf
 (  de pagamento do mutuo é por” \(p. 8, original excerpt in Portuguese\)) Tj
@@ -546,9 +549,6 @@ T*
 T*
 /F2 11 Tf
 (Limitations) Tj
-T*
-/F1 9 Tf
-(- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
 ET
 BT
 50 50 Td
@@ -566,11 +566,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 994 >>
+<< /Length 1108 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
 T*
 /F1 9 Tf
 (  and do not trigger alerts) Tj
@@ -637,14 +640,14 @@ xref
 0000000430 00000 n 
 0000003991 00000 n 
 0000004137 00000 n 
-0000008544 00000 n 
-0000008690 00000 n 
-0000013204 00000 n 
-0000013352 00000 n 
-0000014398 00000 n 
-0000014546 00000 n 
+0000008564 00000 n 
+0000008710 00000 n 
+0000013222 00000 n 
+0000013370 00000 n 
+0000014531 00000 n 
+0000014679 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-14596
+14729
 %%EOF

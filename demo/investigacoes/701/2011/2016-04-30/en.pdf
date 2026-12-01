@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4475 >>
+<< /Length 4583 >>
 stream
 BT
 13 TL
@@ -246,25 +246,28 @@ T*
 (documents and 13 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2014-05-01 to 2016-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2016-04-29: Plano de Outorga de Opção de Compra de Ações) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2015-05-01: Renúncia de membros do Conselho de Administração) Tj
+(- 2016-04-29: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-31: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 2015-05-01: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 2014-07-31: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 2014-07-15: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 2014-07-01: Início dos estudos para incorporação de controlada) Tj
+(- 2014-07-15: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 2014-07-01: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -364,9 +367,6 @@ T*
 T*
 /F1 9 Tf
 (signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
-T*
-/F1 9 Tf
-(absence.) Tj
 ET
 BT
 50 50 Td
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4480 >>
+<< /Length 4450 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(absence.) Tj
 T*
 /F1 9 Tf
 (How the reader was tested: 22 held-out cases, a single measurement with the frozen reader) Tj
@@ -547,9 +550,6 @@ T*
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
-T*
-/F1 9 Tf
-(  the three families are not added up.) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2966 >>
+<< /Length 3022 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  the three families are not added up.) Tj
 T*
 /F1 9 Tf
 T*
@@ -717,14 +720,14 @@ xref
 0000000430 00000 n 
 0000004103 00000 n 
 0000004249 00000 n 
-0000008776 00000 n 
-0000008922 00000 n 
-0000013455 00000 n 
-0000013603 00000 n 
-0000016622 00000 n 
-0000016770 00000 n 
+0000008884 00000 n 
+0000009030 00000 n 
+0000013533 00000 n 
+0000013681 00000 n 
+0000016756 00000 n 
+0000016904 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16820
+16954
 %%EOF

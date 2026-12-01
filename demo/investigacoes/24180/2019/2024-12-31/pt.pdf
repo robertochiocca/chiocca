@@ -200,7 +200,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4435 >>
+<< /Length 4450 >>
 stream
 BT
 13 TL
@@ -243,31 +243,34 @@ T*
 (2010\): 58 documentos de fato relevante e 273 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 12/12/2024: Eleição de Diretor Vice-Presidente Financeiro) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 08/04/2024: Resgate antecipado da totalidade das debêntures da 3ª \(terceira\) emissão) Tj
+(- 12/12/2024: “Eleição de Diretor Vice-Presidente Financeiro”) Tj
 T*
 /F1 9 Tf
-(- 01/04/2024: Alteração do Diretor Vice-Presidente Financeiro) Tj
+(- 08/04/2024: “Resgate antecipado da totalidade das debêntures da 3ª \(terceira\) emissão”) Tj
 T*
 /F1 9 Tf
-(- 15/08/2023: Eleição CFO) Tj
+(- 01/04/2024: “Alteração do Diretor Vice-Presidente Financeiro”) Tj
 T*
 /F1 9 Tf
-(- 02/06/2023: Acordos DOJ-SEC \(versão 2\)) Tj
+(- 15/08/2023: “Eleição CFO”) Tj
 T*
 /F1 9 Tf
-(- 11/05/2023: Acordo - SEC) Tj
+(- 02/06/2023: “Acordos DOJ-SEC” \(versão 2\)) Tj
 T*
 /F1 9 Tf
-(- 24/04/2023: Acordo com DOJ) Tj
+(- 11/05/2023: “Acordo - SEC”) Tj
 T*
 /F1 9 Tf
-(- 09/03/2023: Afastamento do CFO) Tj
+(- 24/04/2023: “Acordo com DOJ”) Tj
+T*
+/F1 9 Tf
+(- 09/03/2023: “Afastamento do CFO”) Tj
 T*
 /F1 9 Tf
 (- 19/01/2023: assunto omitido \(possível nome de pessoa\); ver o documento na CVM) Tj
@@ -367,9 +370,6 @@ T*
 T*
 /F1 9 Tf
 (família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
-T*
-/F1 9 Tf
-(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 ET
 BT
 50 50 Td
@@ -387,11 +387,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5287 >>
+<< /Length 5288 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 T*
 /F1 9 Tf
 (precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
@@ -554,9 +557,6 @@ T*
 T*
 /F1 9 Tf
 (  critérios definidos nesse Pronunciamento Técnico e são consistentes em relação às) Tj
-T*
-/F1 9 Tf
-(  demonstrações contábeis individuais e consolidadas tomadas em conjunto.” \(cortado no fim da) Tj
 ET
 BT
 50 50 Td
@@ -574,11 +574,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3889 >>
+<< /Length 3887 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  demonstrações contábeis individuais e consolidadas tomadas em conjunto.” \(cortado no fim da) Tj
 T*
 /F1 9 Tf
 (  frase\)) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (\(diferença de 191,1\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(método direto\) 6.01.06 Pagamentos de despesas e obrigações: 378,2 na versão usada,) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 1017 >>
+<< /Length 1131 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(método direto\) 6.01.06 Pagamentos de despesas e obrigações: 378,2 na versão usada,) Tj
 T*
 /F1 9 Tf
 (536,9 no comparativo \(diferença de 158,7\)) Tj
@@ -823,16 +826,16 @@ xref
 0000000437 00000 n 
 0000003919 00000 n 
 0000004065 00000 n 
-0000008552 00000 n 
-0000008698 00000 n 
-0000014038 00000 n 
-0000014186 00000 n 
-0000018128 00000 n 
-0000018276 00000 n 
-0000019346 00000 n 
-0000019494 00000 n 
+0000008567 00000 n 
+0000008713 00000 n 
+0000014054 00000 n 
+0000014202 00000 n 
+0000018142 00000 n 
+0000018290 00000 n 
+0000019474 00000 n 
+0000019622 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-19544
+19672
 %%EOF

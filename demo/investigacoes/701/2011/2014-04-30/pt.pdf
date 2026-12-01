@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4417 >>
+<< /Length 4470 >>
 stream
 BT
 13 TL
@@ -243,10 +243,13 @@ T*
 (2010\): 3 documentos de fato relevante e 9 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 30/04/2014: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 30/04/2014: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 T*
 /F1 9 Tf
 (Campos do item 18 do CPC 05 \(R1\)) Tj
-T*
-/F1 9 Tf
-(- Trecho omitido; ver página 8 do documento) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 3974 >>
+<< /Length 3934 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Trecho omitido; ver página 8 do documento) Tj
 T*
 /F1 9 Tf
 (- [saldos] “Débitos com controladas 12.396 12.396” \(p. 8\)) Tj
@@ -544,9 +547,6 @@ T*
 T*
 /F1 9 Tf
 (motor v1 \(estudo 1\), branch estudo-1-final, commit 8c9a823; chiocca.v2 \(produto, fases B a F1\);) Tj
-T*
-/F1 9 Tf
-(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 ET
 BT
 50 50 Td
@@ -564,11 +564,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2229 >>
+<< /Length 2330 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(leitor-f1-2 \(commit dd688da\). A data da geração está no manifesto da demonstração) Tj
 T*
 /F1 9 Tf
 (\(demo/manifesto.json\).) Tj
@@ -675,14 +678,14 @@ xref
 0000000430 00000 n 
 0000004209 00000 n 
 0000004355 00000 n 
-0000008824 00000 n 
-0000008970 00000 n 
-0000012997 00000 n 
-0000013145 00000 n 
-0000015427 00000 n 
-0000015575 00000 n 
+0000008877 00000 n 
+0000009023 00000 n 
+0000013010 00000 n 
+0000013158 00000 n 
+0000015541 00000 n 
+0000015689 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-15625
+15739
 %%EOF

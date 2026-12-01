@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4337 >>
+<< /Length 4351 >>
 stream
 BT
 13 TL
@@ -258,10 +258,13 @@ T*
 (fact documents and 114 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2023-01-24: Extinta divida tributária de 1.2bi) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2023-01-24: “Extinta divida tributária de 1.2bi”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (Auditor rotation: under CVM Resolution No. 23/2021, art. 31, the same independent auditor may) Tj
-T*
-/F1 9 Tf
-(not serve the same client for more than five consecutive fiscal years, with a minimum interval) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4931 >>
+<< /Length 4943 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(not serve the same client for more than five consecutive fiscal years, with a minimum interval) Tj
 T*
 /F1 9 Tf
 (of three fiscal years before being hired again; under art. 31-A, the term is up to ten) Tj
@@ -550,9 +553,6 @@ T*
 T*
 /F1 9 Tf
 (Form of 2015, version 5, filed on 2016-05-05.) Tj
-T*
-/F1 9 Tf
-(It is the only version available in the open data; earlier versions are not there.) Tj
 ET
 BT
 50 50 Td
@@ -570,11 +570,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3457 >>
+<< /Length 3557 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(It is the only version available in the open data; earlier versions are not there.) Tj
 T*
 /F1 9 Tf
 (- Related party \(name omitted\) · Controladora · Contrato de Mutuo conforme registrado na) Tj
@@ -736,14 +739,14 @@ xref
 0000000430 00000 n 
 0000004125 00000 n 
 0000004271 00000 n 
-0000008660 00000 n 
-0000008806 00000 n 
-0000013790 00000 n 
-0000013938 00000 n 
-0000017448 00000 n 
-0000017596 00000 n 
+0000008674 00000 n 
+0000008820 00000 n 
+0000013816 00000 n 
+0000013964 00000 n 
+0000017574 00000 n 
+0000017722 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-17646
+17772
 %%EOF

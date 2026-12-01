@@ -571,7 +571,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3975 >>
+<< /Length 4115 >>
 stream
 BT
 13 TL
@@ -654,58 +654,61 @@ T*
 (fact documents and 119 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2020-05-01 to 2022-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2020-05-01 to 2022-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2022-02-01: Criação da Vem Conveniência) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2022-01-28: Programa de Recompra de Ações AMER3) Tj
+(- 2022-02-01: “Criação da Vem Conveniência”) Tj
 T*
 /F1 9 Tf
-(- 2021-11-03: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia \(versions 1) Tj
+(- 2022-01-28: “Programa de Recompra de Ações AMER3”) Tj
+T*
+/F1 9 Tf
+(- 2021-11-03: “Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia” \(versions 1) Tj
 T*
 /F1 9 Tf
 (  and 2\)) Tj
 T*
 /F1 9 Tf
-(- 2021-11-01: Conclusão da aquisição do Hortifruti Natural da Terra) Tj
+(- 2021-11-01: “Conclusão da aquisição do Hortifruti Natural da Terra”) Tj
 T*
 /F1 9 Tf
-(- 2021-10-18: Potencial combinação das bases acionárias) Tj
+(- 2021-10-18: “Potencial combinação das bases acionárias”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Divulgação de Projeções de Sinergias) Tj
+(- 2021-08-12: “Divulgação de Projeções de Sinergias”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Programa de Recompra de Ações AMER3) Tj
+(- 2021-08-12: “Programa de Recompra de Ações AMER3”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-12: Contratação de Formador de Mercado) Tj
+(- 2021-08-12: “Contratação de Formador de Mercado”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-11: Aquisição Hortifruti Natural da Terra) Tj
+(- 2021-08-11: “Aquisição Hortifruti Natural da Terra”) Tj
 T*
 /F1 9 Tf
-(- 2021-08-05: Vazamento de Informação) Tj
+(- 2021-08-05: “Vazamento de Informação”) Tj
 T*
 /F1 9 Tf
-(- 2021-05-10: Eleição de Conselho de Administração||Reforma Estatutária) Tj
+(- 2021-05-10: “Eleição de Conselho de Administração||Reforma Estatutária”) Tj
 T*
 /F1 9 Tf
-(- 2021-04-28: Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia \(version 2\)) Tj
+(- 2021-04-28: “Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2021-02-19: Potencial combinação operacional de negócios) Tj
+(- 2021-02-19: “Potencial combinação operacional de negócios”) Tj
 T*
 /F1 9 Tf
 (- 2020-12-29: subject omitted \(possible person's name\); see the document at the CVM) Tj
 T*
 /F1 9 Tf
-(- 2020-07-06: Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
+(- 2020-07-06: “Estudo sobre a possibilidade de realização de aumento de capital por subscrição) Tj
 T*
 /F1 9 Tf
-(  privada) Tj
+(  privada”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -738,8 +741,6 @@ T*
 T*
 /F1 9 Tf
 (53 applicable checks; 0 failed.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -757,11 +758,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5137 >>
+<< /Length 5036 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Auditor's report and auditor \(factual section; no alert\)) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  uma vez que as debêntures foram objeto de colocação privada, sem qualquer esforço de venda) Tj
-T*
-/F1 9 Tf
-(  perante investidores, totalmente subscrita pela BWU Comércio Entretenimento S.A., subsidiária) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5129 >>
+<< /Length 5137 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  perante investidores, totalmente subscrita pela BWU Comércio Entretenimento S.A., subsidiária) Tj
 T*
 /F1 9 Tf
 (  integral da controladora Lojas Americanas S.A. Os requisitos e” \(p. 32, original excerpt in) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (  em relação ao ano anterior. Nesse contexto, os Principais Assuntos de Auditoria, bem como) Tj
-T*
-/F1 9 Tf
-(  nossa abordagem de auditoria, mantiveram-se substancialmente alinhados àqueles do ano) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4600 >>
+<< /Length 4693 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  nossa abordagem de auditoria, mantiveram-se substancialmente alinhados àqueles do ano) Tj
 T*
 /F1 9 Tf
 (  anterior, exceto pela inclusão de PAA sobre a contabilidade de hedge de fluxo de caixa adotada) Tj
@@ -1296,8 +1299,6 @@ T*
 T*
 /F1 9 Tf
 (leitor-f1-2 \(commit dd688da\). The generation date is in the demo manifest \(demo/manifesto.json\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -1315,11 +1316,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 2733 >>
+<< /Length 2745 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Today's information \(outside the reference date\)) Tj
@@ -1449,18 +1452,18 @@ xref
 0000007790 00000 n 
 0000011485 00000 n 
 0000011633 00000 n 
-0000015661 00000 n 
-0000015809 00000 n 
-0000020999 00000 n 
-0000021147 00000 n 
-0000026329 00000 n 
-0000026477 00000 n 
-0000031130 00000 n 
-0000031278 00000 n 
-0000034064 00000 n 
-0000034212 00000 n 
+0000015801 00000 n 
+0000015949 00000 n 
+0000021038 00000 n 
+0000021186 00000 n 
+0000026376 00000 n 
+0000026524 00000 n 
+0000031270 00000 n 
+0000031418 00000 n 
+0000034216 00000 n 
+0000034364 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-34262
+34414
 %%EOF

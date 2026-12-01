@@ -13,7 +13,7 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Symbol >>
 endobj
 5 0 obj
-<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R] /Count 8 >>
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R] /Count 9 >>
 endobj
 6 0 obj
 << /Length 3272 >>
@@ -190,7 +190,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 1 of 8) Tj
+(Page 1 of 9) Tj
 ET
 endstream
 endobj
@@ -378,7 +378,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 2 of 8) Tj
+(Page 2 of 9) Tj
 ET
 endstream
 endobj
@@ -561,7 +561,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 3 of 8) Tj
+(Page 3 of 9) Tj
 ET
 endstream
 endobj
@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4729 >>
+<< /Length 4823 >>
 stream
 BT
 13 TL
@@ -594,13 +594,16 @@ T*
 (documents and 68 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2013-12-13: AquisiÁ„o de Debentures Simples emitidas pela empresa Hercules S/A - F·brica de) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  talheres) Tj
+(- 2013-12-13: ìAquisiÁ„o de Debentures Simples emitidas pela empresa Hercules S/A - F·brica de) Tj
+T*
+/F1 9 Tf
+(  talheresî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  vendas corrente serviÁos serviÁos Hercules S.A - F·brica deî \(p. 16, original excerpt in) Tj
-T*
-/F1 9 Tf
-(  Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -747,7 +747,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 4 of 8) Tj
+(Page 4 of 9) Tj
 ET
 endstream
 endobj
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5280 >>
+<< /Length 5203 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [associates] ìO saldo de R$ 272.469 em 31 de dezembro de 2010 com a coligada Hercules S.A.) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [other matters] ìOutros Assuntos DemonstraÁıes do valor adicionado Examinamos, tambÈm, as) Tj
 ET
 BT
 50 50 Td
@@ -935,7 +935,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 5 of 8) Tj
+(Page 5 of 9) Tj
 ET
 endstream
 endobj
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4407 >>
+<< /Length 4425 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [other matters] ìOutros Assuntos DemonstraÁıes do valor adicionado Examinamos, tambÈm, as) Tj
 T*
 /F1 9 Tf
 (  demonstraÁıes individual e consolidada do valor adicionado \(DVA\), referentes ao exercÌcio) Tj
@@ -1104,9 +1107,6 @@ T*
 (Name in today's registry: MUNDIAL S.A - PRODUTOS DE CONSUMO.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Annex: full list of differences in the following year's comparative \(R$) Tj
 ET
 BT
 50 50 Td
@@ -1116,7 +1116,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 6 of 8) Tj
+(Page 6 of 9) Tj
 ET
 endstream
 endobj
@@ -1124,11 +1124,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4792 >>
+<< /Length 4769 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Annex: full list of differences in the following year's comparative \(R$) Tj
 T*
 /F2 11 Tf
 (million\)) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of 2.0\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DRE 3.07 Resultado Antes dos Tributos sobre o Lucro: 31.7 in the version used, 33.7 in the) Tj
 ET
 BT
 50 50 Td
@@ -1306,7 +1306,7 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 7 of 8) Tj
+(Page 7 of 9) Tj
 ET
 endstream
 endobj
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4748 >>
+<< /Length 4799 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DRE 3.07 Resultado Antes dos Tributos sobre o Lucro: 31.7 in the version used, 33.7 in the) Tj
 T*
 /F1 9 Tf
 (comparative \(difference of 2.0\)) Tj
@@ -1484,6 +1487,28 @@ T*
 T*
 /F1 9 Tf
 (\(b\) DFC \(indirect method\) 6.01.01.12 VariaÁ„o Cambial de Fornecedores: 0.0 in the version used,) Tj
+ET
+BT
+50 50 Td
+/F1 7.5 Tf
+(Statistical signal based on public financial statements. Not an accusation, not investment advice.) Tj
+ET
+BT
+50 40 Td
+/F1 7.5 Tf
+(Page 8 of 9) Tj
+ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
+endobj
+22 0 obj
+<< /Length 257 >>
+stream
+BT
+13 TL
+50 800 Td
 T*
 /F1 9 Tf
 (0.0 in the comparative \(difference of Å0.0\)) Tj
@@ -1496,43 +1521,45 @@ ET
 BT
 50 40 Td
 /F1 7.5 Tf
-(Page 8 of 8) Tj
+(Page 9 of 9) Tj
 ET
 endstream
 endobj
-21 0 obj
-<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
+23 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 22 0 R >>
 endobj
-22 0 obj
+24 0 obj
 << /Type /Catalog /Pages 5 0 R >>
 endobj
 xref
-0 23
+0 25
 0000000000 65535 f 
 0000000015 00000 n 
 0000000109 00000 n 
 0000000195 00000 n 
 0000000286 00000 n 
 0000000353 00000 n 
-0000000458 00000 n 
-0000003782 00000 n 
-0000003928 00000 n 
-0000007391 00000 n 
-0000007537 00000 n 
-0000011161 00000 n 
-0000011309 00000 n 
-0000016091 00000 n 
-0000016239 00000 n 
-0000021572 00000 n 
-0000021720 00000 n 
-0000026180 00000 n 
-0000026328 00000 n 
-0000031173 00000 n 
-0000031321 00000 n 
-0000036122 00000 n 
-0000036270 00000 n 
+0000000465 00000 n 
+0000003789 00000 n 
+0000003935 00000 n 
+0000007398 00000 n 
+0000007544 00000 n 
+0000011168 00000 n 
+0000011316 00000 n 
+0000016192 00000 n 
+0000016340 00000 n 
+0000021596 00000 n 
+0000021744 00000 n 
+0000026222 00000 n 
+0000026370 00000 n 
+0000031192 00000 n 
+0000031340 00000 n 
+0000036192 00000 n 
+0000036340 00000 n 
+0000036649 00000 n 
+0000036797 00000 n 
 trailer
-<< /Size 23 /Root 22 0 R >>
+<< /Size 25 /Root 24 0 R >>
 startxref
-36320
+36847
 %%EOF

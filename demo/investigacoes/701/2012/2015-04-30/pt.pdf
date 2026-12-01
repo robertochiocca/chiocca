@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4632 >>
+<< /Length 4639 >>
 stream
 BT
 13 TL
@@ -246,22 +246,25 @@ T*
 (2010\): 6 documentos de fato relevante e 13 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 31/07/2014: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 31/07/2014: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 15/07/2014: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 01/07/2014: Início dos estudos para incorporação de controlada) Tj
+(- 15/07/2014: “Incorporação de controlada”) Tj
 T*
 /F1 9 Tf
-(- 30/04/2014: Alteração da Política de Divulgação de Ato ou Fato Relevante) Tj
+(- 01/07/2014: “Início dos estudos para incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 30/04/2014: “Alteração da Política de Divulgação de Ato ou Fato Relevante”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -364,9 +367,6 @@ T*
 T*
 /F1 9 Tf
 (família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
-T*
-/F1 9 Tf
-(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 ET
 BT
 50 50 Td
@@ -384,11 +384,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4071 >>
+<< /Length 4125 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
 T*
 /F1 9 Tf
 (precisão 0,973, cobertura 0,915, conferência literal em 146 de 146 trechos, nenhum nome de) Tj
@@ -547,9 +550,6 @@ T*
 T*
 /F1 9 Tf
 (- Os modelos de risco usam números que podem estar manipulados \(Pereira e Martins 2015, p. 29\).) Tj
-T*
-/F1 9 Tf
-(  Por isso as três famílias não se somam.) Tj
 ET
 BT
 50 50 Td
@@ -567,11 +567,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 2585 >>
+<< /Length 2644 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Por isso as três famílias não se somam.) Tj
 T*
 /F1 9 Tf
 T*
@@ -705,14 +708,14 @@ xref
 0000000430 00000 n 
 0000004209 00000 n 
 0000004355 00000 n 
-0000009039 00000 n 
-0000009185 00000 n 
-0000013309 00000 n 
-0000013457 00000 n 
-0000016095 00000 n 
-0000016243 00000 n 
+0000009046 00000 n 
+0000009192 00000 n 
+0000013370 00000 n 
+0000013518 00000 n 
+0000016215 00000 n 
+0000016363 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-16293
+16413
 %%EOF

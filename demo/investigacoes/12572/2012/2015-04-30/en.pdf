@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4727 >>
+<< /Length 4820 >>
 stream
 BT
 13 TL
@@ -585,13 +585,16 @@ T*
 (documents and 42 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2013-05-01 to 2015-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2015-03-19: Operação Ativo Imobiliário) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2014-08-25: ADESÃO AO REFIS DA COPA - Lei 12.996/14) Tj
+(- 2015-03-19: “Operação Ativo Imobiliário”) Tj
+T*
+/F1 9 Tf
+(- 2014-08-25: “ADESÃO AO REFIS DA COPA - Lei 12.996/14”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] “Débitos com Controladas Passivo Não Circulante 188 188 23” \(p. 7, original excerpt) Tj
-T*
-/F1 9 Tf
-(  in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4476 >>
+<< /Length 4404 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [amount of the transactions] “Receitas de Vendas Receitas - - - - -” \(p. 7, original excerpt) Tj
@@ -917,9 +920,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -937,11 +937,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 823 >>
+<< /Length 930 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 38 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -1004,14 +1007,14 @@ xref
 0000007523 00000 n 
 0000010906 00000 n 
 0000011054 00000 n 
-0000015834 00000 n 
-0000015982 00000 n 
-0000020511 00000 n 
-0000020659 00000 n 
-0000021534 00000 n 
-0000021682 00000 n 
+0000015927 00000 n 
+0000016075 00000 n 
+0000020532 00000 n 
+0000020680 00000 n 
+0000021662 00000 n 
+0000021810 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21732
+21860
 %%EOF

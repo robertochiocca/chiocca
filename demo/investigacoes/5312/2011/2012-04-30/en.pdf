@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4930 >>
+<< /Length 4950 >>
 stream
 BT
 13 TL
@@ -585,19 +585,22 @@ T*
 (documents and 40 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2012-01-20: Conversões de Ações, Direito de Retirada e Migração NM.) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2011-06-29: Migração para o Novo Mercado) Tj
+(- 2012-01-20: “Conversões de Ações, Direito de Retirada e Migração NM.”) Tj
 T*
 /F1 9 Tf
-(- 2011-02-14: Processo de Adjudicação no Estado do RGS de imóvel) Tj
+(- 2011-06-29: “Migração para o Novo Mercado”) Tj
 T*
 /F1 9 Tf
-(- 2010-08-25: Adesão ao Programa de parcelamento de Débitos de ICMS do RGS) Tj
+(- 2011-02-14: “Processo de Adjudicação no Estado do RGS de imóvel”) Tj
+T*
+/F1 9 Tf
+(- 2010-08-25: “Adesão ao Programa de parcelamento de Débitos de ICMS do RGS”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (  então controlada Eberle S.A., hoje,” \(p. 14, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [subsidiaries] “As demais transações com as empresas controladas referem-se a transferências) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4888 >>
+<< /Length 4886 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [subsidiaries] “As demais transações com as empresas controladas referem-se a transferências) Tj
 T*
 /F1 9 Tf
 (  de numerários na modalidade de conta corrente entre as empresas.” \(p. 15, original excerpt in) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  financeira refletida no desequilíbrio de seu capital de giro. A Companhia possui créditos a) Tj
-T*
-/F1 9 Tf
-(  receber de empresas relacionadas, descritos na Nota Explicativa 9, no valor de R$ 364.475 mil,) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 3958 >>
+<< /Length 4072 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  receber de empresas relacionadas, descritos na Nota Explicativa 9, no valor de R$ 364.475 mil,) Tj
 T*
 /F1 9 Tf
 (  demonstrado no realizável a longo prazo, cuja recuperação é incerta, tendo em vista a situação) Tj
@@ -1127,14 +1130,14 @@ xref
 0000007543 00000 n 
 0000010925 00000 n 
 0000011073 00000 n 
-0000016056 00000 n 
-0000016204 00000 n 
-0000021145 00000 n 
-0000021293 00000 n 
-0000025304 00000 n 
-0000025452 00000 n 
+0000016076 00000 n 
+0000016224 00000 n 
+0000021163 00000 n 
+0000021311 00000 n 
+0000025436 00000 n 
+0000025584 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-25502
+25634
 %%EOF

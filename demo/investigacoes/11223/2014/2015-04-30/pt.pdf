@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5016 >>
+<< /Length 5044 >>
 stream
 BT
 13 TL
@@ -588,13 +588,16 @@ T*
 (2010\): 6 documentos de fato relevante e 34 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2013 a 30/04/2015\), com o) Tj
 T*
 /F1 9 Tf
-(- 12/11/2014: PAGAMENTO DO PASSIVO TRABALHISTA PREVISTO NO PLANO DE RECUPERAÇÃO.) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 22/09/2014: Alteração na forma de publicação de Atos e Fatos Relevantes) Tj
+(- 12/11/2014: “PAGAMENTO DO PASSIVO TRABALHISTA PREVISTO NO PLANO DE RECUPERAÇÃO.”) Tj
+T*
+/F1 9 Tf
+(- 22/09/2014: “Alteração na forma de publicação de Atos e Fatos Relevantes”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -735,9 +738,6 @@ T*
 T*
 /F1 9 Tf
 (- [pessoal-chave da administração] “Remuneração da Diretoria 1.174 1.406 1.174 1.406” \(p. 23\)) Tj
-T*
-/F1 9 Tf
-(- [pessoal-chave da administração] “2.602 3.216 2.602 3.216” \(p. 23\)) Tj
 ET
 BT
 50 50 Td
@@ -755,11 +755,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4231 >>
+<< /Length 4207 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [pessoal-chave da administração] “2.602 3.216 2.602 3.216” \(p. 23\)) Tj
 T*
 /F1 9 Tf
 (- [pessoal-chave da administração] “O pessoal-chave da Administração inclui os conselheiros de) Tj
@@ -917,9 +920,6 @@ T*
 (  projeto e não geram alerta) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidências no JSON: 38 linhas da DFP, cada uma com documento, versão, data de entrega, conta e) Tj
 ET
 BT
 50 50 Td
@@ -937,11 +937,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 921 >>
+<< /Length 1033 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidências no JSON: 38 linhas da DFP, cada uma com documento, versão, data de entrega, conta e) Tj
 T*
 /F1 9 Tf
 (localização.) Tj
@@ -1007,14 +1010,14 @@ xref
 0000007538 00000 n 
 0000010990 00000 n 
 0000011138 00000 n 
-0000016207 00000 n 
-0000016355 00000 n 
-0000020639 00000 n 
-0000020787 00000 n 
-0000021760 00000 n 
-0000021908 00000 n 
+0000016235 00000 n 
+0000016383 00000 n 
+0000020643 00000 n 
+0000020791 00000 n 
+0000021877 00000 n 
+0000022025 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-21958
+22075
 %%EOF

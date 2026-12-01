@@ -569,17 +569,20 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4585 >>
+<< /Length 4687 >>
 stream
 BT
 13 TL
 50 800 Td
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2012 a 30/04/2014\), com o) Tj
 T*
 /F1 9 Tf
-(- 09/08/2012: Acordo Comercial Operacional) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 09/08/2012: “Acordo Comercial Operacional”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -733,8 +736,6 @@ T*
 T*
 /F1 9 Tf
 (- Trecho omitido; ver o relatório do auditor no documento) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -752,11 +753,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3028 >>
+<< /Length 3040 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Formulário de Referência) Tj
@@ -910,12 +913,12 @@ xref
 0000007481 00000 n 
 0000011057 00000 n 
 0000011205 00000 n 
-0000015843 00000 n 
-0000015991 00000 n 
-0000019072 00000 n 
-0000019220 00000 n 
+0000015945 00000 n 
+0000016093 00000 n 
+0000019186 00000 n 
+0000019334 00000 n 
 trailer
 << /Size 17 /Root 16 0 R >>
 startxref
-19270
+19384
 %%EOF

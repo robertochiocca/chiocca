@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4502 >>
+<< /Length 4510 >>
 stream
 BT
 13 TL
@@ -624,13 +624,16 @@ T*
 (2010\): 4 documentos de fato relevante e 61 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 T*
 /F1 9 Tf
-(- 20/01/2012: Conversıes de AÁıes, Direito de Retirada e MigraÁ„o NM.) Tj
+(assunto entre aspas, como entregue ‡ CVM \(citaÁ„o do documento, n„o texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 29/06/2011: MigraÁ„o para o Novo Mercado) Tj
+(- 20/01/2012: ìConversıes de AÁıes, Direito de Retirada e MigraÁ„o NM.î) Tj
+T*
+/F1 9 Tf
+(- 29/06/2011: ìMigraÁ„o para o Novo Mercadoî) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento est„o no) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (Como o leitor foi testado: 22 casos guardados, medida ˙nica com o leitor congelado \(dd688da\):) Tj
-T*
-/F1 9 Tf
-(precis„o 0,973, cobertura 0,915, conferÍncia literal em 146 de 146 trechos, nenhum nome de) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4750 >>
+<< /Length 4749 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(precis„o 0,973, cobertura 0,915, conferÍncia literal em 146 de 146 trechos, nenhum nome de) Tj
 T*
 /F1 9 Tf
 (pessoa fÌsica \(docs/leitor_medida_f1_2.json\).) Tj
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (  desequilÌbrio de seu capital de giro. A Companhia possui crÈditos a receber de empresas) Tj
-T*
-/F1 9 Tf
-(  relacionadas, descritos na Nota Explicativa 9, no valor de R$ 364.475 mil, demonstrado no) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4239 >>
+<< /Length 4233 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  relacionadas, descritos na Nota Explicativa 9, no valor de R$ 364.475 mil, demonstrado no) Tj
 T*
 /F1 9 Tf
 (  realiz·vel a longo prazo, cuja recuperaÁ„o È incerta, tendo em vista a situaÁ„o patrimonial e) Tj
@@ -1104,9 +1107,6 @@ T*
 T*
 /F1 9 Tf
 (\(a\) BPA 1 Ativo Total: 887,5 na vers„o usada, 842,6 no comparativo \(diferenÁa de Å44,9\)) Tj
-T*
-/F1 9 Tf
-(\(a\) BPP 2.02 Passivo N„o Circulante: 480,3 na vers„o usada, 435,4 no comparativo \(diferenÁa de) Tj
 ET
 BT
 50 50 Td
@@ -1124,11 +1124,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4726 >>
+<< /Length 4817 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(a\) BPP 2.02 Passivo N„o Circulante: 480,3 na vers„o usada, 435,4 no comparativo \(diferenÁa de) Tj
 T*
 /F1 9 Tf
 (Å44,9\)) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(b\) BPA 1.02 Ativo N„o Circulante: 664,1 na vers„o usada, 654,7 no comparativo \(diferenÁa de) Tj
-T*
-/F1 9 Tf
-(Å9,4\)) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 2487 >>
+<< /Length 2511 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Å9,4\)) Tj
 T*
 /F1 9 Tf
 (\(b\) BPA 1.02.01.06.01 Imposto de Renda e ContribuiÁ„o Social Diferidos: 10,1 na vers„o usada,) Tj
@@ -1440,18 +1443,18 @@ xref
 0000007536 00000 n 
 0000011633 00000 n 
 0000011781 00000 n 
-0000016336 00000 n 
-0000016484 00000 n 
-0000021287 00000 n 
-0000021435 00000 n 
-0000025727 00000 n 
-0000025875 00000 n 
-0000030654 00000 n 
-0000030802 00000 n 
-0000033342 00000 n 
-0000033490 00000 n 
+0000016344 00000 n 
+0000016492 00000 n 
+0000021294 00000 n 
+0000021442 00000 n 
+0000025728 00000 n 
+0000025876 00000 n 
+0000030746 00000 n 
+0000030894 00000 n 
+0000033458 00000 n 
+0000033606 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-33540
+33656
 %%EOF

@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4730 >>
+<< /Length 4746 >>
 stream
 BT
 13 TL
@@ -657,10 +657,13 @@ T*
 (documents and 6 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-01-18: CompensaÁ„o de CrÈditos de Prejuizo Fiscal) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
+T*
+/F1 9 Tf
+(- 2024-01-18: ìCompensaÁ„o de CrÈditos de Prejuizo Fiscalî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -737,9 +740,6 @@ T*
 T*
 /F1 9 Tf
 (- 2018: BDO RCS Auditores Independentes SS -> RSM Brasil Auditores Independentes - Sociedade) Tj
-T*
-/F1 9 Tf
-(  Simples \(transition: two firms in the 2018 FCA\). The outgoing firm audited 1 consecutive) Tj
 ET
 BT
 50 50 Td
@@ -757,11 +757,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4994 >>
+<< /Length 4990 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  Simples \(transition: two firms in the 2018 FCA\). The outgoing firm audited 1 consecutive) Tj
 T*
 /F1 9 Tf
 (  fiscal years \(2016 to 2016\), by the start and end dates in the FCA.) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (- [balances] ì\(1.128\)35.100 2.249 36.221î \(p. 21, original excerpt in Portuguese\)) Tj
-T*
-/F1 9 Tf
-(- [amount of the transactions; terms and conditions] ìDespesas financeiras ñ valores decorrentes) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4692 >>
+<< /Length 4708 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [amount of the transactions; terms and conditions] ìDespesas financeiras ñ valores decorrentes) Tj
 T*
 /F1 9 Tf
 (  do reconhecimento, no resultado, das variaÁıes monet·rias e/ou juros incidentes nos contratos) Tj
@@ -1109,9 +1112,6 @@ T*
 T*
 /F1 9 Tf
 (  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
-T*
-/F1 9 Tf
-(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 ET
 BT
 50 50 Td
@@ -1129,11 +1129,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4295 >>
+<< /Length 4277 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  chance without assuming independent years \(8.56 assuming independent years\).) Tj
 T*
 /F1 9 Tf
 (- Risk models use numbers that may be manipulated \(Pereira and Martins 2015, p. 29\). That is why) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (of 32.8\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DFC \(indirect method\) 6.02.01 Dividendos Recebidos de Coligadas: 20.3 in the version used,) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 1051 >>
+<< /Length 1167 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DFC \(indirect method\) 6.02.01 Dividendos Recebidos de Coligadas: 20.3 in the version used,) Tj
 T*
 /F1 9 Tf
 (0.0 in the comparative \(difference of Å20.3\)) Tj
@@ -1386,18 +1389,18 @@ xref
 0000007779 00000 n 
 0000011319 00000 n 
 0000011467 00000 n 
-0000016250 00000 n 
-0000016398 00000 n 
-0000021445 00000 n 
-0000021593 00000 n 
-0000026338 00000 n 
-0000026486 00000 n 
-0000030834 00000 n 
-0000030982 00000 n 
-0000032086 00000 n 
-0000032234 00000 n 
+0000016266 00000 n 
+0000016414 00000 n 
+0000021457 00000 n 
+0000021605 00000 n 
+0000026366 00000 n 
+0000026514 00000 n 
+0000030844 00000 n 
+0000030992 00000 n 
+0000032212 00000 n 
+0000032360 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-32284
+32410
 %%EOF

@@ -570,7 +570,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4507 >>
+<< /Length 4576 >>
 stream
 BT
 13 TL
@@ -618,28 +618,31 @@ T*
 (documents and 19 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2010-05-01 to 2012-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2011-12-22: Aporte de Capital CEB DistribuiÁ„o S.A.||Aporte de Capital contabilizado como) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.) Tj
+(- 2011-12-22: ìAporte de Capital CEB DistribuiÁ„o S.A.||Aporte de Capital contabilizado como) Tj
 T*
 /F1 9 Tf
-(- 2011-12-20: Lei N∫ 4.697 de 16 de dezembro de 2011, que destina crÈdito especial ‡ CEB.) Tj
+(  Adiantamento para Futuro Aumento de Capital - AFAC na companhia.î) Tj
 T*
 /F1 9 Tf
-(- 2011-09-28: InformaÁıes sobre a contrataÁ„o de emprÈstimo junto ao Banco Nacional de) Tj
+(- 2011-12-20: ìLei N∫ 4.697 de 16 de dezembro de 2011, que destina crÈdito especial ‡ CEB.î) Tj
 T*
 /F1 9 Tf
-(  Desenvolvimento EconÙmico e Social - BNDES) Tj
+(- 2011-09-28: ìInformaÁıes sobre a contrataÁ„o de emprÈstimo junto ao Banco Nacional de) Tj
 T*
 /F1 9 Tf
-(- 2010-05-17: Encerramento do Termo de Confidencialidade CEBxCEMIG||RegovaÁ„o Decreto 30.434/09) Tj
+(  Desenvolvimento EconÙmico e Social - BNDESî) Tj
 T*
 /F1 9 Tf
-(  - Grupo de Trabalho para estudos operaÁ„o no mercado) Tj
+(- 2010-05-17: ìEncerramento do Termo de Confidencialidade CEBxCEMIG||RegovaÁ„o Decreto 30.434/09) Tj
+T*
+/F1 9 Tf
+(  - Grupo de Trabalho para estudos operaÁ„o no mercadoî) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (\(dd688da\): precision 0.973, coverage 0.915, literal check on 146 of 146 excerpts, no natural-) Tj
-T*
-/F1 9 Tf
-(person name \(docs/leitor_medida_f1_2.json\).) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4631 >>
+<< /Length 4582 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(person name \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
 T*
@@ -923,9 +926,6 @@ T*
 T*
 /F1 9 Tf
 (- [basis for the opinion] ìBase para opini„o com ressalva sobre as demonstraÁıes financeiras) Tj
-T*
-/F1 9 Tf
-(  individuais e consolidadas 5. Parcela do saldo consolidado da rubrica ìDepÛsitos e bloqueios) Tj
 ET
 BT
 50 50 Td
@@ -943,11 +943,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 4966 >>
+<< /Length 4971 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  individuais e consolidadas 5. Parcela do saldo consolidado da rubrica ìDepÛsitos e bloqueios) Tj
 T*
 /F1 9 Tf
 (  judiciais - Ativo n„o circulanteî, no valor de R$ 7,4 milhıes, em 31 de dezembro de 2010 \(Nota) Tj
@@ -1107,9 +1110,6 @@ T*
 (  and do not trigger alerts) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Evidence in the JSON: 36 DFP lines, each with document, version, filing date, account and) Tj
 ET
 BT
 50 50 Td
@@ -1127,11 +1127,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4418 >>
+<< /Length 4413 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Evidence in the JSON: 36 DFP lines, each with document, version, filing date, account and) Tj
 T*
 /F1 9 Tf
 (location.) Tj
@@ -1294,9 +1297,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of Å16.1\)) Tj
-T*
-/F1 9 Tf
-(\(b\) BPA 1.02.02.01.04 Outras ParticipaÁıes Societ·rias: 1.7 in the version used, 13.3 in the) Tj
 ET
 BT
 50 50 Td
@@ -1314,11 +1314,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 4451 >>
+<< /Length 4448 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) BPA 1.02.02.01.04 Outras ParticipaÁıes Societ·rias: 1.7 in the version used, 13.3 in the) Tj
 T*
 /F1 9 Tf
 (comparative \(difference of 11.6\)) Tj
@@ -1484,9 +1487,6 @@ T*
 T*
 /F1 9 Tf
 (\(difference of 0.8\)) Tj
-T*
-/F1 9 Tf
-(\(b\) DRE 3.11.01 AtribuÌdo a SÛcios da Empresa Controladora: 2.8 in the version used, 2.0 in the) Tj
 ET
 BT
 50 50 Td
@@ -1504,11 +1504,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 20 0 R >>
 endobj
 22 0 obj
-<< /Length 893 >>
+<< /Length 1008 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(\(b\) DRE 3.11.01 AtribuÌdo a SÛcios da Empresa Controladora: 2.8 in the version used, 2.0 in the) Tj
 T*
 /F1 9 Tf
 (comparative \(difference of Å0.7\)) Tj
@@ -1570,20 +1573,20 @@ xref
 0000007577 00000 n 
 0000011597 00000 n 
 0000011745 00000 n 
-0000016305 00000 n 
-0000016453 00000 n 
-0000021137 00000 n 
-0000021285 00000 n 
-0000026304 00000 n 
-0000026452 00000 n 
-0000030923 00000 n 
-0000031071 00000 n 
-0000035575 00000 n 
-0000035723 00000 n 
-0000036668 00000 n 
-0000036816 00000 n 
+0000016374 00000 n 
+0000016522 00000 n 
+0000021157 00000 n 
+0000021305 00000 n 
+0000026329 00000 n 
+0000026477 00000 n 
+0000030943 00000 n 
+0000031091 00000 n 
+0000035592 00000 n 
+0000035740 00000 n 
+0000036801 00000 n 
+0000036949 00000 n 
 trailer
 << /Size 25 /Root 24 0 R >>
 startxref
-36866
+36999
 %%EOF

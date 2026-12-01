@@ -197,7 +197,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4534 >>
+<< /Length 4598 >>
 stream
 BT
 13 TL
@@ -234,25 +234,28 @@ T*
 (2010\): 8 documentos de fato relevante e 13 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2014 a 30/04/2016\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/04/2016: Plano de Outorga de Opção de Compra de Ações) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 01/05/2015: Renúncia de membros do Conselho de Administração) Tj
+(- 29/04/2016: “Plano de Outorga de Opção de Compra de Ações”) Tj
 T*
 /F1 9 Tf
-(- 31/07/2014: Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
+(- 01/05/2015: “Renúncia de membros do Conselho de Administração”) Tj
 T*
 /F1 9 Tf
-(  Fusão da Companhia) Tj
+(- 31/07/2014: “Alteração do estatuto social||Reorganização Societária - Incorporação, Cisão ou) Tj
 T*
 /F1 9 Tf
-(- 15/07/2014: Incorporação de controlada) Tj
+(  Fusão da Companhia”) Tj
 T*
 /F1 9 Tf
-(- 01/07/2014: Início dos estudos para incorporação de controlada) Tj
+(- 15/07/2014: “Incorporação de controlada”) Tj
+T*
+/F1 9 Tf
+(- 01/07/2014: “Início dos estudos para incorporação de controlada”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -363,9 +366,6 @@ T*
 (pessoa física \(docs/leitor_medida_f1_2.json\).) Tj
 T*
 /F1 9 Tf
-T*
-/F1 9 Tf
-(Notas explicativas · Partes relacionadas) Tj
 ET
 BT
 50 50 Td
@@ -383,11 +383,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4285 >>
+<< /Length 4331 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Notas explicativas · Partes relacionadas) Tj
 T*
 /F1 9 Tf
 (Nota: NOTA 9. PARTES RELACIONADAS \(páginas 8 a 8\)) Tj
@@ -547,8 +550,6 @@ T*
 T*
 /F1 9 Tf
 (  Por isso as três famílias não se somam.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -566,11 +567,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 1174 >>
+<< /Length 1186 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limitações) Tj
@@ -646,14 +649,14 @@ xref
 0000000430 00000 n 
 0000004025 00000 n 
 0000004171 00000 n 
-0000008757 00000 n 
-0000008903 00000 n 
-0000013241 00000 n 
-0000013389 00000 n 
-0000014616 00000 n 
-0000014764 00000 n 
+0000008821 00000 n 
+0000008967 00000 n 
+0000013351 00000 n 
+0000013499 00000 n 
+0000014738 00000 n 
+0000014886 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-14814
+14936
 %%EOF

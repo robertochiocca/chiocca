@@ -198,7 +198,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4492 >>
+<< /Length 4519 >>
 stream
 BT
 13 TL
@@ -249,31 +249,34 @@ T*
 (fact documents and 98 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-11-14: Alteração de Marca Corporativa) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-09-30: Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
+(- 2024-11-14: “Alteração de Marca Corporativa”) Tj
 T*
 /F1 9 Tf
-(  Acordo de Acionistas) Tj
+(- 2024-09-30: “Aporte de Capital em Empresa Investida||Celebração, Alteração ou Rescisão de) Tj
 T*
 /F1 9 Tf
-(- 2023-10-30: Divulgação de Operação) Tj
+(  Acordo de Acionistas”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Reapresentação - Correção de data para "18 de agosto de 2023" no documento) Tj
+(- 2023-10-30: “Divulgação de Operação”) Tj
 T*
 /F1 9 Tf
-(- 2023-08-23: Distrato do Acordo de Acionistas da Escola Mais) Tj
+(- 2023-08-23: “Reapresentação - Correção de data para "18 de agosto de 2023" no documento”) Tj
 T*
 /F1 9 Tf
-(- 2023-05-05: Celebração, Alteração ou Rescisão de Acordo de Acionistas) Tj
+(- 2023-08-23: “Distrato do Acordo de Acionistas da Escola Mais”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-14: Aprovação de Aumento de Capital dentro do limite autorizado) Tj
+(- 2023-05-05: “Celebração, Alteração ou Rescisão de Acordo de Acionistas”) Tj
+T*
+/F1 9 Tf
+(- 2023-04-14: “Aprovação de Aumento de Capital dentro do limite autorizado”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -365,9 +368,6 @@ T*
 T*
 /F1 9 Tf
 (  audited 1 consecutive fiscal years \(2019 to 2019\), by the start and end dates in the FCA.) Tj
-T*
-/F1 9 Tf
-(Auditor rotation: under CVM Resolution No. 23/2021, art. 31, the same independent auditor may) Tj
 ET
 BT
 50 50 Td
@@ -385,11 +385,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4319 >>
+<< /Length 4400 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Auditor rotation: under CVM Resolution No. 23/2021, art. 31, the same independent auditor may) Tj
 T*
 /F1 9 Tf
 (not serve the same client for more than five consecutive fiscal years, with a minimum interval) Tj
@@ -546,9 +549,6 @@ T*
 (  the three families are not added up.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Limitations) Tj
 ET
 BT
 50 50 Td
@@ -566,11 +566,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 1108 >>
+<< /Length 1138 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Limitations) Tj
 T*
 /F1 9 Tf
 (- Context indicators \(Altman Z'' and Piotroski F\) were not validated in Brazil by this project) Tj
@@ -640,14 +643,14 @@ xref
 0000000430 00000 n 
 0000004047 00000 n 
 0000004193 00000 n 
-0000008737 00000 n 
-0000008883 00000 n 
-0000013255 00000 n 
-0000013403 00000 n 
-0000014564 00000 n 
-0000014712 00000 n 
+0000008764 00000 n 
+0000008910 00000 n 
+0000013363 00000 n 
+0000013511 00000 n 
+0000014702 00000 n 
+0000014850 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-14762
+14900
 %%EOF

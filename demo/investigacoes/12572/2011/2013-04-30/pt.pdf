@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4835 >>
+<< /Length 4870 >>
 stream
 BT
 13 TL
@@ -588,10 +588,13 @@ T*
 (2010\): 2 documentos de fato relevante e 33 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/05/2011 a 30/04/2013\), com o) Tj
 T*
 /F1 9 Tf
-(- 09/08/2012: Acordo Comercial Operacional) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 09/08/2012: “Acordo Comercial Operacional”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -734,9 +737,6 @@ T*
 T*
 /F1 9 Tf
 (O leitor não encontrou menção a risco sacado, forfait ou convênio com fornecedores nas notas) Tj
-T*
-/F1 9 Tf
-(desta DFP. Ausência de menção não prova ausência da operação.) Tj
 ET
 BT
 50 50 Td
@@ -754,11 +754,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 3925 >>
+<< /Length 3992 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(desta DFP. Ausência de menção não prova ausência da operação.) Tj
 T*
 /F1 9 Tf
 T*
@@ -915,8 +918,6 @@ T*
 T*
 /F1 9 Tf
 (Nome no cadastro de hoje: RECRUSUL SA.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -934,11 +935,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 2481 >>
+<< /Length 2493 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Anexo: lista completa das diferenças do comparativo do ano seguinte \(R$) Tj
@@ -1057,14 +1060,14 @@ xref
 0000007484 00000 n 
 0000011133 00000 n 
 0000011281 00000 n 
-0000016169 00000 n 
-0000016317 00000 n 
-0000020295 00000 n 
-0000020443 00000 n 
-0000022977 00000 n 
-0000023125 00000 n 
+0000016204 00000 n 
+0000016352 00000 n 
+0000020397 00000 n 
+0000020545 00000 n 
+0000023091 00000 n 
+0000023239 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-23175
+23289
 %%EOF

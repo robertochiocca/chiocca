@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5062 >>
+<< /Length 5113 >>
 stream
 BT
 13 TL
@@ -585,22 +585,25 @@ T*
 (2010\): 14 documentos de fato relevante e 90 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 29/12/2024: Decisão judicial) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
 T*
 /F1 9 Tf
-(- 27/12/2024: Decisão judicial) Tj
+(- 29/12/2024: “Decisão judicial”) Tj
 T*
 /F1 9 Tf
-(- 28/11/2024: Convocação AGO 30/12/2024) Tj
+(- 27/12/2024: “Decisão judicial”) Tj
 T*
 /F1 9 Tf
-(- 09/09/2024: Cancelamento AGO e outras disposições) Tj
+(- 28/11/2024: “Convocação AGO 30/12/2024”) Tj
 T*
 /F1 9 Tf
-(- 20/08/2024: Esclarecimentos s/Publicação em 16/08/2024 NSC Santa - AGO \(versão 2\)) Tj
+(- 09/09/2024: “Cancelamento AGO e outras disposições”) Tj
+T*
+/F1 9 Tf
+(- 20/08/2024: “Esclarecimentos s/Publicação em 16/08/2024 NSC Santa - AGO” \(versão 2\)) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -736,9 +739,6 @@ T*
 (308/1999, revogada pela Resolução \(art. 40, I\). Troca de auditor é fato, não alerta.) Tj
 T*
 /F1 9 Tf
-T*
-/F2 11 Tf
-(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4255 >>
+<< /Length 4212 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F2 11 Tf
+(Trechos dos documentos \(copiados; não gera alerta\)) Tj
 T*
 /F1 9 Tf
 (Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (- No estudo 1, 49,9% das empresa-anos não financeiras avaliadas \(48,3% incluindo as financeiras\)) Tj
-T*
-/F1 9 Tf
-(  ficaram em alerta, e o número de acertos não superou o acaso num teste descritivo feito depois) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 1600 >>
+<< /Length 1714 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  ficaram em alerta, e o número de acertos não superou o acaso num teste descritivo feito depois) Tj
 T*
 /F1 9 Tf
 (  do resultado: 7 acertos em 13 casos acertáveis, contra 7,37 esperados ao acaso sem supor anos) Tj
@@ -1037,14 +1040,14 @@ xref
 0000007692 00000 n 
 0000011172 00000 n 
 0000011320 00000 n 
-0000016435 00000 n 
-0000016583 00000 n 
-0000020891 00000 n 
-0000021039 00000 n 
-0000022692 00000 n 
-0000022840 00000 n 
+0000016486 00000 n 
+0000016634 00000 n 
+0000020899 00000 n 
+0000021047 00000 n 
+0000022814 00000 n 
+0000022962 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-22890
+23012
 %%EOF

@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4747 >>
+<< /Length 4853 >>
 stream
 BT
 13 TL
@@ -603,19 +603,22 @@ T*
 (fact documents and 86 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-04-29: Incorporação Societária) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-04-29: Aprovação do grupamento e desdobramento das ações ordinárias) Tj
+(- 2024-04-29: “Incorporação Societária”) Tj
 T*
 /F1 9 Tf
-(- 2024-04-04: Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.) Tj
+(- 2024-04-29: “Aprovação do grupamento e desdobramento das ações ordinárias”) Tj
 T*
 /F1 9 Tf
-(- 2023-02-25: Acordo de transação/Parcelamento) Tj
+(- 2024-04-04: “Proposta de grupamento e desdobramento simultâneos de suas ações ordinárias.”) Tj
+T*
+/F1 9 Tf
+(- 2023-02-25: “Acordo de transação/Parcelamento”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F1 9 Tf
 (signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
-T*
-/F1 9 Tf
-(absence.) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5216 >>
+<< /Length 5181 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(absence.) Tj
 T*
 /F1 9 Tf
 (How the reader was tested: 22 held-out cases, a single measurement with the frozen reader) Tj
@@ -925,9 +928,6 @@ T*
 T*
 /F1 9 Tf
 (  por mútuo e Passivo por mútuo Controladora por vendas conta corrente e conta corrente Outras”) Tj
-T*
-/F1 9 Tf
-(  \(p. 18, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -945,11 +945,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5280 >>
+<< /Length 5230 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  \(p. 18, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- [balances] “Saldo em 31/12/2014 304 17.301.638 35.462 62.338 6.924” \(p. 18, original excerpt) Tj
@@ -1113,9 +1116,6 @@ T*
 T*
 /F1 9 Tf
 (  continham ressalva quanto aos saldos contábeis passivos e de resultado relativos às suas) Tj
-T*
-/F1 9 Tf
-(  obrigações fiscais, incluindo obrigações sociais.” \(cut at the end of a sentence, original) Tj
 ET
 BT
 50 50 Td
@@ -1133,11 +1133,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 4549 >>
+<< /Length 4648 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  obrigações fiscais, incluindo obrigações sociais.” \(cut at the end of a sentence, original) Tj
 T*
 /F1 9 Tf
 (  excerpt in Portuguese\)) Tj
@@ -1299,8 +1302,6 @@ T*
 T*
 /F1 9 Tf
 (  the three families are not added up.) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -1318,11 +1319,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 18 0 R >>
 endobj
 20 0 obj
-<< /Length 1153 >>
+<< /Length 1165 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F2 11 Tf
 (Limitations) Tj
@@ -1399,18 +1402,18 @@ xref
 0000007501 00000 n 
 0000010933 00000 n 
 0000011081 00000 n 
-0000015881 00000 n 
-0000016029 00000 n 
-0000021298 00000 n 
-0000021446 00000 n 
-0000026779 00000 n 
-0000026927 00000 n 
-0000031529 00000 n 
-0000031677 00000 n 
-0000032883 00000 n 
-0000033031 00000 n 
+0000015987 00000 n 
+0000016135 00000 n 
+0000021369 00000 n 
+0000021517 00000 n 
+0000026800 00000 n 
+0000026948 00000 n 
+0000031649 00000 n 
+0000031797 00000 n 
+0000033015 00000 n 
+0000033163 00000 n 
 trailer
 << /Size 23 /Root 22 0 R >>
 startxref
-33081
+33213
 %%EOF

@@ -200,7 +200,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4822 >>
+<< /Length 4824 >>
 stream
 BT
 13 TL
@@ -243,10 +243,13 @@ T*
 (2010\): 51 documentos de fato relevante e 182 documentos de comunicado ao mercado.) Tj
 T*
 /F1 9 Tf
-(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\):) Tj
+(Fatos relevantes entregues nos 24 meses antes da data \(de 01/01/2023 a 31/12/2024\), com o) Tj
 T*
 /F1 9 Tf
-(- 09/11/2023: Aquisição de Ações de Emissão da Própria Companhia) Tj
+(assunto entre aspas, como entregue à CVM \(citação do documento, não texto do Chiocca\):) Tj
+T*
+/F1 9 Tf
+(- 09/11/2023: “Aquisição de Ações de Emissão da Própria Companhia”) Tj
 T*
 /F1 9 Tf
 (Os fatos relevantes mais antigos, os comunicados ao mercado e o link de cada documento estão no) Tj
@@ -367,9 +370,6 @@ T*
 T*
 /F1 9 Tf
 (Trechos copiados dos documentos, com a página, e a tabela do Formulário de Referência. Não é) Tj
-T*
-/F1 9 Tf
-(família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
 ET
 BT
 50 50 Td
@@ -387,11 +387,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 4944 >>
+<< /Length 4958 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(família de sinais: não gera alerta, nota nem ordenação. Ausência de menção não prova ausência.) Tj
 T*
 /F1 9 Tf
 (Como o leitor foi testado: 22 casos guardados, medida única com o leitor congelado \(dd688da\):) Tj
@@ -556,9 +559,6 @@ T*
 T*
 /F1 9 Tf
 (- [termos e condições] “Pessoal Chave da Administração Sem prazo - 919 - -” \(p. 39\)) Tj
-T*
-/F1 9 Tf
-(- [termos e condições] “Depósitos à vista \(d\) \(4.046\) \(422\) - -” \(p. 39\)) Tj
 ET
 BT
 50 50 Td
@@ -576,11 +576,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 5232 >>
+<< /Length 5227 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [termos e condições] “Depósitos à vista \(d\) \(4.046\) \(422\) - -” \(p. 39\)) Tj
 T*
 /F1 9 Tf
 (- [termos e condições] “,Too Seguros S.A. Sem prazo \(337\) \(337\) - -” \(p. 39\)) Tj
@@ -746,9 +749,6 @@ T*
 T*
 /F1 9 Tf
 (- [termos e condições] “,Too Seguros S.A. Sem prazo 31.910 23.121 - -” \(p. 40\)) Tj
-T*
-/F1 9 Tf
-(- [termos e condições] “Pan Corretora de Seguros Ltda. Sem prazo 24 24 - -” \(p. 40\)) Tj
 ET
 BT
 50 50 Td
@@ -766,11 +766,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 5320 >>
+<< /Length 5411 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- [termos e condições] “Pan Corretora de Seguros Ltda. Sem prazo 24 24 - -” \(p. 40\)) Tj
 T*
 /F1 9 Tf
 (- [termos e condições] “Pessoal Chave da Administração Sem prazo - 919 - -” \(p. 40\)) Tj
@@ -936,8 +939,6 @@ T*
 T*
 /F1 9 Tf
 (A frase sobre condições de mercado é registrada como fato, sem prova \(CPC 05 \(R1\), item 23\).) Tj
-T*
-/F1 9 Tf
 ET
 BT
 50 50 Td
@@ -955,11 +956,13 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 5004 >>
+<< /Length 4901 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
 T*
 /F1 9 Tf
 (Notas explicativas · Risco sacado e forfait) Tj
@@ -1120,9 +1123,6 @@ T*
 T*
 /F1 9 Tf
 (  independentes \(8,56 supondo anos independentes\).) Tj
-T*
-/F1 9 Tf
-(- Os modelos de risco usam números que podem estar manipulados \(Pereira e Martins 2015, p. 29\).) Tj
 ET
 BT
 50 50 Td
@@ -1140,11 +1140,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 16 0 R >>
 endobj
 18 0 obj
-<< /Length 1242 >>
+<< /Length 1357 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(- Os modelos de risco usam números que podem estar manipulados \(Pereira e Martins 2015, p. 29\).) Tj
 T*
 /F1 9 Tf
 (  Por isso as três famílias não se somam.) Tj
@@ -1225,20 +1228,20 @@ xref
 0000000451 00000 n 
 0000003708 00000 n 
 0000003854 00000 n 
-0000008728 00000 n 
-0000008874 00000 n 
-0000013871 00000 n 
-0000014019 00000 n 
-0000019304 00000 n 
-0000019452 00000 n 
-0000024825 00000 n 
-0000024973 00000 n 
-0000030030 00000 n 
-0000030178 00000 n 
-0000031473 00000 n 
-0000031621 00000 n 
+0000008730 00000 n 
+0000008876 00000 n 
+0000013887 00000 n 
+0000014035 00000 n 
+0000019315 00000 n 
+0000019463 00000 n 
+0000024927 00000 n 
+0000025075 00000 n 
+0000030029 00000 n 
+0000030177 00000 n 
+0000031587 00000 n 
+0000031735 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-31671
+31785
 %%EOF

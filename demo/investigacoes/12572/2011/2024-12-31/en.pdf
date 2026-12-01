@@ -569,7 +569,7 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 4770 >>
+<< /Length 4796 >>
 stream
 BT
 13 TL
@@ -597,28 +597,31 @@ T*
 (fact documents and 130 market notice documents.) Tj
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\):) Tj
+(Material facts filed in the 24 months before the date \(from 2023-01-01 to 2024-12-31\), with the) Tj
 T*
 /F1 9 Tf
-(- 2024-12-13: Remodelação Fabril) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2024-04-30: Grupamento de Ações) Tj
+(- 2024-12-13: “Remodelação Fabril”) Tj
 T*
 /F1 9 Tf
-(- 2023-04-28: Homologação do Aumento de Capital) Tj
+(- 2024-04-30: “Grupamento de Ações”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-24: Fato Relevante - Atualização acerca de Aumento de Capital e Proposta de) Tj
+(- 2023-04-28: “Homologação do Aumento de Capital”) Tj
 T*
 /F1 9 Tf
-(  Homologação) Tj
+(- 2023-03-24: “Fato Relevante - Atualização acerca de Aumento de Capital e Proposta de) Tj
 T*
 /F1 9 Tf
-(- 2023-03-13: Desempenho Operacional 2022) Tj
+(  Homologação”) Tj
 T*
 /F1 9 Tf
-(- 2023-03-02: Transação Tributária Lei nro 13.988/2020 e Portaria PGFN nro 6.757/2022) Tj
+(- 2023-03-13: “Desempenho Operacional 2022”) Tj
+T*
+/F1 9 Tf
+(- 2023-03-02: “Transação Tributária Lei nro 13.988/2020 e Portaria PGFN nro 6.757/2022”) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -736,9 +739,6 @@ T*
 T*
 /F2 11 Tf
 (Document excerpts \(copied; no alert\)) Tj
-T*
-/F1 9 Tf
-(Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
 ET
 BT
 50 50 Td
@@ -756,11 +756,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 12 0 R >>
 endobj
 14 0 obj
-<< /Length 4321 >>
+<< /Length 4322 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(Excerpts copied from the documents, with the page, and the Reference Form table. It is not a) Tj
 T*
 /F1 9 Tf
 (signal family: it generates no alert, score or ranking. Absence of mention does not prove) Tj
@@ -919,9 +922,6 @@ T*
 T*
 /F1 9 Tf
 (  companies\) were in alert, and the number of detections did not beat chance in a descriptive) Tj
-T*
-/F1 9 Tf
-(  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
 ET
 BT
 50 50 Td
@@ -939,11 +939,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 14 0 R >>
 endobj
 16 0 obj
-<< /Length 3847 >>
+<< /Length 3956 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  test done after the result: 7 detections in 13 detectable cases, against 7.37 expected by) Tj
 T*
 /F1 9 Tf
 (  chance without assuming independent years \(8.56 assuming independent years\).) Tj
@@ -1120,14 +1123,14 @@ xref
 0000007521 00000 n 
 0000011197 00000 n 
 0000011345 00000 n 
-0000016168 00000 n 
-0000016316 00000 n 
-0000020690 00000 n 
-0000020838 00000 n 
-0000024738 00000 n 
-0000024886 00000 n 
+0000016194 00000 n 
+0000016342 00000 n 
+0000020717 00000 n 
+0000020865 00000 n 
+0000024874 00000 n 
+0000025022 00000 n 
 trailer
 << /Size 19 /Root 18 0 R >>
 startxref
-24936
+25072
 %%EOF

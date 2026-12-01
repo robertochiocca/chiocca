@@ -200,41 +200,44 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 6 0 R >>
 endobj
 8 0 obj
-<< /Length 4769 >>
+<< /Length 4799 >>
 stream
 BT
 13 TL
 50 800 Td
 T*
 /F1 9 Tf
-(Material facts filed in the 24 months before the date \(from 2017-05-01 to 2019-04-30\):) Tj
+(Material facts filed in the 24 months before the date \(from 2017-05-01 to 2019-04-30\), with the) Tj
 T*
 /F1 9 Tf
-(- 2019-03-14: Deliberações AGO/E \(version 2\)) Tj
+(subject in quotation marks, as filed with the CVM \(quoted from the filing, not Chiocca's text\):) Tj
 T*
 /F1 9 Tf
-(- 2019-02-26: Conclusão do procedimento de bookbuilding da oferta pública) Tj
+(- 2019-03-14: “Deliberações AGO/E” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2019-02-15: Início de oferta pública com esforços restritos de distribuição secundária) Tj
+(- 2019-02-26: “Conclusão do procedimento de bookbuilding da oferta pública”) Tj
 T*
 /F1 9 Tf
-(- 2019-02-07: Projeções 2019) Tj
+(- 2019-02-15: “Início de oferta pública com esforços restritos de distribuição secundária”) Tj
 T*
 /F1 9 Tf
-(- 2018-10-31: Modificação de Projeções Divulgadas) Tj
+(- 2019-02-07: “Projeções 2019”) Tj
 T*
 /F1 9 Tf
-(- 2018-02-08: Divulgação de Guidance da Companhia \(version 3\)) Tj
+(- 2018-10-31: “Modificação de Projeções Divulgadas”) Tj
 T*
 /F1 9 Tf
-(- 2017-12-13: Exercício da Put Option - Africa RE \(version 2\)) Tj
+(- 2018-02-08: “Divulgação de Guidance da Companhia” \(version 3\)) Tj
 T*
 /F1 9 Tf
-(- 2017-11-06: Constituição da IRB Asset) Tj
+(- 2017-12-13: “Exercício da Put Option - Africa RE” \(version 2\)) Tj
 T*
 /F1 9 Tf
-(- 2017-09-28: Divulgação de Guidance da Companhia \(version 2\)) Tj
+(- 2017-11-06: “Constituição da IRB Asset”) Tj
+T*
+/F1 9 Tf
+(- 2017-09-28: “Divulgação de Guidance da Companhia” \(version 2\)) Tj
 T*
 /F1 9 Tf
 (Older material facts, the market notices and the link to each document are in the JSON and on) Tj
@@ -366,9 +369,6 @@ T*
 T*
 /F1 9 Tf
 (- [other related parties] “Referem-se a operações de resseguros e retrocessões realizadas com) Tj
-T*
-/F1 9 Tf
-(  empresas seguradoras que são acionistas desta Resseguradora, cujos montantes estão incluídos) Tj
 ET
 BT
 50 50 Td
@@ -386,11 +386,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 8 0 R >>
 endobj
 10 0 obj
-<< /Length 5402 >>
+<< /Length 5419 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  empresas seguradoras que são acionistas desta Resseguradora, cujos montantes estão incluídos) Tj
 T*
 /F1 9 Tf
 (  nos grupos "créditos das operações com resseguros e retrocessões" e "débitos das operações com) Tj
@@ -554,9 +557,6 @@ T*
 T*
 /F1 9 Tf
 (  abordagem de auditoria, mantiveram-se substancialmente alinhados àqueles do exercício) Tj
-T*
-/F1 9 Tf
-(  anterior.” \(cut at the end of a sentence, original excerpt in Portuguese\)) Tj
 ET
 BT
 50 50 Td
@@ -574,11 +574,14 @@ endobj
 << /Type /Page /Parent 5 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 2 0 R /F2 3 0 R /F3 4 0 R >> >> /Contents 10 0 R >>
 endobj
 12 0 obj
-<< /Length 3133 >>
+<< /Length 3228 >>
 stream
 BT
 13 TL
 50 800 Td
+T*
+/F1 9 Tf
+(  anterior.” \(cut at the end of a sentence, original excerpt in Portuguese\)) Tj
 T*
 /F1 9 Tf
 (- Excerpt omitted; see the auditor's report in the document) Tj
@@ -730,14 +733,14 @@ xref
 0000000430 00000 n 
 0000003849 00000 n 
 0000003995 00000 n 
-0000008816 00000 n 
-0000008962 00000 n 
-0000014417 00000 n 
-0000014565 00000 n 
-0000017751 00000 n 
-0000017899 00000 n 
+0000008846 00000 n 
+0000008992 00000 n 
+0000014464 00000 n 
+0000014612 00000 n 
+0000017893 00000 n 
+0000018041 00000 n 
 trailer
 << /Size 15 /Root 14 0 R >>
 startxref
-17949
+18091
 %%EOF
