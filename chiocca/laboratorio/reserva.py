@@ -5,12 +5,15 @@ O laboratório só lê:
 - os exercícios de 2011 a 2024 (o ano da data de referência, como no estudo); 2009 e 2010 só para os AAERs, quando a
   ficha declara, como na seção 8 do pré-registro dos EUA;
 - os 8-K e 8-K/A entregues até 30/04/2026, o horizonte registrado (desde 2004, quando o item 4.02 passou a existir,
-  como os episódios do estudo).
+  como os episódios do estudo);
+- os 10-Q e 10-Q/A de exercícios de 2011 a 2024, só para o R5 do US-EXP-006 (extensão aprovada por Roberto em
+  30/11/2026; `le_tags_10q`).
 
-Nenhum 10-K ou 10-K/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do
+Nenhum 10-K, 10-K/A, 10-Q ou 10-Q/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do
 `submissions.zip` de 29/11/2026. O filtro vem antes da leitura, pelas leituras congeladas do estudo:
 - nos Financial Statement Data Sets, `estudo.le_trimestre` com os exercícios da janela filtra o índice `sub.txt` antes
-  de abrir `num.txt` e `pre.txt`: os números das entregas fora da janela nunca são lidos;
+  de abrir `num.txt` e `pre.txt`: os números das entregas fora da janela nunca são lidos; os 10-Q passam pelo mesmo
+  índice (`dos_10q`) antes de abrir o `num.txt`;
 - no `submissions.zip`, `itens.entregas` só com os formulários 8-K e 8-K/A descarta cada entrega posterior a
   30/04/2026 ao percorrer o arquivo, antes de devolvê-la (nem os metadados dos 10-K são pedidos);
 - na tabela do cálculo único, as linhas fora da janela saem a cada bloco lido, e a coluna do desfecho só é lida quando
@@ -24,8 +27,10 @@ um trimestre que falte ou cujo SHA-256 não bata com o manifesto faz a leitura r
 from __future__ import annotations
 
 import io
+import re
 import zipfile
-from collections.abc import Iterable, Iterator
+from collections.abc import Iterable, Iterator, Mapping
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -168,3 +173,103 @@ def le_intermediario(nome: str, pasta: Path | None = None) -> tuple[pd.DataFrame
     if "exercicio" in t:
         confere_exercicios(t.exercicio)
     return t, procedencia.sha256(caminho)
+
+
+# ---- os 10-Q (extensão da reserva aprovada por Roberto em 30/11/2026, na ficha do US-EXP-006) ----
+
+FORMULARIOS_10Q = ("10-Q", "10-Q/A")
+ULTIMA_DATA_10Q = "20241231"
+FOLGA_DO_FIM_DO_EXERCICIO = 10  # dias entre o fim do exercício do 10-Q e a data de referência da empresa-ano
+
+
+def _dia(texto: str) -> date | None:
+    try:
+        return date(int(texto[:4]), int(texto[4:6]), int(texto[6:8])) if re.fullmatch(r"\d{8}", texto) else None
+    except ValueError:
+        return None
+
+
+def fim_do_exercicio_do_10q(period: str, fye: str) -> date | None:
+    """A data de fim do exercício a que um 10-Q pertence: a primeira data, a partir da data do 10-Q, com o mês e o dia
+    do `fye` do sub.txt (29/02 vira 28/02 nos anos sem ele); sem `fye` válido, None."""
+    d = _dia(str(period))
+    if d is None or not re.fullmatch(r"\d{4}", str(fye)):
+        return None
+    mes, dia = int(str(fye)[:2]), int(str(fye)[2:])
+    for ano in (d.year, d.year + 1):
+        try:
+            fim = date(ano, mes, dia)
+        except ValueError:
+            if (mes, dia) != (2, 29):
+                return None
+            fim = date(ano, 2, 28)
+        if fim >= d:
+            return fim
+    return None
+
+
+def dos_10q(sub: pd.DataFrame, exercicios_da_tabela: Mapping[str, Iterable[str]]) -> pd.DataFrame:
+    """Os 10-Q e 10-Q/A que a reserva deixa ler, com o fim do exercício de cada um, antes de qualquer número: o
+    exercício (o ano do fim do exercício, como o ano da data de referência do 10-K no estudo) de 2011 a 2024, o `fy` até
+    2024, a data do 10-Q até 31/12/2024 e, ainda, o fim do exercício a até 10 dias da data de referência de uma
+    empresa-ano da tabela (2011 a 2024) da mesma companhia, o que deixa de fora os exercícios de 52 ou 53 semanas que
+    terminam em janeiro de 2025."""
+    datas = {str(int(c)): [d for x in v if (d := _dia(str(x))) is not None] for c, v in exercicios_da_tabela.items()}
+    linhas = []
+    for r in sub.itertuples(index=False):
+        if r.form not in FORMULARIOS_10Q or not str(r.period) <= ULTIMA_DATA_10Q:
+            continue
+        fy = int(r.fy) if str(r.fy).isdigit() else None
+        fim = fim_do_exercicio_do_10q(str(r.period), str(r.fye))
+        if fim is None or fy is None or fy > EXERCICIOS.stop - 1 or fim.year not in EXERCICIOS:
+            continue
+        refs = datas.get(str(int(r.cik)), [])
+        if not any(abs((fim - x).days) <= FOLGA_DO_FIM_DO_EXERCICIO for x in refs):
+            continue
+        linhas.append({"adsh": r.adsh, "cik": str(int(r.cik)), "period": str(r.period), "fp": str(r.fp),
+                       "fim_do_exercicio": fim.strftime("%Y%m%d"), "filed": str(r.filed)})  # fmt: skip
+    return pd.DataFrame(linhas, columns=["adsh", "cik", "period", "fp", "fim_do_exercicio", "filed"])
+
+
+def confere_10q(fins: Iterable[str], periodos: Iterable[str]) -> None:
+    """Recusa se aparecer algum 10-Q de exercício fora de 2011 a 2024 ou com data depois de 31/12/2024."""
+    if fora := sorted({f[:4] for f in fins if int(f[:4]) not in EXERCICIOS}):
+        raise SystemExit(f"reserva: 10-Q de exercícios fora da janela: {fora}")
+    if any(p > ULTIMA_DATA_10Q for p in periodos):
+        raise SystemExit("reserva: 10-Q com data depois de 31/12/2024")
+
+
+def le_tags_10q(
+    tags: Iterable[str],
+    exercicios_da_tabela: Mapping[str, Iterable[str]],
+    escolhidos: Iterable[str] | None = None,
+    pasta: Path = fsds.PASTA,
+    manifesto: Path = sec.MANIFESTO,
+    bloco: int = 1_000_000,
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """As linhas de `num.txt` das tags pedidas, só dos 10-Q que `dos_10q` deixa, e o índice desses 10-Q. O sub.txt é
+    filtrado antes de abrir o num.txt, como na leitura dos 10-K."""
+    tags = set(tags)
+    shas = trimestres(manifesto)
+    lista = list(TRIMESTRES if escolhidos is None else escolhidos)
+    if fora := [t for t in lista if t not in shas]:
+        raise SystemExit(f"reserva: trimestre fora dos 68 do manifesto: {fora[:5]}")
+    partes, indices = [], []
+    for t in lista:
+        caminho = pasta / f"{t}.zip"
+        procedencia.confere_sha(caminho, shas[t])
+        with zipfile.ZipFile(caminho) as z:
+            sub = pd.read_csv(io.BytesIO(z.read("sub.txt")), sep="\t", dtype=str, keep_default_na=False)
+            fsds.exige(sub.columns, ["adsh", "cik", "form", "period", "fy", "fp", "fye", "filed"], f"{t}.zip/sub.txt")
+            q = dos_10q(sub, exercicios_da_tabela)
+            indices.append(q)
+            alvo = set(q.adsh)
+            if not alvo:
+                continue
+            for b in pd.read_csv(z.open("num.txt"), sep="\t", dtype=str, keep_default_na=False,
+                                 usecols=mapa.COLUNAS_NUM, chunksize=bloco, quoting=3):  # fmt: skip
+                partes.append(b[b.adsh.isin(alvo) & b.tag.isin(tags)][mapa.COLUNAS_NUM])
+    indice = pd.concat(indices, ignore_index=True) if indices else pd.DataFrame(columns=["adsh"])
+    confere_10q(indice.get("fim_do_exercicio", pd.Series(dtype=str)), indice.get("period", pd.Series(dtype=str)))
+    num = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=mapa.COLUNAS_NUM)
+    return num, indice

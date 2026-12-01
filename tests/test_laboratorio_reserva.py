@@ -206,3 +206,58 @@ def test_le_intermediario_com_o_sha_e_so_na_janela(tmp_path: Path) -> None:
     (tmp_path / "y.csv").write_text("exercicio,v\n2025,1\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         reserva.le_intermediario("y.csv", tmp_path)
+
+
+# ---- os 10-Q (extensão da reserva aprovada por Roberto em 30/11/2026, na ficha do US-EXP-006) ----
+
+# (adsh, cik, form, period, fy, fp, fye): o que entra e o que fica de fora
+DEZ_Q = [
+    ("q-ok", "2", "10-Q", "20240930", "2024", "Q3", "1231"),  # exercício de 2024, casa com a empresa-ano de 2024
+    ("q-jan", "4", "10-Q", "20241031", "2024", "Q3", "0131"),  # exercício que termina em 31/01/2025: 2025
+    ("q-53", "5", "10-Q", "20241003", "2024", "Q3", "1231"),  # 52/53 semanas, exercício que termina em 03/01/2025
+    ("q-fy25", "2", "10-Q", "20240930", "2025", "Q3", "1231"),  # fy 2025
+    ("q-2025", "2", "10-Q", "20250331", "2025", "Q1", "1231"),  # data em 2025
+    ("q-sem-fye", "2", "10-Q", "20240630", "2024", "Q2", ""),  # sem fye
+    ("q-2010", "1", "10-Q", "20100930", "2010", "Q3", "1231"),  # exercício de 2010
+    ("k-2024", "2", "10-K", "20241231", "2024", "FY", "1231"),  # não é 10-Q
+]
+# as datas de referência das empresa-anos da tabela, por CIK (a de 52/53 semanas só tem o exercício de 2023)
+TABELA_10Q = {"2": ["20241231", "20231231"], "4": ["20240131"], "5": ["20231229"], "1": ["20111231"]}
+
+
+def _zip_10q(caminho: Path) -> Path:
+    sub = ["\t".join(["adsh", "cik", "sic", "form", "period", "fy", "fp", "fye", "filed"])]
+    num = ["\t".join(mapa.COLUNAS_NUM)]
+    for adsh, cik, form, period, fy, fp, fye in DEZ_Q:
+        sub.append("\t".join([adsh, cik, "2834", form, period, fy, fp, fye, period]))
+        num.append("\t".join([adsh, "Revenues", "us-gaap/2024", period, "3", "USD", "", "", "100"]))
+    with zipfile.ZipFile(caminho, "w") as z:
+        for nome, linhas in (("sub.txt", sub), ("num.txt", num), ("pre.txt", ["\t".join(mapa.COLUNAS_PRE)])):
+            z.writestr(nome, "\n".join(linhas) + "\n")
+    return caminho
+
+
+def test_fim_do_exercicio_do_10q() -> None:
+    from datetime import date
+
+    assert reserva.fim_do_exercicio_do_10q("20240930", "1231") == date(2024, 12, 31)
+    assert reserva.fim_do_exercicio_do_10q("20241031", "0131") == date(2025, 1, 31)
+    assert reserva.fim_do_exercicio_do_10q("20241003", "0102") == date(2025, 1, 2)
+    assert reserva.fim_do_exercicio_do_10q("20230930", "0229") == date(2024, 2, 29)
+    assert reserva.fim_do_exercicio_do_10q("20240930", "") is None
+    assert reserva.fim_do_exercicio_do_10q("2024093", "1231") is None
+
+
+def test_nenhum_10q_de_2025_em_diante_e_lido(tmp_path: Path) -> None:
+    sub = pd.DataFrame(DEZ_Q, columns=["adsh", "cik", "form", "period", "fy", "fp", "fye"]).assign(filed="20250101")
+    assert list(reserva.dos_10q(sub, TABELA_10Q).adsh) == ["q-ok"]
+    pasta = tmp_path / "fsds"
+    pasta.mkdir()
+    z = _zip_10q(pasta / "2025q4.zip")
+    manifesto = _manifesto(tmp_path / "manifesto.csv", {"2025q4": _sha(z)})
+    num, indice = reserva.le_tags_10q(["Revenues"], TABELA_10Q, escolhidos=["2025q4"], pasta=pasta, manifesto=manifesto)
+    assert set(num.adsh) == {"q-ok"} and list(indice.fim_do_exercicio) == ["20241231"]
+    with pytest.raises(SystemExit, match="fora da janela"):
+        reserva.confere_10q(["20250131"], ["20241031"])
+    with pytest.raises(SystemExit, match="depois de 31/12/2024"):
+        reserva.confere_10q(["20241231"], ["20250131"])

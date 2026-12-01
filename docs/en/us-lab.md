@@ -7,9 +7,10 @@
 - **Same data as the confirmatory test.** The experiments use the data of the single run of 2026-11-29, so they confirm nothing.
 - **Data reserved for a future confirmatory test (addition a).** The laboratory reads only:
   - fiscal years 2011 to 2024 (the fiscal year is the year of the reference date, as in the study); 2009 and 2010 only for the AAERs, as in section 8 of the US pre-registration;
-  - the 8-Ks filed up to 2026-04-30, the registered horizon.
+  - the 8-Ks filed up to 2026-04-30, the registered horizon;
+  - the 10-Qs and 10-Q/As for fiscal years 2011 to 2024, only for R5 of US-EXP-006 (extension approved by Roberto on 2026-11-30).
 
-  No 10-K or 10-K/A for fiscal year 2025 onward and no 8-K filed after 2026-04-30 is read, not even from the `submissions.zip` of 2026-11-29: the filter comes before the reading (section 4). No new quarter of the Financial Statement Data Sets is downloaded. A test checks all of this. Any hypothesis that comes out of the laboratory only becomes a test in a new pre-registration, with these reserved data.
+  No 10-K, 10-K/A, 10-Q or 10-Q/A for fiscal year 2025 onward and no 8-K filed after 2026-04-30 is read, not even from the `submissions.zip` of 2026-11-29: the filter comes before the reading (section 4). No new quarter of the Financial Statement Data Sets is downloaded. A test checks all of this. Any hypothesis that comes out of the laboratory only becomes a test in a new pre-registration, with these reserved data.
 - **The label is a statement, not a confirmed problem.** The outcome is the 8-K with item 4.02: its absence does not prove the absence of a problem, and an alert rate is not a false positive rate without an adequate label. Nothing is called fraud.
 - **The US does not automatically carry over to Brazil.** Nothing in the laboratory changes the Brazilian studies, the frozen engines or the product. Nothing new uses Brazilian fiscal years from 2024 onward; Brazilian diagnostics with 2010 to 2023 are outside this document.
 - **Outside the product.** The US front stays out of the README, the site and the API; nothing in the laboratory is connected to them, and a test checks this.
@@ -80,7 +81,7 @@ Each experiment has a card in `docs/laboratorio/experimentos/<ID>-v<version>.jso
 | DFF series | `data/eua_dff.csv`, in Git | SHA-256 in the manifest and in the study registry |
 
 **The reserve, at reading time (addition a).** Every US input goes through `reserva.py`, which filters before reading:
-1. **Financial Statement Data Sets:** only the 68 quarters in the manifest. The reading is the frozen one (`estudo.le_trimestre`), with the fiscal years of the window: the `sub.txt` index is filtered by the year of the reference date before `num.txt` and `pre.txt` are opened, and only the numbers of the filings in the window are read. The 10-Ks and 10-K/As for fiscal year 2025 onward drop out in the index; none of their numbers is read.
+1. **Financial Statement Data Sets:** only the 68 quarters in the manifest. The reading is the frozen one (`estudo.le_trimestre`), with the fiscal years of the window: the `sub.txt` index is filtered by the year of the reference date before `num.txt` and `pre.txt` are opened, and only the numbers of the filings in the window are read. The 10-Ks and 10-K/As for fiscal year 2025 onward drop out in the index; none of their numbers is read. The 10-Qs (`reserva.le_tags_10q`) go through the same index before `num.txt` is opened: only those for fiscal years 2011 to 2024 stay, with `fy` up to 2024, the date up to 2024-12-31 and the fiscal year end within 10 days of the reference date of a company-year of the table for the same company, which leaves out the 52- or 53-week fiscal years ending in January 2025.
 2. **`submissions.zip`:** the reading is the frozen one (`itens.entregas`), which drops each filing after 2026-04-30 while going through the file, before returning it.
 3. **Table of the single run:** the rows for 2009 and 2010 drop out at reading time, except when the card declares their use for the AAERs; in that case, the result for those years can only be the AAER count.
 4. **Check after reading:** no fiscal year outside 2011 to 2024 (or 2009 to 2024, with the AAERs) and no 8-K date after 2026-04-30 in what the reading returns; if one appears, it refuses.

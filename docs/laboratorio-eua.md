@@ -7,9 +7,10 @@
 - **Mesmos dados do teste confirmatório.** Os experimentos usam os dados do cálculo único de 29/11/2026, então não confirmam nada.
 - **Dados reservados para um teste confirmatório futuro (acréscimo a).** O laboratório só lê:
   - os exercícios de 2011 a 2024 (o exercício é o ano da data de referência, como no estudo); 2009 e 2010 só para os AAERs, como na seção 8 do pré-registro dos EUA;
-  - os 8-K entregues até 30/04/2026, o horizonte registrado.
+  - os 8-K entregues até 30/04/2026, o horizonte registrado;
+  - os 10-Q e 10-Q/A de exercícios de 2011 a 2024, só para o R5 do US-EXP-006 (extensão aprovada por Roberto em 30/11/2026).
 
-  Nenhum 10-K ou 10-K/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do `submissions.zip` de 29/11/2026: o filtro vem antes da leitura (seção 4). Nenhum trimestre novo dos Financial Statement Data Sets é baixado. Um teste confere tudo isso. Qualquer hipótese que sair do laboratório só vira teste num pré-registro novo, com esses dados reservados.
+  Nenhum 10-K, 10-K/A, 10-Q ou 10-Q/A de exercício de 2025 em diante e nenhum 8-K posterior a 30/04/2026 é lido, nem do `submissions.zip` de 29/11/2026: o filtro vem antes da leitura (seção 4). Nenhum trimestre novo dos Financial Statement Data Sets é baixado. Um teste confere tudo isso. Qualquer hipótese que sair do laboratório só vira teste num pré-registro novo, com esses dados reservados.
 - **O rótulo é uma declaração, não um problema confirmado.** O desfecho é o 8-K com o item 4.02: a ausência dele não prova ausência de problema, e uma taxa de alerta não é taxa de falso positivo sem um rótulo adequado. Nada é chamado de fraude.
 - **Os EUA não valem automaticamente para o Brasil.** Nada do laboratório muda os estudos brasileiros, os motores congelados ou o produto. Nada novo usa exercícios brasileiros de 2024 em diante; os diagnósticos brasileiros com 2010 a 2023 ficam fora deste documento.
 - **Fora do produto.** A frente dos EUA continua fora do README, do site e da API; nada do laboratório é ligado a eles, e um teste confere.
@@ -80,7 +81,7 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>-v<versão>
 | Série DFF | `data/eua_dff.csv`, no Git | SHA-256 no manifesto e no registro do estudo |
 
 **A reserva, na leitura (acréscimo a).** Todo dado americano passa por `reserva.py`, que filtra antes de ler:
-1. **Financial Statement Data Sets:** só os 68 trimestres do manifesto. A leitura é a congelada (`estudo.le_trimestre`), com os exercícios da janela: o índice `sub.txt` é filtrado pelo ano da data de referência antes de abrir `num.txt` e `pre.txt`, e só os números das entregas da janela são lidos. Os 10-K e 10-K/A de exercício de 2025 em diante saem no índice; nenhum número deles é lido.
+1. **Financial Statement Data Sets:** só os 68 trimestres do manifesto. A leitura é a congelada (`estudo.le_trimestre`), com os exercícios da janela: o índice `sub.txt` é filtrado pelo ano da data de referência antes de abrir `num.txt` e `pre.txt`, e só os números das entregas da janela são lidos. Os 10-K e 10-K/A de exercício de 2025 em diante saem no índice; nenhum número deles é lido. Os 10-Q (`reserva.le_tags_10q`) passam pelo mesmo índice antes de abrir o `num.txt`: ficam só os de exercício de 2011 a 2024, com o `fy` até 2024, a data até 31/12/2024 e o fim do exercício a até 10 dias da data de referência de uma empresa-ano da tabela da mesma companhia, o que deixa de fora os exercícios de 52 ou 53 semanas que terminam em janeiro de 2025.
 2. **`submissions.zip`:** a leitura é a congelada (`itens.entregas`), que descarta cada entrega posterior a 30/04/2026 ao percorrer o arquivo, antes de devolvê-la.
 3. **Tabela do cálculo único:** as linhas de 2009 e 2010 saem na leitura, salvo quando a ficha declara o uso para os AAERs; nesse caso, o resultado desses anos só pode ser a contagem dos AAERs.
 4. **Conferência depois da leitura:** nenhum exercício fora de 2011 a 2024 (ou de 2009 a 2024, com os AAERs) e nenhuma data de 8-K depois de 30/04/2026 no que a leitura devolve; se aparecer, recusa.
