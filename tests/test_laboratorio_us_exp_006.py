@@ -165,3 +165,27 @@ def test_rodar_para_se_as_contagens_do_eua03_nao_batem(monkeypatch: pytest.Monke
     monkeypatch.setattr(reserva, "le_tabela", lambda *a, **k: _nf())
     monkeypatch.setattr(reserva, "le_tags", lambda *a, **k: pytest.fail("não pode ler os 10-K"))
     assert e.rodar(ficha) == 1
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    import json
+
+    caminho = registro.RESULTADOS / f"{e.ID}-v1.json"
+    if not caminho.exists():
+        pytest.skip("o US-EXP-006 ainda não rodou")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO and res["usa_desfecho"] is False
+    assert res["dez_q"]["celulas"][0]["exercicio_mais_recente"] <= 2024  # a reserva estendida aos 10-Q
+    for lang, destino in e.DOCUMENTOS.items():
+        assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
+    assert e.premissas_da_leitura(res) == []
+    for lang, destino in e.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
+    pt, en = e.relatorio(res, "pt"), e.relatorio(res, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
+    assert "custo_t1" not in e.documento(res, "pt") and "custo_t1" not in e.documento(res, "en")  # nomes por extenso
+    # um resultado que mudasse a leitura não gera o relatório
+    res["cobertura"]["total"]["celulas"][1]["R3"] = 1
+    with pytest.raises(ValueError, match="não vale para este resultado"):
+        e.relatorio(res, "pt")

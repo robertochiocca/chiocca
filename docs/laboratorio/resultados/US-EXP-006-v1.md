@@ -129,13 +129,13 @@ O caixa final da DFC (o inicial mais a variação do período) contra o caixa do
 
 Cada empresa-ano sem o componente é contada em cada conta que falta (pode faltar mais de uma); no R4, a conferência do caixa é a larga.
 
-- **R1** (18.510 sem o componente): financiamento: 13.816; investimento: 8.385; caixa_operacional: 192.
-- **R2a** (19.767 sem o componente): custo_t1: 16.424; custo_t: 15.687; fornecedores_t1: 5.592; fornecedores_t: 5.442; ativo_t1: 237; ativo_t: 149.
-- **R2b** (10.190 sem o componente): recebiveis_t1: 9.594; recebiveis_t: 9.161; receita_t1: 1.257; ativo_t1: 237; ativo_t: 149.
-- **R3** (25.125 sem o componente): historico: 24.204; ano_r3_em_t: 13.294.
-- **R4** (26.143 sem o componente): divida: 21.743; fornecedores: 18.261; estoques: 16.741; recebiveis: 14.413; imobilizado: 12.698; caixa: 9.113; caixa_conferido: 8.838.
-- **R5** (20.233 sem o componente): historico: 19.533; ano_r5_em_t: 6.262.
-- **R6** (9.507 sem o componente): sem_10k_original: 6.085; antes_de_2012: 3.386; menos_de_5_contas: 36.
+- **R1** (18.510 sem o componente): linha de financiamento: 13.816; linha de investimento: 8.385; caixa operacional: 192.
+- **R2a** (19.767 sem o componente): custo das vendas em t−1: 16.424; custo das vendas em t: 15.687; fornecedores em t−1: 5.592; fornecedores em t: 5.442; ativo em t−1: 237; ativo em t: 149.
+- **R2b** (10.190 sem o componente): recebíveis em t−1: 9.594; recebíveis em t: 9.161; receita em t−1: 1.257; ativo em t−1: 237; ativo em t: 149.
+- **R3** (25.125 sem o componente): histórico (2 dos 3 exercícios anteriores): 24.204; investimento ou receita em t: 13.294.
+- **R4** (26.143 sem o componente): dívida (saldo ou fluxo): 21.743; fornecedores (saldo ou fluxo): 18.261; estoques (saldo ou fluxo): 16.741; recebíveis (saldo ou fluxo): 14.413; imobilizado (saldo ou fluxo): 12.698; caixa (saldo ou fluxo): 9.113; caixa conferido (larga): 8.838.
+- **R5** (20.233 sem o componente): histórico (2 dos 3 exercícios anteriores): 19.533; 10-Q dos três trimestres ou receita do 10-K em t: 6.262.
+- **R6** (9.507 sem o componente): sem o 10-K original de t−1: 6.085; antes de 2012: 3.386; menos de 5 contas comuns: 36.
 
 ## Os 10-Q (reserva estendida)
 

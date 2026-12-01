@@ -572,10 +572,155 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     return "\n".join(linhas)
 
 
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+SETOR_MINIMO = 100  # empresa-anos, para a variação entre setores
+POUCO_R2A = 0.20
+TRANSPORTE = {str(k) for k in range(40, 48)}  # SIC 40 a 47
+
+
+def _cel(tab: Mapping[str, Any], chave: str, valor: Any) -> Mapping[str, Any]:
+    return next(c for c in tab["celulas"] if c[chave] == valor)
+
+
+def _fracao(c: Mapping[str, Any], k: str) -> float:
+    return float(c[k]) / float(c["empresa_anos"])
+
+
+def _setores(cob: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    return [c for c in cob["por_setor"]["celulas"] if c["setor"] != "outros" and c["empresa_anos"] >= SETOR_MINIMO]
+
+
+def _amplitude(setores: list[Mapping[str, Any]], k: str) -> float:
+    v = [_fracao(c, k) for c in setores]
+    return max(v) - min(v)
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números, conferidas no resultado. A leitura foi escrita para
+    este resultado: se uma premissa falhar, o relatório não é gerado."""
+    cob = res["cobertura"]
+    nf, ev = _cel(cob["total"], "universo", "nao_financeiras"), _cel(cob["total"], "universo", "avaliadas_pelo_v1")
+    ano = {c["exercicio"]: c for c in cob["por_exercicio"]["celulas"]}
+    cx = {c["tolerancia"]: c for c in cob["caixa"]["celulas"]}
+    falta = {c["componente"]: c for c in cob["o_que_falta"]["celulas"]}
+    setores = _setores(cob)
+    pouco = [c["setor"] for c in setores if _fracao(c, "R2a") < POUCO_R2A]
+    estrita = cx["estrita"]
+    com_os_dois = estrita["bate"] + estrita["explicada_pelo_restrito"] + estrita["nao_bate"]
+    topo = {k: max(v["contas"].items(), key=lambda kv: int(kv[1]))[0] for k, v in falta.items()}
+    r6 = falta["R6"]["contas"]
+    entre_r6 = nf["R6"] / (nf["R6"] + r6.get("menos_de_5_contas", 0) + r6.get("sem_coluna_t1", 0))
+    cond = {
+        "o R1, o R2a e o R2b na maior parte": all(_fracao(nf, k) > 0.5 for k in ("R1", "R2a", "R2b")),
+        "o R4 abaixo do R1, do R2a e do R2b": nf["R4_larga"] < min(nf["R1"], nf["R2a"], nf["R2b"]),
+        "o R6 o mais coberto": nf["R6"] == max(nf[k] for k in LISTA),
+        "o R4 o menos coberto, abaixo do R3 e do R5": nf["R4_estrita"] == min(nf[k] for k in LISTA)
+        and nf["R4_larga"] < nf["R3"] < nf["R5"],
+        "o R6 em quase todas com o 10-K original": entre_r6 > 0.99,
+        "o caixa bate na grande maioria, mesmo na estrita sem o restrito": estrita["bate"] / com_os_dois > 0.8
+        and estrita["nao_bate"] / com_os_dois < 0.05,
+        "nas avaliadas, todos mais cobertos": all(_fracao(ev, k) > _fracao(nf, k) for k in LISTA),
+        "todos acima do M-score congelado": all(nf[k] > nf["mscore"] for k in LISTA),
+        "o R3 e o R5 começam em 2013": all(ano[a][k] == 0 for a in (2011, 2012) for k in ("R3", "R5"))
+        and all(ano[2013][k] > 0 for k in ("R3", "R5")),
+        "o R5 sobe e o R4 cai": ano[2024]["R5"] / ano[2024]["empresa_anos"]
+        > ano[2014]["R5"] / ano[2014]["empresa_anos"]
+        and _fracao(ano[2024], "R4_estrita") < _fracao(ano[2011], "R4_estrita"),
+        "o R2a o que mais varia entre setores": _amplitude(setores, "R2a")
+        == max(_amplitude(setores, k) for k in LISTA),
+        "os setores com pouco R2a, a maior parte de transporte": len(pouco) > 0
+        and sum(x in TRANSPORTE for x in pouco) > len(pouco) / 2,
+        "o que mais falta em cada componente": topo
+        == {
+            "R1": "financiamento",
+            "R2a": "custo_t1",
+            "R2b": "recebiveis_t1",
+            "R3": "historico",
+            "R4": "divida",
+            "R5": "historico",
+            "R6": "sem_10k_original",
+        },
+        "os 10-Q só até 2024": (res["dez_q"]["celulas"][0]["exercicio_mais_recente"] or 0) <= 2024,
+    }
+    return [k for k, ok in cond.items() if not ok]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do US-EXP-006, com os números do JSON do resultado."""
+    from chiocca.laboratorio.eua.us_exp_006_textos import NOMES, TEXTO_DO_RELATORIO
+
+    if falhas := premissas_da_leitura(res):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    n, pct = (lambda x: e5._n(x, lang)), (lambda x: e5._pct(x, lang))
+    cob, reg = res["cobertura"], res["conferencia"]["registrado"]
+    nf, ev = _cel(cob["total"], "universo", "nao_financeiras"), _cel(cob["total"], "universo", "avaliadas_pelo_v1")
+    ano = {c["exercicio"]: c for c in cob["por_exercicio"]["celulas"]}
+    cx = {c["tolerancia"]: c for c in cob["caixa"]["celulas"]}
+    falta = {c["componente"]: c for c in cob["o_que_falta"]["celulas"]}
+    setores = _setores(cob)
+    r2a = sorted(setores, key=lambda c: (_fracao(c, "R2a"), c["setor"]))
+    pouco = sorted(c["setor"] for c in setores if _fracao(c, "R2a") < POUCO_R2A)
+    ev_ord = sorted(LISTA, key=lambda k: _fracao(ev, k))
+    dq = res["dez_q"]["celulas"][0]
+    r6 = falta["R6"]["contas"]
+    f: dict[str, str] = {
+        "nf": n(reg["nao_financeiras"]),
+        "m": n(reg["mscore_calculavel"]),
+        "pm": pct(_fracao(nf, "mscore")),
+        "ea": n(nf["empresa_anos"]),
+        **{k.lower(): pct(_fracao(nf, k)) for k in LISTA},
+        "ev": n(ev["empresa_anos"]),
+        "evmin": pct(_fracao(ev, ev_ord[0])),
+        "evmin_n": NOMES[lang][ev_ord[0]],
+        "evmax": pct(_fracao(ev, ev_ord[-1])),
+        "evmax_n": NOMES[lang][ev_ord[-1]],
+        "r5a": pct(_fracao(ano[2014], "R5")),
+        "r5b": pct(_fracao(ano[2024], "R5")),
+        "r4a": pct(_fracao(ano[2011], "R4_estrita")),
+        "r4b": pct(_fracao(ano[2024], "R4_estrita")),
+        "smin": pct(_fracao(r2a[0], "R2a")),
+        "smin_s": r2a[0]["setor"],
+        "smax": pct(_fracao(r2a[-1], "R2a")),
+        "smax_s": r2a[-1]["setor"],
+        "k": n(len(pouco)),
+        "lista": ", ".join(pouco),
+        "f": n(cx["estrita"]["falta"]),
+        "r6c": pct(nf["R6"] / (nf["R6"] + r6.get("menos_de_5_contas", 0) + r6.get("sem_coluna_t1", 0))),
+        "ql": n(dq["lidos"]),
+        "qc": n(dq["companhias"]),
+        "qm": str(dq["exercicio_mais_recente"]),
+        "qe": n(dq["exercicios_completos"]),
+        "a6": n(r6.get("antes_de_2012", 0)),
+        "m6": n(r6.get("menos_de_5_contas", 0)),
+    }
+    for tipo, s in (("estrita", "e"), ("larga", "l")):
+        c = cx[tipo]
+        dois = c["bate"] + c["explicada_pelo_restrito"] + c["nao_bate"]
+        f["cx"] = n(dois)
+        f |= {f"b{s}": n(c["bate"]), f"pb{s}": pct(c["bate"] / dois)}
+        f |= {f"x{s}": n(c["explicada_pelo_restrito"]), f"px{s}": pct(c["explicada_pelo_restrito"] / dois)}
+        f |= {f"n{s}": n(c["nao_bate"]), f"pn{s}": pct(c["nao_bate"] / dois), f"c{s}": n(c["companhias_que_nao_batem"])}
+    for comp, conta, chave in (
+        ("R1", "financiamento", "1"),
+        ("R2a", "custo_t1", "2a"),
+        ("R2b", "recebiveis_t1", "2b"),
+        ("R3", "historico", "3"),
+        ("R4", "divida", "4"),
+        ("R5", "historico", "5"),
+        ("R6", "sem_10k_original", "6"),
+    ):
+        f[f"f{chave}"] = n(falta[comp]["contas"][conta])
+        f[f"s{chave}"] = n(falta[comp]["sem_o_componente"])
+    return TEXTO_DO_RELATORIO[lang].format(**f)
+
+
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":

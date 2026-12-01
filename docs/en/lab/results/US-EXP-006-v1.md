@@ -129,13 +129,13 @@ Ending cash flow statement cash (the beginning cash plus the period change) agai
 
 Each company-year without the component is counted in each missing account (more than one may be missing); in R4, the cash check is the wide one.
 
-- **R1** (18,510 without the component): financiamento: 13,816; investimento: 8,385; caixa_operacional: 192.
-- **R2a** (19,767 without the component): custo_t1: 16,424; custo_t: 15,687; fornecedores_t1: 5,592; fornecedores_t: 5,442; ativo_t1: 237; ativo_t: 149.
-- **R2b** (10,190 without the component): recebiveis_t1: 9,594; recebiveis_t: 9,161; receita_t1: 1,257; ativo_t1: 237; ativo_t: 149.
-- **R3** (25,125 without the component): historico: 24,204; ano_r3_em_t: 13,294.
-- **R4** (26,143 without the component): divida: 21,743; fornecedores: 18,261; estoques: 16,741; recebiveis: 14,413; imobilizado: 12,698; caixa: 9,113; caixa_conferido: 8,838.
-- **R5** (20,233 without the component): historico: 19,533; ano_r5_em_t: 6,262.
-- **R6** (9,507 without the component): sem_10k_original: 6,085; antes_de_2012: 3,386; menos_de_5_contas: 36.
+- **R1** (18,510 without the component): financing line: 13,816; investing line: 8,385; operating cash flow: 192.
+- **R2a** (19,767 without the component): cost of sales in t−1: 16,424; cost of sales in t: 15,687; payables in t−1: 5,592; payables in t: 5,442; assets in t−1: 237; assets in t: 149.
+- **R2b** (10,190 without the component): receivables in t−1: 9,594; receivables in t: 9,161; revenue in t−1: 1,257; assets in t−1: 237; assets in t: 149.
+- **R3** (25,125 without the component): history (2 of the 3 previous fiscal years): 24,204; investment or revenue in t: 13,294.
+- **R4** (26,143 without the component): debt (balance or flow): 21,743; payables (balance or flow): 18,261; inventories (balance or flow): 16,741; receivables (balance or flow): 14,413; PP&E (balance or flow): 12,698; cash (balance or flow): 9,113; checked cash (wide): 8,838.
+- **R5** (20,233 without the component): history (2 of the 3 previous fiscal years): 19,533; 10-Qs for the three quarters or 10-K revenue in t: 6,262.
+- **R6** (9,507 without the component): without the original t−1 10-K: 6,085; before 2012: 3,386; fewer than 5 common accounts: 36.
 
 ## The 10-Qs (extended reserve)
 

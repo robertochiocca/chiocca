@@ -248,7 +248,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
    6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
    7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 
-   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026.
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a próxima ficha é a da avaliação do rastro, com o desfecho.
 
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
