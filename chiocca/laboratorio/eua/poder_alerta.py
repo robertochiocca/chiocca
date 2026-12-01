@@ -14,7 +14,11 @@ O erro de cada réplica sai do bootstrap por companhia dentro dela (o sorteio do
 3 exercícios, não há como sorteá-los). A calibração é conferida dentro de um mesmo exercício e sem efeito (o desfecho
 sorteado de novo dentro de cada exercício e decil de alavancagem).
 
-Uso: python -m chiocca.laboratorio.eua.poder_alerta --rodar        (grava PODER-ALERTA-v1.json)
+Versão 2 (desenho provisório de Roberto de 01/12/2026): uma pergunta principal só, o alerta do v1, sem Holm; a (d) e a
+C1 como secundárias; os desenhos de 1 a 5 exercícios, com a mesma semente (os de 1 a 3 repetem a versão 1, conferido
+na execução) e a variação do efeito entre os blocos de exercícios de cada desenho.
+
+Uso: python -m chiocca.laboratorio.eua.poder_alerta --rodar        (grava PODER-ALERTA-v2.json)
      python -m chiocca.laboratorio.eua.poder_alerta --documentos   (regera o bloco gerado da seção 10, PT e EN)
 """
 
@@ -39,7 +43,7 @@ from chiocca.laboratorio.eua import us_exp_005 as e5
 from chiocca.laboratorio.eua import us_exp_008 as e8
 from chiocca.sinais_amostra import CORTE_M
 
-ID, VERSAO = "PODER-ALERTA", 1
+ID, VERSAO = "PODER-ALERTA", 2
 ANOS = tuple(range(2011, 2025))
 DESENHOS = poder.DESENHOS
 ALERTAS = ("v1", "d")
@@ -51,6 +55,7 @@ SEMENTE = 20270430
 Z95 = poder.Z95
 META = poder.META
 DESTINO = registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
+ANTERIOR = registro.RESULTADOS / f"{ID}-v1.json"  # os desenhos de 1 a 3 exercícios, que a versão 2 repete
 SECOES = poder.SECOES
 INICIO, FIM = "<!-- poder-alerta: inicio do bloco gerado -->", "<!-- poder-alerta: fim do bloco gerado -->"
 COLUNAS = [*e5.COLUNAS]
@@ -296,6 +301,18 @@ def efeitos_por_exercicio(pop: Populacao) -> dict[str, Any]:
     return {"celulas": celulas, "celulas_em_outros": 0, "celulas_suprimidas": 0}
 
 
+def entre_blocos(pop: Populacao, k: int) -> dict[str, Any]:
+    """A DR nos decis de cada alerta em cada bloco de K exercícios seguidos de 2011 a 2024, na população inteira do
+    bloco (sem sorteio): a variação do efeito entre exercícios que um desenho de K exercícios enfrenta."""
+    est: dict[str, list[float]] = {a: [] for a in ALERTAS}
+    for b in poder.blocos(ANOS, k):
+        i = np.flatnonzero(np.isin(pop.ex, b))
+        dec = decis(pop.ex[i], pop.alav[i])
+        for a in ALERTAS:
+            est[a].append(dr_decis(dec, pop.alertas[a][i], pop.y[i]))
+    return {a: poder.resumo_dos_blocos(v) for a, v in est.items()}
+
+
 # ---- a execução ----
 
 
@@ -330,6 +347,9 @@ def confere_efeitos(pop: Populacao, r5: Mapping[str, Any], r8: Mapping[str, Any]
 
 def rodar() -> int:
     inicio = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    if (commit := poder.arvore_limpa()) is None:
+        print(f"{ID}: há mudança local; nada é simulado")
+        return 1
     origem = procedencia.arquivo("tabela_eua")
     t = reserva.le_tabela(COLUNAS, usa_desfecho=True, caminho=origem.caminho)
     inter, sha = reserva.le_intermediario(e8.INTERMEDIARIA)
@@ -342,7 +362,7 @@ def rodar() -> int:
         return 1
     dec = decis(pop.ex, pop.alav)
     print(f"{ID}: universo e DR registradas conferidos ({len(s)} empresa-anos)")
-    resultado = {
+    resultado: dict[str, Any] = {
         "id": ID,
         "versao": VERSAO,
         "rotulo": dict(registro.ROTULO),
@@ -372,6 +392,7 @@ def rodar() -> int:
                 "ultima_janela_fecha": poder.fecha_janela(anos[-1]).isoformat(),
                 "companhias": int(s.cd_cvm.nunique()),
                 **simula(pop, k, REPLICAS, REPLICAS_NULAS, INTERNAS, SEMENTE),
+                "entre_blocos": entre_blocos(pop, k),
             }
             for k, anos in DESENHOS.items()
         ],
@@ -385,7 +406,7 @@ def rodar() -> int:
         "internas": INTERNAS,
         "semente": SEMENTE,
         "execucao": {
-            "commit": e5._git("rev-parse", "HEAD"),
+            "commit": commit,
             "python": platform.python_version(),
             "lock_sha256": procedencia.sha256(registro.LOCK),
             "inicio": inicio,
@@ -396,6 +417,15 @@ def rodar() -> int:
             },
         },
     }
+    if ANTERIOR.exists():
+        v1 = json.loads(ANTERIOR.read_text(encoding="utf-8"))
+        resultado["conferencia_com_a_v1"] = {
+            "desenhos_iguais": poder.repete(resultado["desenhos"]["celulas"], v1["desenhos"]["celulas"]),
+            "calibracao_igual": poder.repete([resultado["calibracao_no_ano"]], [v1["calibracao_no_ano"]]),
+            "efeitos_iguais": poder.repete(
+                [resultado["efeitos"], resultado["efeitos_por_exercicio"]], [v1["efeitos"], v1["efeitos_por_exercicio"]]
+            ),
+        }
     destino = saida.grava(resultado, DESTINO)
     print(f"{ID}: resultado gravado em {destino.relative_to(RAIZ)}")
     return 0
@@ -404,35 +434,41 @@ def rodar() -> int:
 # ---- o bloco gerado da seção 10 (PT e EN) ----
 
 
-def conclusao(res: Mapping[str, Any]) -> dict[str, Any]:
-    """O menor desenho com poder de pelo menos 80% na pergunta principal: sozinha e com a (d) pela correção de Holm."""
-    d = res["desenhos"]["celulas"]
-    so = next((i for i, c in enumerate(d) if c["poder"]["v1"] >= META), None)
-    com_holm = next((i for i, c in enumerate(d) if c["poder"]["v1_holm"] >= META), None)
-    return {"so_v1": so, "com_holm": com_holm}
+def conclusao(res: Mapping[str, Any]) -> int | None:
+    """O menor desenho com poder de pelo menos 80% na pergunta principal (o v1 sozinho, sem Holm), ou None."""
+    return next((i for i, c in enumerate(res["desenhos"]["celulas"]) if c["poder"]["v1"] >= META), None)
 
 
-def bloco(res: Mapping[str, Any], lang: str) -> str:
+def _pp_sem_sinal(x: float, lang: str) -> str:
+    """Um desvio em pontos percentuais, sem sinal."""
+    if not math.isfinite(x):
+        return "—"
+    v = f"{100 * x:.2f}"
+    return f"{v.replace('.', ',')} p.p." if lang == "pt" else f"{v} pp"
+
+
+def _poder_c1(c1: Mapping[str, Any] | None, anos: list[int]) -> float | None:
+    if c1 is None:
+        return None
+    cel = next((c for c in c1["desenhos"]["celulas"] if c["exercicios"] == anos), None)
+    return None if cel is None else float(cel["logistica"]["poder"])
+
+
+def bloco(res: Mapping[str, Any], lang: str, c1: Mapping[str, Any] | None = None) -> str:
+    """O bloco da seção 10: a pergunta principal e as duas secundárias, de 1 a 5 exercícios; a C1 vem de PODER-v2."""
     from chiocca.laboratorio.eua.poder_alerta_textos import TEXTOS
 
     t = TEXTOS[lang]
     n = lambda x: e5._n(x, lang)  # noqa: E731
     pp = lambda x: e5._pp(x, lang)  # noqa: E731
-    pc = lambda x: poder._poder(x, lang)  # noqa: E731
+    pc = lambda x: "—" if x is None else poder._poder(x, lang)  # noqa: E731
     tx = lambda x: poder._taxa(x, lang)  # noqa: E731
-    rz = lambda x: poder._razao(x, lang)  # noqa: E731
+    rz = lambda x: poder._razao(x, lang) if math.isfinite(x) else "—"  # noqa: E731
     pop, ef = res["populacao"], {c["alerta"]: c["efeito"] for c in res["efeitos"]["celulas"]}
     por_ano = res["efeitos_por_exercicio"]["celulas"]
     razao = res["calibracao_no_ano"]["razao_media"]
     desenhos = res["desenhos"]["celulas"]
-    # entre as réplicas de cada desenho: o desvio das estimativas sobre o erro médio do bootstrap
-    entre = {
-        a: [
-            _divide(c["poder"][f"{a}_desvio_da_estimativa"], c["poder"][f"{a}_media_do_erro_bootstrap"])
-            for c in desenhos
-        ]
-        for a in ALERTAS
-    }
+    k = lambda c: poder._desenho(c, lang)  # noqa: E731
     linhas = [
         INICIO,
         f"### {t['titulo']}",
@@ -444,10 +480,19 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             ea=n(pop["empresa_anos"]),
             c=n(pop["companhias"]),
             p=n(pop["positivas"]),
+            v=res.get("versao", VERSAO),
+            v1=c1.get("versao", poder.VERSAO) if c1 else poder.VERSAO,
         ),
         "",
         "- " + t["perguntas"],
-        "- " + t["como"].format(r=n(res["replicas"]), i=n(res["internas"]), s=res["semente"]),
+        "- "
+        + t["como"].format(
+            r=n(res["replicas"]),
+            i=n(res["internas"]),
+            s=res["semente"],
+            kmax=len(desenhos),
+            rep=t["repete"] if poder.repetiu(res) else t["nao_repete"],
+        ),
         "- "
         + t["efeitos"].format(
             v1=pp(ef["v1"]),
@@ -461,55 +506,80 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
         + t["calibracao"].format(
             rn=n(res["replicas_no_ano"]),
             bv=rz(razao["v1_bootstrap"]),
-            lv=rz(razao["v1_linearizacao"]),
             bd=rz(razao["d_bootstrap"]),
-            ld=rz(razao["d_linearizacao"]),
             rz=n(res["replicas_nulas"]),
             z1a=tx(min(c["sem_efeito"]["v1"] for c in desenhos)),
             z1b=tx(max(c["sem_efeito"]["v1"] for c in desenhos)),
-            zha=tx(min(c["sem_efeito"]["alguma_holm"] for c in desenhos)),
-            zhb=tx(max(c["sem_efeito"]["alguma_holm"] for c in desenhos)),
-            xa=rz(min(entre["v1"])),
-            xb=rz(max(entre["v1"])),
-            ya=rz(min(entre["d"])),
-            yb=rz(max(entre["d"])),
+            z2a=tx(min(c["sem_efeito"]["d"] for c in desenhos)),
+            z2b=tx(max(c["sem_efeito"]["d"] for c in desenhos)),
         ),
         "",
-        f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['so_v1']} | {t['so_d']} | "
-        f"{t['v1_holm']} | {t['d_holm']} | {t['alguma_holm']} |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['p_v1']} | {t['p_d']} | {t['p_c1']} |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for c in desenhos:
         p = c["poder"]
         linhas.append(
-            f"| {poder._desenho(c, lang)} | {poder._data(c['ultima_janela_fecha'], lang)} | "
-            f"{n(round(c['empresa_anos_media']))} | {n(round(c['positivas_media']))} | {pc(p['v1'])} | {pc(p['d'])} | "
-            f"{pc(p['v1_holm'])} | {pc(p['d_holm'])} | {pc(p['alguma_holm'])} |"
-        )
-    cz = conclusao(res)
-    if cz["so_v1"] is not None:
-        c = desenhos[cz["so_v1"]]
-        proposta = t["proposta"].format(
-            k=poder._desenho(c, lang), p=pc(c["poder"]["v1"]), j=poder._data(c["ultima_janela_fecha"], lang)
-        )
-        if cz["com_holm"] is not None:
-            h = desenhos[cz["com_holm"]]
-            proposta += " " + t["com_holm"].format(k=poder._desenho(h, lang), p=pc(h["poder"]["v1_holm"]))
-        else:
-            proposta += " " + t["sem_holm"].format(p=pc(desenhos[-1]["poder"]["v1_holm"]))
-        if len(c["exercicios"]) > 1:
-            proposta += " " + t["intermediarias"]
-    else:
-        ult = desenhos[-1]["poder"]
-        proposta = t["nenhum"].format(
-            p=pc(ult["v1"]), ph=pc(ult["v1_holm"]), pd=pc(ult["d_holm"]), pa=pc(ult["alguma_holm"])
+            f"| {k(c)} | {poder._data(c['ultima_janela_fecha'], lang)} | {n(round(c['empresa_anos_media']))} | "
+            f"{n(round(c['positivas_media']))} | {pc(p['v1'])} | {pc(p['d'])} | {pc(_poder_c1(c1, c['exercicios']))} |"
         )
     linhas += [
         "",
-        f"- **{t['proposta_titulo']}** {proposta}",
-        "- " + t["secundaria"],
+        "- " + t["entre_titulo"],
+        "",
+        f"| {t['desenho']} | {t['blocos']} | {t['v1_de_a']} | {t['v1_desvio']} | {t['v1_razao']} | {t['d_de_a']} | "
+        f"{t['d_desvio']} | {t['d_razao']} |",
+        "| --- | ---: | --- | ---: | ---: | --- | ---: | ---: |",
+    ]
+    for c in desenhos:
+        b, p = c["entre_blocos"], c["poder"]
+        celulas = [k(c), str(b["v1"]["blocos"])]
+        for a in ALERTAS:
+            celulas += [
+                t["de_a"].format(a=pp(b[a]["minimo"]), b=pp(b[a]["maximo"])),
+                _pp_sem_sinal(b[a]["desvio"], lang),
+                rz(_divide(p[f"{a}_desvio_da_estimativa"], p[f"{a}_media_do_erro_bootstrap"])),
+            ]
+        linhas.append("| " + " | ".join(celulas) + " |")
+    linhas += ["", "- " + t["nulo_titulo"]]
+    for c in desenhos:
+        p = c["poder"]
+        linhas.append(
+            "  - "
+            + t["nulo"].format(
+                k=k(c),
+                j=poder._data(c["ultima_janela_fecha"], lang),
+                mde=pp((Z95 + poder.Z80) * p["v1_desvio_da_estimativa"]),
+                ub=pp(Z95 * p["v1_media_do_erro_bootstrap"]),
+                ref=pp(ef["v1"]),
+                falha=pc(1 - p["v1"]),
+            )
+        )
+    linhas.append("  - " + t["nulo_geral"])
+    cz = conclusao(res)
+    if cz is not None:
+        c = desenhos[cz]
+        escolha = t["alcanca"].format(k=k(c), p=pc(c["poder"]["v1"]), j=poder._data(c["ultima_janela_fecha"], lang))
+    else:
+        c = max(desenhos, key=lambda x: x["poder"]["v1"])
+        escolha = t["nao_alcanca"].format(kmax=len(desenhos), k=k(c), p=pc(c["poder"]["v1"]))
+    b4, b5 = (desenhos[i]["entre_blocos"]["v1"]["blocos"] for i in (3, 4))
+    c4, c5 = (
+        (
+            (
+                next(x for x in c1["desenhos"]["celulas"] if len(x["exercicios"]) == i)["entre_blocos"]["logistica"][
+                    "blocos"
+                ]
+            )
+            if c1
+            else "—"
+        )
+        for i in (4, 5)
+    )
+    linhas += [
+        f"- **{t['escolha_titulo']}** {escolha}",
         "- " + t["datas"],
-        "- " + t["limites"],
+        "- " + t["limites"].format(b4=b4, b5=b5, c4=c4, c5=c5),
         FIM,
     ]
     return "\n".join(linhas)
@@ -517,7 +587,8 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
 
 def gera_documentos() -> list[Path]:
     res = json.loads(DESTINO.read_text(encoding="utf-8"))
-    return [saida.grava_bloco(bloco(res, lang), caminho, INICIO, FIM) for lang, caminho in SECOES.items()]
+    c1 = json.loads(poder.DESTINO.read_text(encoding="utf-8"))
+    return [saida.grava_bloco(bloco(res, lang, c1), caminho, INICIO, FIM) for lang, caminho in SECOES.items()]
 
 
 if __name__ == "__main__":

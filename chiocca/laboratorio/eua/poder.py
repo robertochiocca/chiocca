@@ -25,7 +25,7 @@ import json
 import math
 import platform
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -41,9 +41,9 @@ from chiocca.laboratorio.eua import us_exp_005 as e5
 from chiocca.laboratorio.eua import us_exp_008 as e8
 from chiocca.v2.estudo2 import secundaria
 
-ID, VERSAO = "PODER", 1
+ID, VERSAO = "PODER", 2  # a versão 2 estende a 4 e 5 exercícios (decisão de Roberto de 01/12/2026)
 ANOS_DA_MEDIDA = tuple(e5.MEDIDA)
-DESENHOS: dict[int, tuple[int, ...]] = {1: (2025,), 2: (2025, 2026), 3: (2025, 2026, 2027)}
+DESENHOS: dict[int, tuple[int, ...]] = {k: tuple(range(2025, 2025 + k)) for k in range(1, 6)}
 MEDIDAS = ("precisao", "dr_decis", "logistica")
 REPLICAS = 2000
 REPLICAS_NULAS = 1000
@@ -55,6 +55,7 @@ Z95 = 1.6448536269514722  # o quantil de 95% da normal: o teste unilateral de 5%
 Z80 = 0.8416212335729143  # o de 80%: o poder de 80%
 META = 0.80
 DESTINO = registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
+ANTERIOR = registro.RESULTADOS / f"{ID}-v1.json"  # os desenhos de 1 a 3 exercícios, que a versão 2 repete
 SECOES = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
 INICIO, FIM = "<!-- poder: inicio do bloco gerado -->", "<!-- poder: fim do bloco gerado -->"
 COLUNAS = ["cd_cvm", "amostra", "avaliada", "alavancagem", "TATA", "DSRI", "dpo", "data_corte", "positiva",
@@ -236,6 +237,42 @@ def efeitos_por_exercicio(pop: pd.DataFrame) -> dict[str, Any]:
     return {"celulas": celulas, "celulas_em_outros": 0, "celulas_suprimidas": 0}
 
 
+def entre_blocos(pop: pd.DataFrame, k: int) -> dict[str, Any]:
+    """O efeito de cada medida em cada bloco de K exercícios seguidos de 2018 a 2024, na população inteira do bloco (sem
+    sorteio): a variação do efeito entre exercícios que um desenho de K exercícios enfrenta."""
+    est: dict[str, list[float]] = {m: [] for m in MEDIDAS}
+    for b in blocos(ANOS_DA_MEDIDA, k):
+        sub = pop[pop.exercicio.isin(list(b))].reset_index(drop=True)
+        res = medidas(sub, sub.cd_cvm.to_numpy())
+        for m in MEDIDAS:
+            est[m].append(res[m][0])
+    return {m: resumo_dos_blocos(v) for m, v in est.items()}
+
+
+def resumo_dos_blocos(v: list[float]) -> dict[str, Any]:
+    x = np.array(v, dtype=float)
+    return {
+        "blocos": len(v),
+        "minimo": float(np.nanmin(x)),
+        "maximo": float(np.nanmax(x)),
+        "desvio": float(np.nanstd(x, ddof=1)) if np.isfinite(x).sum() > 1 else math.nan,
+    }
+
+
+def repete(novos: Sequence[Mapping[str, Any]], anteriores: Sequence[Mapping[str, Any]]) -> bool:
+    """Se os desenhos da versão anterior (os primeiros) saíram iguais na nova, campo a campo, com a mesma semente."""
+    if len(novos) < len(anteriores):
+        return False
+    return all(
+        json.loads(json.dumps({k: n[k] for k in a if k in n})) == a for n, a in zip(novos, anteriores, strict=False)
+    )
+
+
+def arvore_limpa() -> str | None:
+    """O commit da execução, gravado no início, ou None se houver mudança local (o commit não descreveria o código)."""
+    return None if e5._git("status", "--porcelain") else e5._git("rev-parse", "HEAD")
+
+
 def populacao(t: pd.DataFrame) -> pd.DataFrame:
     s = e5.universo(t)
     return s[s.exercicio.isin(list(ANOS_DA_MEDIDA))].reset_index(drop=True)
@@ -256,6 +293,9 @@ def confere_com_o_005(ef: Mapping[str, Any], r5: Mapping[str, Any]) -> list[str]
 
 def rodar(replicas: int = REPLICAS) -> int:
     inicio = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    if (commit := arvore_limpa()) is None:
+        print(f"{ID}: há mudança local; nada é simulado")
+        return 1
     origem = procedencia.arquivo("tabela_eua")
     pop = populacao(reserva.le_tabela(COLUNAS, usa_desfecho=True, caminho=origem.caminho))
     r5 = json.loads(e8.RESULTADO_005.read_text(encoding="utf-8"))
@@ -264,7 +304,7 @@ def rodar(replicas: int = REPLICAS) -> int:
         print(f"{ID}: {problemas}; nada é simulado")
         return 1
     esc = next(x for x in r5["parte_b"]["medida"]["celulas"] if x["ordenacao"] == "escolhida")
-    resultado = {
+    resultado: dict[str, Any] = {
         "id": ID,
         "versao": VERSAO,
         "rotulo": dict(registro.ROTULO),
@@ -298,6 +338,7 @@ def rodar(replicas: int = REPLICAS) -> int:
                     "ultima_janela_fecha": fecha_janela(anos[-1]).isoformat(),
                     "companhias": int(pop.cd_cvm.nunique()),
                     **simula(pop, k, replicas, SEMENTE, REPLICAS_NULAS),
+                    "entre_blocos": entre_blocos(pop, k),
                 }
                 for k, anos in DESENHOS.items()
             ],
@@ -311,7 +352,7 @@ def rodar(replicas: int = REPLICAS) -> int:
         "replicas_no_ano": REPLICAS_NO_ANO,
         "semente": SEMENTE,
         "execucao": {
-            "commit": e5._git("rev-parse", "HEAD"),
+            "commit": commit,
             "python": platform.python_version(),
             "lock_sha256": procedencia.sha256(registro.LOCK),
             "inicio": inicio,
@@ -319,6 +360,12 @@ def rodar(replicas: int = REPLICAS) -> int:
             "entradas": {"tabela_eua": {"sha256": origem.sha256, "origem": origem.origem}},
         },
     }
+    if ANTERIOR.exists():
+        v1 = json.loads(ANTERIOR.read_text(encoding="utf-8"))
+        resultado["conferencia_com_a_v1"] = {
+            "desenhos_iguais": repete(resultado["desenhos"]["celulas"], v1["desenhos"]["celulas"]),
+            "calibracao_igual": repete([resultado["calibracao_no_ano"]], [v1["calibracao_no_ano"]]),
+        }
     destino = saida.grava(resultado, DESTINO)
     print(f"{ID}: resultado gravado em {destino.relative_to(RAIZ)}")
     return 0
@@ -365,21 +412,10 @@ def _razao(x: float, lang: str) -> str:
     return s.replace(".", ",") if lang == "pt" else s
 
 
-def conclusao(res: Mapping[str, Any]) -> dict[str, Any]:
-    """O desenho proposto, só entre as medidas com o teste calibrado (todas, se nenhuma estiver): para cada medida, o
-    menor número de exercícios com poder de pelo menos 80%; a medida principal é a que chega lá com menos exercícios
-    (empate: o maior poder nesse desenho; depois a ordem das medidas)."""
-    desenhos = res["desenhos"]["celulas"]
-    ok = calibradas(res) or list(MEDIDAS)
-    menor = {}
-    for m in ok:
-        menor[m] = next((i for i, c in enumerate(desenhos) if c[m]["poder"] >= META), None)
-    alcancam = [m for m in ok if menor[m] is not None]
-    if not alcancam:
-        melhor = max(ok, key=lambda m: (desenhos[-1][m]["poder"], -MEDIDAS.index(m)))
-        return {"alcanca": False, "medida": melhor, "desenho": len(desenhos) - 1}
-    m = min(alcancam, key=lambda x: (menor[x], -desenhos[menor[x]][x]["poder"], MEDIDAS.index(x)))
-    return {"alcanca": True, "medida": m, "desenho": menor[m]}
+def repetiu(res: Mapping[str, Any]) -> bool:
+    """Se a execução conferiu que os desenhos e a calibração da versão 1 saíram iguais."""
+    c: Mapping[str, bool] = res.get("conferencia_com_a_v1") or {}
+    return bool(c) and all(c.values())
 
 
 def calibradas(res: Mapping[str, Any]) -> list[str]:
@@ -417,9 +453,24 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
         f"### {t['titulo']}",
         "",
         "> "
-        + t["aviso"].format(ea=n(pop["empresa_anos"]), c=n(pop["companhias"]), p=n(pop["positivas"]), de=de, ate=ate),
+        + t["aviso"].format(
+            ea=n(pop["empresa_anos"]),
+            c=n(pop["companhias"]),
+            p=n(pop["positivas"]),
+            de=de,
+            ate=ate,
+            v=res.get("versao", VERSAO),
+        ),
         "",
-        "- " + t["como"].format(r=n(res["replicas"]), s=res["semente"], de=de, ate=ate),
+        "- "
+        + t["como"].format(
+            r=n(res["replicas"]),
+            s=res["semente"],
+            de=de,
+            ate=ate,
+            kmax=len(desenhos),
+            rep=t["repete"] if repetiu(res) else t["nao_repete"],
+        ),
         "- "
         + t["efeitos"].format(
             e1=_valor("precisao", ef["precisao"]["efeito"], lang),
@@ -488,32 +539,32 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
         linhas.append(
             f"| {_desenho(c, lang)} | " + " | ".join(_valor(m, c[m]["efeito_minimo_80"], lang) for m in MEDIDAS) + " |"
         )
-    cz = conclusao(res)
-    d = desenhos[cz["desenho"]]
-    um = desenhos[0]
-    if cz["alcanca"]:
-        proposta = t["proposta"].format(
-            m=t["medida_" + cz["medida"]],
-            k=_desenho(d, lang),
-            p=_poder(d[cz["medida"]]["poder"], lang),
-            j=_data(d["ultima_janela_fecha"], lang),
-            p1=_poder(um[cz["medida"]]["poder"], lang),
-        )
-    else:
-        proposta = t["nenhum"].format(
-            m=t["medida_" + cz["medida"]],
-            k=_desenho(d, lang),
-            p=_poder(d[cz["medida"]]["poder"], lang),
-            entre=t["entre_calibradas"] if calibradas(res) else "",
-        )
-        i, m = max(((i, m) for i in range(len(desenhos)) for m in MEDIDAS), key=lambda x: desenhos[x[0]][x[1]]["poder"])
-        if m != cz["medida"] or i != cz["desenho"]:
-            proposta += t["maximo"].format(
-                p=_poder(desenhos[i][m]["poder"], lang), m=t["medida_" + m], k=_desenho(desenhos[i], lang)
-            )
+    um, ult = desenhos[0], desenhos[-1]
     linhas += [
         "",
-        f"- **{t['proposta_titulo']}** {proposta}",
+        "- " + t["entre_titulo"].format(de=de, ate=ate),
+        "",
+        f"| {t['desenho']} | {t['blocos']} | {t['entre']} | {t['desvio_entre']} | {t['razao_entre']} |",
+        "| --- | ---: | --- | ---: | ---: |",
+    ]
+    for c in desenhos:
+        b = c["entre_blocos"]["logistica"]
+        lg = c["logistica"]
+        linhas.append(
+            f"| {_desenho(c, lang)} | {b['blocos']} | "
+            + t["de_a"].format(a=_coef(b["minimo"], lang), b=_coef(b["maximo"], lang))
+            + f" | {_razao(b['desvio'], lang) if math.isfinite(b['desvio']) else '—'} | "
+            f"{_razao(lg['desvio_da_estimativa'] / lg['media_do_erro_agrupado'], lang)} |"
+        )
+    linhas += [
+        "",
+        "- "
+        + t["secundaria"].format(
+            calibrada=t["calibrada"] if "logistica" in calibradas(res) else t["nao_calibrada"],
+            p1=_poder(um["logistica"]["poder"], lang),
+            pk=_poder(ult["logistica"]["poder"], lang),
+            kk=_desenho(ult, lang),
+        ),
         "- "
         + t["so_2025"].format(
             m1=_valor("precisao", um["precisao"]["efeito_minimo_80"], lang),

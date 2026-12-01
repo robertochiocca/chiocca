@@ -1,6 +1,7 @@
 """O poder da pergunta principal do teste confirmatório (decisão de Roberto de 30/11/2026, só plano), com dados
 sintéticos: os decis iguais aos do US-EXP-005, o sorteio dos grupos, a correção de Holm, a nula, as medidas com o erro
-do bootstrap, a simulação, a calibração, o casamento com a tabela do US-EXP-008 e o bloco gerado em PT e EN."""
+do bootstrap, a simulação, a calibração, a variação entre os blocos de exercícios, o casamento com a tabela do
+US-EXP-008 e o bloco gerado em PT e EN (versão 2: de 1 a 5 exercícios, uma principal só e duas secundárias)."""
 
 from __future__ import annotations
 
@@ -14,6 +15,7 @@ import pytest
 from chiocca.laboratorio import registro, saida
 from chiocca.laboratorio.eua import poder_alerta as pa
 from chiocca.laboratorio.eua import us_exp_005 as e5
+from tests.test_laboratorio_poder import _resultado as _resultado_c1
 from tests.test_laboratorio_us_exp_005 import _base
 from tests.test_v2_docs import numeros
 
@@ -69,6 +71,11 @@ def test_medidas_simulacao_calibracao_e_efeitos() -> None:
     cal = pa.calibracao_no_ano(pop, 3, 4, 1)
     assert [c["exercicio"] for c in cal["celulas"]] == list(pa.ANOS) and saida.problemas(cal) == []
     assert saida.problemas(pa.efeitos_por_exercicio(pop)) == []
+    entre = pa.entre_blocos(pop, 5)
+    assert set(entre) == set(pa.ALERTAS) and all(x["blocos"] == len(pa.ANOS) - 4 for x in entre.values())
+    por_ano = pa.efeitos_por_exercicio(pop)["celulas"]
+    um = pa.entre_blocos(pop, 1)["v1"]
+    assert math.isclose(um["maximo"], max(c["v1"] for c in por_ano))  # blocos de 1 = cada exercício
 
 
 def test_populacao_casa_com_a_tabela_do_us_exp_008_ou_recusa() -> None:
@@ -82,12 +89,13 @@ def test_populacao_casa_com_a_tabela_do_us_exp_008_ou_recusa() -> None:
         pa.populacao(t, inter.iloc[::-1].reset_index(drop=True))
 
 
-def _resultado(poder_v1: list[float], poder_v1_holm: list[float]) -> dict[str, object]:
+def _resultado(poder_v1: list[float]) -> dict[str, object]:
     desenhos = []
     for i, (k, anos) in enumerate(pa.DESENHOS.items()):
-        p = {"v1": poder_v1[i], "d": 0.5, "v1_holm": poder_v1_holm[i], "d_holm": 0.4, "alguma_holm": 0.9}
+        p = {"v1": poder_v1[i], "d": 0.5, "v1_holm": poder_v1[i] - 0.05, "d_holm": 0.4, "alguma_holm": 0.9}
         p |= {"v1_desvio_da_estimativa": 0.018, "v1_media_do_erro_bootstrap": 0.012}
         p |= {"d_desvio_da_estimativa": 0.03, "d_media_do_erro_bootstrap": 0.02}
+        bl = {a: {"blocos": 15 - k, "minimo": -0.004, "maximo": 0.05, "desvio": 0.01} for a in pa.ALERTAS}
         desenhos.append(
             {
                 "exercicios": list(anos),
@@ -97,11 +105,14 @@ def _resultado(poder_v1: list[float], poder_v1_holm: list[float]) -> dict[str, o
                 "positivas_media": 48.0 * k,
                 "poder": p,
                 "sem_efeito": {"v1": 0.05, "d": 0.04, "v1_holm": 0.03, "d_holm": 0.02, "alguma_holm": 0.05},
+                "entre_blocos": bl,
             }
         )
     return {
         "id": pa.ID,
+        "versao": pa.VERSAO,
         "rotulo": dict(registro.ROTULO),
+        "conferencia_com_a_v1": {"desenhos_iguais": True, "calibracao_igual": True, "efeitos_iguais": True},
         "populacao": {"exercicios": [2011, 2024], "empresa_anos": 34984, "companhias": 5959, "positivas": 676},
         "efeitos": {"celulas": [{"alerta": a, "companhias": 5959, "efeito": 0.0145} for a in pa.ALERTAS],
                     "celulas_em_outros": 0, "celulas_suprimidas": 0},  # fmt: skip
@@ -123,19 +134,21 @@ def _resultado(poder_v1: list[float], poder_v1_holm: list[float]) -> dict[str, o
 
 
 def test_conclusao_e_bloco_em_pt_e_en() -> None:
-    r = _resultado([0.5, 0.82, 0.9], [0.4, 0.7, 0.85])
-    assert pa.conclusao(r) == {"so_v1": 1, "com_holm": 2}
-    assert pa.conclusao(_resultado([0.5, 0.6, 0.7], [0.4, 0.5, 0.6])) == {"so_v1": None, "com_holm": None}
+    c1 = _resultado_c1({m: [0.26, 0.47, 0.6, 0.7, 0.75] for m in ("precisao", "dr_decis", "logistica")})
+    r = _resultado([0.34, 0.59, 0.71, 0.82, 0.88])
+    assert pa.conclusao(r) == 3 and pa.conclusao(_resultado([0.3, 0.4, 0.5, 0.6, 0.7])) is None
     assert saida.problemas(r) == []
-    pt, en = pa.bloco(r, "pt"), pa.bloco(r, "en")
+    pt, en = pa.bloco(r, "pt", c1), pa.bloco(r, "en", c1)
     assert pt.startswith(pa.INICIO) and pt.endswith(pa.FIM) and "exploratório, não registrado" in pt
-    assert "só descrevem e não decidem nada" in pt and "only describe and decide nothing" in en
     assert numeros(pt, "pt") == numeros(en, "en")
-    assert "1,50 a 1,50 vezes o erro médio do bootstrap no v1" in pt  # 0,018 ÷ 0,012, entre as réplicas
-    nenhum = pa.bloco(_resultado([0.5, 0.6, 0.7], [0.4, 0.5, 0.6]), "pt")
-    assert "acima de três" in nenhum and "60% ao v1, 40% à (d) e 90% a pelo menos uma" in nenhum
-    um = pa.bloco(_resultado([0.85, 0.9, 0.95], [0.81, 0.9, 0.95]), "pt")
-    assert "só descrevem" not in um  # com um exercício só, não há leitura intermediária
+    assert "2025 a 2029" in pt and "30/04/2031" in pt and "2031-04-30" in en
+    assert "tem os exercícios 2025 a 2028: 82%" in pt and "Holm" not in pt  # uma principal só, sem Holm
+    assert "um nulo aparece em 66% das vezes" in pt  # 1 − 34%, com 2025 sozinho
+    assert "+4,48 p.p. ou mais" in pt and "abaixo de +1,97 p.p." in pt  # (1,645 + 0,842) × 0,018 e 1,645 × 0,012
+    assert "| 2025 a 2029 | 10 | -0,40 p.p. a +5,00 p.p. | 1,00 p.p. | 1,50 |" in pt  # blocos, desvio, razão
+    nenhum = pa.bloco(_resultado([0.3, 0.4, 0.5, 0.6, 0.7]), "pt", c1)
+    assert "nenhum desenho de 1 a 5 exercícios chega a 80%" in nenhum and "o maior é o de 2025 a 2029, 70%" in nenhum
+    assert "| 75% |" in pt and "| — |" in pa.bloco(r, "pt")  # sem o resultado da C1, a coluna fica vazia
 
 
 def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
