@@ -101,7 +101,7 @@ Cada experimento tem uma ficha em `docs/laboratorio/experimentos/<ID>-v<versão>
 
 ## 6. Fila de experimentos candidatos
 
-Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado). Em todos, os setores e os quintis seguem a regra dos grupos pequenos (seção 2).
+Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo outra escolha na ficha: as não financeiras avaliadas pelo v1 de 2011 a 2024, na versão pública usada pelo cálculo único (as que só o v2 avalia ficam à parte, como no resultado registrado). Em todos, os setores e os quintis seguem a regra dos grupos pequenos (seção 2). Da avaliação do US-EXP-006 e da ficha do US-EXP-007 em diante, a DR também é relatada dentro dos decis do Z'' de Altman, como descrição escrita antes (seção 8); o critério de "acrescenta" continua sendo a alavancagem.
 
 ### US-EXP-005 · Além do endividamento
 
@@ -116,7 +116,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 ### US-EXP-006 · Rastro do dinheiro
 
 - **Objetivo:** medir caixa e lucro cuja origem os próprios dados públicos não explicam, pelos seis componentes de [`docs/rastro-do-dinheiro.md`](rastro-do-dinheiro.md), descontados os explicadores legítimos visíveis.
-- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A extensão da reserva aos 10-Q, para o R5, está aprovada em princípio (30/11/2026), com teste de que nenhum 10-Q de exercício de 2025 em diante é lido.
+- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A ficha foi aprovada com ajustes em 30/11/2026 (seção 8); a reserva passa a cobrir os 10-Q, para o R5, no commit da implementação, com o filtro por exercício e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido.
 
 ### US-EXP-008 · M-score com cobertura ampliada
 
@@ -247,7 +247,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
    6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
    7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 
-   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) espera a aprovação de Roberto.
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026.
 
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
@@ -264,6 +264,12 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões de 30/11/2026, na mesma revisão do EUA-03:** a ficha do EUA-03 aprovada como está, com a leitura dos grupos pequenos confirmada; o laboratório redirecionado para a validação empírica (seção 9), com a nova ordem da fila (seção 7); a ficha do US-EXP-005 e, depois dela, a do US-EXP-006 (cobertura) para a aprovação de Roberto; o plano da confirmação (seção 10), só como plano.
 - **Decisões de 30/11/2026, depois do EUA-03:** o resultado do EUA-03 aceito, com a leitura do pior grupo das duas datas aprovada (a conservadora); nos EUA, o M-score quase não foi testado, porque 83,3% das não financeiras não o têm, o que pede o US-EXP-008; a ficha do US-EXP-005 aprovada com três ajustes (a divisão no tempo em 2011 a 2016, 2017 e 2018 a 2024; a direção fixada pelo mecanismo; o decil superior dentro das avaliadas pelo v1) e o v1 e o v2 relatados em 2018 a 2024 como descrição; as datas do plano da confirmação aprovadas (seção 10); a fila atualizada (seção 7); o desenho do rastro do dinheiro aprovado.
 - **Decisões de 30/11/2026, depois do US-EXP-005:** o resultado aceito (pelo critério escrito antes, a ordenação escolhida não acrescenta além do endividamento; a primeira parte da hipótese de trabalho não se confirmou); a ordenação escolhida, o maior percentil entre o TATA, o DSRI e o salto do DPO, anotada como candidata C1 ao teste confirmatório, com a decisão final de Roberto até 26/02/2027; nas próximas fichas, o histórico de 4.02 desempatado pela alavancagem (das mais endividadas para as menos), com a DR dele dentro dos decis de alavancagem como descrição; a ficha do US-EXP-008 aprovada com ajustes (a variante de Beneish trocada pelos valores neutros do próprio artigo, sem modelo de 5 variáveis); o cálculo de poder do teste confirmatório pedido, só como plano (seção 10).
+- **Decisões de 30/11/2026, depois do US-EXP-008:**
+  - o resultado aceito, com esta descrição: com a cobertura completada, o alerta do M-score se liga às republicações dentro dos decis de alavancagem nas quatro variantes (limites inferiores de +0,68 a +1,24 p.p.), o que não acontecia com o M-score congelado (-0,44 p.p.);
+  - as variantes (b) e (d) anotadas como possíveis candidatas ao teste confirmatório, com a decisão de Roberto sobre os candidatos até 26/02/2027;
+  - a pergunta do teste confirmatório mudada (seção 10, só plano): a principal passa a ser o alerta do v1 congelado dentro dos decis de alavancagem; o alerta da variante (d) pode entrar como segunda principal, com a correção de Holm; a C1 contra a alavancagem fica como secundária; as leituras intermediárias só descrevem;
+  - a ficha do US-EXP-006 aprovada com ajustes: a hipótese registrada como proposta do laboratório, aprovada; o R5 nesta versão, com a reserva estendida aos 10-Q no commit da implementação; duas tolerâncias do caixa (a estrita, o maior entre US$ 1 mil e 0,1% do ativo; a larga, 1% do ativo), com as diferenças explicadas pelo caixa restrito à parte e as três contagens relatadas; o histórico de 2 dos 3 exercícios anteriores e o R6 a partir de 2012;
+  - o Z'' de Altman como segundo controle: da avaliação do US-EXP-006 e da ficha do US-EXP-007 em diante, a DR também dentro dos decis do Z'', como descrição escrita antes, pela fórmula do produto (Altman, Hartzell e Peck, 1995) com as contas do mapa congelado; o critério de "acrescenta" continua sendo a alavancagem.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
@@ -281,9 +287,15 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 
 - **Quando a última janela fecha, pelas regras registradas:** o exercício é o ano da data de referência; o corte é o último dia do quarto mês depois do fim do exercício (`chiocca.corte.data_corte`); a janela vai até o último dia do mesmo mês do ano seguinte (`estudo.fim_da_janela`). O exercício de 2025 que termina em 31/12/2025 tem corte em 30/04/2026, e a última janela fecha em 30/04/2027 (sexta-feira).
 - **A data mais cedo para baixar os 8-K e calcular:** 01/05/2027, quando o `submissions.zip` da SEC já traz as entregas até 30/04/2027. Proposta: calcular no primeiro dia útil, 03/05/2027, baixando nesse dia o `submissions.zip` e os trimestres dos Financial Statement Data Sets até 2026q2, que trazem as entregas até o último corte (30/04/2026).
-- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório. Anotada até agora: a C1 do US-EXP-005 (decisão de Roberto de 30/11/2026; a escolha final é dele, até 26/02/2027).
+- **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório. Anotadas até agora: a C1 do US-EXP-005 e, como possíveis candidatas, as variantes (b) e (d) do US-EXP-008 (decisões de Roberto de 30/11/2026; a escolha final é dele, até 26/02/2027).
 - **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
 - **Datas aprovadas por Roberto (30/11/2026):** os candidatos do laboratório escolhidos até 26/02/2027 (sexta-feira); o pré-registro, o congelamento e o carimbo até 31/03/2027 (quarta-feira); o cálculo em 03/05/2027, baixando o `submissions.zip` e os Financial Statement Data Sets até 2026q2 só nesse dia. Até lá, nenhum trimestre novo é baixado.
+- **As perguntas do teste (decisão de Roberto de 30/11/2026, só plano):**
+  - **principal:** "o alerta do v1 (congelado) se liga às republicações dentro dos decis de alavancagem", pela DR dentro dos decis com um erro calibrado: no primeiro cálculo de poder (abaixo), o erro agrupado por companhia da DR dentro dos decis ficou pequeno demais quando há efeito (razão de 1,31 entre o desvio das estimativas e o erro), e o pré-registro usa um erro que corrige isso, como o bootstrap por companhia e exercício, com a calibração mostrada também sem efeito. Referência: +1,45 p.p., com limite inferior de +0,98 p.p., em 2011 a 2024 (US-EXP-005);
+  - **possível segunda principal:** o alerta da variante (d) do US-EXP-008, pela mesma medida; se as duas entrarem, com a correção de Holm;
+  - **secundária:** "a C1 supera a alavancagem", pelo coeficiente da C1 na logística com os decis de alavancagem (a medida (iii) do primeiro cálculo de poder, abaixo); o poder dela entra no pré-registro, que diz que ela sozinha não é conclusiva;
+  - **leituras intermediárias:** a de 2025, em 05/2027, e a de 2026, em 05/2028, só descrevem e não decidem nada, e o pré-registro diz isso;
+  - o poder da pergunta principal, com 1, 2 e 3 exercícios, está no segundo bloco gerado abaixo; a data-limite do pré-registro continua 31/03/2027.
 
 <!-- poder: inicio do bloco gerado -->
 ### Poder do teste confirmatório (cálculo por simulação; exploratório, não registrado)
@@ -321,3 +333,25 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **Datas:** o pré-registro, o congelamento e o carimbo podem continuar até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; com mais de um exercício, mudam só a data do cálculo (depois de a última janela fechar) e o tempo que a reserva do laboratório dura (seção 4).
 - **Limites:** o efeito de 2018 a 2024 pode estar inflado, porque a C1 foi anotada como candidata depois de vista a medida (a escolha foi em 2011 a 2016); a taxa do desfecho e o número de companhias de 2025 em diante podem ser outros; a linearização aproxima o bootstrap por companhia; e 2018 a 2024 já entrou no resultado registrado como agregado.
 <!-- poder: fim do bloco gerado -->
+
+<!-- poder-alerta: inicio do bloco gerado -->
+### Poder da pergunta principal: o alerta dentro dos decis de alavancagem (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_alerta --documentos` a partir de [`PODER-ALERTA-v1.json`](laboratorio/resultados/PODER-ALERTA-v1.json), a pedido de Roberto (30/11/2026), depois de o primeiro cálculo mostrar que nenhum desenho dá 80% de poder para a C1 contra a alavancagem: só plano. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas) e o M-score da variante (d) do US-EXP-008.
+
+- **As perguntas (decisão de Roberto):** a principal é se o alerta do v1 (congelado) se liga às republicações dentro dos decis de alavancagem, pela DR dentro dos decis; a possível segunda principal é a mesma para o alerta da variante (d) do M-score (M > −1,78), com a correção de Holm se as duas entrarem; a secundária é se a C1 supera a alavancagem, pela logística do bloco anterior.
+- **Como foi simulado:** como no bloco anterior (blocos de exercícios seguidos, aqui de 2011 a 2024, e as companhias do bloco sorteadas com reposição), com 2.000 réplicas por desenho (semente 20270430). O erro de cada réplica é o desvio de um bootstrap por companhia, com 100 reamostragens, que refaz os decis a cada vez, no lugar da linearização, que os fixava; o teste é unilateral de 5%.
+- **Os efeitos de 2011 a 2024:** a DR dentro dos decis do alerta do v1 é +1,45 p.p. (a do US-EXP-005), e a da (d), +2,09 p.p. (a do US-EXP-008). De um exercício para outro, ela vai de -0,35 p.p. a +5,05 p.p. no v1 e de -1,02 p.p. a +7,62 p.p. na (d).
+- **Calibração:** num mesmo exercício (200 réplicas por exercício), a razão média entre o desvio das estimativas e o erro é 1,02 com o bootstrap e 1,05 com a linearização no v1, e 1,07 e 1,20 na (d); perto de 1, o erro está calibrado. Sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil, 1.000 réplicas por desenho), a taxa de rejeição de um teste de 5% vai de 1,8% a 4,0% no v1 sozinho e de 0,8% a 2,4% na família com Holm (rejeitar pelo menos uma das duas). Entre as réplicas de cada desenho, que mudam também os exercícios sorteados, o desvio das estimativas fica de 1,48 a 1,63 vezes o erro médio do bootstrap no v1, e de 1,84 a 2,05 na (d): é a variação do efeito de um exercício para outro, que o erro de um teste com exercícios dados não mede e que a simulação põe no poder.
+
+| Desenho | a última janela fecha em | empresa-anos (média) | positivas (média) | poder do v1 sozinho | poder da (d) sozinha | poder do v1 com Holm | poder da (d) com Holm | poder de pelo menos uma, com Holm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 2.496 | 49 | 34% | 22% | 28% | 17% | 33% |
+| 2025 e 2026 | 30/04/2028 | 5.015 | 95 | 59% | 41% | 53% | 37% | 59% |
+| 2025 a 2027 | 30/04/2029 | 7.548 | 142 | 71% | 49% | 66% | 48% | 70% |
+
+- **Proposta de desenho:** nenhum desenho dá 80% de poder à pergunta principal; o maior é o de 2025 a 2027, 71%. O menor número de exercícios com 80% fica, assim, acima de três, e esta simulação não vai além de três. Com a (d) como segunda pergunta principal, pela correção de Holm, o mesmo desenho dá 66% ao v1, 48% à (d) e 70% a pelo menos uma das duas.
+- **A pergunta secundária (a C1 supera a alavancagem, pela logística):** o poder dela fica escrito no pré-registro, com os números do bloco anterior, e o texto diz desde já que, sozinha, ela não é conclusiva.
+- **Datas:** o pré-registro, o congelamento e o carimbo continuam até 31/03/2027; o desenho escolhido define só a data do cálculo e o tempo que a reserva do laboratório dura.
+- **Limites:** o efeito de cada exercício de 2011 a 2024 pode não valer de 2025 em diante; o erro não conta a variação de um exercício para outro, que entra no poder pela simulação; a (d) foi anotada depois de vistos os dados do US-EXP-008; e tudo aqui é plano, sem ler nenhum dado reservado.
+<!-- poder-alerta: fim do bloco gerado -->

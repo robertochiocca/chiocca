@@ -425,6 +425,14 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
     por_ano = res["efeitos_por_exercicio"]["celulas"]
     razao = res["calibracao_no_ano"]["razao_media"]
     desenhos = res["desenhos"]["celulas"]
+    # entre as réplicas de cada desenho: o desvio das estimativas sobre o erro médio do bootstrap
+    entre = {
+        a: [
+            _divide(c["poder"][f"{a}_desvio_da_estimativa"], c["poder"][f"{a}_media_do_erro_bootstrap"])
+            for c in desenhos
+        ]
+        for a in ALERTAS
+    }
     linhas = [
         INICIO,
         f"### {t['titulo']}",
@@ -461,18 +469,22 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             z1b=tx(max(c["sem_efeito"]["v1"] for c in desenhos)),
             zha=tx(min(c["sem_efeito"]["alguma_holm"] for c in desenhos)),
             zhb=tx(max(c["sem_efeito"]["alguma_holm"] for c in desenhos)),
+            xa=rz(min(entre["v1"])),
+            xb=rz(max(entre["v1"])),
+            ya=rz(min(entre["d"])),
+            yb=rz(max(entre["d"])),
         ),
         "",
-        f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['so_v1']} | {t['v1_holm']} | "
-        f"{t['d_holm']} | {t['so_d']} |",
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        f"| {t['desenho']} | {t['janela']} | {t['ea']} | {t['positivas']} | {t['so_v1']} | {t['so_d']} | "
+        f"{t['v1_holm']} | {t['d_holm']} | {t['alguma_holm']} |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for c in desenhos:
         p = c["poder"]
         linhas.append(
             f"| {poder._desenho(c, lang)} | {poder._data(c['ultima_janela_fecha'], lang)} | "
-            f"{n(round(c['empresa_anos_media']))} | {n(round(c['positivas_media']))} | {pc(p['v1'])} | "
-            f"{pc(p['v1_holm'])} | {pc(p['d_holm'])} | {pc(p['d'])} |"
+            f"{n(round(c['empresa_anos_media']))} | {n(round(c['positivas_media']))} | {pc(p['v1'])} | {pc(p['d'])} | "
+            f"{pc(p['v1_holm'])} | {pc(p['d_holm'])} | {pc(p['alguma_holm'])} |"
         )
     cz = conclusao(res)
     if cz["so_v1"] is not None:
@@ -488,7 +500,10 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
         if len(c["exercicios"]) > 1:
             proposta += " " + t["intermediarias"]
     else:
-        proposta = t["nenhum"].format(p=pc(desenhos[-1]["poder"]["v1"]))
+        ult = desenhos[-1]["poder"]
+        proposta = t["nenhum"].format(
+            p=pc(ult["v1"]), ph=pc(ult["v1_holm"]), pd=pc(ult["d_holm"]), pa=pc(ult["alguma_holm"])
+        )
     linhas += [
         "",
         f"- **{t['proposta_titulo']}** {proposta}",

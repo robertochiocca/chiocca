@@ -101,7 +101,7 @@ Each experiment has a card in `docs/laboratorio/experimentos/<ID>-v<version>.jso
 
 ## 6. Queue of candidate experiments
 
-All with the label "exploratory, not registered". Default universe, unless the card chooses otherwise: the non-financial companies evaluated by v1 from 2011 to 2024, in the public version used by the single run (those only v2 evaluates stay apart, as in the registered result). In all of them, sectors and quintiles follow the small-groups rule (section 2).
+All with the label "exploratory, not registered". Default universe, unless the card chooses otherwise: the non-financial companies evaluated by v1 from 2011 to 2024, in the public version used by the single run (those only v2 evaluates stay apart, as in the registered result). In all of them, sectors and quintiles follow the small-groups rule (section 2). From the US-EXP-006 evaluation and the US-EXP-007 card on, the RD is also reported within the deciles of Altman's Z'', as description written beforehand (section 8); the "adds" criterion is still leverage.
 
 ### US-EXP-005 · Beyond leverage
 
@@ -116,7 +116,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
 ### US-EXP-006 · Money trail
 
 - **Objective:** measure cash and earnings whose origin the public data themselves do not explain, through the six components of [`docs/rastro-do-dinheiro.md`](../rastro-do-dinheiro.md), after the visible legitimate explainers are deducted.
-- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). Extending the reserve to 10-Qs, for R5, is approved in principle (2026-11-30), with a test that no 10-Q for fiscal year 2025 onward is read.
+- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). The card was approved with adjustments on 2026-11-30 (section 8); the reserve comes to cover 10-Qs, for R5, in the implementation commit, with the fiscal-year filter and a test that no 10-Q for fiscal year 2025 onward is read.
 
 ### US-EXP-008 · M-score with extended coverage
 
@@ -247,7 +247,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
    6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
    7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
 
-   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) awaits Roberto's approval.
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30.
 
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
@@ -264,6 +264,12 @@ All with the label "exploratory, not registered". Default universe, unless the c
 - **Decisions of 2026-11-30, in the same review as EUA-03:** the EUA-03 card approved as is, with the reading of the small-groups rule confirmed; the laboratory redirected to empirical validation (section 9), with the new queue order (section 7); the US-EXP-005 card and, after it, the US-EXP-006 card (coverage) for Roberto's approval; the confirmation plan (section 10), as a plan only.
 - **Decisions of 2026-11-30, after EUA-03:** the EUA-03 result accepted, with the worst-group-of-the-two-dates reading approved (the conservative one); in the US, the M-score was barely tested, because 83.3% of the non-financial companies do not have it, which calls for US-EXP-008; the US-EXP-005 card approved with three adjustments (the time split in 2011 to 2016, 2017 and 2018 to 2024; the direction fixed by the mechanism; the top decile within the companies evaluated by v1) and v1 and v2 reported in 2018 to 2024 as description; the confirmation plan dates approved (section 10); the queue updated (section 7); the money-trail design approved.
 - **Decisions of 2026-11-30, after US-EXP-005:** the result accepted (by the criterion written beforehand, the chosen ranking does not add beyond leverage; the first part of the working hypothesis was not confirmed); the chosen ranking, the largest percentile among TATA, DSRI and the DPO jump, noted as candidate C1 for the confirmatory test, with Roberto's final decision by 2027-02-26; in the next cards, the 4.02 history tie-broken by leverage (from the most to the least indebted), with its RD within the leverage deciles as description; the US-EXP-008 card approved with adjustments (the Beneish variant replaced by the article's own neutral values, with no 5-variable model); the power calculation of the confirmatory test requested, as a plan only (section 10).
+- **Decisions of 2026-11-30, after US-EXP-008:**
+  - the result accepted, with this description: with the coverage completed, the M-score alert links to restatements within the leverage deciles in all four variants (lower bounds of +0.68 to +1.24 pp), which did not happen with the frozen M-score (-0.44 pp);
+  - variants (b) and (d) noted as possible candidates for the confirmatory test, with Roberto's decision on the candidates by 2027-02-26;
+  - the question of the confirmatory test changed (section 10, plan only): the principal question becomes the frozen v1 alert within the leverage deciles; the variant (d) alert may enter as a second principal question, with the Holm correction; C1 against leverage stays as a secondary question; the interim readings only describe;
+  - the US-EXP-006 card approved with adjustments: the hypothesis recorded as the laboratory's proposal, approved; R5 in this version, with the reserve extended to 10-Qs in the implementation commit; two cash tolerances (the strict one, the larger of US$1 thousand and 0.1% of assets; the wide one, 1% of assets), with the differences explained by restricted cash set apart and the three counts reported; the history of 2 of the 3 previous fiscal years and R6 from 2012;
+  - Altman's Z'' as a second control: from the US-EXP-006 evaluation and the US-EXP-007 card on, the RD also within the Z'' deciles, as description written beforehand, by the product's formula (Altman, Hartzell and Peck, 1995) with the frozen map accounts; the "adds" criterion is still leverage.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)
@@ -281,9 +287,15 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 
 - **When the last window closes, by the registered rules:** the fiscal year is the year of the reference date; the cutoff is the last day of the fourth month after the fiscal year end (`chiocca.corte.data_corte`); the window runs to the last day of the same month of the following year (`estudo.fim_da_janela`). Fiscal year 2025 ending on 2025-12-31 has its cutoff on 2026-04-30, and the last window closes on 2027-04-30 (a Friday).
 - **The earliest date to download the 8-Ks and compute:** 2027-05-01, when the SEC `submissions.zip` already carries the filings up to 2027-04-30. Proposal: compute on the first business day, 2027-05-03, downloading on that day the `submissions.zip` and the Financial Statement Data Sets quarters up to 2026q2, which carry the filings up to the last cutoff (2026-04-30).
-- **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory. Noted so far: C1 from US-EXP-005 (Roberto's decision of 2026-11-30; the final choice is his, by 2027-02-26).
+- **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory. Noted so far: C1 from US-EXP-005 and, as possible candidates, variants (b) and (d) from US-EXP-008 (Roberto's decisions of 2026-11-30; the final choice is his, by 2027-02-26).
 - **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
 - **Dates approved by Roberto (2026-11-30):** the laboratory candidates chosen by 2027-02-26 (a Friday); the pre-registration, the freeze and the timestamp by 2027-03-31 (a Wednesday); the computation on 2027-05-03, downloading the `submissions.zip` and the Financial Statement Data Sets up to 2026q2 only on that day. Until then, no new quarter is downloaded.
+- **The questions of the test (Roberto's decision of 2026-11-30, plan only):**
+  - **principal:** "the frozen v1 alert links to restatements within the leverage deciles", by the within-decile RD with a calibrated error: in the first power calculation (below), the company-clustered error of the within-decile RD was too small when there is an effect (a ratio of 1.31 between the spread of the estimates and the error), and the pre-registration uses an error that corrects this, such as the bootstrap by company and fiscal year, with the calibration also shown without an effect. Reference: +1.45 pp, with a lower bound of +0.98 pp, in 2011 to 2024 (US-EXP-005);
+  - **possible second principal question:** the variant (d) alert from US-EXP-008, by the same measure; if both enter, with the Holm correction;
+  - **secondary:** "C1 beats leverage", by the C1 coefficient in the logistic regression with the leverage deciles (measure (iii) of the first power calculation, below); its power goes into the pre-registration, which says it is not conclusive alone;
+  - **interim readings:** the 2025 one, in 05/2027, and the 2026 one, in 05/2028, only describe and decide nothing, and the pre-registration says so;
+  - the power of the principal question, with 1, 2 and 3 fiscal years, is in the second generated block below; the pre-registration deadline is still 2027-03-31.
 
 <!-- poder: inicio do bloco gerado -->
 ### Power of the confirmatory test (simulation; exploratory, not registered)
@@ -321,3 +333,25 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 - **Dates:** the pre-registration, the freeze and the timestamp can stay by 2027-03-31 in any design, because they come before any reading of the reserved data; with more than one fiscal year, only the computation date (after the last window closes) and how long the laboratory reserve lasts (section 4) change.
 - **Limits:** the 2018 to 2024 effect may be inflated, because C1 was noted as a candidate after the measurement was seen (the choice was made in 2011 to 2016); the outcome rate and the number of companies from 2025 on may differ; the linearization approximates the bootstrap by company; and 2018 to 2024 already entered the registered result as an aggregate.
 <!-- poder: fim do bloco gerado -->
+
+<!-- poder-alerta: inicio do bloco gerado -->
+### Power of the main question: the alert within the leverage deciles (simulation; exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder_alerta --documentos` from [`PODER-ALERTA-v1.json`](../laboratorio/resultados/PODER-ALERTA-v1.json), at Roberto's request (2026-11-30), after the first calculation showed that no design gives 80% power for C1 against leverage: a plan only. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives) and the M-score of US-EXP-008's variant (d).
+
+- **The questions (Roberto's decision):** the main one is whether the v1 (frozen) alert is associated with restatements within the leverage deciles, by the within-decile RD; the possible second main one is the same for the alert of the M-score variant (d) (M > −1.78), with the Holm correction if both enter; the secondary one is whether C1 beats leverage, by the logistic regression of the previous block.
+- **How it was simulated:** as in the previous block (blocks of consecutive fiscal years, here from 2011 to 2024, and the companies in the block drawn with replacement), with 2,000 replicates per design (seed 20270430). The error of each replicate is the deviation of a bootstrap by company, with 100 resamples, that redoes the deciles each time, instead of the linearization, which held them fixed; the test is one-sided at 5%.
+- **The effects of 2011 to 2024:** the within-decile RD of the v1 alert is +1.45 pp (that of US-EXP-005), and that of (d), +2.09 pp (that of US-EXP-008). From one fiscal year to the next, it goes from -0.35 pp to +5.05 pp for v1 and from -1.02 pp to +7.62 pp for (d).
+- **Calibration:** within a single fiscal year (200 replicates per fiscal year), the mean ratio between the deviation of the estimates and the error is 1.02 with the bootstrap and 1.05 with the linearization for v1, and 1.07 and 1.20 for (d); close to 1, the error is calibrated. Without an effect (the outcome redrawn within each fiscal year and decile, 1,000 replicates per design), the rejection rate of a 5% test goes from 1.8% to 4.0% for v1 alone and from 0.8% to 2.4% for the family with Holm (rejecting at least one of the two). Across the replicates of each design, which also change the fiscal years drawn, the deviation of the estimates is 1.48 to 1.63 times the mean bootstrap error for v1, and 1.84 to 2.05 for (d): this is the variation of the effect from one fiscal year to the next, which the error of a test with given fiscal years does not measure and which the simulation puts into the power.
+
+| Design | the last window closes on | company-years (mean) | positives (mean) | power of v1 alone | power of (d) alone | power of v1 with Holm | power of (d) with Holm | power of at least one, with Holm |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 2027-04-30 | 2,496 | 49 | 34% | 22% | 28% | 17% | 33% |
+| 2025 and 2026 | 2028-04-30 | 5,015 | 95 | 59% | 41% | 53% | 37% | 59% |
+| 2025 to 2027 | 2029-04-30 | 7,548 | 142 | 71% | 49% | 66% | 48% | 70% |
+
+- **Proposed design:** no design gives 80% power to the main question; the highest is that of 2025 to 2027, 71%. The smallest number of fiscal years with 80% is thus above three, and this simulation does not go beyond three. With (d) as a second main question, by the Holm correction, the same design gives 66% to v1, 48% to (d) and 70% to at least one of the two.
+- **The secondary question (C1 beats leverage, by the logistic regression):** its power is written in the pre-registration, with the figures of the previous block, and the text says from the start that, alone, it is not conclusive.
+- **Dates:** the pre-registration, the freeze and the timestamp stay by 2027-03-31; the chosen design only sets the computation date and how long the laboratory reserve lasts.
+- **Limits:** the effect of each fiscal year from 2011 to 2024 may not hold from 2025 on; the error does not count the variation from one fiscal year to the next, which enters the power through the simulation; (d) was noted after the US-EXP-008 data were seen; and everything here is a plan, without reading any reserved data.
+<!-- poder-alerta: fim do bloco gerado -->

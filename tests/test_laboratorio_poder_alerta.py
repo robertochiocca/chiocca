@@ -86,6 +86,8 @@ def _resultado(poder_v1: list[float], poder_v1_holm: list[float]) -> dict[str, o
     desenhos = []
     for i, (k, anos) in enumerate(pa.DESENHOS.items()):
         p = {"v1": poder_v1[i], "d": 0.5, "v1_holm": poder_v1_holm[i], "d_holm": 0.4, "alguma_holm": 0.9}
+        p |= {"v1_desvio_da_estimativa": 0.018, "v1_media_do_erro_bootstrap": 0.012}
+        p |= {"d_desvio_da_estimativa": 0.03, "d_media_do_erro_bootstrap": 0.02}
         desenhos.append(
             {
                 "exercicios": list(anos),
@@ -129,6 +131,9 @@ def test_conclusao_e_bloco_em_pt_e_en() -> None:
     assert pt.startswith(pa.INICIO) and pt.endswith(pa.FIM) and "exploratório, não registrado" in pt
     assert "só descrevem e não decidem nada" in pt and "only describe and decide nothing" in en
     assert numeros(pt, "pt") == numeros(en, "en")
+    assert "1,50 a 1,50 vezes o erro médio do bootstrap no v1" in pt  # 0,018 ÷ 0,012, entre as réplicas
+    nenhum = pa.bloco(_resultado([0.5, 0.6, 0.7], [0.4, 0.5, 0.6]), "pt")
+    assert "acima de três" in nenhum and "60% ao v1, 40% à (d) e 90% a pelo menos uma" in nenhum
     um = pa.bloco(_resultado([0.85, 0.9, 0.95], [0.81, 0.9, 0.95]), "pt")
     assert "só descrevem" not in um  # com um exercício só, não há leitura intermediária
 
