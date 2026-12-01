@@ -99,3 +99,38 @@ def test_segundo_reaproveitamento_guarda_o_commit_que_gerou_a_demonstracao(tmp_p
     m = gh_pages.montar(site, destino, origem, "2026-11-30T00:00:00+00:00", VARREDURA, publicada="d" * 40)
     assert m["demonstracao_publicada"]["gerada_do_commit"] == "a" * 40
     assert m["demonstracao_publicada"]["gh_pages_commit"] == "d" * 40
+
+
+def test_pdfs_regerados_do_json_com_o_resto_identico(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Com --pdfs-regerados (decisão de 01/12/2026), só os PDFs de investigação podem mudar, cada um igual ao que o
+    código gera do JSON ao lado; qualquer outro arquivo diferente, ou um PDF que não seja o gerado, recusa a montagem.
+    """
+    monkeypatch.setattr(gh_pages, "_pdf_do_json", lambda p: b"%PDF-1.4 " + p.with_suffix(".json").read_bytes())
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "investigacoes" / "pt.json").write_text('{"a": 1}', encoding="utf-8")
+    (site / "demo" / "indice.json").write_text("[]", encoding="utf-8")
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    assert gh_pages.regerar_pdfs(site / "demo") == {"pdfs": 1, "mudaram": 1}
+    assert gh_pages.regerar_pdfs(site / "demo") == {"pdfs": 1, "mudaram": 0}  # a segunda vez não muda nada
+    origem = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a rota, o PDF diferente recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40)
+    with pytest.raises(SystemExit, match="só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, pdfs_regerados=True)
+    (site / "demo" / "indice.json").write_text("[1]", encoding="utf-8")  # outro arquivo diferente recusa
+    with pytest.raises(SystemExit, match="não é a publicada"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, pdfs_regerados=True)
+    (site / "demo" / "indice.json").write_text("[]", encoding="utf-8")
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 feito a mao")  # não é o gerado
+    with pytest.raises(SystemExit, match="não são o que o código gera"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, pdfs_regerados=True)
+    gh_pages.regerar_pdfs(site / "demo")
+    m = gh_pages.montar(site, destino, origem, "2026-12-01T00:00:00+00:00", VARREDURA, publicada="d" * 40,
+                        pdfs_regerados=True)  # fmt: skip
+    assert m["comandos"] == gh_pages.COMANDOS_PDFS
+    assert m["demonstracao_publicada"]["pdfs_regerados"] == {"pdfs": 1, "mudaram": 1}
+    assert m["demonstracao_publicada"]["arquivos_identicos"] == 3  # o manifesto da demo, o índice e o JSON
+    assert (destino / "demo" / "investigacoes" / "pt.pdf").read_bytes() == b'%PDF-1.4 {"a": 1}'

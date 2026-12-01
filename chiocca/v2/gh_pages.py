@@ -25,6 +25,18 @@ commit que a gerou (`demonstracao_publicada`), e os comandos dessa rota (`COMAND
     cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
     npm run -s varrer:demo > VARREDURA && cd ..
     python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada
+
+Com a demonstração já publicada e os PDFs regerados dos JSON publicados (decisão de Roberto de 01/12/2026, para levar
+ao site a mudança do PDF do BR-02 sem regenerar as investigações): depois de copiar a pasta `demo/`, regere os PDFs
+com o código do commit de origem e passe também `--pdfs-regerados`. A montagem confere que todo arquivo que não é PDF
+continua idêntico ao publicado, que não sobra nem falta nenhum e que cada PDF é exatamente o que o código gera do JSON
+ao lado dele; o manifesto registra quantos PDFs foram regerados e quantos mudaram (`COMANDOS_PDFS`).
+
+    cp -a DESTINO/demo web/public/demo
+    python -m chiocca.v2.gh_pages regerar-pdfs web/public/demo
+    cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
+    npm run -s varrer:demo > VARREDURA && cd ..
+    python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada --pdfs-regerados
 """
 
 from __future__ import annotations
@@ -54,7 +66,15 @@ COMANDOS_PUBLICADA = [
     "cd web && npm run -s varrer:demo",
     "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada",
 ]
+COMANDOS_PDFS = [
+    "cp -a DESTINO/demo web/public/demo",
+    "python -m chiocca.v2.gh_pages regerar-pdfs web/public/demo",
+    f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
+    "cd web && npm run -s varrer:demo",
+    "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada --pdfs-regerados",
+]
 MANIFESTO = "manifesto.json"
+PDF_DE_INVESTIGACAO = "demo/investigacoes/"  # os PDFs regeráveis: {lang}.pdf ao lado de {lang}.json
 
 
 def _git(*args: str) -> str:
@@ -96,11 +116,48 @@ def hashes_da_demo(raiz: Path) -> dict[str, str]:
     return {p.relative_to(raiz).as_posix(): _sha256(p) for p in sorted((raiz / "demo").rglob("*")) if p.is_file()}
 
 
-def conferir_demonstracao_publicada(site: Path, destino: Path, commit_publicado: str) -> dict[str, Any]:
-    """A pasta `demo/` do site novo tem de ser idêntica, byte a byte, à publicada em `destino` (antes da troca)."""
+def _regeravel(nome: str, raiz: Path) -> bool:
+    """Um PDF de investigação com o JSON da mesma língua ao lado (só esses podem ser regerados)."""
+    return (
+        nome.startswith(PDF_DE_INVESTIGACAO) and nome.endswith(".pdf") and (raiz / nome).with_suffix(".json").exists()
+    )
+
+
+def _pdf_do_json(caminho_pdf: Path) -> bytes:
+    from chiocca.v2 import pdf_investigacao
+
+    return pdf_investigacao.gerar(json.loads(caminho_pdf.with_suffix(".json").read_text(encoding="utf-8")))
+
+
+def regerar_pdfs(demo: Path) -> dict[str, int]:
+    """Regera cada PDF de investigação de `demo` do JSON ao lado dele, com o código deste commit; nada mais muda."""
+    pdfs = sorted(p for p in (demo / "investigacoes").rglob("*.pdf") if p.with_suffix(".json").exists())
+    mudaram = 0
+    for p in pdfs:
+        novo = _pdf_do_json(p)
+        if novo != p.read_bytes():
+            p.write_bytes(novo)
+            mudaram += 1
+    return {"pdfs": len(pdfs), "mudaram": mudaram}
+
+
+def conferir_demonstracao_publicada(
+    site: Path, destino: Path, commit_publicado: str, pdfs_regerados: bool = False
+) -> dict[str, Any]:
+    """A pasta `demo/` do site novo tem de ser idêntica, byte a byte, à publicada em `destino` (antes da troca). Com
+    `pdfs_regerados`, os PDFs de investigação podem mudar, mas cada um tem de ser o que o código gera do JSON ao lado
+    dele, e todo o resto continua idêntico."""
     antes, depois = hashes_da_demo(destino), hashes_da_demo(site)
-    if not antes or antes != depois:
-        diferentes = sorted(set(antes) ^ set(depois) | {a for a in set(antes) & set(depois) if antes[a] != depois[a]})
+    diferentes = sorted(set(antes) ^ set(depois) | {a for a in set(antes) & set(depois) if antes[a] != depois[a]})
+    regerados = {"pdfs": 0, "mudaram": 0}
+    if pdfs_regerados and antes and set(antes) == set(depois):
+        regeraveis = [a for a in depois if _regeravel(a, site)]
+        errados = [a for a in regeraveis if (site / a).read_bytes() != _pdf_do_json(site / a)]
+        if errados:
+            raise SystemExit(f"PDFs que não são o que o código gera do JSON: {len(errados)} {errados[:5]}")
+        diferentes = [a for a in diferentes if a not in set(regeraveis)]
+        regerados = {"pdfs": len(regeraveis), "mudaram": sum(antes[a] != depois[a] for a in regeraveis)}
+    if not antes or diferentes:
         raise SystemExit(
             f"a demonstração do site não é a publicada: {len(diferentes)} arquivos diferem {diferentes[:5]}"
         )
@@ -109,17 +166,24 @@ def conferir_demonstracao_publicada(site: Path, destino: Path, commit_publicado:
     # commit do site anterior (correção de 30/11/2026).
     reaproveitada_antes = anterior.get("demonstracao_publicada", {}).get("gerada_do_commit")
     gerada = reaproveitada_antes or anterior.get("origem", {}).get("commit")
-    return {"gh_pages_commit": commit_publicado, "gerada_do_commit": gerada,
-            "arquivos_identicos": len(antes), "bytes": sum((site / a).stat().st_size for a in antes)}  # fmt: skip
+    out = {"gh_pages_commit": commit_publicado, "gerada_do_commit": gerada,
+           "arquivos_identicos": len(antes) - regerados["mudaram"],
+           "bytes": sum((site / a).stat().st_size for a in antes)}  # fmt: skip
+    if pdfs_regerados:
+        out["pdfs_regerados"] = regerados
+    return out
 
 
 def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredura: dict[str, Any],
-           publicada: str | None = None) -> dict[str, Any]:  # fmt: skip
+           publicada: str | None = None, pdfs_regerados: bool = False) -> dict[str, Any]:  # fmt: skip
     """Troca o conteúdo de `destino` (menos o .git) pelo site, com o .nojekyll e o manifesto; devolve o manifesto. Com
-    `publicada` (o commit do gh-pages em `destino`), a demonstração tem de ser a já publicada, byte a byte."""
+    `publicada` (o commit do gh-pages em `destino`), a demonstração tem de ser a já publicada, byte a byte, salvo os
+    PDFs regerados do JSON, com `pdfs_regerados`."""
+    if pdfs_regerados and not publicada:
+        raise SystemExit("--pdfs-regerados só vale com --demonstracao-publicada")
     demo = conferir_site(site)
     resumo_varredura = conferir_varredura(varredura, demo)
-    reaproveitada = conferir_demonstracao_publicada(site, destino, publicada) if publicada else None
+    reaproveitada = conferir_demonstracao_publicada(site, destino, publicada, pdfs_regerados) if publicada else None
     for item in destino.iterdir():
         if item.name == ".git":
             continue
@@ -131,7 +195,7 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
     manifesto = {
         "gerado_por": "python -m chiocca.v2.gh_pages",
         "origem": origem,
-        "comandos": COMANDOS_PUBLICADA if reaproveitada else COMANDOS,
+        "comandos": COMANDOS_PDFS if pdfs_regerados else COMANDOS_PUBLICADA if reaproveitada else COMANDOS,
         "data": data,
         "base_path": BASE_PATH,
         "demonstracao": {k: demo[k] for k in ("empresas", "investigacoes", "arquivos", "bytes", "segundos")},
@@ -145,6 +209,9 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
 
 
 def main(argv: list[str]) -> None:
+    if argv[:1] == ["regerar-pdfs"] and len(argv) == 2:
+        print(json.dumps(regerar_pdfs(Path(argv[1])), ensure_ascii=False))
+        return
     if not argv or argv[0].startswith("-") or "--varredura" not in argv:
         raise SystemExit(__doc__)
     destino = Path(argv[0])
@@ -160,7 +227,7 @@ def main(argv: list[str]) -> None:
     if "--demonstracao-publicada" in argv:
         publicada = subprocess.run(["git", "rev-parse", "HEAD"], cwd=destino, check=True, capture_output=True,
                                    text=True).stdout.strip()  # fmt: skip
-    m = montar(SITE, destino, origem, data, varredura, publicada)
+    m = montar(SITE, destino, origem, data, varredura, publicada, "--pdfs-regerados" in argv)
     print(json.dumps({k: v for k, v in m.items() if k != "arquivos"}, ensure_ascii=False, indent=1))
 
 
