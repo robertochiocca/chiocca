@@ -158,7 +158,7 @@ A varredura das regras importadas do estudo 1 está no anexo B do registro: nenh
 - Nada que mude um resultado registrado do Brasil. Todas as fórmulas conferidas batem com o texto registrado ou, onde ele não detalha, com o catálogo e o docstring do código, que os exemplos à mão já fixavam.
 - O desvio já registrado do `montar_base` (BR-01) continua possível de repetir, porque o padrão do arquivo congelado ainda lê até 2025; o aviso e o teste existem, mas não impedem uma chamada manual.
 - O contrato do produto diz que nenhum campo diz "fraude", mas a demonstração tem o tipo de caso "Fraude admitida" (BR-02).
-- O estudo 1 não pode ser refeito ao vivo neste ambiente, porque faltam os resultados e o armazém (BR-03); o invariante e a descrição do v2 dentro da amostra só são conferidos pelos registros gravados.
+- O estudo 1 não pode ser refeito ao vivo neste ambiente, porque faltam os resultados e o armazém (BR-03); aqui, o invariante e a descrição do v2 dentro da amostra só são conferidos pelos registros gravados. O job manual do BR-03 refez tudo fora deste ambiente, em três execuções (30/11/2026 e 01/12/2026), com todos os números reproduzidos (veja o BR-03 na tabela das correções).
 - Várias regras de cálculo estão só no catálogo ou no docstring, não nos pré-registros (BR-04), e a confirmação da frase da seção 12 do pré-registro do v2 não está registrada (BR-05).
 - A produção é um site estático e uma API local, sem autenticação, logs ou backup (BR-06).
 - As varreduras pedidas no portão 2a (anexo C do registro): todos os filtros, universos, exclusões e regras importadas do v2 e do estudo 2 estão escritos no texto, salvo dois pontos de implementação sem efeito conhecido: a conta da depreciação da DVA escolhida coluna por coluna (BR-12, que não pôde ser verificada aqui, sem a base brasileira) e o rótulo prospectivo pela data, sem a hora (BR-13).
@@ -236,7 +236,7 @@ Nenhum dos dois se afastou da própria especificação nas partes conferidas. A 
 
 ## 16. Reprodutibilidade (Brasil)
 
-- Os registros de SHA-256 batem (EUA-11). O invariante e a descrição do v2 dentro da amostra só são conferidos pelos JSON gravados; a recomputação ao vivo pula neste ambiente (BR-03).
+- Os registros de SHA-256 batem (EUA-11). O invariante e a descrição do v2 dentro da amostra só são conferidos pelos JSON gravados; a recomputação ao vivo pula neste ambiente (BR-03), e o job manual a refez nas três execuções, com o invariante e a lista de 2023 iguais aos registrados.
 - Os números da revisão de 28/11 batem: 49,9% (3.345 de 6.704) e 10,1% de não financeiras em alerta; 7 de 13 e 3 de 13 casos; 108,3 e 121 alarmes por acerto.
 
 ## 17. Testes
@@ -256,7 +256,7 @@ A API é FastAPI só local (uvicorn em 127.0.0.1), com rotas GET, o lacre e o mo
 | EUA-10 | proteção do resultado | feito: testes que falham com o carimbo (`45313f9`), recusa pelo carimbo (`8d30ebc`) e registro de SHA-256 (`f81c772`) |
 | BR-01 | ponto de entrada de 2010 a 2023 e aviso no topo do como-reproduzir | feito (`431b76e`) |
 | BR-02 | texto neutro: "Irregularidade admitida pela companhia" | feito (`ba53d91`); `fraude_confirmada` fica como código interno herdado do gabarito do estudo 1 |
-| BR-03 | job manual de 2010 a 2023, sem artefato e com log agregado | escrito e testado (`770bf67`), não acionado; três testes ficam fora porque dependem do FRE e do índice do IPE de 2024 |
+| BR-03 | job manual de 2010 a 2023, sem artefato e com log agregado | executado três vezes (30/11/2026 e 01/12/2026), com todos os números reproduzidos: a base, os sinais e a amostra do estudo 1 (6.938 empresa-anos não financeiras e 517 financeiras), o invariante do v2, a lista de 2023 e a contagem do BR-12. Na 3ª, 819 testes passaram e 1 falhou, porque os PDFs publicados da demonstração são anteriores à mudança aprovada do PDF do BR-02 (`038fd2d`), sem diferença de número; a republicação oficial aprovada em 01/12/2026 regera os PDFs, e a 4ª execução, pela main, fecha o BR-03 se passar inteira |
 | BR-04 | prática dos próximos pré-registros | nada muda agora |
 | BR-05 | uma linha no plano do v2 | feito (`50d73ab`) |
 | BR-06 | só quando o deploy for decidido | adiado |

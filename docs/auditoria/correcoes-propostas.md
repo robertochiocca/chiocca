@@ -28,7 +28,7 @@
 | --- | --- | --- | --- |
 | 1 | BR-01 · padrão do `montar_base` (MÉDIA) | ponto de entrada `chiocca/montar_base_ate_2023.py`, fora do registro, e o aviso no topo do como-reproduzir | feito (`431b76e`); o arquivo congelado não mudou |
 | 2 | BR-02 · "Fraude admitida" (MÉDIA) | texto neutro: "Irregularidade admitida pela companhia"; o identificador `fraude_confirmada` fica como código interno herdado do gabarito do estudo 1 | feito (`ba53d91`); demonstração não publicada |
-| 3 | BR-03 · reprodução do estudo 1 (MÉDIA) | job manual (`workflow_dispatch`), só 2010 a 2023, sem artefato, log agregado | escrito e testado (`770bf67`); Roberto aciona |
+| 3 | BR-03 · reprodução do estudo 1 (MÉDIA) | job manual (`workflow_dispatch`), só 2010 a 2023, sem artefato, log agregado | executado três vezes (30/11/2026 e 01/12/2026), com todos os números reproduzidos; a falha que sobra vem dos PDFs publicados, anteriores à mudança do BR-02 (`038fd2d`), e sai com a republicação oficial; Roberto aciona a 4ª execução pela main |
 | 4 | BR-04 · regras só no catálogo (BAIXA) | citar o catálogo e os exemplos à mão nos próximos pré-registros | aceito como prática; nada muda agora |
 | 5 | BR-05 · confirmação da seção 12 (BAIXA) | uma linha no plano do v2 | feito (`50d73ab`) |
 | 6 | BR-06 · produção (BAIXA) | só quando o deploy for decidido | adiado |

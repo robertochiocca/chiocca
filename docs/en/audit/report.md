@@ -158,7 +158,7 @@ The sweep of the rules imported from study 1 is in annex B of the register: no r
 - Nothing that changes a registered Brazilian result. All the formulas checked match the registered text or, where it does not go into detail, the catalog and the code docstring, which the hand-worked examples had already fixed.
 - The already recorded `montar_base` deviation (BR-01) can still happen again, because the frozen file's default still reads up to 2025; the warning and the test exist, but they do not prevent a manual call.
 - The product contract says that no field says "fraud", but the demo has the case type "Admitted fraud" (BR-02).
-- Study 1 cannot be redone live in this environment, because the results and the store are missing (BR-03); the invariant and the description of v2 in sample are only checked through the recorded registries.
+- Study 1 cannot be redone live in this environment, because the results and the store are missing (BR-03); here, the invariant and the description of v2 in sample are only checked through the recorded registries. The BR-03 manual job redid everything outside this environment, in three runs (2026-11-30 and 2026-12-01), with every number reproduced (see BR-03 in the corrections table).
 - Several computation rules are only in the catalog or in the docstring, not in the pre-registrations (BR-04), and the confirmation of the sentence in section 12 of the v2 pre-registration is not recorded (BR-05).
 - Production is a static site and a local API, without authentication, logs or backup (BR-06).
 - The sweeps requested at gate 2a (annex C of the register): all filters, universes, exclusions and imported rules of v2 and study 2 are written in the text, except two implementation points with no known effect: the DVA depreciation account chosen column by column (BR-12, which could not be verified here, without the Brazilian base) and the prospective label by date, without the time (BR-13).
@@ -236,7 +236,7 @@ Neither strayed from its own specification in the parts checked. The `chiocca/v2
 
 ## 16. Reproducibility (Brazil)
 
-- The SHA-256 registries match (EUA-11). The invariant and the description of v2 in sample are only checked through the recorded JSON files; the live recomputation skips in this environment (BR-03).
+- The SHA-256 registries match (EUA-11). The invariant and the description of v2 in sample are only checked through the recorded JSON files; the live recomputation skips in this environment (BR-03), and the manual job redid it in all three runs, with the invariant and the 2023 list equal to the recorded ones.
 - The numbers of the 11/28 review match: 49.9% (3,345 of 6,704) and 10.1% of non-financial companies in alert; 7 of 13 and 3 of 13 cases; 108.3 and 121 false alarms per hit.
 
 ## 17. Tests
@@ -256,7 +256,7 @@ The API is local-only FastAPI (uvicorn on 127.0.0.1), with GET routes, the seal 
 | EUA-10 | protection of the result | done: tests that fail with the timestamp (`45313f9`), refusal by the timestamp (`8d30ebc`) and SHA-256 registry (`f81c772`) |
 | BR-01 | entry point for 2010 to 2023 and warning at the top of how-to-reproduce | done (`431b76e`) |
 | BR-02 | neutral text: "Irregularity admitted by the company" | done (`ba53d91`); `fraude_confirmada` stays as an internal code inherited from the study 1 ground truth |
-| BR-03 | manual job for 2010 to 2023, without artifacts and with an aggregate log | written and tested (`770bf67`), not triggered; three tests stay out because they depend on the 2024 FRE and IPE index |
+| BR-03 | manual job for 2010 to 2023, without artifacts and with an aggregate log | run three times (2026-11-30 and 2026-12-01), with every number reproduced: the study 1 base, signals and sample (6,938 non-financial company-years and 517 financial), the v2 invariant, the 2023 list and the BR-12 count. In the 3rd, 819 tests passed and 1 failed, because the published demo PDFs predate the approved change to the BR-02 PDF (`038fd2d`), with no difference in any number; the official republication approved on 2026-12-01 regenerates the PDFs, and the 4th run, from main, closes BR-03 if it passes entirely |
 | BR-04 | practice for the next pre-registrations | nothing changes now |
 | BR-05 | one line in the v2 plan | done (`50d73ab`) |
 | BR-06 | only when deployment is decided | postponed |
