@@ -48,8 +48,9 @@ ROTULOS = {
         "cobertura_nota": "**A cobertura no universo da avaliação:** empresa-anos com cada componente e, entre parênteses, em alerta.",
         "exercicio": "Exercício",
         "r5_ii": "com a parte (ii) do R5",
-        "outros_nota": '**Células de setores pequenos ("outros"):** empresa-anos em "outros" de quantas células, por componente:',
-        "de": "de",
+        "outros_nota": '**Setores pequenos ("outros"):** por componente, as empresa-anos que caíram em "outros" e o total de células de exercício × setor:',
+        "de": 'empresa-anos em "outros", em',
+        "celulas": "células no total",
     },
     "en": {
         "titulo": "US-EXP-006 result, version 2: money-trail evaluation",
@@ -97,8 +98,9 @@ ROTULOS = {
         "cobertura_nota": "**Coverage in the evaluation universe:** company-years with each component and, in parentheses, in alert.",
         "exercicio": "Fiscal year",
         "r5_ii": "with part (ii) of R5",
-        "outros_nota": '**Cells of small sectors ("other"):** company-years in "other" out of how many cells, by component:',
-        "de": "out of",
+        "outros_nota": '**Small sectors ("other"):** by component, the company-years that fell into "other" and the total number of fiscal year × sector cells:',
+        "de": 'company-years in "other", in',
+        "celulas": "cells in total",
     },
 }
 
@@ -168,4 +170,37 @@ NOMES = {
         "uso_recompra_de_acoes": "use: stock repurchase",
         "uso_amortizacao_de_divida": "use: debt repayment",
     },
+}
+
+TEXTO_DO_RELATORIO = {
+    "pt": """# Relatório curto do US-EXP-006, versão 2
+
+> **exploratório, não registrado.** Gerado por `python -m chiocca.laboratorio.eua.us_exp_006_v2 --documentos` a partir do resultado ([`US-EXP-006-v2.json`](../resultados/US-EXP-006-v2.json); [documento](../resultados/US-EXP-006-v2.md)). Só agregados. O mapa congelado e o resultado registrado do estudo dos EUA não mudam; nada disto vale para o Brasil. O desfecho é a republicação declarada; um alerta não é acusação.
+
+- **Linha de base:** o universo e as DR registradas bateram ({ea} empresa-anos, {c} companhias, {p} positivas); a DR do v1 dentro dos decis de alavancagem é {v1} (limite inferior {v1l}), a registrada; a C1 refeita é igual à do US-EXP-005.
+- **Parte A (2011 a 2024, descrição):** dentro dos decis de alavancagem, quatro componentes têm o limite inferior acima de zero: o R2a ({a2a}, limite inferior {l2a}), o R6 ({a6}, {l6}), o R4 ({a4}, {l4}) e o R2b ({a2b}, {l2b}); o R3 ({a3}) e o R5 ({a5}) ficam abaixo de zero. Dentro dos decis do Z'', a ordem se mantém, com valores menores (o R2a, {z2a}, limite inferior {zl2a}).
+- **Escolha (2011 a 2016):** só o R2a entrou no passo 1 ({e2a}, limite inferior {el2a}); o R2b ficou de fora por pouco (limite inferior {el2b}). Sem um segundo componente, não houve combinação, e o R2a sozinho é a escolhida.
+- **Medida única (2018 a 2024):** a precisão do R2a nos 5% do topo é {p5}, contra {pa} da alavancagem: a diferença é {dif}, com limite inferior {difl}, e essa condição falha; a DR dentro dos decis do seu topo de 5% é {drd}, com limite inferior {drdl}, e essa passa. **Pelo critério escrito antes, o R2a não acrescenta informação além do endividamento.**
+- **Comparação, como descrição:** nos 5% do topo, o R2a fica acima da C1 ({pc1}), da variante (d) ({pd}), do histórico de 4.02 ({ph}) e do v1 ({pv1}); a DR dentro dos decis do topo de 5% é parecida com a da C1 ({c1d}, limite inferior {c1l}). Dentro dos decis do Z'', a do R2a é {z} (limite inferior {zl}).
+- **As empresa-anos que saem do R4 pelo caixa:** {x} empresa-anos de {xc} companhias em 2011 a 2024, com o desfecho em {xt}, contra {xd} nas demais ({xp} positivas, um número pequeno); em 2018 a 2024, {yt} contra {yd}. O erro de dado do R4 não aparece como sinal.
+- **O R1, só descrição:** nas empresa-anos com o desfecho, a emissão de ações pesa mais nas fontes ({f1} contra {f0}) e o caixa operacional pesa menos ({o1} contra {o0}); nos usos, o caixa operacional negativo pesa mais ({n1} contra {n0}) e a recompra de ações, menos ({r1} contra {r0}).
+- **Leitura, contra a hipótese escrita antes:** não se confirma que o R4 e o R6 sejam os mais ligados à republicação: o mais ligado é o R2a, seguido do R6 e do R4. A parte da hipótese sobre o R2a e o R2b repetirem o salto do DPO e o DSRI não é testada diretamente aqui; como descrição, o topo do R2a tem precisão um pouco maior que o da C1, que inclui o salto do DPO e o DSRI. Como no US-EXP-005 e no US-EXP-008, nenhuma ordenação passa o critério de "acrescenta".
+- **O que isto não diz:** a DR dentro dos decis descreve associação, não causa; a vantagem do R2a sobre a alavancagem na precisão não passa do limite inferior; 2018 a 2024 já entrou no resultado registrado como agregado; o R4 desconta os explicadores no total (aproximação declarada); no R5, a receita acumulada até o Q3 pode vir só do acumulado do ano no 10-Q do Q3, o que dá mais empresa-anos ({r5}) do que a cobertura, que contava só os exercícios com os três 10-Q; o R3 só existe com a receita parada ({r3} empresa-anos com valor); e os setores pequenos caem em "outros".
+- **Para Roberto:** se o R2a entra como candidata ao teste confirmatório (a escolha é dele, até 26/02/2027). A ficha do US-EXP-007 (linha de base no estilo Bao) vem agora, depois deste resultado.
+""",
+    "en": """# US-EXP-006 short report, version 2
+
+> **exploratory, not registered.** Generated by `python -m chiocca.laboratorio.eua.us_exp_006_v2 --documentos` from the result ([`US-EXP-006-v2.json`](../../../laboratorio/resultados/US-EXP-006-v2.json); [document](../results/US-EXP-006-v2.md)). Aggregates only. The frozen map and the registered result of the US study do not change; none of this carries over to Brazil. The outcome is the declared restatement; an alert is not an accusation.
+
+- **Baseline:** the universe and the registered RDs matched ({ea} company-years, {c} companies, {p} positives); the v1 RD within the leverage deciles is {v1} (lower bound {v1l}), the registered one; the redone C1 is equal to that of US-EXP-005.
+- **Part A (2011 to 2024, description):** within the leverage deciles, four components have a lower bound above zero: R2a ({a2a}, lower bound {l2a}), R6 ({a6}, {l6}), R4 ({a4}, {l4}) and R2b ({a2b}, {l2b}); R3 ({a3}) and R5 ({a5}) are below zero. Within the Z'' deciles, the order holds, with smaller values (R2a, {z2a}, lower bound {zl2a}).
+- **Choice (2011 to 2016):** only R2a entered step 1 ({e2a}, lower bound {el2a}); R2b narrowly stayed out (lower bound {el2b}). Without a second component, there was no combination, and R2a alone is the chosen ranking.
+- **Single measure (2018 to 2024):** R2a's precision in the top 5% is {p5}, against {pa} for leverage: the difference is {dif}, with a lower bound of {difl}, and this condition fails; the RD within the deciles of its top 5% is {drd}, with a lower bound of {drdl}, and this one passes. **By the criterion written beforehand, R2a does not add information beyond leverage.**
+- **Comparison, as description:** in the top 5%, R2a is above C1 ({pc1}), variant (d) ({pd}), the 4.02 history ({ph}) and v1 ({pv1}); the RD within the deciles of the top 5% is similar to that of C1 ({c1d}, lower bound {c1l}). Within the Z'' deciles, R2a's is {z} (lower bound {zl}).
+- **The company-years that leave R4 because of cash:** {x} company-years from {xc} companies in 2011 to 2024, with the outcome in {xt}, against {xd} in the others ({xp} positives, a small number); in 2018 to 2024, {yt} against {yd}. R4's data error does not show up as a signal.
+- **R1, description only:** in the company-years with the outcome, stock issuance weighs more in sources ({f1} against {f0}) and operating cash weighs less ({o1} against {o0}); in uses, negative operating cash weighs more ({n1} against {n0}) and stock repurchases, less ({r1} against {r0}).
+- **Reading, against the hypothesis written beforehand:** it is not confirmed that R4 and R6 are the most linked to restatement: the most linked is R2a, followed by R6 and R4. The part of the hypothesis about R2a and R2b repeating the DPO jump and DSRI is not tested directly here; as description, R2a's top has slightly higher precision than that of C1, which includes the DPO jump and DSRI. As in US-EXP-005 and US-EXP-008, no ranking passes the "adds" criterion.
+- **What this does not say:** the RD within the deciles describes association, not cause; R2a's precision advantage over leverage does not clear the lower bound; 2018 to 2024 already entered the registered result as an aggregate; R4 deducts the explainers from the total (declared approximation); in R5, revenue accumulated to Q3 may come only from the year-to-date figure in the Q3 10-Q, which gives more company-years ({r5}) than the coverage, which counted only fiscal years with all three 10-Qs; R3 only exists with flat revenue ({r3} company-years with a value); and small sectors fall into "other".
+- **For Roberto:** whether R2a enters as a candidate for the confirmatory test (the choice is his, by 2027-02-26). The US-EXP-007 card (Bao-style baseline) comes now, after this result.
+""",
 }

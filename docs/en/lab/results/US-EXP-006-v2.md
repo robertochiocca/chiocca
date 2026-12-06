@@ -100,4 +100,4 @@ As description, the RD within the Z'' deciles of the chosen ranking's top 5% in 
 | 2023 | 2,358 | 2,042 (220) | 2,022 (215) | 811 (95) | 1,204 (131) | 2,071 (224) | 2,223 (241) | 1,900 |
 | 2024 | 2,279 | 1,968 (213) | 1,945 (212) | 784 (89) | 1,153 (126) | 2,038 (222) | 2,148 (235) | 1,843 |
 
-**Cells of small sectors ("other"):** company-years in "other" out of how many cells, by component: R2a: 427 out of 653; R2b: 304 out of 723; R3: 761 out of 387; R4: 621 out of 574; R5: 243 out of 623; R6: 255 out of 684.
+**Small sectors ("other"):** by component, the company-years that fell into "other" and the total number of fiscal year × sector cells: R2a: 427 company-years in "other", in 653 cells in total; R2b: 304 company-years in "other", in 723 cells in total; R3: 761 company-years in "other", in 387 cells in total; R4: 621 company-years in "other", in 574 cells in total; R5: 243 company-years in "other", in 623 cells in total; R6: 255 company-years in "other", in 684 cells in total.

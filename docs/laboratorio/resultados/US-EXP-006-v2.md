@@ -100,4 +100,4 @@ Como descrição, a DR dentro dos decis do Z'' do topo de 5% da escolhida em 201
 | 2023 | 2.358 | 2.042 (220) | 2.022 (215) | 811 (95) | 1.204 (131) | 2.071 (224) | 2.223 (241) | 1.900 |
 | 2024 | 2.279 | 1.968 (213) | 1.945 (212) | 784 (89) | 1.153 (126) | 2.038 (222) | 2.148 (235) | 1.843 |
 
-**Células de setores pequenos ("outros"):** empresa-anos em "outros" de quantas células, por componente: R2a: 427 de 653; R2b: 304 de 723; R3: 761 de 387; R4: 621 de 574; R5: 243 de 623; R6: 255 de 684.
+**Setores pequenos ("outros"):** por componente, as empresa-anos que caíram em "outros" e o total de células de exercício × setor: R2a: 427 empresa-anos em "outros", em 653 células no total; R2b: 304 empresa-anos em "outros", em 723 células no total; R3: 761 empresa-anos em "outros", em 387 células no total; R4: 621 empresa-anos em "outros", em 574 células no total; R5: 243 empresa-anos em "outros", em 623 células no total; R6: 255 empresa-anos em "outros", em 684 células no total.

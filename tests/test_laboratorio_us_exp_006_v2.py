@@ -239,3 +239,25 @@ def test_variante_d_casada_pela_ordem_ou_recusa() -> None:
     assert out[0] == -1.0 and np.isnan(out[1]) and out[2] == -2.5
     with pytest.raises(SystemExit, match="não casa"):
         e.m_da_variante_d(t, inter.iloc[::-1].reset_index(drop=True))
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    import json
+
+    caminho = registro.RESULTADOS / f"{e.ID}-v2.json"
+    if not caminho.exists():
+        pytest.skip("a avaliação do rastro ainda não rodou")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO and res["usa_desfecho"] is True
+    for lang, destino in e.DOCUMENTOS.items():
+        assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
+    assert e.premissas_da_leitura(res) == []
+    for lang, destino in e.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
+    pt, en = e.relatorio(res, "pt"), e.relatorio(res, "en")
+    assert numeros(pt, "pt") == numeros(en, "en") and "p.p.." not in pt
+    assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
+    # um resultado que mudasse a leitura não gera o relatório
+    res["parte_b"]["criterio"]["acrescenta"] = True
+    with pytest.raises(ValueError, match="não vale para este resultado"):
+        e.relatorio(res, "pt")

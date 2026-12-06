@@ -851,7 +851,7 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         r["outros_nota"]
         + " "
         + "; ".join(
-            f"{nome(x)}: {n(o['empresa_anos_em_outros'])} {r['de']} {n(o['quantas_celulas'])}"
+            f"{nome(x)}: {n(o['empresa_anos_em_outros'])} {r['de']} {n(o['quantas_celulas'])} {r['celulas']}"
             for x, o in cob["outros"].items()
         )
         + ".",
@@ -860,10 +860,129 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     return "\n".join(linhas)
 
 
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+DR_REGISTRADA_DO_V1 = 0.01446388114171934  # a DR dentro dos decis do v1 em 2011 a 2024 (US-EXP-005)
+ORDEM_DA_PARTE_A = ["R2a", "R6", "R4", "R2b"]
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números, conferidas no resultado. A leitura foi escrita para
+    este resultado: se uma premissa falhar, o relatório não é gerado."""
+    a = {c["regra"]: c for c in res["parte_a"]["alavancagem"]["celulas"]}
+    z = {c["regra"]: c for c in res["parte_a"]["z2"]["celulas"]}
+    b = res["parte_b"]
+    med = {c["ordenacao"]: c for c in b["medida"]["celulas"]}
+    passo = {c["componente"]: c for c in b["passo_1"]["celulas"]}
+    r1 = {c["grupo"]: c for c in res["r1"]["celulas"]}
+    com, sem = r1.get("com_o_desfecho", {}), r1.get("sem_o_desfecho", {})
+    positivos = [n for n in SINAIS if e5._positivo(a[n]["dr_decis_limite_inferior"])]
+    cond = {
+        "quatro acima de zero, na ordem R2a, R6, R4, R2b": sorted(positivos, key=lambda n: -a[n]["dr_decis"])
+        == ORDEM_DA_PARTE_A,
+        "o R3 e o R5 abaixo de zero": a["R3"]["dr_decis"] < 0 and a["R5"]["dr_decis"] < 0,
+        "nos decis do Z'', a mesma ordem e valores menores": sorted(positivos, key=lambda n: -z[n]["dr_decis"])
+        == ORDEM_DA_PARTE_A
+        and all(z[n]["dr_decis"] < a[n]["dr_decis"] for n in positivos),
+        "só o R2a entrou, o R2b por pouco": [n for n in SINAIS if passo[n]["entrou"]] == ["R2a"]
+        and -0.001 < (passo["R2b"]["dr_decis_limite_inferior"] or 0.0) <= 0,
+        "a escolhida é o R2a, sem combinação": b["escolhida"] == "R2a" and len(b["candidatas"]["celulas"]) == 1,
+        "falha a precisão e passa a DR": not b["criterio"]["acrescenta"]
+        and not e5._positivo(b["criterio"]["dif_precisao_5_limite_inferior"])
+        and e5._positivo(b["criterio"]["dr_decis_topo_5_limite_inferior"]),
+        "o R2a acima da C1, da (d), do histórico e do v1": med["escolhida"]["precisao_5%"]
+        > med["c1"]["precisao_5%"]
+        > med["d"]["precisao_5%"]
+        > med["historico_402"]["precisao_5%"]
+        > med["v1"]["precisao_5%"],
+        "a DR do topo parecida com a da C1": abs(med["escolhida"]["dr_decis_topo_5"] - med["c1"]["dr_decis_topo_5"])
+        < 0.01,
+        "as excluídas pelo caixa parecidas com as demais": all(
+            abs(c["taxa"] - c["taxa_das_demais"]) < 0.01 for c in res["excluidas_pelo_caixa"]["celulas"]
+        ),
+        "o R1 nas direções descritas": bool(com and sem)
+        and com["fonte_emissao_de_acoes"] > sem["fonte_emissao_de_acoes"]
+        and com["fonte_caixa_operacional"] < sem["fonte_caixa_operacional"]
+        and com["uso_caixa_operacional"] > sem["uso_caixa_operacional"]
+        and com["uso_recompra_de_acoes"] < sem["uso_recompra_de_acoes"],
+        "o v1 igual ao registrado": abs(a["v1"]["dr_decis"] - DR_REGISTRADA_DO_V1) < 1e-12,
+    }
+    return [k for k, ok in cond.items() if not ok]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do US-EXP-006 v2, com os números do JSON do resultado."""
+    from chiocca.laboratorio.eua.us_exp_006_v2_textos import TEXTO_DO_RELATORIO
+
+    if falhas := premissas_da_leitura(res):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    n, pp, pct = (lambda x: e5._n(x, lang)), (lambda x: e5._pp(x, lang)), (lambda x: e5._pct(x, lang))
+    u = res["universo"]
+    a = {c["regra"]: c for c in res["parte_a"]["alavancagem"]["celulas"]}
+    z = {c["regra"]: c for c in res["parte_a"]["z2"]["celulas"]}
+    b = res["parte_b"]
+    med = {c["ordenacao"]: c for c in b["medida"]["celulas"]}
+    passo = {c["componente"]: c for c in b["passo_1"]["celulas"]}
+    ex = {c["exercicios"]: c for c in res["excluidas_pelo_caixa"]["celulas"]}
+    r1 = {c["grupo"]: c for c in res["r1"]["celulas"]}
+    com, sem = r1["com_o_desfecho"], r1["sem_o_desfecho"]
+    cob = {k: sum(c[k] for c in res["cobertura"]["por_exercicio"]["celulas"]) for k in ("R3", "R5")}
+    esc = med["escolhida"]
+    rotulos = {"2a": "R2a", "6": "R6", "4": "R4", "2b": "R2b", "3": "R3", "5": "R5"}
+    f = {
+        "ea": n(u["empresa_anos"]),
+        "c": n(u["companhias"]),
+        "p": n(u["positivas"]),
+        "v1": pp(a["v1"]["dr_decis"]),
+        "v1l": pp(a["v1"]["dr_decis_limite_inferior"]),
+        **{f"a{k}": pp(a[x]["dr_decis"]) for k, x in rotulos.items()},
+        **{f"l{k}": pp(a[x]["dr_decis_limite_inferior"]) for k, x in rotulos.items()},
+        "z2a": pp(z["R2a"]["dr_decis"]),
+        "zl2a": pp(z["R2a"]["dr_decis_limite_inferior"]),
+        "e2a": pp(passo["R2a"]["dr_decis"]),
+        "el2a": pp(passo["R2a"]["dr_decis_limite_inferior"]),
+        "el2b": pp(passo["R2b"]["dr_decis_limite_inferior"]),
+        "p5": pct(esc["precisao_5%"]),
+        "pa": pct(med["alavancagem"]["precisao_5%"]),
+        "dif": pp(esc["dif_precisao_5_contra_alavancagem"]),
+        "difl": pp(esc["dif_precisao_5_limite_inferior"]),
+        "drd": pp(esc["dr_decis_topo_5"]),
+        "drdl": pp(esc["dr_decis_topo_5_limite_inferior"]),
+        "pc1": pct(med["c1"]["precisao_5%"]),
+        "pd": pct(med["d"]["precisao_5%"]),
+        "ph": pct(med["historico_402"]["precisao_5%"]),
+        "pv1": pct(med["v1"]["precisao_5%"]),
+        "c1d": pp(med["c1"]["dr_decis_topo_5"]),
+        "c1l": pp(med["c1"]["dr_decis_topo_5_limite_inferior"]),
+        "z": pp(esc["dr_decis_z2_topo_5"]),
+        "zl": pp(esc["dr_decis_z2_topo_5_limite_inferior"]),
+        "x": n(ex["2011_2024"]["empresa_anos"]),
+        "xc": n(ex["2011_2024"]["companhias"]),
+        "xt": pct(ex["2011_2024"]["taxa"]),
+        "xd": pct(ex["2011_2024"]["taxa_das_demais"]),
+        "xp": n(ex["2011_2024"]["positivas"]),
+        "yt": pct(ex["2018_2024"]["taxa"]),
+        "yd": pct(ex["2018_2024"]["taxa_das_demais"]),
+        "f1": pct(com["fonte_emissao_de_acoes"]),
+        "f0": pct(sem["fonte_emissao_de_acoes"]),
+        "o1": pct(com["fonte_caixa_operacional"]),
+        "o0": pct(sem["fonte_caixa_operacional"]),
+        "n1": pct(com["uso_caixa_operacional"]),
+        "n0": pct(sem["uso_caixa_operacional"]),
+        "r1": pct(com["uso_recompra_de_acoes"]),
+        "r0": pct(sem["uso_recompra_de_acoes"]),
+        "r5": n(cob["R5"]),
+        "r3": n(cob["R3"]),
+    }
+    return TEXTO_DO_RELATORIO[lang].format(**f)
+
+
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":
