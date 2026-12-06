@@ -25,6 +25,9 @@ EXPERIMENTOS: dict[str, str] = {
     "US-EXP-008": "us_exp_008",
     "US-EXP-006": "us_exp_006",
 }
+# Uma versão da ficha com módulo próprio (a avaliação do rastro, aprovada por Roberto em 01/12/2026); as outras versões
+# usam o módulo do experimento.
+VERSOES: dict[tuple[str, int], str] = {("US-EXP-006", 2): "us_exp_006_v2"}
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -42,6 +45,6 @@ def main(argv: list[str] | None = None) -> int:
     if not a.rodar:
         print(f"{a.id} v{a.versao} pode rodar (use --rodar)")
         return 0
-    modulo = importlib.import_module(f"chiocca.laboratorio.eua.{EXPERIMENTOS[a.id]}")
+    modulo = importlib.import_module(f"chiocca.laboratorio.eua.{VERSOES.get((a.id, a.versao), EXPERIMENTOS[a.id])}")
     resultado: int = modulo.rodar(registro.PASTA / f"{a.id}-v{a.versao}.json")
     return resultado
