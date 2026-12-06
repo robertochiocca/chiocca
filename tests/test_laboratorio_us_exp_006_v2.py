@@ -121,6 +121,10 @@ def test_trimestres_do_r5() -> None:
     assert math.isclose(e.caixa_no_fechamento(100.0, [50.0, 60.0, 70.0], 1000.0) or 0, 0.04)
     assert e.caixa_no_fechamento(100.0, [50.0, None, 70.0], 1000.0) is None
     assert e._do_exercicio({("7", "20201231"): q}, "7", "20210102") is q  # 52/53 semanas
+    # como no num.txt, os valores chegam como texto, e um vazio vira ausente (a primeira execução parou nisso)
+    texto = num.assign(value=["100", "110", "", "50", "60", ""])
+    qt = e.trimestres(indice, texto)[("7", "20201231")]
+    assert qt["receita_ate_q3"] is None and qt["caixa_trimestres"] == [50.0, 60.0, None]
 
 
 def test_celulas_decis_e_percentis_dentro_de_exercicio_e_setor() -> None:

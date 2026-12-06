@@ -207,6 +207,7 @@ def _receita_do_10q(num_q: pd.DataFrame) -> dict[tuple[str, str], float]:
     """A receita de cada 10-Q por (adsh, qtrs) na data do 10-Q, pela primeira tag da lista do mapa que tiver valor."""
     out: dict[tuple[str, str], float] = {}
     r = num_q[num_q.tag.isin(mapa.RECEITA)]
+    r = r.assign(value=pd.to_numeric(r.value, errors="coerce")).dropna(subset=["value"])  # o num.txt vem como texto
     ordem = {t: i for i, t in enumerate(mapa.RECEITA)}
     for (a, q), g in r.groupby(["adsh", "qtrs"]):
         g = g.assign(o=g.tag.map(ordem)).sort_values("o")
@@ -221,6 +222,7 @@ def trimestres(indice_q: pd.DataFrame, num_q: pd.DataFrame) -> dict[tuple[str, s
     nq = num_q[[datas.get(a) == d for a, d in zip(num_q.adsh, num_q.ddate, strict=True)]]
     rec = _receita_do_10q(nq)
     caixa_q = nq[(nq.tag == v1.CAIXA) & (nq.qtrs.astype(str) == "0")]
+    caixa_q = caixa_q.assign(value=pd.to_numeric(caixa_q.value, errors="coerce")).dropna(subset=["value"])
     cx = {str(a): float(v) for a, v in zip(caixa_q.adsh, caixa_q.value, strict=True)}
     out: dict[tuple[str, str], dict[str, Any]] = {}
     for (cik, fim), g in indice_q.groupby(["cik", "fim_do_exercicio"]):
