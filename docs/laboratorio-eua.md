@@ -274,6 +274,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões de 01/12/2026, depois do US-EXP-006 (cobertura) e do cálculo de poder:**
   - a cobertura do US-EXP-006 aceita; a ficha da avaliação do rastro (US-EXP-006, versão 2) pedida sem rodar, pelo método do US-EXP-005 e do US-EXP-008, com os sinais R2a, R2b, R3, R4 (estrita), R5 e R6, o R1 só como descrição e a direção de cada um fixada pelo mecanismo; a ficha do US-EXP-007 vem depois do resultado dessa avaliação;
   - o desenho provisório da confirmação (seção 10): uma pergunta principal só, o alerta do v1 dentro dos decis de alavancagem, sem Holm; a (d) e a C1 como secundárias, com o poder de cada uma; a simulação estendida a 4 e 5 exercícios, com a variação do efeito entre exercícios em cada desenho; a regra das leituras intermediárias; a escolha final de Roberto até 26/02/2027.
+- **Decisões de 01/12/2026, depois do merge do PR #21:** o desenho sequencial em grupo simulado como alternativa ao fixo (seção 10), com uma intermediária com 3 exercícios e a final com 5, as fronteiras de O'Brien-Fleming e de Pocock pelo gasto de Lan-DeMets, as secundárias só na final e as leituras anuais só descritivas; a escolha do desenho continua de Roberto até 26/02/2027.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
@@ -299,6 +300,7 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
   - **duas secundárias, com o poder de cada uma escrito:** o alerta da variante (d) do M-score do US-EXP-008, pela mesma medida, e "a C1 supera a alavancagem", pelo coeficiente da C1 na logística com os decis de alavancagem. O pré-registro diz que nenhuma das duas, sozinha, é conclusiva;
   - **a regra das leituras intermediárias:** uma por ano, quando a janela de cada exercício fechar (a de 2025 em 05/2027, a de 2026 em 05/2028, e assim por diante até o último exercício do desenho); só descritiva, sem decidir nada e sem mudar o desenho, o número de exercícios nem as perguntas. O pré-registro diz isso;
   - **a escolha final** (o número de exercícios, de 1 a 5, e as secundárias) é de Roberto, até 26/02/2027. O pré-registro, o congelamento e o carimbo continuam com prazo em 31/03/2027;
+  - **a alternativa sequencial (pedido de Roberto de 01/12/2026, só plano):** a mesma pergunta principal com uma análise intermediária com 2025 a 2027 e a final com 2025 a 2029, com as fronteiras de O'Brien-Fleming pelo gasto de alfa de Lan-DeMets e, para comparar, as de Pocock; só a intermediária pode parar o teste, e só por eficácia; as secundárias só são testadas na final; as leituras anuais continuam só descritivas. O cálculo está no terceiro bloco gerado abaixo;
   - o poder de cada pergunta, de 1 a 5 exercícios, com a data em que a última janela fecha e o que um resultado nulo diria e não diria em cada desenho, está no segundo bloco gerado abaixo; o primeiro traz o detalhe da C1. A data do cálculo do item acima vale para o desenho de 1 exercício; com mais exercícios, o cálculo final fica para depois de a última janela fechar.
 
 <!-- poder: inicio do bloco gerado -->
@@ -393,3 +395,30 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **Datas:** o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; o número de exercícios define só a data do cálculo (a da tabela) e o tempo que a reserva do laboratório dura (seção 4).
 - **Limites:** o efeito de cada exercício de 2011 a 2024 pode não valer de 2025 em diante; com 4 e 5 exercícios, os blocos de 2011 a 2024 são poucos (11 e 10) e se sobrepõem, e os da C1, em 2018 a 2024, são ainda menos (4 e 3); a (d) foi anotada depois de vistos os dados do US-EXP-008, e a C1 depois de vista a medida de 2018 a 2024; e tudo aqui é plano, sem ler nenhum dado reservado.
 <!-- poder-alerta: fim do bloco gerado -->
+
+<!-- poder-sequencial: inicio do bloco gerado -->
+### Desenho sequencial em grupo da pergunta principal: uma análise intermediária com 3 exercícios e a final com 5 (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_sequencial --documentos` a partir de [`PODER-SEQUENCIAL-v1.json`](laboratorio/resultados/PODER-SEQUENCIAL-v1.json), a pedido de Roberto (01/12/2026): só plano; a escolha do desenho é dele, até 26/02/2027. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas).
+
+- **O desenho:** a pergunta principal (o alerta do v1 dentro dos decis de alavancagem, pela DR dentro dos decis com o erro calibrado do bootstrap por companhia) com duas análises: a intermediária com os exercícios de 2025 a 2027, depois de a janela de 2027 fechar (30/04/2029), e a final com os de 2025 a 2029, depois de 30/04/2031. Teste unilateral de 5%, com as fronteiras de O'Brien-Fleming pelo gasto de alfa de Lan-DeMets e, para comparar, as de Pocock pelo mesmo gasto; só se para por eficácia, sem fronteira de futilidade. A fração de informação planejada da intermediária é 0,607 (a média, entre os blocos, das empresa-anos dos 3 primeiros exercícios sobre as dos 5); pela variância do erro nas réplicas, ela seria 0,641.
+- **Como foi simulado:** cada réplica escolhe ao acaso um bloco de 5 exercícios seguidos de 2011 a 2024 (10 blocos) e sorteia, com reposição, as companhias do bloco; a intermediária usa as empresa-anos das mesmas companhias nos 3 primeiros exercícios do bloco, e a final, as dos 5, cada uma com o seu bootstrap por companhia (100 reamostragens). São 2.000 réplicas com efeito e 2.000 sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem, o mesmo nas duas análises), com a semente 20270430.
+
+| Fronteiras | alfa gasto na intermediária | fronteira z da intermediária | p nominal da intermediária | fronteira z da final | p nominal da final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 1,19% | 2,262 | 1,19% | 1,681 | 4,64% |
+| Pocock (Lan-DeMets) | 3,57% | 1,803 | 3,57% | 1,914 | 2,78% |
+
+| Fronteiras | poder total | parar na intermediária (com efeito) | rejeitar só na final | exercícios esperados | erro tipo I total (sem efeito) | erro tipo I na intermediária |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 84% | 47% | 37% | 4,060 | 3,5% | 0,7% |
+| Pocock (Lan-DeMets) | 82% | 62% | 20% | 3,760 | 3,4% | 2,4% |
+| sem intermediária, 5 exercícios | 85% | — | 85% | 5,000 | 4,0% | — |
+
+- **Leitura, com o efeito de referência (+1,45 p.p., o de 2011 a 2024):** com O'Brien-Fleming, o poder total é 84%, e a chance de parar na intermediária, 47%; com Pocock, 82% e 62%. Sem a intermediária, o poder seria 85% com 5 exercícios e 66% com 3 (as mesmas réplicas, com a fronteira de 1,645). Com 3, o poder fica abaixo dos 71% do desenho fixo de 3 exercícios (bloco anterior) porque aqui os 3 exercícios são os primeiros de cada bloco de 5 (de 2011–2013 a 2020–2022), sem os blocos de 3 que terminam em 2023 e em 2024.
+- **A correlação entre as duas estatísticas:** nas réplicas, 0,775 sem efeito e 0,680 com efeito; as fronteiras supõem 0,779 (a raiz da fração de informação). O erro tipo I por simulação mostra se a diferença pesa.
+- **As secundárias** (a C1 e a variante (d)) só são testadas na análise final, com 5 exercícios; na intermediária, só descrevem. Com 5 exercícios, o poder da (d) é 54% (bloco anterior); o da C1 está no primeiro bloco desta seção.
+- **As leituras anuais** (a de 2025, a de 2026 e a de 2028) continuam só descritivas: não decidem nada e não mudam o desenho. Só a intermediária de 2025 a 2027 pode parar o teste, e só se cruzar a fronteira.
+- **Ressalva dos poucos blocos:** de 2011 a 2024 cabem só 10 blocos de 5 exercícios seguidos (de 2011–2015 a 2020–2024), e eles se sobrepõem; o efeito do v1 vai de +0,08 p.p. a +2,05 p.p. entre os blocos nos 3 primeiros exercícios e de +0,76 p.p. a +2,07 p.p. nos 5. O poder com 3 e 5 exercícios depende de poucos períodos distintos, e o efeito de 2025 em diante pode ser outro.
+- **A escolha** entre o desenho fixo (1 a 5 exercícios, bloco anterior) e o sequencial é de Roberto, até 26/02/2027; o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho.
+<!-- poder-sequencial: fim do bloco gerado -->

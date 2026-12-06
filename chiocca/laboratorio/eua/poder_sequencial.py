@@ -352,10 +352,16 @@ def bloco(res: Mapping[str, Any], lang: str, alerta: Mapping[str, Any] | None = 
         f"| {t['fixo_5']} | {pc(ce['fixo_5'])} | — | {pc(ce['fixo_5'])} | {_z(float(FINAL), lang)} | "
         f"{tx(se['fixo_5'])} | — |"
     )
-    sec = ""
+    sec, tres = "", ""
     if alerta is not None:
         cinco = next(c for c in alerta["desenhos"]["celulas"] if len(c["exercicios"]) == FINAL)
         sec = t["secundarias_numeros"].format(pd=pc(cinco["poder"]["d"]))
+        fixo3 = next(c for c in alerta["desenhos"]["celulas"] if len(c["exercicios"]) == INTERMEDIARIA)
+        tres = t["tres"].format(
+            p3=pc(fixo3["poder"]["v1"]),
+            a=f"{bl['primeiro'][0]}–{bl['primeiro'][INTERMEDIARIA - 1]}",
+            b=f"{bl['ultimo'][0]}–{bl['ultimo'][INTERMEDIARIA - 1]}",
+        )
     linhas += [
         "",
         "- "
@@ -367,6 +373,7 @@ def bloco(res: Mapping[str, Any], lang: str, alerta: Mapping[str, Any] | None = 
             qi=pc(ce["por_fronteira"]["pocock"]["parar_na_intermediaria"]),
             f5=pc(ce["fixo_5"]),
             f3=pc(ce["fixo_3"]),
+            tres=tres,
         ),
         "- "
         + t["correlacao"].format(
@@ -379,8 +386,8 @@ def bloco(res: Mapping[str, Any], lang: str, alerta: Mapping[str, Any] | None = 
         "- "
         + t["blocos"].format(
             b=bl["quantos"],
-            p=f"{bl['primeiro'][0]}{t['a']}{bl['primeiro'][-1]}",
-            u=f"{bl['ultimo'][0]}{t['a']}{bl['ultimo'][-1]}",
+            p=f"{bl['primeiro'][0]}–{bl['primeiro'][-1]}",
+            u=f"{bl['ultimo'][0]}–{bl['ultimo'][-1]}",
             a1=pp(bl["efeito_intermediaria"]["minimo"]),
             b1=pp(bl["efeito_intermediaria"]["maximo"]),
             a2=pp(bl["efeito_final"]["minimo"]),

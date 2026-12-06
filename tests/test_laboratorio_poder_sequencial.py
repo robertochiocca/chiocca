@@ -81,8 +81,13 @@ def _resultado() -> dict[str, object]:
         "fracao_de_informacao_planejada": 0.6,
         "fronteiras": fr,
         "efeito_de_referencia": 0.0145,
-        "blocos": {"quantos": 10, "primeiro": [2011, 2015], "ultimo": [2020, 2024], "efeito_intermediaria": bl,
-                   "efeito_final": bl},  # fmt: skip
+        "blocos": {
+            "quantos": 10,
+            "primeiro": list(range(2011, 2016)),
+            "ultimo": list(range(2020, 2025)),
+            "efeito_intermediaria": bl,
+            "efeito_final": bl,
+        },
         "com_efeito": ce,
         "sem_efeito": se,
         "replicas": 2000,
@@ -100,6 +105,11 @@ def test_bloco_em_pt_e_en() -> None:
     assert "30/04/2029" in pt and "2031-04-30" in en and "O'Brien-Fleming (Lan-DeMets)" in pt
     assert "só descritivas" in pt and "only tested at the final analysis" in en
     assert numeros(pt, "pt") == numeros(en, "en")
+    from tests.test_laboratorio_poder_alerta import _resultado as _alerta
+
+    com = ps.bloco(r, "pt", _alerta([0.34, 0.59, 0.71, 0.77, 0.84]))
+    assert "abaixo dos 71% do desenho fixo de 3 exercícios" in com and "de 2011–2013 a 2020–2022" in com
+    assert numeros(com, "pt") == numeros(ps.bloco(r, "en", _alerta([0.34, 0.59, 0.71, 0.77, 0.84])), "en")
 
 
 def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
