@@ -180,7 +180,8 @@ def test_comando_recusa_experimento_sem_modulo(capsys: pytest.CaptureFixture[str
         "US-EXP-005": "us_exp_005",
         "US-EXP-008": "us_exp_008",
         "US-EXP-006": "us_exp_006",
+        "US-EXP-007": "us_exp_007",  # depois da aprovação de Roberto de 07/12/2026
     }
     assert eua.VERSOES == {("US-EXP-006", 2): "us_exp_006_v2"}  # a avaliação do rastro, com módulo próprio
-    assert eua.main(["US-EXP-007", "--rodar"]) == 1  # só depois da aprovação da ficha
+    assert eua.main(["US-EXP-009", "--rodar"]) == 1  # sem ficha aprovada, sem módulo
     assert "não tem módulo" in capsys.readouterr().out
