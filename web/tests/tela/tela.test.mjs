@@ -755,7 +755,10 @@ for (const idioma of ["pt", "en"]) {
     await p.waitForFunction((l) => document.documentElement.lang === l, pt ? "pt-BR" : "en");
     assert.equal(await texto(p.locator(".nao-encontrada h1")), pt ? "Página não encontrada" : "Page not found");
     const destinos = await p.locator(".nao-encontrada a.botao").evaluateAll((as) => as.map((a) => [a.textContent.trim(), new URL(a.href).pathname]));
-    assert.deepEqual(destinos, pt ? [["Voltar à busca", "/"], ["Ver o método", "/metodo/"]] : [["Back to search", "/"], ["See the method", "/metodo/"]]);
+    // com o prefixo do GitHub Pages, quando o site é montado com ele (como no CI)
+    const base = new URL(servidor.url).pathname.replace(/\/$/, "");
+    const [busca, metodo] = [`${base}/`, `${base}/metodo/`];
+    assert.deepEqual(destinos, pt ? [["Voltar à busca", busca], ["Ver o método", metodo]] : [["Back to search", busca], ["See the method", metodo]]);
     assert.equal(await p.locator("header.topo .logo .ovo").count(), 1);
     assert.deepEqual(await violacoesSerias(p, "404"), []);
     assert.deepEqual(erros, []);
