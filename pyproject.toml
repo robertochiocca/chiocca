@@ -43,6 +43,7 @@ addopts = "-q"
 "chiocca/laboratorio/eua/poder_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/poder_alerta_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/poder_sequencial_textos.py" = ["E501"]  # catálogo de mensagens em prosa
+"chiocca/laboratorio/eua/poder_calibracao_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/us_exp_006_v2_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/us_exp_006_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/ficha.py" = ["E501"]  # catálogo de mensagens em prosa
