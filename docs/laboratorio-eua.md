@@ -133,11 +133,11 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 
 - **Objetivo:** a régua de cima, o quanto um algoritmo sem teoria tira dos mesmos números; a regra boba é a régua de baixo.
 - **Entrada:** as mesmas empresa-anos, com cerca de 28 números brutos das demonstrações na versão pública no corte (caixa, recebíveis, estoques, ativo, passivo circulante, dívida, receita, custo, lucro e outros), sem índices montados à mão, como em Bao e outros (2020).
-- **Modelo:** um conjunto de árvores para eventos raros, como o RUSBoost de Bao, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024.
+- **Modelo (decisão de Roberto de 07/12/2026):** primeiro um logit nos itens brutos, sem dependência nova, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024, com dobras por companhia, hiperparâmetros só em 2011 a 2016 e sem a recodificação das fraudes em série; um conjunto de árvores para eventos raros, como o RUSBoost de Bao, só numa decisão separada de Roberto, que traria a dependência. A ficha (US-EXP-007-v1) foi escrita em 07/12/2026 e aguarda a aprovação; nada roda antes dela.
 - **A lição de Walker (Econ Journal Watch, 2021):** cada episódio conta uma vez, e uma companhia que já tinha republicado não infla o resultado; o histórico de 4.02 é linha de base.
-- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o histórico de 4.02, o v1, o v2, as variantes do US-EXP-008 e os componentes do rastro; métricas: precisão no topo, lift e NDCG@k.
+- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o R2a, a C1, a variante (d) do US-EXP-008 e o v1, e o histórico de 4.02 como descrição; a métrica principal é a das outras fichas (a precisão nos 5% do topo contra a alavancagem e a DR dentro dos decis de alavancagem), e o NDCG@k em 1%, 2% e 3% fica só como descrição.
 - **Limites:** nunca entra no produto (é caixa-preta), não mexe nos motores e não é comparável com os números do artigo de Bao (outro desfecho, outro período, outra fonte).
-- **Dependência:** a ficha propõe a biblioteca (por exemplo, scikit-learn), a versão e o motivo, restrita ao laboratório; nenhuma dependência entra antes da aprovação da ficha por Roberto.
+- **Dependência:** nenhuma no logit (numpy, que já está no lock); o RUSBoost só se Roberto aprovar a dependência numa decisão separada, com a biblioteca, a versão e o motivo, restrita ao laboratório.
 
 ### Na fila, sem ficha nem código (decisão de Roberto de 07/12/2026)
 
@@ -255,7 +255,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
    6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
    7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 
-   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a ficha da avaliação do rastro (US-EXP-006, versão 2), com o desfecho, foi aprovada com duas correções em 01/12/2026 e rodou em 06/12/2026, com o resultado e o relatório curto (pelo critério escrito antes, a ordenação escolhida, o R2a, não acrescenta); a próxima ficha é a do US-EXP-007.
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a ficha da avaliação do rastro (US-EXP-006, versão 2), com o desfecho, foi aprovada com duas correções em 01/12/2026 e rodou em 06/12/2026, com o resultado e o relatório curto (pelo critério escrito antes, a ordenação escolhida, o R2a, não acrescenta); a ficha do US-EXP-007 (um logit nos itens brutos) foi escrita em 07/12/2026 e aguarda a aprovação.
 
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.

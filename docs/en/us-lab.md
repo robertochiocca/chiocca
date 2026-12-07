@@ -133,11 +133,11 @@ All with the label "exploratory, not registered". Default universe, unless the c
 
 - **Objective:** the upper benchmark, how much an algorithm without theory gets from the same numbers; the naive rule is the lower benchmark.
 - **Input:** the same company-years, with about 28 raw numbers from the statements in the public version at the cutoff (cash, receivables, inventories, assets, current liabilities, debt, revenue, cost, earnings and others), with no hand-built ratios, as in Bao et al. (2020).
-- **Model:** an ensemble of trees for rare events, like Bao's RUSBoost, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024.
+- **Model (Roberto's decision of 2026-12-07):** first a logit on the raw items, with no new dependency, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024, with folds by company, hyperparameters in 2011 to 2016 only and no recoding of serial frauds; an ensemble of trees for rare events, like Bao's RUSBoost, only in a separate decision by Roberto, which would bring in the dependency. The card (US-EXP-007-v1) was written on 2026-12-07 and awaits approval; nothing runs before it.
 - **Walker's lesson (Econ Journal Watch, 2021):** each episode counts once, and a company that had already restated does not inflate the result; the 4.02 history is a baseline.
-- **Comparison:** in the same table and at the same budgets, with leverage, the 4.02 history, v1, v2, the US-EXP-008 variants and the money-trail components; metrics: precision at the top, lift and NDCG@k.
+- **Comparison:** in the same table and at the same budgets, with leverage, R2a, C1, variant (d) of US-EXP-008 and v1, and the 4.02 history as description; the main metric is that of the other cards (precision in the top 5% against leverage and the RD within leverage deciles), and NDCG@k at 1%, 2% and 3% stays as description only.
 - **Limits:** it never enters the product (it is a black box), does not touch the engines and is not comparable with the numbers in Bao's article (another outcome, another period, another source).
-- **Dependency:** the card proposes the library (for example, scikit-learn), the version and the reason, restricted to the laboratory; no dependency comes in before Roberto approves the card.
+- **Dependency:** none for the logit (numpy, already in the lock); RUSBoost only if Roberto approves the dependency in a separate decision, with the library, the version and the reason, restricted to the laboratory.
 
 ### In the queue, with no card or code (Roberto's decision of 2026-12-07)
 
@@ -255,7 +255,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
    6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
    7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
 
-   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30 and ran on 2026-12-01, with the result and the short report; the money-trail evaluation card (US-EXP-006, version 2), with the outcome, was approved with two corrections on 2026-12-01 and ran on 2026-12-06, with the result and the short report (by the criterion written beforehand, the chosen ranking, R2a, does not add); the next card is that of US-EXP-007.
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30 and ran on 2026-12-01, with the result and the short report; the money-trail evaluation card (US-EXP-006, version 2), with the outcome, was approved with two corrections on 2026-12-01 and ran on 2026-12-06, with the result and the short report (by the criterion written beforehand, the chosen ranking, R2a, does not add); the US-EXP-007 card (a logit on the raw items) was written on 2026-12-07 and awaits approval.
 
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.

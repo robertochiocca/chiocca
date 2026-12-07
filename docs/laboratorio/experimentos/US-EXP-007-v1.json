@@ -1,0 +1,251 @@
+{
+ "id": "US-EXP-007",
+ "versao": 1,
+ "sequencia": 6,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "a linha de base no estilo Bao: um logit nos itens brutos",
+  "en": "the Bao-style baseline: a logit on the raw items"
+ },
+ "objetivo": {
+  "pt": "Medir quanto um modelo sem teoria tira dos números brutos das demonstrações, como em Bao e outros (2020), e saber se ele traz informação sobre a republicação (o 8-K com o item 4.02 nos 12 meses depois do corte) além do endividamento, pelo método do US-EXP-005: a régua de cima, ao lado da régua de baixo, que é a alavancagem. Primeiro, um logit nos itens brutos, sem nenhuma dependência nova; o RUSBoost de Bao só numa decisão separada de Roberto, que traria a dependência (pedido de Roberto de 07/12/2026). A ficha segue as lições do capítulo 26 de Gow e Ding (2024) e da nota de Gow sobre Bao: dobras por companhia, hiperparâmetros fixados só na validação e nenhuma recodificação das fraudes em série.",
+  "en": "Measure how much a model with no theory extracts from the raw numbers of the financial statements, as in Bao et al. (2020), and find out whether it carries information about restatement (the 8-K with item 4.02 in the 12 months after the cutoff) beyond leverage, by the method of US-EXP-005: the upper ruler, beside the lower ruler, which is leverage. First, a logit on the raw items, with no new dependency; Bao's RUSBoost only in a separate decision by Roberto, which would bring in the dependency (Roberto's request of 2026-12-07). The card follows the lessons of chapter 26 of Gow and Ding (2024) and of Gow's note on Bao: folds by company, hyperparameters fixed in validation only, and no recoding of serial frauds."
+ },
+ "hipotese": {
+  "pt": "Proposta de Claude, para aprovação: no capítulo 26 de Gow e Ding (2024), em 2003 a 2008, a AUC fica em 0,696 no AdaBoost e em 0,676 no RUSBoost, sem método que domine os outros; e, pela nota de Gow, depois da errata de 2022 o NDCG@k do modelo de Bao cai de 0,049 para 0,0237, 13,2% abaixo do logit de Dechow e outros, com 10 fraudes no 1% do topo de 2003 a 2008 contra 8 do logit. Esperamos, então, que o logit nos itens brutos fique perto da C1 e do R2a. Não há expectativa escrita para o critério de \"acrescenta\", que nenhuma ficha anterior atingiu.",
+  "en": "Claude's proposal, for approval: in chapter 26 of Gow and Ding (2024), in 2003 to 2008, the AUC is 0.696 for AdaBoost and 0.676 for RUSBoost, with no method dominating the others; and, by Gow's note, after the 2022 erratum the NDCG@k of Bao's model falls from 0.049 to 0.0237, 13.2% below the logit of Dechow et al., with 10 frauds in the top 1% of 2003 to 2008 against 8 for the logit. We therefore expect the logit on the raw items to stay close to C1 and R2a. There is no written expectation for the \"adds\" criterion, which no earlier card met."
+ },
+ "universo": {
+  "pt": "As avaliadas pelo v1 de 2011 a 2024 (34.984 empresa-anos, 5.959 companhias), como no US-EXP-005, com os itens da versão pública no corte de cada empresa-ano. Treino e escolha dos hiperparâmetros em 2011 a 2016; 2017 de intervalo; uma única medida em 2018 a 2024.",
+  "en": "The company-years evaluated by v1 from 2011 to 2024 (34,984 company-years, 5,959 companies), as in US-EXP-005, with the items of the public version at each company-year's cutoff. Training and choice of hyperparameters in 2011 to 2016; 2017 as a gap; a single measurement in 2018 to 2024."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A alavancagem: a ordenação pelo passivo total ÷ ativo total da tabela (a da regra boba), com o desempate da função congelada ordem_da_regra_boba do estudo 2, como no US-EXP-005. É a régua do critério de \"acrescenta\".",
+   "en": "Leverage: the ranking by total liabilities ÷ total assets from the table (that of the naive rule), with the tie-break of study 2's frozen function ordem_da_regra_boba, as in US-EXP-005. It is the ruler of the \"adds\" criterion."
+  },
+  {
+   "pt": "O R2a do US-EXP-006 v2, a ordenação escolhida naquela avaliação: o valor do R2a, o maior primeiro e sem valor no fim, lido da tabela intermediária do US-EXP-006 v2 pela reserva do laboratório.",
+   "en": "R2a from US-EXP-006 v2, the ranking chosen in that evaluation: the value of R2a, the largest first and missing values last, read from the US-EXP-006 v2 intermediate table through the laboratory reserve."
+  },
+  {
+   "pt": "A C1 do US-EXP-005 (o maior percentil, dentro do exercício, entre o TATA, o DSRI e o salto do DPO), refeita pelas mesmas funções.",
+   "en": "C1 from US-EXP-005 (the highest percentile, within the fiscal year, among TATA, DSRI and the DPO jump), rebuilt by the same functions."
+  },
+  {
+   "pt": "A variante (d) do M-score do US-EXP-008: a ordenação pelo valor do M-score da (d), o maior primeiro e sem valor no fim, lida da tabela intermediária do US-EXP-008 pela reserva do laboratório.",
+   "en": "Variant (d) of the M-score from US-EXP-008: the ranking by the M-score value of (d), the largest first and missing values last, read from the US-EXP-008 intermediate table through the laboratory reserve."
+  },
+  {
+   "pt": "O v1, na ordem do ranking do estudo 2 (ordem_do_motor).",
+   "en": "v1, in study 2's ranking order (ordem_do_motor)."
+  },
+  {
+   "pt": "Como descrição, pela lição de Walker (2021): o histórico de 4.02 conhecido no corte, desempatado pela alavancagem, como no US-EXP-005; e o sorteio com o mesmo orçamento, cuja precisão esperada é a taxa do desfecho no período de medida (analítica, sem semente).",
+   "en": "As description, by Walker's (2021) lesson: the 4.02 history known at the cutoff, tie-broken by leverage, as in US-EXP-005; and the random draw with the same budget, whose expected precision is the outcome rate in the measurement period (analytical, with no seed)."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Escolha (2011 a 2016, sem tocar em 2018 a 2024): para cada valor da penalidade, a precisão nos 5% do topo nas dobras de validação, na média das 5 dobras; só para escolher.",
+   "en": "Choice (2011 to 2016, without touching 2018 to 2024): for each value of the penalty, the precision in the top 5% in the validation folds, averaged over the 5 folds; for choosing only."
+  },
+  {
+   "pt": "Medida única (2018 a 2024): a precisão e o lift nos orçamentos de 1%, 5% e 10% (k = ⌈p × n⌉, a função congelada ranking) do logit e das linhas de base; a diferença pareada de precisão contra a alavancagem, com o bootstrap por companhia (a função congelada do estudo 2) e o limite inferior unilateral de 95%; e a DR dentro dos 10 decis de alavancagem de cada exercício do topo de 5% do logit, combinada como no US-EXP-005. As linhas de base são relatadas com as mesmas métricas, como descrição.",
+   "en": "Single measurement (2018 to 2024): precision and lift at the 1%, 5% and 10% budgets (k = ⌈p × n⌉, the frozen function ranking) of the logit and the baselines; the paired precision difference against leverage, with the company bootstrap (study 2's frozen function) and the one-sided 95% lower bound; and the RD within the 10 leverage deciles of each fiscal year of the logit's top 5%, combined as in US-EXP-005. The baselines are reported with the same metrics, as description."
+  },
+  {
+   "pt": "Descrição: o NDCG@k nos orçamentos de 1%, 2% e 3% (relevância 0 ou 1 e desconto 1 ÷ log2(posição + 1), a função congelada ranking do estudo 2), do logit e das linhas de base, como em Bao e outros e na nota de Gow; não entra em nenhuma decisão.",
+   "en": "Description: the NDCG@k at the 1%, 2% and 3% budgets (relevance 0 or 1 and discount 1 ÷ log2(position + 1), study 2's frozen function ranking), of the logit and the baselines, as in Bao et al. and in Gow's note; it enters no decision."
+  },
+  {
+   "pt": "Descrição escrita antes (seção 8): a mesma DR do topo de 5% do logit dentro dos 10 decis do Z'' de Altman de cada exercício, com o Z'' do US-EXP-006 v2 lido da tabela intermediária pela reserva do laboratório.",
+   "en": "Description written beforehand (section 8): the same RD of the logit's top 5% within the 10 deciles of Altman's Z'' of each fiscal year, with the Z'' of US-EXP-006 v2 read from the intermediate table through the laboratory reserve."
+  },
+  {
+   "pt": "Descrição: a fração do topo de 5% do logit que também está no topo de 5% da C1 e no do R2a, em 2018 a 2024; os coeficientes padronizados do logit treinado, que são agregados, sem nenhum valor por companhia; e a cobertura de cada item no universo, por exercício, sem o desfecho.",
+   "en": "Description: the fraction of the logit's top 5% that is also in the top 5% of C1 and in that of R2a, in 2018 to 2024; the standardized coefficients of the trained logit, which are aggregates, with no value per company; and the coverage of each item in the universe, by fiscal year, without the outcome."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Itens: os de Bao e outros (2020), só os valores de t (sem defasagem), lidos pelo mapa congelado e pelas tags da decisão \"Os itens e as tags\", com o sinal do XBRL (as contas que o mapa guarda com o sinal da DFP, o custo e os juros, voltam ao sinal do XBRL).",
+   "en": "Items: those of Bao et al. (2020), year-t values only (no lags), read through the frozen map and the tags of the decision \"The items and the tags\", with the XBRL sign (the accounts the map keeps with the DFP sign, cost and interest, go back to the XBRL sign)."
+  },
+  {
+   "pt": "Transformação: o log com sinal, s(x) = sinal(x) × ln(1 + |x| ÷ 1.000), item a item; depois, a padronização pela média e pelo desvio do treino (o da dobra, na validação cruzada).",
+   "en": "Transformation: the signed log, s(x) = sign(x) × ln(1 + |x| ÷ 1,000), item by item; then standardization by the training mean and standard deviation (the fold's, in cross-validation)."
+  },
+  {
+   "pt": "Valores ausentes: o item transformado vale zero e entra um indicador de ausência por item, também padronizado; nenhuma empresa-ano sai por falta de item.",
+   "en": "Missing values: the transformed item is set to zero and one missingness indicator per item enters, also standardized; no company-year is dropped for a missing item."
+  },
+  {
+   "pt": "Modelo: logit com penalidade L2 (o intercepto sem penalidade), estimado por Newton (mínimos quadrados reponderados) em numpy, sem dependência nova e sem pesos por classe.",
+   "en": "Model: logit with an L2 penalty (the intercept unpenalized), estimated by Newton's method (iteratively reweighted least squares) in numpy, with no new dependency and no class weights."
+  },
+  {
+   "pt": "Penalidade: λ na grade 0,01, 0,1, 1, 10 e 100, escolhida em 2011 a 2016 por validação cruzada com 5 dobras por companhia (todas as empresa-anos de uma companhia na mesma dobra, sorteadas com a semente), pela maior precisão média nos 5% do topo das dobras de validação; empate: o λ maior.",
+   "en": "Penalty: λ in the grid 0.01, 0.1, 1, 10 and 100, chosen in 2011 to 2016 by cross-validation with 5 folds by company (all company-years of a company in the same fold, drawn with the seed), by the highest mean precision in the top 5% of the validation folds; tie: the larger λ."
+  },
+  {
+   "pt": "Orçamentos: 1%, 5% e 10%; o de 5% decide; NDCG em 1%, 2% e 3%. Decis de alavancagem e do Z'', desempate e valores ausentes da ordenação: os do US-EXP-005. Períodos: treino e escolha em 2011 a 2016; intervalo em 2017; medida em 2018 a 2024.",
+   "en": "Budgets: 1%, 5% and 10%; the 5% one decides; NDCG at 1%, 2% and 3%. Leverage and Z'' deciles, tie-break and missing values of the ranking: those of US-EXP-005. Periods: training and choice in 2011 to 2016; gap in 2017; measurement in 2018 to 2024."
+  }
+ ],
+ "semente": 20270430,
+ "reamostragens": 10000,
+ "entradas": {
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "submissions": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "Os itens e as tags",
+    "en": "The items and the tags"
+   },
+   "decisao": {
+    "pt": "Os itens de Bao e outros (2020), pelo mnemônico do Compustat, com a fonte no XBRL da versão pública no corte: as contas do mapa congelado onde ele as tem; as outras pelas tags, na ordem de preferência, lidas pela reserva do laboratório (só exercícios de 2011 a 2024, com o filtro antes da leitura). act, o ativo circulante do mapa; ap, os fornecedores do mapa; at, o ativo total do mapa; ceq, o patrimônio líquido do mapa; che, CashCashEquivalentsAndShortTermInvestments, senão CashAndCashEquivalentsAtCarryingValue; cogs, o custo do mapa; csho, CommonStockSharesOutstanding, em ações; dlc, DebtCurrent, senão a soma de LongTermDebtCurrent e ShortTermBorrowings, as tags do mapa; dltis, ProceedsFromIssuanceOfLongTermDebt; dltt, a dívida de longo prazo do mapa; dp, a depreciação do mapa; ib, IncomeLossFromContinuingOperations, senão o lucro líquido do mapa quando não há IncomeLossFromDiscontinuedOperationsNetOfTax; invt, InventoryNet; ivao, LongTermInvestments; ivst, ShortTermInvestments, senão MarketableSecuritiesCurrent; lct, o passivo circulante do mapa; lt, o passivo total do mapa; ni, o lucro líquido do mapa; ppegt, PropertyPlantAndEquipmentGross; pstk, PreferredStockValue; re, RetainedEarningsAccumulatedDeficit; rect, os recebíveis do mapa; sale, a receita do mapa; sstk, ProceedsFromIssuanceOfCommonStock; txp, AccruedIncomeTaxesCurrent; txt, IncomeTaxExpenseBenefit; xint, os juros do mapa. São 27 itens: o 28º, o preço de fechamento, fica de fora (decisão seguinte). A tag não prova o mesmo conceito do Compustat.",
+    "en": "The items of Bao et al. (2020), by Compustat mnemonic, with the source in the XBRL of the public version at the cutoff: the frozen map's accounts where it has them; the others by the tags, in order of preference, read through the laboratory reserve (fiscal years 2011 to 2024 only, with the filter before reading). act, the map's current assets; ap, the map's accounts payable; at, the map's total assets; ceq, the map's equity; che, CashCashEquivalentsAndShortTermInvestments, else CashAndCashEquivalentsAtCarryingValue; cogs, the map's cost; csho, CommonStockSharesOutstanding, in shares; dlc, DebtCurrent, else the sum of LongTermDebtCurrent and ShortTermBorrowings, the map's tags; dltis, ProceedsFromIssuanceOfLongTermDebt; dltt, the map's long-term debt; dp, the map's depreciation; ib, IncomeLossFromContinuingOperations, else the map's net income when there is no IncomeLossFromDiscontinuedOperationsNetOfTax; invt, InventoryNet; ivao, LongTermInvestments; ivst, ShortTermInvestments, else MarketableSecuritiesCurrent; lct, the map's current liabilities; lt, the map's total liabilities; ni, the map's net income; ppegt, PropertyPlantAndEquipmentGross; pstk, PreferredStockValue; re, RetainedEarningsAccumulatedDeficit; rect, the map's receivables; sale, the map's revenue; sstk, ProceedsFromIssuanceOfCommonStock; txp, AccruedIncomeTaxesCurrent; txt, IncomeTaxExpenseBenefit; xint, the map's interest. That is 27 items: the 28th, the closing price, stays out (next decision). A tag does not prove the same concept as Compustat."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O preço de fechamento (prcc_f)",
+    "en": "The closing price (prcc_f)"
+   },
+   "decisao": {
+    "pt": "Não está nos Financial Statement Data Sets, e trazer preços seria uma fonte nova: fica de fora, e o logit usa 27 itens. Para a decisão de Roberto: aceitar os 27 itens, ou pedir uma ficha própria para uma fonte de preços antes desta.",
+    "en": "It is not in the Financial Statement Data Sets, and bringing in prices would be a new source: it stays out, and the logit uses 27 items. For Roberto's decision: accept the 27 items, or ask for a separate card for a price source before this one."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que o logit primeiro e o log com sinal",
+    "en": "Why the logit first, and the signed log"
+   },
+   "decisao": {
+    "pt": "Pedido de Roberto de 07/12/2026: primeiro um logit, sem dependência nova. Bao e outros usam os valores brutos num conjunto de árvores, que não depende da escala; um logit nos valores em dólares seria dominado pelo tamanho. O log com sinal é monótono item a item (não muda a ordem dentro de cada item) e deixa o modelo linear representar a razão entre dois itens positivos como a diferença dos seus logs, sem índices montados à mão. É uma escolha nossa, não de Bao, e fica declarada.",
+    "en": "Roberto's request of 2026-12-07: first a logit, with no new dependency. Bao et al. use the raw values in a tree ensemble, which does not depend on scale; a logit on the dollar values would be dominated by size. The signed log is monotone item by item (it does not change the order within each item) and lets the linear model represent the ratio between two positive items as the difference of their logs, with no hand-built ratios. It is our choice, not Bao's, and it is declared."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Sem a recodificação das fraudes em série",
+    "en": "No recoding of serial frauds"
+   },
+   "decisao": {
+    "pt": "Bao e outros recodificam os episódios de fraude que atravessam o treino e o teste; a nota de Gow mostra que essa recodificação usa fraudes reveladas depois do período de teste. Aqui não há recodificação: cada empresa-ano tem o rótulo da própria janela (o 8-K com o item 4.02 nos 12 meses depois do seu corte), como no US-EXP-005, e um rótulo só entra no treino se a janela dele fechou antes do primeiro corte do período de medida. Pela lição de Walker (2021), a companhia que já tinha republicado antes do corte não é retirada: o histórico de 4.02 é linha de base, como descrição.",
+    "en": "Bao et al. recode fraud episodes that span training and test; Gow's note shows that this recoding uses frauds revealed after the test period. Here there is no recoding: each company-year has the label of its own window (the 8-K with item 4.02 in the 12 months after its cutoff), as in US-EXP-005, and a label only enters training if its window closed before the first cutoff of the measurement period. By Walker's (2021) lesson, a company that had already restated before the cutoff is not removed: the 4.02 history is a baseline, as description."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Dobras por companhia e hiperparâmetros só na validação",
+    "en": "Folds by company and hyperparameters in validation only"
+   },
+   "decisao": {
+    "pt": "Como no capítulo 26 de Gow e Ding e na nota de Gow: na validação cruzada, todas as empresa-anos de uma companhia ficam na mesma dobra, para o modelo não ser medido em companhias que ele já viu; a penalidade e todas as outras escolhas (os itens, a transformação, os ausentes e a grade) ficam fixadas com os exercícios de 2011 a 2016, antes de qualquer contato com 2018 a 2024. O modelo final é reestimado em todo o período de 2011 a 2016 com o λ escolhido e aplicado uma única vez a 2018 a 2024; não há ajuste depois da medida.",
+    "en": "As in chapter 26 of Gow and Ding and in Gow's note: in cross-validation, all company-years of a company stay in the same fold, so that the model is not measured on companies it has already seen; the penalty and all the other choices (the items, the transformation, missing values and the grid) are fixed with fiscal years 2011 to 2016, before any contact with 2018 to 2024. The final model is re-estimated on the whole 2011 to 2016 period with the chosen λ and applied a single time to 2018 to 2024; there is no adjustment after the measurement."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Divisão no tempo",
+    "en": "Time split"
+   },
+   "decisao": {
+    "pt": "A do US-EXP-005: 2011 a 2016 para treinar e escolher, 2017 de intervalo e 2018 a 2024 para medir, uma única vez. Bao e outros, e o capítulo 26, deixam 2 anos entre o treino e o teste, porque a fraude da AAER só aparece anos depois; aqui o desfecho fecha 12 meses depois do corte, e a regra do US-EXP-005 (a janela fechada antes do primeiro corte da medida) dá o intervalo de 2017. Bao e outros retreinam o modelo a cada ano de teste; aqui o treino é um só, para ter uma única medida, como nas outras fichas.",
+    "en": "That of US-EXP-005: 2011 to 2016 to train and choose, 2017 as a gap and 2018 to 2024 to measure, a single time. Bao et al., and chapter 26, leave 2 years between training and test, because AAER fraud only appears years later; here the outcome closes 12 months after the cutoff, and the rule of US-EXP-005 (the window closed before the first cutoff of the measurement) gives the 2017 gap. Bao et al. retrain the model for each test year; here there is a single training, to have a single measurement, as in the other cards."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"acrescenta\"",
+    "en": "\"Adds\" criterion"
+   },
+   "decisao": {
+    "pt": "O do US-EXP-005, por extenso: a ordenação do logit acrescenta informação além do endividamento se, em 2018 a 2024, as duas condições valerem: a DR dentro dos decis de alavancagem do seu topo de 5% tem limite inferior acima de zero; e a sua precisão nos 5% do topo supera a da alavancagem, com o limite inferior da diferença pareada acima de zero.",
+    "en": "That of US-EXP-005, in full: the logit's ranking adds information beyond leverage if, in 2018 to 2024, both conditions hold: the RD within leverage deciles of its top 5% has a lower bound above zero; and its precision in the top 5% exceeds that of leverage, with the lower bound of the paired difference above zero."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Critério de \"não acrescenta\"",
+    "en": "\"Does not add\" criterion"
+   },
+   "decisao": {
+    "pt": "O do US-EXP-005, por extenso: se uma das duas condições falhar em 2018 a 2024, a ordenação do logit não acrescenta informação além do endividamento, mesmo que os orçamentos de 1% e de 10%, o NDCG ou os decis do Z'' mostrem diferença; esses ficam como descrição. A comparação com o R2a, a C1, a (d), o v1 e o histórico de 4.02 é descrição.",
+    "en": "That of US-EXP-005, in full: if either condition fails in 2018 to 2024, the logit's ranking does not add information beyond leverage, even if the 1% and 10% budgets, the NDCG or the Z'' deciles show a difference; those stay as description. The comparison with R2a, C1, (d), v1 and the 4.02 history is description."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O RUSBoost: decisão separada",
+    "en": "RUSBoost: a separate decision"
+   },
+   "decisao": {
+    "pt": "Só se Roberto aprovar a dependência, numa decisão separada desta ficha: seria a versão 2 desta ficha, com a biblioteca, a versão e o motivo, restrita ao laboratório, e com as mesmas regras (dobras por companhia, hiperparâmetros só em 2011 a 2016, sem recodificação). Esta ficha não instala nada: o ambiente é o mesmo lock.",
+    "en": "Only if Roberto approves the dependency, in a decision separate from this card: it would be version 2 of this card, with the library, the version and the reason, restricted to the laboratory, and with the same rules (folds by company, hyperparameters in 2011 to 2016 only, no recoding). This card installs nothing: the environment is the same lock."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Desempate e valores ausentes",
+    "en": "Tie-break and missing values"
+   },
+   "decisao": {
+    "pt": "Na ordenação do logit, o desempate é pelo CIK e pelo exercício, crescentes, como nas funções congeladas do estudo 2; toda empresa-ano avaliada pelo v1 recebe uma pontuação (os ausentes já tratados), então nenhuma fica no fim por falta de valor. Nas linhas de base, as regras das fichas de origem.",
+    "en": "In the logit's ranking, the tie-break is by CIK and fiscal year, ascending, as in study 2's frozen functions; every company-year evaluated by v1 gets a score (missing values already handled), so none goes last for lack of a value. For the baselines, the rules of their original cards."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN, sem nenhuma lista de companhias, nem no log; os coeficientes padronizados são agregados; a pontuação por empresa-ano fica em resultados/laboratorio/, fora do Git. Depois, um relatório curto. O modelo nunca entra no produto nem mexe nos motores.",
+    "en": "Aggregates only, in a JSON in docs/laboratorio/resultados/ and a generated document in PT and EN, with no list of companies, not even in the log; the standardized coefficients are aggregates; the score per company-year stays in resultados/laboratorio/, outside Git. Then a short report. The model never enters the product nor touches the engines."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "2018 a 2024 já entrou no resultado registrado como agregado, e os resultados do US-EXP-005, do US-EXP-008 e do US-EXP-006 v2 foram vistos antes desta ficha; a divisão no tempo reduz o viés, mas não o elimina. Só o teste nos dados reservados confirma.",
+   "en": "2018 to 2024 already entered the registered result as an aggregate, and the results of US-EXP-005, US-EXP-008 and US-EXP-006 v2 were seen before this card; the time split reduces the bias but does not remove it. Only the test on the reserved data confirms."
+  },
+  {
+   "pt": "Não é comparável com os números de Bao e outros nem com os do capítulo 26: outro desfecho (a declaração de não confiabilidade, não a AAER), outro período, outra fonte (o XBRL, não o Compustat), sem o preço e outro modelo. A AUC e o NDCG citados na hipótese são de lá.",
+   "en": "It is not comparable with the figures of Bao et al. nor with those of chapter 26: another outcome (the non-reliance statement, not the AAER), another period, another source (XBRL, not Compustat), no price and another model. The AUC and NDCG quoted in the hypothesis come from there."
+  },
+  {
+   "pt": "Um logit no log dos itens não é o RUSBoost: um resultado fraco aqui não diz que um conjunto de árvores também seria fraco, e um resultado forte não diz qual item importa para a companhia.",
+   "en": "A logit on the log of the items is not RUSBoost: a weak result here does not say that a tree ensemble would also be weak, and a strong result does not say which item matters for the company."
+  },
+  {
+   "pt": "É caixa-preta para quem lê o alerta: nunca entra no produto. A DR dentro dos decis descreve associação, não causa; o desfecho é a declaração de não confiabilidade, e a ausência dele não prova ausência de problema. Um alerta não é acusação, e nada é chamado de fraude. Os EUA não valem automaticamente para o Brasil.",
+   "en": "It is a black box for whoever reads the alert: it never enters the product. The RD within deciles describes association, not cause; the outcome is the non-reliance statement, and its absence does not prove the absence of a problem. An alert is not an accusation, and nothing is called fraud. The US does not automatically carry over to Brazil."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}
