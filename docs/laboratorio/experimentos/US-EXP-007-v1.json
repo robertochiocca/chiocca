@@ -19,8 +19,8 @@
   "en": "Measure how much a model with no theory extracts from the raw numbers of the financial statements, as in Bao et al. (2020), and find out whether it carries information about restatement (the 8-K with item 4.02 in the 12 months after the cutoff) beyond leverage, by the method of US-EXP-005: the upper ruler, beside the lower ruler, which is leverage. First, a logit on the raw items, with no new dependency; Bao's RUSBoost only in a separate decision by Roberto, which would bring in the dependency (Roberto's request of 2026-12-07). The card follows the lessons of chapter 26 of Gow and Ding (2024) and of Gow's note on Bao: folds by company, hyperparameters fixed in validation only, and no recoding of serial frauds."
  },
  "hipotese": {
-  "pt": "Proposta de Claude, para aprovação: no capítulo 26 de Gow e Ding (2024), em 2003 a 2008, a AUC fica em 0,696 no AdaBoost e em 0,676 no RUSBoost, sem método que domine os outros; e, pela nota de Gow, depois da errata de 2022 o NDCG@k do modelo de Bao cai de 0,049 para 0,0237, 13,2% abaixo do logit de Dechow e outros, com 10 fraudes no 1% do topo de 2003 a 2008 contra 8 do logit. Esperamos, então, que o logit nos itens brutos fique perto da C1 e do R2a. Não há expectativa escrita para o critério de \"acrescenta\", que nenhuma ficha anterior atingiu.",
-  "en": "Claude's proposal, for approval: in chapter 26 of Gow and Ding (2024), in 2003 to 2008, the AUC is 0.696 for AdaBoost and 0.676 for RUSBoost, with no method dominating the others; and, by Gow's note, after the 2022 erratum the NDCG@k of Bao's model falls from 0.049 to 0.0237, 13.2% below the logit of Dechow et al., with 10 frauds in the top 1% of 2003 to 2008 against 8 for the logit. We therefore expect the logit on the raw items to stay close to C1 and R2a. There is no written expectation for the \"adds\" criterion, which no earlier card met."
+  "pt": "Proposta de Claude, aprovada por Roberto em 07/12/2026: no capítulo 26 de Gow e Ding (2024), em 2003 a 2008, a AUC fica em 0,696 no AdaBoost e em 0,676 no RUSBoost, sem método que domine os outros; e, pela nota de Gow, depois da errata de 2022 o NDCG@k do modelo de Bao cai de 0,049 para 0,0237, 13,2% abaixo do logit de Dechow e outros, com 10 fraudes no 1% do topo de 2003 a 2008 contra 8 do logit. Esperamos, então, que o logit nos itens brutos fique perto da C1 e do R2a. Não há expectativa escrita para o critério de \"acrescenta\", que nenhuma ficha anterior atingiu.",
+  "en": "Claude's proposal, approved by Roberto on 2026-12-07: in chapter 26 of Gow and Ding (2024), in 2003 to 2008, the AUC is 0.696 for AdaBoost and 0.676 for RUSBoost, with no method dominating the others; and, by Gow's note, after the 2022 erratum the NDCG@k of Bao's model falls from 0.049 to 0.0237, 13.2% below the logit of Dechow et al., with 10 frauds in the top 1% of 2003 to 2008 against 8 for the logit. We therefore expect the logit on the raw items to stay close to C1 and R2a. There is no written expectation for the \"adds\" criterion, which no earlier card met."
  },
  "universo": {
   "pt": "As avaliadas pelo v1 de 2011 a 2024 (34.984 empresa-anos, 5.959 companhias), como no US-EXP-005, com os itens da versão pública no corte de cada empresa-ano. Treino e escolha dos hiperparâmetros em 2011 a 2016; 2017 de intervalo; uma única medida em 2018 a 2024.",
@@ -60,8 +60,8 @@
  ],
  "metricas": [
   {
-   "pt": "Escolha (2011 a 2016, sem tocar em 2018 a 2024): para cada valor da penalidade, a precisão nos 5% do topo nas dobras de validação, na média das 5 dobras; só para escolher.",
-   "en": "Choice (2011 to 2016, without touching 2018 to 2024): for each value of the penalty, the precision in the top 5% in the validation folds, averaged over the 5 folds; for choosing only."
+   "pt": "Escolha (2011 a 2016, sem tocar em 2018 a 2024): para cada valor da penalidade, a perda logarítmica média fora da dobra (a deviance das empresa-anos de validação, somada nas 5 dobras por companhia); a menor escolhe, e o empate fica com o λ maior. A precisão nos 5% do topo das dobras de validação, por λ, fica como descrição.",
+   "en": "Choice (2011 to 2016, without touching 2018 to 2024): for each value of the penalty, the mean out-of-fold log loss (the deviance of the validation company-years, summed over the 5 folds by company); the smallest chooses, and a tie goes to the larger λ. The precision in the top 5% of the validation folds, by λ, stays as description."
   },
   {
    "pt": "Medida única (2018 a 2024): a precisão e o lift nos orçamentos de 1%, 5% e 10% (k = ⌈p × n⌉, a função congelada ranking) do logit e das linhas de base; a diferença pareada de precisão contra a alavancagem, com o bootstrap por companhia (a função congelada do estudo 2) e o limite inferior unilateral de 95%; e a DR dentro dos 10 decis de alavancagem de cada exercício do topo de 5% do logit, combinada como no US-EXP-005. As linhas de base são relatadas com as mesmas métricas, como descrição.",
@@ -98,8 +98,8 @@
    "en": "Model: logit with an L2 penalty (the intercept unpenalized), estimated by Newton's method (iteratively reweighted least squares) in numpy, with no new dependency and no class weights."
   },
   {
-   "pt": "Penalidade: λ na grade 0,01, 0,1, 1, 10 e 100, escolhida em 2011 a 2016 por validação cruzada com 5 dobras por companhia (todas as empresa-anos de uma companhia na mesma dobra, sorteadas com a semente), pela maior precisão média nos 5% do topo das dobras de validação; empate: o λ maior.",
-   "en": "Penalty: λ in the grid 0.01, 0.1, 1, 10 and 100, chosen in 2011 to 2016 by cross-validation with 5 folds by company (all company-years of a company in the same fold, drawn with the seed), by the highest mean precision in the top 5% of the validation folds; tie: the larger λ."
+   "pt": "Penalidade: λ na grade 0,01, 0,1, 1, 10 e 100, escolhida em 2011 a 2016 por validação cruzada com 5 dobras por companhia (todas as empresa-anos de uma companhia na mesma dobra, sorteadas com a semente), pela menor perda logarítmica média fora da dobra (a deviance das empresa-anos de validação, somada nas 5 dobras); empate: o λ maior. A precisão nos 5% do topo por λ nas dobras fica como descrição. Ajuste de Roberto de 07/12/2026: com 326 positivas em 2011 a 2016, cada dobra tem uns 5 positivos no topo de 5%, e a escolha pela precisão no topo ficaria no ruído.",
+   "en": "Penalty: λ on the grid 0.01, 0.1, 1, 10 and 100, chosen in 2011 to 2016 by cross-validation with 5 folds by company (all company-years of a company in the same fold, drawn with the seed), by the smallest mean out-of-fold log loss (the deviance of the validation company-years, summed over the 5 folds); tie: the larger λ. The precision in the top 5% by λ in the folds stays as description. Roberto's adjustment of 2026-12-07: with 326 positives in 2011 to 2016, each fold has about 5 positives in the top 5%, and choosing by top precision would sit in the noise."
   },
   {
    "pt": "Orçamentos: 1%, 5% e 10%; o de 5% decide; NDCG em 1%, 2% e 3%. Decis de alavancagem e do Z'', desempate e valores ausentes da ordenação: os do US-EXP-005. Períodos: treino e escolha em 2011 a 2016; intervalo em 2017; medida em 2018 a 2024.",
@@ -130,8 +130,8 @@
     "en": "The closing price (prcc_f)"
    },
    "decisao": {
-    "pt": "Não está nos Financial Statement Data Sets, e trazer preços seria uma fonte nova: fica de fora, e o logit usa 27 itens. Para a decisão de Roberto: aceitar os 27 itens, ou pedir uma ficha própria para uma fonte de preços antes desta.",
-    "en": "It is not in the Financial Statement Data Sets, and bringing in prices would be a new source: it stays out, and the logit uses 27 items. For Roberto's decision: accept the 27 items, or ask for a separate card for a price source before this one."
+    "pt": "Não está nos Financial Statement Data Sets, e trazer preços seria uma fonte nova: fica de fora, e o logit usa 27 itens. Decisão de Roberto de 07/12/2026: os 27 itens aceitos, sem fonte nova.",
+    "en": "It is not in the Financial Statement Data Sets, and bringing in prices would be a new source: it stays out, and the logit uses 27 items. Roberto's decision of 2026-12-07: the 27 items accepted, with no new source."
    }
   },
   {
@@ -140,8 +140,8 @@
     "en": "Why the logit first, and the signed log"
    },
    "decisao": {
-    "pt": "Pedido de Roberto de 07/12/2026: primeiro um logit, sem dependência nova. Bao e outros usam os valores brutos num conjunto de árvores, que não depende da escala; um logit nos valores em dólares seria dominado pelo tamanho. O log com sinal é monótono item a item (não muda a ordem dentro de cada item) e deixa o modelo linear representar a razão entre dois itens positivos como a diferença dos seus logs, sem índices montados à mão. É uma escolha nossa, não de Bao, e fica declarada.",
-    "en": "Roberto's request of 2026-12-07: first a logit, with no new dependency. Bao et al. use the raw values in a tree ensemble, which does not depend on scale; a logit on the dollar values would be dominated by size. The signed log is monotone item by item (it does not change the order within each item) and lets the linear model represent the ratio between two positive items as the difference of their logs, with no hand-built ratios. It is our choice, not Bao's, and it is declared."
+    "pt": "Pedido de Roberto de 07/12/2026: primeiro um logit, sem dependência nova. Bao e outros usam os valores brutos num conjunto de árvores, que não depende da escala; um logit nos valores em dólares seria dominado pelo tamanho. O log com sinal é monótono item a item (não muda a ordem dentro de cada item) e deixa o modelo linear representar a razão entre dois itens positivos como a diferença dos seus logs, sem índices montados à mão. É uma escolha nossa, não de Bao, e fica declarada; aceita por Roberto em 07/12/2026.",
+    "en": "Roberto's request of 2026-12-07: first a logit, with no new dependency. Bao et al. use the raw values in a tree ensemble, which does not depend on scale; a logit on the dollar values would be dominated by size. The signed log is monotone item by item (it does not change the order within each item) and lets the linear model represent the ratio between two positive items as the difference of their logs, with no hand-built ratios. It is our choice, not Bao's, and it is declared; accepted by Roberto on 2026-12-07."
    }
   },
   {
@@ -170,8 +170,8 @@
     "en": "Time split"
    },
    "decisao": {
-    "pt": "A do US-EXP-005: 2011 a 2016 para treinar e escolher, 2017 de intervalo e 2018 a 2024 para medir, uma única vez. Bao e outros, e o capítulo 26, deixam 2 anos entre o treino e o teste, porque a fraude da AAER só aparece anos depois; aqui o desfecho fecha 12 meses depois do corte, e a regra do US-EXP-005 (a janela fechada antes do primeiro corte da medida) dá o intervalo de 2017. Bao e outros retreinam o modelo a cada ano de teste; aqui o treino é um só, para ter uma única medida, como nas outras fichas.",
-    "en": "That of US-EXP-005: 2011 to 2016 to train and choose, 2017 as a gap and 2018 to 2024 to measure, a single time. Bao et al., and chapter 26, leave 2 years between training and test, because AAER fraud only appears years later; here the outcome closes 12 months after the cutoff, and the rule of US-EXP-005 (the window closed before the first cutoff of the measurement) gives the 2017 gap. Bao et al. retrain the model for each test year; here there is a single training, to have a single measurement, as in the other cards."
+    "pt": "A do US-EXP-005: 2011 a 2016 para treinar e escolher, 2017 de intervalo e 2018 a 2024 para medir, uma única vez. Bao e outros, e o capítulo 26, deixam 2 anos entre o treino e o teste, porque a fraude da AAER só aparece anos depois; aqui o desfecho fecha 12 meses depois do corte, e a regra do US-EXP-005 (a janela fechada antes do primeiro corte da medida) dá o intervalo de 2017, aceito por Roberto em 07/12/2026. Bao e outros retreinam o modelo a cada ano de teste; aqui o treino é um só, para ter uma única medida, como nas outras fichas.",
+    "en": "That of US-EXP-005: 2011 to 2016 to train and choose, 2017 as a gap and 2018 to 2024 to measure, a single time. Bao et al., and chapter 26, leave 2 years between training and test, because AAER fraud only appears years later; here the outcome closes 12 months after the cutoff, and the rule of US-EXP-005 (the window closed before the first cutoff of the measurement) gives the 2017 gap, accepted by Roberto on 2026-12-07. Bao et al. retrain the model for each test year; here there is a single training, to have a single measurement, as in the other cards."
    }
   },
   {
@@ -200,8 +200,8 @@
     "en": "RUSBoost: a separate decision"
    },
    "decisao": {
-    "pt": "Só se Roberto aprovar a dependência, numa decisão separada desta ficha: seria a versão 2 desta ficha, com a biblioteca, a versão e o motivo, restrita ao laboratório, e com as mesmas regras (dobras por companhia, hiperparâmetros só em 2011 a 2016, sem recodificação). Esta ficha não instala nada: o ambiente é o mesmo lock.",
-    "en": "Only if Roberto approves the dependency, in a decision separate from this card: it would be version 2 of this card, with the library, the version and the reason, restricted to the laboratory, and with the same rules (folds by company, hyperparameters in 2011 to 2016 only, no recoding). This card installs nothing: the environment is the same lock."
+    "pt": "Só se Roberto aprovar a dependência, numa decisão separada desta ficha: seria a versão 2 desta ficha, com a biblioteca, a versão e o motivo, restrita ao laboratório, e com as mesmas regras (dobras por companhia, hiperparâmetros só em 2011 a 2016, sem recodificação). Esta ficha não instala nada: o ambiente é o mesmo lock. Roberto decide depois do resultado do logit (07/12/2026).",
+    "en": "Only if Roberto approves the dependency, in a decision separate from this card: it would be version 2 of this card, with the library, the version and the reason, restricted to the laboratory, and with the same rules (folds by company, hyperparameters in 2011 to 2016 only, no recoding). This card installs nothing: the environment is the same lock. Roberto decides after the logit's result (2026-12-07)."
    }
   },
   {
@@ -247,5 +247,11 @@
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": {
+  "data": "2026-12-07",
+  "mensagem": {
+   "pt": "aprovada com o ajuste da escolha da penalidade, aplicado nesta ficha: o λ é escolhido pela menor perda logarítmica média fora da dobra (a deviance das empresa-anos de validação, somada nas 5 dobras por companhia), não pela precisão nos 5% do topo, porque com 326 positivas em 2011 a 2016 cada dobra tem uns 5 positivos no topo de 5% e a escolha ficaria no ruído; empate: o λ maior; a precisão nos 5% do topo por λ nas dobras fica como descrição. Aceitos como estavam: os 27 itens, sem o preço de fechamento e sem fonte nova; o log com sinal, declarado como escolha nossa; o intervalo de um ano (2017). Rodar e depois fazer um relatório curto, sem voltar a Roberto se a ficha só mudar neste ponto; o RUSBoost fica para depois do resultado do logit.",
+   "en": "approved with the adjustment to the choice of the penalty, applied in this card: λ is chosen by the smallest mean out-of-fold log loss (the deviance of the validation company-years, summed over the 5 folds by company), not by the precision in the top 5%, because with 326 positives in 2011 to 2016 each fold has about 5 positives in the top 5% and the choice would sit in the noise; tie: the larger λ; the precision in the top 5% by λ in the folds stays as description. Accepted as they were: the 27 items, without the closing price and with no new source; the signed log, declared as our choice; the one-year gap (2017). Run and then write a short report, without going back to Roberto if the card only changes at this point; RUSBoost is left for after the logit's result."
+  }
+ }
 }
