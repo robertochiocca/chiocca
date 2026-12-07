@@ -1,0 +1,188 @@
+{
+ "id": "PODER-CALIBRACAO",
+ "versao": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "populacao": {
+  "exercicios": [
+   2011,
+   2024
+  ],
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "positivas": 676
+ },
+ "anterior": {
+  "fixo_5_sem_efeito": 0.0395,
+  "obrien_fleming_sem_efeito": 0.0355,
+  "fixo_5_poder": 0.846,
+  "obrien_fleming_poder": 0.8425,
+  "replicas_nulas": 2000
+ },
+ "fronteiras_obrien_fleming": {
+  "gasto_intermediaria": 0.011863158211166347,
+  "c1": 2.261532275243818,
+  "c2": 1.6808815789121496,
+  "p_nominal_1": 0.011863158211166347,
+  "p_nominal_2": 0.046392959355319285
+ },
+ "fracao_de_informacao_planejada": 0.6067498800065513,
+ "sem_efeito": {
+  "com_1000": {
+   "fixo_5": {
+    "taxa": 0.058,
+    "erro_de_monte_carlo": 0.010453324829928513
+   },
+   "obrien_fleming": {
+    "taxa": 0.05,
+    "erro_de_monte_carlo": 0.009746794344808964
+   },
+   "obrien_fleming_intermediaria": {
+    "taxa": 0.016,
+    "erro_de_monte_carlo": 0.005611416933360059
+   },
+   "replicas_validas": 500
+  },
+  "com_100": {
+   "fixo_5": {
+    "taxa": 0.054,
+    "erro_de_monte_carlo": 0.010107818755794942
+   },
+   "obrien_fleming": {
+    "taxa": 0.056,
+    "erro_de_monte_carlo": 0.010282412168358162
+   },
+   "obrien_fleming_intermediaria": {
+    "taxa": 0.014,
+    "erro_de_monte_carlo": 0.00525433154644813
+   },
+   "replicas_validas": 500
+  },
+  "z_final": {
+   "com_1000": {
+    "media": 0.004777677076439072,
+    "desvio": 1.0615110756668207
+   },
+   "com_100": {
+    "media": 0.006832853296126217,
+    "desvio": 1.0779565889800506
+   }
+  },
+  "z_intermediaria": {
+   "com_1000": {
+    "media": -0.0259714968250006,
+    "desvio": 1.0784329073620016
+   },
+   "com_100": {
+    "media": -0.02479050365925702,
+    "desvio": 1.0840223773087914
+   }
+  },
+  "correlacao_z1_z2": 0.7959989036391696,
+  "erro_100_sobre_1000": {
+   "intermediaria": 0.9982902759592803,
+   "final": 0.9902240330545476
+  },
+  "razao_final": {
+   "razao": 1.0669273639690013,
+   "inferior": 1.0001283722778025,
+   "superior": 1.1337263556602002,
+   "graus_de_liberdade": 490
+  },
+  "razao_intermediaria": {
+   "razao": 1.0551323301053632,
+   "inferior": 0.9890718107747603,
+   "superior": 1.1211928494359662,
+   "graus_de_liberdade": 490
+  }
+ },
+ "com_efeito": {
+  "sem_calibrar": {
+   "fixo_5": {
+    "taxa": 0.836,
+    "erro_de_monte_carlo": 0.0165592270351004
+   },
+   "obrien_fleming": {
+    "taxa": 0.832,
+    "erro_de_monte_carlo": 0.01671980861134481
+   },
+   "obrien_fleming_intermediaria": {
+    "taxa": 0.45,
+    "erro_de_monte_carlo": 0.022248595461286987
+   },
+   "replicas_validas": 500
+  },
+  "calibrado": {
+   "fixo_5": {
+    "taxa": 0.808,
+    "erro_de_monte_carlo": 0.017614539448989292
+   },
+   "obrien_fleming": {
+    "taxa": 0.806,
+    "erro_de_monte_carlo": 0.017684117167673367
+   },
+   "obrien_fleming_intermediaria": {
+    "taxa": 0.388,
+    "erro_de_monte_carlo": 0.021792475765731623
+   },
+   "replicas_validas": 500
+  },
+  "razao_final": {
+   "razao": 1.0473767685071833,
+   "inferior": 0.9818018152162686,
+   "superior": 1.112951721798098,
+   "graus_de_liberdade": 490
+  },
+  "razao_intermediaria": {
+   "razao": 1.0228897124661054,
+   "inferior": 0.958847863216074,
+   "superior": 1.0869315617161368,
+   "graus_de_liberdade": 490
+  }
+ },
+ "escala_da_calibracao": {
+  "intermediaria": 1.0784329073620016,
+  "final": 1.0615110756668207
+ },
+ "sem_efeito_calibrado": {
+  "fixo_5": {
+   "taxa": 0.042,
+   "erro_de_monte_carlo": 0.008970618707759236
+  },
+  "obrien_fleming": {
+   "taxa": 0.04,
+   "erro_de_monte_carlo": 0.008763560920082658
+  },
+  "obrien_fleming_intermediaria": {
+   "taxa": 0.006,
+   "erro_de_monte_carlo": 0.0034536936748935914
+  },
+  "replicas_validas": 500
+ },
+ "diagnostico": "anticonservador",
+ "replicas": 500,
+ "replicas_nulas": 500,
+ "internas": 1000,
+ "primeiras": 100,
+ "semente": 20270430,
+ "execucao": {
+  "commit": "6550de4448bc5ba4aba8a529035051be4d243a10",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-07T03:26:00+00:00",
+  "fim": "2026-12-07T04:00:26+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "intermediaria_us_exp_008": {
+    "sha256": "131df1e69db1e24b9f945b8fb0e92b50a1c0369d334774f11ea8c8e05197a0cf",
+    "origem": "local"
+   }
+  }
+ }
+}

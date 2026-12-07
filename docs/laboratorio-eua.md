@@ -436,6 +436,25 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **A escolha** entre o desenho fixo (1 a 5 exercícios, bloco anterior) e o sequencial é de Roberto, até 26/02/2027; o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho.
 <!-- poder-sequencial: fim do bloco gerado -->
 
+<!-- poder-calibracao: inicio do bloco gerado -->
+### Calibração do erro do desenho sequencial: 500 réplicas sem efeito com 1.000 reamostragens internas (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_calibracao --documentos` a partir de [`PODER-CALIBRACAO-v1.json`](laboratorio/resultados/PODER-CALIBRACAO-v1.json), a pedido de Roberto (07/12/2026): só plano, antes do pré-registro. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas).
+
+- **Como foi simulado:** o desenho sequencial do bloco anterior (blocos de 5 exercícios seguidos de 2011 a 2024, a intermediária com os 3 primeiros, O'Brien-Fleming pelo gasto de Lan-DeMets, unilateral de 5%), agora com 1.000 reamostragens internas do bootstrap por companhia em cada análise de cada réplica, em 500 réplicas sem efeito e 500 com efeito, com a semente 20270430. As primeiras 100 reamostragens de cada réplica refazem o erro do bloco anterior nas mesmas réplicas. No bloco anterior, com 2.000 réplicas sem efeito e 100 reamostragens, as taxas sem efeito foram 4,0% no fixo de 5 exercícios e 3,5% no O'Brien-Fleming.
+
+| Sem efeito | fixo de 5 exercícios | O'Brien-Fleming, total | O'Brien-Fleming, na intermediária | média de z na final | desvio de z na final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| erro com as primeiras 100 reamostragens | 5,4% | 5,6% | 1,4% | 0,007 | 1,078 |
+| erro com as 1.000 reamostragens | 5,8% | 5,0% | 1,6% | 0,005 | 1,062 |
+
+- **Erro de Monte Carlo:** com 500 réplicas, uma taxa de 5% tem erro de 1,0 p.p., e o intervalo de 95% vai a cerca de 1,9 p.p. para cada lado; as taxas da tabela, sozinhas, não separam 4% de 5%. Por isso a regra do diagnóstico, escrita antes de rodar, usa as razões abaixo, que são mais precisas.
+- **As razões, na final:** o desvio das estimativas dentro de cada bloco sobre a média do erro com 1.000 reamostragens é 1,067 sem efeito (intervalo de 95%: 1,000 a 1,134) e 1,047 com efeito (0,982 a 1,113); na intermediária, sem efeito, 1,055. Perto de 1, o erro está calibrado; abaixo de 1, o erro é maior que a variação real, e o teste fica conservador. Nas mesmas réplicas sem efeito, o erro com as primeiras 100 reamostragens é, em média, 0,990 vezes o erro com 1.000.
+- **Diagnóstico: o teste é anticonservador.** Com mais reamostragens, a razão sem efeito tem o intervalo inteiro acima de 1: o erro do bootstrap fica abaixo do desvio das estimativas. Antes do pré-registro, o teste precisa de outra calibração.
+- **O poder, sem calibração:** nas 500 réplicas com efeito, com 1.000 reamostragens, 83,6% no fixo de 5 exercícios e 83,2% no O'Brien-Fleming, contra 84,6% e 84,2% no bloco anterior, com 100 reamostragens.
+- **Ressalvas:** o nulo por sorteio dentro de exercício × decil é o do bloco anterior; o intervalo das razões usa a aproximação normal do desvio; de 2011 a 2024 cabem só 10 blocos de 5 exercícios, que se sobrepõem. Nada aqui é pré-registro; a escolha do desenho e das secundárias é de Roberto, até 26/02/2027.
+<!-- poder-calibracao: fim do bloco gerado -->
+
 ## 11. Referências do laboratório
 
 Só citação: nenhum código nem dado dessas fontes entra no repositório. As referências gerais do projeto, com Walker (2021), ficam em [`docs/referencias.md`](referencias.md).
