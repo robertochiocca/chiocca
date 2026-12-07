@@ -736,10 +736,132 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     return "\n".join(linhas)
 
 
+# ---- o relatório curto (PT e EN), gerado do resultado ----
+
+RELATORIOS = {"pt": registro.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": registro.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+
+
+def _cob(x: float) -> str:
+    """A cobertura como no documento: a fração em porcento inteiro."""
+    return f"{100 * x:.0f}%"
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números, conferidas no resultado. A leitura foi escrita para
+    este resultado: se uma premissa falhar, o relatório não é gerado."""
+    val = res["validacao"]["celulas"]
+    perdas = [c["perda_media"] for c in val]
+    prec = {c["lambda"]: c["precisao_5"] for c in val}
+    med = {c["ordenacao"]: c for c in res["medida"]["celulas"]}
+    lg, cr = med["logit"], res["criterio"]
+    reais = [k for k in med if k != "sorteio"]
+    p1 = sorted(reais, key=lambda k: -med[k]["precisao_1%"])
+    sob = [c["fracao"] for c in res["sobreposicao"]["celulas"]]
+    cob = res["cobertura"]["celulas"]
+    cond = {
+        "o λ escolhido é o maior da grade, com a perda caindo a cada λ": res["lambda_escolhido"] == max(GRADE)
+        and [c["lambda"] for c in val] == list(GRADE)
+        and all(a > b for a, b in zip(perdas, perdas[1:], strict=False)),
+        "a precisão das dobras é a maior no λ escolhido": all(
+            prec[res["lambda_escolhido"]] > v for k, v in prec.items() if k != res["lambda_escolhido"]
+        ),
+        "todos os ajustes convergiram": all(c["convergiu"] for c in val) and res["modelo_final"]["convergiu"],
+        "falha a precisão e passa a DR": not cr["acrescenta"]
+        and not e5._positivo(cr["dif_precisao_5_limite_inferior"])
+        and e5._positivo(cr["dr_decis_topo_5_limite_inferior"]),
+        "no 1%, o logit atrás só do R2a e acima da alavancagem": p1[:2] == ["r2a", "logit"]
+        and lg["precisao_1%"] > med["alavancagem"]["precisao_1%"],
+        "nos 5%, o logit abaixo da alavancagem, do R2a, da C1 e da (d) e acima do v1": med["r2a"]["precisao_5%"]
+        > med["c1"]["precisao_5%"]
+        > med["d"]["precisao_5%"]
+        > med["alavancagem"]["precisao_5%"]
+        > lg["precisao_5%"]
+        > med["v1"]["precisao_5%"],
+        "o histórico de 4.02 empata com a alavancagem nos 5%": med["historico_402"]["precisao_5%"]
+        == med["alavancagem"]["precisao_5%"],
+        "a DR do topo abaixo da do R2a, da C1 e da (d)": med["r2a"]["dr_decis_topo_5"]
+        > med["c1"]["dr_decis_topo_5"]
+        > med["d"]["dr_decis_topo_5"]
+        > lg["dr_decis_topo_5"],
+        "a DR nos decis do Z'' sem limite inferior acima de zero": not e5._positivo(
+            lg["dr_decis_z2_topo_5_limite_inferior"]
+        ),
+        "o NDCG@1% do logit à frente de todas; em 2% e 3%, atrás do R2a e da (d)": all(
+            lg["ndcg_1%"] > med[k]["ndcg_1%"] for k in reais if k != "logit"
+        )
+        and all(lg[f"ndcg_{q}"] < min(med["r2a"][f"ndcg_{q}"], med["d"][f"ndcg_{q}"]) for q in ("2%", "3%")),
+        "a sobreposição com a C1 e com o R2a entre 15% e 30%": all(0.15 < f < 0.30 for f in sob),
+        "o ivao abaixo de 10% e o ppegt caindo de mais de 15% para menos de 10%": max(c["ivao"] for c in cob) < 0.10
+        and cob[0]["ppegt"] > 0.15
+        and cob[-1]["ppegt"] < 0.10,
+    }
+    return [k for k, ok in cond.items() if not ok]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto do US-EXP-007, com os números do JSON do resultado."""
+    from chiocca.laboratorio.eua.us_exp_007_textos import TEXTO_DO_RELATORIO
+
+    if falhas := premissas_da_leitura(res):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    n, pp, pct = (lambda x: e5._n(x, lang)), (lambda x: e5._pp(x, lang)), (lambda x: e5._pct(x, lang))
+    u = res["universo"]
+    val = {c["lambda"]: c for c in res["validacao"]["celulas"]}
+    lam = res["lambda_escolhido"]
+    med = {c["ordenacao"]: c for c in res["medida"]["celulas"]}
+    lg = med["logit"]
+    sob = {c["com"]: c for c in res["sobreposicao"]["celulas"]}
+    cob = res["cobertura"]["celulas"]
+    ivao = [c["ivao"] for c in cob]
+    f = {
+        "ea": n(u["empresa_anos"]),
+        "c": n(u["companhias"]),
+        "p": n(u["positivas"]),
+        "l0": _lam(min(GRADE), lang),
+        "perda0": e5._f(val[min(GRADE)]["perda_media"], lang, 5),
+        "perda1": e5._f(val[lam]["perda_media"], lang, 5),
+        "lam": _lam(lam, lang),
+        "pdob": pct(val[lam]["precisao_5"]),
+        "it": n(res["modelo_final"]["iteracoes"]),
+        "p5": pct(lg["precisao_5%"]),
+        "pa": pct(med["alavancagem"]["precisao_5%"]),
+        "dif": pp(lg["dif_precisao_5_contra_alavancagem"]),
+        "difl": pp(lg["dif_precisao_5_limite_inferior"]),
+        "drd": pp(lg["dr_decis_topo_5"]),
+        "drdl": pp(lg["dr_decis_topo_5_limite_inferior"]),
+        "p1": pct(lg["precisao_1%"]),
+        "pa1": pct(med["alavancagem"]["precisao_1%"]),
+        "pr1": pct(med["r2a"]["precisao_1%"]),
+        "pr": pct(med["r2a"]["precisao_5%"]),
+        "pc": pct(med["c1"]["precisao_5%"]),
+        "pd": pct(med["d"]["precisao_5%"]),
+        "pv": pct(med["v1"]["precisao_5%"]),
+        "ph": pct(med["historico_402"]["precisao_5%"]),
+        "dr": pp(med["r2a"]["dr_decis_topo_5"]),
+        "dc": pp(med["c1"]["dr_decis_topo_5"]),
+        "dd": pp(med["d"]["dr_decis_topo_5"]),
+        "z": pp(lg["dr_decis_z2_topo_5"]),
+        "zl": pp(lg["dr_decis_z2_topo_5_limite_inferior"]),
+        "n1": e5._f(lg["ndcg_1%"], lang, 3),
+        "nr1": e5._f(med["r2a"]["ndcg_1%"], lang, 3),
+        "k": n(sob["c1"]["topo"]),
+        "sc": pct(sob["c1"]["fracao"]),
+        "sr": pct(sob["r2a"]["fracao"]),
+        "iv0": _cob(min(ivao)),
+        "iv1": _cob(max(ivao)),
+        "pp0": _cob(cob[0]["ppegt"]),
+        "a0": str(cob[0]["exercicio"]),
+        "pp1": _cob(cob[-1]["ppegt"]),
+        "a1": str(cob[-1]["exercicio"]),
+    }
+    return TEXTO_DO_RELATORIO[lang].format(**f)
+
+
 def gera_documentos(resultado: Path | None = None) -> list[Path]:
     caminho = resultado or registro.RESULTADOS / f"{ID}-v{VERSAO}.json"
     res = json.loads(caminho.read_text(encoding="utf-8"))
-    return [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    return feitos + [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
 
 
 if __name__ == "__main__":
