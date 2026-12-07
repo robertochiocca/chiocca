@@ -53,7 +53,7 @@ In this pass, a script independent of the tests recomputed the SHA-256 of every 
 | Study block in `lacre.py` (2024 and 2025 only for the study scripts) | read only by `estudo2/abertura.py` and `motor_v2/abertura.py`; the registries keep the seal without the block | none found |
 | Raw files from 2024 on, on disk (DFP 2024 to 2026; FCA 2024 to 2026; FRE and IPE 2024) | versioned manifest since 2026-11-07; read only through the paths above | the protection is by code, not by the absence of the files |
 | v1 and study 2 code | `docs/estudo_2_codigo_congelado.json` and the script test | — |
-| Engine v2 | registry, hand-worked example, recorded invariant, sealed list and timestamps | the invariant is only redone with the study 1 data (BR-03: the manual job for 2010 to 2023 redid the invariant in all three runs, of 2026-11-30 and 2026-12-01, and it matched; the remaining failure in the 3rd is in the published demo PDFs, not in the invariant) |
+| Engine v2 | registry, hand-worked example, recorded invariant, sealed list and timestamps | the invariant is only redone with the study 1 data (BR-03: the manual job for 2010 to 2023 redid the invariant in all four runs, of 2026-11-30, 2026-12-01 and 2026-12-07, and it matched; the 4th, run 17 at `903e782`, on main, passed entirely, and BR-03 is closed as resolved) |
 | Reader | two registries, with the switch rule and the check up to the measure | — |
 | Ground truth, part 1 | registry and timestamp | — |
 
