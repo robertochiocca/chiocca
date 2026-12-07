@@ -1,40 +1,51 @@
 /* Origem dos tokens de cor, do tema escuro e da barra de navegação: DireitoAberto
    (github.com/robertochiocca/DireitoAberto), web/app/globals.css, commit 102e3e2d9d70e87249d8df9215737e2d98b6358d,
-   licença MIT. Adaptado para o Chiocca System: sem fontes externas, paleta própria (creme e azul), componentes do
-   produto. Fase E2: selos (âmbar, cinza neutro, azul claro), foco visível, áreas de toque de 44 px, contraste AA nos
-   dois temas, índice lateral e margem de rolagem para nenhum título ficar escondido debaixo do aviso fixo. */
+   licença MIT. Adaptado para o Chiocca System: sem fontes externas, componentes do produto. Fase E2: selos, foco
+   visível, áreas de toque de 44 px, contraste AA nos dois temas, índice lateral e margem de rolagem para nenhum título
+   ficar escondido debaixo do aviso fixo.
+   Identidade visual de 07/12/2026 (mudança 10 da proposta de UX, decisão de Roberto): preto, branco e cinzas neutros,
+   sem azul nem cor de destaque; títulos em Source Serif 4 e texto em Inter (licença OFL), com números tabulares. O site
+   não baixa fonte nenhuma (nem no build nem de servidor externo): as duas vêm primeiro na lista e valem onde estiverem
+   instaladas; nos outros aparelhos, Georgia e as fontes do sistema. Os nomes semânticos antigos (--brand, --alert,
+   --amber-*) continuam, agora em preto e cinzas, para nenhuma regra mudar de sentido. */
 :root{
-  --ink:#141d2b; --ink-2:#3d4a5c; --paper:#f4f2ec; --card:#ffffff; --line:#d9d5c8;
-  --brand:#1d4f7a; --brand-soft:#e3ecf4; --alert:#9a3d12; --alert-soft:#f6e6dc;
-  --warn:#7c6217; --warn-soft:#f3ecd4; --dead:#615e54;
-  --amber-ink:#6b4f00; --amber-soft:#f8e6b0; --neutral-ink:#4b5058; --neutral-soft:#e8e6e0;
-  --foco:#0b5cad; --radius:12px;
-  --shadow:0 1px 0 rgba(20,29,43,.04), 0 8px 30px -18px rgba(20,29,43,.35);
+  /* a paleta: preto, branco e três cinzas neutros */
+  --preto:#0a0a0a; --branco:#ffffff; --cinza-fundo:#f5f5f5; --cinza-borda:#d9d9d9; --cinza-texto:#595959;
+  --ink:var(--preto); --ink-2:var(--cinza-texto); --paper:var(--cinza-fundo); --card:var(--branco);
+  --line:var(--cinza-borda);
+  --brand:var(--preto); --brand-soft:var(--cinza-fundo); --alert:var(--preto); --alert-soft:var(--cinza-fundo);
+  --warn:var(--preto); --warn-soft:var(--cinza-fundo); --dead:var(--cinza-texto);
+  --amber-ink:var(--branco); --amber-soft:var(--preto); --neutral-ink:var(--cinza-texto); --neutral-soft:var(--branco);
+  --foco:var(--preto); --radius:2px;
+  --shadow:none;
+  /* a tipografia */
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* o espaçamento: uma escala de 4 px */
+  --esp-1:4px; --esp-2:8px; --esp-3:12px; --esp-4:16px; --esp-5:24px; --esp-6:32px;
 }
+/* tema escuro: a mesma paleta invertida (a "tinta" clara sobre o "papel" escuro), sem nenhuma cor */
 [data-theme="dark"]{
-  --ink:#e8e6df; --ink-2:#b4bccb; --paper:#12161d; --card:#1a212b; --line:#2b3441;
-  --brand:#8ebde6; --brand-soft:#16283a; --alert:#e59466; --alert-soft:#38231a;
-  --warn:#d8b44a; --warn-soft:#2c2712; --dead:#9aa4b2;
-  --amber-ink:#f2c95c; --amber-soft:#3b2f0b; --neutral-ink:#cdd1d8; --neutral-soft:#2a3039;
-  --foco:#9fd0ff;
-  --shadow:0 1px 0 rgba(0,0,0,.2), 0 10px 30px -18px rgba(0,0,0,.7);
+  --preto:#f5f5f5; --branco:#0a0a0a; --cinza-fundo:#141414; --cinza-borda:#3d3d3d; --cinza-texto:#b3b3b3;
+  --foco:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;
   line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--esp-4)}
 a{color:var(--brand)}
 button,input,select{font:inherit;color:inherit}
-h1{font-size:1.65rem;line-height:1.25;margin:20px 0 6px}
-h2{font-size:1.25rem;margin:30px 0 8px}
+h1{font-size:1.75rem;line-height:1.25;margin:var(--esp-5) 0 var(--esp-2)}
+h2{font-size:1.3rem;margin:var(--esp-6) 0 var(--esp-2)}
 h3{font-size:1.02rem;margin:0 0 6px}
 h4{font-size:.95rem;margin:14px 0 8px}
 p{margin:6px 0}
 ul{padding-left:20px}
 :focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:6px}
-.espaco{margin-top:16px}
+.espaco{margin-top:var(--esp-4)}
 
 /* ---- cabeçalho (rola com a página); só o aviso fica fixo ---- */
 .topo{background:var(--paper);border-bottom:1px solid var(--line)}
@@ -49,8 +60,7 @@ ul{padding-left:20px}
 .segmentado{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
 .segmentado button{min-height:44px;min-width:46px;padding:0 12px;border:0;background:transparent;cursor:pointer;color:var(--ink-2);font-weight:600}
 .segmentado button+button{border-left:1px solid var(--line)}
-.segmentado button[aria-pressed="true"]{background:var(--brand);color:#fff}
-[data-theme="dark"] .segmentado button[aria-pressed="true"]{color:#0d1520}
+.segmentado button[aria-pressed="true"]{background:var(--brand);color:var(--branco)}
 .segmentado.largo{display:flex;width:100%}
 .segmentado.largo button{flex:1}
 .botao-icone{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:1.1rem}
@@ -105,8 +115,7 @@ main{padding-bottom:40px}
 .campo{display:flex;flex-direction:column;gap:4px;flex:1 1 220px}
 .campo input{min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;
-  border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;text-decoration:none;font-weight:600}
-[data-theme="dark"] .botao{color:#0d1520}
+  border:1px solid var(--brand);background:var(--brand);color:var(--branco);cursor:pointer;text-decoration:none;font-weight:600}
 .botao.leve{background:transparent;color:var(--brand)}
 .botao.pequeno{min-height:36px;padding:0 10px;margin-left:8px;font-size:.85rem}
 .erro{background:var(--alert-soft);border:1px solid var(--alert);border-radius:8px;padding:10px 12px;margin:10px 0}
@@ -162,9 +171,8 @@ details>summary::-webkit-details-marker{margin-right:6px}
   border-radius:10px;background:var(--card);text-decoration:none;color:var(--ink)}
 .data-valor{font-weight:650}
 .data-rotulo{font-size:.78rem;color:var(--dead)}
-.data-botao[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.data-botao[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--branco)}
 .data-botao[aria-current="true"] .data-rotulo{color:inherit}
-[data-theme="dark"] .data-botao[aria-current="true"]{color:#0d1520}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .outra-data{margin:4px 0 10px}
 .linha-exercicio{display:flex;align-items:center;justify-content:space-between;gap:12px}

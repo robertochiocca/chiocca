@@ -322,14 +322,14 @@ for (const idioma of ["pt", "en"]) {
         : /Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021 Fiscal year 2021 is inside the affected period\./,
     );
     const fundoCaso = await p.locator(".cartao-caso").evaluate((n) => getComputedStyle(n).backgroundColor);
-    const azulClaro = await p.evaluate(() => {
+    const cinzaClaro = await p.evaluate(() => {
       const n = document.body.appendChild(document.createElement("div"));
       n.style.background = "var(--brand-soft)";
       const cor = getComputedStyle(n).backgroundColor;
       n.remove();
       return cor;
     });
-    assert.equal(fundoCaso, azulClaro, "caso do gabarito em fundo azul claro");
+    assert.equal(fundoCaso, cinzaClaro, "caso do gabarito em fundo cinza claro");
     assert.match(await texto(p.locator(".nao-somam")), pt ? /não se somam/ : /do not add up/);
     await p.locator("details.como-ler summary").click();
     assert.match(
@@ -398,33 +398,35 @@ for (const idioma of ["pt", "en"]) {
   });
 
   for (const tema of ["light", "dark"]) {
-    test(`âmbar só no selo "Em alerta"; a etiqueta da faixa em azul claro (${idioma}, ${tema})`, async () => {
+    test(`só o selo "Em alerta" é preenchido de preto; a etiqueta da faixa em cinza claro (${idioma}, ${tema})`, async () => {
+      // Identidade visual de 07/12/2026: entre os selos e as etiquetas, o preenchimento preto (no escuro, o claro, a
+      // paleta invertida) fica só no "Em alerta"; a faixa do topo e os botões pretos são navegação, não estado.
       const { p, contexto } = await pagina(idioma, COMPUTADOR, tema);
       await abrir(p, INV_2024, ".cartao-mscore");
       await abrirTudo(p);
       const alerta = p.locator(".selo-alerta").first();
-      const ambar = await alerta.evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
+      const [fundoAlerta, letraAlerta] = await alerta.evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
+      assert.notEqual(fundoAlerta, letraAlerta);
       const contextoCor = await p.locator(".selo-contexto").first().evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
-      // "Acima da faixa da própria empresa": azul claro, como "Só contexto"
+      // "Acima da faixa da própria empresa": cinza claro, como "Só contexto"
       const faixa = p.locator(".etiqueta-faixa");
       assert.ok((await faixa.count()) > 0, "a investigação de teste tem a etiqueta da faixa");
       assert.deepEqual(await faixa.first().evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]), contextoCor);
-      // nenhum elemento fora do selo de alerta tem o fundo, a letra ou a borda em âmbar, em nenhuma tela
+      // nenhum outro selo ou etiqueta tem o fundo do "Em alerta", em nenhuma tela
       for (const [caminho, esperar] of [[INV_2024, ".cartao-mscore"], ["/", ".linha-companhia"], [EMPRESA, "nav.datas"]]) {
         if (caminho !== INV_2024) {
           await abrir(p, caminho, esperar);
           await abrirTudo(p);
         }
-        const fora = await p.evaluate(([fundo, letra]) => {
+        const fora = await p.evaluate((fundo) => {
           const out = [];
-          for (const n of document.querySelectorAll("body *")) {
-            const c = getComputedStyle(n);
-            const usa = c.backgroundColor === fundo || c.color === letra || c.borderTopColor === letra || c.borderTopColor === fundo;
-            if (usa && !n.closest(".selo-alerta")) out.push(`${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
+          for (const n of document.querySelectorAll('.selo, [class*="etiqueta"], [class*="selo-"]')) {
+            if (n.closest(".selo-alerta")) continue;
+            if (getComputedStyle(n).backgroundColor === fundo) out.push(`${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
           }
           return out;
-        }, ambar);
-        assert.deepEqual(fora, [], `${caminho}: âmbar fora do selo de alerta`);
+        }, fundoAlerta);
+        assert.deepEqual(fora, [], `${caminho}: outro selo ou etiqueta preenchido como o "Em alerta"`);
       }
       await contexto.close();
     });

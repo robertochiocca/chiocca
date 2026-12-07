@@ -88,12 +88,31 @@ test("documentos gerados que o produto linka, sem 'fraude' (complemento do BR-02
     /CVM conviction or irregularity admitted by the company/);
 });
 
-test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regra .selo-alerta (pedido de 11/11/2026)", () => {
+test("identidade visual de 07/12/2026: só preto, branco e cinzas; o preto preenchido só no selo de alerta; sem fonte baixada, gradiente nem sombra", () => {
   const css = fonte("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
+  // a paleta (mudança 10 da proposta de UX): no claro, #0A0A0A, #FFFFFF, #F5F5F5, #D9D9D9 e #595959; no escuro, a mesma
+  // paleta invertida, com três cinzas escuros; nenhuma outra cor, nem em rgb() ou hsl()
+  const paleta = new Set(["#0a0a0a", "#ffffff", "#f5f5f5", "#d9d9d9", "#595959", "#141414", "#3d3d3d", "#b3b3b3"]);
+  for (const [cor] of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) assert.ok(paleta.has(cor.toLowerCase()), `cor fora da paleta: ${cor}`);
+  assert.ok(!/\b(rgba?|hsla?)\(/.test(css), "cor em rgb() ou hsl()");
+  for (const p of codigo) assert.ok(!/#[0-9a-fA-F]{6}\b|\b(rgba?|hsla?)\(/.test(fonte(p)), `${p}: cor escrita fora do CSS`);
+  // o selo "Em alerta" é o único preenchido de preto (as variáveis --amber-*, agora em preto e branco); a etiqueta da
+  // faixa fica em cinza claro, como "Só contexto"
   const usos = [...css.matchAll(/([^{}]+)\{([^{}]*var\(--amber-[^{}]*)\}/g)].map((m) => m[1].trim());
   assert.deepEqual(usos, [".selo-alerta"]);
-  for (const p of codigo) assert.ok(!/amber/.test(fonte(p)), `${p} usa âmbar fora do CSS do selo`);
+  for (const p of codigo) assert.ok(!/amber/.test(fonte(p)), `${p} usa a cor do selo de alerta fora do CSS`);
   assert.match(css, /\.etiqueta-faixa\{[^}]*background:var\(--brand-soft\);color:var\(--brand\)/);
+  // as fontes (Source Serif 4 e Inter, OFL) só pelo nome, sem download no build nem de servidor externo
+  assert.match(css, /--serif:"Source Serif 4"/);
+  assert.match(css, /--sans:Inter,/);
+  assert.match(css, /font-variant-numeric:tabular-nums/);
+  assert.ok(!/@import|@font-face|url\(/.test(css), "fonte ou arquivo externo no CSS");
+  for (const p of codigo) assert.ok(!/next\/font|fonts\.googleapis|fonts\.gstatic/.test(fonte(p)), `${p} baixa fonte`);
+  // sem sombra decorativa e sem gradiente: o único é a hachura da régua
+  assert.match(css, /--shadow:none/);
+  assert.ok(!/box-shadow:(?!var\(--shadow\))/.test(css), "sombra fora do token");
+  const gradientes = [...css.matchAll(/([^{}]+)\{[^{}]*gradient\([^{}]*\}/g)].map((m) => m[1].trim());
+  assert.deepEqual(gradientes, [".regua-faixa"]);
 });
 
 test("a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {
