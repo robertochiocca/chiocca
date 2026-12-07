@@ -455,6 +455,41 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **Ressalvas:** o nulo por sorteio dentro de exercício × decil é o do bloco anterior; o intervalo das razões usa a aproximação normal do desvio; de 2011 a 2024 cabem só 10 blocos de 5 exercícios, que se sobrepõem. Nada aqui é pré-registro; a escolha do desenho e das secundárias é de Roberto, até 26/02/2027.
 <!-- poder-calibracao: fim do bloco gerado -->
 
+<!-- poder-r2a: inicio do bloco gerado -->
+### O R2a como secundária candidata: poder de 1 a 5 exercícios, sobreposição com a C1 e as famílias com Holm (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_r2a --documentos` a partir de [`PODER-R2A-v1.json`](laboratorio/resultados/PODER-R2A-v1.json), a pedido de Roberto (07/12/2026): só plano; Roberto escolhe as secundárias até 26/02/2027. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas), o R2a do US-EXP-006 v2 (30.137 empresa-anos com o R2a, 3.242 no alerta) e o M-score da variante (d) do US-EXP-008.
+
+- **A pergunta candidata:** o alerta do R2a (o decil superior dentro de exercício × setor, como no US-EXP-006 v2) se liga às republicações dentro dos decis de alavancagem, pela DR dentro dos decis com o erro do bootstrap por companhia que refaz os decis (100 reamostragens), como a (d). O alerta é o da população, fixo por empresa-ano: as células de exercício × setor não são refeitas em cada réplica. A C1 entra pela medida (iii) do primeiro bloco desta seção (o coeficiente na logística com os decis de alavancagem, com o erro por linearização), refeita em cada réplica.
+- **Como foi simulado:** as regras do bloco da (d), em duas molduras: blocos de exercícios seguidos de 2011 a 2024 (a do bloco da (d) e do desenho sequencial) e de 2018 a 2024 (a do primeiro bloco, o da C1, sem os exercícios de 2011 a 2016, em que as três candidatas foram escolhidas). São 2.000 réplicas com efeito e 1.000 sem efeito por desenho e moldura, com a semente 20270430; as três perguntas usam as mesmas companhias sorteadas em cada réplica.
+- **Os efeitos verdadeiros das réplicas** (as medidas na população de cada moldura): a DR do alerta do R2a é +1,65 p.p. em 2011 a 2024 (a da parte A do US-EXP-006 v2) e +1,93 p.p. em 2018 a 2024; a da (d), +2,09 p.p. (a do US-EXP-008) e +2,52 p.p.; o coeficiente da C1, +0,54 e +0,80 (o do primeiro bloco). Os outros três números foram calculados agora, só para este plano.
+- **A sobreposição, sem o desfecho:** de 2011 a 2024, 33% do topo de 5% do R2a, dentro de cada exercício, também está no topo de 5% da C1; de um exercício para outro, de 29% a 37%.
+
+| Desenho | a última janela fecha em | C1, 2011 a 2024 | R2a, 2011 a 2024 | (d), 2011 a 2024 | C1, 2018 a 2024 | R2a, 2018 a 2024 | (d), 2018 a 2024 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 21% | 22% | 22% | 26% | 27% | 30% |
+| 2025 e 2026 | 30/04/2028 | 35% | 50% | 41% | 46% | 59% | 60% |
+| 2025 a 2027 | 30/04/2029 | 42% | 63% | 49% | 59% | 75% | 71% |
+| 2025 a 2028 | 30/04/2030 | 46% | 72% | 53% | 69% | 84% | 80% |
+| 2025 a 2029 | 30/04/2031 | 47% | 80% | 54% | 79% | 92% | 94% |
+
+- **Sem efeito** (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem), a taxa de rejeição de um teste de 5% vai de 3,9% a 6,5% na C1, de 1,1% a 3,1% no R2a e de 0,8% a 3,4% na (d), conforme o desenho e a moldura.
+
+| Família (Holm a 5%), com 5 exercícios | moldura | C1 com Holm | R2a com Holm | (d) com Holm | alguma rejeita | alguma rejeita, sem efeito |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| {C1, R2a} | 2011 a 2024 | 44% | 72% | — | 75% | 3,0% |
+| {C1, R2a} | 2018 a 2024 | 77% | 89% | — | 92% | 3,2% |
+| {C1, (d)} | 2011 a 2024 | 41% | — | 48% | 58% | 3,7% |
+| {C1, (d)} | 2018 a 2024 | 77% | — | 90% | 93% | 3,4% |
+| {C1, R2a, (d)} | 2011 a 2024 | 39% | 66% | 46% | 74% | 2,9% |
+| {C1, R2a, (d)} | 2018 a 2024 | 75% | 87% | 89% | 95% | 2,6% |
+
+- **A correlação entre as perguntas:** com 5 exercícios, na moldura de 2011 a 2024, a correlação entre as estatísticas z das réplicas com efeito é 0,43 entre a C1 e o R2a, 0,36 entre a C1 e a (d) e 0,37 entre o R2a e a (d).
+- **Na final do desenho sequencial:** as secundárias só são testadas na final, com os 5 exercícios, e os dados continuam a chegar mesmo que a principal pare na intermediária; o poder delas na final é, então, o da linha de 5 exercícios e o da tabela das famílias. Essa leitura (as secundárias testadas na final mesmo depois de uma parada na intermediária) vai ao rascunho do pré-registro para Roberto confirmar.
+- **Ressalvas:** a moldura de 2011 a 2024 inclui os exercícios em que a C1, o R2a e a (d) foram escolhidos, o que favorece as três; a de 2018 a 2024 tem só 3 blocos de 5 exercícios, que se sobrepõem. O alerta do R2a fixo por empresa-ano ignora a variação das células de setor entre amostras. O efeito de 2025 em diante pode ser outro.
+- **A escolha** das secundárias é de Roberto, até 26/02/2027; nada aqui é pré-registro.
+<!-- poder-r2a: fim do bloco gerado -->
+
 ## 11. Referências do laboratório
 
 Só citação: nenhum código nem dado dessas fontes entra no repositório. As referências gerais do projeto, com Walker (2021), ficam em [`docs/referencias.md`](referencias.md).
