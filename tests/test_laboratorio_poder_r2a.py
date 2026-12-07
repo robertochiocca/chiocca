@@ -195,8 +195,9 @@ def test_bloco_em_pt_e_en() -> None:
     assert saida.problemas(r) == []
     pt, en = pr.bloco(r, "pt"), pr.bloco(r, "en")
     assert pt.startswith(pr.INICIO) and pt.endswith(pr.FIM) and "exploratório, não registrado" in pt
-    assert "exploratory, not registered" in en and "26/02/2027" in pt and "2027-02-26" in en
+    assert "exploratory, not registered" in en and "31/03/2027" in pt and "2027-03-31" in en
     assert numeros(pt, "pt") == numeros(en, "en")
+    assert "as secundárias são {C1, R2a}, com Holm a 5%" in pt and "the secondary questions are {C1, R2a}" in en
     assert "{C1, R2a, (d)}" in pt and "+1,65 p.p." in pt and "+0.80" in en and "17%" in pt
     assert pt.count("\n| 2025") == 5 and "| 2025 a 2029 |" in pt  # uma linha por desenho
 
@@ -208,3 +209,30 @@ def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
     assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO
     for lang, caminho in pr.SECOES.items():
         assert pr.bloco(res, lang) in caminho.read_text(encoding="utf-8")
+
+
+def test_rascunho_das_secundarias_com_os_numeros_do_resultado() -> None:
+    """As secundárias {C1, R2a} no rascunho do pré-registro (seção 10, PT e EN): o poder da família com 5 exercícios, as
+    taxas sem efeito e a correlação, com os números do resultado."""
+    if not pr.DESTINO.exists():
+        pytest.skip("o poder do R2a ainda não rodou")
+    res = json.loads(pr.DESTINO.read_text(encoding="utf-8"))
+    cel = {(c["moldura"], len(c["exercicios"])): c for c in res["desenhos"]["celulas"]}
+    inicio = {
+        "pt": "**as secundárias (decisão de Roberto de 07/12/2026): a família {C1, R2a}, com Holm a 5%.**",
+        "en": "**the secondary questions (Roberto's decision of 2026-12-07): the family {C1, R2a}, with Holm at 5%.**",
+    }
+    fim = {"pt": "Nada novo foi rodado para esta proposta.", "en": "Nothing new was run for this proposal."}
+    for lang, caminho in pr.SECOES.items():
+        texto = caminho.read_text(encoding="utf-8")
+        assert texto.count(inicio[lang]) == 1 and texto.count(fim[lang]) == 1
+        trecho = texto[texto.index(inicio[lang]) : texto.index(fim[lang])]
+        esperados = []
+        for m in pr.MOLDURAS:
+            f = cel[(m, 5)]["familias"]["c1_r2a"]
+            esperados += [poder._poder(f["poder"]["r2a"], lang), poder._poder(f["poder"]["c1"], lang)]
+            esperados += [poder._poder(f["alguma"], lang), poder._taxa(f["alguma_sem_efeito"], lang)]
+            esperados += [poder._taxa(cel[(m, k)]["sem_efeito"]["c1"], lang) for k in (4, 5)]
+        esperados.append(pr._r(cel[("2011_2024", 5)]["correlacoes"]["c1_r2a"], lang))
+        assert all(e in trecho for e in esperados), (lang, [e for e in esperados if e not in trecho])
+        assert "`c8e40fe`" in trecho and "US-EXP-006-v2.md" in trecho
