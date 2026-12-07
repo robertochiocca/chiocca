@@ -28,7 +28,7 @@
 | --- | --- | --- | --- |
 | 1 | BR-01 · `montar_base` default (MEDIUM) | entry point `chiocca/montar_base_ate_2023.py`, outside the registry, and the warning at the top of how-to-reproduce | done (`431b76e`); the frozen file did not change |
 | 2 | BR-02 · "Admitted fraud" (MEDIUM) | neutral text: "Irregularity admitted by the company"; the identifier `fraude_confirmada` stays as an internal code inherited from the study 1 ground truth | done (`ba53d91`); demo not published |
-| 3 | BR-03 · reproduction of study 1 (MEDIUM) | manual job (`workflow_dispatch`), only 2010 to 2023, no artifact, aggregate log | written and tested (`770bf67`); Roberto triggers it |
+| 3 | BR-03 · reproduction of study 1 (MEDIUM) | manual job (`workflow_dispatch`), only 2010 to 2023, no artifact, aggregate log | run four times (2026-11-30, 2026-12-01 and 2026-12-07), with every number reproduced; the 3rd run's failure came from the published PDFs, which predated the BR-02 change (`038fd2d`), and went away with the official republication; the 4th run (run 17, `903e782`, on main) passed entirely: closed, resolved (2026-12-07) |
 | 4 | BR-04 · rules only in the catalog (LOW) | cite the catalog and the hand-worked examples in the next pre-registrations | accepted as practice; nothing changes now |
 | 5 | BR-05 · confirmation of section 12 (LOW) | one line in the v2 plan | done (`50d73ab`) |
 | 6 | BR-06 · production (LOW) | only when deployment is decided | postponed |

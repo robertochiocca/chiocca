@@ -1,0 +1,156 @@
+{
+ "id": "PODER-SEQUENCIAL",
+ "versao": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "populacao": {
+  "exercicios": [
+   2011,
+   2024
+  ],
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "positivas": 676
+ },
+ "desenho": {
+  "intermediaria": [
+   2025,
+   2026,
+   2027
+  ],
+  "final": [
+   2025,
+   2026,
+   2027,
+   2028,
+   2029
+  ],
+  "janela_intermediaria_fecha": "2029-04-30",
+  "janela_final_fecha": "2031-04-30",
+  "alfa_unilateral": 0.05,
+  "so_eficacia": true
+ },
+ "fracao_de_informacao_planejada": 0.6067498800065513,
+ "fronteiras": {
+  "obrien_fleming": {
+   "gasto_intermediaria": 0.011863158211166347,
+   "c1": 2.261532275243818,
+   "c2": 1.6808815789121496,
+   "p_nominal_1": 0.011863158211166347,
+   "p_nominal_2": 0.046392959355319285
+  },
+  "pocock": {
+   "gasto_intermediaria": 0.03571037468567814,
+   "c1": 1.8027928763072765,
+   "c2": 1.9139184065948323,
+   "p_nominal_1": 0.03571037468567817,
+   "p_nominal_2": 0.027815291055355296
+  }
+ },
+ "efeito_de_referencia": 0.01446388114171934,
+ "blocos": {
+  "quantos": 10,
+  "primeiro": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015
+  ],
+  "ultimo": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "efeito_intermediaria": {
+   "blocos": 10,
+   "minimo": 0.0007620475735826325,
+   "maximo": 0.02053664911228512,
+   "desvio": 0.006581121864382555
+  },
+  "efeito_final": {
+   "blocos": 10,
+   "minimo": 0.0076063699336351735,
+   "maximo": 0.02066875592295382,
+   "desvio": 0.005004957208280026
+  }
+ },
+ "com_efeito": {
+  "por_fronteira": {
+   "obrien_fleming": {
+    "parar_na_intermediaria": 0.47,
+    "rejeitar_na_final": 0.3725,
+    "rejeitar_no_total": 0.8425,
+    "exercicios_esperados": 4.0600000000000005,
+    "replicas_validas": 2000
+   },
+   "pocock": {
+    "parar_na_intermediaria": 0.62,
+    "rejeitar_na_final": 0.1985,
+    "rejeitar_no_total": 0.8185,
+    "exercicios_esperados": 3.76,
+    "replicas_validas": 2000
+   }
+  },
+  "fixo_3": 0.659,
+  "fixo_5": 0.846,
+  "correlacao_z1_z2": 0.6798018741243885,
+  "fracao_pela_variancia": 0.6406578058864826,
+  "empresa_anos_media": {
+   "intermediaria": 7603.3385,
+   "final": 12537.7565
+  }
+ },
+ "sem_efeito": {
+  "por_fronteira": {
+   "obrien_fleming": {
+    "parar_na_intermediaria": 0.007,
+    "rejeitar_na_final": 0.0285,
+    "rejeitar_no_total": 0.0355,
+    "exercicios_esperados": 4.986,
+    "replicas_validas": 2000
+   },
+   "pocock": {
+    "parar_na_intermediaria": 0.024,
+    "rejeitar_na_final": 0.01,
+    "rejeitar_no_total": 0.034,
+    "exercicios_esperados": 4.952,
+    "replicas_validas": 2000
+   }
+  },
+  "fixo_3": 0.039,
+  "fixo_5": 0.0395,
+  "correlacao_z1_z2": 0.774983937753766,
+  "fracao_pela_variancia": 0.6185480172227362,
+  "empresa_anos_media": {
+   "intermediaria": 7610.477,
+   "final": 12535.157
+  }
+ },
+ "replicas": 2000,
+ "replicas_nulas": 2000,
+ "internas": 100,
+ "semente": 20270430,
+ "execucao": {
+  "commit": "1c7038324642f026a29aba145e701ea782a3499b",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-01T15:15:29+00:00",
+  "fim": "2026-12-01T15:48:05+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "intermediaria_us_exp_008": {
+    "sha256": "131df1e69db1e24b9f945b8fb0e92b50a1c0369d334774f11ea8c8e05197a0cf",
+    "origem": "local"
+   }
+  }
+ }
+}

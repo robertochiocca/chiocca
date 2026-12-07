@@ -1,0 +1,758 @@
+{
+ "id": "PODER-R2A",
+ "versao": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "populacao": {
+  "exercicios": [
+   2011,
+   2024
+  ],
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "positivas": 676,
+  "com_r2a": 30137,
+  "alerta_r2a": 3242
+ },
+ "efeitos": {
+  "celulas": [
+   {
+    "moldura": "2011_2024",
+    "companhias": 5959,
+    "empresa_anos": 34984,
+    "positivas": 676,
+    "r2a": 0.016533798394997478,
+    "d": 0.020881563916075374,
+    "c1": 0.5430699823471224,
+    "c1_erro": 0.20660497138893252
+   },
+   {
+    "moldura": "2018_2024",
+    "companhias": 3924,
+    "empresa_anos": 16894,
+    "positivas": 309,
+    "r2a": 0.01932099609160402,
+    "d": 0.025151457974543604,
+    "c1": 0.8014091679397545,
+    "c1_erro": 0.3332698713553837
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "sobreposicao": {
+  "celulas": [
+   {
+    "exercicio": 2011,
+    "companhias": 118,
+    "topo": 118,
+    "fracao": 0.3389830508474576
+   },
+   {
+    "exercicio": 2012,
+    "companhias": 137,
+    "topo": 137,
+    "fracao": 0.3722627737226277
+   },
+   {
+    "exercicio": 2013,
+    "companhias": 138,
+    "topo": 138,
+    "fracao": 0.3695652173913043
+   },
+   {
+    "exercicio": 2014,
+    "companhias": 137,
+    "topo": 137,
+    "fracao": 0.32116788321167883
+   },
+   {
+    "exercicio": 2015,
+    "companhias": 131,
+    "topo": 131,
+    "fracao": 0.3282442748091603
+   },
+   {
+    "exercicio": 2016,
+    "companhias": 123,
+    "topo": 123,
+    "fracao": 0.3089430894308943
+   },
+   {
+    "exercicio": 2017,
+    "companhias": 123,
+    "topo": 123,
+    "fracao": 0.3089430894308943
+   },
+   {
+    "exercicio": 2018,
+    "companhias": 125,
+    "topo": 125,
+    "fracao": 0.344
+   },
+   {
+    "exercicio": 2019,
+    "companhias": 116,
+    "topo": 116,
+    "fracao": 0.3275862068965517
+   },
+   {
+    "exercicio": 2020,
+    "companhias": 120,
+    "topo": 120,
+    "fracao": 0.31666666666666665
+   },
+   {
+    "exercicio": 2021,
+    "companhias": 129,
+    "topo": 129,
+    "fracao": 0.35658914728682173
+   },
+   {
+    "exercicio": 2022,
+    "companhias": 124,
+    "topo": 124,
+    "fracao": 0.2903225806451613
+   },
+   {
+    "exercicio": 2023,
+    "companhias": 118,
+    "topo": 118,
+    "fracao": 0.2966101694915254
+   },
+   {
+    "exercicio": 2024,
+    "companhias": 114,
+    "topo": 114,
+    "fracao": 0.2894736842105263
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0,
+  "total": 0.32743867655447806
+ },
+ "desenhos": {
+  "celulas": [
+   {
+    "moldura": "2011_2024",
+    "exercicios": [
+     2025
+    ],
+    "companhias": 5959,
+    "janela_fecha": "2027-04-30",
+    "poder": {
+     "c1": 0.2115,
+     "r2a": 0.2155,
+     "d": 0.219
+    },
+    "sem_efeito": {
+     "c1": 0.042,
+     "r2a": 0.011,
+     "d": 0.01
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.1475,
+       "r2a": 0.15
+      },
+      "alguma": 0.228,
+      "alguma_sem_efeito": 0.023
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.1475,
+       "d": 0.156
+      },
+      "alguma": 0.246,
+      "alguma_sem_efeito": 0.022
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.1195,
+       "r2a": 0.117,
+       "d": 0.127
+      },
+      "alguma": 0.2635,
+      "alguma_sem_efeito": 0.014
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.30718912848594604,
+     "c1_d": 0.10940271701564377,
+     "r2a_d": 0.11765863812718251
+    },
+    "empresa_anos_media": 2495.51,
+    "positivas_media": 48.5065
+   },
+   {
+    "moldura": "2011_2024",
+    "exercicios": [
+     2025,
+     2026
+    ],
+    "companhias": 5959,
+    "janela_fecha": "2028-04-30",
+    "poder": {
+     "c1": 0.3545,
+     "r2a": 0.4965,
+     "d": 0.408
+    },
+    "sem_efeito": {
+     "c1": 0.049,
+     "r2a": 0.025,
+     "d": 0.014
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.2995,
+       "r2a": 0.3935
+      },
+      "alguma": 0.4775,
+      "alguma_sem_efeito": 0.03
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.294,
+       "d": 0.3355
+      },
+      "alguma": 0.455,
+      "alguma_sem_efeito": 0.026
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.2565,
+       "r2a": 0.3365,
+       "d": 0.3065
+      },
+      "alguma": 0.5155,
+      "alguma_sem_efeito": 0.021
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.3724509700502049,
+     "c1_d": 0.2015386310916143,
+     "r2a_d": 0.28684209481523115
+    },
+    "empresa_anos_media": 5014.7225,
+    "positivas_media": 95.4565
+   },
+   {
+    "moldura": "2011_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027
+    ],
+    "companhias": 5959,
+    "janela_fecha": "2029-04-30",
+    "poder": {
+     "c1": 0.424,
+     "r2a": 0.6315,
+     "d": 0.4915
+    },
+    "sem_efeito": {
+     "c1": 0.054,
+     "r2a": 0.017,
+     "d": 0.021
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.379,
+       "r2a": 0.5335
+      },
+      "alguma": 0.597,
+      "alguma_sem_efeito": 0.029
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.3685,
+       "d": 0.438
+      },
+      "alguma": 0.549,
+      "alguma_sem_efeito": 0.031
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.34,
+       "r2a": 0.4725,
+       "d": 0.413
+      },
+      "alguma": 0.6345,
+      "alguma_sem_efeito": 0.023
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.39560968549556874,
+     "c1_d": 0.27300388935711317,
+     "r2a_d": 0.3453402788317243
+    },
+    "empresa_anos_media": 7548.21,
+    "positivas_media": 141.719
+   },
+   {
+    "moldura": "2011_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027,
+     2028
+    ],
+    "companhias": 5959,
+    "janela_fecha": "2030-04-30",
+    "poder": {
+     "c1": 0.46,
+     "r2a": 0.7205,
+     "d": 0.5295
+    },
+    "sem_efeito": {
+     "c1": 0.064,
+     "r2a": 0.022,
+     "d": 0.03
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.42,
+       "r2a": 0.6255
+      },
+      "alguma": 0.6725,
+      "alguma_sem_efeito": 0.036
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.402,
+       "d": 0.469
+      },
+      "alguma": 0.58,
+      "alguma_sem_efeito": 0.038
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.3765,
+       "r2a": 0.5755,
+       "d": 0.4445
+      },
+      "alguma": 0.6935,
+      "alguma_sem_efeito": 0.034
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.4312208903234708,
+     "c1_d": 0.27317771542884545,
+     "r2a_d": 0.3368328233785879
+    },
+    "empresa_anos_media": 10053.5445,
+    "positivas_media": 184.484
+   },
+   {
+    "moldura": "2011_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027,
+     2028,
+     2029
+    ],
+    "companhias": 5959,
+    "janela_fecha": "2031-04-30",
+    "poder": {
+     "c1": 0.472,
+     "r2a": 0.796,
+     "d": 0.541
+    },
+    "sem_efeito": {
+     "c1": 0.051,
+     "r2a": 0.024,
+     "d": 0.033
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.443,
+       "r2a": 0.721
+      },
+      "alguma": 0.7505,
+      "alguma_sem_efeito": 0.03
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.4085,
+       "d": 0.4775
+      },
+      "alguma": 0.582,
+      "alguma_sem_efeito": 0.037
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.387,
+       "r2a": 0.663,
+       "d": 0.4575
+      },
+      "alguma": 0.7435,
+      "alguma_sem_efeito": 0.029
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.43316777172434495,
+     "c1_d": 0.3633708403926102,
+     "r2a_d": 0.36933314376406473
+    },
+    "empresa_anos_media": 12519.9785,
+    "positivas_media": 223.3535
+   },
+   {
+    "moldura": "2018_2024",
+    "exercicios": [
+     2025
+    ],
+    "companhias": 3924,
+    "janela_fecha": "2027-04-30",
+    "poder": {
+     "c1": 0.255,
+     "r2a": 0.2715,
+     "d": 0.2965
+    },
+    "sem_efeito": {
+     "c1": 0.049,
+     "r2a": 0.017,
+     "d": 0.008
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.1955,
+       "r2a": 0.2115
+      },
+      "alguma": 0.2935,
+      "alguma_sem_efeito": 0.03
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.1975,
+       "d": 0.2265
+      },
+      "alguma": 0.293,
+      "alguma_sem_efeito": 0.031
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.1625,
+       "r2a": 0.173,
+       "d": 0.1935
+      },
+      "alguma": 0.308,
+      "alguma_sem_efeito": 0.022
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.3666642226053573,
+     "c1_d": 0.48429891831805183,
+     "r2a_d": 0.3214753059903841
+    },
+    "empresa_anos_media": 2414.1255,
+    "positivas_media": 44.27
+   },
+   {
+    "moldura": "2018_2024",
+    "exercicios": [
+     2025,
+     2026
+    ],
+    "companhias": 3924,
+    "janela_fecha": "2028-04-30",
+    "poder": {
+     "c1": 0.4645,
+     "r2a": 0.5875,
+     "d": 0.5995
+    },
+    "sem_efeito": {
+     "c1": 0.039,
+     "r2a": 0.015,
+     "d": 0.024
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.3975,
+       "r2a": 0.487
+      },
+      "alguma": 0.5765,
+      "alguma_sem_efeito": 0.025
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.4135,
+       "d": 0.5245
+      },
+      "alguma": 0.585,
+      "alguma_sem_efeito": 0.027
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.3595,
+       "r2a": 0.44,
+       "d": 0.476
+      },
+      "alguma": 0.624,
+      "alguma_sem_efeito": 0.021
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.39125019764435365,
+     "c1_d": 0.6042877539036797,
+     "r2a_d": 0.38323329013941493
+    },
+    "empresa_anos_media": 4840.588,
+    "positivas_media": 93.553
+   },
+   {
+    "moldura": "2018_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027
+    ],
+    "companhias": 3924,
+    "janela_fecha": "2029-04-30",
+    "poder": {
+     "c1": 0.587,
+     "r2a": 0.7495,
+     "d": 0.709
+    },
+    "sem_efeito": {
+     "c1": 0.047,
+     "r2a": 0.031,
+     "d": 0.029
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.555,
+       "r2a": 0.667
+      },
+      "alguma": 0.742,
+      "alguma_sem_efeito": 0.029
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.559,
+       "d": 0.656
+      },
+      "alguma": 0.703,
+      "alguma_sem_efeito": 0.027
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.526,
+       "r2a": 0.6215,
+       "d": 0.6285
+      },
+      "alguma": 0.772,
+      "alguma_sem_efeito": 0.025
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.42787079058924377,
+     "c1_d": 0.5486348010527333,
+     "r2a_d": 0.31819959985684537
+    },
+    "empresa_anos_media": 7292.4395,
+    "positivas_media": 142.744
+   },
+   {
+    "moldura": "2018_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027,
+     2028
+    ],
+    "companhias": 3924,
+    "janela_fecha": "2030-04-30",
+    "poder": {
+     "c1": 0.6885,
+     "r2a": 0.841,
+     "d": 0.8035
+    },
+    "sem_efeito": {
+     "c1": 0.065,
+     "r2a": 0.024,
+     "d": 0.027
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.6625,
+       "r2a": 0.7835
+      },
+      "alguma": 0.8365,
+      "alguma_sem_efeito": 0.041
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.6565,
+       "d": 0.7635
+      },
+      "alguma": 0.803,
+      "alguma_sem_efeito": 0.039
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.633,
+       "r2a": 0.7565,
+       "d": 0.745
+      },
+      "alguma": 0.8725,
+      "alguma_sem_efeito": 0.034
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.4651698151036164,
+     "c1_d": 0.5613714588287977,
+     "r2a_d": 0.35437168577736683
+    },
+    "empresa_anos_media": 9759.087,
+    "positivas_media": 193.197
+   },
+   {
+    "moldura": "2018_2024",
+    "exercicios": [
+     2025,
+     2026,
+     2027,
+     2028,
+     2029
+    ],
+    "companhias": 3924,
+    "janela_fecha": "2031-04-30",
+    "poder": {
+     "c1": 0.787,
+     "r2a": 0.922,
+     "d": 0.937
+    },
+    "sem_efeito": {
+     "c1": 0.05,
+     "r2a": 0.023,
+     "d": 0.034
+    },
+    "replicas_validas": {
+     "c1": 2000,
+     "r2a": 2000,
+     "d": 2000
+    },
+    "familias": {
+     "c1_r2a": {
+      "poder": {
+       "c1": 0.7715,
+       "r2a": 0.8925
+      },
+      "alguma": 0.918,
+      "alguma_sem_efeito": 0.032
+     },
+     "c1_d": {
+      "poder": {
+       "c1": 0.7695,
+       "d": 0.905
+      },
+      "alguma": 0.9265,
+      "alguma_sem_efeito": 0.034
+     },
+     "c1_r2a_d": {
+      "poder": {
+       "c1": 0.753,
+       "r2a": 0.874,
+       "d": 0.89
+      },
+      "alguma": 0.954,
+      "alguma_sem_efeito": 0.026
+     }
+    },
+    "correlacoes": {
+     "c1_r2a": 0.4189786243063015,
+     "c1_d": 0.43030566720422886,
+     "r2a_d": 0.31818435111230586
+    },
+    "empresa_anos_media": 12155.139,
+    "positivas_media": 238.57
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "replicas": 2000,
+ "replicas_nulas": 1000,
+ "internas": 100,
+ "semente": 20270430,
+ "execucao": {
+  "commit": "f55b7fc32a99fd61d48d5a1c2b8443ec3141f230",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-07T04:10:09+00:00",
+  "fim": "2026-12-07T04:43:28+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "intermediaria_us_exp_008": {
+    "sha256": "131df1e69db1e24b9f945b8fb0e92b50a1c0369d334774f11ea8c8e05197a0cf",
+    "origem": "local"
+   },
+   "intermediaria_us_exp_006_v2": {
+    "sha256": "f62e14372407441f117d82be181633aabbaba1a4a559677305b1b7e0c259604c",
+    "origem": "local"
+   }
+  }
+ }
+}

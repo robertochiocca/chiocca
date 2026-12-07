@@ -117,7 +117,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
 ### US-EXP-006 · Money trail
 
 - **Objective:** measure cash and earnings whose origin the public data themselves do not explain, through the six components of [`docs/rastro-do-dinheiro.md`](../rastro-do-dinheiro.md), after the visible legitimate explainers are deducted.
-- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). The card was approved with adjustments on 2026-11-30 (section 8); the reserve comes to cover 10-Qs, for R5, in the implementation commit, with the fiscal-year filter and a test that no 10-Q for fiscal year 2025 onward is read. The coverage was accepted on 2026-12-01; the evaluation card (US-EXP-006, version 2) awaits Roberto's approval.
+- **Order:** coverage first, without the outcome (card US-EXP-006-v1); the evaluation with the outcome only after US-EXP-005, by the same method (choices in 2011 to 2016, 2017 as a gap and one measure in 2018 to 2024). The card was approved with adjustments on 2026-11-30 (section 8); the reserve comes to cover 10-Qs, for R5, in the implementation commit, with the fiscal-year filter and a test that no 10-Q for fiscal year 2025 onward is read. The coverage was accepted on 2026-12-01; the evaluation card (US-EXP-006, version 2) was approved on 2026-12-01 with two corrections: the alert within fiscal year × sector and R3 only with flat revenue.
 
 ### US-EXP-008 · M-score with extended coverage
 
@@ -133,11 +133,18 @@ All with the label "exploratory, not registered". Default universe, unless the c
 
 - **Objective:** the upper benchmark, how much an algorithm without theory gets from the same numbers; the naive rule is the lower benchmark.
 - **Input:** the same company-years, with about 28 raw numbers from the statements in the public version at the cutoff (cash, receivables, inventories, assets, current liabilities, debt, revenue, cost, earnings and others), with no hand-built ratios, as in Bao et al. (2020).
-- **Model:** an ensemble of trees for rare events, like Bao's RUSBoost, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024.
+- **Model (Roberto's decision of 2026-12-07):** first a logit on the raw items, with no new dependency, trained in 2011 to 2016, with 2017 as a gap and a single measure in 2018 to 2024, with folds by company, hyperparameters in 2011 to 2016 only and no recoding of serial frauds; an ensemble of trees for rare events, like Bao's RUSBoost, only in a separate decision by Roberto, which would bring in the dependency. The card (US-EXP-007-v1) was written on 2026-12-07 and awaits approval; nothing runs before it.
 - **Walker's lesson (Econ Journal Watch, 2021):** each episode counts once, and a company that had already restated does not inflate the result; the 4.02 history is a baseline.
-- **Comparison:** in the same table and at the same budgets, with leverage, the 4.02 history, v1, v2, the US-EXP-008 variants and the money-trail components; metrics: precision at the top, lift and NDCG@k.
+- **Comparison:** in the same table and at the same budgets, with leverage, R2a, C1, variant (d) of US-EXP-008 and v1, and the 4.02 history as description; the main metric is that of the other cards (precision in the top 5% against leverage and the RD within leverage deciles), and NDCG@k at 1%, 2% and 3% stays as description only.
 - **Limits:** it never enters the product (it is a black box), does not touch the engines and is not comparable with the numbers in Bao's article (another outcome, another period, another source).
-- **Dependency:** the card proposes the library (for example, scikit-learn), the version and the reason, restricted to the laboratory; no dependency comes in before Roberto approves the card.
+- **Dependency:** none for the logit (numpy, already in the lock); RUSBoost only if Roberto approves the dependency in a separate decision, with the library, the version and the reason, restricted to the laboratory.
+
+### In the queue, with no card or code (Roberto's decision of 2026-12-07)
+
+- **Synthetic injection, after US-EXP-007:** as in Dechow, Sloan and Sweeney (1995), replicated in chapter 16 of Gow and Ding (2024), inject known manipulation (expense through current liabilities, revenue through receivables, margin) of 1%, 2%, 5% and 10% of lagged assets into company-years from 2011 to 2024 and measure the fraction that falls into the alert of v1, C1, R2a, R2b and R4. The book concludes that power is generally well below 50% for manipulation smaller than 10% of assets. Limit to write in the card: the mechanics are chosen by us, so this measures sensitivity, not effectiveness.
+- **Brazilian descriptive, low priority, after the US-EXP-007 card:** by fiscal year, up to 2023 and inside the seal, how many companies file the cash flow statement by the direct method (DFC_MD) and how many by the indirect one (DFC_MI), aggregate count only, with no list of companies. Context, from Gow's note on the direct method: only 254 of 71,390 10-Ks from 2014 to 2025 (0.36%) use it. It serves to decide whether the money map can show "received from customers / paid to suppliers" straight from the source.
+- **The R1 pattern, as an idea only:** in the money-trail evaluation, the company-years that restate had more stock issuance in sources and more negative operating cash in uses; the pattern was seen with the outcome in every fiscal year, including 2018 to 2024. If it is ever tested, it can only be on the reserved data.
+- **For later, no action now:** the `cal` table (the summation rules the company itself declares) of the DERA Financial Statement and Notes data could help with M-score coverage (EUA-03) and the minority-interest case (EUA-06e). It is about 37 GB and includes the reserve from 2025 on: only with its own card and a filter before reading. Gow calls these data "messy, error-ridden".
 
 ### US-EXP-001 · Structural confounding
 
@@ -248,7 +255,7 @@ All with the label "exploratory, not registered". Default universe, unless the c
    6. US-EXP-001 and US-EXP-002, with the false-positive questions, aggregates only, with a minimum of 5 companies per cell;
    7. EUA-02 and EUA-06e last: they concern the registered result, not effectiveness.
 
-   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30 and ran on 2026-12-01, with the result and the short report; the money-trail evaluation card (US-EXP-006, version 2), with the outcome, awaits Roberto's approval.
+   The first four may produce candidates for the confirmatory test until 2027-02-26; the others stay for after that date. EUA-03 ran on 2026-11-30, and the result was accepted. US-EXP-005 ran on 2026-11-30, with the result and the short report in `docs/en/lab/`; US-EXP-008 ran on 2026-11-30, with the result and the short report; the US-EXP-006 card (the money-trail coverage) was approved with adjustments on 2026-11-30 and ran on 2026-12-01, with the result and the short report; the money-trail evaluation card (US-EXP-006, version 2), with the outcome, was approved with two corrections on 2026-12-01 and ran on 2026-12-06, with the result and the short report (by the criterion written beforehand, the chosen ranking, R2a, does not add); the US-EXP-007 card (a logit on the raw items) was written on 2026-12-07 and awaits approval.
 
 4. **Gate 5:** tests, reproduction, data and temporal integrity, formula checks; a failure is documented, not hidden.
 5. **Gate 6:** full report: what was done, tested, passed, failed, remained uncertain and was not done, with risks and limitations.
@@ -274,6 +281,8 @@ All with the label "exploratory, not registered". Default universe, unless the c
 - **Decisions of 2026-12-01, after US-EXP-006 (coverage) and the power calculation:**
   - the US-EXP-006 coverage accepted; the money-trail evaluation card (US-EXP-006, version 2) requested without running, by the method of US-EXP-005 and US-EXP-008, with signals R2a, R2b, R3, R4 (strict), R5 and R6, R1 only as description and the direction of each fixed by mechanism; the US-EXP-007 card comes after the result of that evaluation;
   - the provisional confirmation design (section 10): a single main question, the v1 alert within the leverage deciles, with no Holm; (d) and C1 as secondary questions, with the power of each; the simulation extended to 4 and 5 fiscal years, with the variation of the effect between fiscal years in each design; the rule for interim readings; Roberto's final choice by 2027-02-26.
+- **Decisions of 2026-12-01, after the merge of PR #21:** the group sequential design simulated as an alternative to the fixed one (section 10), with an interim with 3 fiscal years and the final with 5, O'Brien-Fleming and Pocock boundaries from the Lan-DeMets spending, the secondary questions only at the final and the annual readings descriptive only; the choice of design remains Roberto's by 2027-02-26. The money-trail evaluation card approved with two corrections: each signal's alert within fiscal year × sector, as in section 4 of the design, and R3 only with revenue growth below the fiscal year × sector median; Z'', R4 (declared approximation) and R5 approved as they were.
+- **Decisions of 2026-12-07, after US-EXP-006 v2 and the sequential design:** the group sequential design chosen for the confirmation (section 10), with O'Brien-Fleming and Pocock only as a comparison; the calibration of the error with 1,000 internal resamples requested before the pre-registration; R2a as a possible secondary question, conditional on its power, its overlap with C1 and the power with Holm in three families; the US-EXP-007 card requested for approval, without running; synthetic injection, the Brazilian direct-method count, the R1 pattern and the `cal` table in the queue, with no card (section 6); Gow and Ding's sources only as citations, with no code or data from them in the repository, and Gassen's (2019) explore_dacc out of use, because it depends on paid data.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)
@@ -294,11 +303,17 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 - **Candidates:** v1, v2, the naive rule and, at most, two that come out of the laboratory. Noted so far: C1 from US-EXP-005 and, as possible candidates, variants (b) and (d) from US-EXP-008 (Roberto's decisions of 2026-11-30; the final choice is his, by 2027-02-26).
 - **Before any reading of the 2025 data:** the new pre-registration, the code freeze and the timestamp. Until then, the laboratory reserve (section 4) keeps preventing the reading of any 10-K for fiscal year 2025 and of any 8-K filed after 2026-04-30.
 - **Dates approved by Roberto (2026-11-30):** the laboratory candidates chosen by 2027-02-26 (a Friday); the pre-registration, the freeze and the timestamp by 2027-03-31 (a Wednesday); the computation on 2027-05-03, downloading the `submissions.zip` and the Financial Statement Data Sets up to 2026q2 only on that day. Until then, no new quarter is downloaded.
+- **Chosen design (Roberto's decision of 2026-12-07, plan only): the group sequential one.** The main question has an interim analysis with fiscal years 2025 to 2027, after 2029-04-30, and the final with 2025 to 2029, after 2031-04-30. The test is one-sided at 5%, with O'Brien-Fleming boundaries from the Lan-DeMets alpha spending, for efficacy only and with no futility boundary; Pocock stays only as a comparison in the text. The secondary questions are only tested at the final, and the annual readings stay descriptive only. The secondary questions come from Roberto's choice, by 2027-02-26, after the figures for R2a as a candidate (generated block below). The fixed design with 1 to 5 fiscal years, below, stays as the description of 2026-12-01.
+- **Draft for the pre-registration (nothing frozen):**
+  - **the information fraction of the interim** is measured as the observed company-years over the planned ones, counted without the outcome: observed, the company-years evaluated by v1 in fiscal years 2025 to 2027, with the public version at the cutoff; planned, the number set in the pre-registration for the 5 fiscal years (proposal: the mean number of company-years evaluated by v1 per fiscal year from 2020 to 2024, times 5), without looking at any reserved data;
+  - **the boundaries are recomputed by the spending** with the observed fraction: the interim one spends the Lan-DeMets alpha up to that fraction; at the final, the interim fraction is redone with the company-years observed in the 5 fiscal years, and the final boundary spends all the remaining alpha, through the joint distribution of the two statistics with the correlation equal to the square root of the fraction;
+  - **before the pre-registration,** the calibration of the error with 1,000 internal resamples (generated block below) says whether the test is conservative.
 - **Provisional design (Roberto's decision of 2026-12-01, plan only; it replaces the questions of 2026-11-30, which stay in section 8):**
   - **a single main question, with no Holm correction:** "the frozen v1 alert links to restatements within the leverage deciles", by the within-decile RD with the calibrated error (the bootstrap by company that redoes the deciles at each resample). Reference: +1.45 pp, with a lower bound of +0.98 pp, in 2011 to 2024 (US-EXP-005);
   - **two secondary questions, with the power of each written down:** the alert of US-EXP-008's M-score variant (d), by the same measure, and "C1 beats leverage", by C1's coefficient in the logistic regression with the leverage deciles. The pre-registration says that neither of the two, alone, is conclusive;
   - **the rule for interim readings:** one per year, when each fiscal year's window closes (the 2025 one in 05/2027, the 2026 one in 05/2028, and so on up to the last fiscal year of the design); descriptive only, deciding nothing and changing neither the design, the number of fiscal years nor the questions. The pre-registration says so;
   - **the final choice** (the number of fiscal years, from 1 to 5, and the secondary questions) is Roberto's, by 2027-02-26. The pre-registration, the freeze and the timestamp keep their 2027-03-31 deadline;
+  - **the sequential alternative (Roberto's request of 2026-12-01, plan only):** the same main question with an interim analysis with 2025 to 2027 and the final with 2025 to 2029, with O'Brien-Fleming boundaries from the Lan-DeMets alpha spending and, for comparison, Pocock boundaries; only the interim can stop the test, and only for efficacy; the secondary questions are only tested at the final; the annual readings stay descriptive only. The calculation is in the third generated block below;
   - the power of each question, from 1 to 5 fiscal years, with the date the last window closes and what a null result would say and would not say in each design, is in the second generated block below; the first one has the detail for C1. The computation date in the item above holds for the 1-fiscal-year design; with more fiscal years, the final computation comes after the last window closes.
 
 <!-- poder: inicio do bloco gerado -->
@@ -393,3 +408,97 @@ A US confirmatory test on the reserved data: fiscal years 2025, with the public 
 - **Dates:** the pre-registration, the freeze and the timestamp stay by 2027-03-31 in any design, because they come before any reading of the reserved data; the number of fiscal years only sets the computation date (the one in the table) and how long the laboratory reserve lasts (section 4).
 - **Limits:** the effect of each fiscal year from 2011 to 2024 may not hold from 2025 on; with 4 and 5 fiscal years, the blocks in 2011 to 2024 are few (11 and 10) and overlap, and those for C1, in 2018 to 2024, are even fewer (4 and 3); (d) was noted after the US-EXP-008 data were seen, and C1 after the 2018 to 2024 measurement was seen; and everything here is a plan, without reading any reserved data.
 <!-- poder-alerta: fim do bloco gerado -->
+
+<!-- poder-sequencial: inicio do bloco gerado -->
+### Group sequential design for the main question: an interim analysis with 3 fiscal years and the final with 5 (simulation; exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder_sequencial --documentos` from [`PODER-SEQUENCIAL-v1.json`](../laboratorio/resultados/PODER-SEQUENCIAL-v1.json), at Roberto's request (2026-12-01): a plan only; the choice of design is his, by 2027-02-26. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives).
+
+- **The design:** the main question (the v1 alert within the leverage deciles, by the within-decile RD with the calibrated error of the bootstrap by company) with two analyses: the interim with fiscal years 2025 to 2027, after the 2027 window closes (2029-04-30), and the final with 2025 to 2029, after 2031-04-30. A one-sided 5% test, with O'Brien-Fleming boundaries from the Lan-DeMets alpha spending and, for comparison, Pocock boundaries from the same spending; stopping only for efficacy, with no futility boundary. The planned information fraction of the interim is 0.607 (the mean, across the blocks, of the company-years of the first 3 fiscal years over those of the 5); by the variance of the error across replicates, it would be 0.641.
+- **How it was simulated:** each replicate picks at random a block of 5 consecutive fiscal years from 2011 to 2024 (10 blocks) and draws, with replacement, the companies in the block; the interim uses the company-years of the same companies in the block's first 3 fiscal years, and the final, those of all 5, each with its own bootstrap by company (100 resamples). There are 2,000 replicates with an effect and 2,000 without (the outcome redrawn within each fiscal year and leverage decile, the same in both analyses), with seed 20270430.
+
+| Boundaries | alpha spent at the interim | interim z boundary | interim nominal p | final z boundary | final nominal p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 1.19% | 2.262 | 1.19% | 1.681 | 4.64% |
+| Pocock (Lan-DeMets) | 3.57% | 1.803 | 3.57% | 1.914 | 2.78% |
+
+| Boundaries | total power | stop at the interim (with an effect) | reject only at the final | expected fiscal years | total type I error (no effect) | type I error at the interim |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 84% | 47% | 37% | 4.060 | 3.5% | 0.7% |
+| Pocock (Lan-DeMets) | 82% | 62% | 20% | 3.760 | 3.4% | 2.4% |
+| no interim, 5 fiscal years | 85% | — | 85% | 5.000 | 4.0% | — |
+
+- **Reading, with the reference effect (+1.45 pp, that of 2011 to 2024):** with O'Brien-Fleming, the total power is 84%, and the chance of stopping at the interim, 47%; with Pocock, 82% and 62%. Without the interim, the power would be 85% with 5 fiscal years and 66% with 3 (the same replicates, with the 1.645 boundary). With 3, the power is below the 71% of the fixed 3-fiscal-year design (previous block) because here the 3 fiscal years are the first of each 5-year block (from 2011–2013 to 2020–2022), without the 3-year blocks ending in 2023 and in 2024.
+- **The correlation between the two statistics:** across replicates, 0.775 without an effect and 0.680 with an effect; the boundaries assume 0.779 (the square root of the information fraction). The type I error by simulation shows whether the difference matters.
+- **The secondary questions** (C1 and variant (d)) are only tested at the final analysis, with 5 fiscal years; at the interim, they only describe. With 5 fiscal years, the power of (d) is 54% (previous block); that of C1 is in the first block of this section.
+- **The annual readings** (the 2025, 2026 and 2028 ones) stay descriptive only: they decide nothing and do not change the design. Only the 2025 to 2027 interim can stop the test, and only if it crosses the boundary.
+- **Caveat of the few blocks:** from 2011 to 2024 there are only 10 blocks of 5 consecutive fiscal years (from 2011–2015 to 2020–2024), and they overlap; the v1 effect goes from +0.08 pp to +2.05 pp across the blocks in the first 3 fiscal years and from +0.76 pp to +2.07 pp in all 5. The power with 3 and 5 fiscal years rests on few distinct periods, and the effect from 2025 on may differ.
+- **The choice** between the fixed design (1 to 5 fiscal years, previous block) and the sequential one is Roberto's, by 2027-02-26; the pre-registration, the freeze and the timestamp stay by 2027-03-31 in any design.
+<!-- poder-sequencial: fim do bloco gerado -->
+
+<!-- poder-calibracao: inicio do bloco gerado -->
+### Calibration of the error of the sequential design: 500 replicates without an effect with 1,000 internal resamples (simulation; exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder_calibracao --documentos` from [`PODER-CALIBRACAO-v1.json`](../laboratorio/resultados/PODER-CALIBRACAO-v1.json), at Roberto's request (2026-12-07): a plan only, before the pre-registration. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives).
+
+- **How it was simulated:** the sequential design of the previous block (blocks of 5 consecutive fiscal years from 2011 to 2024, the interim with the first 3, O'Brien-Fleming from the Lan-DeMets spending, one-sided 5%), now with 1,000 internal resamples of the bootstrap by company in each analysis of each replicate, in 500 replicates without an effect and 500 with an effect, with seed 20270430. The first 100 resamples of each replicate redo the error of the previous block on the same replicates. In the previous block, with 2,000 replicates without an effect and 100 resamples, the rates without an effect were 4.0% in the fixed 5-fiscal-year design and 3.5% in O'Brien-Fleming.
+
+| No effect | fixed, 5 fiscal years | O'Brien-Fleming, total | O'Brien-Fleming, at the interim | mean of z at the final | standard deviation of z at the final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| error with the first 100 resamples | 5.4% | 5.6% | 1.4% | 0.007 | 1.078 |
+| error with the 1,000 resamples | 5.8% | 5.0% | 1.6% | 0.005 | 1.062 |
+
+- **Monte Carlo error:** with 500 replicates, a 5% rate has an error of 1.0 pp, and the 95% interval reaches about 1.9 pp on each side; the rates in the table alone do not separate 4% from 5%. That is why the diagnosis rule, written before running, uses the ratios below, which are more precise.
+- **The ratios, at the final:** the standard deviation of the estimates within each block over the mean error with 1,000 resamples is 1.067 without an effect (95% interval: 1.000 to 1.134) and 1.047 with an effect (0.982 to 1.113); at the interim, without an effect, 1.055. Near 1, the error is calibrated; below 1, the error is larger than the real variation, and the test becomes conservative. On the same replicates without an effect, the error with the first 100 resamples is, on average, 0.990 times the error with 1,000.
+- **Diagnosis: the test is anti-conservative.** With more resamples, the ratio without an effect has its whole interval above 1: the bootstrap error is below the standard deviation of the estimates. Before the pre-registration, the test needs another calibration.
+- **Power, with no calibration:** on the 500 replicates with an effect, with 1,000 resamples, 83.6% in the fixed 5-fiscal-year design and 83.2% in O'Brien-Fleming, against 84.6% and 84.2% in the previous block, with 100 resamples.
+- **Caveats:** the null by redrawing within fiscal year × decile is that of the previous block; the interval of the ratios uses the normal approximation of the standard deviation; from 2011 to 2024 there are only 10 blocks of 5 fiscal years, which overlap. Nothing here is a pre-registration; the choice of design and of the secondary questions is Roberto's, by 2027-02-26.
+<!-- poder-calibracao: fim do bloco gerado -->
+
+<!-- poder-r2a: inicio do bloco gerado -->
+### R2a as a candidate secondary question: power with 1 to 5 fiscal years, overlap with C1 and the families with Holm (simulation; exploratory, not registered)
+
+> Generated by `python -m chiocca.laboratorio.eua.poder_r2a --documentos` from [`PODER-R2A-v1.json`](../laboratorio/resultados/PODER-R2A-v1.json), at Roberto's request (2026-12-07): a plan only; Roberto chooses the secondary questions by 2027-02-26. No new data: only fiscal years 2011 to 2024 (34,984 company-years evaluated by v1, 5,959 companies, 676 positives), R2a from US-EXP-006 v2 (30,137 company-years with R2a, 3,242 in the alert) and the M-score of variant (d) from US-EXP-008.
+
+- **The candidate question:** the R2a alert (the top decile within fiscal year × sector, as in US-EXP-006 v2) is linked to restatements within the leverage deciles, by the within-decile RD with the error of the bootstrap by company that redoes the deciles (100 resamples), like (d). The alert is the population's, fixed per company-year: the fiscal year × sector cells are not redone in each replicate. C1 enters by measure (iii) of the first block of this section (the coefficient in the logistic regression with the leverage deciles, with the linearization error), redone in each replicate.
+- **How it was simulated:** the rules of the (d) block, in two frames: blocks of consecutive fiscal years from 2011 to 2024 (that of the (d) block and of the sequential design) and from 2018 to 2024 (that of the first block, C1's, without fiscal years 2011 to 2016, in which the three candidates were chosen). There are 2,000 replicates with an effect and 1,000 without per design and frame, with seed 20270430; the three questions use the same companies drawn in each replicate.
+- **The true effects of the replicates** (the measures in each frame's population): the RD of the R2a alert is +1.65 pp in 2011 to 2024 (that of part A of US-EXP-006 v2) and +1.93 pp in 2018 to 2024; that of (d), +2.09 pp (that of US-EXP-008) and +2.52 pp; the C1 coefficient, +0.54 and +0.80 (that of the first block). The other three figures were computed now, only for this plan.
+- **The overlap, without the outcome:** from 2011 to 2024, 33% of R2a's top 5%, within each fiscal year, is also in C1's top 5%; from one fiscal year to another, from 29% to 37%.
+
+| Design | the last window closes on | C1, 2011 to 2024 | R2a, 2011 to 2024 | (d), 2011 to 2024 | C1, 2018 to 2024 | R2a, 2018 to 2024 | (d), 2018 to 2024 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 2027-04-30 | 21% | 22% | 22% | 26% | 27% | 30% |
+| 2025 and 2026 | 2028-04-30 | 35% | 50% | 41% | 46% | 59% | 60% |
+| 2025 to 2027 | 2029-04-30 | 42% | 63% | 49% | 59% | 75% | 71% |
+| 2025 to 2028 | 2030-04-30 | 46% | 72% | 53% | 69% | 84% | 80% |
+| 2025 to 2029 | 2031-04-30 | 47% | 80% | 54% | 79% | 92% | 94% |
+
+- **Without an effect** (the outcome redrawn within each fiscal year and leverage decile), the rejection rate of a 5% test goes from 3.9% to 6.5% for C1, from 1.1% to 3.1% for R2a and from 0.8% to 3.4% for (d), depending on the design and the frame.
+
+| Family (Holm at 5%), with 5 fiscal years | frame | C1 with Holm | R2a with Holm | (d) with Holm | any rejects | any rejects, no effect |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| {C1, R2a} | 2011 to 2024 | 44% | 72% | — | 75% | 3.0% |
+| {C1, R2a} | 2018 to 2024 | 77% | 89% | — | 92% | 3.2% |
+| {C1, (d)} | 2011 to 2024 | 41% | — | 48% | 58% | 3.7% |
+| {C1, (d)} | 2018 to 2024 | 77% | — | 90% | 93% | 3.4% |
+| {C1, R2a, (d)} | 2011 to 2024 | 39% | 66% | 46% | 74% | 2.9% |
+| {C1, R2a, (d)} | 2018 to 2024 | 75% | 87% | 89% | 95% | 2.6% |
+
+- **The correlation between the questions:** with 5 fiscal years, in the 2011 to 2024 frame, the correlation between the z statistics of the replicates with an effect is 0.43 between C1 and R2a, 0.36 between C1 and (d) and 0.37 between R2a and (d).
+- **At the final of the sequential design:** the secondary questions are only tested at the final, with the 5 fiscal years, and the data keep arriving even if the main question stops at the interim; their power at the final is therefore that of the 5-fiscal-year row and of the families table. This reading (the secondary questions tested at the final even after a stop at the interim) goes into the pre-registration draft for Roberto to confirm.
+- **Caveats:** the 2011 to 2024 frame includes the fiscal years in which C1, R2a and (d) were chosen, which favors all three; the 2018 to 2024 one has only 3 blocks of 5 fiscal years, which overlap. The R2a alert fixed per company-year ignores the variation of the sector cells across samples. The effect from 2025 on may differ.
+- **The choice** of the secondary questions is Roberto's, by 2027-02-26; nothing here is a pre-registration.
+<!-- poder-r2a: fim do bloco gerado -->
+
+## 11. Laboratory references
+
+Citations only: no code or data from these sources enters the repository. The project's general references, with Walker (2021), are in [`docs/en/references.md`](references.md).
+
+- Gow, I. D. and Ding, T. (2024). *Empirical Research in Accounting: Tools and Methods*. CRC Press. Online version at iangow.github.io/far_book; the Python Polars edition, the reference one for the laboratory, at iangow.github.io/era_pl_book. Chapters used: 15 (accruals), 16 (earnings management) and 26 (prediction).
+- Gow, I. D. "Should Bao et al. (2020) be retracted?" Online note, iangow.github.io/notes/published/bklyz.html.
+- Gow, I. D. "How common are direct-method cash flow statements?" Online note, iangow.github.io/notes/cash-flows/index.html.
+- Dechow, P. M., Sloan, R. G. and Sweeney, A. P. (1995). Detecting earnings management. *The Accounting Review* 70(2):193-225.
+- Dechow, P. M. and Dichev, I. D. (2002). The quality of accruals and earnings: the role of accrual estimation errors. *The Accounting Review* 77(supplement):35-59.
+- Hribar, P. and Collins, D. W. (2002). Errors in estimating accruals: implications for empirical research. *Journal of Accounting Research* 40(1):105-134.
+- Bao, Y., Ke, B., Li, B., Yu, Y. J. and Zhang, J. (2020). Detecting accounting fraud in publicly traded U.S. firms using a machine learning approach. *Journal of Accounting Research* 58(1):199-235; erratum in *Journal of Accounting Research* 60(4):1635-1646, 2022.
+

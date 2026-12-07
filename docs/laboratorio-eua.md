@@ -117,7 +117,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 ### US-EXP-006 · Rastro do dinheiro
 
 - **Objetivo:** medir caixa e lucro cuja origem os próprios dados públicos não explicam, pelos seis componentes de [`docs/rastro-do-dinheiro.md`](rastro-do-dinheiro.md), descontados os explicadores legítimos visíveis.
-- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A ficha foi aprovada com ajustes em 30/11/2026 (seção 8); a reserva passa a cobrir os 10-Q, para o R5, no commit da implementação, com o filtro por exercício e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido. A cobertura foi aceita em 01/12/2026; a ficha da avaliação (US-EXP-006, versão 2) espera a aprovação de Roberto.
+- **Ordem:** primeiro a cobertura, sem o desfecho (ficha US-EXP-006-v1); a avaliação com o desfecho só depois do US-EXP-005, pelo mesmo método (escolhas em 2011 a 2016, 2017 de intervalo e uma medida em 2018 a 2024). A ficha foi aprovada com ajustes em 30/11/2026 (seção 8); a reserva passa a cobrir os 10-Q, para o R5, no commit da implementação, com o filtro por exercício e um teste de que nenhum 10-Q de exercício de 2025 em diante é lido. A cobertura foi aceita em 01/12/2026; a ficha da avaliação (US-EXP-006, versão 2) foi aprovada em 01/12/2026 com duas correções: o alerta dentro de exercício × setor e o R3 só com a receita parada.
 
 ### US-EXP-008 · M-score com cobertura ampliada
 
@@ -133,11 +133,18 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 
 - **Objetivo:** a régua de cima, o quanto um algoritmo sem teoria tira dos mesmos números; a regra boba é a régua de baixo.
 - **Entrada:** as mesmas empresa-anos, com cerca de 28 números brutos das demonstrações na versão pública no corte (caixa, recebíveis, estoques, ativo, passivo circulante, dívida, receita, custo, lucro e outros), sem índices montados à mão, como em Bao e outros (2020).
-- **Modelo:** um conjunto de árvores para eventos raros, como o RUSBoost de Bao, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024.
+- **Modelo (decisão de Roberto de 07/12/2026):** primeiro um logit nos itens brutos, sem dependência nova, treinado em 2011 a 2016, com 2017 de intervalo e uma única medida em 2018 a 2024, com dobras por companhia, hiperparâmetros só em 2011 a 2016 e sem a recodificação das fraudes em série; um conjunto de árvores para eventos raros, como o RUSBoost de Bao, só numa decisão separada de Roberto, que traria a dependência. A ficha (US-EXP-007-v1) foi escrita em 07/12/2026 e aguarda a aprovação; nada roda antes dela.
 - **A lição de Walker (Econ Journal Watch, 2021):** cada episódio conta uma vez, e uma companhia que já tinha republicado não infla o resultado; o histórico de 4.02 é linha de base.
-- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o histórico de 4.02, o v1, o v2, as variantes do US-EXP-008 e os componentes do rastro; métricas: precisão no topo, lift e NDCG@k.
+- **Comparação:** na mesma tabela e nos mesmos orçamentos, com a alavancagem, o R2a, a C1, a variante (d) do US-EXP-008 e o v1, e o histórico de 4.02 como descrição; a métrica principal é a das outras fichas (a precisão nos 5% do topo contra a alavancagem e a DR dentro dos decis de alavancagem), e o NDCG@k em 1%, 2% e 3% fica só como descrição.
 - **Limites:** nunca entra no produto (é caixa-preta), não mexe nos motores e não é comparável com os números do artigo de Bao (outro desfecho, outro período, outra fonte).
-- **Dependência:** a ficha propõe a biblioteca (por exemplo, scikit-learn), a versão e o motivo, restrita ao laboratório; nenhuma dependência entra antes da aprovação da ficha por Roberto.
+- **Dependência:** nenhuma no logit (numpy, que já está no lock); o RUSBoost só se Roberto aprovar a dependência numa decisão separada, com a biblioteca, a versão e o motivo, restrita ao laboratório.
+
+### Na fila, sem ficha nem código (decisão de Roberto de 07/12/2026)
+
+- **Injeção sintética, depois do US-EXP-007:** como em Dechow, Sloan e Sweeney (1995), replicado no capítulo 16 de Gow e Ding (2024), injetar manipulação conhecida (despesa pelo passivo circulante, receita pelos recebíveis, margem) de 1%, 2%, 5% e 10% do ativo defasado em empresa-anos de 2011 a 2024 e medir a fração que cai no alerta do v1, da C1, do R2a, do R2b e do R4. O livro conclui que o poder fica em geral bem abaixo de 50% para manipulação menor que 10% do ativo. Limite a escrever na ficha: a mecânica é escolhida por nós, então isso mede sensibilidade, não eficácia.
+- **Descritivo brasileiro, baixa prioridade, depois da ficha do US-EXP-007:** por exercício, até 2023 e dentro do lacre, quantas companhias entregam a DFC pelo método direto (DFC_MD) e quantas pelo indireto (DFC_MI), só a contagem agregada, sem lista de companhias. Contexto, pela nota de Gow sobre o método direto: só 254 de 71.390 10-K de 2014 a 2025 (0,36%) o usam. Serve para decidir se o mapa do dinheiro pode mostrar "recebido de clientes / pago a fornecedores" direto da fonte.
+- **O padrão do R1, só como ideia:** na avaliação do rastro, as empresa-anos que republicam tinham mais emissão de ações nas fontes e mais caixa operacional negativo nos usos; o padrão foi visto com o desfecho em todos os exercícios, inclusive 2018 a 2024. Se um dia for testado, só pode ser nos dados reservados.
+- **Para depois, sem ação agora:** a tabela `cal` (as regras de soma que a própria empresa declara) dos dados DERA Financial Statement and Notes poderia ajudar na cobertura do M-score (EUA-03) e no caso dos minoritários (EUA-06e). São cerca de 37 GB e incluem a reserva de 2025 em diante: só com ficha própria e filtro antes da leitura. Gow chama esses dados de "messy, error-ridden".
 
 ### US-EXP-001 · Confusão estrutural
 
@@ -248,7 +255,7 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
    6. US-EXP-001 e US-EXP-002, com as perguntas de falsos positivos, só agregados, com o mínimo de 5 companhias por célula;
    7. EUA-02 e EUA-06e por último: tratam do resultado registrado, não da eficácia.
 
-   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a ficha da avaliação do rastro (US-EXP-006, versão 2), com o desfecho, espera a aprovação de Roberto.
+   Os quatro primeiros podem gerar candidatos ao teste confirmatório até 26/02/2027; os outros ficam para depois dessa data. O EUA-03 rodou em 30/11/2026, e o resultado foi aceito. O US-EXP-005 rodou em 30/11/2026, com o resultado e o relatório curto em `docs/laboratorio/`; o US-EXP-008 rodou em 30/11/2026, com o resultado e o relatório curto; a ficha do US-EXP-006 (a cobertura do rastro do dinheiro) foi aprovada com ajustes em 30/11/2026 e rodou em 01/12/2026, com o resultado e o relatório curto; a ficha da avaliação do rastro (US-EXP-006, versão 2), com o desfecho, foi aprovada com duas correções em 01/12/2026 e rodou em 06/12/2026, com o resultado e o relatório curto (pelo critério escrito antes, a ordenação escolhida, o R2a, não acrescenta); a ficha do US-EXP-007 (um logit nos itens brutos) foi escrita em 07/12/2026 e aguarda a aprovação.
 
 4. **Portão 5:** testes, reprodução, integridade dos dados e temporal, conferência das fórmulas; falha é documentada, não escondida.
 5. **Portão 6:** relatório completo: o que foi feito, testado, passou, falhou, ficou incerto e não foi feito, com riscos e limitações.
@@ -274,6 +281,8 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões de 01/12/2026, depois do US-EXP-006 (cobertura) e do cálculo de poder:**
   - a cobertura do US-EXP-006 aceita; a ficha da avaliação do rastro (US-EXP-006, versão 2) pedida sem rodar, pelo método do US-EXP-005 e do US-EXP-008, com os sinais R2a, R2b, R3, R4 (estrita), R5 e R6, o R1 só como descrição e a direção de cada um fixada pelo mecanismo; a ficha do US-EXP-007 vem depois do resultado dessa avaliação;
   - o desenho provisório da confirmação (seção 10): uma pergunta principal só, o alerta do v1 dentro dos decis de alavancagem, sem Holm; a (d) e a C1 como secundárias, com o poder de cada uma; a simulação estendida a 4 e 5 exercícios, com a variação do efeito entre exercícios em cada desenho; a regra das leituras intermediárias; a escolha final de Roberto até 26/02/2027.
+- **Decisões de 01/12/2026, depois do merge do PR #21:** o desenho sequencial em grupo simulado como alternativa ao fixo (seção 10), com uma intermediária com 3 exercícios e a final com 5, as fronteiras de O'Brien-Fleming e de Pocock pelo gasto de Lan-DeMets, as secundárias só na final e as leituras anuais só descritivas; a escolha do desenho continua de Roberto até 26/02/2027. A ficha da avaliação do rastro aprovada com duas correções: o alerta de cada sinal dentro de exercício × setor, como na seção 4 do desenho, e o R3 só com o crescimento da receita abaixo da mediana do exercício × setor; o Z'', o R4 (aproximação declarada) e o R5 aprovados como estavam.
+- **Decisões de 07/12/2026, depois do US-EXP-006 v2 e do desenho sequencial:** o desenho sequencial escolhido para a confirmação (seção 10), com O'Brien-Fleming e Pocock só como comparação; a calibração do erro com 1.000 reamostragens internas pedida antes do pré-registro; o R2a como possível secundária, condicionado ao poder, à sobreposição com a C1 e ao poder com Holm em três famílias; a ficha do US-EXP-007 pedida para aprovação, sem rodar; a injeção sintética, a contagem da DFC direta no Brasil, o padrão do R1 e a tabela `cal` na fila, sem ficha (seção 6); as fontes de Gow e Ding só como citação, sem código nem dado delas no repositório, e o explore_dacc de Gassen (2019) fora de uso, porque depende de dados pagos.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)
@@ -294,11 +303,17 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **Candidatos:** o v1, o v2, a regra boba e, no máximo, dois que saírem do laboratório. Anotadas até agora: a C1 do US-EXP-005 e, como possíveis candidatas, as variantes (b) e (d) do US-EXP-008 (decisões de Roberto de 30/11/2026; a escolha final é dele, até 26/02/2027).
 - **Antes de qualquer leitura dos dados de 2025:** o pré-registro novo, o congelamento do código e o carimbo. Até lá, a reserva do laboratório (seção 4) continua impedindo a leitura de qualquer 10-K de exercício de 2025 e de qualquer 8-K posterior a 30/04/2026.
 - **Datas aprovadas por Roberto (30/11/2026):** os candidatos do laboratório escolhidos até 26/02/2027 (sexta-feira); o pré-registro, o congelamento e o carimbo até 31/03/2027 (quarta-feira); o cálculo em 03/05/2027, baixando o `submissions.zip` e os Financial Statement Data Sets até 2026q2 só nesse dia. Até lá, nenhum trimestre novo é baixado.
+- **Desenho escolhido (decisão de Roberto de 07/12/2026, só plano): o sequencial em grupo.** A pergunta principal tem uma análise intermediária com os exercícios de 2025 a 2027, depois de 30/04/2029, e a final com os de 2025 a 2029, depois de 30/04/2031. O teste é unilateral de 5%, com as fronteiras de O'Brien-Fleming pelo gasto de alfa de Lan-DeMets, só para eficácia e sem fronteira de futilidade; Pocock fica só como comparação no texto. As secundárias só são testadas na final, e as leituras anuais continuam só descritivas. As secundárias saem da escolha de Roberto, até 26/02/2027, depois dos números do R2a como candidata (bloco gerado abaixo). O desenho fixo de 1 a 5 exercícios, abaixo, fica como descrição de 01/12/2026.
+- **Rascunho para o pré-registro (nada congelado):**
+  - **a fração de informação da intermediária** é medida como as empresa-anos observadas sobre as planejadas, contadas sem o desfecho: observadas, as empresa-anos avaliadas pelo v1 nos exercícios de 2025 a 2027, com a versão pública no corte; planejadas, o número fixado no pré-registro para os 5 exercícios (proposta: a média de empresa-anos avaliadas pelo v1 por exercício de 2020 a 2024, vezes 5), sem olhar nenhum dado reservado;
+  - **as fronteiras são recalculadas pelo gasto** com a fração observada: a da intermediária gasta o alfa de Lan-DeMets até essa fração; na final, a fração da intermediária é refeita com as empresa-anos observadas nos 5 exercícios, e a fronteira final gasta todo o alfa que sobrou, pela distribuição conjunta das duas estatísticas com a correlação igual à raiz da fração;
+  - **antes do pré-registro,** a calibração do erro com 1.000 reamostragens internas (bloco gerado abaixo) diz se o teste é conservador.
 - **Desenho provisório (decisão de Roberto de 01/12/2026, só plano; substitui as perguntas de 30/11/2026, que ficam na seção 8):**
   - **uma pergunta principal só, sem correção de Holm:** "o alerta do v1 (congelado) se liga às republicações dentro dos decis de alavancagem", pela DR dentro dos decis com o erro calibrado (o bootstrap por companhia que refaz os decis a cada reamostragem). Referência: +1,45 p.p., com limite inferior de +0,98 p.p., em 2011 a 2024 (US-EXP-005);
   - **duas secundárias, com o poder de cada uma escrito:** o alerta da variante (d) do M-score do US-EXP-008, pela mesma medida, e "a C1 supera a alavancagem", pelo coeficiente da C1 na logística com os decis de alavancagem. O pré-registro diz que nenhuma das duas, sozinha, é conclusiva;
   - **a regra das leituras intermediárias:** uma por ano, quando a janela de cada exercício fechar (a de 2025 em 05/2027, a de 2026 em 05/2028, e assim por diante até o último exercício do desenho); só descritiva, sem decidir nada e sem mudar o desenho, o número de exercícios nem as perguntas. O pré-registro diz isso;
   - **a escolha final** (o número de exercícios, de 1 a 5, e as secundárias) é de Roberto, até 26/02/2027. O pré-registro, o congelamento e o carimbo continuam com prazo em 31/03/2027;
+  - **a alternativa sequencial (pedido de Roberto de 01/12/2026, só plano):** a mesma pergunta principal com uma análise intermediária com 2025 a 2027 e a final com 2025 a 2029, com as fronteiras de O'Brien-Fleming pelo gasto de alfa de Lan-DeMets e, para comparar, as de Pocock; só a intermediária pode parar o teste, e só por eficácia; as secundárias só são testadas na final; as leituras anuais continuam só descritivas. O cálculo está no terceiro bloco gerado abaixo;
   - o poder de cada pergunta, de 1 a 5 exercícios, com a data em que a última janela fecha e o que um resultado nulo diria e não diria em cada desenho, está no segundo bloco gerado abaixo; o primeiro traz o detalhe da C1. A data do cálculo do item acima vale para o desenho de 1 exercício; com mais exercícios, o cálculo final fica para depois de a última janela fechar.
 
 <!-- poder: inicio do bloco gerado -->
@@ -393,3 +408,97 @@ Um teste confirmatório americano nos dados reservados: os exercícios de 2025, 
 - **Datas:** o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho, porque vêm antes de qualquer leitura dos dados reservados; o número de exercícios define só a data do cálculo (a da tabela) e o tempo que a reserva do laboratório dura (seção 4).
 - **Limites:** o efeito de cada exercício de 2011 a 2024 pode não valer de 2025 em diante; com 4 e 5 exercícios, os blocos de 2011 a 2024 são poucos (11 e 10) e se sobrepõem, e os da C1, em 2018 a 2024, são ainda menos (4 e 3); a (d) foi anotada depois de vistos os dados do US-EXP-008, e a C1 depois de vista a medida de 2018 a 2024; e tudo aqui é plano, sem ler nenhum dado reservado.
 <!-- poder-alerta: fim do bloco gerado -->
+
+<!-- poder-sequencial: inicio do bloco gerado -->
+### Desenho sequencial em grupo da pergunta principal: uma análise intermediária com 3 exercícios e a final com 5 (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_sequencial --documentos` a partir de [`PODER-SEQUENCIAL-v1.json`](laboratorio/resultados/PODER-SEQUENCIAL-v1.json), a pedido de Roberto (01/12/2026): só plano; a escolha do desenho é dele, até 26/02/2027. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas).
+
+- **O desenho:** a pergunta principal (o alerta do v1 dentro dos decis de alavancagem, pela DR dentro dos decis com o erro calibrado do bootstrap por companhia) com duas análises: a intermediária com os exercícios de 2025 a 2027, depois de a janela de 2027 fechar (30/04/2029), e a final com os de 2025 a 2029, depois de 30/04/2031. Teste unilateral de 5%, com as fronteiras de O'Brien-Fleming pelo gasto de alfa de Lan-DeMets e, para comparar, as de Pocock pelo mesmo gasto; só se para por eficácia, sem fronteira de futilidade. A fração de informação planejada da intermediária é 0,607 (a média, entre os blocos, das empresa-anos dos 3 primeiros exercícios sobre as dos 5); pela variância do erro nas réplicas, ela seria 0,641.
+- **Como foi simulado:** cada réplica escolhe ao acaso um bloco de 5 exercícios seguidos de 2011 a 2024 (10 blocos) e sorteia, com reposição, as companhias do bloco; a intermediária usa as empresa-anos das mesmas companhias nos 3 primeiros exercícios do bloco, e a final, as dos 5, cada uma com o seu bootstrap por companhia (100 reamostragens). São 2.000 réplicas com efeito e 2.000 sem efeito (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem, o mesmo nas duas análises), com a semente 20270430.
+
+| Fronteiras | alfa gasto na intermediária | fronteira z da intermediária | p nominal da intermediária | fronteira z da final | p nominal da final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 1,19% | 2,262 | 1,19% | 1,681 | 4,64% |
+| Pocock (Lan-DeMets) | 3,57% | 1,803 | 3,57% | 1,914 | 2,78% |
+
+| Fronteiras | poder total | parar na intermediária (com efeito) | rejeitar só na final | exercícios esperados | erro tipo I total (sem efeito) | erro tipo I na intermediária |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| O'Brien-Fleming (Lan-DeMets) | 84% | 47% | 37% | 4,060 | 3,5% | 0,7% |
+| Pocock (Lan-DeMets) | 82% | 62% | 20% | 3,760 | 3,4% | 2,4% |
+| sem intermediária, 5 exercícios | 85% | — | 85% | 5,000 | 4,0% | — |
+
+- **Leitura, com o efeito de referência (+1,45 p.p., o de 2011 a 2024):** com O'Brien-Fleming, o poder total é 84%, e a chance de parar na intermediária, 47%; com Pocock, 82% e 62%. Sem a intermediária, o poder seria 85% com 5 exercícios e 66% com 3 (as mesmas réplicas, com a fronteira de 1,645). Com 3, o poder fica abaixo dos 71% do desenho fixo de 3 exercícios (bloco anterior) porque aqui os 3 exercícios são os primeiros de cada bloco de 5 (de 2011–2013 a 2020–2022), sem os blocos de 3 que terminam em 2023 e em 2024.
+- **A correlação entre as duas estatísticas:** nas réplicas, 0,775 sem efeito e 0,680 com efeito; as fronteiras supõem 0,779 (a raiz da fração de informação). O erro tipo I por simulação mostra se a diferença pesa.
+- **As secundárias** (a C1 e a variante (d)) só são testadas na análise final, com 5 exercícios; na intermediária, só descrevem. Com 5 exercícios, o poder da (d) é 54% (bloco anterior); o da C1 está no primeiro bloco desta seção.
+- **As leituras anuais** (a de 2025, a de 2026 e a de 2028) continuam só descritivas: não decidem nada e não mudam o desenho. Só a intermediária de 2025 a 2027 pode parar o teste, e só se cruzar a fronteira.
+- **Ressalva dos poucos blocos:** de 2011 a 2024 cabem só 10 blocos de 5 exercícios seguidos (de 2011–2015 a 2020–2024), e eles se sobrepõem; o efeito do v1 vai de +0,08 p.p. a +2,05 p.p. entre os blocos nos 3 primeiros exercícios e de +0,76 p.p. a +2,07 p.p. nos 5. O poder com 3 e 5 exercícios depende de poucos períodos distintos, e o efeito de 2025 em diante pode ser outro.
+- **A escolha** entre o desenho fixo (1 a 5 exercícios, bloco anterior) e o sequencial é de Roberto, até 26/02/2027; o pré-registro, o congelamento e o carimbo continuam até 31/03/2027 em qualquer desenho.
+<!-- poder-sequencial: fim do bloco gerado -->
+
+<!-- poder-calibracao: inicio do bloco gerado -->
+### Calibração do erro do desenho sequencial: 500 réplicas sem efeito com 1.000 reamostragens internas (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_calibracao --documentos` a partir de [`PODER-CALIBRACAO-v1.json`](laboratorio/resultados/PODER-CALIBRACAO-v1.json), a pedido de Roberto (07/12/2026): só plano, antes do pré-registro. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas).
+
+- **Como foi simulado:** o desenho sequencial do bloco anterior (blocos de 5 exercícios seguidos de 2011 a 2024, a intermediária com os 3 primeiros, O'Brien-Fleming pelo gasto de Lan-DeMets, unilateral de 5%), agora com 1.000 reamostragens internas do bootstrap por companhia em cada análise de cada réplica, em 500 réplicas sem efeito e 500 com efeito, com a semente 20270430. As primeiras 100 reamostragens de cada réplica refazem o erro do bloco anterior nas mesmas réplicas. No bloco anterior, com 2.000 réplicas sem efeito e 100 reamostragens, as taxas sem efeito foram 4,0% no fixo de 5 exercícios e 3,5% no O'Brien-Fleming.
+
+| Sem efeito | fixo de 5 exercícios | O'Brien-Fleming, total | O'Brien-Fleming, na intermediária | média de z na final | desvio de z na final |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| erro com as primeiras 100 reamostragens | 5,4% | 5,6% | 1,4% | 0,007 | 1,078 |
+| erro com as 1.000 reamostragens | 5,8% | 5,0% | 1,6% | 0,005 | 1,062 |
+
+- **Erro de Monte Carlo:** com 500 réplicas, uma taxa de 5% tem erro de 1,0 p.p., e o intervalo de 95% vai a cerca de 1,9 p.p. para cada lado; as taxas da tabela, sozinhas, não separam 4% de 5%. Por isso a regra do diagnóstico, escrita antes de rodar, usa as razões abaixo, que são mais precisas.
+- **As razões, na final:** o desvio das estimativas dentro de cada bloco sobre a média do erro com 1.000 reamostragens é 1,067 sem efeito (intervalo de 95%: 1,000 a 1,134) e 1,047 com efeito (0,982 a 1,113); na intermediária, sem efeito, 1,055. Perto de 1, o erro está calibrado; abaixo de 1, o erro é maior que a variação real, e o teste fica conservador. Nas mesmas réplicas sem efeito, o erro com as primeiras 100 reamostragens é, em média, 0,990 vezes o erro com 1.000.
+- **Diagnóstico: o teste é anticonservador.** Com mais reamostragens, a razão sem efeito tem o intervalo inteiro acima de 1: o erro do bootstrap fica abaixo do desvio das estimativas. Antes do pré-registro, o teste precisa de outra calibração.
+- **O poder, sem calibração:** nas 500 réplicas com efeito, com 1.000 reamostragens, 83,6% no fixo de 5 exercícios e 83,2% no O'Brien-Fleming, contra 84,6% e 84,2% no bloco anterior, com 100 reamostragens.
+- **Ressalvas:** o nulo por sorteio dentro de exercício × decil é o do bloco anterior; o intervalo das razões usa a aproximação normal do desvio; de 2011 a 2024 cabem só 10 blocos de 5 exercícios, que se sobrepõem. Nada aqui é pré-registro; a escolha do desenho e das secundárias é de Roberto, até 26/02/2027.
+<!-- poder-calibracao: fim do bloco gerado -->
+
+<!-- poder-r2a: inicio do bloco gerado -->
+### O R2a como secundária candidata: poder de 1 a 5 exercícios, sobreposição com a C1 e as famílias com Holm (cálculo por simulação; exploratório, não registrado)
+
+> Gerado por `python -m chiocca.laboratorio.eua.poder_r2a --documentos` a partir de [`PODER-R2A-v1.json`](laboratorio/resultados/PODER-R2A-v1.json), a pedido de Roberto (07/12/2026): só plano; Roberto escolhe as secundárias até 26/02/2027. Nenhum dado novo: só os exercícios de 2011 a 2024 (34.984 empresa-anos avaliadas pelo v1, 5.959 companhias, 676 positivas), o R2a do US-EXP-006 v2 (30.137 empresa-anos com o R2a, 3.242 no alerta) e o M-score da variante (d) do US-EXP-008.
+
+- **A pergunta candidata:** o alerta do R2a (o decil superior dentro de exercício × setor, como no US-EXP-006 v2) se liga às republicações dentro dos decis de alavancagem, pela DR dentro dos decis com o erro do bootstrap por companhia que refaz os decis (100 reamostragens), como a (d). O alerta é o da população, fixo por empresa-ano: as células de exercício × setor não são refeitas em cada réplica. A C1 entra pela medida (iii) do primeiro bloco desta seção (o coeficiente na logística com os decis de alavancagem, com o erro por linearização), refeita em cada réplica.
+- **Como foi simulado:** as regras do bloco da (d), em duas molduras: blocos de exercícios seguidos de 2011 a 2024 (a do bloco da (d) e do desenho sequencial) e de 2018 a 2024 (a do primeiro bloco, o da C1, sem os exercícios de 2011 a 2016, em que as três candidatas foram escolhidas). São 2.000 réplicas com efeito e 1.000 sem efeito por desenho e moldura, com a semente 20270430; as três perguntas usam as mesmas companhias sorteadas em cada réplica.
+- **Os efeitos verdadeiros das réplicas** (as medidas na população de cada moldura): a DR do alerta do R2a é +1,65 p.p. em 2011 a 2024 (a da parte A do US-EXP-006 v2) e +1,93 p.p. em 2018 a 2024; a da (d), +2,09 p.p. (a do US-EXP-008) e +2,52 p.p.; o coeficiente da C1, +0,54 e +0,80 (o do primeiro bloco). Os outros três números foram calculados agora, só para este plano.
+- **A sobreposição, sem o desfecho:** de 2011 a 2024, 33% do topo de 5% do R2a, dentro de cada exercício, também está no topo de 5% da C1; de um exercício para outro, de 29% a 37%.
+
+| Desenho | a última janela fecha em | C1, 2011 a 2024 | R2a, 2011 a 2024 | (d), 2011 a 2024 | C1, 2018 a 2024 | R2a, 2018 a 2024 | (d), 2018 a 2024 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2025 | 30/04/2027 | 21% | 22% | 22% | 26% | 27% | 30% |
+| 2025 e 2026 | 30/04/2028 | 35% | 50% | 41% | 46% | 59% | 60% |
+| 2025 a 2027 | 30/04/2029 | 42% | 63% | 49% | 59% | 75% | 71% |
+| 2025 a 2028 | 30/04/2030 | 46% | 72% | 53% | 69% | 84% | 80% |
+| 2025 a 2029 | 30/04/2031 | 47% | 80% | 54% | 79% | 92% | 94% |
+
+- **Sem efeito** (o desfecho sorteado de novo dentro de cada exercício e decil de alavancagem), a taxa de rejeição de um teste de 5% vai de 3,9% a 6,5% na C1, de 1,1% a 3,1% no R2a e de 0,8% a 3,4% na (d), conforme o desenho e a moldura.
+
+| Família (Holm a 5%), com 5 exercícios | moldura | C1 com Holm | R2a com Holm | (d) com Holm | alguma rejeita | alguma rejeita, sem efeito |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| {C1, R2a} | 2011 a 2024 | 44% | 72% | — | 75% | 3,0% |
+| {C1, R2a} | 2018 a 2024 | 77% | 89% | — | 92% | 3,2% |
+| {C1, (d)} | 2011 a 2024 | 41% | — | 48% | 58% | 3,7% |
+| {C1, (d)} | 2018 a 2024 | 77% | — | 90% | 93% | 3,4% |
+| {C1, R2a, (d)} | 2011 a 2024 | 39% | 66% | 46% | 74% | 2,9% |
+| {C1, R2a, (d)} | 2018 a 2024 | 75% | 87% | 89% | 95% | 2,6% |
+
+- **A correlação entre as perguntas:** com 5 exercícios, na moldura de 2011 a 2024, a correlação entre as estatísticas z das réplicas com efeito é 0,43 entre a C1 e o R2a, 0,36 entre a C1 e a (d) e 0,37 entre o R2a e a (d).
+- **Na final do desenho sequencial:** as secundárias só são testadas na final, com os 5 exercícios, e os dados continuam a chegar mesmo que a principal pare na intermediária; o poder delas na final é, então, o da linha de 5 exercícios e o da tabela das famílias. Essa leitura (as secundárias testadas na final mesmo depois de uma parada na intermediária) vai ao rascunho do pré-registro para Roberto confirmar.
+- **Ressalvas:** a moldura de 2011 a 2024 inclui os exercícios em que a C1, o R2a e a (d) foram escolhidos, o que favorece as três; a de 2018 a 2024 tem só 3 blocos de 5 exercícios, que se sobrepõem. O alerta do R2a fixo por empresa-ano ignora a variação das células de setor entre amostras. O efeito de 2025 em diante pode ser outro.
+- **A escolha** das secundárias é de Roberto, até 26/02/2027; nada aqui é pré-registro.
+<!-- poder-r2a: fim do bloco gerado -->
+
+## 11. Referências do laboratório
+
+Só citação: nenhum código nem dado dessas fontes entra no repositório. As referências gerais do projeto, com Walker (2021), ficam em [`docs/referencias.md`](referencias.md).
+
+- Gow, I. D. e Ding, T. (2024). *Empirical Research in Accounting: Tools and Methods*. CRC Press. Versão on-line em iangow.github.io/far_book; a edição em Python Polars, a de referência para o laboratório, em iangow.github.io/era_pl_book. Capítulos usados: 15 (accruals), 16 (gerenciamento de resultados) e 26 (previsão).
+- Gow, I. D. "Should Bao et al. (2020) be retracted?" Nota on-line, iangow.github.io/notes/published/bklyz.html.
+- Gow, I. D. "How common are direct-method cash flow statements?" Nota on-line, iangow.github.io/notes/cash-flows/index.html.
+- Dechow, P. M., Sloan, R. G. e Sweeney, A. P. (1995). Detecting earnings management. *The Accounting Review* 70(2):193-225.
+- Dechow, P. M. e Dichev, I. D. (2002). The quality of accruals and earnings: the role of accrual estimation errors. *The Accounting Review* 77(suplemento):35-59.
+- Hribar, P. e Collins, D. W. (2002). Errors in estimating accruals: implications for empirical research. *Journal of Accounting Research* 40(1):105-134.
+- Bao, Y., Ke, B., Li, B., Yu, Y. J. e Zhang, J. (2020). Detecting accounting fraud in publicly traded U.S. firms using a machine learning approach. *Journal of Accounting Research* 58(1):199-235; errata em *Journal of Accounting Research* 60(4):1635-1646, 2022.
+
