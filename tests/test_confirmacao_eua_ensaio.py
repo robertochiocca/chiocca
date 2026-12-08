@@ -140,7 +140,7 @@ def _laboratorio(u: pd.DataFrame) -> pd.DataFrame:
         {
             "cik": u.cik.astype(int),
             "exercicio": u.exercicio.astype(int),
-            "decil_alavancagem": calculo.e5.decis(u, "alavancagem"),
+            "decil_alavancagem": calculo.e5.decis(u, "alavancagem") + 1,  # como o US-EXP-005 grava (0 sem valor)
             "positiva": u.positiva.to_numpy(bool),
             "alerta_mscore": u.alerta_mscore.to_numpy(bool),
             "alerta_dpo": u.alerta_dpo.to_numpy(bool),
@@ -153,7 +153,7 @@ def test_a_comparacao_bate_com_os_mesmos_dados_e_acusa_a_diferenca(rodado: tuple
     out = rodado[0]
     u = _positivas(out, painel)
     registrado, tabela = _registrado(painel, u), _laboratorio(u)
-    f, _ = calculo.e5.dr_nos_decis(tabela.decil_alavancagem.to_numpy(np.int64), u.em_alerta.to_numpy(bool),
+    f, _ = calculo.e5.dr_nos_decis(tabela.decil_alavancagem.to_numpy(np.int64) - 1, u.em_alerta.to_numpy(bool),
                                    u.positiva.to_numpy(bool))  # fmt: skip
     dr = f(np.arange(len(u)))
     c = ensaio.compara(out, registrado, tabela, dr)
@@ -172,19 +172,19 @@ def test_a_comparacao_bate_com_os_mesmos_dados_e_acusa_a_diferenca(rodado: tuple
     errado["por_exercicio"]["2021"]["v1"]["dr"] += 0.01
     c = ensaio.compara(out, errado, tabela, dr + 1e-9)
     assert c["tudo_bate"] is False and c["us_exp_005_de_2011_a_2024"]["bate"] is False
-    assert {"onde": "2020", "contra": "registrado", "campo": "fora_spac"} in c["diferencas"]
+    assert {"onde": "2020", "contra": "registrado", "campo": "fora_spac", "explicada": False} in c["diferencas"]
     simples = c["por_exercicio"]["2021"]["bate_com_o_registrado"]["dr_simples"]
     assert simples in (False, None)  # None quando uma contagem do ensaio aparece como "menos de 5"
     outra = tabela.assign(positiva=tabela.positiva.to_numpy() ^ (tabela.exercicio == 2022).to_numpy())
     c = ensaio.compara(out, registrado, outra, dr)
-    assert {"onde": "2022", "contra": "us_exp_005", "campo": "dr_decis"} in c["diferencas"]
+    assert {"onde": "2022", "contra": "us_exp_005", "campo": "dr_decis", "explicada": False} in c["diferencas"]
 
 
 def _resumo(rodado: tuple, painel: tuple) -> dict[str, Any]:
     out = rodado[0]
     u = _positivas(out, painel)
     tabela = _laboratorio(u)
-    f, _ = calculo.e5.dr_nos_decis(tabela.decil_alavancagem.to_numpy(np.int64), u.em_alerta.to_numpy(bool),
+    f, _ = calculo.e5.dr_nos_decis(tabela.decil_alavancagem.to_numpy(np.int64) - 1, u.em_alerta.to_numpy(bool),
                                    u.positiva.to_numpy(bool))  # fmt: skip
     c = ensaio.compara(out, _registrado(painel, u), tabela, f(np.arange(len(u))))
     execucao = {
@@ -223,10 +223,122 @@ def test_o_relatorio_curto_sai_do_resumo_nas_duas_linguas(rodado: tuple, painel:
         assert not re.search(r"fraud|fraude|recomenda", texto, re.IGNORECASE)
         assert "rejeita" not in texto and "rejects" not in texto
     r["comparacao"]["tudo_bate"] = False
-    r["comparacao"]["diferencas"] = [{"onde": "2020", "contra": "registrado", "campo": "fora_spac"}]
-    assert "- 2020, fora_spac, contra registrado." in ensaio.documento_curto(r, "pt")
+    r["comparacao"]["diferencas"] = [{"onde": "2020", "contra": "registrado", "campo": "fora_spac", "explicada": False}]
+    texto = ensaio.documento_curto(r, "pt")
+    assert "- 2020, SPAC, contra o registrado: sem explicação, a explicar antes do congelamento." in texto
 
 
 def test_a_dr_publicada_do_us_exp_005_e_a_do_v1() -> None:
     dr = ensaio._dr_publicada_do_005()
     assert math.isclose(dr, 0.01446388114171934, rel_tol=0, abs_tol=1e-15)
+
+
+# ---- a tabela do US-EXP-005 e o diagnóstico dos trimestres ----
+
+
+def test_a_tabela_do_us_exp_005_grava_o_decil_mais_1() -> None:
+    """Achado do ensaio de 08/12/2026: o US-EXP-005 grava o decil mais 1 (0 sem alavancagem); a comparação o devolve a
+    −1 e 0 a 9 antes de chamar `us_exp_005.dr_nos_decis`, e recusa o que estiver fora de 0 a 10."""
+    t = pd.DataFrame(
+        {
+            "exercicio": [2018] * 4,
+            "decil_alavancagem": [0, 1, 1, 10],
+            "positiva": [True, False, True, False],
+            "alerta_mscore": [True, True, False, False],
+            "alerta_dpo": [False] * 4,
+            "alerta_juro": [False] * 4,
+        }
+    )
+    r = ensaio.do_laboratorio(t, [2018])
+    assert r["dr_decis"] == -1.0 and r["decis_fora"] == 9  # o sem valor fica fora; o decil 10 só tem quem não alerta
+    with pytest.raises(ValueError, match="fora de 0 a 10"):
+        ensaio.do_laboratorio(t.assign(decil_alavancagem=[0, 1, 1, 11]), [2018])
+
+
+def test_a_leitura_ate_o_fim_do_estudo_nao_toca_a_reserva() -> None:
+    a = ensaio.AteOFimDoEstudo("diagnostico_2018", analises.DESCRICAO, (2018,), ensaio=True)
+    assert a.trimestres[0] == "2018q1" and a.trimestres[-1] == "2025q4" and len(a.trimestres) == 32
+    assert not calculo.reserva.toca_a_reserva(a) and a.ultima_data_8k == "2020-04-30"
+
+
+def _tardias(s: pd.DataFrame, ano: int, n: int, amostra: str) -> pd.DataFrame:
+    base = s[(s.exercicio == ano)].head(n)
+    return base.assign(cd_cvm=[f"9{i:03d}" for i in range(n)], amostra=amostra)
+
+
+def test_diagnostico_dos_trimestres_a_mao(painel: tuple) -> None:
+    s = painel[0]
+    sem = calculo.estudo.FORA_SEM_VERSAO
+    longa = pd.concat([s, _tardias(s, 2019, 6, sem)], ignore_index=True)
+    d = ensaio.diferenca_de_trimestres(s, longa, 2019)
+    assert d["explica"] is True and d["so_depois_da_leitura_anual"] == 6 and d["so_na_leitura_anual"] == "menos de 5"
+    assert d["exclusao_das_que_so_aparecem_depois"] == {sem: 6} and d["colunas_diferentes_nas_nao_financeiras"] == []
+    assert d["empresa_anos_ate_2025q4"] == d["empresa_anos_na_leitura_anual"] + 6
+    nf = longa.index[(longa.exercicio == 2019) & (longa.amostra == calculo.estudo.AMOSTRA_NF)][0]
+    outra = longa.copy()
+    outra.loc[nf, "em_alerta"] = not bool(outra.loc[nf, "em_alerta"])
+    outra.loc[nf, "alavancagem"] = 99.0
+    d = ensaio.diferenca_de_trimestres(s, outra, 2019)
+    assert d["explica"] is False and d["colunas_diferentes_nas_nao_financeiras"] == ["em_alerta", "alavancagem"]
+    d = ensaio.diferenca_de_trimestres(s, pd.concat([s, _tardias(s, 2019, 6, calculo.estudo.FORA_FINANCEIRA)]), 2019)
+    assert d["explica"] is False
+    d = ensaio.diferenca_de_trimestres(pd.concat([s, _tardias(s, 2019, 6, sem)]), s, 2019)
+    assert d["explica"] is False and d["so_na_leitura_anual"] == 6
+
+
+def test_a_diferenca_explicada_tem_de_fechar_a_soma(rodado: tuple, painel: tuple) -> None:
+    out = rodado[0]
+    u = _positivas(out, painel)
+    tabela = _laboratorio(u)
+    registrado = _registrado(painel, u)
+    sem = calculo.estudo.FORA_SEM_VERSAO
+    registrado["por_exercicio"]["2020"]["empresa_anos"] += 6
+    assert ensaio.a_explicar(out, registrado) == [2020]
+    dr = ensaio.do_laboratorio(tabela, range(2018, 2023))["dr_decis"]
+    explica = {"explica": True, "so_depois_da_leitura_anual": 6}
+    c = ensaio.compara(out, registrado, tabela, dr, {"2020": explica})
+    assert c["tudo_bate"] is False and c["toda_diferenca_explicada"] is True
+    assert c["diferencas"] == [{"onde": "2020", "contra": "registrado", "campo": "empresa_anos", "explicada": True}]
+    mascarada = json.loads(json.dumps(registrado))  # nos dados sintéticos, as sem versão do ensaio são "menos de 5"
+    mascarada["por_exercicio"]["2020"][sem] += 6
+    c = ensaio.compara(out, mascarada, tabela, dr, {"2020": explica})
+    assert c["toda_diferenca_explicada"] is False and {"onde": "2020", "contra": "registrado", "campo": sem,
+                                                       "explicada": False} in c["diferencas"]  # fmt: skip
+    for errado in (
+        {"explica": True, "so_depois_da_leitura_anual": 5},
+        {"explica": False, "so_depois_da_leitura_anual": 6},
+    ):
+        c = ensaio.compara(out, registrado, tabela, dr, {"2020": errado})
+        assert c["toda_diferenca_explicada"] is False and not any(d["explicada"] for d in c["diferencas"])
+    c = ensaio.compara(out, registrado | {"por_exercicio": registrado["por_exercicio"]}, tabela, dr)
+    assert c["toda_diferenca_explicada"] is False and c["explicacoes"] == {}
+
+
+def test_o_relatorio_curto_com_as_diferencas_explicadas(rodado: tuple, painel: tuple) -> None:
+    r = _resumo(rodado, painel)
+    c = r["comparacao"]
+    sem = calculo.estudo.FORA_SEM_VERSAO
+    c["tudo_bate"], c["toda_diferenca_explicada"] = False, True
+    c["diferencas"] = [
+        {"onde": "2020", "contra": "registrado", "campo": k, "explicada": True} for k in ("empresa_anos", sem)
+    ]
+    c["explicacoes"] = {
+        "2020": {
+            "explica": True,
+            "so_depois_da_leitura_anual": 130,
+            "nao_financeiras_comuns": 3437,
+            "trimestres": {"leitura_anual": ["2020q1", "2021q2"], "ate_o_fim_do_estudo": ["2020q1", "2025q4"]},
+        }
+    }
+    r["execucao"]["commit_da_comparacao"] = "1" * 40
+    pt, en = ensaio.documento_curto(r, "pt"), ensaio.documento_curto(r, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert "- 2020, Sem versão, contra o registrado: explicada abaixo." in pt
+    assert "- 2020, No version, against the registered result: explained below." in en
+    assert "130 empresa-anos do exercício só aparecem nos trimestres depois de 2021q2" in pt
+    assert "nas 3.437 não financeiras comuns" in pt and "in the 3,437 common non-financials" in en
+    assert "Todas as diferenças estão explicadas" in pt and "All the differences are explained" in en
+    assert "Commit da comparação e do diagnóstico: `1111111`" in pt
+    c["toda_diferenca_explicada"] = False
+    c["explicacoes"]["2020"]["explica"] = False
+    assert "o diagnóstico dos trimestres não explica a diferença" in ensaio.documento_curto(r, "pt")

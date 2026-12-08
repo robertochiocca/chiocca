@@ -29,7 +29,9 @@ import json
 import math
 import pickle
 import subprocess
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -192,11 +194,15 @@ def do_ensaio(la: Mapping[str, Any]) -> dict[str, Any]:
 
 def do_laboratorio(t: pd.DataFrame, anos: Iterable[int]) -> dict[str, Any]:
     """As contagens e a DR do v1 dentro dos decis de alavancagem da tabela do US-EXP-005 nos exercícios dados, pelas
-    mesmas funções do laboratório (`us_exp_005.dr_nos_decis`, com os decis que ele gravou)."""
+    mesmas funções do laboratório (`us_exp_005.dr_nos_decis`, com os decis que ele gravou). A tabela grava o decil mais
+    1 (0 sem alavancagem, 1 a 10 os decis; `us_exp_005.py`); aqui ele volta a −1 e 0 a 9, como `us_exp_005.decis`."""
     g = t[t.exercicio.astype(int).isin(list(anos))].reset_index(drop=True)
     x = (g.alerta_mscore | g.alerta_dpo | g.alerta_juro).to_numpy(bool)
     y = g.positiva.to_numpy(bool)
-    f, fora = calculo.e5.dr_nos_decis(g.decil_alavancagem.to_numpy(np.int64), x, y)
+    dec = g.decil_alavancagem.to_numpy(np.int64) - 1
+    if len(dec) and (dec.min() < -1 or dec.max() > 9):
+        raise ValueError("decil da tabela do US-EXP-005 fora de 0 a 10")
+    f, fora = calculo.e5.dr_nos_decis(dec, x, y)
     bruto = {
         "avaliadas_v1": len(g),
         "em_alerta_v1": int(x.sum()),
@@ -231,8 +237,10 @@ def compara(
     registrado: Mapping[str, Any],
     tabela: pd.DataFrame,
     dr_do_005: float,
+    explicacoes: Mapping[str, Mapping[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """A comparação do ensaio com o resultado registrado e com o US-EXP-005 (seção 9.3), só com agregados."""
+    """A comparação do ensaio com o resultado registrado e com o US-EXP-005 (seção 9.3), só com agregados; com o
+    diagnóstico dos trimestres de cada exercício (`explica`), cada diferença diz se está explicada."""
     por = registrado["por_exercicio"]
     inteiro = do_laboratorio(tabela, sorted(set(tabela.exercicio.astype(int))))
     out: dict[str, Any] = {
@@ -277,20 +285,142 @@ def compara(
             "bate_com_o_registrado": confere(e, reg, DO_LABORATORIO, []),
             "bate_com_o_us_exp_005": confere(e, lab, DO_LABORATORIO, ["dr_decis"]),
         }
+    out["explicacoes"] = {str(k): dict(v) for k, v in (explicacoes or {}).items()}
     out["diferencas"] = diferencas(out)
-    out["tudo_bate"] = not out["diferencas"] and bool(out["us_exp_005_de_2011_a_2024"]["bate"])
+    ok = bool(out["us_exp_005_de_2011_a_2024"]["bate"])
+    out["tudo_bate"] = not out["diferencas"] and ok
+    out["toda_diferenca_explicada"] = ok and all(d["explicada"] for d in out["diferencas"])
     return out
 
 
 def diferencas(c: Mapping[str, Any]) -> list[dict[str, Any]]:
-    """Cada campo que não bate (False), com onde e contra quê; None (DR simples não refeita) não é diferença."""
+    """Cada campo que não bate (False), com onde e contra quê e se o diagnóstico dos trimestres o explica; None (DR
+    simples não refeita) não é diferença."""
     out = []
     for grupo in ("por_exercicio", "juntos"):
         for onde, x in c[grupo].items():
             for contra in ("registrado", "us_exp_005"):
                 for campo, ok in x[f"bate_com_o_{contra}"].items():
                     if ok is False:
-                        out.append({"onde": onde, "contra": contra, "campo": campo})
+                        d = {"onde": onde, "contra": contra, "campo": campo}
+                        out.append(d | {"explicada": explicada(d, x, c.get("explicacoes") or {})})
+    return out
+
+
+EXPLICAVEIS = ("empresa_anos", estudo.FORA_SEM_VERSAO)
+
+
+def explicada(d: Mapping[str, str], x: Mapping[str, Any], explicacoes: Mapping[str, Mapping[str, Any]]) -> bool:
+    """Uma diferença contra o registrado nas empresa-anos ou nas sem versão pública de um exercício é explicada pelo
+    diagnóstico quando as empresa-anos que só aparecem nos trimestres depois dos da leitura anual são todas sem versão
+    pública, o resto é igual e a soma fecha: o ensaio mais essas empresa-anos dá o registrado."""
+    ex = explicacoes.get(d["onde"])
+    if ex is None or d["contra"] != "registrado" or d["campo"] not in EXPLICAVEIS:
+        return False
+    n, e, r = _int(ex["so_depois_da_leitura_anual"]), _int(x["ensaio"][d["campo"]]), _int(x["registrado"][d["campo"]])
+    return bool(ex["explica"]) and n is not None and e is not None and r is not None and e + n == r
+
+
+# ---- o diagnóstico dos trimestres ----
+
+COLUNAS_DO_DIAGNOSTICO = (
+    "avaliada",
+    "em_alerta",
+    "alerta_mscore",
+    "alerta_dpo",
+    "alerta_juro",
+    "mscore",
+    "alavancagem",
+    "versao",
+    "data_corte",
+)
+BOOLEANAS = frozenset({"avaliada", "em_alerta", "alerta_mscore", "alerta_dpo", "alerta_juro"})
+NUMERICAS = frozenset({"mscore", "alavancagem"})
+
+
+@dataclass(frozen=True)
+class AteOFimDoEstudo(Analise):
+    """Um exercício lido com todos os trimestres até 2025q4, como no estudo registrado: só para o diagnóstico, pela
+    reserva da confirmação (que confere o SHA-256 de cada trimestre e recusa qualquer dado reservado)."""
+
+    @property
+    def ultimo_trimestre(self) -> str:
+        return reserva.ULTIMO_TRIMESTRE_LIDO
+
+
+def _iguais(a: pd.Series, b: pd.Series, coluna: str) -> np.ndarray:
+    """Valor a valor: booleanos com o ausente como falso; números com dois ausentes iguais; o resto como texto."""
+    if coluna in BOOLEANAS:
+        out: np.ndarray = calculo._sim(a) == calculo._sim(b)
+        return out
+    if coluna in NUMERICAS:
+        x, y = a.astype(float).to_numpy(), b.astype(float).to_numpy()
+        out = (x == y) | (np.isnan(x) & np.isnan(y))
+        return out
+    out = a.astype(str).to_numpy() == b.astype(str).to_numpy()
+    return out
+
+
+def diferenca_de_trimestres(curta: pd.DataFrame, longa: pd.DataFrame, ano: int) -> dict[str, Any]:
+    """As empresa-anos de um exercício na leitura anual do ensaio (`curta`) contra as da leitura com todos os
+    trimestres até 2025q4 (`longa`), pela empresa-ano (companhia e data de referência), só com agregados: quantas só
+    aparecem depois e em que exclusão caem; se a exclusão é a mesma nas comuns; e se, nas não financeiras comuns, as
+    colunas do v1 (avaliada, alerta e sinais, M-score, alavancagem, versão e corte) são iguais."""
+    k = ["cd_cvm", "dt_refer"]
+    c = curta[curta.exercicio.astype(int) == ano].set_index(k)
+    lo = longa[longa.exercicio.astype(int) == ano].set_index(k)
+    so_depois, so_antes = lo.index.difference(c.index), c.index.difference(lo.index)
+    comuns = c.index.intersection(lo.index)
+    amostra_igual = bool((c.loc[comuns, "amostra"].to_numpy() == lo.loc[comuns, "amostra"].to_numpy()).all())
+    nf = comuns[(c.loc[comuns, "amostra"] == estudo.AMOSTRA_NF).to_numpy()]
+    diferentes = [x for x in COLUNAS_DO_DIAGNOSTICO if not _iguais(c.loc[nf, x], lo.loc[nf, x], x).all()]
+    versao = ~_iguais(c.loc[comuns, "versao"], lo.loc[comuns, "versao"], "versao")
+    amostras = Counter(lo.loc[so_depois, "amostra"].tolist())
+    return {
+        "exercicio": ano,
+        "empresa_anos_na_leitura_anual": calculo.conta(len(c)),
+        "empresa_anos_ate_2025q4": calculo.conta(len(lo)),
+        "so_depois_da_leitura_anual": calculo.conta(len(so_depois)),
+        "exclusao_das_que_so_aparecem_depois": {str(a): calculo.conta(n) for a, n in sorted(amostras.items())},
+        "so_na_leitura_anual": calculo.conta(len(so_antes)),
+        "exclusao_igual_nas_comuns": amostra_igual,
+        "nao_financeiras_comuns": calculo.conta(len(nf)),
+        "colunas_diferentes_nas_nao_financeiras": diferentes,
+        "versao_diferente_por_exclusao": {
+            str(a): calculo.conta(n) for a, n in sorted(Counter(c.loc[comuns[versao], "amostra"].tolist()).items())
+        },
+        "explica": not len(so_antes) and set(amostras) <= {estudo.FORA_SEM_VERSAO} and amostra_igual and not diferentes,
+    }
+
+
+def explica(
+    ano: int, hoje: date, taxa: Path = dff.ARQUIVO, pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO
+) -> dict[str, Any]:
+    """O diagnóstico de um exercício do ensaio: a leitura anual (os trimestres dela) contra a leitura com todos os
+    trimestres até 2025q4, as duas pela reserva da confirmação e pelas funções congeladas do estudo, sem desfecho."""
+    curta = analises.ENSAIO[f"ensaio_leitura_{ano}"]
+    longa = AteOFimDoEstudo(f"diagnostico_{ano}", analises.DESCRICAO, (ano,), ensaio=True)
+
+    def tabela(a: Analise) -> pd.DataFrame:
+        s, _ = estudo.motores(estudo.empresa_anos(reserva.le_fsds(a, hoje, pasta, manifesto), taxa))
+        return s
+
+    d = diferenca_de_trimestres(tabela(curta), tabela(longa), ano)
+    d["trimestres"] = {
+        "leitura_anual": [curta.primeiro_trimestre, curta.ultimo_trimestre],
+        "ate_o_fim_do_estudo": [longa.primeiro_trimestre, longa.ultimo_trimestre],
+    }
+    return d
+
+
+def a_explicar(resultados: Mapping[str, Mapping[str, Any]], registrado: Mapping[str, Any]) -> list[int]:
+    """Os exercícios em que as empresa-anos ou as sem versão pública da leitura anual diferem das do registrado."""
+    out = []
+    for ano in EXERCICIOS:
+        e = do_ensaio(resultados[f"ensaio_leitura_{ano}"]["leitura_anual"])
+        reg = do_registrado(registrado["por_exercicio"][str(ano)])
+        if any(e[k] != reg[k] for k in EXPLICAVEIS):
+            out.append(ano)
     return out
 
 
@@ -358,6 +488,7 @@ T: dict[str, dict[str, Any]] = {
         ),
         "execucao": "## Execução",
         "commit": "Commit do código",
+        "commit_comparacao": "Commit da comparação e do diagnóstico",
         "data": "Data do ensaio",
         "reamostragens": "Reamostragens e semente",
         "entradas": "Entradas (SHA-256)",
@@ -419,8 +550,23 @@ T: dict[str, dict[str, Any]] = {
         },
         "nao_refeita": "não refeita (contagem abaixo de 5)",
         "tudo_bate": "Todas as contagens e todas as DR do ensaio batem com as do resultado registrado e do US-EXP-005.",
-        "diferencas": "Diferenças, a explicar antes do congelamento:",
-        "diferenca": "- {onde}, {campo}, contra {contra}.",
+        "diferencas": "### As diferenças",
+        "diferenca": "- {onde}, {campo}, contra o {contra}: {estado}.",
+        "explicada": "explicada abaixo",
+        "sem_explicacao": "sem explicação, a explicar antes do congelamento",
+        "contra": {"registrado": "registrado", "us_exp_005": "US-EXP-005"},
+        "toda_explicada": (
+            "Todas as diferenças estão explicadas, e todas as outras contagens e DR batem com as do resultado "
+            "registrado e do US-EXP-005."
+        ),
+        "explicacao": (
+            "- **{ano}:** a leitura anual abre os trimestres de {c0} a {c1}; o estudo registrado abriu todos até {l1}. "
+            "{n} empresa-anos do exercício só aparecem nos trimestres depois de {c1} (a entrega veio depois), e todas "
+            'caem na exclusão "sem versão pública no corte"; nenhuma aparece só na leitura anual. Nas outras, a '
+            "exclusão é a mesma, e nas {nf} não financeiras comuns a avaliação do v1, o alerta e os sinais, o M-score, "
+            "a alavancagem, a versão e o corte são iguais. A amostra avaliada não muda."
+        ),
+        "nao_explica": "- **{ano}:** o diagnóstico dos trimestres não explica a diferença.",
     },
     "en": {
         "titulo": "# US confirmation code rehearsal",
@@ -434,6 +580,7 @@ T: dict[str, dict[str, Any]] = {
         ),
         "execucao": "## Run",
         "commit": "Code commit",
+        "commit_comparacao": "Comparison and diagnosis commit",
         "data": "Rehearsal date",
         "reamostragens": "Resamples and seed",
         "entradas": "Inputs (SHA-256)",
@@ -495,8 +642,25 @@ T: dict[str, dict[str, Any]] = {
         },
         "nao_refeita": "not recomputed (count below 5)",
         "tudo_bate": "All the rehearsal's counts and DRs match those of the registered result and of US-EXP-005.",
-        "diferencas": "Differences, to be explained before the freeze:",
-        "diferenca": "- {onde}, {campo}, against {contra}.",
+        "diferencas": "### The differences",
+        "diferenca": "- {onde}, {campo}, against the {contra}: {estado}.",
+        "explicada": "explained below",
+        "sem_explicacao": "not explained, to be explained before the freeze",
+        "contra": {"registrado": "registered result", "us_exp_005": "US-EXP-005"},
+        "toda_explicada": (
+            "All the differences are explained, and all the other counts and DRs match those of the registered result "
+            "and of US-EXP-005."
+        ),
+        "explicacao": (
+            "- **{ano}:** the annual reading opens the quarters from {c0} to {c1}; the registered study opened all "
+            "of them up to {l1}. {n} firm-years of the fiscal year only appear in the quarters after {c1} (the filing "
+            'came later), and all of them fall into the "no public version at the cutoff" exclusion; none appears '
+            "only in the annual reading. In the others, the exclusion is the same, and in the {nf} common "
+            "non-financials the v1 assessment, the alert and the signals, the M-score, the leverage, the version and "
+            "the cutoff are equal. "
+            "The assessed sample does not change."
+        ),
+        "nao_explica": "- **{ano}:** the quarter diagnosis does not explain the difference.",
     },
 }
 
@@ -528,7 +692,10 @@ def documento_curto(r: Mapping[str, Any], lang: str) -> str:
     t = T[lang]
     ex, c = r["execucao"], r["comparacao"]
     out = [t["titulo"], "", f"**{ROTULO[lang]}**", "", t["intro"], "", t["execucao"], ""]
-    out += [f"- {t['commit']}: `{ex['commit'][:7]}`", f"- {t['data']}: {_data(ex['data_do_ensaio'], lang)}"]
+    out += [f"- {t['commit']}: `{ex['commit'][:7]}`"]
+    if "commit_da_comparacao" in ex:
+        out.append(f"- {t['commit_comparacao']}: `{ex['commit_da_comparacao'][:7]}`")
+    out.append(f"- {t['data']}: {_data(ex['data_do_ensaio'], lang)}")
     out += [f"- {t['reamostragens']}: {_n(ex['reamostragens'], lang)}; `{ex['semente']}`", f"- {t['entradas']}:"]
     out += [f"  - `{nome}`: `{sha}`" for nome, sha in ex["entradas"].items()]
     out += ["", t["calendario"], ""]
@@ -623,9 +790,25 @@ def documento_curto(r: Mapping[str, Any], lang: str) -> str:
     out += relatorio._tabela(cab, linhas) + [""]
     if c["tudo_bate"]:
         out.append(t["tudo_bate"])
-    else:
-        out.append(t["diferencas"])
-        out += [t["diferenca"].format(**d) for d in c["diferencas"]]
+        return "\n".join(out) + "\n"
+    out += [t["diferencas"], ""]
+    for d in c["diferencas"]:
+        estado = t["explicada"] if d["explicada"] else t["sem_explicacao"]
+        campo = col.get(d["campo"], d["campo"])
+        out.append(t["diferenca"].format(onde=d["onde"], campo=campo, contra=t["contra"][d["contra"]], estado=estado))
+    out.append("")
+    for ano, ex in c.get("explicacoes", {}).items():
+        if not ex["explica"]:
+            out.append(t["nao_explica"].format(ano=ano))
+            continue
+        tr = ex["trimestres"]
+        n, nf = _n(ex["so_depois_da_leitura_anual"], lang), _n(ex["nao_financeiras_comuns"], lang)
+        c0, c1 = tr["leitura_anual"]
+        out.append(t["explicacao"].format(ano=ano, c0=c0, c1=c1, l1=tr["ate_o_fim_do_estudo"][1], n=n, nf=nf))
+    if c.get("explicacoes"):
+        out.append("")
+    if c.get("toda_diferenca_explicada"):
+        out.append(t["toda_explicada"])
     return "\n".join(out) + "\n"
 
 
@@ -641,45 +824,72 @@ def _json(caminho: Path, valor: Any) -> None:
     caminho.write_text(json.dumps(valor, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
 
 
+NOMES = tuple(f"ensaio_leitura_{a}" for a in EXERCICIOS) + ("ensaio_intermediaria", "ensaio_final")
+
+
+def le_saidas(saida: Path) -> dict[str, dict[str, Any]]:
+    """As sete análises gravadas pelo ensaio, na ordem do calendário."""
+    return {n: json.loads((saida / f"{n}.json").read_text(encoding="utf-8")) for n in NOMES}
+
+
+def compara_e_escreve(
+    saida: Path, hoje: date, resumo_destino: Path, destinos: Mapping[str, Path], referencia_usada: Path
+) -> dict[str, Any]:
+    """A comparação em cima das análises gravadas em `saida` (com a execução delas, `execucao.json`), o diagnóstico
+    dos trimestres nos exercícios com diferença nas empresa-anos, o resumo e os relatórios curtos."""
+    resultados = le_saidas(saida)
+    ens = json.loads((saida / "execucao.json").read_text(encoding="utf-8"))
+    registrado = json.loads(decisao.RESULTADO.read_text(encoding="utf-8"))
+    explicacoes = {str(a): explica(a, hoje) for a in a_explicar(resultados, registrado)}
+    tabela, sha_tabela = _tabela_do_005()
+    comparacao = compara(resultados, registrado, tabela, _dr_publicada_do_005(), explicacoes)
+    execucao = ens | {
+        "commit_da_comparacao": commit(),
+        "data_da_comparacao": hoje.isoformat(),
+        "entradas": {
+            "submissions.zip": sha256(itens.ARQUIVO),
+            "eua_dff.csv": sha256(dff.ARQUIVO),
+            TABELA_DO_005: sha_tabela,
+            referencia_usada.name: sha256(referencia_usada),
+        },
+    }
+    r = resumo(resultados, comparacao, execucao)
+    _json(resumo_destino, r)
+    escreve_relatorios(r, destinos)
+    return r
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m chiocca.confirmacao_eua.ensaio", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="comando", required=True)
     ref = sub.add_parser("referencia", help="a referência de cobertura de 2020 a 2024")
     ref.add_argument("--destino", type=Path, default=REFERENCIA)
-    ens = sub.add_parser("ensaio", help="as sete análises do ensaio e a comparação")
-    ens.add_argument("--saida", type=Path, required=True, help="a pasta das saídas inteiras, fora do Git")
-    ens.add_argument("--resumo", type=Path, default=RESUMO)
-    ens.add_argument("--pt", type=Path, default=RELATORIOS["pt"])
-    ens.add_argument("--en", type=Path, default=RELATORIOS["en"])
-    ens.add_argument("--referencia", type=Path, default=REFERENCIA)
+    for nome, ajuda in (("ensaio", "as sete análises do ensaio e a comparação"), ("compara", "só a comparação")):
+        x = sub.add_parser(nome, help=ajuda)
+        x.add_argument("--saida", type=Path, required=True, help="a pasta das saídas inteiras, fora do Git")
+        x.add_argument("--resumo", type=Path, default=RESUMO)
+        x.add_argument("--pt", type=Path, default=RELATORIOS["pt"])
+        x.add_argument("--en", type=Path, default=RELATORIOS["en"])
+        x.add_argument("--referencia", type=Path, default=REFERENCIA)
     a = p.parse_args(argv)
     hoje = date.today()
     if a.comando == "referencia":
         r = {"execucao": {"commit": commit(), "data": hoje.isoformat(), "dff": sha256(dff.ARQUIVO)}, **referencia(hoje)}
         _json(a.destino, r)
         return
-    inicio = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    resultados = roda(hoje, a.saida, referencia_cobertura=le_referencia(a.referencia))
-    tabela, sha_tabela = _tabela_do_005()
-    dr_do_005 = _dr_publicada_do_005()
-    comparacao = compara(resultados, json.loads(decisao.RESULTADO.read_text(encoding="utf-8")), tabela, dr_do_005)
-    execucao = {
-        "commit": commit(),
-        "data_do_ensaio": hoje.isoformat(),
-        "inicio": inicio,
-        "fim": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "reamostragens": calculo.REAMOSTRAGENS,
-        "semente": calculo.SEMENTE,
-        "entradas": {
-            "submissions.zip": sha256(itens.ARQUIVO),
-            "eua_dff.csv": sha256(dff.ARQUIVO),
-            TABELA_DO_005: sha_tabela,
-            a.referencia.name: sha256(a.referencia),
-        },
-    }
-    r = resumo(resultados, comparacao, execucao)
-    _json(a.resumo, r)
-    escreve_relatorios(r, {"pt": a.pt, "en": a.en})
+    if a.comando == "ensaio":
+        inicio = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        roda(hoje, a.saida, referencia_cobertura=le_referencia(a.referencia))
+        execucao = {
+            "commit": commit(),
+            "data_do_ensaio": hoje.isoformat(),
+            "inicio": inicio,
+            "fim": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "reamostragens": calculo.REAMOSTRAGENS,
+            "semente": calculo.SEMENTE,
+        }
+        _json(a.saida / "execucao.json", execucao)
+    compara_e_escreve(a.saida, hoje, a.resumo, {"pt": a.pt, "en": a.en}, a.referencia)
 
 
 def _tabela_do_005() -> tuple[pd.DataFrame, str]:
