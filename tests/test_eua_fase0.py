@@ -90,16 +90,22 @@ def test_nenhum_arquivo_versionado_com_email_pessoal() -> None:
 
 def test_fora_do_produto_e_do_readme() -> None:
     importa = re.compile(r"chiocca\.eua(?![\w])|from chiocca import [^\n]*\beua\b")
+    confirmacao = re.compile(r"chiocca\.confirmacao_eua|from chiocca import [^\n]*\bconfirmacao_eua\b")
     for p in sorted((RAIZ / "chiocca").rglob("*.py")):
         caminho = p.relative_to(RAIZ).as_posix()
+        texto = p.read_text(encoding="utf-8")
         # O laboratório dos EUA (aprovado por Roberto em 30/11/2026, docs/laboratorio-eua.md) importa o código dos EUA;
-        # ele também fica fora do produto: nada fora dele o importa (tests/test_laboratorio_barreiras.py).
-        if not caminho.startswith(("chiocca/eua/", "chiocca/laboratorio/")):
-            assert not importa.search(p.read_text(encoding="utf-8")), caminho
+        # ele também fica fora do produto: nada fora dele o importa (tests/test_laboratorio_barreiras.py). O código da
+        # confirmação (chiocca/confirmacao_eua/, decisão de Roberto de 08/12/2026) também: nada fora dele o importa.
+        if not caminho.startswith(("chiocca/eua/", "chiocca/laboratorio/", "chiocca/confirmacao_eua/")):
+            assert not importa.search(texto), caminho
+        if not caminho.startswith("chiocca/confirmacao_eua/"):
+            assert not confirmacao.search(texto), caminho
     for readme in ("README.md", "README.en.md"):
         texto = (RAIZ / readme).read_text(encoding="utf-8")
         assert "eua-fase-0" not in texto and "us-phase-0" not in texto and "AAER" not in texto
         assert "pre-registro-eua" not in texto and "us-preregistration" not in texto
+        assert "confirmacao" not in texto and "confirmation" not in texto
 
 
 def test_nada_depois_do_limite() -> None:

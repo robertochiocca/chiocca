@@ -46,8 +46,12 @@ def test_o_pacote_existe_com_a_estrutura_comum() -> None:
 
 
 def test_nada_fora_do_laboratorio_o_importa() -> None:
+    """A exceção é o código da confirmação dos EUA (decisão de Roberto de 08/12/2026; rascunho do pré-registro, seção
+    9), que chama as funções do laboratório sem mudar nenhuma linha delas e também fica fora do produto: nada fora dele
+    o importa (tests/test_eua_fase0.py)."""
     padrao = re.compile(r"chiocca\.laboratorio|from chiocca import laboratorio")
-    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents]
+    confirmacao = RAIZ / "chiocca" / "confirmacao_eua"
+    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents and confirmacao not in p.parents]
     fora += list((RAIZ / "scripts").rglob("*.py"))
     for pasta in ("app", "lib", "components", "tests"):
         fora += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".mjs", ".js")]
