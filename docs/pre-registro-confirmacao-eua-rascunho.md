@@ -1,6 +1,6 @@
 # Rascunho do pré-registro da confirmação dos EUA
 
-> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026. O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
+> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026; atualizado com as decisões de Roberto de 08/12/2026 (seção 10) e com as limitações herdadas do estudo registrado (seção 7). O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
 
 Base: o [estudo dos EUA](pre-registro-eua.md) (commit de registro `a527b9eca9ab0f087b04f1c97ed737bc63188456`), o [resultado dele](eua-resultado.md), as seções 4, 6, 8 e 10 do [laboratório dos EUA](laboratorio-eua.md) e os resultados do laboratório em `docs/laboratorio/resultados/`.
 
@@ -29,6 +29,8 @@ Base: o [estudo dos EUA](pre-registro-eua.md) (commit de registro `a527b9eca9ab0
 
 As duas só são testadas na análise final, com os exercícios de 2025 a 2029, **mesmo que a principal pare na intermediária**; nenhuma leitura anterior as testa. **Sem fator de escala** (decisão de Roberto de 07/12/2026): os fatores foram estimados para a estatística da principal, e a família {C1, R2a} rejeitou em 3,0% e 3,2% das réplicas sem efeito. O pré-registro diz que nenhuma das duas, sozinha, é conclusiva.
 
+**Correção de uma frase (decisão de Roberto de 08/12/2026).** A frase original da decisão de 07/12/2026 foi: "Decisão: a correção de escala vale só para a pergunta principal. As secundárias {C1, R2a} usam o erro do bootstrap sem fator." A parte sobre "o erro do bootstrap" estava errada para a C1. Vale o erro de cada teste, como nas simulações de poder que deram as taxas acima: na C1, o erro pela linearização (sanduíche, agrupado por companhia); no R2a, o erro do bootstrap por companhia que refaz os decis. A frase original fica registrada aqui, sem ser apagada; a parte sobre a correção de escala só na principal continua valendo.
+
 - **C1, "a C1 supera a alavancagem":** a C1 é o maior percentil, dentro do exercício, entre o TATA, o DSRI e o salto do DPO, como no US-EXP-005; a estatística é o coeficiente do percentil da C1 (÷ 100) numa logística com as dummies dos decis de alavancagem, com o erro agrupado por companhia pela linearização (sanduíche); z = coeficiente ÷ erro; p unilateral = 1 − Φ(z) (a medida (iii) do PODER v2).
 - **R2a, "o alerta do R2a se liga às republicações dentro dos decis de alavancagem":** R2a = [(fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × (custo em t − custo em t−1) ÷ custo em t−1] ÷ ativo médio; o alerta é o decil superior do R2a dentro de exercício × setor (SIC de 2 dígitos; setores com menos de 5 companhias com o R2a juntados em "outros" dentro do exercício), entre as avaliadas pelo v1 que têm o R2a; a direção é a do valor maior. A estatística é a DR dentro dos decis de alavancagem, com o erro do bootstrap por companhia que refaz os decis (10.000 reamostragens, semente 20270430); z = DR ÷ erro; p unilateral = 1 − Φ(z).
 - **Holm a 5%:** ordenados os dois p, rejeita-se a do menor se ele for no máximo 0,025; só então a outra, se o p dela for no máximo 0,05.
@@ -37,13 +39,15 @@ As duas só são testadas na análise final, com os exercícios de 2025 a 2029, 
 ### 1.3 As descrições (sem teste, sem decidir nada)
 
 - **A variante (d) do US-EXP-008:** o alerta do M-score da variante (d) (M > −1,78) dentro dos decis de alavancagem, pela mesma DR, na final, com o intervalo do bootstrap só como descrição.
-- **As leituras anuais:** quando a janela de cada exercício fechar (seção 7), as contagens da amostra e das exclusões, a taxa de alerta do v1, a taxa do desfecho e a DR dentro dos decis do v1 daquele exercício, com o intervalo como descrição. Não decidem nada e não mudam o desenho, o número de exercícios nem as perguntas.
+- **As leituras anuais:** quando a janela de cada exercício fechar (seção 8), as contagens da amostra e das exclusões, a taxa de alerta do v1, a taxa do desfecho e a DR dentro dos decis do v1 daquele exercício, com o intervalo como descrição. Não decidem nada e não mudam o desenho, o número de exercícios nem as perguntas.
+- **Fora, também como descrição (decisão de Roberto de 08/12/2026):** o v2 e a regra boba, que a seção 10 do laboratório listava entre os candidatos de 30/11/2026.
+- **As contagens das limitações herdadas (seção 7):** os minoritários na alavancagem e a composição do alerta do v1, por exercício.
 - **Os decis do Z'':** a DR do alerta do v1 dentro dos decis do Z'' de Altman (a fórmula do produto, como no US-EXP-006 v2), na intermediária e na final, para ver se a ligação com o v1 se mantém dentro de uma medida de saúde financeira (o US-EXP-007 mostrou que a DR do logit não se manteve dentro desses decis).
 
 ## 2. Os dados reservados, o desfecho e as datas (b)
 
 - **Os dados reservados:** os 10-K e 10-K/A com data de referência nos exercícios de 2025 a 2029 (o exercício é o ano da data de referência); os 8-K e 8-K/A entregues depois de 30/04/2026; e os 10-Q dos mesmos exercícios. Nenhuma das perguntas usa os 10-Q: eles continuam reservados e não são lidos.
-- **As fontes, baixadas só no dia de cada cálculo (seção 7), com o SHA-256 no manifesto:** os trimestres dos Financial Statement Data Sets até o segundo trimestre do ano seguinte ao último exercício da análise (que traz as entregas até o último corte); o `submissions.zip` do EDGAR, com o campo de itens dos 8-K; e a série DFF do FRED até o fim do último exercício (a taxa de referência do juro implícito, como na seção 3.2 do estudo registrado).
+- **As fontes, baixadas só no dia de cada cálculo (seção 8), com o SHA-256 no manifesto:** os trimestres dos Financial Statement Data Sets até o segundo trimestre do ano seguinte ao último exercício da análise (que traz as entregas até o último corte); o `submissions.zip` do EDGAR, com o campo de itens dos 8-K; e a série DFF do FRED até o fim do último exercício (a taxa de referência do juro implícito, como na seção 3.2 do estudo registrado).
 - **O desfecho:** o episódio de 8-K com o item 4.02 da seção 5 do estudo registrado (o primeiro 8-K 4.02 da companhia abre um episódio; os 8-K e 8-K/A 4.02 dela nos 365 dias seguintes pertencem a ele; cada episódio conta uma vez). A empresa-ano t é positiva se um episódio se abre depois do corte de t e até 12 meses depois dele.
 - **O corte e a janela:** o corte é o último dia do quarto mês depois do fim do exercício (`chiocca.corte.data_corte`); a janela vai até o último dia do mesmo mês do ano seguinte (`estudo.fim_da_janela`). Como o exercício é o ano da data de referência, os cortes de um exercício t vão de 31/05/t (fim do exercício em janeiro de t) a 30/04/(t+1) (fim em dezembro), e a última janela fecha em 30/04/(t+2).
 
@@ -61,7 +65,7 @@ As duas só são testadas na análise final, com os exercícios de 2025 a 2029, 
 - **Fronteiras:** O'Brien-Fleming pelo gasto de alfa de Lan-DeMets, α(t) = 2 − 2Φ(z₀,₉₇₅ ÷ √t), unilateral de 5%, só para eficácia, sem fronteira de futilidade. Pocock fica só como comparação no texto.
 - **A fração de informação, medida sem o desfecho:** t = empresa-anos observadas ÷ empresa-anos planejadas. Observadas: as empresa-anos avaliadas pelo v1, com a versão pública no corte, nos exercícios de 2025 a 2027, contadas antes de qualquer contagem com o desfecho. Planejadas: **12.084**, a média das empresa-anos avaliadas pelo v1 por exercício de 2020 a 2024 vezes 5, do resultado registrado do estudo dos EUA ([`eua_resultado.json`](eua_resultado.json), `por_exercicio`, `avaliadas_v1`), fixada agora, sem olhar nenhum dado reservado.
 - **As fronteiras recalculadas com a fração observada:** na intermediária, c₁ = Φ⁻¹(1 − α(t₁)), com t₁ observado. Na final, a fração da intermediária é refeita com as empresa-anos observadas nos 5 exercícios, t₁′ = observadas de 2025 a 2027 ÷ observadas de 2025 a 2029, e a fronteira final c₂ gasta todo o alfa que sobrou, dado que a intermediária não parou: P(Z₁ < c₁ e Z₂ ≥ c₂) = 0,05 − α(t₁), com (Z₁, Z₂) normal bivariada e correlação √t₁′ (`poder_sequencial.fronteiras` e `continua_e_rejeita`). Com a fração planejada da simulação (0,607), c₁ = 2,262 e c₂ = 1,681.
-- **Uma regra de borda, proposta:** se t₁ ficar em 0,95 ou acima (cobertura muito acima da planejada), a intermediária não testa, só descreve, e a final usa a fronteira de 1,645.
+- **Uma regra de borda (decisão de Roberto de 08/12/2026):** se t₁ ficar em 0,95 ou acima (cobertura muito acima da planejada), a intermediária não testa, só descreve, e a final usa a fronteira de 1,645.
 - **A correção de escala, só na principal:** a z da intermediária é dividida por 1,08, e a da final, por 1,06, antes da comparação com c₁ e c₂ (seção 1.1).
 - **Poder do desenho, por simulação (seção 10 do laboratório):** 80,6% com a correção, com 38,8% de chance de parar na intermediária, no efeito de referência; sem efeito, 4,0%. As ressalvas do bloco da calibração valem aqui.
 
@@ -88,7 +92,7 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 
 - **As tags:** as do mapa congelado para o v1 (seções 3.1 a 3.1.3 do estudo registrado) e as do R2a no `us_exp_006_v2.py` acima. Nenhuma tag nova entra, nem para cobrir tag que a taxonomia nova troque (seção 5).
 - **A semente:** 20270430, em todo sorteio.
-- **O código da confirmação** (seção 8) entra num registro de SHA-256 próprio, com estes arquivos, antes do carimbo.
+- **O código da confirmação** (seção 9) entra num registro de SHA-256 próprio, com estes arquivos, antes do carimbo.
 
 ## 5. Regras escritas agora para problemas previsíveis nos dados (e)
 
@@ -96,7 +100,7 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 2. **Tags que desaparecem.** A mesma regra: nenhuma substituta; a cobertura vai para o relatório. Se uma conta necessária ao alerta do v1 cair abaixo de metade da cobertura de 2020 a 2024 num exercício, o relatório diz isso no resumo, ao lado do resultado.
 3. **Mudança de formato dos arquivos da SEC.** Antes de cada cálculo, uma conferência de formato lê só os nomes dos arquivos e as linhas de cabeçalho dos trimestres novos e do `submissions.zip`, sem nenhuma linha de dados, como as leituras de formato do estudo registrado. Se o formato mudou, uma emenda de formato (seção 6) adapta só a leitura das colunas, nunca as tags, as regras ou as estatísticas, e é carimbada antes de qualquer número ser lido.
 4. **Companhias que saem da bolsa ou deixam de entregar.** A empresa-ano entra se tem a versão pública no corte, como no estudo registrado; a saída da bolsa, a fusão ou o fim das entregas durante a janela não a tiram da amostra nem viram desfecho: só um episódio de 8-K 4.02 na janela faz dela positiva. O relatório conta, por exercício, as empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte.
-5. **Janelas que não fecham na data.** O cálculo nunca vem antes da data da tabela (seção 7); se os dados que cobrem a janela inteira não estiverem disponíveis no dia (um trimestre dos Financial Statement Data Sets não publicado, o `submissions.zip` fora do ar), o cálculo espera até que estejam, e a data real vai para o relatório. As janelas não mudam. Se a final não puder ser calculada até 30/04/2032, ela é relatada como não feita: o resultado da intermediária, se houver, fica sozinho, e as secundárias ficam sem teste.
+5. **Janelas que não fecham na data.** O cálculo nunca vem antes da data da tabela (seção 8); se os dados que cobrem a janela inteira não estiverem disponíveis no dia (um trimestre dos Financial Statement Data Sets não publicado, o `submissions.zip` fora do ar), o cálculo espera até que estejam, e a data real vai para o relatório. As janelas não mudam. Se a final não puder ser calculada até 30/04/2032, ela é relatada como não feita: o resultado da intermediária, se houver, fica sozinho, e as secundárias ficam sem teste.
 6. **Cobertura menor que a esperada.** O desenho não muda: a fração de informação mede a cobertura, e as fronteiras são recalculadas com ela (seção 3). O relatório traz a fração observada e diz, em palavras, que um nulo com cobertura menor diz menos. Se a fração da intermediária ficar abaixo de 0,30, a intermediária testa do mesmo jeito (a fronteira de O'Brien-Fleming fica alta e gasta pouco alfa).
 7. **A série DFF.** Baixada do FRED no dia do cálculo; se o FRED deixar de publicá-la, a mesma série da publicação H.15 do Federal Reserve, com a troca anotada como desvio.
 8. **O item 4.02.** Se a SEC renumerar ou trocar os itens do 8-K, uma emenda de formato liga o item novo ao 4.02 pelo texto da regra da SEC, antes de qualquer leitura dos 8-K da análise.
@@ -108,12 +112,21 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 - **Depois da primeira leitura dos dados reservados:** só emendas de formato (seção 5, itens 3 e 8), carimbadas antes da leitura dos dados que elas afetam. Nenhuma emenda muda as perguntas, as estatísticas, as fronteiras, os fatores, a semente nem as definições da seção 4. Se uma mudança dessas for inevitável, o resultado é relatado pelas duas regras, a registrada como a principal.
 - **Publicação de qualquer resultado:** a intermediária, a final e as leituras anuais são publicadas em PT e EN, positivas ou nulas, até 30 dias depois de cada cálculo, fora do README e do produto até decisão de Roberto.
 
-## 7. Calendário (g)
+## 7. Limitações herdadas do estudo registrado
+
+O código do estudo dos EUA está congelado (seção 4), e a confirmação o chama sem mudar nenhuma linha: as ressalvas registradas ao lado do resultado, em [`eua-depois-do-resultado.md`](eua-depois-do-resultado.md), passam para a confirmação sem correção (decisão de Roberto de 08/12/2026). As contagens abaixo são só descrição, sem o desfecho: nenhuma é teste, e nenhuma muda as perguntas. Contagem com menos de 5 empresa-anos aparece como "menos de 5".
+
+- **(a) Os minoritários na alavancagem (EUA-06e).** A alavancagem, que define os decis da pergunta principal e das secundárias, usa o passivo total do mapa congelado: `Liabilities`; se falta, o passivo mais o patrimônio menos o patrimônio com minoritários; se este também falta, a alternativa, o passivo mais o patrimônio menos o patrimônio sem minoritários (`StockholdersEquity`), que pode pôr os minoritários no passivo e deixar a alavancagem maior que pelo texto registrado. No estudo registrado, de 2011 a 2024, a alternativa entrou em 6.961 das 50.255 empresa-anos não financeiras, e no máximo 132 delas informavam minoritários em outra tag. Em cada análise, o relatório conta, por exercício, as empresa-anos em que a alternativa foi usada, pela origem do passivo total que o mapa congelado devolve.
+- **(b) A cobertura do M-score e a composição do alerta do v1 (EUA-03).** No estudo registrado, o M-score foi calculável em 16,7% das não financeiras de 2011 a 2024, e o alerta do v1 americano veio quase todo do salto do DPO e do juro implícito: dos 4.798 alertas, 2.867 só pelo DPO, 1.268 só pelo juro implícito, 429 só pelo M-score e 234 por mais de um sinal. A DR da pergunta principal mede, então, sobretudo o DPO e o juro implícito. Em cada análise, o relatório conta, por exercício, as empresa-anos com o M-score calculável e quantos alertas vêm de cada sinal: só o M-score, só o DPO, só o juro implícito e mais de um.
+- **(c) Os juros pagos (EUA-02).** Vale a interpretação do mapa congelado: o caixa operacional é o apresentado, com os juros pagos dentro, como no US GAAP, sem o ajuste do v1 brasileiro, que os move para o financiamento. Isso muda o TATA, que entra no M-score: a confirmação não mede exatamente o mesmo v1 do Brasil, e nada é ajustado.
+- **(d) A descrição dos AAERs (EUA-01).** Não se aplica: o desvio estava no universo do v2 e da regra boba na descrição dos casos de AAER, que a confirmação não tem, e não toca o episódio de 8-K com o item 4.02 nem o código dele.
+
+## 8. Calendário (g)
 
 | Data | Etapa |
 | --- | --- |
 | 26/02/2027 (sexta) | Os candidatos do laboratório escolhidos (feito em 07/12/2026: a C1 e o R2a como secundárias). |
-| até 15/03/2027 (proposta) | O código da confirmação pronto, testado em dados sintéticos e no ensaio (seção 8), e este texto revisto por Roberto. |
+| até 15/03/2027 (decisão de Roberto de 08/12/2026) | O código da confirmação pronto, testado em dados sintéticos e no ensaio (seção 9), e este texto revisto por Roberto. |
 | até 31/03/2027 (quarta) | O texto registrado (o commit de registro), o código congelado (o registro de SHA-256) e os dois carimbados com o OpenTimestamps. |
 | 03/05/2027 (segunda) | Leitura anual de 2025 (descrição): o primeiro dia útil depois de 30/04/2027; baixar o `submissions.zip`, os trimestres até 2026q2 e a DFF nesse dia. |
 | 01/05/2028 (segunda) | Leitura anual de 2026 (descrição); trimestres até 2027q2. |
@@ -123,40 +136,44 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 
 Até a final, a reserva do laboratório continua: nenhum experimento do laboratório lê os dados reservados.
 
-## 8. Plano do código da confirmação
+## 9. Plano do código da confirmação
 
-### 8.1 O que já existe e pode ser reaproveitado
+### 9.1 O que já existe e pode ser reaproveitado
 
 - **Do estudo registrado (congelado):** a leitura dos trimestres com o filtro do exercício antes de abrir os números (`estudo.le_trimestre`, que recebe os exercícios como parâmetro), a versão pública no corte (`estudo.versoes`), as empresa-anos (`estudo.empresa_anos`, com a série DFF como parâmetro), os motores (`estudo.motores`), a alavancagem, o episódio (`estudo.episodios`, com a última data como parâmetro), a janela (`estudo.fim_da_janela`) e o desfecho (`estudo.desfecho`), e o bootstrap por companhia do estudo 2.
 - **Do laboratório:** a DR dentro dos decis, os decis e a C1 (`us_exp_005`), a logística com o erro por linearização (`poder`), o erro do bootstrap que refaz os decis (`poder_alerta`), o R2a e o Z'' (`us_exp_006_v2`), a variante (d) (`us_exp_008`), as fronteiras (`poder_sequencial`), Holm (`poder_r2a`), a procedência e o manifesto (`procedencia`), e a reserva (`reserva`), que hoje filtra só até 2024.
 
-### 8.2 O que falta
+### 9.2 O que falta
 
-1. **Um pacote próprio, fora do laboratório (proposta: `chiocca/confirmacao_eua/`),** que chama as funções acima sem mudar nenhuma linha delas e acrescenta só o que falta.
+1. **Um pacote próprio, fora do laboratório (`chiocca/confirmacao_eua/`, decisão de Roberto de 08/12/2026),** que chama as funções acima sem mudar nenhuma linha delas e acrescenta só o que falta.
 2. **A leitura das entregas depois de 30/04/2026:** `itens.entregas` (congelada) descarta toda entrega posterior a 30/04/2026 por uma constante, e os trimestres de `fsds.TRIMESTRES` vão até 2025q4. A confirmação precisa de uma leitura com a data-limite como parâmetro, com um teste que mostra a saída idêntica à da congelada com o limite de 30/04/2026 (nos dados sintéticos, no CI, e no `submissions.zip` local do cálculo único, fora do CI).
 3. **Uma reserva por análise:** cada análise só abre os exercícios e as datas dela (por exemplo, na intermediária, os exercícios até 2027 e os 8-K até 30/04/2029) e recusa o resto, com a conferência depois da leitura, como a reserva do laboratório.
-4. **Os downloads datados:** o `submissions.zip`, os trimestres e a DFF baixados só a partir da data da tabela da seção 7 (recusa antes), com o SHA-256 no manifesto.
-5. **A fração de informação, as fronteiras, a correção de escala e a decisão** da principal; Holm na final; as descrições; e o relatório em PT e EN gerado do JSON, com teste.
+4. **Os downloads datados:** o `submissions.zip`, os trimestres e a DFF baixados só a partir da data da tabela da seção 8 (recusa antes), com o SHA-256 no manifesto.
+5. **A fração de informação, as fronteiras, a correção de escala e a decisão** da principal; Holm na final; as descrições; as contagens das limitações herdadas (seção 7); e o relatório em PT e EN gerado do JSON, com teste.
 6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`.
 
-### 8.3 Como testar só com os dados de 2011 a 2024
+### 9.3 Como testar só com os dados de 2011 a 2024
 
 - **No CI:** só dados sintéticos, com um caso montado à mão para cada regra (a janela, o episódio, a fração, as fronteiras, a correção, Holm, a recusa da reserva), como o exemplo à mão do estudo registrado.
 - **O ensaio, fora do CI:** o pipeline inteiro com os exercícios de 2018 a 2022 no lugar dos de 2025 a 2029, deslocando tudo 7 anos: a intermediária com 2018 a 2020 "depois de 30/04/2022", só com os trimestres até 2021q2 e os 8-K até 30/04/2022; a final com 2018 a 2022 "depois de 30/04/2024", com os trimestres até 2023q2 e os 8-K até 30/04/2024; as planejadas pela média de 2013 a 2017 vezes 5. Os dados de 2018 a 2022 já foram vistos no laboratório e no resultado registrado: os números do ensaio não são evidência e só conferem o código. As contagens de empresa-anos e as DR de cada exercício do ensaio têm de bater com as do resultado registrado e do US-EXP-005 nos mesmos exercícios; a diferença, se houver, é explicada antes do congelamento.
 - **Nenhum dado reservado é lido antes do registro e do carimbo:** o ensaio usa só os arquivos já baixados (os 68 trimestres até 2025q4 e o `submissions.zip` do cálculo único), pela reserva do laboratório, que recusa qualquer exercício de 2025 em diante e qualquer 8-K posterior a 30/04/2026.
 - **Prazo:** o código pronto, congelado e carimbado junto com o texto até 31/03/2027.
 
-## 9. Decisões que ainda são de Roberto, com a recomendação de Claude
+## 10. Decisões de Roberto de 08/12/2026
 
-1. **O nome deste arquivo:** `docs/pre-registro-confirmacao-eua-rascunho.md`, com o EN em `docs/en/us-confirmation-preregistration-draft.md`; no registro, sem o "-rascunho". Recomendação: aceitar.
-2. **O erro da C1:** a frase da decisão de 07/12/2026 diz "o erro do bootstrap" para as duas secundárias, mas a definição da C1 no rascunho e nas simulações de poder (as taxas de 3,0% e 3,2%) usa o erro agrupado pela linearização. Recomendação: manter a linearização na C1 e o bootstrap no R2a, como as simulações.
-3. **As reamostragens:** 10.000, com a semente 20270430, na principal e no R2a (as simulações usaram 100 e 1.000). Recomendação: 10.000, como o estudo registrado.
-4. **A estatística z da principal** pelo desvio do bootstrap (como nas simulações), e não pelo percentil. Recomendação: o desvio.
-5. **As empresa-anos planejadas:** 12.084 (a média de 2020 a 2024 vezes 5). Recomendação: aceitar.
-6. **A regra de borda da fração** (t₁ em 0,95 ou acima: a intermediária só descreve). Recomendação: aceitar.
-7. **O v2 e a regra boba:** a seção 10 do laboratório os listava entre os candidatos de 30/11/2026; o desenho de 01/12 e 07/12 deixou só o v1 na principal. Recomendação: deixá-los fora, também como descrição, para o texto não crescer além do decidido.
-8. **O prazo final** para dados atrasados (30/04/2032). Recomendação: aceitar.
-9. **O ensaio** com 2018 a 2022 e as planejadas de 2013 a 2017. Recomendação: aceitar.
-10. **A publicação** de todo resultado, positivo ou nulo, em até 30 dias. Recomendação: aceitar.
-11. **O lugar do código:** um pacote fora do laboratório (`chiocca/confirmacao_eua/`). Recomendação: aceitar, porque o laboratório é exploratório.
-12. **A data de revisão do texto e do código:** 15/03/2027, duas semanas antes do prazo. Recomendação: aceitar.
+Roberto aceitou, em 08/12/2026, as 12 recomendações de Claude; abaixo, cada decisão e o que foi escolhido.
+
+1. **O nome deste arquivo:** `docs/pre-registro-confirmacao-eua-rascunho.md`, com o EN em `docs/en/us-confirmation-preregistration-draft.md`; no registro, sem o "-rascunho".
+2. **O erro das secundárias:** a linearização (sanduíche, agrupado por companhia) na C1 e o bootstrap por companhia que refaz os decis no R2a, como nas simulações de poder. A frase de 07/12/2026 sobre "o erro do bootstrap" estava errada para a C1; a correção, com a frase original, está na seção 1.2.
+3. **As reamostragens:** 10.000, com a semente 20270430, na principal e no R2a.
+4. **A estatística z da principal:** pelo desvio do bootstrap, e não pelo percentil.
+5. **As empresa-anos planejadas:** 12.084, a média de 2020 a 2024 vezes 5.
+6. **A regra de borda da fração:** com t₁ em 0,95 ou acima, a intermediária só descreve, e a final usa a fronteira de 1,645.
+7. **O v2 e a regra boba:** ficam fora, também como descrição.
+8. **O prazo final para dados atrasados:** 30/04/2032.
+9. **O ensaio:** com os exercícios de 2018 a 2022 e as planejadas pela média de 2013 a 2017 vezes 5 (seção 9.3).
+10. **A publicação:** todo resultado, positivo ou nulo, em PT e EN, em até 30 dias depois de cada cálculo.
+11. **O lugar do código:** o pacote `chiocca/confirmacao_eua/`, fora do laboratório, porque o laboratório é exploratório.
+12. **As datas:** o código e o texto prontos para a revisão de Roberto até 15/03/2027; o registro, o congelamento e o carimbo até 31/03/2027.
+
+Na mesma data, Roberto pediu a seção 7 (as limitações herdadas do estudo registrado) e o código da confirmação, a começar pela lista da seção 9.2.

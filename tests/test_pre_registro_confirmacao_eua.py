@@ -99,3 +99,74 @@ def test_sha256_da_tabela_das_definicoes() -> None:
             conferidas += 1
     if conferidas < len(linhas):
         pytest.skip(f"{len(linhas) - conferidas} linhas sem o commit no clone (só o histórico completo as confere)")
+
+
+def _secao(texto: str, titulo: str) -> str:
+    i = texto.index(titulo)
+    fim = texto.find("\n## ", i + 1)
+    return texto[i : fim if fim >= 0 else len(texto)]
+
+
+TITULOS = {
+    "pt": ("## 7. Limitações herdadas do estudo registrado", "## 8. Calendário (g)",
+           "## 9. Plano do código da confirmação", "## 10. Decisões de Roberto de 08/12/2026"),
+    "en": ("## 7. Limitations inherited from the registered study", "## 8. Calendar (g)",
+           "## 9. Plan for the confirmation code", "## 10. Roberto's decisions of 2026-12-08"),
+}  # fmt: skip
+FRASE_ORIGINAL = (
+    '"Decisão: a correção de escala vale só para a pergunta principal. As secundárias {C1, R2a} usam o erro do '
+    'bootstrap sem fator."'
+)
+
+
+def test_secoes_na_ordem_e_as_12_decisoes_de_08_12() -> None:
+    """Decisões de Roberto de 08/12/2026: a seção das limitações herdadas antes do calendário, a seção 10 com as 12
+    decisões e o que foi escolhido, e nenhuma decisão ainda em aberto."""
+    for lingua, texto in _textos().items():
+        posicoes = [texto.index(t) for t in TITULOS[lingua]]
+        assert posicoes == sorted(posicoes)
+        assert texto.index("## 6. ") < posicoes[0]
+        decisoes = _secao(texto, TITULOS[lingua][3])
+        assert re.findall(r"^(\d+)\. \*\*", decisoes, re.M) == [str(i) for i in range(1, 13)]
+        assert "Recomendação" not in texto and "Recommendation" not in texto
+        assert "### 9.2 " in texto and "### 8.2 " not in texto
+
+
+def test_correcao_da_frase_do_erro_sem_apagar_a_original() -> None:
+    t = _textos()
+    for lingua, texto in t.items():
+        secao_1_2 = texto[texto.index("### 1.2 ") : texto.index("### 1.3 ")]
+        assert FRASE_ORIGINAL in secao_1_2
+        assert "08/12/2026" in secao_1_2 or "2026-12-08" in secao_1_2
+    assert "na C1, o erro pela linearização (sanduíche, agrupado por companhia)" in t["pt"]
+    assert "no R2a, o erro do bootstrap por companhia que refaz os decis" in t["pt"]
+    assert "for C1, the linearization error (sandwich, clustered by company)" in t["en"]
+    assert "for R2a, the bootstrap error by company that recomputes the deciles" in t["en"]
+
+
+def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() -> None:
+    """Seção 7: as ressalvas EUA-06e, EUA-03, EUA-02 e EUA-01, com os números do JSON das contagens depois do
+    resultado (docs/eua_depois_do_resultado_contagens.json) e a frase de que as contagens não são teste."""
+    c = _json(RAIZ / "docs" / "eua_depois_do_resultado_contagens.json")
+    e, v1 = c["e_passivo_e_repetidas"], c["composicao_do_v1"]
+    numeros = [
+        (e["regra_do_passivo_total"]["diferenca_sem_minoritarios"], 0),
+        (e["nao_financeiras_na_amostra"], 0),
+        (e["reserva_sem_minoritarios_com_minoritarios_em_outra_tag"], 0),
+        (100 * v1["mscore_calculavel"] / v1["nao_financeiras"], 1),
+        (v1["em_alerta_v1"], 0),
+        (v1["so_dpo"], 0),
+        (v1["so_juro"], 0),
+        (v1["so_mscore"], 0),
+        (v1["mais_de_um"], 0),
+    ]
+    assert v1["so_dpo"] + v1["so_juro"] + v1["so_mscore"] + v1["mais_de_um"] == v1["em_alerta_v1"]
+    for lingua, texto in _textos().items():
+        secao = _secao(texto, TITULOS[lingua][0])
+        for codigo in ("EUA-06e", "EUA-03", "EUA-02", "EUA-01"):
+            assert f"({codigo})" in secao
+        for x, casas in numeros:
+            assert _num(x, casas, lingua) in secao, (lingua, x)
+        assert ("nenhuma é teste, e nenhuma muda as perguntas" in secao) or (
+            "none is a test, and none changes the questions" in secao
+        )
