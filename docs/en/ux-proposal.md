@@ -157,3 +157,11 @@ For each person and task, write down the time, the clicks, whether it was right,
 4. Changes 6 and 7.
 
 Change 8 already applies to today's charts, in the preview. Changes 5 to 9 are only implemented with Roberto's approval.
+
+**Record of 2026-12-07:**
+
+- **The three-task test:** Roberto did the test of the 3 tasks of section f in the preview and approved moving on, on 2026-12-07.
+- **The visual identity (change 10):** approved. Publication on the official site goes with the next PR, when Roberto asks; until then, only the preview, with the rehearsal of the republication (the list of differences from the official site, checked, without publishing).
+- **Change 5:** for the preview, in this order: (a) check whether the cash flow statement is already in the published data; (b) the classification rules, PT and EN, before the code; (c) the test with hand-made examples; (d) the coverage by fiscal year; (e) the screen. Only fiscal years up to 2023, inside the seal.
+- **Step (a) of change 5 (2026-12-08):** the published demonstration data only carry the cash flow statement lines the engine uses as evidence (the cash from operations and a few lines below it), not the whole statement. The rest would need reading the Brazilian base; so steps (b) to (e) wait for Roberto's decision.
+- **Changes 6 to 9:** wait.
