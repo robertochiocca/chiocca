@@ -271,7 +271,7 @@ def test_diagnostico_dos_trimestres_a_mao(painel: tuple) -> None:
     sem = calculo.estudo.FORA_SEM_VERSAO
     longa = pd.concat([s, _tardias(s, 2019, 6, sem)], ignore_index=True)
     d = ensaio.diferenca_de_trimestres(s, longa, 2019)
-    assert d["explica"] is True and d["so_depois_da_leitura_anual"] == 6 and d["so_na_leitura_anual"] == "menos de 5"
+    assert d["explica"] is True and d["so_depois_da_leitura_anual"] == 6 and d["so_na_leitura_anual"] == 0
     assert d["exclusao_das_que_so_aparecem_depois"] == {sem: 6} and d["colunas_diferentes_nas_nao_financeiras"] == []
     assert d["empresa_anos_ate_2025q4"] == d["empresa_anos_na_leitura_anual"] + 6
     nf = longa.index[(longa.exercicio == 2019) & (longa.amostra == calculo.estudo.AMOSTRA_NF)][0]
@@ -299,9 +299,15 @@ def test_a_diferenca_explicada_tem_de_fechar_a_soma(rodado: tuple, painel: tuple
     c = ensaio.compara(out, registrado, tabela, dr, {"2020": explica})
     assert c["tudo_bate"] is False and c["toda_diferenca_explicada"] is True
     assert c["diferencas"] == [{"onde": "2020", "contra": "registrado", "campo": "empresa_anos", "explicada": True}]
-    mascarada = json.loads(json.dumps(registrado))  # nos dados sintéticos, as sem versão do ensaio são "menos de 5"
-    mascarada["por_exercicio"]["2020"][sem] += 6
-    c = ensaio.compara(out, mascarada, tabela, dr, {"2020": explica})
+    com_sem_versao = json.loads(json.dumps(registrado))  # nos dados sintéticos, nenhuma sem versão no ensaio
+    com_sem_versao["por_exercicio"]["2020"][sem] += 6
+    assert out["ensaio_leitura_2020"]["leitura_anual"][sem] == 0  # o zero aparece como 0 e fecha a soma
+    c = ensaio.compara(out, com_sem_versao, tabela, dr, {"2020": explica})
+    assert c["toda_diferenca_explicada"] is True
+    assert {"onde": "2020", "contra": "registrado", "campo": sem, "explicada": True} in c["diferencas"]
+    mascarada = json.loads(json.dumps(out))  # de 1 a 4, "menos de 5": a soma não fecha
+    mascarada["ensaio_leitura_2020"]["leitura_anual"][sem] = calculo.MENOS_DE_5
+    c = ensaio.compara(mascarada, com_sem_versao, tabela, dr, {"2020": explica})
     assert c["toda_diferenca_explicada"] is False and {"onde": "2020", "contra": "registrado", "campo": sem,
                                                        "explicada": False} in c["diferencas"]  # fmt: skip
     for errado in (
@@ -344,6 +350,71 @@ def test_o_relatorio_curto_com_as_diferencas_explicadas(rodado: tuple, painel: t
     assert "o diagnóstico dos trimestres não explica a diferença" in ensaio.documento_curto(r, "pt")
 
 
+# ---- a regeneração com a máscara nova, sem nova execução ----
+
+
+def _saidas_guardadas(rodado: tuple, pasta: Path, trocar_mascaradas: bool = True) -> dict[str, dict]:
+    """Uma cópia das saídas do ensaio sintético, com a execução, como as guardadas fora do Git; sem as contagens
+    mascaradas (como as saídas reais de 577d24c), se pedido."""
+    pasta.mkdir()
+    out = {}
+    for nome in ensaio.NOMES:
+        texto = (rodado[2] / f"{nome}.json").read_text(encoding="utf-8")
+        out[nome] = json.loads(texto.replace('"menos de 5"', "7") if trocar_mascaradas else texto)
+        (pasta / f"{nome}.json").write_text(json.dumps(out[nome]), encoding="utf-8")
+    execucao = {"commit": "0" * 40, "data_do_ensaio": "2026-12-08", "reamostragens": 10000, "semente": 20270430}
+    (pasta / "execucao.json").write_text(json.dumps(execucao), encoding="utf-8")
+    return out
+
+
+def test_a_regeneracao_refaz_o_resumo_so_das_saidas_guardadas(rodado: tuple, painel: tuple, tmp_path: Path) -> None:
+    """O resumo e os relatórios refeitos das saídas guardadas e do diagnóstico do resumo anterior, com a máscara nova:
+    o "menos de 5" de uma explicação que explica volta a 0 (explicar exige zero); nada é recalculado dos dados."""
+    out = _saidas_guardadas(rodado, tmp_path / "saida")
+    u = _positivas(out, painel)
+    tabela = _laboratorio(u)
+    registrado = _registrado(painel, u)
+    registrado["por_exercicio"]["2020"]["empresa_anos"] += 6
+    dr = ensaio.do_laboratorio(tabela, range(2018, 2023))["dr_decis"]
+    trimestres = {"leitura_anual": ["2020q1", "2021q2"], "ate_o_fim_do_estudo": ["2020q1", "2025q4"]}
+    antiga = {"explica": True, "so_depois_da_leitura_anual": 6, "so_na_leitura_anual": "menos de 5",
+              "nao_financeiras_comuns": 150, "trimestres": trimestres}  # fmt: skip
+    execucao = json.loads((tmp_path / "saida" / "execucao.json").read_text(encoding="utf-8"))
+    execucao |= {"commit_da_comparacao": "1" * 40, "entradas": {ensaio.TABELA_DO_005: "b" * 64}}
+    anterior = tmp_path / "anterior.json"
+    ant = ensaio.resumo(out, ensaio.compara(out, registrado, tabela, dr, {"2020": antiga}), execucao)
+    anterior.write_text(json.dumps(ant), encoding="utf-8")
+    destinos = {"pt": tmp_path / "pt.md", "en": tmp_path / "en.md"}
+    opcoes = {"registrado": registrado, "tabela": (tabela, "b" * 64), "dr_do_005": dr}
+    r = ensaio.regenera(tmp_path / "saida", anterior, HOJE, tmp_path / "r.json", destinos, **opcoes)
+    assert r["comparacao"]["explicacoes"]["2020"]["so_na_leitura_anual"] == 0
+    assert r["comparacao"]["toda_diferenca_explicada"] is True and r["analises"] == ant["analises"]
+    g = r["execucao"]["regeneracao"]
+    assert g["data"] == "2026-12-08" and g["resumo_anterior"] == ensaio.sha256(anterior)
+    assert re.fullmatch(r"[0-9a-f]{40}", g["base"]) and r["execucao"]["commit_da_comparacao"] == "1" * 40
+    assert json.loads((tmp_path / "r.json").read_text(encoding="utf-8")) == r
+    for lang, caminho in destinos.items():
+        assert caminho.read_text(encoding="utf-8") == ensaio.documento_curto(r, lang)
+    assert "Regenerado sem nova execução em 08/12/2026" in destinos["pt"].read_text(encoding="utf-8")
+    assert "Regenerated without a new run on 2026-12-08" in destinos["en"].read_text(encoding="utf-8")
+    # as recusas: a explicação que não explica, a tabela trocada, os exercícios a explicar e as saídas mascaradas
+    for errada in ({**antiga, "explica": False}, {**antiga, "nao_financeiras_comuns": "menos de 5"}):
+        ant_e = ensaio.resumo(out, ensaio.compara(out, registrado, tabela, dr, {"2020": errada}), execucao)
+        anterior.write_text(json.dumps(ant_e), encoding="utf-8")
+        with pytest.raises(SystemExit, match="explicação guardada"):
+            ensaio.regenera(tmp_path / "saida", anterior, HOJE, tmp_path / "r.json", destinos, **opcoes)
+    anterior.write_text(json.dumps(ant), encoding="utf-8")
+    with pytest.raises(SystemExit, match="tabela do US-EXP-005"):
+        ensaio.regenera(tmp_path / "saida", anterior, HOJE, tmp_path / "r.json", destinos,
+                        **(opcoes | {"tabela": (tabela, "c" * 64)}))  # fmt: skip
+    registrado["por_exercicio"]["2020"]["empresa_anos"] -= 6
+    with pytest.raises(SystemExit, match="exercícios a explicar"):
+        ensaio.regenera(tmp_path / "saida", anterior, HOJE, tmp_path / "r.json", destinos, **opcoes)
+    _saidas_guardadas(rodado, tmp_path / "mascaradas", trocar_mascaradas=False)
+    with pytest.raises(SystemExit, match="saídas guardadas"):
+        ensaio.regenera(tmp_path / "mascaradas", anterior, HOJE, tmp_path / "r.json", destinos, **opcoes)
+
+
 # ---- os arquivos versionados do ensaio de 08/12/2026 (rodado fora do CI, nos arquivos já baixados) ----
 
 
@@ -376,6 +447,11 @@ def test_o_resumo_versionado_do_ensaio() -> None:
     assert re.fullmatch(r"[0-9a-f]{40}", ex["commit"]) and ex["reamostragens"] == 10000 and ex["semente"] == 20270430
     assert re.fullmatch(r"[0-9a-f]{40}", ex["commit_da_comparacao"])
     assert ex["data_da_comparacao"] >= ex["data_do_ensaio"]
+    if "regeneracao" in ex:  # a máscara nova (decisão de Roberto de 08/12/2026), sem nova execução
+        g = ex["regeneracao"]
+        assert re.fullmatch(r"[0-9a-f]{40}", g["base"]) and re.fullmatch(r"[0-9a-f]{64}", g["resumo_anterior"])
+        assert g["data"] >= ex["data_da_comparacao"]
+    assert ensaio.mascaradas(r) == []  # no ensaio, nenhuma contagem publicada de 1 a 4; o zero aparece como 0
     assert ex["entradas"][ensaio.REFERENCIA.name] == ensaio.sha256(ensaio.REFERENCIA)
     assert ex["entradas"]["eua_dff.csv"] == ensaio.sha256(ensaio.dff.ARQUIVO)
     manifesto = {x["arquivo"]: x["sha256"] for x in calculo.sec.le_manifesto(calculo.sec.MANIFESTO)}

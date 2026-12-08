@@ -145,7 +145,10 @@ def test_universo_contagens_e_grupos() -> None:
     )
     u = calculo.universo(s, LEITURA_2018)
     assert u.cd_cvm.tolist() == ["1", "4"] and u.em_alerta.dtype == bool and list(u.index) == [0, 1]
-    assert calculo.conta(4) == "menos de 5" and calculo.conta(0) == "menos de 5" and calculo.conta(5) == 5
+    assert calculo.conta(4) == "menos de 5" and calculo.conta(1) == "menos de 5" and calculo.conta(5) == 5
+    assert calculo.conta(0) == 0 and calculo.conta(np.int64(0)) == 0  # o zero não identifica nenhuma companhia
+    assert calculo.taxa(0, 10) == 0.0 and calculo.taxa(4, 10) is None and calculo.taxa(5, 10) == 0.5
+    assert calculo.taxa(0, 0) is None
     assert calculo.taxa(4, 100) is None and calculo.taxa(5, 100) == 0.05 and calculo.taxa(0, 0) is None
     ini, tam = calculo.grupos(np.array(["1", "1", "2", "3", "3", "3"]))
     assert ini.tolist() == [0, 2, 3] and tam.tolist() == [2, 1, 3]
@@ -229,8 +232,8 @@ def test_c1_pela_logistica_do_laboratorio() -> None:
 
 def test_limitacoes_com_menos_de_5() -> None:
     """Num exercício: 14 não financeiras (12 avaliadas) e 2 financeiras fora; a alternativa do passivo em 6; o M-score
-    calculável em 7; alertas: 5 só pelo DPO, 1 só pelo juro, 2 por mais de um. As contagens abaixo de 5 aparecem como
-    "menos de 5"; as financeiras não entram."""
+    calculável em 7; alertas: 5 só pelo DPO, 1 só pelo juro, 2 por mais de um e nenhum só pelo M-score. As contagens
+    de 1 a 4 aparecem como "menos de 5", e o zero, como 0; as financeiras não entram."""
     linhas, detalhe = [], {}
     for i in range(16):
         nf = i < 14
@@ -249,7 +252,7 @@ def test_limitacoes_com_menos_de_5() -> None:
             "mscore_calculavel": 7,
             "avaliadas_v1": 12,
             "em_alerta_v1": 8,
-            "so_mscore": "menos de 5",
+            "so_mscore": 0,
             "so_dpo": 5,
             "so_juro": "menos de 5",
             "mais_de_um": "menos de 5",
@@ -386,7 +389,7 @@ def test_descricoes_sao_lidas_depois_do_desfecho_e_com_as_versoes_da_amostra() -
     assert calculo.TAGS_DO_Z2 <= calculo.TAGS_DAS_DESCRICOES and set(mapa.TAGS_DO_MAPA) <= calculo.TAGS_DAS_DESCRICOES
     d = r["descricoes"]
     assert d["v1_nos_decis_do_z2"]["dr"] is None  # sem os lucros retidos e o EBIT, nenhum Z''
-    assert d["variante_d"]["em_alerta"] == "menos de 5"  # sem as contas, nenhum M da (d)
+    assert d["variante_d"]["em_alerta"] == 0  # sem as contas, nenhum M da (d)
     assert set(d["sem_entrega_depois_do_corte"]) == {str(a) for a in range(2018, 2023)}
 
 

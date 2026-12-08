@@ -5,7 +5,8 @@ decisão, as secundárias na final, as descrições e as contagens das limitaç�
 As funções recebem a tabela das empresa-anos já lida pela reserva e passada pelas funções congeladas
 (`estudo.empresa_anos` e `estudo.motores`), e chamam as do estudo e as do laboratório sem mudar nenhuma linha. A
 leitura dos 8-K só é chamada depois de a fração e a fronteira ficarem guardadas. Só agregados: nenhuma lista nem ordem
-de companhias por alerta; contagem com menos de 5 empresa-anos aparece como "menos de 5". Alerta, não acusação.
+de companhias por alerta; contagem de 1 a 4 empresa-anos aparece como "menos de 5", e o zero, como 0 (seção 0).
+Alerta, não acusação.
 """
 
 from __future__ import annotations
@@ -57,13 +58,15 @@ def _f(x: float) -> float | None:
 
 
 def conta(n: int | np.integer) -> int | str:
-    """A contagem publicada: "menos de 5" abaixo de 5 empresa-anos (seção 7)."""
-    return int(n) if n >= MINIMO else MENOS_DE_5
+    """A contagem publicada: "menos de 5" de 1 a 4 empresa-anos; o zero fica 0, porque não identifica nenhuma companhia
+    (seção 0; decisão de Roberto de 08/12/2026)."""
+    return int(n) if n == 0 or n >= MINIMO else MENOS_DE_5
 
 
 def taxa(numerador: int | np.integer, denominador: int) -> float | None:
-    """A taxa publicada; ausente sem denominador ou quando o numerador aparece como "menos de 5"."""
-    return None if denominador == 0 or numerador < MINIMO else float(numerador) / denominador
+    """A taxa publicada; ausente sem denominador ou quando o numerador aparece como "menos de 5" (de 1 a 4); com
+    numerador 0, a taxa é 0 (seção 0; decisão de Roberto de 08/12/2026)."""
+    return None if denominador == 0 or 0 < numerador < MINIMO else float(numerador) / denominador
 
 
 def universo(s: pd.DataFrame, a: Analise, exercicios: Iterable[int] | None = None) -> pd.DataFrame:

@@ -160,9 +160,10 @@ def test_regras_de_texto() -> None:
         assert "fewer than" not in docs["pt"]
         mascaradas = json.dumps(r).count('"menos de 5"')
         assert mascaradas > 0  # o painel sintético tem contagens pequenas
-        # cada contagem mascarada, mais a frase da regra (que diz "menos de 5" duas vezes em PT e "fewer than 5" uma
-        # vez em EN)
-        assert docs["en"].count("fewer than 5") == mascaradas + 1 and docs["pt"].count("menos de 5") == mascaradas + 2
+        # cada contagem mascarada, mais a frase da regra (que diz "menos de 5" uma vez em PT e "fewer than 5" uma vez em
+        # EN); o zero aparece como 0
+        assert docs["en"].count("fewer than 5") == mascaradas + 1 and docs["pt"].count("menos de 5") == mascaradas + 1
+        assert "o zero, como 0" in docs["pt"] and "zero as 0" in docs["en"]
 
 
 def test_so_agregados_no_json_e_no_relatorio() -> None:

@@ -2,12 +2,13 @@
 
 **Ensaio do código, não é resultado.**
 
-O pipeline inteiro da confirmação (rascunho do pré-registro, seção 9.3) rodou nos exercícios de 2018 a 2022, no lugar dos de 2025 a 2029, com tudo deslocado 7 anos e só com os arquivos já baixados. Esses dados já foram vistos no laboratório e no resultado registrado: os números abaixo não são evidência e só conferem o código. As saídas inteiras de cada análise ficaram fora do Git; aqui, só os agregados da comparação, gerados de [`confirmacao_eua_ensaio.json`](confirmacao_eua_ensaio.json). Contagem com menos de 5 empresa-anos aparece como "menos de 5". Alerta, não acusação.
+O pipeline inteiro da confirmação (rascunho do pré-registro, seção 9.3) rodou nos exercícios de 2018 a 2022, no lugar dos de 2025 a 2029, com tudo deslocado 7 anos e só com os arquivos já baixados. Esses dados já foram vistos no laboratório e no resultado registrado: os números abaixo não são evidência e só conferem o código. As saídas inteiras de cada análise ficaram fora do Git; aqui, só os agregados da comparação, gerados de [`confirmacao_eua_ensaio.json`](confirmacao_eua_ensaio.json). Contagem de 1 a 4 empresa-anos aparece como "menos de 5", e o zero, como 0. Alerta, não acusação.
 
 ## Execução
 
 - Commit do código: `577d24c`
 - Commit da comparação e do diagnóstico: `577d24c`
+- Regenerado sem nova execução em 08/12/2026, das saídas guardadas e do diagnóstico de `577d24c`, com a máscara nova (o zero como 0; decisão de Roberto de 08/12/2026); o código é o do commit que versiona este relatório, sobre `2225208`
 - Data do ensaio: 08/12/2026
 - Reamostragens e semente: 10.000; `20270430`
 - Entradas (SHA-256):
@@ -36,7 +37,7 @@ A tabela por empresa-ano do US-EXP-005 reproduz a DR do v1 dentro dos decis de 2
 
 ### Por exercício: contagens contra o resultado registrado
 
-Quando as duas contagens aparecem como "menos de 5", "sim" quer dizer que as duas estão abaixo de 5; a DR simples só é refeita das contagens quando nenhuma delas está mascarada.
+Quando as duas contagens aparecem como "menos de 5", "sim" quer dizer que as duas vão de 1 a 4; a DR simples só é refeita das contagens quando nenhuma delas está mascarada.
 
 | Exercício | Fonte | Empresa-anos | Sem versão | Financeiras | SPAC | Sem receita | Não financeiras | Avaliadas v1 | Em alerta | Positivas | Positivas em alerta |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

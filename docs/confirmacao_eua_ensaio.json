@@ -18,6 +18,12 @@
    "eua_dff.csv": "dde81ce4ff14adbff6fa161e0059bdafad19f047810a83d407b3dec72629602f",
    "US-EXP-005-v1_empresa_anos.csv": "0d6d77a407eaebb0ed1f1e540e29c936c055a43f663d8a4c4e05cb05eb5a0ab1",
    "confirmacao_eua_referencia_cobertura.json": "2e9b901cda19867fd2ec1643b699f899519a70ecb6d5764ba4375f83a2876998"
+  },
+  "regeneracao": {
+   "data": "2026-12-08",
+   "base": "2225208ccc6a20042dcc574d1a104968e1b05324",
+   "resumo_anterior": "7f9a5b82e127d11528d2a8da5529ae869bfff3a68051607492c374fde9fc7867",
+   "motivo": "a máscara nova: o zero como 0 (decisão de Roberto de 08/12/2026)"
   }
  },
  "planejadas": 13003,
@@ -564,7 +570,7 @@
     "exclusao_das_que_so_aparecem_depois": {
      "fora_sem_versao_publica": 130
     },
-    "so_na_leitura_anual": "menos de 5",
+    "so_na_leitura_anual": 0,
     "exclusao_igual_nas_comuns": true,
     "nao_financeiras_comuns": 3529,
     "colunas_diferentes_nas_nao_financeiras": [],
@@ -591,7 +597,7 @@
     "exclusao_das_que_so_aparecem_depois": {
      "fora_sem_versao_publica": 151
     },
-    "so_na_leitura_anual": "menos de 5",
+    "so_na_leitura_anual": 0,
     "exclusao_igual_nas_comuns": true,
     "nao_financeiras_comuns": 3278,
     "colunas_diferentes_nas_nao_financeiras": [],
@@ -618,7 +624,7 @@
     "exclusao_das_que_so_aparecem_depois": {
      "fora_sem_versao_publica": 119
     },
-    "so_na_leitura_anual": "menos de 5",
+    "so_na_leitura_anual": 0,
     "exclusao_igual_nas_comuns": true,
     "nao_financeiras_comuns": 3437,
     "colunas_diferentes_nas_nao_financeiras": [],
@@ -645,7 +651,7 @@
     "exclusao_das_que_so_aparecem_depois": {
      "fora_sem_versao_publica": 61
     },
-    "so_na_leitura_anual": "menos de 5",
+    "so_na_leitura_anual": 0,
     "exclusao_igual_nas_comuns": true,
     "nao_financeiras_comuns": 3734,
     "colunas_diferentes_nas_nao_financeiras": [],
@@ -672,7 +678,7 @@
     "exclusao_das_que_so_aparecem_depois": {
      "fora_sem_versao_publica": 66
     },
-    "so_na_leitura_anual": "menos de 5",
+    "so_na_leitura_anual": 0,
     "exclusao_igual_nas_comuns": true,
     "nao_financeiras_comuns": 3631,
     "colunas_diferentes_nas_nao_financeiras": [],

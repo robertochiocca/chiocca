@@ -46,8 +46,8 @@ T: dict[str, dict[str, str]] = {
         ),
         "registrada": "**Análise da confirmação registrada, pelo calendário do pré-registro.**",
         "regras": (
-            "Só agregados: nenhuma lista nem ordem de companhias por alerta; contagem com menos de 5 empresa-anos "
-            'aparece como "menos de 5". Alerta, não acusação.'
+            "Só agregados: nenhuma lista nem ordem de companhias por alerta; contagem de 1 a 4 empresa-anos aparece "
+            'como "menos de 5", e o zero, como 0. Alerta, não acusação.'
         ),
         "resumo": "## Resumo",
         "analise": (
@@ -150,6 +150,7 @@ T: dict[str, dict[str, str]] = {
         "em_empresa_ano_da_analise": "Episódios na janela de alguma empresa-ano da análise",
         "pp": "p.p.",
         "ausente": "—",
+        "nenhuma": "nenhuma",
         "menos_de_5": "menos de 5",
     },
     "en": {
@@ -161,8 +162,8 @@ T: dict[str, dict[str, str]] = {
         ),
         "registrada": "**Analysis of the registered confirmation, on the preregistration calendar.**",
         "regras": (
-            "Aggregates only: no list or ranking of companies by alert; a count under 5 company-years appears as "
-            '"fewer than 5". Alert, not accusation.'
+            "Aggregates only: no list or ranking of companies by alert; a count from 1 to 4 company-years appears as "
+            '"fewer than 5", and zero as 0. Alert, not accusation.'
         ),
         "resumo": "## Summary",
         "analise": (
@@ -264,6 +265,7 @@ T: dict[str, dict[str, str]] = {
         "em_empresa_ano_da_analise": "Episodes in the window of some company-year of the analysis",
         "pp": "pp",
         "ausente": "—",
+        "nenhuma": "none",
         "menos_de_5": "fewer than 5",
     },
 }
@@ -299,6 +301,11 @@ def contagem(x: int | str | None, lang: str) -> str:
     if x == MENOS_DE_5:
         return T[lang]["menos_de_5"]
     return numero(float(x), 0, lang)
+
+
+def contagem_no_texto(x: int | str | None, lang: str) -> str:
+    """Uma contagem numa frase: o zero vira "nenhuma" ("none" em EN); o resto como em `contagem` (seção 0)."""
+    return T[lang]["nenhuma"] if x == 0 and not isinstance(x, bool) else contagem(x, lang)
 
 
 def pontos(x: float | None, lang: str) -> str:
@@ -373,7 +380,7 @@ def _resumo(r: Mapping[str, Any], lang: str) -> list[str]:
     )
     if r.get("data_real_do_calculo"):
         out.append(t["data_real"].format(data=r["data_real_do_calculo"]))
-    out.append(t["observadas"].format(n=contagem(r["observadas"], lang)))
+    out.append(t["observadas"].format(n=contagem_no_texto(r["observadas"], lang)))
     f = r.get("fracao")
     if f:
         linha = t["fracao"].format(

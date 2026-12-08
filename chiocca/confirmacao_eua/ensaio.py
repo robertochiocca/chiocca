@@ -13,8 +13,8 @@ A comparação (seção 9.3): por exercício, as contagens da leitura anual do e
 v1 dentro dos decis de alavancagem contra a do US-EXP-005, refeita, com as mesmas funções, da tabela por empresa-ano que
 ele gravou fora do Git (`US-EXP-005-v1_empresa_anos.csv`, lida pela reserva do laboratório), conferida antes contra a
 DR de 2011 a 2024 publicada no JSON dele. Na intermediária e na final, as mesmas contagens somadas e a DR dentro dos
-decis com os exercícios juntos. Só agregados, com "menos de 5" abaixo de 5 empresa-anos; nenhuma lista nem ordem de
-companhias. Alerta, não acusação.
+decis com os exercícios juntos. Só agregados, com "menos de 5" de 1 a 4 empresa-anos e o zero como 0 (seção 0 do
+rascunho); nenhuma lista nem ordem de companhias. Alerta, não acusação.
 
 A referência de cobertura é a média, de 2020 a 2024, da fração das não financeiras com cada conta do mapa congelado
 (`calculo.cobertura`), lida pela reserva da confirmação com os exercícios até 2024 e os trimestres até 2025q2; vai
@@ -484,12 +484,17 @@ T: dict[str, dict[str, Any]] = {
             "2022, no lugar dos de 2025 a 2029, com tudo deslocado 7 anos e só com os arquivos já baixados. Esses "
             "dados já foram vistos no laboratório e no resultado registrado: os números abaixo não são evidência e só "
             "conferem o código. As saídas inteiras de cada análise ficaram fora do Git; aqui, só os agregados da "
-            "comparação, gerados de [`confirmacao_eua_ensaio.json`](confirmacao_eua_ensaio.json). Contagem com menos "
-            'de 5 empresa-anos aparece como "menos de 5". Alerta, não acusação.'
+            "comparação, gerados de [`confirmacao_eua_ensaio.json`](confirmacao_eua_ensaio.json). Contagem de 1 a 4 "
+            'empresa-anos aparece como "menos de 5", e o zero, como 0. Alerta, não acusação.'
         ),
         "execucao": "## Execução",
         "commit": "Commit do código",
         "commit_comparacao": "Commit da comparação e do diagnóstico",
+        "regeneracao": (
+            "Regenerado sem nova execução em {data}, das saídas guardadas e do diagnóstico de `{diag}`, com a máscara "
+            "nova (o zero como 0; decisão de Roberto de 08/12/2026); o código é o do commit que versiona este "
+            "relatório, sobre `{base}`"
+        ),
         "data": "Data do ensaio",
         "reamostragens": "Reamostragens e semente",
         "entradas": "Entradas (SHA-256)",
@@ -524,7 +529,7 @@ T: dict[str, dict[str, Any]] = {
         ),
         "por_exercicio": "### Por exercício: contagens contra o resultado registrado",
         "mascara": (
-            'Quando as duas contagens aparecem como "menos de 5", "sim" quer dizer que as duas estão abaixo de 5; '
+            'Quando as duas contagens aparecem como "menos de 5", "sim" quer dizer que as duas vão de 1 a 4; '
             "a DR simples só é refeita das contagens quando nenhuma delas está mascarada."
         ),
         "drs": "### Por exercício: as DR",
@@ -576,12 +581,17 @@ T: dict[str, dict[str, Any]] = {
             "place of 2025 to 2029, with everything shifted 7 years and only with the files already downloaded. These "
             "data were already seen in the lab and in the registered result: the numbers below are not evidence and "
             "only check the code. Each analysis's full outputs stayed outside Git; here, only the comparison's "
-            "aggregates, generated from [`confirmacao_eua_ensaio.json`](../confirmacao_eua_ensaio.json). A count of "
-            'fewer than 5 firm-years appears as "fewer than 5". An alert, not an accusation.'
+            "aggregates, generated from [`confirmacao_eua_ensaio.json`](../confirmacao_eua_ensaio.json). A count of 1 "
+            'to 4 firm-years appears as "fewer than 5", and zero as 0. An alert, not an accusation.'
         ),
         "execucao": "## Run",
         "commit": "Code commit",
         "commit_comparacao": "Comparison and diagnosis commit",
+        "regeneracao": (
+            "Regenerated without a new run on {data}, from the stored outputs and the diagnosis of `{diag}`, with the "
+            "new mask (zero as 0; Roberto's decision of 2026-12-08); the code is that of the commit that versions this "
+            "report, on top of `{base}`"
+        ),
         "data": "Rehearsal date",
         "reamostragens": "Resamples and seed",
         "entradas": "Inputs (SHA-256)",
@@ -616,7 +626,7 @@ T: dict[str, dict[str, Any]] = {
         ),
         "por_exercicio": "### By fiscal year: counts against the registered result",
         "mascara": (
-            'When both counts appear as "fewer than 5", "yes" means that both are below 5; the simple DR is only '
+            'When both counts appear as "fewer than 5", "yes" means that both are from 1 to 4; the simple DR is only '
             "recomputed from the counts when none of them is masked."
         ),
         "drs": "### By fiscal year: the DRs",
@@ -696,6 +706,10 @@ def documento_curto(r: Mapping[str, Any], lang: str) -> str:
     out += [f"- {t['commit']}: `{ex['commit'][:7]}`"]
     if "commit_da_comparacao" in ex:
         out.append(f"- {t['commit_comparacao']}: `{ex['commit_da_comparacao'][:7]}`")
+    if "regeneracao" in ex:
+        g = ex["regeneracao"]
+        diag = ex["commit_da_comparacao"][:7]
+        out.append("- " + t["regeneracao"].format(data=_data(g["data"], lang), diag=diag, base=g["base"][:7]))
     out.append(f"- {t['data']}: {_data(ex['data_do_ensaio'], lang)}")
     out += [f"- {t['reamostragens']}: {_n(ex['reamostragens'], lang)}; `{ex['semente']}`", f"- {t['entradas']}:"]
     out += [f"  - `{nome}`: `{sha}`" for nome, sha in ex["entradas"].items()]
@@ -860,6 +874,74 @@ def compara_e_escreve(
     return r
 
 
+# ---- a regeneração com a máscara nova, sem nova execução ----
+
+
+def mascaradas(valor: Any, onde: str = "") -> list[str]:
+    """Onde aparece "menos de 5" num JSON."""
+    if isinstance(valor, Mapping):
+        return [x for k, v in valor.items() for x in mascaradas(v, f"{onde}/{k}")]
+    if isinstance(valor, list):
+        return [x for i, v in enumerate(valor) for x in mascaradas(v, f"{onde}/{i}")]
+    return [onde] if valor == calculo.MENOS_DE_5 else []
+
+
+def explicacao_na_mascara_nova(ex: Mapping[str, Any]) -> dict[str, Any]:
+    """Uma explicação guardada com a máscara antiga (de 0 a 4 como "menos de 5") na máscara nova (o zero como 0; seção
+    0 do rascunho). Só "so_na_leitura_anual" volta a 0, e só quando o diagnóstico explica, porque explicar exige que ela
+    seja zero (`diferenca_de_trimestres`); qualquer outro "menos de 5" pode ser 0 ou de 1 a 4, e aí só um novo
+    diagnóstico diria: a regeneração para."""
+    out = dict(ex)
+    if ex.get("explica") is True and ex.get("so_na_leitura_anual") == calculo.MENOS_DE_5:
+        out["so_na_leitura_anual"] = 0
+    if resto := mascaradas(out):
+        raise SystemExit(f"ensaio: contagem mascarada na explicação guardada, sem como saber se é 0: {resto}")
+    return out
+
+
+def regenera(
+    saida: Path,
+    anterior: Path,
+    hoje: date,
+    resumo_destino: Path,
+    destinos: Mapping[str, Path],
+    registrado: Mapping[str, Any] | None = None,
+    tabela: tuple[pd.DataFrame, str] | None = None,
+    dr_do_005: float | None = None,
+) -> dict[str, Any]:
+    """O resumo e os relatórios curtos refeitos só das saídas já calculadas (`saida`) e do diagnóstico guardado no
+    resumo anterior, com a máscara nova (decisão de Roberto de 08/12/2026), sem nova execução e sem abrir nenhum dado.
+    Para se alguma saída guardada tiver "menos de 5" (gravada com a máscara antiga, pode ser 0), se os exercícios a
+    explicar mudarem ou se a tabela do US-EXP-005 não for a da comparação anterior."""
+    resultados = le_saidas(saida)
+    if resto := mascaradas(resultados):
+        raise SystemExit(f"ensaio: contagem mascarada nas saídas guardadas, sem como saber se é 0: {resto[:5]}")
+    ant = json.loads(anterior.read_text(encoding="utf-8"))
+    ens = json.loads((saida / "execucao.json").read_text(encoding="utf-8"))
+    execucao = dict(ant["execucao"])
+    if any(execucao.get(k) != v for k, v in ens.items()):
+        raise SystemExit("ensaio: o resumo anterior não é o destas saídas")
+    registrado = registrado if registrado is not None else json.loads(decisao.RESULTADO.read_text(encoding="utf-8"))
+    explicacoes = {a: explicacao_na_mascara_nova(x) for a, x in ant["comparacao"].get("explicacoes", {}).items()}
+    if sorted(explicacoes) != [str(a) for a in a_explicar(resultados, registrado)]:
+        raise SystemExit("ensaio: os exercícios a explicar mudaram; só um novo diagnóstico os explicaria")
+    t, sha_tabela = tabela if tabela is not None else _tabela_do_005()
+    if execucao["entradas"].get(TABELA_DO_005) != sha_tabela:
+        raise SystemExit("ensaio: a tabela do US-EXP-005 não é a da comparação anterior")
+    dr = dr_do_005 if dr_do_005 is not None else _dr_publicada_do_005()
+    comparacao = compara(resultados, registrado, t, dr, explicacoes)
+    execucao["regeneracao"] = {
+        "data": hoje.isoformat(),
+        "base": commit(),
+        "resumo_anterior": sha256(anterior),
+        "motivo": "a máscara nova: o zero como 0 (decisão de Roberto de 08/12/2026)",
+    }
+    r = resumo(resultados, comparacao, execucao)
+    _json(resumo_destino, r)
+    escreve_relatorios(r, destinos)
+    return r
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     p = argparse.ArgumentParser(prog="python -m chiocca.confirmacao_eua.ensaio", description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest="comando", required=True)
@@ -872,11 +954,20 @@ def main(argv: Sequence[str] | None = None) -> None:
         x.add_argument("--pt", type=Path, default=RELATORIOS["pt"])
         x.add_argument("--en", type=Path, default=RELATORIOS["en"])
         x.add_argument("--referencia", type=Path, default=REFERENCIA)
+    g = sub.add_parser("regenera", help="o resumo e os relatórios refeitos das saídas guardadas, sem nova execução")
+    g.add_argument("--saida", type=Path, required=True, help="a pasta das saídas inteiras, fora do Git")
+    g.add_argument("--anterior", type=Path, required=True, help="o resumo anterior, com o diagnóstico guardado")
+    g.add_argument("--resumo", type=Path, default=RESUMO)
+    g.add_argument("--pt", type=Path, default=RELATORIOS["pt"])
+    g.add_argument("--en", type=Path, default=RELATORIOS["en"])
     a = p.parse_args(argv)
     hoje = date.today()
     if a.comando == "referencia":
         r = {"execucao": {"commit": commit(), "data": hoje.isoformat(), "dff": sha256(dff.ARQUIVO)}, **referencia(hoje)}
         _json(a.destino, r)
+        return
+    if a.comando == "regenera":
+        regenera(a.saida, a.anterior, hoje, a.resumo, {"pt": a.pt, "en": a.en})
         return
     if a.comando == "ensaio":
         inicio = datetime.now(timezone.utc).isoformat(timespec="seconds")

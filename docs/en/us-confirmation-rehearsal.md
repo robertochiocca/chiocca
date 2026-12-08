@@ -2,12 +2,13 @@
 
 **Code rehearsal, not a result.**
 
-The whole confirmation pipeline (preregistration draft, section 9.3) ran on fiscal years 2018 to 2022, in place of 2025 to 2029, with everything shifted 7 years and only with the files already downloaded. These data were already seen in the lab and in the registered result: the numbers below are not evidence and only check the code. Each analysis's full outputs stayed outside Git; here, only the comparison's aggregates, generated from [`confirmacao_eua_ensaio.json`](../confirmacao_eua_ensaio.json). A count of fewer than 5 firm-years appears as "fewer than 5". An alert, not an accusation.
+The whole confirmation pipeline (preregistration draft, section 9.3) ran on fiscal years 2018 to 2022, in place of 2025 to 2029, with everything shifted 7 years and only with the files already downloaded. These data were already seen in the lab and in the registered result: the numbers below are not evidence and only check the code. Each analysis's full outputs stayed outside Git; here, only the comparison's aggregates, generated from [`confirmacao_eua_ensaio.json`](../confirmacao_eua_ensaio.json). A count of 1 to 4 firm-years appears as "fewer than 5", and zero as 0. An alert, not an accusation.
 
 ## Run
 
 - Code commit: `577d24c`
 - Comparison and diagnosis commit: `577d24c`
+- Regenerated without a new run on 2026-12-08, from the stored outputs and the diagnosis of `577d24c`, with the new mask (zero as 0; Roberto's decision of 2026-12-08); the code is that of the commit that versions this report, on top of `2225208`
 - Rehearsal date: 2026-12-08
 - Resamples and seed: 10,000; `20270430`
 - Inputs (SHA-256):
@@ -36,7 +37,7 @@ The US-EXP-005 firm-year table reproduces the v1 DR within deciles for 2011 to 2
 
 ### By fiscal year: counts against the registered result
 
-When both counts appear as "fewer than 5", "yes" means that both are below 5; the simple DR is only recomputed from the counts when none of them is masked.
+When both counts appear as "fewer than 5", "yes" means that both are from 1 to 4; the simple DR is only recomputed from the counts when none of them is masked.
 
 | Fiscal year | Source | Firm-years | No version | Financials | SPAC | No revenue | Non-financials | Assessed v1 | On alert | Positives | Positives on alert |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

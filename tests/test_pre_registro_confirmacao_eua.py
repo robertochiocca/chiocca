@@ -187,14 +187,19 @@ def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> No
 
     assert len(fsds.TRIMESTRES) == 68 and decisao.BONFERRONI == decisao.ALFA / 2
     frases = {
-        "pt": {"0. ": [f'"{relatorio.MENOS_DE_5}"', "numerador fique abaixo de 5 fica ausente"],
+        "pt": {"0. ": [f'uma contagem de 1 a 4 aparece como "{relatorio.MENOS_DE_5}"',
+                       'o zero aparece como 0 ("nenhuma"',
+                       "fica ausente só quando o numerador vai de 1 a 4", "com numerador 0 a taxa é 0",
+                       "um zero não identifica nenhuma companhia"],
                "1.2": ["(Bonferroni para a família de 2)", "relatada como não calculada"],
                "1.3": ["DR ± 1,96 × o erro do bootstrap por companhia que refaz os decis", "ausência dos dois"],
                "2. ": ["68 trimestres até 2025q4", "o cálculo para, e isso vai para os desvios", "baixado em outro dia",
                        "data/eua/confirmacao/<análise>/dff.csv", "só as datas de entrega deles"],
                "5. ": ["sem abrir o conteúdo", "Um trimestre ainda não publicado", "e 1 na final"],
                "6. ": ["criado vazio no congelamento", "Nenhum desses arquivos é criado antes do congelamento"]},
-        "en": {"0. ": ['"fewer than 5"', "numerator is below 5 is left out"],
+        "en": {"0. ": ['a count from 1 to 4 is shown as "fewer than 5"', 'zero is shown as 0 ("none"',
+                       "left out only when its numerator is from 1 to 4", "with a numerator of 0 the rate is 0",
+                       "a zero identifies no company"],
                "1.2": ["(Bonferroni for the family of 2)", "reported as not calculated"],
                "1.3": ["RD ± 1.96 × the error of the bootstrap by company that recomputes the deciles",
                        "both are absent"],
@@ -293,13 +298,14 @@ def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
     assert decisao.fronteira_final(decisao.fronteira_intermediaria(0.05), 0.4) == c2
     frases = {
         "pt": {"5. ": ["(t₁ abaixo de cerca de 0,0565)", "a intermediária testa, mas não pode parar",
-                       f"(c2 = {_num(c2, 5, 'pt')})", "espera a aprovação de Roberto"],
+                       f"(c2 = {_num(c2, 5, 'pt')})",
+                       "saiu do teste sintético do ensaio (decisão de Roberto de 08/12/2026)"],
                "9.3": ["pela reserva da confirmação (`chiocca.confirmacao_eua.reserva`)",
                        "qualquer trimestre depois de 2025q4", '"ensaio do código, não é resultado"',
                        "`python -m chiocca.confirmacao_eua.ensaio`",
                        "calculada antes do ensaio, com dados reais e os exercícios só até 2024"]},
         "en": {"5. ": ["(t₁ below about 0.0565)", "the interim tests but cannot stop", f"(c2 = {_num(c2, 5, 'en')})",
-                       "awaits Roberto's approval"],
+                       "came out of the rehearsal's synthetic test (Roberto's decision of 2026-12-08)"],
                "9.3": ["through the confirmation reserve (`chiocca.confirmacao_eua.reserva`)", "any quarter after "
                        "2025q4", '"code rehearsal, not a result"', "`python -m chiocca.confirmacao_eua.ensaio`",
                        "computed before the rehearsal, with real data and fiscal years only up to 2024"]},
