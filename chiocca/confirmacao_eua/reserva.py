@@ -5,10 +5,11 @@ laboratório (`chiocca.laboratorio.reserva`).
 Os dados reservados são os 10-K e 10-K/A de exercício de 2025 em diante, os 8-K e 8-K/A entregues depois de
 30/04/2026 e os trimestres dos Financial Statement Data Sets depois de 2025q4. Uma análise que toca qualquer um deles
 só é aberta depois do registro e do carimbo do texto e do código (o registro de SHA-256 da confirmação e o carimbo
-dele, que ainda não existem: nada é congelado nem carimbado antes de 31/03/2027 e da aprovação de Roberto) e a partir
-da data do cálculo da análise (seção 8). Antes disso, recusa, sem abrir nenhum arquivo. O ensaio (seção 9.3) nunca toca
-os dados reservados: só os arquivos já baixados, os 68 trimestres até 2025q4 e o `submissions.zip` do cálculo único,
-com os 8-K até 30/04/2026.
+`docs/carimbos/confirmacao-eua-registro.txt`, que ainda não existem: nada é congelado nem carimbado antes de 31/03/2027
+e da aprovação de Roberto), conferidos arquivo por arquivo, com o Python e o carimbo, antes de ler qualquer dado
+(`registro.confere_congelamento`), e a partir da data do cálculo da análise (seção 8). Antes disso, recusa, sem abrir
+nenhum arquivo. O ensaio (seção 9.3) nunca toca os dados reservados: só os arquivos já baixados, os 68 trimestres até
+2025q4 e o `submissions.zip` do cálculo único, com os 8-K até 30/04/2026.
 
 O filtro vem antes da leitura, pelas leituras congeladas: nos trimestres, `estudo.le_trimestre` filtra o índice
 `sub.txt` pelos exercícios da análise antes de abrir `num.txt` e `pre.txt`; no `submissions.zip`, a leitura com a
@@ -30,6 +31,7 @@ import pandas as pd
 
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import entregas
+from chiocca.confirmacao_eua import registro as congelamento
 from chiocca.confirmacao_eua.analises import Analise
 from chiocca.eua import estudo, fsds, itens, mapa, sec
 from chiocca.laboratorio import procedencia
@@ -40,7 +42,7 @@ ULTIMO_TRIMESTRE_LIDO = fsds.TRIMESTRES[-1]  # 2025q4
 FORMULARIOS_8K = ("8-K", "8-K/A")
 # Só a data da entrega, para contar as companhias que não entregaram nada depois do corte (seção 5, item 4).
 FORMULARIOS_DA_CONTINUIDADE = ("10-K", "10-K/A", "10-Q", "10-Q/A", "8-K", "8-K/A")
-REGISTRO = RAIZ / "docs" / "confirmacao_eua_codigo_congelado.json"  # ainda não existe: só no congelamento
+REGISTRO = congelamento.REGISTRO  # ainda não existe: só no congelamento
 # O manifesto dos downloads datados da confirmação (`baixar`): os trimestres depois de 2025q4, e o `submissions.zip` e a
 # DFF de cada análise. Os 68 trimestres até 2025q4 ficam no manifesto do estudo registrado, que a confirmação só lê.
 MANIFESTO_DA_CONFIRMACAO = RAIZ / "data" / "confirmacao_eua_manifesto.csv"
@@ -64,18 +66,19 @@ def toca_a_reserva(a: Analise) -> bool:
 
 
 def autoriza(a: Analise, hoje: date, registro: Path = REGISTRO) -> None:
-    """Recusa a análise que toca a reserva antes do registro com o carimbo e antes da data do cálculo; o ensaio nunca
-    pode tocá-la."""
+    """Recusa a análise que toca a reserva antes do registro com o carimbo, com um arquivo, o Python ou o carimbo
+    diferentes do registro (`registro.confere_congelamento`), e antes da data do cálculo; o ensaio nunca pode tocá-la.
+    """
     if not toca_a_reserva(a):
         return
     if a.ensaio:
         raise SystemExit(f"reserva da confirmação: o ensaio {a.nome} não pode abrir dados reservados")
-    carimbo = registro.with_name(registro.name + ".ots")
-    if not (registro.exists() and carimbo.exists()):
+    if not congelamento.congelado(registro):
         raise SystemExit(
             f"reserva da confirmação: {a.nome} abre dados reservados, e o texto e o código ainda não estão registrados "
             "e carimbados"
         )
+    congelamento.confere_congelamento(registro)  # os SHA-256, o Python e o carimbo, antes de ler qualquer dado
     if hoje < a.data_do_calculo:
         raise SystemExit(f"reserva da confirmação: {a.nome} só pode ser calculada a partir de {a.data_do_calculo}")
 

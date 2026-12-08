@@ -12,6 +12,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -20,6 +21,7 @@ import pytest
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import registro
 from chiocca.v2.estudo2.registro import LACRE, sha256_registrado
+from tests import fixtures_confirmacao_eua
 
 COMMIT = "a" * 40
 CODIGO = ("chiocca/x.py", "chiocca/y.py")
@@ -206,3 +208,43 @@ def test_o_comando_sem_gravar_so_mostra(capsys: pytest.CaptureFixture[str]) -> N
     registro.main(["--commit", COMMIT, "--data", "2027-03-20"])
     assert json.loads(capsys.readouterr().out)["pre_registro"]["commit_de_registro"] == COMMIT
     assert not registro.REGISTRO.exists()
+
+
+# ---- o carimbo único (decisão de Roberto de 08/12/2026) e a conferência do congelamento ----
+
+
+def test_o_carimbo_fica_em_docs_carimbos_e_segue_o_formato_dos_anteriores() -> None:
+    assert registro.CARIMBO == RAIZ / "docs" / "carimbos" / "confirmacao-eua-registro.txt"
+    assert registro.carimbo_de(registro.REGISTRO) == registro.CARIMBO and not registro.CARIMBO.exists()
+    assert not registro.congelado()  # nada registrado nem carimbado antes de 31/03/2027 e da aprovação de Roberto
+    texto = registro.texto_do_carimbo(COMMIT, "b" * 64, "d" * 64, date(2027, 3, 20))
+    assert texto.splitlines()[0] == "# Confirmação dos EUA: registro carimbado com o OpenTimestamps em 20/03/2027"
+    assert registro.le_carimbo_texto(texto) == (
+        COMMIT,
+        {"docs/pre-registro-confirmacao-eua.md": "b" * 64, "docs/confirmacao_eua_codigo_congelado.json": "d" * 64},
+    )
+    anterior = (RAIZ / "docs/carimbos/eua-registro.txt").read_text(encoding="utf-8")
+    assert [x[:1] for x in anterior.splitlines()] == ["#", "#", "a", "#", "0"]  # comentário, hash, comentário, SHA
+    assert [x[:1] == "#" for x in texto.splitlines()] == [True, True, False, True, False, True, False]
+
+
+def test_confere_congelamento_com_o_congelamento_sintetico(tmp_path: Path) -> None:
+    caminho = fixtures_confirmacao_eua.congela(tmp_path)
+    assert registro.congelado(caminho)
+    assert registro.confere_congelamento(caminho)["python"] == registro.versao_do_python()
+    carimbo = registro.carimbo_de(caminho)
+    original = carimbo.read_text(encoding="utf-8")
+    carimbo.write_text(original.replace(fixtures_confirmacao_eua.COMMIT, "e" * 40), encoding="utf-8")
+    registro.ots_de(carimbo).write_bytes(fixtures_confirmacao_eua.prova_ots(carimbo))  # outro commit, .ots certo
+    with pytest.raises(SystemExit, match="commit de registro do texto"):
+        registro.confere_congelamento(caminho)
+    carimbo.write_text(original, encoding="utf-8")  # o .ots é do carimbo mudado, não deste
+    with pytest.raises(SystemExit, match="não é o carimbo"):
+        registro.confere_congelamento(caminho)
+    registro.ots_de(carimbo).unlink()
+    with pytest.raises(SystemExit, match="registrados e carimbados"):
+        registro.confere_congelamento(caminho)
+    caminho = fixtures_confirmacao_eua.congela(tmp_path / "incompleto")
+    caminho.write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="registro incompleto"):
+        registro.confere_congelamento(caminho)

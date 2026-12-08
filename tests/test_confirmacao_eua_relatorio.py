@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from chiocca.confirmacao_eua import analises, calculo, decisao, relatorio, reserva
+from tests import fixtures_confirmacao_eua
 from tests.test_confirmacao_eua_calculo import FINAL, INTER, POUCAS, _no_intervalo, _tabela
 
 PLAN = 700
@@ -292,8 +293,16 @@ def test_caminhos_da_secao_6_e_nada_antes_do_congelamento(tmp_path: Path) -> Non
     sem.write_text("{}", encoding="utf-8")  # registro sem o carimbo também recusa
     with pytest.raises(SystemExit, match="antes do congelamento"):
         relatorio.gera(tmp_path / "r.json", destinos, registro=sem)
-    sem.with_name("sem.json.ots").write_bytes(b"carimbo")
+    sem.with_name("sem.json.ots").write_bytes(b"carimbo")  # um .ots ao lado do registro não é o carimbo
+    with pytest.raises(SystemExit, match="antes do congelamento"):
+        relatorio.gera(tmp_path / "r.json", destinos, registro=sem)
+    sem = fixtures_confirmacao_eua.congela(tmp_path / "congelado")
     relatorio.confere_destinos(destinos.values(), ensaio=False, registro=sem)  # depois do congelamento, pode
+    r_sem = json.loads(sem.read_text(encoding="utf-8"))
+    sem.write_text(json.dumps({**r_sem, "python": "3.11"}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="Python 3.11"):  # e confere o registro, não só que ele existe
+        relatorio.confere_destinos(destinos.values(), ensaio=False, registro=sem)
+    sem.write_text(json.dumps(r_sem), encoding="utf-8")
     with pytest.raises(SystemExit, match="o ensaio não escreve"):
         relatorio.confere_destinos(destinos.values(), ensaio=True, registro=sem)
     relatorio.confere_destinos([tmp_path / "x.md", raiz / "docs/confirmacao-eua-ensaio.md"], ensaio=True)  # fora

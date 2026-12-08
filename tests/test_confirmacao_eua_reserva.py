@@ -20,7 +20,9 @@ import pytest
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises as an
 from chiocca.confirmacao_eua import entregas, reserva
+from chiocca.confirmacao_eua import registro as registro_da_confirmacao
 from chiocca.eua import itens
+from tests import fixtures_confirmacao_eua
 from tests.test_laboratorio_reserva import _sha, _zip_fsds
 
 RASCUNHO = RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md"
@@ -204,13 +206,41 @@ def test_reserva_recusa_antes_do_registro_e_do_carimbo_sem_abrir_nenhum_arquivo(
     registro.write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit, match="registrados e carimbados"):  # o registro sem o carimbo
         reserva.autoriza(a, date(2040, 1, 1), registro)
-    (tmp_path / "registro.json.ots").write_bytes(b"carimbo")
+    (tmp_path / "registro.json.ots").write_bytes(b"carimbo")  # um .ots ao lado do registro não é o carimbo
+    with pytest.raises(SystemExit, match="registrados e carimbados"):
+        reserva.autoriza(a, date(2040, 1, 1), registro)
+    registro.unlink()
+    registro = fixtures_confirmacao_eua.congela(tmp_path)  # o registro conferido e o carimbo em carimbos/
     with pytest.raises(SystemExit, match="a partir de 2027-05-03"):
         reserva.autoriza(a, date(2027, 5, 2), registro)
     reserva.autoriza(a, date(2027, 5, 3), registro)
     with pytest.raises(SystemExit, match="a partir de 2031-05-01"):
         reserva.autoriza(an.ANALISES["final"], date(2031, 4, 30), registro)
     assert not reserva.REGISTRO.exists()  # nada está registrado nem carimbado antes de 31/03/2027
+    assert reserva.REGISTRO == registro_da_confirmacao.REGISTRO and not registro_da_confirmacao.CARIMBO.exists()
+
+
+def test_reserva_confere_os_sha256_e_o_carimbo_antes_de_ler(tmp_path: Path) -> None:
+    """Com o registro e o carimbo presentes, a reserva confere cada arquivo, o Python e o carimbo antes de qualquer
+    leitura (os caminhos dos dados nem existem), e recusa qualquer diferença."""
+    a = an.ANALISES["leitura_2025"]
+    registro = fixtures_confirmacao_eua.congela(tmp_path)
+    reserva.autoriza(a, date(2027, 5, 3), registro)
+    r = json.loads(registro.read_text(encoding="utf-8"))
+    for mudado, erro in (
+        ({**r, "codigo": {**r["codigo"], "chiocca/confirmacao_eua/reserva.py": "0" * 64}}, "diferentes do registro"),
+        ({**r, "python": "3.11"}, "Python 3.11"),
+        ({**r, "o_que_e": "outro"}, "diferente do carimbado"),  # o registro mudou depois do carimbo
+    ):
+        registro.write_text(json.dumps(mudado), encoding="utf-8")
+        with pytest.raises(SystemExit, match=erro):
+            reserva.le_fsds(a, date(2027, 5, 3), tmp_path / "nada", tmp_path / "m.csv", registro)
+    registro = fixtures_confirmacao_eua.congela(tmp_path / "outro")
+    ots = registro_da_confirmacao.ots_de(registro_da_confirmacao.carimbo_de(registro))
+    reserva.autoriza(a, date(2027, 5, 3), registro)
+    ots.write_bytes(registro_da_confirmacao.CABECALHO_OTS + b"\x01\x08" + bytes(32))  # outro digest
+    with pytest.raises(SystemExit, match="não é o carimbo"):
+        reserva.autoriza(a, date(2027, 5, 3), registro)
 
 
 def test_o_ensaio_nunca_abre_a_reserva() -> None:

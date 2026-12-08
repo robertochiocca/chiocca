@@ -17,6 +17,7 @@ from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises as an
 from chiocca.confirmacao_eua import baixar, calculo, reserva
 from chiocca.eua import fsds, itens, sec, taxa
+from tests import fixtures_confirmacao_eua
 from tests.test_laboratorio_reserva import _sha, _zip_fsds
 
 CSV_DO_FRED = "observation_date,DFF\n2025-01-02,4.33\n2025-01-03,.\n2025-12-31,3.64\n"
@@ -55,7 +56,8 @@ class ClienteFalso:
 
 
 class Ambiente:
-    """data/eua/ num diretório temporário, com o registro e o carimbo falsos e os arquivos do estudo registrado."""
+    """data/eua/ num diretório temporário, com o congelamento sintético (o registro e o carimbo) e os arquivos do
+    estudo registrado."""
 
     def __init__(self, raiz: Path, registrado: bool = True) -> None:
         self.dados = raiz / "eua"
@@ -64,8 +66,7 @@ class Ambiente:
         self.manifesto = raiz / "confirmacao_eua_manifesto.csv"
         self.registro = raiz / "registro.json"
         if registrado:
-            self.registro.write_text("{}", encoding="utf-8")
-            self.registro.with_name("registro.json.ots").write_bytes(b"carimbo")
+            fixtures_confirmacao_eua.congela(raiz)
         # os arquivos do estudo registrado, que nada pode tocar
         self.do_estudo = [
             _zip_fsds(self.fsds / "2025q4.zip", []),

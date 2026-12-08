@@ -1,6 +1,6 @@
 # Lista de verificação do congelamento da confirmação dos EUA
 
-> **Lista de verificação, não registrada: nada aqui foi feito.** Escrita por Claude em 08/12/2026, a pedido de Roberto (08/12/2026, item 4). Nenhum registro de SHA-256 foi gerado e nenhum arquivo foi carimbado. O rascunho do pré-registro ([`pre-registro-confirmacao-eua-rascunho.md`](pre-registro-confirmacao-eua-rascunho.md)) e o código da confirmação (`chiocca/confirmacao_eua/`) só são congelados e carimbados com a aprovação de Roberto, até 31/03/2027 (rascunho, seção 8). Os itens marcados como **proposta** esperam a decisão de Roberto. A versão em inglês está em [`docs/en/us-confirmation-freeze-checklist.md`](en/us-confirmation-freeze-checklist.md).
+> **Lista de verificação, não registrada: nada aqui foi feito.** Escrita por Claude em 08/12/2026, a pedido de Roberto (08/12/2026, item 4). Nenhum registro de SHA-256 foi gerado e nenhum arquivo foi carimbado. O rascunho do pré-registro ([`pre-registro-confirmacao-eua-rascunho.md`](pre-registro-confirmacao-eua-rascunho.md)) e o código da confirmação (`chiocca/confirmacao_eua/`) só são congelados e carimbados com a aprovação de Roberto, até 31/03/2027 (rascunho, seção 8). Os pontos que eram propostas foram decididos por Roberto em 08/12/2026 e estão marcados no texto. A versão em inglês está em [`docs/en/us-confirmation-freeze-checklist.md`](en/us-confirmation-freeze-checklist.md).
 
 A lista segue o que já foi feito no estudo dos EUA (`docs/eua_codigo_congelado.json`, `chiocca/eua/registro.py`, `tests/test_eua_congelado.py` e `docs/carimbos/eua-registro.txt`) e no motor v2. Nenhum arquivo dos registros anteriores muda.
 
@@ -30,7 +30,7 @@ Ficam fora do registro:
 - **O fecho dos imports:** um processo novo importa o comando do cálculo e lista os módulos `chiocca.*` carregados, como `chiocca.eua.registro.fecho`.
 - **Onde e como roda:** no Python 3.13, numa cópia limpa do commit a congelar (`git status` vazio), com as dependências do lock.
 - **Antes de gravar:** cada arquivo do fecho que também está num registro anterior tem de ter o mesmo SHA-256 dele. Os arquivos do laboratório da tabela da seção 4 do texto têm de ter o SHA-256 da tabela. Se algum diferir, nada é gravado, e eu relato.
-- **O que falta no cálculo:** antes de ler qualquer dado, o cálculo confere o registro (cada SHA-256 e o Python 3.13), como `chiocca.eua.estudo.confere_congelamento`. Hoje, a reserva e o relatório só conferem que o registro e o carimbo existem.
+- **A conferência no cálculo:** antes de ler qualquer dado reservado, de baixar e de escrever nas pastas da confirmação, a reserva, os downloads e o relatório conferem o registro inteiro (cada SHA-256, o lock e o Python 3.13), como `chiocca.eua.estudo.confere_congelamento`, e o carimbo (`registro.confere_congelamento`), e não só que eles existem. Qualquer diferença recusa, sem abrir nenhum arquivo de dados.
 
 ## 3. O teste do congelamento
 
@@ -53,8 +53,8 @@ Cada commit vai num push próprio, com a suíte Python inteira antes e o CI rela
 1. **O commit de registro do texto.** O rascunho vira o texto registrado: `docs/pre-registro-confirmacao-eua-rascunho.md` passa a `docs/pre-registro-confirmacao-eua.md`, e `docs/en/us-confirmation-preregistration-draft.md`, a `docs/en/us-confirmation-preregistration.md`. O aviso de rascunho sai, e entra uma seção de registro com a data. No mesmo commit mudam os testes e os textos que citam os caminhos antigos (hoje, os testes da confirmação, `tests/test_v2_docs.py` e o laboratório em PT e EN) e as docstrings do pacote que dizem "rascunho do pré-registro". Assim, o registro do passo 2 mede o código já com essa troca.
 2. **O commit do congelamento.** Entram o hash do commit 1, anotado no texto sem mudar nenhuma regra, o registro gravado com `--gravar` e o teste do congelamento.
 3. **O commit do carimbo:**
-   - `docs/carimbos/confirmacao-eua-registro.txt`, com quatro linhas: o hash do commit 1; o SHA-256 do texto em PT como está nele (`git show <commit>:<arquivo> | sha256sum`), como nos carimbos anteriores; o hash do commit 2; e o SHA-256 do registro como está nele;
-   - `ots stamp` nesse arquivo e no registro. O `.ots` do registro (`docs/confirmacao_eua_codigo_congelado.json.ots`) é o que a reserva e o relatório conferem hoje. **Proposta:** os dois carimbos. A alternativa é o código passar a conferir só o carimbo de `docs/carimbos/`.
+   - um carimbo só, como no estudo dos EUA (decisão de Roberto de 08/12/2026): `docs/carimbos/confirmacao-eua-registro.txt`, gerado por `registro.texto_do_carimbo`, com o hash do commit 1, o SHA-256 do texto em PT como está nele (`git show <commit>:<arquivo> | sha256sum`), como nos carimbos anteriores, e o SHA-256 do registro como está no commit 2;
+   - `ots stamp` só nesse arquivo, que cria `docs/carimbos/confirmacao-eua-registro.txt.ots`. É esse carimbo que o código confere (`registro.confere_carimbo`), e não um `.ots` ao lado do registro: o `.ots` tem de guardar o SHA-256 do arquivo carimbado, e o arquivo carimbado, o commit de registro, o texto registrado e o SHA-256 do registro como ele está;
    - o registro de desvios vazio (`[]`);
    - os testes do carimbo.
 4. **O `ots upgrade`,** depois da confirmação no Bitcoin, num commit próprio, como nos carimbos anteriores. O teste continua passando, porque o cabeçalho e o SHA-256 guardado não mudam.
@@ -64,7 +64,7 @@ Cada commit vai num push próprio, com a suíte Python inteira antes e o CI rela
 
 | Quando | Passo |
 | --- | --- |
-| até 15/03/2027 | O que falta no código, com testes sintéticos: a conferência no cálculo (seção 2) e o comando do cálculo real de cada análise na data dela; hoje, só o ensaio tem linha de comando. O módulo do registro já existe. O texto revisto por Roberto (rascunho, seção 8). |
+| até 15/03/2027 | O que falta no código, com testes sintéticos: o comando do cálculo real de cada análise na data dela; hoje, só o ensaio tem linha de comando. O módulo do registro e a conferência no cálculo (seção 2) já existem. O texto revisto por Roberto (rascunho, seção 8). |
 | antes do registro | O ensaio, obrigatório (decisão de Roberto de 08/12/2026): roda uma vez, fora do CI, no commit a congelar, depois das peças que faltam no código, porque o código mudou depois do ensaio de 08/12/2026 (a máscara e o jackknife); e a comparação com o resultado registrado e com o US-EXP-005 é feita de novo antes do congelamento. |
 | antes do registro | A suíte inteira e o CI nas duas versões do Python; os testes dos registros anteriores passando (nenhum arquivo registrado mudou); nenhuma dependência fora do lock. |
 | antes do registro | A aprovação explícita de Roberto do texto e do código, citando o commit aprovado. |

@@ -350,9 +350,11 @@ def test_lista_de_verificacao_do_congelamento() -> None:
     """A lista de verificação do congelamento (pedido de 08/12/2026, item 4) cita os caminhos e as datas que o código
     usa, e nada foi gerado nem carimbado: o registro e o carimbo dele ainda não existem."""
     from chiocca.confirmacao_eua import analises, relatorio, reserva
+    from chiocca.confirmacao_eua import registro as congelamento
 
-    assert not reserva.REGISTRO.exists() and not reserva.REGISTRO.with_name(reserva.REGISTRO.name + ".ots").exists()
+    assert not reserva.REGISTRO.exists() and not congelamento.CARIMBO.exists() and not congelamento.congelado()
     registro = reserva.REGISTRO.relative_to(RAIZ).as_posix()
+    carimbo = congelamento.CARIMBO.relative_to(RAIZ).as_posix()
     desvios = relatorio.DESVIOS.relative_to(RAIZ).as_posix()
     primeira = min(a.data_do_calculo for a in analises.ANALISES.values())
     for lang, aviso, datas in (
@@ -361,6 +363,7 @@ def test_lista_de_verificacao_do_congelamento() -> None:
     ):
         texto = LISTA[lang].read_text(encoding="utf-8")
         assert aviso in texto and all(d in texto for d in datas), lang
-        for caminho in (registro, f"{registro}.ots", desvios, "chiocca/confirmacao_eua/registro.py",
+        assert f"`{registro}.ots`" not in texto  # um carimbo só, em docs/carimbos (decisão de 08/12/2026)
+        for caminho in (registro, carimbo, f"{carimbo}.ots", desvios, "chiocca/confirmacao_eua/registro.py",
                         "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
             assert f"`{caminho}`" in texto, (lang, caminho)

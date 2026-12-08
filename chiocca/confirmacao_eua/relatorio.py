@@ -15,6 +15,7 @@ from typing import Any
 
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises, reserva
+from chiocca.confirmacao_eua import registro as congelamento
 
 LINGUAS = ("pt", "en")
 # Seção 6 do rascunho (decisão de 08/12/2026): os relatórios e os JSON de cada análise em docs/confirmacao-eua/ (PT, e
@@ -578,16 +579,18 @@ def caminhos(a: analises.Analise) -> dict[str, Path]:
 
 
 def confere_destinos(destinos: Iterable[Path], ensaio: bool, registro: Path = reserva.REGISTRO) -> None:
-    """Nada é escrito nas pastas da confirmação antes do congelamento (o registro com o carimbo), e o ensaio, que não é
-    resultado, nunca escreve nelas (as saídas dele ficam fora, rotuladas "ensaio do código, não é resultado")."""
+    """Nada é escrito nas pastas da confirmação antes do congelamento (o registro com o carimbo, conferidos por
+    `registro.confere_congelamento`), e o ensaio, que não é resultado, nunca escreve nelas (as saídas dele ficam
+    fora, rotuladas "ensaio do código, não é resultado")."""
     pastas = [p.resolve() for p in PASTAS.values()]
     dentro = [d for d in destinos if any(Path(d).resolve().is_relative_to(p) for p in pastas)]
     if not dentro:
         return
     if ensaio:
         raise SystemExit(f"confirmação: o ensaio não escreve nas pastas da confirmação: {dentro[0]}")
-    if not (registro.exists() and registro.with_name(registro.name + ".ots").exists()):
+    if not congelamento.congelado(registro):
         raise SystemExit(f"confirmação: nada é escrito nas pastas da confirmação antes do congelamento: {dentro[0]}")
+    congelamento.confere_congelamento(registro)
 
 
 def gera(
