@@ -1,0 +1,134 @@
+"""O script de envio (scripts/envia.sh, regra de Roberto de 08/12/2026): cada recusa e o envio que passa.
+
+Roda num repositório temporário com um remoto local (sem rede): nada aqui toca o remoto do projeto.
+"""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+from pathlib import Path
+
+import pytest
+
+RAIZ = Path(__file__).resolve().parents[1]
+SCRIPT = RAIZ / "scripts" / "envia.sh"
+LINHA = (
+    "Desenvolvido com um agente de IA sob a direção de Roberto Chiocca · "
+    "Built with an AI agent under Roberto Chiocca's direction"
+)
+BOA = f"Assunto\n\nCorpo.\n\n{LINHA}\n"
+
+pytestmark = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("git") is None, reason="sem bash ou git")
+
+
+def _git(pasta: Path, *args: str) -> str:
+    return subprocess.run(["git", *args], cwd=pasta, check=True, capture_output=True, text=True, env=_env()).stdout
+
+
+def _env() -> dict[str, str]:
+    e = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    pessoa = {"NAME": "Teste", "EMAIL": "teste@exemplo.invalid"}
+    e.update({f"GIT_{papel}_{k}": v for papel in ("AUTHOR", "COMMITTER") for k, v in pessoa.items()})
+    e.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
+    return e
+
+
+class Repo:
+    def __init__(self, tmp: Path) -> None:
+        self.remoto = tmp / "remoto.git"
+        self.local = tmp / "local"
+        subprocess.run(["git", "init", "-q", "--bare", "-b", "ramo", str(self.remoto)], check=True, env=_env())
+        subprocess.run(["git", "init", "-q", "-b", "ramo", str(self.local)], check=True, env=_env())
+        _git(self.local, "remote", "add", "origin", str(self.remoto))
+        self.commit("base\n")
+        _git(self.local, "push", "-q", "origin", "ramo")
+
+    def commit(self, mensagem: str) -> str:
+        n = len(list(self.local.glob("arquivo_*")))
+        (self.local / f"arquivo_{n}").write_text(str(n), encoding="utf-8")
+        _git(self.local, "add", ".")
+        _git(self.local, "commit", "-q", "-m", mensagem)
+        return _git(self.local, "rev-parse", "HEAD").strip()
+
+    def suite(self, sha: str, corpo: str = "....\n12 passed\n", saida: str = "EXIT 0") -> Path:
+        f = self.local.parent / f"suite_{sha[:7]}.txt"
+        f.write_text(f"commit {sha}\n{corpo}{saida}\n", encoding="utf-8")
+        return f
+
+    def envia(self, sha: str, suite: Path) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["bash", str(SCRIPT), sha, str(suite)], cwd=self.local, capture_output=True, text=True,
+                              env=_env())  # fmt: skip
+
+    def no_remoto(self) -> str:
+        return subprocess.run(["git", "rev-parse", "ramo"], cwd=self.remoto, check=True, capture_output=True, text=True,
+                              env=_env()).stdout.strip()  # fmt: skip
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> Repo:
+    return Repo(tmp_path)
+
+
+def _recusado(r: subprocess.CompletedProcess[str], motivo: str) -> None:
+    assert r.returncode != 0
+    assert "RECUSADO" in r.stderr and motivo in r.stderr, r.stderr
+
+
+def test_envia_um_commit_com_a_suite_e_a_linha_da_direcao(repo: Repo) -> None:
+    sha = repo.commit(BOA)
+    r = repo.envia(sha, repo.suite(sha))
+    assert r.returncode == 0, r.stderr
+    assert repo.no_remoto() == sha
+
+
+def test_recusa_sem_a_suite_ou_com_a_suite_de_outro_commit(repo: Repo) -> None:
+    antes = repo.no_remoto()
+    sha = repo.commit(BOA)
+    _recusado(repo.envia(sha, repo.local.parent / "nao_existe.txt"), "a suíte não rodou")
+    outra = repo.suite(sha)
+    outra.write_text(f"commit {antes}\n12 passed\nEXIT 0\n", encoding="utf-8")
+    _recusado(repo.envia(sha, outra), "primeira linha")
+    assert repo.no_remoto() == antes
+
+
+def test_recusa_suite_sem_exit_0_ou_com_failed(repo: Repo) -> None:
+    antes = repo.no_remoto()
+    sha = repo.commit(BOA)
+    _recusado(repo.envia(sha, repo.suite(sha, saida="EXIT 1")), "EXIT 0")
+    _recusado(repo.envia(sha, repo.suite(sha, corpo="FAILED tests/x.py::t\n")), "FAILED")
+    assert repo.no_remoto() == antes
+
+
+@pytest.mark.parametrize(
+    ("mensagem", "motivo"),
+    [
+        ("Assunto\n\nCorpo.\n", "linha da direção"),
+        (f"Assunto\n\nCorpo.\n{LINHA}\n", "linha em branco"),
+        (f"Assunto\n\n{LINHA}\n\nCorpo depois.\n", "linha da direção"),
+        (f"Assunto\n\nCo-Authored-By: Alguém <a@exemplo.invalid>\n\n{LINHA}\n", "linha proibida"),
+        (f"Assunto\n\nhttps://claude.ai/code/session_x\n\n{LINHA}\n", "linha proibida"),
+        (f"Assunto\n\nGenerated with uma ferramenta\n\n{LINHA}\n", "linha proibida"),
+    ],
+)
+def test_recusa_mensagem_fora_da_regra(repo: Repo, mensagem: str, motivo: str) -> None:
+    antes = repo.no_remoto()
+    sha = repo.commit(mensagem)
+    _recusado(repo.envia(sha, repo.suite(sha)), motivo)
+    assert repo.no_remoto() == antes
+
+
+def test_recusa_mais_de_um_commit_por_cima_do_remoto(repo: Repo) -> None:
+    antes = repo.no_remoto()
+    repo.commit(BOA)
+    sha = repo.commit(BOA)
+    _recusado(repo.envia(sha, repo.suite(sha)), "um commit só")
+    assert repo.no_remoto() == antes
+
+
+def test_o_readme_de_scripts_diz_em_pt_e_en_que_todo_envio_passa_pelo_script() -> None:
+    texto = (RAIZ / "scripts" / "README.md").read_text(encoding="utf-8")
+    assert "Todo envio de commit passa por [`envia.sh`](envia.sh)" in texto
+    assert "Every commit push goes through [`envia.sh`](envia.sh)" in texto
+    assert LINHA in SCRIPT.read_text(encoding="utf-8")
