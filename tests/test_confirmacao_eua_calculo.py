@@ -266,6 +266,8 @@ def test_cobertura_e_quedas() -> None:
     assert cob == {"2018": {"ativo_total": 1.0, "fornecedores": 0.25}}
     q = calculo.quedas(cob, {"ativo_total": 0.9, "fornecedores": 0.6})
     assert q == [{"exercicio": 2018, "conta": "fornecedores", "cobertura": 0.25, "referencia": 0.6}]
+    with pytest.raises(ValueError, match="fora do mapa"):
+        calculo.quedas(cob, {"receita": 0.8})  # o nome certo é receita_liquida: sem a recusa, pareceria uma queda
 
 
 def test_sem_entrega_depois_do_corte() -> None:
@@ -313,6 +315,8 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     assert r1["decisao"] == decisao.intermediaria(z, obs, plan)
     assert r1["guardado_antes_do_desfecho"]["fronteira"] == r1["decisao"]["fronteira"]
     assert set(r1["limitacoes"]) == {"2018", "2019", "2020"} and r1["leitura_anual"]["exercicio"] == 2020
+    esperada = decisao.fracao_esperada(analises.INTERMEDIARIA)
+    assert r1["fracao"] == {"observadas": obs, "planejadas": plan, "observada": obs / plan, "esperada": esperada}
     assert "secundarias" not in r1
     json.dumps(r1, allow_nan=False)
 
@@ -330,6 +334,7 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
         inter, parou, r2["principal"]["z"], g["observadas_da_intermediaria"], len(u), c1["z"], r2a["z"]
     )
     assert r2["decisao"] == esperado
+    assert r2["fracao"] == {"observadas": len(u), "planejadas": plan, "observada": len(u) / plan, "esperada": 1.0}
     json.dumps(r2, allow_nan=False)
 
     r3 = calculo.analisa(
@@ -344,6 +349,7 @@ def test_leitura_anual_so_descreve() -> None:
     s, detalhe, datas = _tabela(range(2019, 2020))
     r = calculo.analisa(a, s, detalhe, lambda: datas, reamostragens=POUCAS)
     assert "decisao" not in r and "secundarias" not in r and r["guardado_antes_do_desfecho"] == {}
+    assert "fracao" not in r  # a leitura anual não tem fração de informação
     la = r["leitura_anual"]
     assert la["exercicio"] == 2019 and la["v1"]["dr"] == r["principal"]["dr"]
     assert la[estudo.FORA_FINANCEIRA] == la["empresa_anos"] - la["nao_financeiras"]
@@ -391,3 +397,24 @@ def test_calcula_recusa_a_reserva_antes_do_registro(tmp_path: Any) -> None:
                 pasta=tmp_path, manifesto=tmp_path / "m.csv", registro=tmp_path / "registro.json",
             )  # fmt: skip
     assert reserva.toca_a_reserva(analises.ANALISES["leitura_2025"])
+
+
+def test_calcula_guarda_a_data_real_do_calculo(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> None:
+    """Seção 5, item 5: se a janela não fechar na data da tabela, o cálculo espera, e a data real vai para o JSON (e
+    para o relatório). A leitura pela reserva e as funções congeladas são trocadas por dados sintéticos."""
+    a = analises.ENSAIO["ensaio_leitura_2019"]
+    s, detalhe, datas = _tabela(range(2019, 2020))
+
+    class Ea:
+        pass
+
+    ea = Ea()
+    ea.detalhe = detalhe  # type: ignore[attr-defined]
+    monkeypatch.setattr(reserva, "le_fsds", lambda *_: "e")
+    monkeypatch.setattr(estudo, "empresa_anos", lambda e, taxa: ea)
+    monkeypatch.setattr(estudo, "motores", lambda x: (s, None))
+    monkeypatch.setattr(reserva, "datas_8k", lambda *_: datas)
+    monkeypatch.setattr(reserva, "ultimas_entregas", lambda *_: {})
+    monkeypatch.setattr(reserva, "le_tags", lambda *_: pd.DataFrame(columns=mapa.COLUNAS_NUM))
+    r = calculo.calcula(a, date(2021, 5, 7), tmp_path / "s.zip", tmp_path / "dff.csv", reamostragens=POUCAS)
+    assert r["data_real_do_calculo"] == "2021-05-07" and r["data_do_calculo"] == a.data_do_calculo.isoformat()

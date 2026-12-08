@@ -26,6 +26,7 @@ TIPO = "obrien_fleming"
 ESCALA = {analises.INTERMEDIARIA: 1.08, analises.FINAL: 1.06}
 BORDA = 0.95  # t1 a partir daqui: a intermediária só descreve, e a final usa a fronteira de 1,645 (decisão de 08/12)
 RESULTADO = RAIZ / "docs" / "eua_resultado.json"
+SEQUENCIAL = RAIZ / "docs" / "laboratorio" / "resultados" / "PODER-SEQUENCIAL-v1.json"
 N = NormalDist()
 
 
@@ -48,6 +49,17 @@ def fracao(observadas: int, planejadas: int) -> float:
     if observadas <= 0 or planejadas <= 0:
         raise ValueError(f"contagens sem sentido para a fração: {observadas} observadas, {planejadas} planejadas")
     return observadas / planejadas
+
+
+def fracao_esperada(papel: str, sequencial: Path = SEQUENCIAL) -> float:
+    """A fração esperada de cada análise, para a frase da seção 5, item 6 (com cobertura menor, um nulo diz menos): na
+    intermediária, a fração planejada da simulação (0,607, `fracao_de_informacao_planejada` do
+    PODER-SEQUENCIAL-v1.json); na final, 1 (as planejadas inteiras)."""
+    if papel == analises.FINAL:
+        return 1.0
+    if papel == analises.INTERMEDIARIA:
+        return float(json.loads(sequencial.read_text(encoding="utf-8"))["fracao_de_informacao_planejada"])
+    raise ValueError(f"a leitura anual não tem fração de informação: {papel}")
 
 
 def _finito(x: float) -> float | None:

@@ -7,7 +7,8 @@ commit na seção 4 do rascunho, sem mudar nenhuma linha delas, e acrescenta só
 (`analises`), a leitura das entregas com a data-limite como parâmetro (`entregas`), a reserva por análise
 (`reserva`), que recusa qualquer dado reservado (exercício de 2025 em diante, 8-K depois de 30/04/2026, trimestre
 depois de 2025q4) antes do registro, do carimbo e da data do cálculo, a fração de informação, as fronteiras, a
-correção de escala e Holm (`decisao`) e o cálculo de cada análise (`calculo`).
+correção de escala e Holm (`decisao`), o cálculo de cada análise (`calculo`) e o relatório em PT e EN gerado do
+JSON da análise (`relatorio`).
 
 Só agregados; nenhuma lista nem ordem de companhias por alerta. Alerta, não acusação.
 """

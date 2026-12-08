@@ -42,6 +42,18 @@ def test_planejadas_do_resultado_registrado_e_do_ensaio() -> None:
         assert ("**12.084**" if lingua == "pt" else "**12,084**") in texto
 
 
+def test_fracao_esperada_de_cada_analise() -> None:
+    """A fração esperada da frase da seção 5, item 6: a planejada da simulação (0,607) na intermediária e 1 na final."""
+    assert (
+        decisao.fracao_esperada(analises.INTERMEDIARIA)
+        == _json("PODER-SEQUENCIAL-v1.json")["fracao_de_informacao_planejada"]
+    )
+    assert round(decisao.fracao_esperada(analises.INTERMEDIARIA), 3) == 0.607
+    assert decisao.fracao_esperada(analises.FINAL) == 1.0
+    with pytest.raises(ValueError, match="leitura anual"):
+        decisao.fracao_esperada(analises.DESCRICAO)
+
+
 def test_fracao_so_com_contagens() -> None:
     assert decisao.fracao(7334, 12084) == 7334 / 12084
     assert decisao.fracao(13000, 12084) > 1  # cobertura acima da planejada: a regra de borda decide

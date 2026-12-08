@@ -247,7 +247,11 @@ def cobertura(
 
 def quedas(cob: Mapping[str, Mapping[str, float | None]], referencia: Mapping[str, float]) -> list[dict[str, Any]]:
     """As contas abaixo de metade da cobertura de referência (a média de 2020 a 2024) em algum exercício, para o
-    resumo do relatório (seção 5, item 2)."""
+    resumo do relatório (seção 5, item 2). Uma conta da referência fora do mapa é recusada: ela nunca teria cobertura e
+    pareceria uma queda."""
+    contas_do_mapa = {k for contas in cob.values() for k in contas}
+    if contas_do_mapa and set(referencia) - contas_do_mapa:
+        raise ValueError(f"contas da referência fora do mapa: {sorted(set(referencia) - contas_do_mapa)}")
     out = []
     for ano, contas in cob.items():
         for nome, ref in referencia.items():
@@ -347,6 +351,13 @@ def analisa(
         c2 = None if parou else decisao.fronteira_final(intermediaria, decisao.fracao(obs_inter, len(u0)))
         guardada = {"observadas_da_intermediaria": obs_inter, "c2": c2, "parou_na_intermediaria": parou}
     out["guardado_antes_do_desfecho"] = guardada
+    if planejadas is not None and a.papel != analises.DESCRICAO:
+        out["fracao"] = {
+            "observadas": len(u0),
+            "planejadas": planejadas,
+            "observada": decisao.fracao(len(u0), planejadas),
+            "esperada": decisao.fracao_esperada(a.papel),
+        }
     # (2) só agora, os 8-K
     s_pos, out["episodios"] = com_desfecho(s, a, le_datas_8k())
     u = universo(s_pos, a)
@@ -429,7 +440,7 @@ def calcula(
     def le_num(tags: frozenset[str], versoes: set[str]) -> pd.DataFrame:
         return reserva.le_tags(a, hoje, tags, versoes, pasta, manifesto, registro)
 
-    return analisa(
+    r = analisa(
         a,
         s,
         ea.detalhe,
@@ -438,3 +449,5 @@ def calcula(
         le_num=le_num,
         **opcoes,
     )
+    r["data_real_do_calculo"] = hoje.isoformat()  # seção 5, item 5: a data real, se a janela não fechou na data
+    return r
