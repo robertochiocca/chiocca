@@ -20,7 +20,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from chiocca.confirmacao_eua import analises, decisao, reserva
+from chiocca.confirmacao_eua import analises, baixar, decisao, reserva
 from chiocca.confirmacao_eua.analises import Analise
 from chiocca.eua import estudo, fsds, mapa, sec
 from chiocca.laboratorio.eua import eua_03, poder_alerta, poder_r2a
@@ -427,18 +427,24 @@ def calcula(
     pasta: Path = fsds.PASTA,
     manifesto: Path = sec.MANIFESTO,
     registro: Path = reserva.REGISTRO,
+    confirmacao: Path = reserva.MANIFESTO_DA_CONFIRMACAO,
     **opcoes: Any,
 ) -> dict[str, Any]:
     """Uma análise lida pela reserva: os trimestres dela (`reserva.le_fsds`), as empresa-anos e os motores pelas
     funções congeladas (com a série DFF `taxa`) e `analisa`, que só chama a leitura dos 8-K, das últimas entregas e
     das tags das descrições depois de guardar a fração e a fronteira. A reserva recusa antes de abrir qualquer
-    arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo."""
-    e = reserva.le_fsds(a, hoje, pasta, manifesto, registro)
+    arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo. Numa análise
+    de verdade, depois da reserva, o `submissions.zip` e a DFF têm de ser os baixados hoje para ela, os trimestres novos
+    têm de estar no manifesto da confirmação, e a conferência de formato tem de passar (`baixar.confere_do_dia`)."""
+    reserva.autoriza(a, hoje, registro)
+    if not a.ensaio:
+        baixar.confere_do_dia(a, hoje, submissions, taxa, confirmacao, pasta)
+    e = reserva.le_fsds(a, hoje, pasta, manifesto, registro, confirmacao)
     ea = estudo.empresa_anos(e, taxa)
     s, _ = estudo.motores(ea)
 
     def le_num(tags: frozenset[str], versoes: set[str]) -> pd.DataFrame:
-        return reserva.le_tags(a, hoje, tags, versoes, pasta, manifesto, registro)
+        return reserva.le_tags(a, hoje, tags, versoes, pasta, manifesto, registro, confirmacao=confirmacao)
 
     r = analisa(
         a,

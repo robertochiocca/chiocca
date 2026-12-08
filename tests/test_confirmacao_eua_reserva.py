@@ -247,17 +247,21 @@ def _nomes(caminho: Path) -> tuple[set[str], set[str]]:
     return importados, usados
 
 
-def test_so_a_reserva_e_a_leitura_das_entregas_abrem_dados_e_nada_usa_a_rede() -> None:
+def test_so_a_reserva_e_a_leitura_das_entregas_abrem_dados_e_so_os_downloads_usam_a_rede() -> None:
     """As barreiras do pacote, como as do laboratório: só `reserva.py` (pelas funções congeladas) e `entregas.py` (a
-    leitura com a data-limite) abrem os dados americanos; só a reserva chama a leitura das entregas; nenhum módulo usa
-    a rede (os downloads datados, seção 9.2, item 4, ainda não existem)."""
+    leitura com a data-limite) abrem os dados americanos; só a reserva chama a leitura das entregas; só `baixar.py`
+    (os downloads datados, seção 9.2, item 4) usa a rede, sem abrir nenhum dado, e nenhum outro módulo baixa nada."""
     leituras = {"read_csv", "read_parquet", "read_table", "le_trimestre", "datas_dos_8k", "submissoes", "ZipFile"}
     rede = ("urllib.request", "requests", "http", "httpx", "socket", "ftplib")
     pacote = sorted((RAIZ / "chiocca" / "confirmacao_eua").glob("*.py"))
-    assert {p.name for p in pacote} >= {"__init__.py", "analises.py", "entregas.py", "reserva.py"}
+    assert {p.name for p in pacote} >= {"__init__.py", "analises.py", "entregas.py", "reserva.py", "baixar.py"}
     for p in pacote:
         importados, usados = _nomes(p)
-        assert not any(m == r or m.startswith(r + ".") for m in importados for r in rede), p.name
+        if p.name == "baixar.py":
+            assert importados & {"urllib.request"} and "zipfile" not in importados and not usados & leituras
+        else:
+            assert not any(m == r or m.startswith(r + ".") for m in importados for r in rede), p.name
+            assert not usados & {"urlopen", "baixa", "busca", "Cliente", "baixar_de_novo", "grava_manifesto"}, p.name
         if p.name not in ("reserva.py", "entregas.py"):
             assert "zipfile" not in importados and not usados & leituras, p.name
             assert "chiocca.confirmacao_eua.entregas" not in importados, p.name

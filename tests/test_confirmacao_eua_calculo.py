@@ -415,6 +415,6 @@ def test_calcula_guarda_a_data_real_do_calculo(monkeypatch: pytest.MonkeyPatch, 
     monkeypatch.setattr(estudo, "motores", lambda x: (s, None))
     monkeypatch.setattr(reserva, "datas_8k", lambda *_: datas)
     monkeypatch.setattr(reserva, "ultimas_entregas", lambda *_: {})
-    monkeypatch.setattr(reserva, "le_tags", lambda *_: pd.DataFrame(columns=mapa.COLUNAS_NUM))
+    monkeypatch.setattr(reserva, "le_tags", lambda *_, **__: pd.DataFrame(columns=mapa.COLUNAS_NUM))
     r = calculo.calcula(a, date(2021, 5, 7), tmp_path / "s.zip", tmp_path / "dff.csv", reamostragens=POUCAS)
     assert r["data_real_do_calculo"] == "2021-05-07" and r["data_do_calculo"] == a.data_do_calculo.isoformat()

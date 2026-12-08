@@ -19,6 +19,7 @@ leitura devolve é conferido de novo; se aparecer algo fora da análise, recusa.
 from __future__ import annotations
 
 import io
+import re
 import zipfile
 from collections.abc import Iterable, Mapping
 from datetime import date
@@ -40,6 +41,12 @@ FORMULARIOS_8K = ("8-K", "8-K/A")
 # Só a data da entrega, para contar as companhias que não entregaram nada depois do corte (seção 5, item 4).
 FORMULARIOS_DA_CONTINUIDADE = ("10-K", "10-K/A", "10-Q", "10-Q/A", "8-K", "8-K/A")
 REGISTRO = RAIZ / "docs" / "confirmacao_eua_codigo_congelado.json"  # ainda não existe: só no congelamento
+# O manifesto dos downloads datados da confirmação (`baixar`): os trimestres depois de 2025q4, e o `submissions.zip` e a
+# DFF de cada análise. Os 68 trimestres até 2025q4 ficam no manifesto do estudo registrado, que a confirmação só lê.
+MANIFESTO_DA_CONFIRMACAO = RAIZ / "data" / "confirmacao_eua_manifesto.csv"
+# A conferência de formato (seção 5, item 3): as colunas que as leituras congeladas exigem em cada arquivo do trimestre.
+COLUNAS_DO_TRIMESTRE = {"sub.txt": estudo.COLUNAS_SUB, "num.txt": mapa.COLUNAS_NUM, "pre.txt": mapa.COLUNAS_PRE}
+NOME_NO_SUBMISSIONS = re.compile(r"CIK\d{10}(-submissions-\d{3})?\.json")
 
 
 def _trimestre(t: str) -> tuple[int, int]:
@@ -85,21 +92,41 @@ def confere_datas_8k(datas: Iterable[str], a: Analise) -> None:
         raise SystemExit(f"reserva da confirmação: {len(fora)} datas de 8-K depois de {a.ultima_data_8k} em {a.nome}")
 
 
-def shas_dos_trimestres(a: Analise, manifesto: Path = sec.MANIFESTO) -> dict[str, str]:
-    """O SHA-256 de cada trimestre da análise pelo manifesto; recusa se faltar algum."""
-    linhas = {x["arquivo"]: x["sha256"] for x in sec.le_manifesto(manifesto)}
+def shas_dos_trimestres(
+    a: Analise, manifesto: Path = sec.MANIFESTO, confirmacao: Path = MANIFESTO_DA_CONFIRMACAO
+) -> dict[str, str]:
+    """O SHA-256 de cada trimestre da análise: os até 2025q4 pelo manifesto do estudo registrado, os depois de 2025q4
+    pelo manifesto da confirmação (baixados pela primeira análise que os lê); recusa se faltar algum ou se um trimestre
+    estiver no manifesto errado."""
+
+    def fsds_de(caminho: Path) -> dict[str, str]:
+        linhas = sec.le_manifesto(caminho)
+        return {x["arquivo"][5:-4]: x["sha256"] for x in linhas if re.fullmatch(r"fsds/\d{4}q[1-4]\.zip", x["arquivo"])}
+
+    do_estudo, da_confirmacao = fsds_de(manifesto), fsds_de(confirmacao)
+    depois = _trimestre(ULTIMO_TRIMESTRE_LIDO)
+    trocados = [t for t in do_estudo if _trimestre(t) > depois] + [t for t in da_confirmacao if _trimestre(t) <= depois]
+    if trocados:
+        raise SystemExit(f"reserva da confirmação: trimestres no manifesto errado: {sorted(trocados)[:5]}")
+    linhas = {f"fsds/{t}.zip": h for t, h in (do_estudo | da_confirmacao).items()}
     faltam = [t for t in a.trimestres if f"fsds/{t}.zip" not in linhas]
     if faltam:
         raise SystemExit(f"reserva da confirmação: trimestres de {a.nome} fora do manifesto: {faltam[:5]}")
     return {t: linhas[f"fsds/{t}.zip"] for t in a.trimestres}
 
 
-def le_fsds(a: Analise, hoje: date, pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO,
-            registro: Path = REGISTRO) -> estudo.Entregas:  # fmt: skip
+def le_fsds(
+    a: Analise,
+    hoje: date,
+    pasta: Path = fsds.PASTA,
+    manifesto: Path = sec.MANIFESTO,
+    registro: Path = REGISTRO,
+    confirmacao: Path = MANIFESTO_DA_CONFIRMACAO,
+) -> estudo.Entregas:
     """As entregas dos 10-K e 10-K/A dos exercícios da análise, dos trimestres dela, pela leitura congelada: o índice
     é filtrado pelos exercícios antes de qualquer número ser lido."""
     autoriza(a, hoje, registro)
-    shas = shas_dos_trimestres(a, manifesto)
+    shas = shas_dos_trimestres(a, manifesto, confirmacao)
     partes = []
     for t in a.trimestres:
         caminho = pasta / f"{t}.zip"
@@ -136,6 +163,7 @@ def le_tags(
     manifesto: Path = sec.MANIFESTO,
     registro: Path = REGISTRO,
     bloco: int = 1_000_000,
+    confirmacao: Path = MANIFESTO_DA_CONFIRMACAO,
 ) -> pd.DataFrame:
     """As linhas de `num.txt` das tags pedidas, só das versões usadas da análise (as descrições do Z'' e da variante
     (d), com tags fora do mapa). Como na leitura congelada, o índice `sub.txt` é filtrado pelos exercícios da análise
@@ -143,7 +171,7 @@ def le_tags(
     leitura de `chiocca.laboratorio.reserva.le_tags`, com os exercícios e os trimestres da análise)."""
     autoriza(a, hoje, registro)
     tags, pedidas = set(tags), set(versoes)
-    shas = shas_dos_trimestres(a, manifesto)
+    shas = shas_dos_trimestres(a, manifesto, confirmacao)
     partes, periodos = [], []
     for t in a.trimestres:
         caminho = pasta / f"{t}.zip"
@@ -178,3 +206,37 @@ def ultimas_entregas(a: Analise, hoje: date, arquivo: Path, registro: Path = REG
         if d > ultima.get(cik, ""):
             ultima[cik] = d
     return ultima
+
+
+def confere_formato(trimestres: Iterable[Path], submissions: Path) -> dict[str, Any]:
+    """A conferência de formato antes de cada cálculo (seção 5, item 3): só os nomes dos arquivos e as linhas de
+    cabeçalho dos trimestres novos, e só os nomes dos arquivos do `submissions.zip` (um JSON por companhia, sem linha de
+    cabeçalho), sem nenhuma linha de dados. Se o formato mudou, recusa: uma emenda de formato (seção 6) adapta só a
+    leitura das colunas, carimbada antes de qualquer número ser lido."""
+    out: dict[str, Any] = {}
+    erros: list[str] = []
+    for caminho in trimestres:
+        with zipfile.ZipFile(caminho) as z:
+            nomes = set(z.namelist())
+            for nome, colunas in COLUNAS_DO_TRIMESTRE.items():
+                if nome not in nomes:
+                    erros.append(f"{caminho.name}: falta {nome}")
+                    continue
+                with z.open(nome) as f:
+                    cabecalho = f.readline().decode("utf-8").rstrip("\r\n").split("\t")
+                try:
+                    fsds.exige(cabecalho, colunas, f"{caminho.name}/{nome}")
+                except fsds.ColunaAusente as e:
+                    erros.append(str(e))
+            out[caminho.name] = sorted(nomes)
+    with zipfile.ZipFile(submissions) as z:
+        jsons = [n for n in z.namelist() if n.endswith(".json")]
+    fora = [n for n in jsons if not NOME_NO_SUBMISSIONS.fullmatch(n)]
+    principais = sum(bool(NOME_NO_SUBMISSIONS.fullmatch(n)) and "-submissions-" not in n for n in jsons)
+    if fora or principais <= 0:
+        erros.append(f"{submissions.name}: nomes fora do formato CIK##########[-submissions-NNN].json: {fora[:3]}")
+    out[submissions.name] = {"json": len(jsons), "principais": principais}
+    if erros:
+        emenda = "só uma emenda de formato carimbada (seção 6) adapta a leitura das colunas"
+        raise SystemExit(f"confirmação: o formato dos arquivos mudou; {emenda}: {erros}")
+    return out
