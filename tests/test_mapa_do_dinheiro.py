@@ -1,0 +1,347 @@
+"""Mapa do dinheiro (mudança 5): as regras de `docs/mapa-do-dinheiro-regras.md`, conferidas com exemplos feitos à mão,
+o nome da época (do FCA, nunca o do cadastro), o lacre e a conferência das fontes. Só dados sintéticos."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from chiocca.cvm import Fontes
+from chiocca.v2 import armazem
+from chiocca.v2 import mapa_do_dinheiro as m
+from chiocca.v2.lacre import ExercicioLacrado
+from tests import fixtures_cvm as fx
+
+
+def _dfc(*linhas: tuple[str, str, float]) -> pd.DataFrame:
+    return pd.DataFrame(linhas, columns=["cd_conta", "ds_conta", "valor"])
+
+
+def _faixas(r: dict) -> dict[tuple[str, str], float]:
+    return {(f["classe"], f["lado"]): f["valor"] for f in r["faixas"]}
+
+
+# ---- as regras de texto (seção 3) ----
+
+
+@pytest.mark.parametrize(
+    ("cd", "texto", "valor", "classe"),
+    [
+        ("6.02.01", "Aquisição de Imobilizado", -1, "investimento"),
+        ("6.02.01", "Adições ao intangível", -1, "investimento"),
+        ("6.02.01", "Pagamento por aquisição de ativo biológico", -1, "investimento"),
+        ("6.02.01", "Venda de imobilizado", 1, "venda_ativos"),
+        ("6.02.01", "Alienação de participação em controlada", 1, "venda_ativos"),
+        ("6.02.01", "Aquisição de controlada, líquida do caixa adquirido", -1, "aquisicoes"),
+        ("6.02.01", "Aumento de capital em controladas", -1, "aquisicoes"),
+        ("6.02.01", "AFAC em controladas", -1, "aquisicoes"),
+        ("6.02.01", "Baixa de imobilizado", 1, "outros_investimento"),
+        ("6.02.01", "Aplicações financeiras", -1, "outros_investimento"),
+        ("6.02.01", "Dividendos recebidos", 1, "outros_investimento"),
+        ("6.03.01", "Aquisição de ações em tesouraria", -1, "recompra"),
+        ("6.03.01", "Alienação de ações em tesouraria", 1, "outros_financiamento"),
+        ("6.03.01", "Dividendos pagos", -1, "dividendos_jcp"),
+        ("6.03.01", "Juros sobre o Capital Próprio pagos", -1, "dividendos_jcp"),
+        ("6.03.01", "Dividendos recebidos", 1, "outros_financiamento"),
+        ("6.03.01", "Aumento de capital", 1, "emissao_acoes"),
+        ("6.03.01", "Adiantamento para futuro aumento de capital", 1, "emissao_acoes"),
+        ("6.03.01", "Captação de empréstimos e financiamentos", 1, "divida_nova"),
+        ("6.03.01", "Emissão de debêntures", 1, "divida_nova"),
+        ("6.03.01", "Amortização de empréstimos", -1, "pagamento_divida"),
+        ("6.03.01", "Pagamento de juros sobre empréstimos", -1, "pagamento_divida"),
+        ("6.03.01", "Pagamento de arrendamento", -1, "pagamento_divida"),
+        ("6.03.01", "Empréstimos e financiamentos", 1, "divida_nova"),
+        ("6.03.01", "Empréstimos e financiamentos", -1, "pagamento_divida"),
+        ("6.03.01", "Partes relacionadas", 1, "outros_financiamento"),
+    ],
+)
+def test_regras_de_texto_na_ordem_do_documento(cd: str, texto: str, valor: float, classe: str) -> None:
+    assert m.classe_da_linha(cd, texto, valor) == classe
+
+
+def test_norm_tira_acento_maiusculas_e_espacos() -> None:
+    assert m.norm("  Aquisição   de\tIMOBILIZADO ") == "aquisicao de imobilizado"
+
+
+# ---- os exemplos feitos à mão (seções 3 e 4) ----
+
+
+def test_exemplo_1_industria_metodo_indireto_consolidado() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 1000),
+        ("6.01.01", "Caixa Gerado nas Operações", 1200),  # abaixo de 6.01: não entra
+        ("6.02", "Caixa Líquido Atividades de Investimento", -600),
+        ("6.02.01", "Aquisição de imobilizado", -500),
+        ("6.02.02", "Venda de imobilizado", 50),
+        ("6.02.03", "Aquisição de controlada, líquida do caixa adquirido", -150),
+        ("6.02.03.01", "detalhe da aquisição", -150),  # neta: não é somada de novo
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -300),
+        ("6.03.01", "Captação de empréstimos e financiamentos", 400),
+        ("6.03.02", "Amortização de empréstimos", -350),
+        ("6.03.03", "Dividendos pagos", -200),
+        ("6.03.04", "Juros sobre capital próprio pagos", -100),
+        ("6.03.05", "Recompra de ações", -50),
+        ("6.04", "Variação Cambial s/ Caixa e Equivalentes", 0),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 100),
+    )
+    r = m.calcula(dfc, (600, 500))
+    assert _faixas(r) == {
+        ("operacoes", "fonte"): 1000, ("divida_nova", "fonte"): 400, ("venda_ativos", "fonte"): 50,
+        ("investimento", "uso"): 500, ("aquisicoes", "uso"): 150, ("pagamento_divida", "uso"): 350,
+        ("dividendos_jcp", "uso"): 300, ("recompra", "uso"): 50, ("variacao_caixa", "uso"): 100,
+    }  # fmt: skip
+    assert r["caixa_do_ano"] == 1450 and r["fecha_fontes_e_usos"]
+    d = r["destaques"]
+    assert (d["gerado_nas_operacoes"], d["captado_de_terceiros"], d["devolvido_aos_acionistas"]) == (1000, 400, 350)
+    assert d["variacao_do_caixa"] == {"variacao_dfc": 100, "variacao_balanco": 100, "diferenca": 0, "fecha": True}
+    assert [f["lado"] for f in r["faixas"]] == ["fonte"] * 3 + ["uso"] * 6  # fontes antes dos usos
+
+
+def test_exemplo_2_holding_individual_com_aporte_em_controlada_e_outros_dos_dois_lados() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", -20),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -300),
+        ("6.02.01", "Aumento de capital em controladas", -250),
+        ("6.02.02", "Dividendos recebidos", 80),
+        ("6.02.03", "Aplicações financeiras", -130),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", 330),
+        ("6.03.01", "Aumento de capital", 200),
+        ("6.03.02", "Emissão de debêntures", 300),
+        ("6.03.03", "Juros sobre o capital próprio pagos", -120),
+        ("6.03.04", "Pagamento de arrendamento", -50),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 10),
+    )
+    r = m.calcula(dfc, (50, 40))
+    assert _faixas(r) == {
+        ("emissao_acoes", "fonte"): 200, ("divida_nova", "fonte"): 300, ("outros_investimento", "fonte"): 80,
+        ("operacoes", "uso"): 20, ("pagamento_divida", "uso"): 50, ("dividendos_jcp", "uso"): 120,
+        ("aquisicoes", "uso"): 250, ("outros_investimento", "uso"): 130, ("variacao_caixa", "uso"): 10,
+    }  # fmt: skip
+    assert r["caixa_do_ano"] == 580
+    d = r["destaques"]
+    assert (d["gerado_nas_operacoes"], d["captado_de_terceiros"], d["devolvido_aos_acionistas"]) == (-20, 500, 120)
+    assert d["variacao_do_caixa"]["fecha"] is True
+    assert r["por_classe"]["outros_investimento"] == -50  # 80 - 130, o valor líquido da minibarra
+
+
+def test_exemplo_3_metodo_direto_com_variacao_cambial_e_divida_so_pelo_sinal() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 500),
+        ("6.01.01", "Recebimentos de clientes", 2000),
+        ("6.01.02", "Pagamentos a fornecedores", -1500),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -200),
+        ("6.02.01", "Adições ao intangível", -200),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -100),
+        ("6.03.01", "Empréstimos e financiamentos", -100),
+        ("6.04", "Variação Cambial s/ Caixa e Equivalentes", 30),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 230),
+    )
+    r = m.calcula(dfc, (1000, 770))
+    assert _faixas(r) == {
+        ("operacoes", "fonte"): 500, ("variacao_cambial", "fonte"): 30,
+        ("investimento", "uso"): 200, ("pagamento_divida", "uso"): 100, ("variacao_caixa", "uso"): 230,
+    }  # fmt: skip
+    assert r["caixa_do_ano"] == 530 and r["destaques"]["variacao_do_caixa"]["fecha"] is True
+
+
+def test_exemplo_4_diferencas_entre_total_e_linhas_secao_sem_linhas_e_dentro_da_dfc_sem_balanco() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 100),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -80),
+        ("6.02.01", "Aquisição de imobilizado", -50),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -10),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 15),
+    )
+    r = m.calcula(dfc, None)
+    assert _faixas(r) == {
+        ("operacoes", "fonte"): 100, ("diferenca_dfc", "fonte"): 5,
+        ("investimento", "uso"): 50, ("outros_investimento", "uso"): 30, ("outros_financiamento", "uso"): 10,
+        ("variacao_caixa", "uso"): 15,
+    }  # fmt: skip
+    textos = {x["ds_conta"] for x in r["linhas"]}
+    assert m.DESCRICAO_DIFERENCA_SECAO in textos  # a diferença de 30 no investimento, com o rótulo
+    assert "Caixa Líquido Atividades de Financiamento" in textos  # a seção sem linhas vai inteira para "outros"
+    assert "diferença dentro da DFC" in textos
+    assert r["caixa_do_ano"] == 105
+    assert r["destaques"]["variacao_do_caixa"] == {"variacao_dfc": 15, "variacao_balanco": None, "diferenca": None,
+                                                   "fecha": None}  # fmt: skip
+
+
+def test_exemplo_5_reducao_de_caixa_e_conferencia_com_o_balanco_que_nao_fecha() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", -40),
+        ("6.02", "Caixa Líquido Atividades de Investimento", 0),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", 10),
+        ("6.03.01", "Partes relacionadas", 10),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", -30),
+    )
+    r = m.calcula(dfc, (70, 110))
+    assert _faixas(r) == {("outros_financiamento", "fonte"): 10, ("variacao_caixa", "fonte"): 30,
+                          ("operacoes", "uso"): 40}  # fmt: skip
+    assert r["destaques"]["variacao_do_caixa"] == {"variacao_dfc": -30, "variacao_balanco": -40, "diferenca": 10,
+                                                   "fecha": False}  # fmt: skip
+
+
+def test_exemplo_6_sem_6_05_a_variacao_e_a_soma_das_atividades() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 70),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -20),
+        ("6.02.01", "Compra de imobilizado", -20),
+    )
+    r = m.calcula(dfc, (150, 100))
+    assert _faixas(r) == {("operacoes", "fonte"): 70, ("investimento", "uso"): 20, ("variacao_caixa", "uso"): 50}
+    assert r["destaques"]["variacao_do_caixa"]["fecha"] is True
+
+
+# ---- o armazém: o nome da época, a versão e o lacre ----
+
+NOME_INDICE = "NOME NO INDICE DA DFP S.A."
+NOME_EPOCA = "NOME DA EPOCA NO FCA S.A."
+NOME_DEPOIS = "NOME DE UM FCA POSTERIOR S.A."
+NOME_CADASTRO = "NOME ATUAL DO CADASTRO S.A."
+
+
+def _csv(linhas: list[dict[str, object]]) -> bytes:
+    return pd.DataFrame(linhas).to_csv(sep=";", index=False).encode("latin1")
+
+
+def _fca(pasta: Path, ano: int, versoes: list[tuple[str, int, str, str]]) -> None:
+    """versoes: (cd, versao, dt_receb, nome empresarial)."""
+    idx, geral = [], []
+    for k, (cd, versao, receb, nome) in enumerate(versoes):
+        idd = 7000 + 10 * ano + k
+        cnpj = f"00.000.{cd:0>3}/0001-00"
+        idx.append({"CNPJ_CIA": cnpj, "DT_REFER": f"{ano}-01-01", "VERSAO": versao, "DENOM_CIA": NOME_INDICE,
+                    "CD_CVM": f"{cd:0>6}", "CATEG_DOC": "FCA", "ID_DOC": idd, "DT_RECEB": receb,
+                    "LINK_DOC": fx.LINK + str(idd)})  # fmt: skip
+        geral.append({"CNPJ_Companhia": cnpj, "Data_Referencia": f"{ano}-01-01", "Versao": versao,
+                      "ID_Documento": idd, "Codigo_CVM": f"{cd:0>6}", "Setor_Atividade": "Indústria",
+                      "Nome_Empresarial": nome})  # fmt: skip
+    with zipfile.ZipFile(pasta / f"fca_cia_aberta_{ano}.zip", "w") as z:
+        z.writestr(f"fca_cia_aberta_{ano}.csv", _csv(idx))
+        z.writestr(f"fca_cia_aberta_geral_{ano}.csv", _csv(geral))
+
+
+def _dfc_linhas(cd: str, dt: str, versao: int) -> list[dict[str, object]]:
+    contas = [
+        ("6.01", "Caixa Líquido Atividades Operacionais", 100),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -60),
+        ("6.02.01", "Aquisição de imobilizado", -60),
+        ("6.05", "Aumento (Redução) de Caixa", 40),
+    ]
+    return [{**fx.linha(cd, dt, versao, "ÚLTIMO", c, d, v), "DENOM_CIA": NOME_INDICE} for c, d, v in contas]
+
+
+@pytest.fixture
+def leitor(tmp_path: Path) -> m.Leitor:
+    pasta, cache = tmp_path / "cvm", tmp_path / "enet"
+    pasta.mkdir()
+    cache.mkdir()
+    for ano, receb in ((2021, "2022-03-20"), (2022, "2023-03-20")):
+        dt = f"{ano}-12-31"
+        indice = [{**fx.doc("21", dt, 1, receb, 100 + ano), "DENOM_CIA": NOME_INDICE}]
+        indice.append({**fx.doc("22", dt, 1, "2025-03-01", 300 + ano)})  # entregue depois de 31/12/2024
+        bpa = [{**fx.linha("21", dt, 1, o, "1.01.01", "Caixa e Equivalentes de Caixa", v), "DENOM_CIA": NOME_INDICE}
+               for o, v in (("ÚLTIMO", 140), ("PENÚLTIMO", 100))]  # fmt: skip
+        fx.escreve_dfp(pasta, ano, indice, {"DFC_MI_con": _dfc_linhas("21", dt, 1) + _dfc_linhas("22", dt, 1),
+                                            "BPA_con": bpa})  # fmt: skip
+        _fca(pasta, ano, [("21", 1, f"{ano}-05-10", NOME_EPOCA), ("21", 2, "2024-06-01", NOME_DEPOIS),
+                          ("22", 1, f"{ano}-05-10", "OUTRA S.A.")])  # fmt: skip
+    cad = pd.DataFrame([{"CNPJ_CIA": "00.000.021/0001-00", "DENOM_SOCIAL": NOME_CADASTRO, "SIT": "ATIVO",
+                         "CD_CVM": "21", "SETOR_ATIV": "Indústria"}])  # fmt: skip
+    (pasta / "cad_cia_aberta.csv").write_bytes(cad.to_csv(sep=";", index=False).encode("latin1"))
+    destino = tmp_path / "armazem"
+    armazem.montar(Fontes(pasta, cache), destino, anos=range(2021, 2023))
+    return m.Leitor(armazem.Armazem(destino))
+
+
+def test_a_tela_recebe_o_nome_da_epoca_do_fca_nunca_o_do_cadastro_nem_o_da_dfp(leitor: m.Leitor) -> None:
+    mapas = m.mapas_das_companhias(leitor, ["21"], anos=range(2021, 2023))["21"]
+    assert [x["nome_da_epoca"] for x in mapas["exercicios"].values()] == [NOME_EPOCA, NOME_EPOCA]
+    texto = json.dumps(mapas, ensure_ascii=False)
+    for outro in (NOME_INDICE, NOME_CADASTRO, NOME_DEPOIS):
+        assert outro not in texto  # o FCA de 2024 foi entregue depois da DFP de 2022: não é o nome da época
+    m22 = mapas["exercicios"]["2022"]
+    assert m22["fonte"]["entregue_em"] == "2023-03-20" and m22["fonte"]["arquivo"] == "dfp_cia_aberta_2022.zip"
+    assert m22["fonte"]["sha256"] == hashlib.sha256((leitor.arm.pasta.parent / "cvm" / "dfp_cia_aberta_2022.zip")
+                                                     .read_bytes()).hexdigest()  # fmt: skip
+    assert m22["destaques"]["variacao_do_caixa"]["fecha"] is True
+    assert m22["minibarras_exercicios"] == [2018, 2019, 2020, 2021, 2022]
+    assert m22["minibarras"]["operacoes"] == [None, None, None, 100_000, 100_000]  # escala MIL
+    assert mapas["aviso"] == "descritivo, não é alerta nem acusação"
+
+
+def test_versao_entregue_depois_de_31_12_2024_fica_sem_mapa(leitor: m.Leitor) -> None:
+    mapas = m.mapas_das_companhias(leitor, ["22"], anos=range(2021, 2023))["22"]
+    assert mapas["exercicios"] == {} and mapas["exercicios_entregues_depois_da_data_maxima"] == [2021, 2022]
+
+
+def test_o_lacre_recusa_exercicio_acima_de_2023(leitor: m.Leitor) -> None:
+    with pytest.raises(ExercicioLacrado):
+        leitor.exercicio(2024)
+
+
+def test_cobertura_so_com_agregados_e_mascara_abaixo_de_5(leitor: m.Leitor) -> None:
+    c = m.cobertura(leitor, anos=range(2021, 2023))
+    e = c["exercicios"]["2022"]
+    assert e["empresas_anos_com_mapa"] == 1
+    assert e["empresas_anos_sem_valores_versao_depois_da_data_maxima"] == "menos de 5"
+    assert e["conferencia_com_o_balanco"]["fecha"] == "menos de 5"
+    assert e["fracao_do_valor_das_linhas_livres"]["investimento"] == 1.0
+    assert '"21"' not in json.dumps(c) and "cd_cvm" not in json.dumps(c) and NOME_EPOCA not in json.dumps(c)
+
+
+# ---- as fontes conferidas pelo SHA-256 ----
+
+
+def _manifesto(caminho: Path, arquivos: dict[str, bytes]) -> None:
+    with caminho.open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["arquivo", "sha256"])
+        for nome, conteudo in arquivos.items():
+            w.writerow([nome, hashlib.sha256(conteudo).hexdigest()])
+
+
+def test_fontes_conferidas_pelos_dois_manifestos_sem_abrir_2024(tmp_path: Path) -> None:
+    brutos, hoje = tmp_path / "brutos", tmp_path / "hoje"
+    brutos.mkdir()
+    hoje.mkdir()
+    antigos = {f"{t}_cia_aberta_{a}.zip": f"{t}{a}".encode() for t in ("dfp", "fca") for a in range(2010, 2024)}
+    novos = {"dfp_cia_aberta_2022.zip": b"novo22", "dfp_cia_aberta_2023.zip": b"novo23", "cad_cia_aberta.csv": b"cad"}
+    for nome, c in antigos.items():
+        (brutos / nome).write_bytes(c)
+    (brutos / "dfp_cia_aberta_2024.zip").write_bytes(b"lacrado")
+    for nome, c in novos.items():
+        (hoje / nome).write_bytes(c)
+    _manifesto(tmp_path / "br03.csv", {**antigos, "dfp_cia_aberta_2024.zip": b"lacrado"})
+    _manifesto(tmp_path / "m5.csv", novos)
+    destino = m.fontes_da_mudanca5(brutos, hoje, tmp_path / "links", tmp_path / "br03.csv", tmp_path / "m5.csv")
+    ligados = {p.name: p.resolve() for p in destino.iterdir()}
+    assert "dfp_cia_aberta_2024.zip" not in ligados and len(ligados) == 28 + 1
+    assert ligados["dfp_cia_aberta_2022.zip"] == (hoje / "dfp_cia_aberta_2022.zip").resolve()
+    assert ligados["fca_cia_aberta_2022.zip"] == (brutos / "fca_cia_aberta_2022.zip").resolve()
+    assert ligados["dfp_cia_aberta_2010.zip"] == (brutos / "dfp_cia_aberta_2010.zip").resolve()
+    (hoje / "dfp_cia_aberta_2023.zip").write_bytes(b"trocado")
+    with pytest.raises(m.ArquivoNaoConfere):
+        m.fontes_da_mudanca5(brutos, hoje, tmp_path / "links", tmp_path / "br03.csv", tmp_path / "m5.csv")
+    _manifesto(tmp_path / "m5.csv", {**novos, "dfp_cia_aberta_2024.zip": b"lacrado"})
+    with pytest.raises(ExercicioLacrado):
+        m.fontes_da_mudanca5(brutos, hoje, tmp_path / "links", tmp_path / "br03.csv", tmp_path / "m5.csv")
+
+
+def test_o_codigo_segue_a_ordem_das_regras_do_documento() -> None:
+    pt = (Path(__file__).resolve().parents[1] / "docs" / "mapa-do-dinheiro-regras.md").read_text(encoding="utf-8")
+    tabela = [linha for linha in pt.splitlines() if linha.startswith("| ") and linha.split("|")[1].strip().isdigit()]
+    assert len(tabela) == len(m.REGRAS)
+    for linha, (secao, _, todos, nenhum) in zip(tabela, m.REGRAS, strict=True):
+        partes = [p.strip() for p in linha.split("|")]
+        assert partes[2] == f"`{secao}`"
+        grupos = [g.strip("[] ").split(", ") for g in partes[4].replace("] e [", "]|[").split("|")]
+        assert grupos == todos
+        assert (partes[5].split(", ") if partes[5] != "—" else []) == nenhum
