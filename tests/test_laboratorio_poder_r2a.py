@@ -195,8 +195,9 @@ def test_bloco_em_pt_e_en() -> None:
     assert saida.problemas(r) == []
     pt, en = pr.bloco(r, "pt"), pr.bloco(r, "en")
     assert pt.startswith(pr.INICIO) and pt.endswith(pr.FIM) and "exploratório, não registrado" in pt
-    assert "exploratory, not registered" in en and "26/02/2027" in pt and "2027-02-26" in en
+    assert "exploratory, not registered" in en and "31/03/2027" in pt and "2027-03-31" in en
     assert numeros(pt, "pt") == numeros(en, "en")
+    assert "as secundárias são {C1, R2a}, com Holm a 5%" in pt and "the secondary questions are {C1, R2a}" in en
     assert "{C1, R2a, (d)}" in pt and "+1,65 p.p." in pt and "+0.80" in en and "17%" in pt
     assert pt.count("\n| 2025") == 5 and "| 2025 a 2029 |" in pt  # uma linha por desenho
 
@@ -208,3 +209,49 @@ def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
     assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO
     for lang, caminho in pr.SECOES.items():
         assert pr.bloco(res, lang) in caminho.read_text(encoding="utf-8")
+
+
+def test_rascunho_das_secundarias_com_os_numeros_do_resultado() -> None:
+    """As secundárias {C1, R2a} no rascunho do pré-registro (seção 10, PT e EN): o poder da família com 5 exercícios, as
+    taxas sem efeito e a correlação, com os números do resultado; e a decisão de Roberto de 07/12/2026 de nenhum fator
+    de escala nas secundárias, com o motivo em uma frase e as taxas da família sem efeito."""
+    if not pr.DESTINO.exists():
+        pytest.skip("o poder do R2a ainda não rodou")
+    res = json.loads(pr.DESTINO.read_text(encoding="utf-8"))
+    cel = {(c["moldura"], len(c["exercicios"])): c for c in res["desenhos"]["celulas"]}
+    inicio = {
+        "pt": "**as secundárias (decisão de Roberto de 07/12/2026): a família {C1, R2a}, com Holm a 5%.**",
+        "en": "**the secondary questions (Roberto's decision of 2026-12-07): the family {C1, R2a}, with Holm at 5%.**",
+    }
+    fim = {
+        "pt": "**a correção de escala nas secundárias (decisão de Roberto de 07/12/2026): nenhum fator.**",
+        "en": "**the scale correction in the secondary questions (Roberto's decision of 2026-12-07): no factor.**",
+    }
+    motivo = {
+        "pt": (
+            "Motivo: os fatores foram estimados para a estatística da principal, e a família {C1, R2a} rejeitou em ",
+            " e ",
+            " das réplicas sem efeito.",
+        ),
+        "en": (
+            "Reason: the factors were estimated for the statistic of the main question, and the family {C1, R2a} "
+            "rejected in ",
+            " and ",
+            " of the replicates without an effect.",
+        ),
+    }
+    for lang, caminho in pr.SECOES.items():
+        texto = caminho.read_text(encoding="utf-8")
+        assert texto.count(inicio[lang]) == 1 and texto.count(fim[lang]) == 1
+        trecho = texto[texto.index(inicio[lang]) : texto.index("\n", texto.index(fim[lang]))]
+        esperados = []
+        for m in pr.MOLDURAS:
+            f = cel[(m, 5)]["familias"]["c1_r2a"]
+            esperados += [poder._poder(f["poder"]["r2a"], lang), poder._poder(f["poder"]["c1"], lang)]
+            esperados += [poder._poder(f["alguma"], lang), poder._taxa(f["alguma_sem_efeito"], lang)]
+        esperados.append(pr._r(cel[("2011_2024", 5)]["correlacoes"]["c1_r2a"], lang))
+        assert all(e in trecho for e in esperados), (lang, [e for e in esperados if e not in trecho])
+        assert "`c8e40fe`" in trecho and "US-EXP-006-v2.md" in trecho
+        sem = [poder._taxa(cel[(m, 5)]["familias"]["c1_r2a"]["alguma_sem_efeito"], lang) for m in pr.MOLDURAS]
+        a, e, b = motivo[lang]
+        assert a + sem[0] + e + sem[1] + b in trecho.split(fim[lang])[1]

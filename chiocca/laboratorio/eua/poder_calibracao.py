@@ -20,6 +20,11 @@ de exercícios, sem efeito (r0) e com efeito (r1), cada uma com o intervalo de 9
   simulação (as 100 reamostragens ou o número de réplicas);
 - r0 com o intervalo inteiro acima de 1: o teste é anticonservador.
 
+O resultado deu "anticonservador", no limite. Decisão de Roberto de 07/12/2026 (opção (a)): o rascunho do pré-registro
+fixa agora a correção de escala, z dividido por 1,08 na intermediária e por 1,06 na final (os desvios de z sem efeito
+desta simulação, arredondados a duas casas, sem nova estimação); o bloco mostra o poder com a correção como o do
+desenho escolhido e o sem correção como comparação.
+
 Uso: python -m chiocca.laboratorio.eua.poder_calibracao --rodar        (grava PODER-CALIBRACAO-v1.json)
      python -m chiocca.laboratorio.eua.poder_calibracao --documentos   (regera o bloco gerado da seção 10, PT e EN)
 """
@@ -58,6 +63,8 @@ SECOES = poder.SECOES
 INICIO, FIM = "<!-- poder-calibracao: inicio do bloco gerado -->", "<!-- poder-calibracao: fim do bloco gerado -->"
 Z975 = NormalDist().inv_cdf(0.975)
 DIAGNOSTICOS = ("teste", "nulo", "sem_conservadorismo", "anticonservador")
+# A decisão de Roberto de 07/12/2026 (opção (a)): os fatores da correção de escala, fixados no rascunho do pré-registro.
+DECISAO: dict[str, Any] = {"data": {"pt": "07/12/2026", "en": "2026-12-07"}, "intermediaria": 1.08, "final": 1.06}
 
 
 # ---- as peças, testadas com dados sintéticos ----
@@ -312,8 +319,8 @@ def _anterior() -> dict[str, float]:
 # ---- o bloco gerado da seção 10 (PT e EN) ----
 
 
-def _r(x: float, lang: str) -> str:
-    s = f"{x:.3f}"
+def _r(x: float, lang: str, casas: int = 3) -> str:
+    s = f"{x:.{casas}f}"
     return s.replace(".", ",") if lang == "pt" else s
 
 
@@ -370,14 +377,31 @@ def campos(res: Mapping[str, Any], lang: str) -> dict[str, str]:
         "o0": _pct(sc["obrien_fleming"]["taxa"], lang),
         "t0": _pct(s0["fixo_5"]["taxa"], lang),
         "t1": _pct(s0["obrien_fleming"]["taxa"], lang),
+        "l04": _r(r0["inferior"], lang, 4),
     }
 
 
-def bloco(res: Mapping[str, Any], lang: str) -> str:
-    """O bloco da seção 10; o poder calibrado só aparece se o diagnóstico for "teste"."""
+def confere_decisao(res: Mapping[str, Any], decisao: Mapping[str, Any]) -> None:
+    """Os fatores decididos são os desvios de z sem efeito do resultado, arredondados a duas casas."""
+    esc = res["escala_da_calibracao"]
+    if any(round(esc[k], 2) != decisao[k] for k in ("intermediaria", "final")):
+        raise SystemExit(f"{ID}: os fatores decididos não são os do resultado arredondados")
+
+
+def bloco(res: Mapping[str, Any], lang: str, decisao: Mapping[str, Any] | None = DECISAO) -> str:
+    """O bloco da seção 10. Com a decisão, o poder com a correção de escala decidida é o do desenho escolhido e o sem
+    correção fica como comparação; sem ela (a regra escrita antes), o poder calibrado só aparece se o diagnóstico for
+    "teste"."""
     from chiocca.laboratorio.eua.poder_calibracao_textos import TEXTOS
 
     t, f = TEXTOS[lang], campos(res, lang)
+    if decisao is not None:
+        confere_decisao(res, decisao)
+        f |= {
+            "dd": decisao["data"][lang],
+            "d1": _r(decisao["intermediaria"], lang, 2),
+            "d2": _r(decisao["final"], lang, 2),
+        }
     se = res["sem_efeito"]
     linhas = [
         INICIO,
@@ -397,17 +421,18 @@ def bloco(res: Mapping[str, Any], lang: str) -> str:
             f"{_pct(rj['obrien_fleming_intermediaria']['taxa'], lang)} | {_r(zf['media'], lang)} | "
             f"{_r(zf['desvio'], lang)} |"
         )
-    calibrado = t["calibrado"] if res["diagnostico"] == "teste" else t["sem_calibrar"]
     linhas += [
         "",
         "- " + t["monte_carlo"].format(**f),
         "- " + t["razoes"].format(**f),
-        "- " + t["diagnostico"][res["diagnostico"]],
-        "- " + calibrado.format(**f),
-        "- " + t["ressalva"].format(**f),
-        FIM,
+        "- " + t["diagnostico"][res["diagnostico"]].format(**f),
     ]
-    return "\n".join(linhas)
+    if decisao is None:
+        calibrado = t["calibrado"] if res["diagnostico"] == "teste" else t["sem_calibrar"]
+        linhas += ["- " + calibrado.format(**f), "- " + t["ressalva"].format(**f)]
+    else:
+        linhas += ["- " + t[k].format(**f) for k in ("decisao", "escolhido", "comparacao", "ressalva_decidida")]
+    return "\n".join([*linhas, FIM])
 
 
 def gera_documentos() -> list[Path]:

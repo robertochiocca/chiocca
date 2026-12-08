@@ -129,14 +129,31 @@ def test_bloco_em_pt_e_en() -> None:
     for diag in pc.DIAGNOSTICOS:
         r = _resultado(diag)
         assert saida.problemas(r) == []
-        pt, en = pc.bloco(r, "pt"), pc.bloco(r, "en")
+        pt, en = pc.bloco(r, "pt", None), pc.bloco(r, "en", None)
         assert pt.startswith(pc.INICIO) and pt.endswith(pc.FIM) and "exploratório, não registrado" in pt
         assert "exploratory, not registered" in en and "26/02/2027" in pt and "2027-02-26" in en
         assert numeros(pt, "pt") == numeros(en, "en")
         assert ("O poder com o teste calibrado" in pt) == (diag == "teste")
         assert ("Power with the calibrated test" in en) == (diag == "teste")
-    pt = pc.bloco(_resultado("teste"), "pt")
+    pt = pc.bloco(_resultado("teste"), "pt", None)
     assert "88,0%" in pt and "0,910" in pt and "1.000 reamostragens" in pt
+    assert "precisa de outra calibração" not in pt + pc.bloco(_resultado("anticonservador"), "pt", None)
+
+
+def test_bloco_com_a_correcao_decidida() -> None:
+    """A decisão de 07/12/2026: o poder com a correção é o do desenho escolhido, o sem correção fica como comparação, e
+    os fatores decididos têm de ser os desvios de z sem efeito do resultado, arredondados a duas casas."""
+    assert (pc.DECISAO["intermediaria"], pc.DECISAO["final"]) == (1.08, 1.06)
+    r = _resultado("anticonservador") | {"escala_da_calibracao": {"intermediaria": 1.0784, "final": 1.0615}}
+    pt, en = pc.bloco(r, "pt"), pc.bloco(r, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert "dividida por 1,08 na intermediária e por 1,06 na final" in pt
+    assert "divided by 1.08 at the interim and by 1.06 at the final" in en
+    assert pt.index("O poder do desenho escolhido, com a correção:** 87,0%") < pt.index("sem a correção:** 83,0%")
+    assert "31/03/2027" in pt and "2027-03-31" in en and "26/02/2027" not in pt
+    assert "anticonservador, no limite" in pt and "0,8600" in pt
+    with pytest.raises(SystemExit):
+        pc.bloco(_resultado("anticonservador"), "pt")
 
 
 def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
@@ -146,3 +163,32 @@ def test_resultado_real_com_o_bloco_igual_ao_gerado() -> None:
     assert saida.problemas(res) == [] and res["rotulo"] == registro.ROTULO
     for lang, caminho in pc.SECOES.items():
         assert pc.bloco(res, lang) in caminho.read_text(encoding="utf-8")
+
+
+def test_rascunho_do_pre_registro_com_os_numeros_do_resultado() -> None:
+    """A correção de escala no rascunho do pré-registro (seção 10, PT e EN): os fatores decididos, o motivo e o custo
+    com os números do resultado."""
+    if not pc.DESTINO.exists():
+        pytest.skip("a calibração ainda não rodou")
+    res = json.loads(pc.DESTINO.read_text(encoding="utf-8"))
+    r0, esc = res["sem_efeito"]["razao_final"], res["escala_da_calibracao"]
+    inicio = {
+        "pt": "**a correção de escala do erro (decisão de Roberto de 07/12/2026",
+        "en": "**the scale correction of the error (Roberto's decision of 2026-12-07",
+    }
+    for lang, caminho in pc.SECOES.items():
+        texto = caminho.read_text(encoding="utf-8")
+        assert texto.count(inicio[lang]) == 1
+        linha = texto[texto.index(inicio[lang]) :].split("\n", 1)[0]
+        esperados = [
+            pc._r(pc.DECISAO["intermediaria"], lang, 2),
+            pc._r(pc.DECISAO["final"], lang, 2),
+            pc._r(esc["intermediaria"], lang, 4),
+            pc._r(esc["final"], lang, 4),
+            pc._r(r0["razao"], lang),
+            pc._r(r0["inferior"], lang, 4),
+            pc._r(r0["superior"], lang),
+            pc._pct(res["com_efeito"]["calibrado"]["obrien_fleming"]["taxa"], lang),
+            pc._pct(res["com_efeito"]["sem_calibrar"]["obrien_fleming"]["taxa"], lang),
+        ]
+        assert all(e in linha for e in esperados), (lang, [e for e in esperados if e not in linha])

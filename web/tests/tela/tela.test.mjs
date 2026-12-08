@@ -322,14 +322,14 @@ for (const idioma of ["pt", "en"]) {
         : /Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021 Fiscal year 2021 is inside the affected period\./,
     );
     const fundoCaso = await p.locator(".cartao-caso").evaluate((n) => getComputedStyle(n).backgroundColor);
-    const azulClaro = await p.evaluate(() => {
+    const cinzaClaro = await p.evaluate(() => {
       const n = document.body.appendChild(document.createElement("div"));
       n.style.background = "var(--brand-soft)";
       const cor = getComputedStyle(n).backgroundColor;
       n.remove();
       return cor;
     });
-    assert.equal(fundoCaso, azulClaro, "caso do gabarito em fundo azul claro");
+    assert.equal(fundoCaso, cinzaClaro, "caso do gabarito em fundo cinza claro");
     assert.match(await texto(p.locator(".nao-somam")), pt ? /não se somam/ : /do not add up/);
     await p.locator("details.como-ler summary").click();
     assert.match(
@@ -398,33 +398,35 @@ for (const idioma of ["pt", "en"]) {
   });
 
   for (const tema of ["light", "dark"]) {
-    test(`âmbar só no selo "Em alerta"; a etiqueta da faixa em azul claro (${idioma}, ${tema})`, async () => {
+    test(`só o selo "Em alerta" é preenchido de preto; a etiqueta da faixa em cinza claro (${idioma}, ${tema})`, async () => {
+      // Identidade visual de 07/12/2026: entre os selos e as etiquetas, o preenchimento preto (no escuro, o claro, a
+      // paleta invertida) fica só no "Em alerta"; a faixa do topo e os botões pretos são navegação, não estado.
       const { p, contexto } = await pagina(idioma, COMPUTADOR, tema);
       await abrir(p, INV_2024, ".cartao-mscore");
       await abrirTudo(p);
       const alerta = p.locator(".selo-alerta").first();
-      const ambar = await alerta.evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
+      const [fundoAlerta, letraAlerta] = await alerta.evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
+      assert.notEqual(fundoAlerta, letraAlerta);
       const contextoCor = await p.locator(".selo-contexto").first().evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
-      // "Acima da faixa da própria empresa": azul claro, como "Só contexto"
+      // "Acima da faixa da própria empresa": cinza claro, como "Só contexto"
       const faixa = p.locator(".etiqueta-faixa");
       assert.ok((await faixa.count()) > 0, "a investigação de teste tem a etiqueta da faixa");
       assert.deepEqual(await faixa.first().evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]), contextoCor);
-      // nenhum elemento fora do selo de alerta tem o fundo, a letra ou a borda em âmbar, em nenhuma tela
+      // nenhum outro selo ou etiqueta tem o fundo do "Em alerta", em nenhuma tela
       for (const [caminho, esperar] of [[INV_2024, ".cartao-mscore"], ["/", ".linha-companhia"], [EMPRESA, "nav.datas"]]) {
         if (caminho !== INV_2024) {
           await abrir(p, caminho, esperar);
           await abrirTudo(p);
         }
-        const fora = await p.evaluate(([fundo, letra]) => {
+        const fora = await p.evaluate((fundo) => {
           const out = [];
-          for (const n of document.querySelectorAll("body *")) {
-            const c = getComputedStyle(n);
-            const usa = c.backgroundColor === fundo || c.color === letra || c.borderTopColor === letra || c.borderTopColor === fundo;
-            if (usa && !n.closest(".selo-alerta")) out.push(`${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
+          for (const n of document.querySelectorAll('.selo, [class*="etiqueta"], [class*="selo-"]')) {
+            if (n.closest(".selo-alerta")) continue;
+            if (getComputedStyle(n).backgroundColor === fundo) out.push(`${n.tagName.toLowerCase()}.${[...n.classList].join(".")}`);
           }
           return out;
-        }, ambar);
-        assert.deepEqual(fora, [], `${caminho}: âmbar fora do selo de alerta`);
+        }, fundoAlerta);
+        assert.deepEqual(fora, [], `${caminho}: outro selo ou etiqueta preenchido como o "Em alerta"`);
       }
       await contexto.close();
     });
@@ -679,6 +681,94 @@ for (const idioma of ["pt", "en"]) {
     const aviso = await p.locator(".aviso").boundingBox();
     assert.ok(completo.y >= aviso.y + aviso.height && completo.y < 844, "o texto completo aparece, sem ficar debaixo do aviso");
     assert.match(await texto(p.locator("#aviso-completo")), pt ? /Não é acusação, não é recomendação de investimento\./ : /Not an accusation, not investment advice\./);
+    await contexto.close();
+  });
+
+  for (const tema of ["light", "dark"]) {
+    test(`identidade visual: faixa preta, marca oval, fontes, ícone desenhado, toque de 44 px e "ver como tabela" (${idioma}, ${tema})`, async () => {
+      // mudança 10 da proposta de UX (decisão de Roberto de 07/12/2026)
+      const { p, contexto, erros } = await pagina(idioma, COMPUTADOR, tema);
+      await abrir(p, INV_2024, ".cartao-mscore");
+      const faixa = await p.locator("header.topo").evaluate((n) => [getComputedStyle(n).backgroundColor, getComputedStyle(n).color]);
+      assert.deepEqual(faixa, ["rgb(10, 10, 10)", "rgb(255, 255, 255)"], "a faixa superior é preta, com o texto branco, nos dois temas");
+      const ovo = p.locator("header.topo .logo .ovo");
+      assert.equal(await ovo.count(), 1, "a marca oval ao lado do nome");
+      assert.equal(await ovo.getAttribute("aria-hidden"), "true");
+      assert.equal(await texto(p.locator("header.topo .logo")), "Chiocca");
+      assert.match(await p.locator("h1").first().evaluate((n) => getComputedStyle(n).fontFamily), /^"Chiocca Serif", "Source Serif 4"/);
+      // as fontes embutidas (web/fontes/) carregam do próprio site, pela política font-src 'self', sem erro
+      const fontes = await p.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].map((f) => `${f.family.replace(/"/g, "")} ${f.weight} ${f.status}`);
+      });
+      for (const f of ["Inter 400", "Chiocca Serif 600", "Chiocca Serif 700"]) assert.ok(fontes.includes(`${f} loaded`), `${f} não carregou: ${fontes}`);
+      assert.deepEqual(fontes.filter((f) => f.endsWith(" error")), [], "fonte com erro de carga");
+      const [familia, algarismos] = await p.evaluate(() => [getComputedStyle(document.body).fontFamily, getComputedStyle(document.body).fontVariantNumeric]);
+      assert.match(familia, /^Inter/);
+      assert.equal(algarismos, "tabular-nums");
+      const botaoTema = p.locator(".topo button.botao-icone");
+      assert.equal(await botaoTema.locator("svg").count(), 1, "o ícone do tema é um desenho, não um caractere");
+      assert.equal((await botaoTema.innerText()).trim(), "");
+      // todo botão visível tem área de toque de pelo menos 44 px
+      await abrirTudo(p);
+      const pequenos = await p.evaluate(() =>
+        [...document.querySelectorAll("button, .botao, summary")]
+          .map((n) => [n, n.getBoundingClientRect()])
+          .filter(([, r]) => r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44))
+          .map(([n, r]) => `${n.tagName.toLowerCase()}.${[...n.classList].join(".")} ${Math.round(r.width)}×${Math.round(r.height)}`),
+      );
+      assert.deepEqual(pequenos, [], "área de toque menor que 44 px");
+      const verTabela = pt ? "Ver como tabela" : "See as table";
+      const verGrafico = pt ? "Ver como gráfico" : "See as chart";
+      // a régua do resumo em 30 segundos vira uma tabela com cabeçalhos, e volta
+      const regua = p.locator(".resumo-30 .grafico-ou-tabela");
+      await regua.getByRole("button", { name: verTabela }).click();
+      assert.equal(await regua.locator(".reguas").count(), 0);
+      assert.deepEqual(await regua.locator("thead th").allInnerTexts(), pt ? ["Sinal", "Valor", "Limite", "Situação"] : ["Signal", "Value", "Limit", "Status"]);
+      const linhas = await regua.locator("tbody tr").count();
+      assert.ok(linhas > 0 && (await regua.locator('tbody th[scope="row"]').count()) === linhas);
+      await regua.getByRole("button", { name: verGrafico }).click();
+      assert.equal(await regua.locator(".reguas").count(), 1);
+      // o histograma do setor: as mesmas faixas do desenho, mais as de fora, e a soma igual ao total escrito embaixo
+      // o desenho some ao virar tabela: o gráfico é achado pela posição, que não muda
+      const graficos = p.locator(".grafico-ou-tabela");
+      const posicao = (seletor) => graficos.evaluateAll((ns, sel) => ns.findIndex((n) => n.querySelector(sel)), seletor);
+      const hist = graficos.nth(await posicao("rect.barra"));
+      const barras = await hist.locator("rect.barra").count();
+      const total = Number((await hist.locator("xpath=following-sibling::p[1]").innerText()).match(/\d[\d.,]*/)[0].replace(/\D/g, ""));
+      await hist.getByRole("button", { name: verTabela }).click();
+      assert.deepEqual(await hist.locator("thead th").allInnerTexts(), pt ? ["Faixa", "Empresas"] : ["Range", "Companies"]);
+      const faixas = await hist.locator("tbody th").allInnerTexts();
+      assert.equal(faixas.length, barras + 2);
+      assert.match(faixas[0], pt ? /^abaixo de / : /^below /);
+      assert.match(faixas.at(-1), pt ? /^acima de / : /^above /);
+      const contagens = (await hist.locator("tbody td").allInnerTexts()).map((x) => Number(x.replace(/\D/g, "")));
+      assert.equal(contagens.reduce((a, b) => a + b, 0), total);
+      // a linha do tempo da própria empresa
+      const linha = graficos.nth(await posicao("polyline.linha"));
+      await linha.getByRole("button", { name: verTabela }).click();
+      assert.equal(await linha.locator("thead th").first().innerText(), pt ? "Exercício" : "Fiscal year");
+      assert.ok((await linha.locator("tbody tr").count()) >= 2);
+      assert.deepEqual(erros, []);
+      await contexto.close();
+    });
+  }
+
+  test(`página não encontrada (404): título, frase, dois caminhos de volta e a faixa preta (${idioma})`, async () => {
+    const { p, contexto, erros } = await pagina(idioma);
+    const resposta = await p.goto(servidor.url + "/nao-existe/");
+    assert.equal(resposta.status(), 404);
+    await p.locator(".nao-encontrada").waitFor();
+    await p.waitForFunction((l) => document.documentElement.lang === l, pt ? "pt-BR" : "en");
+    assert.equal(await texto(p.locator(".nao-encontrada h1")), pt ? "Página não encontrada" : "Page not found");
+    const destinos = await p.locator(".nao-encontrada a.botao").evaluateAll((as) => as.map((a) => [a.textContent.trim(), new URL(a.href).pathname]));
+    // com o prefixo do GitHub Pages, quando o site é montado com ele (como no CI)
+    const base = new URL(servidor.url).pathname.replace(/\/$/, "");
+    const [busca, metodo] = [`${base}/`, `${base}/metodo/`];
+    assert.deepEqual(destinos, pt ? [["Voltar à busca", busca], ["Ver o método", metodo]] : [["Back to search", busca], ["See the method", metodo]]);
+    assert.equal(await p.locator("header.topo .logo .ovo").count(), 1);
+    assert.deepEqual(await violacoesSerias(p, "404"), []);
+    assert.deepEqual(erros, []);
     await contexto.close();
   });
 

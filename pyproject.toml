@@ -47,6 +47,7 @@ addopts = "-q"
 "chiocca/laboratorio/eua/poder_r2a_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/us_exp_006_v2_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/laboratorio/eua/us_exp_006_textos.py" = ["E501"]  # catálogo de mensagens em prosa
+"chiocca/laboratorio/eua/us_exp_007_textos.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/ficha.py" = ["E501"]  # catálogo de mensagens em prosa
 "chiocca/textos_resumo.py" = ["E501"]  # catálogo de mensagens em prosa
 # Fase F1: catálogos de expressões regulares, vocabulário e textos do leitor

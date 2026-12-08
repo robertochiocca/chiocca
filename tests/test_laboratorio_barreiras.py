@@ -1,11 +1,13 @@
 """As barreiras do laboratório dos EUA (seção 2 da proposta aprovada em 30/11/2026), conferidas no código: nada fora
 dele o importa; nada dele aparece no README, no site ou na API; só a reserva abre os dados americanos; nenhum módulo
-baixa nada; só a saída grava; o repositório privado nunca no GitHub Actions nem no CI; e o laboratório fica fora dos
-registros de SHA-256 dos estudos congelados."""
+baixa nada; só a saída grava; o repositório privado nunca no GitHub Actions nem no CI; e os arquivos do laboratório
+ficam fora dos registros, exceto os que o registro da confirmação dos EUA congela, que, a partir do congelamento, não
+mudam (decisão de Roberto de 08/12/2026)."""
 
 from __future__ import annotations
 
 import ast
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -46,8 +48,12 @@ def test_o_pacote_existe_com_a_estrutura_comum() -> None:
 
 
 def test_nada_fora_do_laboratorio_o_importa() -> None:
+    """A exceção é o código da confirmação dos EUA (decisão de Roberto de 08/12/2026; rascunho do pré-registro, seção
+    9), que chama as funções do laboratório sem mudar nenhuma linha delas e também fica fora do produto: nada fora dele
+    o importa (tests/test_eua_fase0.py)."""
     padrao = re.compile(r"chiocca\.laboratorio|from chiocca import laboratorio")
-    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents]
+    confirmacao = RAIZ / "chiocca" / "confirmacao_eua"
+    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents and confirmacao not in p.parents]
     fora += list((RAIZ / "scripts").rglob("*.py"))
     for pasta in ("app", "lib", "components", "tests"):
         fora += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".mjs", ".js")]
@@ -103,8 +109,50 @@ def test_repositorio_privado_nunca_no_actions_nem_no_ci() -> None:
     assert 'VARIAVEIS_DE_CI = ("CI", "GITHUB_ACTIONS")' in texto
 
 
-def test_fora_dos_registros_dos_estudos_congelados() -> None:
-    for r in REGISTROS:
+REGRA_DOS_REGISTROS = {
+    "docs/laboratorio-eua.md": "os arquivos do laboratório ficam fora dos registros, exceto os que o registro da "
+    "confirmação congela; a partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos "
+    "novos",
+    "docs/en/us-lab.md": "the lab's files stay outside the registries, except those that the confirmation registry "
+    "freezes; from the freeze on, they do not change, and new lab work goes into new files",
+}
+
+
+def _shas(valor: object) -> dict[str, str]:
+    """Os pares caminho → SHA-256 em qualquer nível de um registro."""
+    out: dict[str, str] = {}
+    if isinstance(valor, dict):
+        for k, v in valor.items():
+            if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v):
+                out[str(k)] = v
+            else:
+                out |= _shas(v)
+    elif isinstance(valor, list):
+        for v in valor:
+            out |= _shas(v)
+    return out
+
+
+def test_fora_dos_registros_exceto_os_que_a_confirmacao_congela() -> None:
+    """Regra de Roberto de 08/12/2026: os arquivos do laboratório ficam fora dos registros, exceto os que o registro da
+    confirmação congela; a partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos
+    novos. Nenhum outro registro em docs/ cita o laboratório; o da confirmação, quando existir, só com o SHA-256 de
+    hoje de cada arquivo do laboratório que ele congela."""
+    from chiocca.confirmacao_eua import reserva
+
+    for caminho, frase in REGRA_DOS_REGISTROS.items():
+        assert frase.casefold() in (RAIZ / caminho).read_text(encoding="utf-8").replace("**", "").casefold(), caminho
+    confirmacao = _rel(reserva.REGISTRO)
+    registros = set(REGISTROS) | {
+        _rel(p) for p in (RAIZ / "docs").glob("*.json") if re.search(r"congelad|registro", p.name)
+    }
+    assert confirmacao not in REGISTROS
+    for r in sorted(registros - {confirmacao}):
         texto = (RAIZ / r).read_text(encoding="utf-8")
         json.loads(texto)
         assert "laboratorio" not in texto, r
+    if reserva.REGISTRO.exists():  # só depois do congelamento (até 31/03/2027, com a aprovação de Roberto)
+        lab = _shas(json.loads(reserva.REGISTRO.read_text(encoding="utf-8")))
+        for caminho, sha in lab.items():
+            if caminho.startswith("chiocca/laboratorio/"):
+                assert hashlib.sha256((RAIZ / caminho).read_bytes()).hexdigest() == sha, caminho

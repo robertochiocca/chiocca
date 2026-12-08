@@ -9,8 +9,9 @@
 import { data as fdata, decimal, inteiro } from "@/lib/formato";
 import { useIdioma } from "@/lib/idioma";
 import { limiteDaRegra, posicoesNaRegua } from "@/lib/limiar.mjs";
-import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
+import { fmt, TIPOS_DE_CASO, type Textos } from "@/lib/textos";
 import type { Achado, CasoDoGabarito, Investigacao } from "@/lib/tipos";
+import GraficoOuTabela from "./GraficoOuTabela";
 import { Selo, type EstadoSelo } from "./Pecas";
 import { temRegra } from "./Sinais";
 
@@ -19,6 +20,20 @@ function comUnidadeCurta(v: number, unidade: string, idioma: "pt" | "en"): strin
   const dias = unidade === "dias" || unidade === "days";
   const n = decimal(v, idioma, dias ? 1 : 2);
   return dias || unidade === "p.p." ? `${n} ${unidade}` : n;
+}
+
+/** A linha da tabela da régua: o sinal, o valor, o limite e a situação, com os mesmos números do desenho. */
+function linhaDaRegua(a: Achado, idioma: "pt" | "en", t: Textos): string[] {
+  const nome = a.rotulo ?? a.sinal;
+  const v = a.valor.status === "ok" && typeof a.valor.valor === "number" ? a.valor.valor : null;
+  const limite = limiteDaRegra(a.sinal, a.regra, idioma);
+  if (v === null || a.alerta_v1 === null || a.alerta_v1 === undefined) return [nome, "—", "—", t.r30_nc_sinal];
+  return [
+    nome,
+    comUnidadeCurta(v, a.unidade, idioma),
+    limite !== null ? comUnidadeCurta(limite, a.unidade, idioma) : "—",
+    a.alerta_v1 ? t.r30_passou : t.r30_dentro,
+  ];
 }
 
 function Regua({ a }: { a: Achado }) {
@@ -77,12 +92,19 @@ export default function Resumo30({ inv, casos }: { inv: Investigacao; casos: Cas
       </p>
       {regras.length > 0 && (
         <>
-          <ul className="reguas">
-            {regras.map((a) => (
-              <Regua key={a.id} a={a} />
-            ))}
-          </ul>
-          <p className="discreto regua-legenda">{t.r30_regua}</p>
+          <GraficoOuTabela
+            legenda={t.r30_titulo}
+            cabecalhos={[t.tab_sinal, t.tab_valor, t.tab_limite, t.tab_situacao]}
+            linhas={regras.map((a) => linhaDaRegua(a, idioma, t))}
+            t={t}
+          >
+            <ul className="reguas">
+              {regras.map((a) => (
+                <Regua key={a.id} a={a} />
+              ))}
+            </ul>
+            <p className="discreto regua-legenda">{t.r30_regua}</p>
+          </GraficoOuTabela>
         </>
       )}
       <div className="quer-dizer">

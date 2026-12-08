@@ -1,8 +1,9 @@
 // Linha do tempo da própria empresa: os exercícios anteriores (como eram na data) e o valor atual, com a faixa de
-// Tukey (1,5 × IQR) ao fundo. Nenhuma outra empresa aparece.
+// Tukey (1,5 × IQR) ao fundo. Nenhuma outra empresa aparece. "Ver como tabela" troca o desenho pelos mesmos valores.
 import type { Historico, Idioma } from "@/lib/tipos";
 import { numero } from "@/lib/formato";
 import { fmt, type Textos } from "@/lib/textos";
+import GraficoOuTabela from "./GraficoOuTabela";
 
 export default function LinhaDoTempo({
   h,
@@ -42,9 +43,14 @@ export default function LinhaDoTempo({
   const x = (a: number) => m + ((a - Math.min(...anos)) / (Math.max(...anos) - Math.min(...anos) || 1)) * (L - 2 * m);
   const y = (v: number) => A - m - ((v - lo) / (hi - lo || 1)) * (A - 2 * m);
   const anteriores = pontos.slice(0, atual !== null ? -1 : undefined);
+  const linhas = pontos.map((p, i) => [
+    atual !== null && i === pontos.length - 1 ? fmt(t.tab_atual, { ex: p[0] }) : String(p[0]),
+    numero(p[1], unidade, idioma),
+  ]);
   return (
     <figure>
       <figcaption className="rotulo">{t.historico}</figcaption>
+      <GraficoOuTabela legenda={t.historico} cabecalhos={[t.tab_exercicio, fmt(t.tab_valor_u, { u: unidade })]} linhas={linhas} t={t}>
       <svg className="grafico" viewBox={`0 0 ${L} ${A + 14}`} role="img" aria-label={resumo}>
         {h.faixa_tukey && (
           <rect className="faixa" x={m} width={L - 2 * m} y={y(h.faixa_tukey[1])} height={Math.max(1, y(h.faixa_tukey[0]) - y(h.faixa_tukey[1]))} />
@@ -57,6 +63,7 @@ export default function LinhaDoTempo({
         <text x={m} y={A + 12}>{Math.min(...anos)}</text>
         <text x={L - m} y={A + 12} textAnchor="end">{Math.max(...anos)}</text>
       </svg>
+      </GraficoOuTabela>
       <p className="discreto">{resumo}</p>
     </figure>
   );

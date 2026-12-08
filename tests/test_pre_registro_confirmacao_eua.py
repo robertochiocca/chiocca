@@ -1,0 +1,370 @@
+"""O rascunho do pré-registro da confirmação dos EUA (pedido de Roberto de 07/12/2026; nada congelado nem carimbado): os
+números que saem de arquivos versionados, nas duas línguas, e os SHA-256 da tabela das definições (seção 4)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import re
+import subprocess
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from chiocca.base import RAIZ
+
+PT = RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md"
+EN = RAIZ / "docs" / "en" / "us-confirmation-preregistration-draft.md"
+RESULTADOS = RAIZ / "docs" / "laboratorio" / "resultados"
+LINHA = re.compile(r"^\| [^|\n]+ \| `([^`]+)` \| `([0-9a-f]{7})` \| `([0-9a-f]{64})` \|$", re.M)
+
+
+def _json(caminho: Path) -> Any:
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def _num(x: float, casas: int, lingua: str) -> str:
+    s = f"{x:,.{casas}f}"
+    return s.replace(",", "X").replace(".", ",").replace("X", ".") if lingua == "pt" else s
+
+
+def _textos() -> dict[str, str]:
+    return {"pt": PT.read_text(encoding="utf-8"), "en": EN.read_text(encoding="utf-8")}
+
+
+def test_rascunho_marcado_nas_duas_linguas_e_sem_a_palavra_proibida() -> None:
+    t = _textos()
+    assert "**Rascunho, não registrado: nada aqui está congelado nem carimbado.**" in t["pt"]
+    assert "**Draft, not registered: nothing here is frozen or stamped.**" in t["en"]
+    for texto in t.values():
+        assert not re.search(r"fraud", texto, re.I)
+        assert "31/03/2027" in texto or "2027-03-31" in texto
+
+
+def test_empresa_anos_planejadas_do_resultado_registrado() -> None:
+    por_exercicio = _json(RAIZ / "docs" / "eua_resultado.json")["por_exercicio"]
+    planejadas = sum(por_exercicio[str(a)]["avaliadas_v1"] for a in range(2020, 2025))
+    for lingua, texto in _textos().items():
+        assert f"**{_num(planejadas, 0, lingua)}**" in texto
+
+
+def test_fatores_fronteiras_e_poder_dos_resultados_do_laboratorio() -> None:
+    cal = _json(RESULTADOS / "PODER-CALIBRACAO-v1.json")
+    seq = _json(RESULTADOS / "PODER-SEQUENCIAL-v1.json")
+    r2a = [c for c in _json(RESULTADOS / "PODER-R2A-v1.json")["desenhos"]["celulas"] if len(c["exercicios"]) == 5]
+    familia = {c["moldura"]: c["familias"]["c1_r2a"] for c in r2a}
+    of = seq["fronteiras"]["obrien_fleming"]
+    for lingua, texto in _textos().items():
+        for v in cal["escala_da_calibracao"].values():
+            assert f"**{_num(round(v, 2), 2, lingua)}**" in texto
+            assert _num(v, 4, lingua) in texto
+        assert _num(seq["fracao_de_informacao_planejada"], 3, lingua) in texto
+        assert _num(of["c1"], 3, lingua) in texto and _num(of["c2"], 3, lingua) in texto
+        calibrado = cal["com_efeito"]["calibrado"]
+        assert _num(100 * calibrado["obrien_fleming"]["taxa"], 1, lingua) + "%" in texto
+        assert _num(100 * calibrado["obrien_fleming_intermediaria"]["taxa"], 1, lingua) + "%" in texto
+        assert _num(100 * cal["sem_efeito_calibrado"]["obrien_fleming"]["taxa"], 1, lingua) + "%" in texto
+        for moldura in ("2011_2024", "2018_2024"):
+            assert f"{100 * familia[moldura]['alguma']:.0f}%" in texto
+            assert _num(100 * familia[moldura]["alguma_sem_efeito"], 1, lingua) + "%" in texto
+
+
+def _registro_dos_eua() -> dict[str, str]:
+    reg = _json(RAIZ / "docs" / "eua_codigo_congelado.json")
+    out: dict[str, str] = {}
+    for valor in reg.values():
+        if isinstance(valor, dict):
+            out.update({k: v for k, v in valor.items() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v)})
+    return out
+
+
+def test_sha256_da_tabela_das_definicoes() -> None:
+    t = _textos()
+    linhas = LINHA.findall(t["pt"])
+    assert len(linhas) == 14
+    assert LINHA.findall(t["en"]) == linhas
+    registro = _registro_dos_eua()
+    conferidas = 0
+    for caminho, commit, sha in linhas:
+        r = subprocess.run(["git", "show", f"{commit}:{caminho}"], cwd=RAIZ, capture_output=True)
+        if r.returncode == 0:
+            assert hashlib.sha256(r.stdout).hexdigest() == sha, caminho
+            conferidas += 1
+        elif caminho in registro:  # sem o histórico (o CI clona raso): pelo registro congelado do estudo dos EUA
+            assert registro[caminho] == sha, caminho
+            conferidas += 1
+        elif caminho == "docs/eua_codigo_congelado.json":
+            assert hashlib.sha256((RAIZ / caminho).read_bytes()).hexdigest() == sha
+            conferidas += 1
+    if conferidas < len(linhas):
+        pytest.skip(f"{len(linhas) - conferidas} linhas sem o commit no clone (só o histórico completo as confere)")
+
+
+def _secao(texto: str, titulo: str) -> str:
+    i = texto.index(titulo)
+    fim = texto.find("\n## ", i + 1)
+    return texto[i : fim if fim >= 0 else len(texto)]
+
+
+TITULOS = {
+    "pt": ("## 7. Limitações herdadas do estudo registrado", "## 8. Calendário (g)",
+           "## 9. Plano do código da confirmação", "## 10. Decisões de Roberto de 08/12/2026"),
+    "en": ("## 7. Limitations inherited from the registered study", "## 8. Calendar (g)",
+           "## 9. Plan for the confirmation code", "## 10. Roberto's decisions of 2026-12-08"),
+}  # fmt: skip
+FRASE_ORIGINAL = (
+    '"Decisão: a correção de escala vale só para a pergunta principal. As secundárias {C1, R2a} usam o erro do '
+    'bootstrap sem fator."'
+)
+
+
+def test_secoes_na_ordem_e_as_12_decisoes_de_08_12() -> None:
+    """Decisões de Roberto de 08/12/2026: a seção das limitações herdadas antes do calendário, a seção 10 com as 12
+    decisões e o que foi escolhido, e nenhuma decisão ainda em aberto."""
+    for lingua, texto in _textos().items():
+        posicoes = [texto.index(t) for t in TITULOS[lingua]]
+        assert posicoes == sorted(posicoes)
+        assert texto.index("## 6. ") < posicoes[0]
+        decisoes = _secao(texto, TITULOS[lingua][3])
+        assert re.findall(r"^(\d+)\. \*\*", decisoes, re.M) == [str(i) for i in range(1, 13)]
+        assert "Recomendação" not in texto and "Recommendation" not in texto
+        assert "### 9.2 " in texto and "### 8.2 " not in texto
+
+
+def test_correcao_da_frase_do_erro_sem_apagar_a_original() -> None:
+    t = _textos()
+    for lingua, texto in t.items():
+        secao_1_2 = texto[texto.index("### 1.2 ") : texto.index("### 1.3 ")]
+        assert FRASE_ORIGINAL in secao_1_2
+        assert "08/12/2026" in secao_1_2 or "2026-12-08" in secao_1_2
+    assert "na C1, o erro pela linearização (sanduíche, agrupado por companhia)" in t["pt"]
+    assert "no R2a, o erro do bootstrap por companhia que refaz os decis" in t["pt"]
+    assert "for C1, the linearization error (sandwich, clustered by company)" in t["en"]
+    assert "for R2a, the bootstrap error by company that recomputes the deciles" in t["en"]
+
+
+def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() -> None:
+    """Seção 7: as ressalvas EUA-06e, EUA-03, EUA-02 e EUA-01, com os números do JSON das contagens depois do
+    resultado (docs/eua_depois_do_resultado_contagens.json) e a frase de que as contagens não são teste."""
+    c = _json(RAIZ / "docs" / "eua_depois_do_resultado_contagens.json")
+    e, v1 = c["e_passivo_e_repetidas"], c["composicao_do_v1"]
+    numeros = [
+        (e["regra_do_passivo_total"]["diferenca_sem_minoritarios"], 0),
+        (e["nao_financeiras_na_amostra"], 0),
+        (e["reserva_sem_minoritarios_com_minoritarios_em_outra_tag"], 0),
+        (100 * v1["mscore_calculavel"] / v1["nao_financeiras"], 1),
+        (v1["em_alerta_v1"], 0),
+        (v1["so_dpo"], 0),
+        (v1["so_juro"], 0),
+        (v1["so_mscore"], 0),
+        (v1["mais_de_um"], 0),
+    ]
+    assert v1["so_dpo"] + v1["so_juro"] + v1["so_mscore"] + v1["mais_de_um"] == v1["em_alerta_v1"]
+    for lingua, texto in _textos().items():
+        secao = _secao(texto, TITULOS[lingua][0])
+        for codigo in ("EUA-06e", "EUA-03", "EUA-02", "EUA-01"):
+            assert f"({codigo})" in secao
+        for x, casas in numeros:
+            assert _num(x, casas, lingua) in secao, (lingua, x)
+        assert ("nenhuma é teste, e nenhuma muda as perguntas" in secao) or (
+            "none is a test, and none changes the questions" in secao
+        )
+
+
+def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> None:
+    """Resposta de Roberto de 08/12/2026 (madrugada): Holm com um p ausente (seção 1.2), as interpretações aceitas, cada
+    uma no seu lugar, as duas regras dos downloads e a trava dos 68 trimestres (seção 2) e os caminhos (seção 6), com
+    os números e os caminhos tirados do código da confirmação."""
+    from statistics import NormalDist
+
+    from chiocca.confirmacao_eua import analises, decisao, relatorio, reserva
+    from chiocca.eua import fsds, sec
+
+    def rel(p: Path) -> str:
+        return p.relative_to(RAIZ).as_posix()
+
+    assert len(fsds.TRIMESTRES) == 68 and decisao.BONFERRONI == decisao.ALFA / 2
+    frases = {
+        "pt": {"0. ": [f'uma contagem de 1 a 4 aparece como "{relatorio.MENOS_DE_5}"',
+                       'o zero aparece como 0 ("nenhuma"',
+                       "fica ausente só quando o numerador vai de 1 a 4", "com numerador 0 a taxa é 0",
+                       "um zero não identifica nenhuma companhia"],
+               "1.2": ["(Bonferroni para a família de 2)", "relatada como não calculada"],
+               "1.3": ["DR ± 1,96 × o erro do bootstrap por companhia que refaz os decis", "ausência dos dois"],
+               "2. ": ["68 trimestres até 2025q4", "o cálculo para, e isso vai para os desvios", "baixado em outro dia",
+                       "data/eua/confirmacao/<análise>/dff.csv", "só as datas de entrega deles"],
+               "5. ": ["sem abrir o conteúdo", "Um trimestre ainda não publicado", "e 1 na final"],
+               "6. ": ["criado vazio no congelamento", "Nenhum desses arquivos é criado antes do congelamento"]},
+        "en": {"0. ": ['a count from 1 to 4 is shown as "fewer than 5"', 'zero is shown as 0 ("none"',
+                       "left out only when its numerator is from 1 to 4", "with a numerator of 0 the rate is 0",
+                       "a zero identifies no company"],
+               "1.2": ["(Bonferroni for the family of 2)", "reported as not calculated"],
+               "1.3": ["RD ± 1.96 × the error of the bootstrap by company that recomputes the deciles",
+                       "both are absent"],
+               "2. ": ["68 quarters up to 2025q4", "the calculation stops, and this goes into the deviations",
+                       "downloaded on another day", "data/eua/confirmacao/<analysis>/dff.csv",
+                       "only their filing dates"],
+               "5. ": ["without opening the content", "A quarter not yet published", "and 1 at the final"],
+               "6. ": ["created empty at the freeze", "None of these files is created before the freeze"]},
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secoes = {
+            "0. ": _secao(texto, "## 0. "),
+            "1.2": texto[texto.index("### 1.2 ") : texto.index("### 1.3 ")],
+            "1.3": texto[texto.index("### 1.3 ") : texto.index("## 2. ")],
+            "2. ": _secao(texto, "## 2. "),
+            "3. ": _secao(texto, "## 3. "),
+            "5. ": _secao(texto, "## 5. "),
+            "6. ": _secao(texto, "## 6. "),
+        }
+        for chave, lista in frases[lingua].items():
+            for frase in lista:
+                assert frase in secoes[chave], (lingua, chave, frase)
+        assert _num(decisao.BONFERRONI, 3, lingua) in secoes["1.2"]
+        assert _num(decisao.BORDA, 2, lingua) in secoes["3. "]
+        assert _num(NormalDist().inv_cdf(1 - decisao.ALFA), 5, lingua) in secoes["3. "]  # Φ⁻¹(0,95), sem arredondar
+        assert _num(decisao.fracao_esperada(analises.INTERMEDIARIA), 3, lingua) in secoes["5. "]
+        assert rel(reserva.MANIFESTO_DA_CONFIRMACAO) in secoes["2. "] and rel(sec.MANIFESTO) in secoes["2. "]
+        for p in (*relatorio.PASTAS.values(), relatorio.DESVIOS):
+            assert rel(p) in secoes["6. "], (lingua, p)
+
+
+REFERENCIA_GOW = (
+    "Gow, I. D., Ormazabal, G. {e} Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in "
+    "Accounting Research. *The Accounting Review* 85(2):483-512. DOI `10.2308/accr.2010.85.2.483`."
+)
+
+
+def test_dependencia_no_erro_gow_ormazabal_taylor_na_secao_1_1() -> None:
+    """Decisão de Roberto de 08/12/2026: na seção 1.1, ao lado da correção de escala, o parágrafo sobre a dependência
+    que o bootstrap por companhia cobre e a que não cobre, com "compatível com" (nunca "causado por"), os desvios de z
+    sem efeito, os 3 e 5 exercícios e as outras explicações prováveis; a referência no rascunho e na lista do
+    laboratório, nas duas línguas."""
+    from chiocca.confirmacao_eua import analises
+
+    cal = _json(RESULTADOS / "PODER-CALIBRACAO-v1.json")
+    n = cal["replicas_nulas"]
+    erros = {round(v / (2 * (n - 1)) ** 0.5, 3) for v in cal["escala_da_calibracao"].values()}
+    assert len(erros) == 1  # o erro de Monte Carlo de cada desvio, cerca de 0,034
+    assert (len(analises.EXERCICIOS_DA_INTERMEDIARIA), len(analises.EXERCICIOS)) == (3, 5)
+    frases = {
+        "pt": ("Gow, Ormazabal e Taylor, 2010", "é compatível com essa sobra",
+               "a intermediária terá 3 exercícios e a final 5",
+               "não deixar o erro subestimado gerar falso positivo", "as secundárias continuam sem fator",
+               "Outras explicações prováveis", "500 réplicas sem efeito", "causado por"),
+        "en": ("Gow, Ormazabal and Taylor, 2010", "is compatible with that remainder",
+               "the interim will have 3 fiscal years and the final 5",
+               "not letting an underestimated error produce a false positive",
+               "the secondary questions remain without a factor", "Other likely explanations", "500 replicates without",
+               "caused by"),
+    }  # fmt: skip
+    pop = cal["populacao"]
+    for lingua, texto in _textos().items():
+        s11 = texto[texto.index("### 1.1 ") : texto.index("### 1.2 ")]
+        paragrafo = next(x for x in s11.splitlines() if "Gow, Ormazabal" in x)
+        assert s11.index("Correção de escala" if lingua == "pt" else "Scale correction") < s11.index(paragrafo)
+        *presentes, proibida = frases[lingua]
+        for frase in presentes:
+            assert frase in paragrafo, (lingua, frase)
+        assert proibida not in texto
+        for v in cal["escala_da_calibracao"].values():
+            assert _num(v, 4, lingua) in paragrafo
+        assert _num(next(iter(erros)), 3, lingua) in paragrafo
+        assert _num(pop["positivas"], 0, lingua) in paragrafo and _num(pop["empresa_anos"], 0, lingua) in paragrafo
+        ref = REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and")
+        assert f"- {ref}" in _secao(texto, "## 11. ")
+    lab = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
+    for lingua, caminho in lab.items():
+        lista = _secao(caminho.read_text(encoding="utf-8"), "## 11. ")
+        assert "- " + REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and") in lista
+
+
+def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
+    """O limite da fração baixa que o teste sintético do ensaio achou (seção 5, item 6: t1 abaixo de cerca de 0,0565, c1
+    infinita, a final com os 5% inteiros) e o ensaio pela reserva da confirmação, com as saídas só agregadas e a
+    referência de cobertura antes dele (seção 9.3; decisão de Roberto de 08/12/2026), com os números do código."""
+    from statistics import NormalDist
+
+    from chiocca.confirmacao_eua import decisao, ensaio
+
+    lo, hi = 0.04, 0.07
+    for _ in range(60):
+        meio = (lo + hi) / 2
+        lo, hi = (meio, hi) if decisao.ps.gasto(meio, decisao.ALFA, decisao.TIPO) == 0 else (lo, meio)
+    assert f"{lo:.4f}" == "0.0565" and math.isinf(decisao.fronteira_intermediaria(lo * 0.999).c1)
+    c2 = NormalDist().inv_cdf(1 - decisao.ALFA)
+    assert decisao.fronteira_final(decisao.fronteira_intermediaria(0.05), 0.4) == c2
+    frases = {
+        "pt": {"5. ": ["(t₁ abaixo de cerca de 0,0565)", "a intermediária testa, mas não pode parar",
+                       f"(c2 = {_num(c2, 5, 'pt')})",
+                       "saiu do teste sintético do ensaio (decisão de Roberto de 08/12/2026)"],
+               "9.3": ["pela reserva da confirmação (`chiocca.confirmacao_eua.reserva`)",
+                       "qualquer trimestre depois de 2025q4", '"ensaio do código, não é resultado"',
+                       "`python -m chiocca.confirmacao_eua.ensaio`",
+                       "calculada antes do ensaio, com dados reais e os exercícios só até 2024"]},
+        "en": {"5. ": ["(t₁ below about 0.0565)", "the interim tests but cannot stop", f"(c2 = {_num(c2, 5, 'en')})",
+                       "came out of the rehearsal's synthetic test (Roberto's decision of 2026-12-08)"],
+               "9.3": ["through the confirmation reserve (`chiocca.confirmacao_eua.reserva`)", "any quarter after "
+                       "2025q4", '"code rehearsal, not a result"', "`python -m chiocca.confirmacao_eua.ensaio`",
+                       "computed before the rehearsal, with real data and fiscal years only up to 2024"]},
+    }  # fmt: skip
+    assert ensaio.ROTULO["pt"].casefold().rstrip(".") == "ensaio do código, não é resultado"
+    assert ensaio.ROTULO["en"].casefold().rstrip(".") == "code rehearsal, not a result"
+    for lingua, texto in _textos().items():
+        secoes = {"5. ": _secao(texto, "## 5. "), "9.3": texto[texto.index("### 9.3 ") : texto.index("## 10. ")]}
+        for onde, lista in frases[lingua].items():
+            for frase in lista:
+                assert frase in secoes[onde], (lingua, onde, frase)
+        assert "pela reserva do laboratório, que recusa" not in texto and "through the lab reserve, which" not in texto
+
+
+def test_jackknife_por_exercicio_nas_descricoes() -> None:
+    """O jackknife por exercício da principal na seção 1.3 (decisão de Roberto de 08/12/2026): 3 valores na
+    intermediária e 5 na final, só descrição, e o nome da função que o calcula, que existe no código."""
+    from chiocca.confirmacao_eua import analises, calculo
+
+    assert callable(calculo.jackknife_por_exercicio)
+    n_inter, n_final = (len(analises.ANALISES[n].exercicios) for n in (analises.INTERMEDIARIA, analises.FINAL))
+    frases = {
+        "pt": [f"na intermediária ({n_inter} valores: sem 2025, sem 2026 e sem 2027) e na final ({n_final} valores)",
+               "`calculo.jackknife_por_exercicio`", "não decide nada e não muda as fronteiras", "explicação (i)"],
+        "en": [f"at the interim ({n_inter} values: without 2025, without 2026 and without 2027) and at the final "
+               f"({n_final} values)", "`calculo.jackknife_por_exercicio`", "decides nothing and does not change the "
+               "boundaries", "explanation (i)"],
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+
+
+LISTA = {
+    "pt": RAIZ / "docs" / "confirmacao-eua-congelamento.md",
+    "en": RAIZ / "docs" / "en" / "us-confirmation-freeze-checklist.md",
+}
+
+
+def test_lista_de_verificacao_do_congelamento() -> None:
+    """A lista de verificação do congelamento (pedido de 08/12/2026, item 4) cita os caminhos e as datas que o código
+    usa, e nada foi gerado nem carimbado: o registro e o carimbo dele ainda não existem."""
+    from chiocca.confirmacao_eua import analises, relatorio, reserva
+    from chiocca.confirmacao_eua import registro as congelamento
+
+    assert not reserva.REGISTRO.exists() and not congelamento.CARIMBO.exists() and not congelamento.congelado()
+    registro = reserva.REGISTRO.relative_to(RAIZ).as_posix()
+    carimbo = congelamento.CARIMBO.relative_to(RAIZ).as_posix()
+    desvios = relatorio.DESVIOS.relative_to(RAIZ).as_posix()
+    primeira = min(a.data_do_calculo for a in analises.ANALISES.values())
+    for lang, aviso, datas in (
+        ("pt", "nada aqui foi feito", (primeira.strftime("%d/%m/%Y"), "31/03/2027", "15/03/2027")),
+        ("en", "nothing here has been done", (primeira.isoformat(), "2027-03-31", "2027-03-15")),
+    ):
+        texto = LISTA[lang].read_text(encoding="utf-8")
+        assert aviso in texto and all(d in texto for d in datas), lang
+        assert f"`{registro}.ots`" not in texto  # um carimbo só, em docs/carimbos (decisão de 08/12/2026)
+        for caminho in (registro, carimbo, f"{carimbo}.ots", desvios, "chiocca/confirmacao_eua/registro.py",
+                        "chiocca/confirmacao_eua/comando.py",
+                        "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
+            assert f"`{caminho}`" in texto, (lang, caminho)

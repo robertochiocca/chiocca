@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import { DATA_MAXIMA, DATA_MINIMA, ULTIMO_EXERCICIO_LIBERADO, dataValida, exercicioValido } from "../lib/limites.mjs";
@@ -88,12 +89,58 @@ test("documentos gerados que o produto linka, sem 'fraude' (complemento do BR-02
     /CVM conviction or irregularity admitted by the company/);
 });
 
-test("âmbar só no selo de alerta: no CSS, as cores âmbar só aparecem na regra .selo-alerta (pedido de 11/11/2026)", () => {
+test("identidade visual de 07/12/2026: só preto, branco e cinzas; o preto preenchido só no selo de alerta; sem fonte baixada, gradiente, sombra nem emoji", () => {
   const css = fonte("app/globals.css").replace(/\/\*[\s\S]*?\*\//g, "");
-  const usos = [...css.matchAll(/([^{}]+)\{([^{}]*var\(--amber-[^{}]*)\}/g)].map((m) => m[1].trim());
+  // a paleta (mudança 10 da proposta de UX): no claro, #0A0A0A, #FFFFFF, #F5F5F5, #D9D9D9 e #595959; no escuro, a mesma
+  // paleta invertida, com três cinzas escuros; nenhuma outra cor, nem em rgb() ou hsl()
+  const paleta = new Set(["#0a0a0a", "#ffffff", "#f5f5f5", "#d9d9d9", "#595959", "#141414", "#3d3d3d", "#b3b3b3"]);
+  for (const [cor] of css.matchAll(/#[0-9a-fA-F]{3,8}\b/g)) assert.ok(paleta.has(cor.toLowerCase()), `cor fora da paleta: ${cor}`);
+  assert.ok(!/\b(rgba?|hsla?)\(/.test(css), "cor em rgb() ou hsl()");
+  for (const p of codigo) assert.ok(!/#[0-9a-fA-F]{6}\b|\b(rgba?|hsla?)\(/.test(fonte(p)), `${p}: cor escrita fora do CSS`);
+  // o selo "Em alerta" é o único preenchido de preto; a etiqueta da faixa fica em cinza claro, como "Só contexto"
+  const usos = [...css.matchAll(/([^{}]+)\{([^{}]*var\(--selo-alerta-[^{}]*)\}/g)].map((m) => m[1].trim());
   assert.deepEqual(usos, [".selo-alerta"]);
-  for (const p of codigo) assert.ok(!/amber/.test(fonte(p)), `${p} usa âmbar fora do CSS do selo`);
+  for (const p of codigo) assert.ok(!/amber|--selo-alerta-/.test(fonte(p)), `${p} usa a cor do selo de alerta fora do CSS`);
   assert.match(css, /\.etiqueta-faixa\{[^}]*background:var\(--brand-soft\);color:var\(--brand\)/);
+  // as fontes (Source Serif 4, como Chiocca Serif no subconjunto, e Inter; OFL) embutidas de web/fontes/, sem download
+  // no build nem de servidor externo (decisão de Roberto de 07/12/2026)
+  assert.match(css, /--serif:"Chiocca Serif","Source Serif 4",Georgia,/);
+  assert.match(css, /--sans:Inter,/);
+  assert.match(css, /font-variant-numeric:tabular-nums/);
+  assert.ok(!/@import|https?:|\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), "importação ou endereço externo no CSS");
+  const urls = [...css.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]);
+  const faces = [...css.matchAll(/@font-face\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.equal(urls.length, faces.length, "url() só dentro de @font-face");
+  const pesos = [...new Set([...css.matchAll(/font-weight:(\d+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(pesos, ["400", "600", "700"], "só os pesos embutidos");
+  const declaradas = faces.map((f) => {
+    assert.match(f, /font-display:swap/);
+    assert.match(f, /unicode-range:U\+0000-00FF,/);
+    const [, familia, peso, arquivo] = f.match(/font-family:("Chiocca Serif"|Inter);.*font-weight:(\d+);.*src:url\("\.\.\/fontes\/([a-z0-9-]+\.woff2)"\) format\("woff2"\)/);
+    return `${familia} ${peso} ${arquivo}`;
+  });
+  assert.deepEqual(declaradas, [
+    "Inter 400 inter-400.woff2", "Inter 600 inter-600.woff2", "Inter 700 inter-700.woff2",
+    '"Chiocca Serif" 600 chiocca-serif-600.woff2', '"Chiocca Serif" 700 chiocca-serif-700.woff2',
+  ]);
+  // cada arquivo de fonte tem a origem e o SHA-256 em web/fontes/ORIGEM.md, e as duas licenças estão ao lado
+  const origem = fonte("fontes/ORIGEM.md");
+  const woff2 = readdirSync(join(raiz, "fontes")).filter((n) => n.endsWith(".woff2")).sort();
+  assert.deepEqual(woff2, declaradas.map((d) => d.split(" ").at(-1)).sort(), "arquivo de fonte sem uso ou sem arquivo");
+  for (const n of woff2) {
+    const sha = createHash("sha256").update(readFileSync(join(raiz, "fontes", n))).digest("hex");
+    assert.ok(new RegExp(`\\| \`${n}\` \\|[^\\n]*\`${sha}\` \\|`).test(origem), `${n}: SHA-256 diferente do de ORIGEM.md`);
+  }
+  for (const l of ["OFL-Inter.txt", "OFL-SourceSerif4.txt"]) assert.match(fonte(`fontes/${l}`), /SIL Open Font License, Version 1\.1/);
+  assert.match(origem, /google\/fonts\/1179807583d55291a13604e30b6affd988d08bb4\//);
+  for (const p of codigo) assert.ok(!/next\/font|fonts\.googleapis|fonts\.gstatic/.test(fonte(p)), `${p} baixa fonte`);
+  // sem sombra decorativa e sem gradiente: o único é a hachura da régua
+  assert.match(css, /--shadow:none/);
+  assert.ok(!/box-shadow:(?!var\(--shadow\))/.test(css), "sombra fora do token");
+  const gradientes = [...css.matchAll(/([^{}]+)\{[^{}]*gradient\([^{}]*\}/g)].map((m) => m[1].trim());
+  assert.deepEqual(gradientes, [".regua-faixa"]);
+  // sem emoji nem símbolo pictográfico no código e nos textos
+  for (const p of codigo) assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}]/u.test(fonte(p)), `${p} tem emoji`);
 });
 
 test("a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {

@@ -118,6 +118,13 @@ export async function servir(raiz, prefixo = "", porta = 0) {
     let arquivo = caminho === null ? "" : join(raiz, caminho);
     if (arquivo && existsSync(arquivo) && statSync(arquivo).isDirectory()) arquivo = join(arquivo, "index.html");
     if (!arquivo || !existsSync(arquivo)) {
+      // como no GitHub Pages: a navegação para um endereço que não existe recebe o 404.html do site, com o status 404;
+      // os pedidos de dados (JSON da demonstração) continuam recebendo só o status
+      const pagina404 = join(raiz, "404.html");
+      if (caminho !== null && (req.headers.accept ?? "").includes("text/html") && existsSync(pagina404)) {
+        res.writeHead(404, { "Content-Type": TIPOS[".html"] });
+        return res.end(readFileSync(pagina404));
+      }
       res.writeHead(404, { "Content-Type": "text/plain" });
       return res.end("404");
     }

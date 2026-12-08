@@ -18,6 +18,31 @@ import { useIdioma } from "@/lib/idioma";
 import { REPOSITORIO } from "@/lib/textos";
 import { useTema } from "@/lib/tema";
 
+/** O ícone do tema, desenhado em linha na cor do texto (sem emoji): o sol leva ao tema claro; a lua, ao escuro. */
+function IconeTema({ sol }: { sol: boolean }) {
+  return (
+    <svg className="icone-tema" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      {sol ? (
+        <>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+        </>
+      ) : (
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+      )}
+    </svg>
+  );
+}
+
+/** O ícone de fechar, em linha (sem caractere de símbolo). */
+function IconeFechar() {
+  return (
+    <svg className="icone-tema" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  );
+}
+
 export function linkFicha(idioma: "pt" | "en"): string {
   return `${REPOSITORIO}${idioma === "pt" ? "docs/ficha-do-motor.md" : "docs/en/engine-card.md"}`;
 }
@@ -66,6 +91,7 @@ function Barra() {
       <header className="topo">
         <div className="wrap topo-in">
           <Link href="/" className="logo">
+            <span className="ovo" aria-hidden="true" />
             Chiocca
           </Link>
           <nav className="nav-principal" aria-label={t.menu}>
@@ -98,7 +124,7 @@ function Barra() {
               title={rotuloTema}
               onClick={() => definirTema(tema === "dark" ? "light" : "dark")}
             >
-              <span aria-hidden="true">{tema === "dark" ? "☀" : "☾"}</span>
+              <IconeTema sol={tema === "dark"} />
             </button>
           </div>
           <button
@@ -127,10 +153,11 @@ function Barra() {
         >
           <div className="menu-celular-topo" onClick={(e) => e.target === e.currentTarget && fechar()}>
             <span className="logo">
+              <span className="ovo" aria-hidden="true" />
               Chiocca
             </span>
             <button ref={botaoFechar} type="button" className="botao-icone" aria-label={t.fechar_menu} onClick={() => fechar(true)}>
-              <span aria-hidden="true">✕</span>
+              <IconeFechar />
             </button>
           </div>
           <nav className="menu-celular-itens" aria-label={t.menu}>
