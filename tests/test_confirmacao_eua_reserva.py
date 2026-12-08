@@ -171,6 +171,24 @@ def test_datas_8k_do_ensaio_ate_o_fim_da_janela(tmp_path: Path) -> None:
     assert final == {"1": ["2019-03-01", "2020-04-30", "2020-05-01"], "22": ["2021-02-02"]}
 
 
+def test_le_tags_do_ensaio_so_das_versoes_e_dos_exercicios_dele(tmp_path: Path) -> None:
+    """As tags fora do mapa (descrições do Z'' e da variante (d)): só as linhas das tags pedidas, das versões pedidas e
+    dos exercícios da análise; uma versão de outro exercício (2019, 2025) não entra, mesmo pedida."""
+    a = an.ENSAIO["ensaio_leitura_2018"]
+    pasta, manifesto = _trimestres_do_ensaio(tmp_path, a)
+    num = reserva.le_tags(a, HOJE, {"OutraConta"}, {"e-2018", "e-2019", "e-2025"}, pasta, manifesto)
+    assert num.adsh.tolist() == ["e-2018"] and num.tag.tolist() == ["OutraConta"]
+    assert reserva.le_tags(a, HOJE, {"OutraConta"}, set(), pasta, manifesto).empty
+
+
+def test_ultimas_entregas_so_ate_a_ultima_data_da_analise(tmp_path: Path) -> None:
+    """A última entrega de 10-K, 10-Q ou 8-K de cada companhia, só a data, até o fim da última janela da análise."""
+    z = _submissions(tmp_path / "submissions.zip")
+    assert reserva.ultimas_entregas(an.ENSAIO["ensaio_leitura_2018"], HOJE, z) == {"1": "2020-04-30"}
+    assert reserva.ultimas_entregas(an.ENSAIO["ensaio_final"], HOJE, z) == {"1": "2020-05-01", "22": "2021-02-02"}
+    assert "10-Q" in reserva.FORMULARIOS_DA_CONTINUIDADE
+
+
 def test_reserva_recusa_antes_do_registro_e_do_carimbo_sem_abrir_nenhum_arquivo(tmp_path: Path) -> None:
     a = an.ANALISES["leitura_2025"]
     nada = tmp_path / "nao_existe"
@@ -178,6 +196,10 @@ def test_reserva_recusa_antes_do_registro_e_do_carimbo_sem_abrir_nenhum_arquivo(
         reserva.le_fsds(a, date(2040, 1, 1), nada, nada / "manifesto.csv", tmp_path / "registro.json")
     with pytest.raises(SystemExit, match="registrados e carimbados"):
         reserva.datas_8k(an.ANALISES["final"], date(2040, 1, 1), nada / "submissions.zip", tmp_path / "registro.json")
+    with pytest.raises(SystemExit, match="registrados e carimbados"):
+        reserva.le_tags(a, date(2040, 1, 1), {"Assets"}, {"x"}, nada, nada / "m.csv", tmp_path / "registro.json")
+    with pytest.raises(SystemExit, match="registrados e carimbados"):
+        reserva.ultimas_entregas(a, date(2040, 1, 1), nada / "submissions.zip", tmp_path / "registro.json")
     registro = tmp_path / "registro.json"
     registro.write_text("{}", encoding="utf-8")
     with pytest.raises(SystemExit, match="registrados e carimbados"):  # o registro sem o carimbo

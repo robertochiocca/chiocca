@@ -1,0 +1,393 @@
+"""O cálculo das análises da confirmação dos EUA com dados sintéticos (rascunho do pré-registro, seções 1, 2, 3, 5 e
+7): a janela, o episódio, a ordem (a fração e a fronteira antes de qualquer leitura dos 8-K), a DR dentro dos decis e o
+erro, o R2a, a C1, as contagens das limitações com "menos de 5", a cobertura, a continuidade e as análises de ponta a
+ponta. Nenhum dado real é lido; nada congelado nem carimbado."""
+
+from __future__ import annotations
+
+import json
+import math
+from datetime import date, timedelta
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from chiocca.confirmacao_eua import analises, calculo, decisao, reserva
+from chiocca.corte import data_corte
+from chiocca.eua import estudo, mapa
+from chiocca.laboratorio.eua import poder_alerta, poder_r2a
+
+NF = estudo.AMOSTRA_NF
+LEITURA_2018 = analises.ENSAIO["ensaio_leitura_2018"]  # exercício 2018, 8-K até 30/04/2020
+INTER = analises.ENSAIO["ensaio_intermediaria"]  # 2018 a 2020, 8-K até 30/04/2022
+FINAL = analises.ENSAIO["ensaio_final"]  # 2018 a 2022, 8-K até 30/04/2024
+POUCAS = 60  # reamostragens nos testes (no cálculo, 10.000)
+VAZIAS = mapa.contas({}, "20181231")[0]  # todas as contas do mapa congelado, sem valor
+
+
+def _contas(**valores: float | None) -> dict[str, float | None]:
+    return VAZIAS | valores
+
+
+def _linha(cik: int, ano: int, **extra: Any) -> dict[str, Any]:
+    dt = f"{ano}-12-31"
+    base = {
+        "cd_cvm": str(cik),
+        "cik": str(cik),
+        "periodo": f"{ano}1231",
+        "dt_refer": dt,
+        "exercicio": ano,
+        "data_corte": data_corte(dt).isoformat(),
+        "data_anterior": f"{ano - 1}1231",
+        "versao": f"{cik}-{ano}",
+        "sic": "2834",
+        "amostra": NF,
+        "avaliada": True,
+        "em_alerta": False,
+        "alerta_mscore": False,
+        "alerta_dpo": False,
+        "alerta_juro": False,
+        "mscore": math.nan,
+        "alavancagem": 0.5,
+        "TATA": 0.0,
+        "DSRI": 1.0,
+        "dpo": 0.0,
+    }
+    return base | extra
+
+
+def _tabela(anos: range, n: int = 120, semente: int = 7) -> tuple[pd.DataFrame, dict, dict[str, list[str]]]:
+    """Uma tabela como a dos motores congelados, com o detalhe do mapa e os 8-K 4.02: o alerta aumenta a chance de um
+    8-K 40 dias depois do corte."""
+    rng = np.random.default_rng(semente)
+    linhas: list[dict[str, Any]] = []
+    detalhe: dict[tuple[str, str], dict[str, Any]] = {}
+    datas: dict[str, list[str]] = {}
+    setores = ("2834", "3571", "7372", "5812", "4911")
+    for k in range(n):
+        cik = 1000 + k
+        for ano in anos:
+            amostra = NF if k % 17 else estudo.FORA_FINANCEIRA
+            avaliada = amostra == NF and k % 13 != 1
+            m, d, j = (rng.random(3) < [0.05, 0.12, 0.06]) & avaliada
+            r = _linha(
+                cik,
+                ano,
+                sic=setores[k % 5],
+                amostra=amostra,
+                avaliada=avaliada,
+                em_alerta=bool(m or d or j),
+                alerta_mscore=bool(m),
+                alerta_dpo=bool(d),
+                alerta_juro=bool(j),
+                mscore=float(rng.normal(-2.5, 1)) if k % 3 == 0 else math.nan,
+                alavancagem=float(rng.uniform(0.05, 1.2)) if k % 29 else math.nan,
+                TATA=float(rng.normal()),
+                DSRI=float(rng.normal(1, 0.2)),
+                dpo=float(rng.normal()),
+            )
+            linhas.append(r)
+            f1, f0, c1, c0 = rng.uniform(50, 150, 4)
+            detalhe[(r["cd_cvm"], r["dt_refer"])] = {
+                "contas_t": _contas(fornecedores=f1, custo_vendas=-c1 * 10, ativo_total=2000.0),
+                "contas_t1": _contas(fornecedores=f0, custo_vendas=-c0 * 10, ativo_total=1800.0),
+                "origem_t": {"passivo_total": calculo.ORIGEM_ALTERNATIVA if k % 4 == 0 else mapa.PASSIVO},
+            }
+            if avaliada and rng.random() < (0.25 if r["em_alerta"] else 0.06):
+                corte = date.fromisoformat(r["data_corte"])
+                datas.setdefault(str(cik), []).append((corte + timedelta(days=40)).isoformat())
+    return pd.DataFrame(linhas), detalhe, datas
+
+
+# ---- a janela e o episódio ----
+
+
+def test_janela_do_desfecho_com_a_ultima_data_da_analise() -> None:
+    """Exercício 2018 (fim em 31/12/2018): corte em 30/04/2019 e janela até 30/04/2020, a última data da leitura de
+    2018 do ensaio. Um 8-K no próprio dia do corte não conta (só depois do corte); no último dia da janela, conta; um
+    8-K depois da última data da análise nem é lido."""
+    assert LEITURA_2018.ultima_data_8k == "2020-04-30"
+    s = pd.DataFrame([_linha(c, 2018) for c in (1, 2, 3)])
+    assert set(s.data_corte) == {"2019-04-30"}
+    datas = {"1": ["2020-04-30"], "2": ["2019-04-30"], "3": ["2020-05-01"]}
+    out, ep = calculo.com_desfecho(s, LEITURA_2018, datas)
+    assert out.positiva.tolist() == [True, False, False]
+    assert ep["em_empresa_ano_da_analise"] == calculo.MENOS_DE_5
+
+
+def test_episodio_de_365_dias() -> None:
+    """O primeiro 8-K 4.02 abre um episódio; os da mesma companhia nos 365 dias seguintes pertencem a ele. A companhia
+    1 tem um 8-K em 01/09/2018 e outro em 01/06/2019 (273 dias depois): o segundo não abre episódio, e a empresa-ano de
+    2018 não é positiva. A 2 tem o primeiro em 15/01/2018 e o segundo em 01/06/2019 (502 dias): novo episódio, positiva.
+    """
+    s = pd.DataFrame([_linha(1, 2018), _linha(2, 2018)])
+    datas = {"1": ["2018-09-01", "2019-06-01"], "2": ["2018-01-15", "2019-06-01"]}
+    out, _ = calculo.com_desfecho(s, LEITURA_2018, datas)
+    assert out.positiva.tolist() == [False, True]
+
+
+def test_janela_alem_da_ultima_data_e_recusada() -> None:
+    s = pd.DataFrame([_linha(1, 2018, data_corte="2020-04-30")])
+    with pytest.raises(SystemExit, match="fecha depois"):
+        calculo.com_desfecho(s, LEITURA_2018, {})
+
+
+# ---- as peças ----
+
+
+def test_universo_contagens_e_grupos() -> None:
+    s = pd.DataFrame(
+        [_linha(1, 2018), _linha(1, 2019), _linha(2, 2018, avaliada=False), _linha(3, 2018, amostra="fora_spac")]
+        + [_linha(4, 2018, em_alerta=None)]
+    )
+    u = calculo.universo(s, LEITURA_2018)
+    assert u.cd_cvm.tolist() == ["1", "4"] and u.em_alerta.dtype == bool and list(u.index) == [0, 1]
+    assert calculo.conta(4) == "menos de 5" and calculo.conta(0) == "menos de 5" and calculo.conta(5) == 5
+    assert calculo.taxa(4, 100) is None and calculo.taxa(5, 100) == 0.05 and calculo.taxa(0, 0) is None
+    ini, tam = calculo.grupos(np.array(["1", "1", "2", "3", "3", "3"]))
+    assert ini.tolist() == [0, 2, 3] and tam.tolist() == [2, 1, 3]
+    with pytest.raises(ValueError, match="juntas"):
+        calculo.grupos(np.array(["1", "2", "1"]))
+
+
+def test_dr_nos_decis_a_mao() -> None:
+    """Um exercício, 20 empresa-anos com alavancagem 1 a 20 (decis de 2) e uma sem alavancagem. No decil 1, a em
+    alerta é positiva e a outra não (DR = 1); nos decis 2 a 9, DR = 0; o decil 10 não tem alerta e fica de fora. A DR
+    dentro dos decis é 1 × 2 ÷ 18 = 1/9; o erro é o do bootstrap do laboratório com a mesma semente."""
+    linhas = [_linha(100 + i, 2018, alavancagem=float(i + 1)) for i in range(20)] + [
+        _linha(200, 2018, alavancagem=math.nan)
+    ]
+    u = pd.DataFrame(linhas)
+    alerta = np.array([i % 2 == 0 and i < 18 for i in range(20)] + [False])
+    u["positiva"] = [i == 0 for i in range(21)]  # só a em alerta do decil 1
+    r = calculo.dr_nos_decis(u, {"v1": alerta}, reamostragens=POUCAS, semente=20270430)["v1"]
+    assert r["dr"] == pytest.approx(1 / 9) and r["decis_fora"] == 1
+    assert r["sem_valor_para_os_decis"] == "menos de 5" and r["empresa_anos"] == 21 and r["em_alerta"] == 9
+    inicio, tamanho = np.arange(21), np.ones(21, dtype=np.int64)
+    erro = poder_alerta.erro_bootstrap(
+        u.exercicio.to_numpy(np.int64),
+        u.alavancagem.to_numpy(float),
+        {"v1": alerta},
+        u.positiva.to_numpy(bool),
+        inicio,
+        tamanho,
+        POUCAS,
+        np.random.default_rng(20270430),
+    )["v1"]
+    assert r["erro"] == erro and r["z"] == pytest.approx((1 / 9) / erro)
+    assert r["intervalo_95"] == pytest.approx([1 / 9 - calculo.Z_95 * erro, 1 / 9 + calculo.Z_95 * erro])
+    assert calculo.dr_nos_decis(u, {"v1": alerta}, reamostragens=0)["v1"]["erro"] is None
+
+
+def test_mesmo_sorteio_para_varios_alertas() -> None:
+    """Na final, a principal, o R2a e a (d) usam o mesmo sorteio: o erro da principal não muda com os outros alertas."""
+    s, _, datas = _tabela(range(2018, 2021))
+    s_pos, _ = calculo.com_desfecho(s, INTER, datas)
+    u = calculo.universo(s_pos, INTER)
+    v1 = u.em_alerta.to_numpy(bool)
+    so = calculo.dr_nos_decis(u, {"v1": v1}, reamostragens=POUCAS)["v1"]
+    junto = calculo.dr_nos_decis(u, {"v1": v1, "outro": u.alerta_dpo.to_numpy(bool)}, reamostragens=POUCAS)["v1"]
+    assert so == junto
+
+
+def test_r2a_a_mao_pelas_contas_do_mapa() -> None:
+    """R2a = [(120 − 100) − 100 × (1.100 − 1.000) ÷ 1.000] ÷ [(2.000 + 1.800) ÷ 2] = 10 ÷ 1.900; o custo vem do mapa
+    com o sinal trocado (o crescimento é pelo valor absoluto); sem conta, nan."""
+    u = pd.DataFrame([_linha(1, 2018), _linha(2, 2018), _linha(3, 2018)])
+    detalhe: dict[tuple[str, str], dict[str, Any]] = {
+        ("1", "2018-12-31"): {
+            "contas_t": {"fornecedores": 120.0, "custo_vendas": -1100.0, "ativo_total": 2000.0},
+            "contas_t1": {"fornecedores": 100.0, "custo_vendas": -1000.0, "ativo_total": 1800.0},
+        },
+        ("2", "2018-12-31"): {
+            "contas_t": {"fornecedores": None, "custo_vendas": -1100.0, "ativo_total": 2000.0},
+            "contas_t1": {"fornecedores": 100.0, "custo_vendas": -1000.0, "ativo_total": 1800.0},
+        },
+    }
+    r = calculo.valores_r2a(u, detalhe)
+    assert r[0] == pytest.approx(10 / 1900) and np.isnan(r[1]) and np.isnan(r[2])
+
+
+def test_c1_pela_logistica_do_laboratorio() -> None:
+    s, _, datas = _tabela(range(2018, 2023), n=200)
+    s_pos, _ = calculo.com_desfecho(s, FINAL, datas)
+    u = calculo.universo(s_pos, FINAL)
+    r = calculo.teste_c1(u)
+    beta, erro = poder_r2a.logistica_c1(
+        u.exercicio.to_numpy(np.int64),
+        u.alavancagem.to_numpy(float),
+        u[poder_r2a.COLUNAS_C1].to_numpy(float),
+        u.positiva.to_numpy(bool),
+        u.cd_cvm.to_numpy(),
+    )
+    assert r == {"coeficiente": beta, "erro": erro, "z": pytest.approx(beta / erro)}
+    assert calculo.teste_c1(u.assign(positiva=False))["z"] is None  # sem positivas, a logística não é ajustada
+
+
+def test_limitacoes_com_menos_de_5() -> None:
+    """Num exercício: 14 não financeiras (12 avaliadas) e 2 financeiras fora; a alternativa do passivo em 6; o M-score
+    calculável em 7; alertas: 5 só pelo DPO, 1 só pelo juro, 2 por mais de um. As contagens abaixo de 5 aparecem como
+    "menos de 5"; as financeiras não entram."""
+    linhas, detalhe = [], {}
+    for i in range(16):
+        nf = i < 14
+        sinais = {"alerta_dpo": i < 5 or i in (6, 7), "alerta_juro": i in (5, 6), "alerta_mscore": i == 7}
+        r = _linha(i + 1, 2018, amostra=NF if nf else estudo.FORA_FINANCEIRA, avaliada=nf and i < 12, **sinais)
+        r["em_alerta"] = any(sinais.values())
+        r["mscore"] = -2.0 if i < 7 or i == 15 else math.nan
+        linhas.append(r)
+        origem = calculo.ORIGEM_ALTERNATIVA if i in (0, 2, 4, 6, 8, 10, 14) else mapa.PASSIVO
+        detalhe[(r["cd_cvm"], r["dt_refer"])] = {"origem_t": {"passivo_total": origem}}
+    out = calculo.limitacoes(pd.DataFrame(linhas), detalhe, LEITURA_2018)
+    assert out == {
+        "2018": {
+            "nao_financeiras": 14,
+            "passivo_pela_alternativa": 6,
+            "mscore_calculavel": 7,
+            "avaliadas_v1": 12,
+            "em_alerta_v1": 8,
+            "so_mscore": "menos de 5",
+            "so_dpo": 5,
+            "so_juro": "menos de 5",
+            "mais_de_um": "menos de 5",
+        }
+    }
+
+
+def test_cobertura_e_quedas() -> None:
+    s = pd.DataFrame([_linha(i, 2018) for i in range(4)] + [_linha(9, 2018, amostra=estudo.FORA_SPAC)])
+    detalhe = {
+        (str(i), "2018-12-31"): {"contas_t": {"ativo_total": 1.0, "fornecedores": 2.0 if i == 0 else None}}
+        for i in range(4)
+    }
+    cob = calculo.cobertura(s, detalhe, [2018])
+    assert cob == {"2018": {"ativo_total": 1.0, "fornecedores": 0.25}}
+    q = calculo.quedas(cob, {"ativo_total": 0.9, "fornecedores": 0.6})
+    assert q == [{"exercicio": 2018, "conta": "fornecedores", "cobertura": 0.25, "referencia": 0.6}]
+
+
+def test_sem_entrega_depois_do_corte() -> None:
+    """Corte em 30/04/2019: uma entrega no próprio dia do corte não conta como depois dele."""
+    u = pd.DataFrame([_linha(c, 2018) for c in range(1, 8)])
+    ultimas = {"1": "2019-05-10", "2": "2019-04-30", "3": "2018-11-01", "7": "2020-01-02"}
+    assert calculo.sem_entrega_depois_do_corte(u, ultimas) == {"2018": 5}
+
+
+# ---- as análises de ponta a ponta ----
+
+
+def _no_intervalo(s: pd.DataFrame, a: analises.Analise) -> pd.DataFrame:
+    return s[s.exercicio.isin(list(a.intervalo))].reset_index(drop=True)
+
+
+def test_a_fronteira_e_guardada_antes_de_ler_os_8k(monkeypatch: pytest.MonkeyPatch) -> None:
+    ordem: list[str] = []
+    original = decisao.fronteira_intermediaria
+
+    def fronteira(t1: float) -> decisao.Intermediaria:
+        ordem.append("fronteira")
+        return original(t1)
+
+    monkeypatch.setattr(decisao, "fronteira_intermediaria", fronteira)
+    s, detalhe, datas = _tabela(range(2018, 2021))
+
+    def le() -> dict[str, list[str]]:
+        ordem.append("8-K")
+        return datas
+
+    calculo.analisa(INTER, _no_intervalo(s, INTER), detalhe, le, planejadas=300, reamostragens=POUCAS)
+    assert ordem == ["fronteira", "8-K"]
+    with pytest.raises(SystemExit, match="já traz o desfecho"):
+        calculo.analisa(INTER, s.assign(positiva=False), detalhe, le, planejadas=300)
+
+
+def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
+    s, detalhe, datas = _tabela(range(2018, 2023), n=200)
+    plan = 700
+    r1 = calculo.analisa(INTER, _no_intervalo(s, INTER), detalhe, lambda: datas, planejadas=plan, reamostragens=POUCAS)
+    obs = r1["observadas"]
+    assert obs == len(calculo.universo(s, INTER))
+    z = r1["principal"]["z"]
+    assert r1["decisao"] == decisao.intermediaria(z, obs, plan)
+    assert r1["guardado_antes_do_desfecho"]["fronteira"] == r1["decisao"]["fronteira"]
+    assert set(r1["limitacoes"]) == {"2018", "2019", "2020"} and r1["leitura_anual"]["exercicio"] == 2020
+    assert "secundarias" not in r1
+    json.dumps(r1, allow_nan=False)
+
+    inter = decisao.Intermediaria.de_json(json.loads(json.dumps(r1["decisao"]["fronteira"])))
+    parou = bool(r1["decisao"]["principal"]["rejeita"])
+    r2 = calculo.analisa(
+        FINAL, s, detalhe, lambda: datas, planejadas=plan, intermediaria=inter, parou=parou, reamostragens=POUCAS
+    )
+    g = r2["guardado_antes_do_desfecho"]
+    u = calculo.universo(s, FINAL)
+    assert g["observadas_da_intermediaria"] == int(u.exercicio.isin([2018, 2019, 2020]).sum())
+    assert r2["decisao"]["principal"]["fronteira"] == g["c2"]
+    c1, r2a = r2["secundarias"]["C1"], r2["secundarias"]["R2a"]
+    esperado = decisao.final(
+        inter, parou, r2["principal"]["z"], g["observadas_da_intermediaria"], len(u), c1["z"], r2a["z"]
+    )
+    assert r2["decisao"] == esperado
+    json.dumps(r2, allow_nan=False)
+
+    r3 = calculo.analisa(
+        FINAL, s, detalhe, lambda: datas, planejadas=plan, intermediaria=inter, parou=True, reamostragens=POUCAS
+    )
+    assert r3["guardado_antes_do_desfecho"]["c2"] is None and r3["decisao"]["principal"]["rejeita"] is None
+    assert r3["decisao"]["secundarias"] == r2["decisao"]["secundarias"]  # as secundárias são testadas do mesmo jeito
+
+
+def test_leitura_anual_so_descreve() -> None:
+    a = analises.ENSAIO["ensaio_leitura_2019"]
+    s, detalhe, datas = _tabela(range(2019, 2020))
+    r = calculo.analisa(a, s, detalhe, lambda: datas, reamostragens=POUCAS)
+    assert "decisao" not in r and "secundarias" not in r and r["guardado_antes_do_desfecho"] == {}
+    la = r["leitura_anual"]
+    assert la["exercicio"] == 2019 and la["v1"]["dr"] == r["principal"]["dr"]
+    assert la[estudo.FORA_FINANCEIRA] == la["empresa_anos"] - la["nao_financeiras"]
+    for proibida in ("v2", "boba", "regra_boba", "em_alerta_v2"):
+        assert proibida not in json.dumps(r)  # o v2 e a regra boba ficam fora, também como descrição
+
+
+def test_descricoes_sao_lidas_depois_do_desfecho_e_com_as_versoes_da_amostra() -> None:
+    s, detalhe, datas = _tabela(range(2018, 2023), n=200)
+    ordem: list[Any] = []
+
+    def le_8k() -> dict[str, list[str]]:
+        ordem.append("8-K")
+        return datas
+
+    def le_num(tags: frozenset[str], versoes: set[str]) -> pd.DataFrame:
+        ordem.append(("num", tags, len(versoes)))
+        return pd.DataFrame(columns=mapa.COLUNAS_NUM)
+
+    def le_ultimas() -> dict[str, str]:
+        ordem.append("ultimas")
+        return {}
+
+    inter = decisao.fronteira_intermediaria(0.6)
+    r = calculo.analisa(
+        FINAL, s, detalhe, le_8k, planejadas=700, intermediaria=inter, le_num=le_num, le_ultimas=le_ultimas,
+        reamostragens=POUCAS,
+    )  # fmt: skip
+    u = calculo.universo(s, FINAL)
+    assert ordem == ["8-K", ("num", calculo.TAGS_DAS_DESCRICOES, u.versao.nunique()), "ultimas"]
+    assert calculo.TAGS_DO_Z2 <= calculo.TAGS_DAS_DESCRICOES and set(mapa.TAGS_DO_MAPA) <= calculo.TAGS_DAS_DESCRICOES
+    d = r["descricoes"]
+    assert d["v1_nos_decis_do_z2"]["dr"] is None  # sem os lucros retidos e o EBIT, nenhum Z''
+    assert d["variante_d"]["em_alerta"] == "menos de 5"  # sem as contas, nenhum M da (d)
+    assert set(d["sem_entrega_depois_do_corte"]) == {str(a) for a in range(2018, 2023)}
+
+
+def test_calcula_recusa_a_reserva_antes_do_registro(tmp_path: Any) -> None:
+    """A análise de verdade toca os dados reservados: antes do registro, do carimbo e da data, a reserva recusa antes
+    de abrir qualquer arquivo (os caminhos nem existem)."""
+    for nome in ("leitura_2025", "intermediaria", "final"):
+        with pytest.raises(SystemExit, match="ainda não estão registrados"):
+            calculo.calcula(
+                analises.ANALISES[nome], date(2026, 12, 8), tmp_path / "nao.zip", tmp_path / "dff.csv",
+                pasta=tmp_path, manifesto=tmp_path / "m.csv", registro=tmp_path / "registro.json",
+            )  # fmt: skip
+    assert reserva.toca_a_reserva(analises.ANALISES["leitura_2025"])
