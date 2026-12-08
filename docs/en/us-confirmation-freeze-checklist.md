@@ -1,0 +1,73 @@
+# US confirmation freeze checklist
+
+> **A checklist, not registered: nothing here has been done.** Written by Claude on 2026-12-08, at Roberto's request (2026-12-08, item 4). No SHA-256 registry was generated and no file was stamped. The preregistration draft ([`us-confirmation-preregistration-draft.md`](us-confirmation-preregistration-draft.md)) and the confirmation code (`chiocca/confirmacao_eua/`) are frozen and stamped only with Roberto's approval, by 2027-03-31 (draft, section 8). Items marked **proposal** await Roberto's decision. The Portuguese version is in [`docs/confirmacao-eua-congelamento.md`](../confirmacao-eua-congelamento.md).
+
+The checklist follows what was already done in the US study (`docs/eua_codigo_congelado.json`, `chiocca/eua/registro.py`, `tests/test_eua_congelado.py` and `docs/carimbos/eua-registro.txt`) and in engine v2. No file of the earlier registries changes.
+
+## 1. The files in the SHA-256 registry
+
+The registry goes in `docs/confirmacao_eua_codigo_congelado.json`, the path the confirmation's reserve already expects (`chiocca.confirmacao_eua.reserva.REGISTRO`), which does not exist yet. The fields follow the US study's registry:
+
+| Field | What it holds |
+| --- | --- |
+| `pre_registro` | the path of the registered Portuguese text and the hash of the registration commit (section 4, step 1) |
+| `congelado_em`, `prazo`, `primeira_leitura` | the freeze date, 2027-03-31, and 2027-05-03, the date of the first analysis (the annual reading of 2025) |
+| `python`, `requirements_lock_sha256` | Python 3.13 and the SHA-256 of `requirements-lock.txt` |
+| `codigo` | every file of the `chiocca` package that the calculation loads: the confirmation modules, the frozen functions of the US study, v1 and v2 that they import, and every lab file the calculation calls, with everything those import (draft, section 4; Roberto's decision of 2026-12-08); plus the registry module itself. Today's import closure already brings lab files beyond the three in the draft's appendix A, such as the power modules. `chiocca/v2/lacre.py` enters without the opening block (`sha256_registrado`), as in the earlier registries. |
+| `entradas_versionadas` | the coverage reference for 2020 to 2024 (`docs/confirmacao_eua_referencia_cobertura.json`), given to each analysis. **Proposal:** also the study's manifest (`data/eua_manifesto.csv`), which gives the SHA-256 of the quarters up to 2025q4 that the reserve checks before each reading. |
+| `registros_anteriores` | the SHA-256 of `docs/estudo_2_codigo_congelado.json`, `docs/motor_v2_codigo_congelado.json` and `docs/eua_codigo_congelado.json`, only for checking; they do not change |
+
+Left out of the registry:
+
+- **the tests**, as in the US study: the freeze test has to pass, but no test is registered;
+- **the rehearsal** (`chiocca/confirmacao_eua/ensaio.py`), which is not part of the calculation, unless the calculation command imports it (for example, to read the coverage reference). The measured closure decides; no file is removed by hand;
+- **the deviations register** (`docs/confirmacao-eua/desvios.json`), created empty at the freeze, which grows afterwards;
+- **the confirmation's manifest** (`data/confirmacao_eua_manifesto.csv`) and each analysis's DFF, created only by the dated downloads, from 2027-05-03.
+
+## 2. How the registry is generated
+
+- **The module:** `chiocca/confirmacao_eua/registro.py`, like `chiocca/eua/registro.py`. The function `calcular()` returns the registry, `python -m chiocca.confirmacao_eua.registro` only shows it, and `--gravar` writes the JSON. The module and the test do not exist yet (draft, section 9.2, item 6). They come in before 2027-03-15, with tests only in temporary folders: the real JSON is written only at the freeze.
+- **The import closure:** a fresh process imports the calculation command and lists the `chiocca.*` modules loaded, like `chiocca.eua.registro.fecho`.
+- **Where and how it runs:** on Python 3.13, in a clean checkout of the commit to be frozen (empty `git status`), with the dependencies from the lock.
+- **Before writing:** every file of the closure that is also in an earlier registry must have its SHA-256 there. The lab files in the table of the text's section 4 must have the table's SHA-256. If any differs, nothing is written, and I report it.
+- **What the calculation still lacks:** before reading any data, the calculation checks the registry (each SHA-256 and Python 3.13), like `chiocca.eua.estudo.confere_congelamento`. Today, the reserve and the report only check that the registry and the stamp exist.
+
+## 3. The freeze test
+
+`tests/test_confirmacao_eua_congelado.py`, like `tests/test_eua_congelado.py`, enters in the same commit that writes the registry and checks:
+
+1. **the registry:** the recomputed registry equals the stored one, field by field, and the set of code files has not changed. Any change makes the test fail;
+2. **the dates:** the freeze is by 2027-03-31 and before 2027-05-03, the first date in `analises.ANALISES`, and the registration commit appears in the registered text;
+3. **the scope:** the confirmation modules, the lab files of section 4 and the study's frozen functions are in the code, and the tests are not;
+4. **the earlier registries:** the files shared with them have the same SHA-256;
+5. **the section 4 table:** the SHA-256 values in the registered text's table are those of the registry;
+6. **the stamp:** the `.ots` starts with the OpenTimestamps header and holds the SHA-256 of the stamped file, as in the tests of the earlier stamps;
+7. **Python:** the calculation's check passes on Python 3.13 and refuses any other Python.
+
+In CI, the test runs on both versions, 3.12 and 3.13; item 7 works as in `tests/test_eua_congelado.py`.
+
+## 4. The registration commits
+
+Each commit goes in its own push, with the whole Python suite before it and CI reported job by job, and none touches the files of the earlier registries. **Proposal** for the order, as in the US study:
+
+1. **The text's registration commit.** The draft becomes the registered text: `docs/pre-registro-confirmacao-eua-rascunho.md` becomes `docs/pre-registro-confirmacao-eua.md`, and `docs/en/us-confirmation-preregistration-draft.md` becomes `docs/en/us-confirmation-preregistration.md`. The draft notice goes away, and a registration section with the date comes in. The same commit changes the tests and texts that cite the old paths (today, the confirmation tests, `tests/test_v2_docs.py` and the lab in PT and EN) and the package docstrings that say "rascunho do pré-registro". This way, the registry of step 2 measures the code after this change.
+2. **The freeze commit.** It brings the hash of commit 1, noted in the text without changing any rule, the registry written with `--gravar`, and the freeze test.
+3. **The stamp commit:**
+   - `docs/carimbos/confirmacao-eua-registro.txt`, with four lines: the hash of commit 1; the SHA-256 of the Portuguese text as it is there (`git show <commit>:<file> | sha256sum`), as in the earlier stamps; the hash of commit 2; and the SHA-256 of the registry as it is there;
+   - `ots stamp` on that file and on the registry. The registry's `.ots` (`docs/confirmacao_eua_codigo_congelado.json.ots`) is the one the reserve and the report check today. **Proposal:** both stamps. The alternative is for the code to check only the stamp in `docs/carimbos/`.
+   - the empty deviations register (`[]`);
+   - the stamp tests.
+4. **The `ots upgrade`,** after the Bitcoin confirmation, in a commit of its own, as with the earlier stamps. The test keeps passing, because the header and the stored SHA-256 do not change.
+5. **The PR:** with a merge commit, made by Roberto, when he asks; the release, only if he asks. The main branch changes only through that PR.
+
+## 5. The order of steps until 2027-03-31
+
+| When | Step |
+| --- | --- |
+| by 2027-03-15 | What the code still lacks, with synthetic tests: the registry module and the check in the calculation (section 2), and the command for the real calculation of each analysis on its date; today, only the rehearsal has a command line. The text reviewed by Roberto (draft, section 8). |
+| before the registration | **Proposal:** the rehearsal runs once, outside CI, on the commit to be frozen, because the code changed after the rehearsal of 2026-12-08 (the mask and the jackknife). Roberto's decision. |
+| before the registration | The whole suite and CI on both Python versions; the tests of the earlier registries passing (no registered file changed); no dependency outside the lock. |
+| before the registration | Roberto's explicit approval of the text and the code, citing the approved commit. |
+| by 2027-03-31 | Steps 1 to 3 of section 4, in this order. |
+| after the stamp | The `ots upgrade` (step 4) and the PR, when Roberto asks (step 5). |
+| after the freeze | No registry file changes, and new lab work goes to new files (draft, section 4). No reserved data is read before 2027-05-03. Without the registry and the stamp, the reserve refuses to read the reserved data on any date. |

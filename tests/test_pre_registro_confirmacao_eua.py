@@ -338,3 +338,29 @@ def test_jackknife_por_exercicio_nas_descricoes() -> None:
         secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
         for frase in frases[lingua]:
             assert frase in secao, (lingua, frase)
+
+
+LISTA = {
+    "pt": RAIZ / "docs" / "confirmacao-eua-congelamento.md",
+    "en": RAIZ / "docs" / "en" / "us-confirmation-freeze-checklist.md",
+}
+
+
+def test_lista_de_verificacao_do_congelamento() -> None:
+    """A lista de verificação do congelamento (pedido de 08/12/2026, item 4) cita os caminhos e as datas que o código
+    usa, e nada foi gerado nem carimbado: o registro e o carimbo dele ainda não existem."""
+    from chiocca.confirmacao_eua import analises, relatorio, reserva
+
+    assert not reserva.REGISTRO.exists() and not reserva.REGISTRO.with_name(reserva.REGISTRO.name + ".ots").exists()
+    registro = reserva.REGISTRO.relative_to(RAIZ).as_posix()
+    desvios = relatorio.DESVIOS.relative_to(RAIZ).as_posix()
+    primeira = min(a.data_do_calculo for a in analises.ANALISES.values())
+    for lang, aviso, datas in (
+        ("pt", "nada aqui foi feito", (primeira.strftime("%d/%m/%Y"), "31/03/2027", "15/03/2027")),
+        ("en", "nothing here has been done", (primeira.isoformat(), "2027-03-31", "2027-03-15")),
+    ):
+        texto = LISTA[lang].read_text(encoding="utf-8")
+        assert aviso in texto and all(d in texto for d in datas), lang
+        for caminho in (registro, f"{registro}.ots", desvios, "chiocca/confirmacao_eua/registro.py",
+                        "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
+            assert f"`{caminho}`" in texto, (lang, caminho)
