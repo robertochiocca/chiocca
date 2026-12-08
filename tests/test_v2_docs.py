@@ -30,6 +30,7 @@ PARES = [
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
+    ("docs/mapa-do-dinheiro-regras.md", "docs/en/money-map-rules.md"),
     ("docs/pre-registro-confirmacao-eua-rascunho.md", "docs/en/us-confirmation-preregistration-draft.md"),
     ("docs/confirmacao-eua-ensaio.md", "docs/en/us-confirmation-rehearsal.md"),
     ("docs/confirmacao-eua-congelamento.md", "docs/en/us-confirmation-freeze-checklist.md"),
