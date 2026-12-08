@@ -1,4 +1,5 @@
-:HL["/chiocca/_next/static/chunks/3b7ztfs594z_p.css","style"]
+:HL["/chiocca/_next/static/chunks/05ihwwxlyx6i8.css","style"]
+:HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"investigacao","h":96,"c":"$Q2"}]]
-0:{"b":"l8Z2MNFOeDzE82EhNPwNl","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"JiXlMsTN22mFDdh1W5yLY","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
