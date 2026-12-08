@@ -2,6 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { dirname, join, relative } from "node:path";
 import { DATA_MAXIMA, DATA_MINIMA, ULTIMO_EXERCICIO_LIBERADO, dataValida, exercicioValido } from "../lib/limites.mjs";
@@ -101,11 +102,37 @@ test("identidade visual de 07/12/2026: só preto, branco e cinzas; o preto preen
   assert.deepEqual(usos, [".selo-alerta"]);
   for (const p of codigo) assert.ok(!/amber|--selo-alerta-/.test(fonte(p)), `${p} usa a cor do selo de alerta fora do CSS`);
   assert.match(css, /\.etiqueta-faixa\{[^}]*background:var\(--brand-soft\);color:var\(--brand\)/);
-  // as fontes (Source Serif 4 e Inter, OFL) só pelo nome, sem download no build nem de servidor externo
-  assert.match(css, /--serif:"Source Serif 4"/);
+  // as fontes (Source Serif 4, como Chiocca Serif no subconjunto, e Inter; OFL) embutidas de web/fontes/, sem download
+  // no build nem de servidor externo (decisão de Roberto de 07/12/2026)
+  assert.match(css, /--serif:"Chiocca Serif","Source Serif 4",Georgia,/);
   assert.match(css, /--sans:Inter,/);
   assert.match(css, /font-variant-numeric:tabular-nums/);
-  assert.ok(!/@import|@font-face|url\(/.test(css), "fonte ou arquivo externo no CSS");
+  assert.ok(!/@import|https?:|\/\//.test(css.replace(/\/\*[\s\S]*?\*\//g, "")), "importação ou endereço externo no CSS");
+  const urls = [...css.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]);
+  const faces = [...css.matchAll(/@font-face\{([^}]*)\}/g)].map((m) => m[1]);
+  assert.equal(urls.length, faces.length, "url() só dentro de @font-face");
+  const pesos = [...new Set([...css.matchAll(/font-weight:(\d+)/g)].map((m) => m[1]))].sort();
+  assert.deepEqual(pesos, ["400", "600", "700"], "só os pesos embutidos");
+  const declaradas = faces.map((f) => {
+    assert.match(f, /font-display:swap/);
+    assert.match(f, /unicode-range:U\+0000-00FF,/);
+    const [, familia, peso, arquivo] = f.match(/font-family:("Chiocca Serif"|Inter);.*font-weight:(\d+);.*src:url\("\.\.\/fontes\/([a-z0-9-]+\.woff2)"\) format\("woff2"\)/);
+    return `${familia} ${peso} ${arquivo}`;
+  });
+  assert.deepEqual(declaradas, [
+    "Inter 400 inter-400.woff2", "Inter 600 inter-600.woff2", "Inter 700 inter-700.woff2",
+    '"Chiocca Serif" 600 chiocca-serif-600.woff2', '"Chiocca Serif" 700 chiocca-serif-700.woff2',
+  ]);
+  // cada arquivo de fonte tem a origem e o SHA-256 em web/fontes/ORIGEM.md, e as duas licenças estão ao lado
+  const origem = fonte("fontes/ORIGEM.md");
+  const woff2 = readdirSync(join(raiz, "fontes")).filter((n) => n.endsWith(".woff2")).sort();
+  assert.deepEqual(woff2, declaradas.map((d) => d.split(" ").at(-1)).sort(), "arquivo de fonte sem uso ou sem arquivo");
+  for (const n of woff2) {
+    const sha = createHash("sha256").update(readFileSync(join(raiz, "fontes", n))).digest("hex");
+    assert.ok(new RegExp(`\\| \`${n}\` \\|[^\\n]*\`${sha}\` \\|`).test(origem), `${n}: SHA-256 diferente do de ORIGEM.md`);
+  }
+  for (const l of ["OFL-Inter.txt", "OFL-SourceSerif4.txt"]) assert.match(fonte(`fontes/${l}`), /SIL Open Font License, Version 1\.1/);
+  assert.match(origem, /google\/fonts\/1179807583d55291a13604e30b6affd988d08bb4\//);
   for (const p of codigo) assert.ok(!/next\/font|fonts\.googleapis|fonts\.gstatic/.test(fonte(p)), `${p} baixa fonte`);
   // sem sombra decorativa e sem gradiente: o único é a hachura da régua
   assert.match(css, /--shadow:none/);

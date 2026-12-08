@@ -4,11 +4,19 @@
    visível, áreas de toque de 44 px, contraste AA nos dois temas, índice lateral e margem de rolagem para nenhum título
    ficar escondido debaixo do aviso fixo.
    Identidade visual de 07/12/2026 (mudança 10 da proposta de UX, decisão de Roberto): preto, branco e cinzas neutros,
-   sem azul nem cor de destaque; títulos em Source Serif 4 e texto em Inter (licença OFL), com números tabulares. O site
-   não baixa fonte nenhuma (nem no build nem de servidor externo): as duas vêm primeiro na lista e valem onde estiverem
-   instaladas; nos outros aparelhos, Georgia e as fontes do sistema. Os nomes semânticos antigos (--brand, --alert)
+   sem azul nem cor de destaque; títulos em Source Serif 4 e texto em Inter (licença OFL), com números tabulares. As duas
+   fontes vêm embutidas (decisão de Roberto de 07/12/2026), dos arquivos versionados em web/fontes/ (origem, licenças e
+   SHA-256 em web/fontes/ORIGEM.md): só os pesos usados e o subconjunto latino, sem download no build nem de servidor
+   externo; o Source Serif 4 se chama Chiocca Serif no subconjunto, pelo nome reservado da OFL. Georgia e as fontes do
+   sistema ficam como alternativa. Os nomes semânticos antigos (--brand, --alert)
    continuam, agora em preto e cinzas. Formas retangulares, sem sombra decorativa, sem gradiente e sem emoji; nos
    gráficos, as diferenças vão pela luminosidade, pela hachura ou pela forma, nunca só pelo tom. */
+/* as fontes embutidas: arquivos locais, só os pesos usados (Inter 400, 600 e 700; Chiocca Serif 600 e 700) */
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("../fontes/inter-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url("../fontes/inter-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url("../fontes/inter-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:"Chiocca Serif";font-style:normal;font-weight:600;font-display:swap;src:url("../fontes/chiocca-serif-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:"Chiocca Serif";font-style:normal;font-weight:700;font-display:swap;src:url("../fontes/chiocca-serif-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
 :root{
   /* a paleta: preto, branco e três cinzas neutros */
   --preto:#0a0a0a; --branco:#ffffff; --cinza-fundo:#f5f5f5; --cinza-borda:#d9d9d9; --cinza-texto:#595959;
@@ -21,7 +29,7 @@
   --foco:var(--preto); --radius:2px;
   --shadow:none;
   /* a tipografia */
-  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --serif:"Chiocca Serif","Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   /* o espaçamento: uma escala de 4 px */
   --esp-1:4px; --esp-2:8px; --esp-3:12px; --esp-4:16px; --esp-5:24px; --esp-6:32px;
@@ -53,7 +61,7 @@ ul{padding-left:20px}
 .topo{background:var(--faixa);color:var(--faixa-texto);border-bottom:1px solid var(--faixa)}
 .topo :focus-visible{outline-color:var(--faixa-texto)}
 .topo-in{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
-.logo{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.08rem;display:inline-flex;align-items:center;gap:.3em;min-height:44px}
+.logo{text-decoration:none;color:var(--ink);font-size:1.08rem;display:inline-flex;align-items:center;gap:.3em;min-height:44px}
 .topo .logo{color:var(--faixa-texto)}
 .logo{font-family:var(--serif);font-weight:700;letter-spacing:.01em}
 /* a marca oval (a chioccia, a galinha que choca), na cor do texto: branca na faixa, preta no menu */
@@ -62,7 +70,7 @@ ul{padding-left:20px}
 .nav-principal{display:flex;gap:4px;margin-left:auto;align-items:center}
 .nav-principal a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--radius);text-decoration:none;color:var(--faixa-texto)}
 .nav-principal a:hover{text-decoration:underline;text-underline-offset:6px}
-.nav-principal a[aria-current="page"]{font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.nav-principal a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .controles{display:flex;gap:8px;align-items:center}
 .segmentado{display:inline-flex;border:1px solid var(--cinza-texto);border-radius:var(--radius);overflow:hidden;background:var(--card)}
 .segmentado button{min-height:44px;min-width:46px;padding:0 12px;border:0;background:transparent;cursor:pointer;color:var(--ink-2);font-weight:600}
@@ -189,7 +197,7 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .datas ul{list-style:none;padding:2px;display:flex;gap:8px}
 .data-botao{display:flex;flex-direction:column;justify-content:center;min-height:52px;min-width:120px;padding:6px 12px;border:1px solid var(--cinza-texto);
   border-radius:var(--radius);background:var(--card);text-decoration:none;color:var(--ink)}
-.data-valor{font-weight:650}
+.data-valor{font-weight:600}
 .data-rotulo{font-size:.78rem;color:var(--dead)}
 .data-botao[aria-current="true"]{background:var(--brand);border-color:var(--brand);color:var(--branco)}
 .data-botao[aria-current="true"] .data-rotulo{color:inherit}
@@ -242,9 +250,9 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .cartao-sinal{display:flex;flex-direction:column;gap:4px}
 .titulo-sinal{font-size:1.05rem}
 .explica{margin:4px 0;font-size:.92rem}
-.explica dt{font-weight:650;color:var(--ink-2);font-size:.85rem;margin-top:4px}
+.explica dt{font-weight:600;color:var(--ink-2);font-size:.85rem;margin-top:4px}
 .explica dd{margin:0}
-.valor-grande{font-size:1.6rem;font-weight:750;line-height:1.2;margin-top:6px}
+.valor-grande{font-size:1.6rem;font-weight:700;line-height:1.2;margin-top:6px}
 .regra{color:var(--ink-2);font-size:.9rem}
 .quadro{background:var(--brand-soft);border-radius:var(--radius);padding:10px 12px;margin:6px 0}
 .graficos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -254,21 +262,21 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .componentes h4{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
 .grade-componentes{list-style:none;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .componente{border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:4px}
-.componente-nome{font-weight:650;font-size:.92rem}
+.componente-nome{font-weight:600;font-size:.92rem}
 .componente-valor{font-size:1.2rem;font-weight:700}
 .barra-percentil{position:relative;height:auto;padding-top:14px;margin-top:4px}
 .barra-percentil::before{content:"";position:absolute;top:4px;left:0;right:0;height:6px;border-radius:var(--radius);background:var(--line)}
 .barra-percentil-marca{position:absolute;top:0;width:3px;height:14px;margin-left:-1px;background:var(--brand);border-radius:var(--radius)}
 /* etiquetas informativas: cinza claro, como "Só contexto"; o preto preenchido fica só para o selo "Em alerta" */
-.etiqueta-faixa{align-self:flex-start;font-size:.78rem;font-weight:650;padding:2px 8px;border-radius:var(--radius);background:var(--brand-soft);color:var(--brand);
+.etiqueta-faixa{align-self:flex-start;font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:var(--radius);background:var(--brand-soft);color:var(--brand);
   border:1px solid var(--line)}
 .etiqueta-info{display:inline-block;font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:var(--radius);background:var(--brand-soft);color:var(--brand);
   border:1px solid var(--brand)}
 .lista-sinais{list-style:none;padding:0}
 .lista-sinais li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
 .lista-sinais li:last-child{border-bottom:none}
-.resultado-f{font-weight:650;white-space:nowrap}
-.resultado-f.nc{color:var(--dead);font-weight:500}
+.resultado-f{font-weight:600;white-space:nowrap}
+.resultado-f.nc{color:var(--dead);font-weight:400}
 
 /* ajuda "?" */
 .ajuda{display:inline}
@@ -325,7 +333,7 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .regua-limite{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);transform:translateX(-1px)}
 .regua-valor{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:var(--ink);
   border:2px solid var(--card);transform:translate(-50%,-50%)}
-.regua-sinal.passou .regua-texto{font-weight:650}
+.regua-sinal.passou .regua-texto{font-weight:600}
 .regua-legenda{margin:6px 0 0}
 .quer-dizer{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 8px}
 .quer-dizer>div{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px}
@@ -336,7 +344,7 @@ details>summary::-webkit-details-marker{margin-right:6px}
   .quer-dizer{grid-template-columns:1fr}
 }
 /* 4. "Método": o resultado honesto primeiro e os seis destinos */
-.resultado-principal{font-size:1.15rem;font-weight:650}
+.resultado-principal{font-size:1.15rem;font-weight:600}
 .resultado-honesto p{margin:6px 0}
 .destinos{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
 .destinos a{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:var(--radius);
@@ -345,5 +353,5 @@ details>summary::-webkit-details-marker{margin-right:6px}
 
 /* a faixa fixa da prévia (só no build com NEXT_PUBLIC_PREVIA=1) */
 .faixa-previa{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--ink);color:var(--paper);text-align:center;
-  font-weight:650;font-size:.9rem;padding:8px 16px}
+  font-weight:600;font-size:.9rem;padding:8px 16px}
 body:has(.faixa-previa){padding-bottom:56px}

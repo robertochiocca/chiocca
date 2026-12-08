@@ -695,7 +695,14 @@ for (const idioma of ["pt", "en"]) {
       assert.equal(await ovo.count(), 1, "a marca oval ao lado do nome");
       assert.equal(await ovo.getAttribute("aria-hidden"), "true");
       assert.equal(await texto(p.locator("header.topo .logo")), "Chiocca");
-      assert.match(await p.locator("h1").first().evaluate((n) => getComputedStyle(n).fontFamily), /^"Source Serif 4"/);
+      assert.match(await p.locator("h1").first().evaluate((n) => getComputedStyle(n).fontFamily), /^"Chiocca Serif", "Source Serif 4"/);
+      // as fontes embutidas (web/fontes/) carregam do próprio site, pela política font-src 'self', sem erro
+      const fontes = await p.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts].map((f) => `${f.family.replace(/"/g, "")} ${f.weight} ${f.status}`);
+      });
+      for (const f of ["Inter 400", "Chiocca Serif 600", "Chiocca Serif 700"]) assert.ok(fontes.includes(`${f} loaded`), `${f} não carregou: ${fontes}`);
+      assert.deepEqual(fontes.filter((f) => f.endsWith(" error")), [], "fonte com erro de carga");
       const [familia, algarismos] = await p.evaluate(() => [getComputedStyle(document.body).fontFamily, getComputedStyle(document.body).fontVariantNumeric]);
       assert.match(familia, /^Inter/);
       assert.equal(algarismos, "tabular-nums");
