@@ -14,7 +14,7 @@ The registry goes in `docs/confirmacao_eua_codigo_congelado.json`, the path the 
 | `congelado_em`, `prazo`, `primeira_leitura` | the freeze date, 2027-03-31, and 2027-05-03, the date of the first analysis (the annual reading of 2025) |
 | `python`, `requirements_lock_sha256` | Python 3.13 and the SHA-256 of `requirements-lock.txt` |
 | `codigo` | every file of the `chiocca` package that the calculation loads: the confirmation modules, the frozen functions of the US study, v1 and v2 that they import, and every lab file the calculation calls, with everything those import (draft, section 4; Roberto's decision of 2026-12-08); plus the registry module itself. Today's import closure already brings lab files beyond the three in the draft's appendix A, such as the power modules. `chiocca/v2/lacre.py` enters without the opening block (`sha256_registrado`), as in the earlier registries. |
-| `entradas_versionadas` | the coverage reference for 2020 to 2024 (`docs/confirmacao_eua_referencia_cobertura.json`), given to each analysis. **Proposal:** also the study's manifest (`data/eua_manifesto.csv`), which gives the SHA-256 of the quarters up to 2025q4 that the reserve checks before each reading. |
+| `entradas_versionadas` | the versioned files that the calculation reads or that the text's section 4 cites: the coverage reference for 2020 to 2024 (`docs/confirmacao_eua_referencia_cobertura.json`), given to each analysis; the study's manifest (`data/eua_manifesto.csv`), which gives the SHA-256 of the quarters up to 2025q4 that the reserve checks before each reading (Roberto's decision of 2026-12-08); the US study's registered result (`docs/eua_resultado.json`), where the planned counts come from; the sequential simulation (`docs/laboratorio/resultados/PODER-SEQUENCIAL-v1.json`), where the expected fraction comes from; and the calibration (`docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json`), where the scale factors come from. |
 | `registros_anteriores` | the SHA-256 of `docs/estudo_2_codigo_congelado.json`, `docs/motor_v2_codigo_congelado.json` and `docs/eua_codigo_congelado.json`, only for checking; they do not change |
 
 Left out of the registry:
@@ -26,7 +26,7 @@ Left out of the registry:
 
 ## 2. How the registry is generated
 
-- **The module:** `chiocca/confirmacao_eua/registro.py`, like `chiocca/eua/registro.py`. The function `calcular()` returns the registry, `python -m chiocca.confirmacao_eua.registro` only shows it, and `--gravar` writes the JSON. The module and the test do not exist yet (draft, section 9.2, item 6). They come in before 2027-03-15, with tests only in temporary folders: the real JSON is written only at the freeze.
+- **The module:** `chiocca/confirmacao_eua/registro.py`, like `chiocca/eua/registro.py`, already exists and is tested only in temporary folders (`tests/test_confirmacao_eua_registro.py`). The function `calcular()` returns the registry, `python -m chiocca.confirmacao_eua.registro --commit <hash> --data <YYYY-MM-DD>` only shows it, and `--gravar` writes the JSON. Writing only accepts a registration commit that already holds the registered text (`docs/pre-registro-confirmacao-eua.md`), and never overwrites a registry: today, it is refused. The module was not run to write the real registry (Roberto's decision of 2026-12-08); the freeze test comes in only at the freeze.
 - **The import closure:** a fresh process imports the calculation command and lists the `chiocca.*` modules loaded, like `chiocca.eua.registro.fecho`.
 - **Where and how it runs:** on Python 3.13, in a clean checkout of the commit to be frozen (empty `git status`), with the dependencies from the lock.
 - **Before writing:** every file of the closure that is also in an earlier registry must have its SHA-256 there. The lab files in the table of the text's section 4 must have the table's SHA-256. If any differs, nothing is written, and I report it.
@@ -48,7 +48,7 @@ In CI, the test runs on both versions, 3.12 and 3.13; item 7 works as in `tests/
 
 ## 4. The registration commits
 
-Each commit goes in its own push, with the whole Python suite before it and CI reported job by job, and none touches the files of the earlier registries. **Proposal** for the order, as in the US study:
+Each commit goes in its own push, with the whole Python suite before it and CI reported job by job, and none touches the files of the earlier registries. The order, as in the US study (Roberto's decision of 2026-12-08):
 
 1. **The text's registration commit.** The draft becomes the registered text: `docs/pre-registro-confirmacao-eua-rascunho.md` becomes `docs/pre-registro-confirmacao-eua.md`, and `docs/en/us-confirmation-preregistration-draft.md` becomes `docs/en/us-confirmation-preregistration.md`. The draft notice goes away, and a registration section with the date comes in. The same commit changes the tests and texts that cite the old paths (today, the confirmation tests, `tests/test_v2_docs.py` and the lab in PT and EN) and the package docstrings that say "rascunho do pré-registro". This way, the registry of step 2 measures the code after this change.
 2. **The freeze commit.** It brings the hash of commit 1, noted in the text without changing any rule, the registry written with `--gravar`, and the freeze test.
@@ -64,8 +64,8 @@ Each commit goes in its own push, with the whole Python suite before it and CI r
 
 | When | Step |
 | --- | --- |
-| by 2027-03-15 | What the code still lacks, with synthetic tests: the registry module and the check in the calculation (section 2), and the command for the real calculation of each analysis on its date; today, only the rehearsal has a command line. The text reviewed by Roberto (draft, section 8). |
-| before the registration | **Proposal:** the rehearsal runs once, outside CI, on the commit to be frozen, because the code changed after the rehearsal of 2026-12-08 (the mask and the jackknife). Roberto's decision. |
+| by 2027-03-15 | What the code still lacks, with synthetic tests: the check in the calculation (section 2), and the command for the real calculation of each analysis on its date; today, only the rehearsal has a command line. The registry module already exists. The text reviewed by Roberto (draft, section 8). |
+| before the registration | The rehearsal, mandatory (Roberto's decision of 2026-12-08): it runs once, outside CI, on the commit to be frozen, after the pieces the code still lacks, because the code changed after the rehearsal of 2026-12-08 (the mask and the jackknife); and the comparison with the registered result and with US-EXP-005 is done again before the freeze. |
 | before the registration | The whole suite and CI on both Python versions; the tests of the earlier registries passing (no registered file changed); no dependency outside the lock. |
 | before the registration | Roberto's explicit approval of the text and the code, citing the approved commit. |
 | by 2027-03-31 | Steps 1 to 3 of section 4, in this order. |

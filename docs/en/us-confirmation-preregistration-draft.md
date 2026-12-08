@@ -159,7 +159,7 @@ Until the final, the lab reserve stays in force: no lab experiment reads the res
 3. **A reserve per analysis:** each analysis opens only its own fiscal years and dates (for example, at the interim, the fiscal years up to 2027 and the 8-Ks up to 2029-04-30) and refuses the rest, with the check after reading, like the lab reserve.
 4. **Dated downloads:** `submissions.zip`, the quarters and DFF downloaded only from the date in the table of section 8 (refused before), with the SHA-256 in the manifest.
 5. **The information fraction, the boundaries, the scale correction and the decision** of the main question; Holm at the final; the descriptions; the counts of the inherited limitations (section 7); and the PT and EN report generated from the JSON, with a test.
-6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`.
+6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`. The module that generates and checks the registry already exists (`chiocca/confirmacao_eua/registro.py`, Roberto's decision of 2026-12-08), but the registry and the freeze test are written only at the freeze ([checklist](us-confirmation-freeze-checklist.md)).
 
 ### 9.3 How to test it with 2011 to 2024 data only
 

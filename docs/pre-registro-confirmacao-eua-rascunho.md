@@ -159,7 +159,7 @@ Até a final, a reserva do laboratório continua: nenhum experimento do laborat�
 3. **Uma reserva por análise:** cada análise só abre os exercícios e as datas dela (por exemplo, na intermediária, os exercícios até 2027 e os 8-K até 30/04/2029) e recusa o resto, com a conferência depois da leitura, como a reserva do laboratório.
 4. **Os downloads datados:** o `submissions.zip`, os trimestres e a DFF baixados só a partir da data da tabela da seção 8 (recusa antes), com o SHA-256 no manifesto.
 5. **A fração de informação, as fronteiras, a correção de escala e a decisão** da principal; Holm na final; as descrições; as contagens das limitações herdadas (seção 7); e o relatório em PT e EN gerado do JSON, com teste.
-6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`.
+6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`. O módulo que gera e confere o registro já existe (`chiocca/confirmacao_eua/registro.py`, decisão de Roberto de 08/12/2026), mas o registro e o teste do congelamento só são gravados no congelamento ([lista de verificação](confirmacao-eua-congelamento.md)).
 
 ### 9.3 Como testar só com os dados de 2011 a 2024
 
