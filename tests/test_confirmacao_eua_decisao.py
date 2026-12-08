@@ -122,6 +122,22 @@ def test_regra_de_borda() -> None:
     assert decisao.fronteira_intermediaria(0.9499).testa
 
 
+def test_fracao_tao_baixa_que_o_alfa_gasto_arredonda_para_zero() -> None:
+    """Achado do teste sintético do ensaio (08/12/2026): com t1 abaixo de cerca de 0,056, 2 − 2Φ(1,95996 ÷ √t1) é zero
+    em ponto flutuante; a intermediária testa (seção 5, item 6), com c1 infinita, e não pode parar; a final gasta os 5%
+    inteiros. Logo acima, c1 é finita e alta, e os valores de antes não mudam."""
+    for t1 in (0.01, 0.04, 0.055):
+        f = decisao.fronteira_intermediaria(t1)
+        assert f.testa and f.gasto == 0.0 and math.isinf(f.c1)
+        assert f.para_json()["c1"] is None and decisao.Intermediaria.de_json(f.para_json()) == f
+        assert decisao.fronteira_final(f, 0.3) == N.inv_cdf(0.95)
+        r = decisao.intermediaria(z=50.0, observadas=round(t1 * 12084), planejadas=12084)
+        assert r["fronteira"]["testa"] is True and r["principal"]["rejeita"] is False
+    f = decisao.fronteira_intermediaria(0.06)
+    assert f.testa and 0 < f.gasto < 1e-12 and 7 < f.c1 < 10 and f.c1 == N.inv_cdf(1 - f.gasto)
+    assert decisao.fronteira_intermediaria(0.6).c1 == N.inv_cdf(1 - ps.gasto(0.6, 0.05, "obrien_fleming"))
+
+
 def test_correcao_de_escala_so_na_principal() -> None:
     """Os fatores são os desvios de z sem efeito do PODER-CALIBRACAO-v1.json arredondados a duas casas. Casos à mão com
     as fronteiras planejadas (c1 = 2,2615, c2 = 1,6809): z = 2,40 passa c1 sem a correção, mas 2,40 ÷ 1,08 = 2,222 não;

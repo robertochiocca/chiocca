@@ -96,24 +96,28 @@ class Intermediaria:
 def fronteira_intermediaria(t1: float) -> Intermediaria:
     """c1 = Φ⁻¹(1 − α(t1)) pelo gasto de O'Brien-Fleming de Lan-DeMets com a fração observada; com t1 ≥ 0,95, a
     intermediária não testa (nenhum alfa gasto). Uma fração baixa (abaixo de 0,30) testa do mesmo jeito (seção 5,
-    item 6)."""
+    item 6); com t1 abaixo de cerca de 0,056, o alfa gasto arredonda para zero, e c1 fica infinita: a intermediária
+    testa, mas não pode parar (achado do teste sintético do ensaio, 08/12/2026)."""
     if not (math.isfinite(t1) and t1 > 0):
         raise ValueError(f"fração da intermediária sem sentido: {t1}")
     if t1 >= BORDA:
         return Intermediaria(t1, False, 0.0, math.inf)
     a1 = ps.gasto(t1, ALFA, TIPO)
-    return Intermediaria(t1, True, a1, N.inv_cdf(1 - a1))
+    return Intermediaria(t1, True, a1, N.inv_cdf(1 - a1) if a1 > 0 else math.inf)
 
 
 def fronteira_final(inter: Intermediaria, t1_linha: float) -> float:
     """c2 gasta todo o alfa que sobrou, dado que a intermediária não parou: P(Z1 < c1 e Z2 ≥ c2) = 0,05 − α(t1), com
     correlação √t1′, t1′ = observadas de 2025 a 2027 ÷ observadas de 2025 a 2029, ambas contadas na final. A mesma
-    bisseção de `poder_sequencial.fronteiras`, que a reproduz quando t1′ = t1. Pela regra de borda, Φ⁻¹(0,95)."""
+    bisseção de `poder_sequencial.fronteiras`, que a reproduz quando t1′ = t1. Pela regra de borda, Φ⁻¹(0,95). Com c1
+    infinita (nenhum alfa gasto), P(Z1 < c1 e Z2 ≥ c2) = P(Z2 ≥ c2), e c2 = Φ⁻¹(1 − 0,05), sem integração."""
     if not inter.testa:
         return N.inv_cdf(1 - ALFA)
     if not 0 < t1_linha < 1:
         raise ValueError(f"t1′ fora de (0, 1): {t1_linha}")
     resto, rho = ALFA - inter.gasto, math.sqrt(t1_linha)
+    if math.isinf(inter.c1):
+        return N.inv_cdf(1 - resto)
     lo, hi = 0.0, 8.0
     for _ in range(80):
         meio = (lo + hi) / 2

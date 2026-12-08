@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
@@ -273,3 +274,41 @@ def test_dependencia_no_erro_gow_ormazabal_taylor_na_secao_1_1() -> None:
     for lingua, caminho in lab.items():
         lista = _secao(caminho.read_text(encoding="utf-8"), "## 11. ")
         assert "- " + REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and") in lista
+
+
+def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
+    """O limite da fração baixa que o teste sintético do ensaio achou (seção 5, item 6: t1 abaixo de cerca de 0,0565, c1
+    infinita, a final com os 5% inteiros) e o ensaio pela reserva da confirmação, com as saídas só agregadas e a
+    referência de cobertura antes dele (seção 9.3; decisão de Roberto de 08/12/2026), com os números do código."""
+    from statistics import NormalDist
+
+    from chiocca.confirmacao_eua import decisao, ensaio
+
+    lo, hi = 0.04, 0.07
+    for _ in range(60):
+        meio = (lo + hi) / 2
+        lo, hi = (meio, hi) if decisao.ps.gasto(meio, decisao.ALFA, decisao.TIPO) == 0 else (lo, meio)
+    assert f"{lo:.4f}" == "0.0565" and math.isinf(decisao.fronteira_intermediaria(lo * 0.999).c1)
+    c2 = NormalDist().inv_cdf(1 - decisao.ALFA)
+    assert decisao.fronteira_final(decisao.fronteira_intermediaria(0.05), 0.4) == c2
+    frases = {
+        "pt": {"5. ": ["(t₁ abaixo de cerca de 0,0565)", "a intermediária testa, mas não pode parar",
+                       f"(c2 = {_num(c2, 5, 'pt')})", "espera a aprovação de Roberto"],
+               "9.3": ["pela reserva da confirmação (`chiocca.confirmacao_eua.reserva`)",
+                       "qualquer trimestre depois de 2025q4", '"ensaio do código, não é resultado"',
+                       "`python -m chiocca.confirmacao_eua.ensaio`",
+                       "calculada antes do ensaio, com dados reais e os exercícios só até 2024"]},
+        "en": {"5. ": ["(t₁ below about 0.0565)", "the interim tests but cannot stop", f"(c2 = {_num(c2, 5, 'en')})",
+                       "awaits Roberto's approval"],
+               "9.3": ["through the confirmation reserve (`chiocca.confirmacao_eua.reserva`)", "any quarter after "
+                       "2025q4", '"code rehearsal, not a result"', "`python -m chiocca.confirmacao_eua.ensaio`",
+                       "computed before the rehearsal, with real data and fiscal years only up to 2024"]},
+    }  # fmt: skip
+    assert ensaio.ROTULO["pt"].casefold().rstrip(".") == "ensaio do código, não é resultado"
+    assert ensaio.ROTULO["en"].casefold().rstrip(".") == "code rehearsal, not a result"
+    for lingua, texto in _textos().items():
+        secoes = {"5. ": _secao(texto, "## 5. "), "9.3": texto[texto.index("### 9.3 ") : texto.index("## 10. ")]}
+        for onde, lista in frases[lingua].items():
+            for frase in lista:
+                assert frase in secoes[onde], (lingua, onde, frase)
+        assert "pela reserva do laboratório, que recusa" not in texto and "through the lab reserve, which" not in texto
