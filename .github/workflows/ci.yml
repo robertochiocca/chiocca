@@ -4,7 +4,9 @@
 # contrato e npm audit); na resposta à Fase E, o build da demonstração estática e o teste de tela (Playwright); na
 # Fase E2, o axe no teste de tela e as capturas para revisão, guardadas como artefato; em 15/11/2026, as actions nas
 # versões que rodam em Node.js 24 (sem mudar o que os jobs fazem) e o teste de tela e as capturas no build com o prefixo
-# do GitHub Pages (/chiocca), o mesmo que é publicado; em 21/11/2026, o job demo, que confere o make demo.
+# do GitHub Pages (/chiocca), o mesmo que é publicado; em 21/11/2026, o job demo, que confere o make demo; em
+# 08/12/2026, o checkout do job python com o histórico inteiro (fetch-depth: 0), para os testes que conferem arquivos
+# em commits antigos (a tabela de SHA-256 e a equivalência das funções chamadas pela confirmação dos EUA).
 # Não usa segredos nem faz deploy; só lê o repositório. Os testes rodam sem rede e sem os dados brutos da CVM
 # (data/brutos, data/base e resultados/ ficam fora do git): os documentos gerados são conferidos contra os JSON
 # versionados.
@@ -26,6 +28,8 @@ jobs:
         python: ["3.12", "3.13"]  # a versão mínima declarada (o numpy 2.5.3 exige 3.12) e a usada no desenvolvimento
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # o histórico inteiro, para os testes que leem arquivos em commits antigos
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}

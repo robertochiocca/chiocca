@@ -1,6 +1,6 @@
 # Draft of the US confirmation pre-registration
 
-> **Draft, not registered: nothing here is frozen or stamped.** Proposed by Claude on 2026-12-08, at Roberto's request (2026-12-07), bringing together section 10 of the [US lab](us-lab.md) and Roberto's decisions up to 2026-12-07; updated with Roberto's decisions of 2026-12-08 (section 10), with the limitations inherited from the registered study (section 7) and with Roberto's decisions of 2026-12-08 on the confirmation code (sections 0, 1.1 to 1.3, 2, 3, 5 and 6). The text, the code and the stamp are registered only with Roberto's approval, by 2027-03-31; until then, this file may change. It does not replace or change the [US study pre-registration](us-preregistration.md) (registered on 2026-11-24) or [its registered draft](us-preregistration-draft.md). The numbers quoted come from the lab results (exploratory, not registered) and from the registered US study result, and the test `tests/test_pre_registro_confirmacao_eua.py` checks those that come from versioned files. The US front stays out of the README and the product. An alert, not an accusation: an 8-K with item 4.02 is a statement that published financial statements should no longer be relied on, and no alert by company is published. Portuguese version: [`docs/pre-registro-confirmacao-eua-rascunho.md`](../pre-registro-confirmacao-eua-rascunho.md).
+> **Draft, not registered: nothing here is frozen or stamped.** Proposed by Claude on 2026-12-08, at Roberto's request (2026-12-07), bringing together section 10 of the [US lab](us-lab.md) and Roberto's decisions up to 2026-12-07; updated with Roberto's decisions of 2026-12-08 (section 10), with the limitations inherited from the registered study (section 7) and with Roberto's decisions of 2026-12-08 on the confirmation code (sections 0, 1.1 to 1.3, 2 to 6 and 11 and annex A). The text, the code and the stamp are registered only with Roberto's approval, by 2027-03-31; until then, this file may change. It does not replace or change the [US study pre-registration](us-preregistration.md) (registered on 2026-11-24) or [its registered draft](us-preregistration-draft.md). The numbers quoted come from the lab results (exploratory, not registered) and from the registered US study result, and the test `tests/test_pre_registro_confirmacao_eua.py` checks those that come from versioned files. The US front stays out of the README and the product. An alert, not an accusation: an 8-K with item 4.02 is a statement that published financial statements should no longer be relied on, and no alert by company is published. Portuguese version: [`docs/pre-registro-confirmacao-eua-rascunho.md`](../pre-registro-confirmacao-eua-rascunho.md).
 
 Basis: the [US study](us-preregistration.md) (registration commit `a527b9eca9ab0f087b04f1c97ed737bc63188456`), [its result](us-results.md), sections 4, 6, 8 and 10 of the [US lab](us-lab.md) and the lab results in `docs/laboratorio/resultados/`.
 
@@ -78,7 +78,7 @@ Both are tested only at the final analysis, with fiscal years 2025 to 2029, **ev
 
 ## 4. The frozen definitions, cited by commit and SHA-256 (d)
 
-Each definition is called without changing any line. The registered study's files are in its SHA-256 registry; the lab's are cited by the commit of the result that used them.
+Each definition is called without changing any line. The registered study's files are in its SHA-256 registry; the lab's are cited by the commit of the result that used them, except `us_exp_005.py`, `us_exp_006_v2.py` and `us_exp_008.py`, cited by the current commit (Roberto's decision of 2026-12-08): since the result commit, their diff changed only report text (annex A), and the functions the confirmation calls give the same output at both commits, on synthetic data (`tests/test_confirmacao_eua_equivalencia.py`).
 
 | What | File | Commit | SHA-256 of the file at that commit |
 | --- | --- | --- | --- |
@@ -88,18 +88,18 @@ Each definition is called without changing any line. The registered study's file
 | The filings and the 8-K items | `chiocca/eua/itens.py` | `dd9b662` | `33e827bf1a7739ca9d680616bdbda5b159daff80be004016d2bb3c4b46a6ee53` |
 | v1 (registry of Brazil's study 2) | `docs/estudo_2_codigo_congelado.json` | `dd9b662` | `e2cc43d657370351821c8820218d6e1bb4e6fcbd105888dcbc6e998b0a8f20bf` |
 | The bootstrap by company and the RD | `chiocca/v2/estudo2/secundaria.py` | `dd9b662` | `78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329` |
-| The RD within the deciles, the deciles and C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `e664e85` | `c09c4331087224659e8fa00b6ecdff9ba67a1397fea3c232c3b66d2e54ec7f1c` |
+| The RD within the deciles, the deciles and C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `771813d` | `08eddf85c501b0b4b98875af9fc03554dd53def97a4d02b3e3d11d3c34920c72` |
 | Measure (iii) of C1 (logistic regression with the linearization error) | `chiocca/laboratorio/eua/poder.py` | `a8e47d2` | `cf8ac7495bd7c4fa04d3584ac04acf37dc1794099eba7c8353bc29f989503ed4` |
 | The bootstrap error that recomputes the deciles | `chiocca/laboratorio/eua/poder_alerta.py` | `a8e47d2` | `94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25` |
-| R2a, its tags, the fiscal year × sector alert and Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `c8e40fe` | `73711e61ddb82911b5b3226c7d3a71ac62997813cbc8e37999a027760067c023` |
-| Variant (d) of the M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `7ae0257` | `ca37e1d5de83d8f4f932937c23a5bea13c738a8936b354e51fa898bb1b579c58` |
+| R2a, its tags, the fiscal year × sector alert and Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `3b52f57` | `527b7f2c449028a5d1ba5f6bb4eccd9a595df3f9967010fe4eea42fc14506a1c` |
+| Variant (d) of the M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `0dd7115` | `5a87c5c3acfe63fdf440703329fc78ef6e263d773fbfd920bce9b827592b4de4` |
 | The Lan-DeMets boundaries | `chiocca/laboratorio/eua/poder_sequencial.py` | `49c1211` | `fb1e54f2d8eeefe7696230b6df70d16323c360bc561ff8b3cee5e75cbf40dd68` |
 | The Holm correction | `chiocca/laboratorio/eua/poder_r2a.py` | `f55b7fc` | `38b7f5c6e45feb1baa79e7dea0748e9d7d41056e09fe926b08c83ca971439867` |
 | The scale factors | `docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json` | `1d521d5` | `61ee64a991aa447d5e31c409278795bbe16495ed09b1e4aaec0faf3df3340e84` |
 
 - **The tags:** those of the frozen map for v1 (sections 3.1 to 3.1.3 of the registered study) and those of R2a in `us_exp_006_v2.py` above. No new tag enters, not even to cover a tag that the new taxonomy replaces (section 5).
 - **The seed:** 20270430, in every draw.
-- **The confirmation code** (section 9) goes into a SHA-256 registry of its own, with these files, before the stamp.
+- **The confirmation code** (section 9) goes into a SHA-256 registry of its own, with these files and with all the lab files that the calculation calls and everything they import (Roberto's decision of 2026-12-08), before the stamp. From the freeze on, those lab files do not change, and new lab work goes into new files (section 2 of the [US lab](us-lab.md)).
 
 ## 5. Rules written now for foreseeable data problems (e)
 
@@ -191,3 +191,13 @@ On the same date, Roberto asked for section 7 (the limitations inherited from th
 Citations only: no code or data from these sources enters the repository. The lab references are in section 11 of the [US lab](us-lab.md).
 
 - Gow, I. D., Ormazabal, G. and Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in Accounting Research. *The Accounting Review* 85(2):483-512. DOI `10.2308/accr.2010.85.2.483`.
+
+## Annex A. The lab files cited by the current commit (section 4)
+
+Roberto's decision of 2026-12-08. For each file, the diff since the result commit, definition by definition at the top level of the file, by the syntax tree: everything that changed only produces the short report or the later note, and nothing the confirmation calls changed, nor what those definitions use inside the file. The test `tests/test_confirmacao_eua_equivalencia.py` rebuilds this table from Git and checks that the functions called by the confirmation give the same output at both commits, on synthetic data.
+
+| File | Result commit | Current commit | Lines | What changed (report text only) | What the confirmation calls (the same at both commits) |
+| --- | --- | --- | --- | --- | --- |
+| `us_exp_005.py` | `e664e85` | `771813d` | +175 −1 | the module docstring, `__doc__` (the use of the option for the later note); `gera_documentos`, which now writes the short report; the `__main__` block, with the later note; and, new, `RELATORIOS`, `_lista`, `premissas_da_leitura`, `relatorio`, `NOTA_HISTORICO`, `COMANDO_DA_NOTA`, `nota_do_historico` and `le_nota` | `decis` and `dr_nos_decis` |
+| `us_exp_006_v2.py` | `c8e40fe` | `3b52f57` | +121 −2 | one line of the text of `documento` (the name of the unit in the note on "other"); `gera_documentos`, which now writes the short report; and, new, `RELATORIOS`, `DR_REGISTRADA_DO_V1`, `ORDEM_DA_PARTE_A`, `premissas_da_leitura` and `relatorio` | `r2a`, `z2`, `RETIDOS`, `EBIT` and `IMPOSTO` |
+| `us_exp_008.py` | `7ae0257` | `0dd7115` | +123 −1 | `gera_documentos`, which now writes the short report; and, new, `RELATORIOS`, `_cel`, `premissas_da_leitura` and `relatorio` | `calcula_variantes`, `CANDIDATAS` and `TAGS` |

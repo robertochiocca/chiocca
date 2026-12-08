@@ -1,6 +1,6 @@
 # Rascunho do pré-registro da confirmação dos EUA
 
-> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026; atualizado com as decisões de Roberto de 08/12/2026 (seção 10), com as limitações herdadas do estudo registrado (seção 7) e com as decisões de Roberto de 08/12/2026 sobre o código da confirmação (seções 0, 1.1 a 1.3, 2, 3, 5 e 6). O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
+> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026; atualizado com as decisões de Roberto de 08/12/2026 (seção 10), com as limitações herdadas do estudo registrado (seção 7) e com as decisões de Roberto de 08/12/2026 sobre o código da confirmação (seções 0, 1.1 a 1.3, 2 a 6 e 11 e anexo A). O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
 
 Base: o [estudo dos EUA](pre-registro-eua.md) (commit de registro `a527b9eca9ab0f087b04f1c97ed737bc63188456`), o [resultado dele](eua-resultado.md), as seções 4, 6, 8 e 10 do [laboratório dos EUA](laboratorio-eua.md) e os resultados do laboratório em `docs/laboratorio/resultados/`.
 
@@ -78,7 +78,7 @@ As duas só são testadas na análise final, com os exercícios de 2025 a 2029, 
 
 ## 4. As definições congeladas, citadas por commit e SHA-256 (d)
 
-Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo registrado estão no registro de SHA-256 dele; os do laboratório são citados pelo commit do resultado que os usou.
+Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo registrado estão no registro de SHA-256 dele; os do laboratório são citados pelo commit do resultado que os usou, exceto `us_exp_005.py`, `us_exp_006_v2.py` e `us_exp_008.py`, citados pelo commit atual (decisão de Roberto de 08/12/2026): desde o commit do resultado, o diff deles mudou só texto de relatório (anexo A), e as funções que a confirmação chama dão a mesma saída nos dois commits, em dados sintéticos (`tests/test_confirmacao_eua_equivalencia.py`).
 
 | O quê | Arquivo | Commit | SHA-256 do arquivo nesse commit |
 | --- | --- | --- | --- |
@@ -88,18 +88,18 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 | As entregas e os itens dos 8-K | `chiocca/eua/itens.py` | `dd9b662` | `33e827bf1a7739ca9d680616bdbda5b159daff80be004016d2bb3c4b46a6ee53` |
 | O v1 (registro do estudo 2 do Brasil) | `docs/estudo_2_codigo_congelado.json` | `dd9b662` | `e2cc43d657370351821c8820218d6e1bb4e6fcbd105888dcbc6e998b0a8f20bf` |
 | O bootstrap por companhia e a DR | `chiocca/v2/estudo2/secundaria.py` | `dd9b662` | `78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329` |
-| A DR dentro dos decis, os decis e a C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `e664e85` | `c09c4331087224659e8fa00b6ecdff9ba67a1397fea3c232c3b66d2e54ec7f1c` |
+| A DR dentro dos decis, os decis e a C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `771813d` | `08eddf85c501b0b4b98875af9fc03554dd53def97a4d02b3e3d11d3c34920c72` |
 | A medida (iii) da C1 (logística com o erro por linearização) | `chiocca/laboratorio/eua/poder.py` | `a8e47d2` | `cf8ac7495bd7c4fa04d3584ac04acf37dc1794099eba7c8353bc29f989503ed4` |
 | O erro do bootstrap que refaz os decis | `chiocca/laboratorio/eua/poder_alerta.py` | `a8e47d2` | `94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25` |
-| O R2a, as tags dele, o alerta por exercício × setor e o Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `c8e40fe` | `73711e61ddb82911b5b3226c7d3a71ac62997813cbc8e37999a027760067c023` |
-| A variante (d) do M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `7ae0257` | `ca37e1d5de83d8f4f932937c23a5bea13c738a8936b354e51fa898bb1b579c58` |
+| O R2a, as tags dele, o alerta por exercício × setor e o Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `3b52f57` | `527b7f2c449028a5d1ba5f6bb4eccd9a595df3f9967010fe4eea42fc14506a1c` |
+| A variante (d) do M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `0dd7115` | `5a87c5c3acfe63fdf440703329fc78ef6e263d773fbfd920bce9b827592b4de4` |
 | As fronteiras de Lan-DeMets | `chiocca/laboratorio/eua/poder_sequencial.py` | `49c1211` | `fb1e54f2d8eeefe7696230b6df70d16323c360bc561ff8b3cee5e75cbf40dd68` |
 | A correção de Holm | `chiocca/laboratorio/eua/poder_r2a.py` | `f55b7fc` | `38b7f5c6e45feb1baa79e7dea0748e9d7d41056e09fe926b08c83ca971439867` |
 | Os fatores de escala | `docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json` | `1d521d5` | `61ee64a991aa447d5e31c409278795bbe16495ed09b1e4aaec0faf3df3340e84` |
 
 - **As tags:** as do mapa congelado para o v1 (seções 3.1 a 3.1.3 do estudo registrado) e as do R2a no `us_exp_006_v2.py` acima. Nenhuma tag nova entra, nem para cobrir tag que a taxonomia nova troque (seção 5).
 - **A semente:** 20270430, em todo sorteio.
-- **O código da confirmação** (seção 9) entra num registro de SHA-256 próprio, com estes arquivos, antes do carimbo.
+- **O código da confirmação** (seção 9) entra num registro de SHA-256 próprio, com estes arquivos e com todos os arquivos do laboratório que o cálculo chama e tudo o que eles importam (decisão de Roberto de 08/12/2026), antes do carimbo. A partir do congelamento, esses arquivos do laboratório não mudam, e trabalho novo do laboratório vai para arquivos novos (seção 2 do [laboratório dos EUA](laboratorio-eua.md)).
 
 ## 5. Regras escritas agora para problemas previsíveis nos dados (e)
 
@@ -191,3 +191,13 @@ Na mesma data, Roberto pediu a seção 7 (as limitações herdadas do estudo reg
 Só citação: nenhum código nem dado dessas fontes entra no repositório. As referências do laboratório estão na seção 11 do [laboratório dos EUA](laboratorio-eua.md).
 
 - Gow, I. D., Ormazabal, G. e Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in Accounting Research. *The Accounting Review* 85(2):483-512. DOI `10.2308/accr.2010.85.2.483`.
+
+## Anexo A. Os arquivos do laboratório citados pelo commit atual (seção 4)
+
+Decisão de Roberto de 08/12/2026. Para cada arquivo, o diff desde o commit do resultado, definição por definição do nível de cima do arquivo, pela árvore sintática: tudo o que mudou só gera o relatório curto ou a nota posterior, e nada do que a confirmação chama mudou, nem o que essas definições usam dentro do arquivo. O teste `tests/test_confirmacao_eua_equivalencia.py` refaz esta tabela a partir do Git e confere que as funções chamadas pela confirmação dão a mesma saída nos dois commits, em dados sintéticos.
+
+| Arquivo | Commit do resultado | Commit atual | Linhas | O que mudou (só texto de relatório) | O que a confirmação chama (igual nos dois commits) |
+| --- | --- | --- | --- | --- | --- |
+| `us_exp_005.py` | `e664e85` | `771813d` | +175 −1 | a docstring do módulo, `__doc__` (o uso da opção da nota posterior); `gera_documentos`, que passa a gravar o relatório curto; o bloco `__main__`, com a nota posterior; e, novos, `RELATORIOS`, `_lista`, `premissas_da_leitura`, `relatorio`, `NOTA_HISTORICO`, `COMANDO_DA_NOTA`, `nota_do_historico` e `le_nota` | `decis` e `dr_nos_decis` |
+| `us_exp_006_v2.py` | `c8e40fe` | `3b52f57` | +121 −2 | uma linha do texto de `documento` (o nome da unidade na nota dos "outros"); `gera_documentos`, que passa a gravar o relatório curto; e, novos, `RELATORIOS`, `DR_REGISTRADA_DO_V1`, `ORDEM_DA_PARTE_A`, `premissas_da_leitura` e `relatorio` | `r2a`, `z2`, `RETIDOS`, `EBIT` e `IMPOSTO` |
+| `us_exp_008.py` | `7ae0257` | `0dd7115` | +123 −1 | `gera_documentos`, que passa a gravar o relatório curto; e, novos, `RELATORIOS`, `_cel`, `premissas_da_leitura` e `relatorio` | `calcula_variantes`, `CANDIDATAS` e `TAGS` |

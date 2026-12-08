@@ -17,7 +17,7 @@
 
 ## 2. Architecture and limits
 
-- **Where the code lives:** a new package, `chiocca/laboratorio/`, outside every SHA-256 registry. It has:
+- **Where the code lives:** a new package, `chiocca/laboratorio/`. **The lab's files stay outside the registries, except those that the confirmation registry freezes; from the freeze on, they do not change, and new lab work goes into new files** (Roberto's decision of 2026-12-08: the US confirmation's SHA-256 registry includes the lab files that the calculation calls and everything they import; section 4 of the [confirmation pre-registration draft](us-confirmation-preregistration-draft.md)). It has:
   - `registro.py`: the experiment cards and their checks;
   - `reserva.py`: the only reading path for the US data, with the reserve filter (section 4);
   - `procedencia.py`: where each input comes from and the checked SHA-256;

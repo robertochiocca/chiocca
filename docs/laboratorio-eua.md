@@ -17,7 +17,7 @@
 
 ## 2. Arquitetura e limites
 
-- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`, fora de todos os registros de SHA-256. Ele tem:
+- **Onde fica o código:** um pacote novo, `chiocca/laboratorio/`. **Os arquivos do laboratório ficam fora dos registros, exceto os que o registro da confirmação congela; a partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos novos** (decisão de Roberto de 08/12/2026: o registro de SHA-256 da confirmação dos EUA inclui os arquivos do laboratório que o cálculo chama e tudo o que eles importam; seção 4 do [rascunho do pré-registro da confirmação](pre-registro-confirmacao-eua-rascunho.md)). Ele tem:
   - `registro.py`: as fichas dos experimentos e a conferência delas;
   - `reserva.py`: o único caminho de leitura dos dados americanos, com o filtro da reserva (seção 4);
   - `procedencia.py`: de onde vem cada dado e o SHA-256 conferido;
