@@ -164,9 +164,30 @@ def test_holm_a_5_por_cento_nas_secundarias(p_c1: float, p_r2a: float, esperado:
     assert (s["C1"]["rejeita"], s["R2a"]["rejeita"]) == esperado
 
 
-def test_holm_com_p_ausente_nada_rejeita() -> None:
-    s = decisao.secundarias(math.nan, 5.0)
-    assert s["C1"]["p"] is None and s["C1"]["z"] is None and not s["C1"]["rejeita"] and not s["R2a"]["rejeita"]
+def test_com_um_p_ausente_a_outra_a_0_025_e_a_ausente_nao_calculada(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Decisão de Roberto de 08/12/2026: com um dos dois p ausente, a outra secundária é testada a 0,025 (Bonferroni
+    para a família de 2), e a ausente é relatada como não calculada. Casos feitos à mão."""
+    s = decisao.secundarias(math.nan, 5.0)  # p do R2a = 2,9e-7: rejeita a 0,025
+    assert s["C1"] == {"z": None, "p": None, "calculada": False, "regra": "bonferroni", "rejeita": None}
+    assert s["R2a"]["calculada"] and s["R2a"]["regra"] == "bonferroni" and s["R2a"]["rejeita"] is True
+    # z = 2,00: p = 0,02275, abaixo de 0,025, rejeita; z = 1,90: p = 0,02872, entre 0,025 e 0,05, não rejeita (com
+    # os dois p, o mesmo 0,02872 rejeitaria no segundo passo de Holm, depois de um p menor que 0,025)
+    assert decisao.secundarias(2.00, math.nan)["C1"]["rejeita"] is True
+    assert decisao.p_unilateral(2.00) == pytest.approx(0.02275013194817921)
+    assert decisao.secundarias(1.90, math.nan)["C1"]["rejeita"] is False
+    assert decisao.p_unilateral(1.90) == pytest.approx(0.028716559816001803)
+    assert (
+        decisao.secundarias(1.90, 3.0)["C1"]["rejeita"] is True
+        and decisao.secundarias(1.90, 3.0)["C1"]["regra"] == "holm"
+    )
+    with monkeypatch.context() as m:  # no limite exato, p = 0,025 rejeita (p ≤ 0,025)
+        m.setattr(decisao, "p_unilateral", lambda z: 0.025 if math.isfinite(z) else math.nan)
+        assert decisao.secundarias(math.nan, 1.96)["R2a"]["rejeita"] is True
+        m.setattr(decisao, "p_unilateral", lambda z: 0.025 + 1e-12 if math.isfinite(z) else math.nan)
+        assert decisao.secundarias(math.nan, 1.96)["R2a"]["rejeita"] is False
+    nenhum = decisao.secundarias(math.nan, math.inf)  # z infinita: p ausente também
+    assert all(v["rejeita"] is None and not v["calculada"] and v["regra"] is None for v in nenhum.values())
+    assert decisao.BONFERRONI == 0.025
     assert decisao.decide_principal(math.nan, analises.FINAL, 1.7)["z_corrigida"] is None
 
 

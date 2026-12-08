@@ -26,6 +26,13 @@ data/base/
 # Armazém temporal da v2 (Parquet montado dos brutos; reproduzível por script)
 data/armazem/
 # Fase 0 dos EUA: dados baixados fora do Git, com o manifesto de SHA-256 versionado (data/eua_manifesto.csv)
-data/eua/
+data/eua/*
+# Confirmação dos EUA: o submissions.zip de cada análise fora do Git (manifesto data/confirmacao_eua_manifesto.csv);
+# só a série DFF de cada análise é versionada, como a do estudo (decisão de 08/12/2026; tests/test_confirmacao_eua_baixar.py)
+!data/eua/confirmacao/
+data/eua/confirmacao/*
+!data/eua/confirmacao/*/
+data/eua/confirmacao/*/*
+!data/eua/confirmacao/*/dff.csv
 # Laboratório dos EUA: clone do repositório privado, só neste ambiente (nunca no CI); nada dele vai para o Git
 data/privado/

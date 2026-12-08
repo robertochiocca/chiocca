@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import re
 from functools import cache
 from pathlib import Path
@@ -13,7 +14,7 @@ from typing import Any
 
 import pytest
 
-from chiocca.confirmacao_eua import analises, calculo, decisao, relatorio
+from chiocca.confirmacao_eua import analises, calculo, decisao, relatorio, reserva
 from tests.test_confirmacao_eua_calculo import FINAL, INTER, POUCAS, _no_intervalo, _tabela
 
 PLAN = 700
@@ -249,3 +250,45 @@ def test_gera_as_duas_linguas_juntas(tmp_path: Path) -> None:
         relatorio.gera(tmp_path / "r.json", {"pt": tmp_path / "so.md"})
     assert "leitura anual (descrição)" in destinos["pt"].read_text(encoding="utf-8")
     assert "annual reading (description)" in destinos["en"].read_text(encoding="utf-8")
+
+
+def test_secundaria_com_p_ausente_relatada_como_nao_calculada() -> None:
+    """Decisão de Roberto de 08/12/2026: com um p ausente, a outra a 0,025 (Bonferroni) e a ausente "não calculada"."""
+    r = _r("final")
+    r["decisao"]["secundarias"] = decisao.secundarias(math.nan, 3.0)
+    docs = _docs(r)
+    assert "C1 com p = — (não calculada); R2a com p = 0,0013 (rejeita)" in docs["pt"]
+    assert "uma não calculada, a outra a 0,025 (Bonferroni para a família de 2)" in docs["pt"]
+    assert "C1 with p = — (not calculated); R2a with p = 0.0013 (rejects)" in docs["en"]
+    assert "one not calculated, the other at 0.025 (Bonferroni for the family of 2)" in docs["en"]
+    assert _numeros(docs["pt"], "pt") == _numeros(docs["en"], "en")
+    assert "Holm a 5%" not in docs["pt"].split("## A pergunta principal")[0]
+
+
+def test_caminhos_da_secao_6_e_nada_antes_do_congelamento(tmp_path: Path) -> None:
+    """Decisão de 08/12/2026: relatórios e JSON em docs/confirmacao-eua/ (PT) e docs/en/us-confirmation/ (EN); desvios
+    em docs/confirmacao-eua/desvios.json, criado vazio no congelamento; nenhum desses arquivos antes do congelamento, e
+    o ensaio nunca escreve neles."""
+    raiz = Path(__file__).resolve().parents[1]
+    assert relatorio.PASTAS == {"pt": raiz / "docs/confirmacao-eua", "en": raiz / "docs/en/us-confirmation"}
+    assert relatorio.DESVIOS == raiz / "docs/confirmacao-eua/desvios.json"
+    c = relatorio.caminhos(analises.ANALISES["intermediaria"])
+    assert c == {"json": raiz / "docs/confirmacao-eua/intermediaria.json",
+                 "pt": raiz / "docs/confirmacao-eua/intermediaria.md",
+                 "en": raiz / "docs/en/us-confirmation/intermediaria.md"}  # fmt: skip
+    assert not any(p.exists() for p in relatorio.PASTAS.values()) and not reserva.REGISTRO.exists()
+    r = _r("final") | {"ensaio": False}  # como se fosse a final de verdade
+    (tmp_path / "r.json").write_text(json.dumps(r), encoding="utf-8")
+    sem = tmp_path / "sem.json"  # nem registro nem carimbo
+    destinos = {k: v for k, v in c.items() if k in relatorio.LINGUAS}
+    with pytest.raises(SystemExit, match="antes do congelamento"):
+        relatorio.gera(tmp_path / "r.json", destinos, registro=sem)
+    sem.write_text("{}", encoding="utf-8")  # registro sem o carimbo também recusa
+    with pytest.raises(SystemExit, match="antes do congelamento"):
+        relatorio.gera(tmp_path / "r.json", destinos, registro=sem)
+    sem.with_name("sem.json.ots").write_bytes(b"carimbo")
+    relatorio.confere_destinos(destinos.values(), ensaio=False, registro=sem)  # depois do congelamento, pode
+    with pytest.raises(SystemExit, match="o ensaio não escreve"):
+        relatorio.confere_destinos(destinos.values(), ensaio=True, registro=sem)
+    relatorio.confere_destinos([tmp_path / "x.md", raiz / "docs/confirmacao-eua-ensaio.md"], ensaio=True)  # fora
+    assert not any(p.exists() for p in relatorio.PASTAS.values())

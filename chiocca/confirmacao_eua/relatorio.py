@@ -9,13 +9,19 @@ línguas. Só agregados: nenhuma lista nem ordem de companhias por alerta. Alert
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from chiocca.confirmacao_eua import analises
+from chiocca.base import RAIZ
+from chiocca.confirmacao_eua import analises, reserva
 
 LINGUAS = ("pt", "en")
+# Seção 6 do rascunho (decisão de 08/12/2026): os relatórios e os JSON de cada análise em docs/confirmacao-eua/ (PT, e
+# os JSON) e docs/en/us-confirmation/ (EN); o registro de desvios em docs/confirmacao-eua/desvios.json, criado vazio no
+# congelamento. Nenhum desses arquivos é criado antes do congelamento, e o ensaio nunca escreve neles.
+PASTAS = {"pt": RAIZ / "docs" / "confirmacao-eua", "en": RAIZ / "docs" / "en" / "us-confirmation"}
+DESVIOS = PASTAS["pt"] / "desvios.json"
 MENOS_DE_5 = "menos de 5"
 EXCLUSOES = ("fora_sem_versao_publica", "fora_financeira", "fora_spac", "fora_sem_receita")
 LIMITACOES = (
@@ -67,10 +73,14 @@ T: dict[str, dict[str, str]] = {
         "rejeita": "rejeita a hipótese nula (DR ≤ 0)",
         "nao_rejeita": "não rejeita a hipótese nula",
         "so_descreve": "só descrição, sem teste",
-        "holm": "- **Secundárias, Holm a 5%:** C1 com p = {p1} ({r1}); R2a com p = {p2} ({r2}).",
+        "holm": "- **Secundárias, {regra}:** C1 com p = {p1} ({r1}); R2a com p = {p2} ({r2}).",
+        "regra_holm": "Holm a 5%",
+        "regra_bonferroni": "uma não calculada, a outra a 0,025 (Bonferroni para a família de 2)",
+        "regra_nenhuma": "nenhuma calculada",
         "rej": "rejeita",
         "nao_rej": "não rejeita",
         "sem_teste": "sem teste",
+        "nao_calculada": "não calculada",
         "quedas_resumo": (
             "- **Cobertura das contas do mapa abaixo de metade da média de 2020 a 2024 (limite declarado, nenhuma tag "
             "trocada):** {lista}."
@@ -118,7 +128,7 @@ T: dict[str, dict[str, str]] = {
         "coeficiente": "Coeficiente do percentil da C1",
         "erro_c1": "Erro pela linearização, agrupado por companhia",
         "p": "p unilateral",
-        "decisao_holm": "Holm a 5%",
+        "decisao_holm": "Decisão na família",
         "r2a_com_valor": "Empresa-anos com o R2a",
         "nao_financeiras": "Não financeiras",
         "passivo_pela_alternativa": "Passivo pela alternativa (EUA-06e)",
@@ -177,10 +187,14 @@ T: dict[str, dict[str, str]] = {
         "rejeita": "rejects the null hypothesis (DR ≤ 0)",
         "nao_rejeita": "does not reject the null hypothesis",
         "so_descreve": "description only, no test",
-        "holm": "- **Secondary questions, Holm at 5%:** C1 with p = {p1} ({r1}); R2a with p = {p2} ({r2}).",
+        "holm": "- **Secondary questions, {regra}:** C1 with p = {p1} ({r1}); R2a with p = {p2} ({r2}).",
+        "regra_holm": "Holm at 5%",
+        "regra_bonferroni": "one not calculated, the other at 0.025 (Bonferroni for the family of 2)",
+        "regra_nenhuma": "none calculated",
         "rej": "rejects",
         "nao_rej": "does not reject",
         "sem_teste": "no test",
+        "nao_calculada": "not calculated",
         "quedas_resumo": (
             "- **Coverage of map accounts below half of the 2020 to 2024 mean (declared limit, no tag replaced):** "
             "{lista}."
@@ -228,7 +242,7 @@ T: dict[str, dict[str, str]] = {
         "coeficiente": "Coefficient of the C1 percentile",
         "erro_c1": "Linearization error, clustered by company",
         "p": "One-sided p",
-        "decisao_holm": "Holm at 5%",
+        "decisao_holm": "Decision in the family",
         "r2a_com_valor": "Company-years with R2a",
         "nao_financeiras": "Non-financial",
         "passivo_pela_alternativa": "Liabilities by the alternative (EUA-06e)",
@@ -309,9 +323,16 @@ def _resultado(rejeita: bool | None, lang: str) -> str:
     return t["so_descreve"] if rejeita is None else t["rejeita"] if rejeita else t["nao_rejeita"]
 
 
-def _curto(rejeita: bool | None, lang: str) -> str:
+def _curto(rejeita: bool | None, lang: str, calculada: bool = True) -> str:
     t = T[lang]
+    if not calculada:
+        return t["nao_calculada"]
     return t["sem_teste"] if rejeita is None else t["rej"] if rejeita else t["nao_rej"]
+
+
+def _secundaria(s: Mapping[str, Any], lang: str) -> str:
+    """A decisão de uma secundária; a de p ausente é relatada como não calculada (decisão de Roberto de 08/12/2026)."""
+    return _curto(s["rejeita"], lang, s.get("calculada", True))
 
 
 def _medidas(m: Mapping[str, Any], lang: str) -> list[list[str]]:
@@ -398,12 +419,16 @@ def _resumo(r: Mapping[str, Any], lang: str) -> list[str]:
         )
     if dec and r["papel"] == analises.FINAL:
         s = dec["secundarias"]
+        regra = {"holm": "regra_holm", "bonferroni": "regra_bonferroni"}.get(
+            s["C1"].get("regra", "holm"), "regra_nenhuma"
+        )
         out.append(
             t["holm"].format(
+                regra=t[regra],
                 p1=numero(s["C1"]["p"], 4, lang),
-                r1=_curto(s["C1"]["rejeita"], lang),
+                r1=_secundaria(s["C1"], lang),
                 p2=numero(s["R2a"]["p"], 4, lang),
-                r2=_curto(s["R2a"]["rejeita"], lang),
+                r2=_secundaria(s["R2a"], lang),
             )
         )
     quedas = r["cobertura"].get("abaixo_de_metade")
@@ -421,12 +446,12 @@ def _secundarias(r: Mapping[str, Any], lang: str) -> list[str]:
         [t["erro_c1"], numero(c1["erro"], 4, lang)],
         [t["z"], numero(c1["z"], 3, lang)],
         [t["p"], numero(s["C1"]["p"], 4, lang)],
-        [t["decisao_holm"], _curto(s["C1"]["rejeita"], lang)],
+        [t["decisao_holm"], _secundaria(s["C1"], lang)],
     ]
     linhas_r2a = _medidas(sec["R2a"], lang) + [
         [t["r2a_com_valor"], contagem(sec["r2a_com_valor"], lang)],
         [t["p"], numero(s["R2a"]["p"], 4, lang)],
-        [t["decisao_holm"], _curto(s["R2a"]["rejeita"], lang)],
+        [t["decisao_holm"], _secundaria(s["R2a"], lang)],
     ]
     cab = [t["medida"], t["valor"]]
     out = ["", t["secundarias"], "", t["c1"], ""] + _tabela(cab, linhas_c1)
@@ -519,11 +544,36 @@ def documento(r: Mapping[str, Any], lang: str, desvios: Sequence[Mapping[str, An
     return "\n".join(out) + "\n"
 
 
-def gera(resultado: Path, destinos: Mapping[str, Path], desvios: Path | None = None) -> None:
+def caminhos(a: analises.Analise) -> dict[str, Path]:
+    """Onde ficam o JSON e os relatórios de uma análise de verdade (seção 6 do rascunho)."""
+    return {
+        "json": PASTAS["pt"] / f"{a.nome}.json",
+        "pt": PASTAS["pt"] / f"{a.nome}.md",
+        "en": PASTAS["en"] / f"{a.nome}.md",
+    }
+
+
+def confere_destinos(destinos: Iterable[Path], ensaio: bool, registro: Path = reserva.REGISTRO) -> None:
+    """Nada é escrito nas pastas da confirmação antes do congelamento (o registro com o carimbo), e o ensaio, que não é
+    resultado, nunca escreve nelas (as saídas dele ficam fora, rotuladas "ensaio do código, não é resultado")."""
+    pastas = [p.resolve() for p in PASTAS.values()]
+    dentro = [d for d in destinos if any(Path(d).resolve().is_relative_to(p) for p in pastas)]
+    if not dentro:
+        return
+    if ensaio:
+        raise SystemExit(f"confirmação: o ensaio não escreve nas pastas da confirmação: {dentro[0]}")
+    if not (registro.exists() and registro.with_name(registro.name + ".ots").exists()):
+        raise SystemExit(f"confirmação: nada é escrito nas pastas da confirmação antes do congelamento: {dentro[0]}")
+
+
+def gera(
+    resultado: Path, destinos: Mapping[str, Path], desvios: Path | None = None, registro: Path = reserva.REGISTRO
+) -> None:
     """Os relatórios de uma análise, do JSON dela (e do registro de desvios, se houver), nas duas línguas juntas."""
     if set(destinos) != set(LINGUAS):
         raise ValueError("o relatório sai nas duas línguas, PT e EN, juntas")
     r = json.loads(resultado.read_text(encoding="utf-8"))
+    confere_destinos(destinos.values(), bool(r["ensaio"]), registro)
     lista = json.loads(desvios.read_text(encoding="utf-8")) if desvios else []
     for lang, destino in destinos.items():
         destino.parent.mkdir(parents=True, exist_ok=True)

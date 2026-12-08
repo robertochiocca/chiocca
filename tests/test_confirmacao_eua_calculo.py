@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from datetime import date, timedelta
 from typing import Any
 
@@ -342,6 +343,8 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     )
     assert r3["guardado_antes_do_desfecho"]["c2"] is None and r3["decisao"]["principal"]["rejeita"] is None
     assert r3["decisao"]["secundarias"] == r2["decisao"]["secundarias"]  # as secundárias são testadas do mesmo jeito
+    for r in (r1, r2, r3):  # o v2 e a regra boba ficam fora de todas as saídas, também como descrição
+        assert not re.search(r"\bv2\b|_v2\b|boba", json.dumps(r)), r["analise"]
 
 
 def test_leitura_anual_so_descreve() -> None:
@@ -410,6 +413,7 @@ def test_calcula_guarda_a_data_real_do_calculo(monkeypatch: pytest.MonkeyPatch, 
 
     ea = Ea()
     ea.detalhe = detalhe  # type: ignore[attr-defined]
+    monkeypatch.setattr(reserva, "confere_trimestres_do_estudo", lambda *_: 68)  # a trava tem teste próprio
     monkeypatch.setattr(reserva, "le_fsds", lambda *_: "e")
     monkeypatch.setattr(estudo, "empresa_anos", lambda e, taxa: ea)
     monkeypatch.setattr(estudo, "motores", lambda x: (s, None))

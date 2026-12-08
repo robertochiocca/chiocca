@@ -5,6 +5,7 @@ estudo registrado é tocado."""
 from __future__ import annotations
 
 import json
+import subprocess
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Any
 
 import pytest
 
+from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises as an
 from chiocca.confirmacao_eua import baixar, calculo, reserva
 from chiocca.eua import fsds, itens, sec, taxa
@@ -260,8 +262,17 @@ def test_shas_dos_trimestres_pelos_dois_manifestos(tmp_path: Path) -> None:
         reserva.shas_dos_trimestres(a, estudo_m, conf_m)
 
 
-def test_calcula_de_verdade_confere_os_downloads_depois_da_reserva(tmp_path: Path) -> None:
+def test_calcula_de_verdade_confere_os_downloads_depois_da_reserva(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     amb = Ambiente(tmp_path)
+    travas: list[Path] = []  # a trava dos 68 trimestres tem teste próprio; aqui só se confere que vem antes
+
+    def trava(pasta: Path, manifesto: Path) -> int:
+        travas.append(pasta)
+        return 68
+
+    monkeypatch.setattr(reserva, "confere_trimestres_do_estudo", trava)
     a, hoje = an.ANALISES["leitura_2025"], date(2027, 5, 3)
     d = baixar.destinos(a, amb.fsds)
     opcoes: dict[str, Any] = {"pasta": amb.fsds, "manifesto": tmp_path / "estudo.csv", "registro": amb.registro,
@@ -270,5 +281,69 @@ def test_calcula_de_verdade_confere_os_downloads_depois_da_reserva(tmp_path: Pat
         calculo.calcula(a, hoje, itens.ARQUIVO, taxa.ARQUIVO, **opcoes)  # os arquivos do estudo registrado, nunca
     with pytest.raises(SystemExit, match="ainda não foi baixado"):
         calculo.calcula(a, hoje, d.submissions, d.dff, **opcoes)
-    with pytest.raises(SystemExit, match="registrados e carimbados"):  # a reserva vem antes de tudo
+    assert travas == [amb.fsds, amb.fsds]
+    with pytest.raises(SystemExit, match="registrados e carimbados"):  # a reserva vem antes de tudo, até da trava
         calculo.calcula(a, hoje, d.submissions, d.dff, **(opcoes | {"registro": tmp_path / "outro.json"}))
+    assert len(travas) == 2
+
+
+def test_trava_dos_68_trimestres_do_estudo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Decisão de 08/12/2026: antes de cada análise, o SHA-256 de cada um dos 68 trimestres até 2025q4 é conferido
+    contra o manifesto do estudo; se algum faltar ou não bater, o cálculo para (e vai para os desvios)."""
+    assert len(fsds.TRIMESTRES) == 68 and fsds.TRIMESTRES[0] == "2009q1" and fsds.TRIMESTRES[-1] == "2025q4"
+    pasta = tmp_path / "eua" / "fsds"
+    pasta.mkdir(parents=True)
+    linhas = []
+    for t in fsds.TRIMESTRES:
+        (pasta / f"{t}.zip").write_bytes(t.encode())
+        linhas.append({"arquivo": f"fsds/{t}.zip", "url": fsds.URL.format(t=t), "bytes": 6,
+                       "sha256": _sha(pasta / f"{t}.zip"), "baixado_em_utc": "2026-11-24T00:00:00Z"})  # fmt: skip
+    manifesto = tmp_path / "estudo.csv"
+    sec.grava_manifesto(linhas, manifesto)
+    assert reserva.confere_trimestres_do_estudo(pasta, manifesto) == 68
+    (pasta / "2013q2.zip").write_bytes(b"outro")  # um arquivo trocado
+    with pytest.raises(SystemExit, match="1 dos 68 trimestres até 2025q4 não batem .*2013q2.*desvios"):
+        reserva.confere_trimestres_do_estudo(pasta, manifesto)
+    (pasta / "2013q2.zip").write_bytes(b"2013q2")
+    (pasta / "2025q4.zip").unlink()  # um arquivo que falta
+    with pytest.raises(SystemExit, match="2025q4"):
+        reserva.confere_trimestres_do_estudo(pasta, manifesto)
+    (pasta / "2025q4.zip").write_bytes(b"2025q4")
+    sec.grava_manifesto([x for x in linhas if x["arquivo"] != "fsds/2009q1.zip"], tmp_path / "curto.csv")
+    with pytest.raises(SystemExit, match="2009q1"):  # fora do manifesto
+        reserva.confere_trimestres_do_estudo(pasta, tmp_path / "curto.csv")
+    with pytest.raises(SystemExit, match="68 dos 68"):  # sem manifesto
+        reserva.confere_trimestres_do_estudo(pasta, tmp_path / "nenhum.csv")
+    # e o cálculo de qualquer análise, o ensaio inclusive, para na trava, antes de ler qualquer trimestre
+    monkeypatch.setattr(reserva, "le_fsds", lambda *_: pytest.fail("leu os trimestres antes da trava"))
+    (pasta / "2013q2.zip").write_bytes(b"outro")
+    with pytest.raises(SystemExit, match="não batem"):
+        calculo.calcula(an.ENSAIO["ensaio_final"], date(2026, 12, 8), tmp_path / "s.zip", tmp_path / "d.csv",
+                        pasta=pasta, manifesto=manifesto)  # fmt: skip
+
+
+def test_so_a_dff_de_cada_analise_entra_no_git(tmp_path: Path) -> None:
+    """Decisão de 08/12/2026: a DFF de cada análise é versionada, como a do estudo (data/eua/confirmacao/<análise>/
+    dff.csv), com o manifesto; o resto de data/eua/ (os trimestres, o submissions.zip de cada análise) fica fora do Git.
+    Conferido com o .gitignore do repositório num repositório temporário (no clone, data/eua/ pode ser um link)."""
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".gitignore").write_bytes((RAIZ / ".gitignore").read_bytes())
+    fora = [
+        "data/eua/fsds/2026q1.zip",
+        "data/eua/edgar/submissions.zip",
+        "data/eua/confirmacao/final/submissions.zip",
+        "data/eua/confirmacao/leitura_2025/outro.csv",
+        "data/eua/confirmacao/solto.csv",
+        "data/eua/taxa.csv",
+    ]
+    dentro = ["data/eua/confirmacao/leitura_2025/dff.csv", "data/eua/confirmacao/final/dff.csv",
+              "data/confirmacao_eua_manifesto.csv", "data/eua_manifesto.csv", "data/eua_dff.csv"]  # fmt: skip
+    for nome in fora + dentro:
+        (tmp_path / nome).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / nome).write_text("x", encoding="utf-8")
+    r = subprocess.run(["git", "-C", str(tmp_path), "status", "--porcelain", "--untracked-files=all"],
+                       capture_output=True, text=True, check=True)  # fmt: skip
+    vistos = {linha[3:] for linha in r.stdout.splitlines()}
+    assert vistos == set(dentro) | {".gitignore"}
+    for a in an.ANALISES.values():
+        assert baixar.destinos(a).dff.relative_to(RAIZ).as_posix() == f"data/eua/confirmacao/{a.nome}/dff.csv"

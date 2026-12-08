@@ -433,10 +433,12 @@ def calcula(
     """Uma análise lida pela reserva: os trimestres dela (`reserva.le_fsds`), as empresa-anos e os motores pelas
     funções congeladas (com a série DFF `taxa`) e `analisa`, que só chama a leitura dos 8-K, das últimas entregas e
     das tags das descrições depois de guardar a fração e a fronteira. A reserva recusa antes de abrir qualquer
-    arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo. Numa análise
+    arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo. Depois, em toda
+    análise, o SHA-256 dos 68 trimestres até 2025q4 é conferido contra o manifesto do estudo. Numa análise
     de verdade, depois da reserva, o `submissions.zip` e a DFF têm de ser os baixados hoje para ela, os trimestres novos
     têm de estar no manifesto da confirmação, e a conferência de formato tem de passar (`baixar.confere_do_dia`)."""
     reserva.autoriza(a, hoje, registro)
+    reserva.confere_trimestres_do_estudo(pasta, manifesto)  # a trava dos 68 trimestres, em toda análise
     if not a.ensaio:
         baixar.confere_do_dia(a, hoje, submissions, taxa, confirmacao, pasta)
     e = reserva.le_fsds(a, hoje, pasta, manifesto, registro, confirmacao)

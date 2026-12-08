@@ -1,7 +1,8 @@
 """Os downloads datados da confirmação dos EUA (rascunho do pré-registro, seção 9.2, item 4; seções 5 e 8): no dia do
 cálculo de uma análise, os trimestres dos Financial Statement Data Sets depois de 2025q4 que ela lê e ainda não foram
 baixados, o `submissions.zip` novo e a série DFF até o fim do último exercício, cada um com o SHA-256 no manifesto da
-confirmação (`reserva.MANIFESTO_DA_CONFIRMACAO`, versionado; os arquivos ficam fora do Git).
+confirmação (`reserva.MANIFESTO_DA_CONFIRMACAO`, versionado). Os trimestres e o `submissions.zip` ficam fora do Git;
+a DFF de cada análise é versionada, como a do estudo (decisão de 08/12/2026; ver o `.gitignore`).
 
 Recusa antes de qualquer pedido: no ensaio, que só usa os arquivos já baixados; antes do registro com o carimbo; e
 antes da data do cálculo da tabela (`reserva.autoriza`). Nada sobrescreve os arquivos do estudo registrado: os 68

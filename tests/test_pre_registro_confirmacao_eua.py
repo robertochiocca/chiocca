@@ -170,3 +170,56 @@ def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() ->
         assert ("nenhuma é teste, e nenhuma muda as perguntas" in secao) or (
             "none is a test, and none changes the questions" in secao
         )
+
+
+def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> None:
+    """Resposta de Roberto de 08/12/2026 (madrugada): Holm com um p ausente (seção 1.2), as interpretações aceitas, cada
+    uma no seu lugar, as duas regras dos downloads e a trava dos 68 trimestres (seção 2) e os caminhos (seção 6), com
+    os números e os caminhos tirados do código da confirmação."""
+    from statistics import NormalDist
+
+    from chiocca.confirmacao_eua import analises, decisao, relatorio, reserva
+    from chiocca.eua import fsds, sec
+
+    def rel(p: Path) -> str:
+        return p.relative_to(RAIZ).as_posix()
+
+    assert len(fsds.TRIMESTRES) == 68 and decisao.BONFERRONI == decisao.ALFA / 2
+    frases = {
+        "pt": {"0. ": [f'"{relatorio.MENOS_DE_5}"', "numerador fique abaixo de 5 fica ausente"],
+               "1.2": ["(Bonferroni para a família de 2)", "relatada como não calculada"],
+               "1.3": ["DR ± 1,96 × o erro do bootstrap por companhia que refaz os decis", "ausência dos dois"],
+               "2. ": ["68 trimestres até 2025q4", "o cálculo para, e isso vai para os desvios", "baixado em outro dia",
+                       "data/eua/confirmacao/<análise>/dff.csv", "só as datas de entrega deles"],
+               "5. ": ["sem abrir o conteúdo", "Um trimestre ainda não publicado", "e 1 na final"],
+               "6. ": ["criado vazio no congelamento", "Nenhum desses arquivos é criado antes do congelamento"]},
+        "en": {"0. ": ['"fewer than 5"', "numerator is below 5 is left out"],
+               "1.2": ["(Bonferroni for the family of 2)", "reported as not calculated"],
+               "1.3": ["RD ± 1.96 × the error of the bootstrap by company that recomputes the deciles",
+                       "both are absent"],
+               "2. ": ["68 quarters up to 2025q4", "the calculation stops, and this goes into the deviations",
+                       "downloaded on another day", "data/eua/confirmacao/<analysis>/dff.csv",
+                       "only their filing dates"],
+               "5. ": ["without opening the content", "A quarter not yet published", "and 1 at the final"],
+               "6. ": ["created empty at the freeze", "None of these files is created before the freeze"]},
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secoes = {
+            "0. ": _secao(texto, "## 0. "),
+            "1.2": texto[texto.index("### 1.2 ") : texto.index("### 1.3 ")],
+            "1.3": texto[texto.index("### 1.3 ") : texto.index("## 2. ")],
+            "2. ": _secao(texto, "## 2. "),
+            "3. ": _secao(texto, "## 3. "),
+            "5. ": _secao(texto, "## 5. "),
+            "6. ": _secao(texto, "## 6. "),
+        }
+        for chave, lista in frases[lingua].items():
+            for frase in lista:
+                assert frase in secoes[chave], (lingua, chave, frase)
+        assert _num(decisao.BONFERRONI, 3, lingua) in secoes["1.2"]
+        assert _num(decisao.BORDA, 2, lingua) in secoes["3. "]
+        assert _num(NormalDist().inv_cdf(1 - decisao.ALFA), 5, lingua) in secoes["3. "]  # Φ⁻¹(0,95), sem arredondar
+        assert _num(decisao.fracao_esperada(analises.INTERMEDIARIA), 3, lingua) in secoes["5. "]
+        assert rel(reserva.MANIFESTO_DA_CONFIRMACAO) in secoes["2. "] and rel(sec.MANIFESTO) in secoes["2. "]
+        for p in (*relatorio.PASTAS.values(), relatorio.DESVIOS):
+            assert rel(p) in secoes["6. "], (lingua, p)

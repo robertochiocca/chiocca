@@ -115,6 +115,24 @@ def shas_dos_trimestres(
     return {t: linhas[f"fsds/{t}.zip"] for t in a.trimestres}
 
 
+def confere_trimestres_do_estudo(pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO) -> int:
+    """A trava antes de cada análise (decisão de 08/12/2026; rascunho, seção 2): o SHA-256 de cada um dos 68
+    trimestres até 2025q4 é conferido contra o manifesto do estudo registrado, leia a análise esse trimestre ou não.
+    Se algum faltar ou não bater, o cálculo para, e isso vai para os desvios (seção 6). Devolve quantos conferiu."""
+    linhas = {x["arquivo"]: x["sha256"] for x in sec.le_manifesto(manifesto)} if manifesto.exists() else {}
+    ruins = []
+    for t in fsds.TRIMESTRES:
+        caminho, esperado = pasta / f"{t}.zip", linhas.get(f"fsds/{t}.zip")
+        if esperado is None or not caminho.exists() or sec.sha256(caminho) != esperado:
+            ruins.append(t)
+    if ruins:
+        raise SystemExit(
+            f"confirmação: {len(ruins)} dos {len(fsds.TRIMESTRES)} trimestres até {ULTIMO_TRIMESTRE_LIDO} não batem"
+            f" com o SHA-256 do manifesto do estudo ({', '.join(ruins[:5])}); o cálculo para e isso vai para os desvios"
+        )
+    return len(fsds.TRIMESTRES)
+
+
 def le_fsds(
     a: Analise,
     hoje: date,

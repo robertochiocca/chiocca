@@ -24,6 +24,7 @@ ALFA = 0.05
 TIPO = "obrien_fleming"
 # Os desvios de z sem efeito do PODER-CALIBRACAO-v1.json (1,0784 e 1,0615), arredondados a duas casas; só na principal.
 ESCALA = {analises.INTERMEDIARIA: 1.08, analises.FINAL: 1.06}
+BONFERRONI = ALFA / 2  # com um dos dois p das secundárias ausente, a outra é testada a 0,025 (decisão de 08/12)
 BORDA = 0.95  # t1 a partir daqui: a intermediária só descreve, e a final usa a fronteira de 1,645 (decisão de 08/12)
 RESULTADO = RAIZ / "docs" / "eua_resultado.json"
 SEQUENCIAL = RAIZ / "docs" / "laboratorio" / "resultados" / "PODER-SEQUENCIAL-v1.json"
@@ -139,14 +140,26 @@ def decide_principal(z: float, papel: str, fronteira: float, testa: bool = True)
 
 def secundarias(z_c1: float, z_r2a: float) -> dict[str, dict[str, Any]]:
     """A família {C1, R2a}, só na final, sem fator de escala: p = 1 − Φ(z) de cada uma e Holm a 5% (o menor p rejeita
-    se for no máximo 0,025; só então o outro, se for no máximo 0,05); com algum p ausente, nenhuma rejeita. Os ausentes
-    vão para o JSON como None."""
+    se for no máximo 0,025; só então o outro, se for no máximo 0,05). Se um dos dois p estiver ausente (decisão de
+    Roberto de 08/12/2026), a outra é testada a 0,025 (Bonferroni para a família de 2), e a ausente é relatada como não
+    calculada (`calculada` falso, `rejeita` None); sem nenhum dos dois, nenhuma é testada. Os ausentes vão para o JSON
+    como None, e `regra` diz qual correção valeu."""
     p = [p_unilateral(z_c1), p_unilateral(z_r2a)]
-    rejeita = poder_r2a.holm(p, ALFA)
+    ok = [math.isfinite(x) for x in p]
+    rejeita: list[bool | None]
+    if all(ok):
+        regra: str | None = "holm"
+        rejeita = list(poder_r2a.holm(p, ALFA))
+    elif any(ok):
+        regra = "bonferroni"
+        rejeita = [x <= BONFERRONI if calculada else None for x, calculada in zip(p, ok)]
+    else:
+        regra = None
+        rejeita = [None, None]
     nomes = ("C1", "R2a")
     return {
-        nome: {"z": _finito(z), "p": _finito(pv), "rejeita": r}
-        for nome, z, pv, r in zip(nomes, (z_c1, z_r2a), p, rejeita)
+        nome: {"z": _finito(z), "p": _finito(pv), "calculada": c, "regra": regra, "rejeita": r}
+        for nome, z, pv, c, r in zip(nomes, (z_c1, z_r2a), p, ok, rejeita)
     }
 
 
