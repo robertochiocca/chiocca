@@ -114,6 +114,11 @@ def test_os_numeros_saem_do_json() -> None:
             for ano, v in r["limitacoes"].items():
                 linha = f"| {ano} | " + " | ".join(relatorio.contagem(v[c], lang) for c in relatorio.LIMITACOES) + " |"
                 assert linha in doc
+            jk = r["descricoes"]["jackknife_por_exercicio"]  # o jackknife por exercício, só descrição
+            assert len(jk) == len(r["exercicios"]) and relatorio.T[lang]["jackknife"] in doc
+            for tirado, dr in jk.items():
+                assert f"| {tirado.removeprefix('sem_')} | {relatorio.pontos(dr, lang)} |" in doc
+    assert relatorio.T["pt"]["jackknife"] not in relatorio.documento(_r("leitura"), "pt")
     r = _r("final")
     s = r["decisao"]["secundarias"]
     for lang, doc in _docs(r).items():

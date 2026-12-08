@@ -90,6 +90,13 @@ T: dict[str, dict[str, str]] = {
         "c1": "### C1: a C1 supera a alavancagem",
         "r2a": "### R2a: o alerta do R2a dentro dos decis de alavancagem",
         "descricoes": "## As descrições (sem teste)",
+        "jackknife": "### A DR da principal sem cada exercício (jackknife por exercício)",
+        "jackknife_nota": (
+            "A DR dentro dos decis de alavancagem refeita tirando um exercício de cada vez, para mostrar se um único "
+            "exercício carrega o resultado. Só descrição: não decide nada e não muda as fronteiras."
+        ),
+        "tirado": "Exercício tirado",
+        "dr_decis": "DR dentro dos decis",
         "variante_d": "### A variante (d) do M-score dentro dos decis de alavancagem",
         "z2": "### O alerta do v1 dentro dos decis do Z''",
         "sem_entrega": "### Empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte",
@@ -205,6 +212,13 @@ T: dict[str, dict[str, str]] = {
         "c1": "### C1: C1 beyond leverage",
         "r2a": "### R2a: the R2a alert within leverage deciles",
         "descricoes": "## The descriptions (no test)",
+        "jackknife": "### The main RD without each fiscal year (jackknife by fiscal year)",
+        "jackknife_nota": (
+            "The RD within leverage deciles recomputed leaving out one fiscal year at a time, to show whether a single "
+            "fiscal year carries the result. Description only: it decides nothing and does not change the boundaries."
+        ),
+        "tirado": "Fiscal year left out",
+        "dr_decis": "RD within deciles",
         "variante_d": "### The M-score variant (d) within leverage deciles",
         "z2": "### The v1 alert within Z'' deciles",
         "sem_entrega": "### Company-years whose company filed no 10-K, 10-Q or 8-K after the cut-off",
@@ -471,6 +485,9 @@ def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
         return []
     cab = [t["medida"], t["valor"]]
     out = ["", t["descricoes"]]
+    if "jackknife_por_exercicio" in d:
+        linhas = [[k.removeprefix("sem_"), pontos(v, lang)] for k, v in d["jackknife_por_exercicio"].items()]
+        out += ["", t["jackknife"], "", t["jackknife_nota"], ""] + _tabela([t["tirado"], t["dr_decis"]], linhas)
     if "variante_d" in d:
         out += ["", t["variante_d"], ""] + _tabela(cab, _medidas(d["variante_d"], lang))
     if "v1_nos_decis_do_z2" in d:

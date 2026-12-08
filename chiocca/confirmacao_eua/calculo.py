@@ -151,6 +151,23 @@ def dr_nos_decis(
     return out
 
 
+def jackknife_por_exercicio(u: pd.DataFrame, alerta: np.ndarray, valor: str = "alavancagem") -> dict[str, float | None]:
+    """A DR do alerta dentro dos decis de `valor` refeita tirando um exercício de cada vez (seção 1.3; decisão de
+    Roberto de 08/12/2026), pela mesma função da principal (`us_exp_005.dr_nos_decis`): a chave diz o exercício tirado
+    ("sem_2025"). Os decis são os de cada exercício (`us_exp_005.decis`), que não mudam quando outro exercício sai. Só
+    descrição, para mostrar se um único exercício carrega o resultado: não decide nada e não muda as fronteiras."""
+    y = u.positiva.to_numpy(bool)
+    x = np.asarray(alerta, dtype=bool)
+    dec = e5.decis(u, valor)
+    ex = u.exercicio.astype(int).to_numpy()
+    out: dict[str, float | None] = {}
+    for a in sorted(set(ex.tolist())):
+        fica = ex != a
+        f, _ = e5.dr_nos_decis(dec[fica], x[fica], y[fica])
+        out[f"sem_{a}"] = _f(f(np.arange(int(fica.sum()))))
+    return out
+
+
 def valores_r2a(u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]]) -> np.ndarray:
     """O R2a de cada empresa-ano (`us_exp_006_v2.r2a`) com as contas do mapa congelado em t e t−1 que o estudo já
     devolve (`EmpresaAnos.detalhe`); sem valor, nan."""
@@ -410,6 +427,8 @@ def analisa(
         if not parou and out["decisao"]["principal"]["fronteira"] != guardada["c2"]:
             raise SystemExit("confirmação: a fronteira da final difere da guardada antes do desfecho")
     descricoes: dict[str, Any] = {}
+    if a.papel != analises.DESCRICAO:
+        descricoes["jackknife_por_exercicio"] = jackknife_por_exercicio(u, alertas["v1"])
     if valores_extra is not None:
         z2 = valores_z2(u, detalhe, valores_extra[2])
         descricoes["v1_nos_decis_do_z2"] = dr_nos_decis(u.assign(z2=z2), {"v1": alertas["v1"]}, "z2", 0)["v1"]

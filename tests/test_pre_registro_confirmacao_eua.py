@@ -318,3 +318,23 @@ def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
             for frase in lista:
                 assert frase in secoes[onde], (lingua, onde, frase)
         assert "pela reserva do laboratório, que recusa" not in texto and "through the lab reserve, which" not in texto
+
+
+def test_jackknife_por_exercicio_nas_descricoes() -> None:
+    """O jackknife por exercício da principal na seção 1.3 (decisão de Roberto de 08/12/2026): 3 valores na
+    intermediária e 5 na final, só descrição, e o nome da função que o calcula, que existe no código."""
+    from chiocca.confirmacao_eua import analises, calculo
+
+    assert callable(calculo.jackknife_por_exercicio)
+    n_inter, n_final = (len(analises.ANALISES[n].exercicios) for n in (analises.INTERMEDIARIA, analises.FINAL))
+    frases = {
+        "pt": [f"na intermediária ({n_inter} valores: sem 2025, sem 2026 e sem 2027) e na final ({n_final} valores)",
+               "`calculo.jackknife_por_exercicio`", "não decide nada e não muda as fronteiras", "explicação (i)"],
+        "en": [f"at the interim ({n_inter} values: without 2025, without 2026 and without 2027) and at the final "
+               f"({n_final} values)", "`calculo.jackknife_por_exercicio`", "decides nothing and does not change the "
+               "boundaries", "explanation (i)"],
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)

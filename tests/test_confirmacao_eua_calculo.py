@@ -322,6 +322,10 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     esperada = decisao.fracao_esperada(analises.INTERMEDIARIA)
     assert r1["fracao"] == {"observadas": obs, "planejadas": plan, "observada": obs / plan, "esperada": esperada}
     assert "secundarias" not in r1
+    u1 = calculo.universo(calculo.com_desfecho(_no_intervalo(s, INTER), INTER, datas)[0], INTER)
+    jk1 = r1["descricoes"]["jackknife_por_exercicio"]  # 3 valores na intermediária, só descrição
+    assert jk1 == calculo.jackknife_por_exercicio(u1, u1.em_alerta.to_numpy(bool))
+    assert list(jk1) == ["sem_2018", "sem_2019", "sem_2020"]
     json.dumps(r1, allow_nan=False)
 
     inter = decisao.Intermediaria.de_json(json.loads(json.dumps(r1["decisao"]["fronteira"])))
@@ -339,6 +343,7 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     )
     assert r2["decisao"] == esperado
     assert r2["fracao"] == {"observadas": len(u), "planejadas": plan, "observada": len(u) / plan, "esperada": 1.0}
+    assert list(r2["descricoes"]["jackknife_por_exercicio"]) == [f"sem_{a}" for a in range(2018, 2023)]  # 5 valores
     json.dumps(r2, allow_nan=False)
 
     r3 = calculo.analisa(
@@ -350,12 +355,35 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
         assert not re.search(r"\bv2\b|_v2\b|boba", json.dumps(r)), r["analise"]
 
 
+def test_jackknife_por_exercicio_a_mao() -> None:
+    """Três exercícios com 20 empresa-anos cada (alavancagem 1 a 20: 2 por decil, uma em alerta e uma fora). Em 2018,
+    toda empresa-ano em alerta é positiva e nenhuma fora; em 2019 e 2020, nenhuma é positiva. Juntando os três, cada
+    decil tem 3 em alerta (1 positiva) e 3 fora (nenhuma): DR = 1/3. Sem 2018, DR = 0; sem 2019 ou sem 2020, cada decil
+    tem 2 em alerta (1 positiva): DR = 1/2."""
+    linhas = []
+    for ano in (2018, 2019, 2020):
+        for i in range(20):
+            alerta = i % 2 == 0
+            linhas.append(_linha(100 * ano + i, ano, alavancagem=float(i + 1), em_alerta=alerta,
+                                 positiva=alerta and ano == 2018))  # fmt: skip
+    u = pd.DataFrame(linhas)
+    x = u.em_alerta.to_numpy(bool)
+    jk = calculo.jackknife_por_exercicio(u, x)
+    assert jk == {"sem_2018": 0.0, "sem_2019": 0.5, "sem_2020": 0.5}
+    assert calculo.dr_nos_decis(u, {"v1": x}, reamostragens=0)["v1"]["dr"] == pytest.approx(1 / 3, abs=1e-15)
+    for ano in (2018, 2019, 2020):  # os decis de cada exercício não mudam quando outro sai
+        fica = u[u.exercicio != ano].reset_index(drop=True)
+        dr = calculo.dr_nos_decis(fica, {"v1": fica.em_alerta.to_numpy(bool)}, reamostragens=0)["v1"]["dr"]
+        assert jk[f"sem_{ano}"] == pytest.approx(dr, abs=1e-15)
+
+
 def test_leitura_anual_so_descreve() -> None:
     a = analises.ENSAIO["ensaio_leitura_2019"]
     s, detalhe, datas = _tabela(range(2019, 2020))
     r = calculo.analisa(a, s, detalhe, lambda: datas, reamostragens=POUCAS)
     assert "decisao" not in r and "secundarias" not in r and r["guardado_antes_do_desfecho"] == {}
     assert "fracao" not in r  # a leitura anual não tem fração de informação
+    assert "jackknife_por_exercicio" not in r["descricoes"]  # com um exercício só, não há o que tirar
     la = r["leitura_anual"]
     assert la["exercicio"] == 2019 and la["v1"]["dr"] == r["principal"]["dr"]
     assert la[estudo.FORA_FINANCEIRA] == la["empresa_anos"] - la["nao_financeiras"]
