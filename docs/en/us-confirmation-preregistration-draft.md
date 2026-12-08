@@ -1,0 +1,162 @@
+# Draft of the US confirmation pre-registration
+
+> **Draft, not registered: nothing here is frozen or stamped.** Proposed by Claude on 2026-12-08, at Roberto's request (2026-12-07), bringing together section 10 of the [US lab](us-lab.md) and Roberto's decisions up to 2026-12-07. The text, the code and the stamp are registered only with Roberto's approval, by 2027-03-31; until then, this file may change. It does not replace or change the [US study pre-registration](us-preregistration.md) (registered on 2026-11-24) or [its registered draft](us-preregistration-draft.md). The numbers quoted come from the lab results (exploratory, not registered) and from the registered US study result, and the test `tests/test_pre_registro_confirmacao_eua.py` checks those that come from versioned files. The US front stays out of the README and the product. An alert, not an accusation: an 8-K with item 4.02 is a statement that published financial statements should no longer be relied on, and no alert by company is published. Portuguese version: [`docs/pre-registro-confirmacao-eua-rascunho.md`](../pre-registro-confirmacao-eua-rascunho.md).
+
+Basis: the [US study](us-preregistration.md) (registration commit `a527b9eca9ab0f087b04f1c97ed737bc63188456`), [its result](us-results.md), sections 4, 6, 8 and 10 of the [US lab](us-lab.md) and the lab results in `docs/laboratorio/resultados/`.
+
+## 0. Label and scope
+
+- **Label: confirmatory, on the reserved data.** Part of these data is already public (the fiscal-year 2025 10-Ks filed so far and the 8-Ks filed after 2026-04-30), but none of it has been read: the lab reserve (section 4 of the lab) blocks reading any 10-K or 10-Q of fiscal year 2025 onward and any 8-K after 2026-04-30; none of them is read before this text and the code are registered and stamped.
+- **Non-financial companies only, aggregates only.** The sample, exclusion, public-version-at-the-cutoff and outcome rules are those of the registered US study (its sections 3 to 5), unchanged, applied to fiscal years 2025 to 2029.
+- **No ranking or list of companies by alert** in any document; no published cell with fewer than 5 companies; no investment advice.
+
+## 1. The questions (a)
+
+### 1.1 The main question (the only one, with no correction for several questions)
+
+**"The frozen v1 alert is linked to restatements within the leverage deciles."**
+
+- **Population:** the non-financial company-years evaluated by v1, with the public version at the cutoff, in the fiscal years of the analysis (section 2).
+- **Alert:** that of the frozen v1 (M-score above −1.78; DPO jump in the top decile of the fiscal year; implied interest rate above the year's average reference rate plus 10 pp; alert when at least one signal fires), by the registered functions, without changing any line (section 4).
+- **Leverage deciles:** leverage is total liabilities over total assets (`estudo.alavancagem`, frozen); the decile (1 to 10) is computed within each fiscal year, by a 10-way `qcut` over the rank with the "first" method; a company-year without leverage stays out of the statistic and is counted in the report.
+- **Statistic:** the RD within the deciles: in each of the 10 deciles (pooling the fiscal years of the analysis), the outcome rate among the company-years in alert minus the rate among those not in alert; the mean of these RDs, weighted by the number of company-years in each decile; a decile with no company-year in alert or none out of alert is left out and counted in the report (`us_exp_005.dr_nos_decis`).
+- **Error:** the standard deviation (with ddof = 1) of the RD within the deciles over 10,000 resamples of a bootstrap by company (each company drawn with replacement, with all its company-years in the analysis), which recomputes the leverage deciles within each resample, with seed 20270430 (`poder_alerta.erro_bootstrap`, the same rule as the simulations that gave the scale factors).
+- **z statistic:** z = RD within the deciles ÷ error. **Scale correction (Roberto's decision of 2026-12-07, option (a)):** before the comparison with the boundary, z is divided by **1.08** at the interim and by **1.06** at the final. The factors come from [`PODER-CALIBRACAO-v1.json`](../laboratorio/resultados/PODER-CALIBRACAO-v1.json) (the standard deviations of z without an effect, 1.0784 and 1.0615, rounded to two decimals) and are not estimated again.
+- **Decision:** the null hypothesis (no link, RD ≤ 0) is rejected, for efficacy only, if the corrected z is at or above the boundary of the analysis (section 3). If the main question rejects at the interim, its result is settled there: at the final, the main question's RD is only described.
+- **Reference, with no predictive value:** +1.45 pp in 2011 to 2024, with a lower bound of +0.98 pp (US-EXP-005); the effect from 2025 on may differ.
+
+### 1.2 The secondary questions: the family {C1, R2a}, with Holm at 5% (Roberto's decision of 2026-12-07)
+
+Both are tested only at the final analysis, with fiscal years 2025 to 2029, **even if the main question stops at the interim**; no earlier reading tests them. **No scale factor** (Roberto's decision of 2026-12-07): the factors were estimated for the statistic of the main question, and the family {C1, R2a} rejected in 3.0% and 3.2% of the replicates without an effect. The pre-registration says that neither of the two, alone, is conclusive.
+
+- **C1, "C1 beats leverage":** C1 is the largest percentile, within the fiscal year, among TATA, DSRI and the DPO jump, as in US-EXP-005; the statistic is the coefficient of the C1 percentile (÷ 100) in a logistic regression with the leverage decile dummies, with the error clustered by company by linearization (sandwich); z = coefficient ÷ error; one-sided p = 1 − Φ(z) (measure (iii) of POWER v2).
+- **R2a, "the R2a alert is linked to restatements within the leverage deciles":** R2a = [(payables in t − payables in t−1) − payables in t−1 × (cost in t − cost in t−1) ÷ cost in t−1] ÷ average assets; the alert is the top decile of R2a within fiscal year × sector (2-digit SIC; sectors with fewer than 5 companies with R2a pooled into "other" within the fiscal year), among those evaluated by v1 that have R2a; the direction is that of the larger value. The statistic is the RD within the leverage deciles, with the bootstrap error by company that recomputes the deciles (10,000 resamples, seed 20270430); z = RD ÷ error; one-sided p = 1 − Φ(z).
+- **Holm at 5%:** with the two p-values ordered, the one with the smaller p is rejected if it is at most 0.025; only then the other, if its p is at most 0.05.
+- **Power, with 5 fiscal years (generated R2a block, section 10 of the lab):** either of the two rejects in 75% of the replicates with an effect in the 2011 to 2024 frame and in 92% in the 2018 to 2024 frame; without an effect, in 3.0% and 3.2%. The caveats of the block apply here.
+
+### 1.3 The descriptions (no test, deciding nothing)
+
+- **Variant (d) of US-EXP-008:** the variant (d) M-score alert (M > −1.78) within the leverage deciles, by the same RD, at the final, with the bootstrap interval only as description.
+- **The annual readings:** when each fiscal year's window closes (section 7), the sample and exclusion counts, the v1 alert rate, the outcome rate and the v1 RD within the deciles for that fiscal year, with the interval as description. They decide nothing and do not change the design, the number of fiscal years or the questions.
+- **The Z'' deciles:** the RD of the v1 alert within the deciles of Altman's Z'' (the product formula, as in US-EXP-006 v2), at the interim and at the final, to see whether the link with v1 holds within a measure of financial health (US-EXP-007 showed that the logit's RD did not hold within these deciles).
+
+## 2. The reserved data, the outcome and the dates (b)
+
+- **The reserved data:** the 10-Ks and 10-K/As with a reference date in fiscal years 2025 to 2029 (the fiscal year is the year of the reference date); the 8-Ks and 8-K/As filed after 2026-04-30; and the 10-Qs of the same fiscal years. None of the questions uses the 10-Qs: they stay reserved and are not read.
+- **The sources, downloaded only on the day of each calculation (section 7), with the SHA-256 in the manifest:** the Financial Statement Data Sets quarters up to the second quarter of the year after the last fiscal year of the analysis (which carries the filings up to the last cutoff); EDGAR's `submissions.zip`, with the items field of the 8-Ks; and FRED's DFF series up to the end of the last fiscal year (the reference rate of the implied interest, as in section 3.2 of the registered study).
+- **The outcome:** the 8-K item 4.02 episode of section 5 of the registered study (the company's first 8-K 4.02 opens an episode; its 8-K and 8-K/A 4.02 filings in the following 365 days belong to it; each episode counts once). Company-year t is positive if an episode opens after the cutoff of t and up to 12 months after it.
+- **The cutoff and the window:** the cutoff is the last day of the fourth month after the end of the fiscal year (`chiocca.corte.data_corte`); the window runs to the last day of the same month of the following year (`estudo.fim_da_janela`). Since the fiscal year is the year of the reference date, the cutoffs of a fiscal year t run from t-05-31 (fiscal year ending in January of t) to (t+1)-04-30 (ending in December), and the last window closes on (t+2)-04-30.
+
+| Fiscal year | cutoffs, first to last | the last window closes on | Financial Statement Data Sets up to | role |
+| --- | --- | --- | --- | --- |
+| 2025 | 2025-05-31 to 2026-04-30 | 2027-04-30 | 2026q2 | annual reading (description) |
+| 2026 | 2026-05-31 to 2027-04-30 | 2028-04-30 | 2027q2 | annual reading (description) |
+| 2027 | 2027-05-31 to 2028-04-30 | 2029-04-30 | 2028q2 | interim (2025 to 2027) and annual reading |
+| 2028 | 2028-05-31 to 2029-04-30 | 2030-04-30 | 2029q2 | annual reading (description) |
+| 2029 | 2029-05-31 to 2030-04-30 | 2031-04-30 | 2030q2 | final (2025 to 2029) and annual reading |
+
+## 3. The sequential design (c)
+
+- **Two analyses of the main question:** the interim with fiscal years 2025 to 2027, after 2029-04-30, and the final with 2025 to 2029, after 2031-04-30 (Roberto's decision of 2026-12-07).
+- **Boundaries:** O'Brien-Fleming by the Lan-DeMets alpha spending, α(t) = 2 − 2Φ(z₀.₉₇₅ ÷ √t), one-sided 5%, for efficacy only, with no futility boundary. Pocock stays only as a comparison in the text.
+- **The information fraction, measured without the outcome:** t = observed company-years ÷ planned company-years. Observed: the company-years evaluated by v1, with the public version at the cutoff, in fiscal years 2025 to 2027, counted before any count with the outcome. Planned: **12,084**, the mean of company-years evaluated by v1 per fiscal year from 2020 to 2024 times 5, from the registered US study result ([`eua_resultado.json`](../eua_resultado.json), `por_exercicio`, `avaliadas_v1`), fixed now, without looking at any reserved data.
+- **The boundaries recomputed with the observed fraction:** at the interim, c₁ = Φ⁻¹(1 − α(t₁)), with t₁ observed. At the final, the interim fraction is recomputed with the company-years observed in the 5 fiscal years, t₁′ = observed in 2025 to 2027 ÷ observed in 2025 to 2029, and the final boundary c₂ spends all the remaining alpha, given that the interim did not stop: P(Z₁ < c₁ and Z₂ ≥ c₂) = 0.05 − α(t₁), with (Z₁, Z₂) bivariate normal with correlation √t₁′ (`poder_sequencial.fronteiras` and `continua_e_rejeita`). With the simulation's planned fraction (0.607), c₁ = 2.262 and c₂ = 1.681.
+- **An edge rule, proposed:** if t₁ is 0.95 or above (coverage well above plan), the interim does not test, it only describes, and the final uses the 1.645 boundary.
+- **The scale correction, on the main question only:** the interim z is divided by 1.08, and the final z by 1.06, before the comparison with c₁ and c₂ (section 1.1).
+- **Power of the design, by simulation (section 10 of the lab):** 80.6% with the correction, with a 38.8% chance of stopping at the interim, at the reference effect; without an effect, 4.0%. The caveats of the calibration block apply here.
+
+## 4. The frozen definitions, cited by commit and SHA-256 (d)
+
+Each definition is called without changing any line. The registered study's files are in its SHA-256 registry; the lab's are cited by the commit of the result that used them.
+
+| What | File | Commit | SHA-256 of the file at that commit |
+| --- | --- | --- | --- |
+| Registry of the US study code | `docs/eua_codigo_congelado.json` | `dd9b662` | `90144581d635f8c9a30529a5e7f4565e534567fc334fbc48ce6b80d525e3d355` |
+| The frozen map of the accounts to the us-gaap tags | `chiocca/eua/mapa.py` | `dd9b662` | `978ac768d29f1b0a44c7b7bd9fb20c16b1cd201045a8a7bd8516dac42fe8c374` |
+| The sample, the public version at the cutoff, leverage, the signals, the episode and the window | `chiocca/eua/estudo.py` | `dd9b662` | `6440c49a6ede796e51f2b6c3d7e1c2b63201bd939afe1507feb87c652b0f4ffa` |
+| The filings and the 8-K items | `chiocca/eua/itens.py` | `dd9b662` | `33e827bf1a7739ca9d680616bdbda5b159daff80be004016d2bb3c4b46a6ee53` |
+| v1 (registry of Brazil's study 2) | `docs/estudo_2_codigo_congelado.json` | `dd9b662` | `e2cc43d657370351821c8820218d6e1bb4e6fcbd105888dcbc6e998b0a8f20bf` |
+| The bootstrap by company and the RD | `chiocca/v2/estudo2/secundaria.py` | `dd9b662` | `78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329` |
+| The RD within the deciles, the deciles and C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `e664e85` | `c09c4331087224659e8fa00b6ecdff9ba67a1397fea3c232c3b66d2e54ec7f1c` |
+| Measure (iii) of C1 (logistic regression with the linearization error) | `chiocca/laboratorio/eua/poder.py` | `a8e47d2` | `cf8ac7495bd7c4fa04d3584ac04acf37dc1794099eba7c8353bc29f989503ed4` |
+| The bootstrap error that recomputes the deciles | `chiocca/laboratorio/eua/poder_alerta.py` | `a8e47d2` | `94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25` |
+| R2a, its tags, the fiscal year × sector alert and Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `c8e40fe` | `73711e61ddb82911b5b3226c7d3a71ac62997813cbc8e37999a027760067c023` |
+| Variant (d) of the M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `7ae0257` | `ca37e1d5de83d8f4f932937c23a5bea13c738a8936b354e51fa898bb1b579c58` |
+| The Lan-DeMets boundaries | `chiocca/laboratorio/eua/poder_sequencial.py` | `49c1211` | `fb1e54f2d8eeefe7696230b6df70d16323c360bc561ff8b3cee5e75cbf40dd68` |
+| The Holm correction | `chiocca/laboratorio/eua/poder_r2a.py` | `f55b7fc` | `38b7f5c6e45feb1baa79e7dea0748e9d7d41056e09fe926b08c83ca971439867` |
+| The scale factors | `docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json` | `1d521d5` | `61ee64a991aa447d5e31c409278795bbe16495ed09b1e4aaec0faf3df3340e84` |
+
+- **The tags:** those of the frozen map for v1 (sections 3.1 to 3.1.3 of the registered study) and those of R2a in `us_exp_006_v2.py` above. No new tag enters, not even to cover a tag that the new taxonomy replaces (section 5).
+- **The seed:** 20270430, in every draw.
+- **The confirmation code** (section 8) goes into a SHA-256 registry of its own, with these files, before the stamp.
+
+## 5. Rules written now for foreseeable data problems (e)
+
+1. **XBRL taxonomy change from 2025 on.** The tags of the map and of R2a do not change. An account that the company starts to report only with a tag outside the map is missing, and the signal that depends on it is not computable, by the frozen rules. The report shows, by fiscal year, the coverage of each map account next to the 2020 to 2024 mean; a drop is a stated limit, never a reason to change the tag.
+2. **Tags that disappear.** The same rule: no substitute; the coverage goes into the report. If an account needed for the v1 alert falls below half of its 2020 to 2024 coverage in a fiscal year, the report says so in the summary, next to the result.
+3. **Change in the format of the SEC files.** Before each calculation, a format check reads only the file names and the header lines of the new quarters and of `submissions.zip`, with no data row, like the format readings of the registered study. If the format changed, a format amendment (section 6) adapts only how the columns are read, never the tags, the rules or the statistics, and is stamped before any number is read.
+4. **Companies that delist or stop filing.** The company-year enters if it has the public version at the cutoff, as in the registered study; delisting, a merger or the end of filings during the window neither removes it from the sample nor becomes an outcome: only an 8-K 4.02 episode in the window makes it positive. The report counts, by fiscal year, the company-years whose company filed no 10-K, 10-Q or 8-K after the cutoff.
+5. **Windows that do not close on the date.** The calculation never comes before the date in the table (section 7); if the data covering the whole window are not available on the day (a Financial Statement Data Sets quarter not published, `submissions.zip` offline), the calculation waits until they are, and the actual date goes into the report. The windows do not change. If the final cannot be calculated by 2032-04-30, it is reported as not done: the interim result, if any, stands alone, and the secondary questions stay untested.
+6. **Lower coverage than expected.** The design does not change: the information fraction measures the coverage, and the boundaries are recomputed with it (section 3). The report shows the observed fraction and says, in words, that a null with lower coverage says less. If the interim fraction is below 0.30, the interim tests all the same (the O'Brien-Fleming boundary is high and spends little alpha).
+7. **The DFF series.** Downloaded from FRED on the day of the calculation; if FRED stops publishing it, the same series from the Federal Reserve's H.15 release, with the switch recorded as a deviation.
+8. **Item 4.02.** If the SEC renumbers or changes the 8-K items, a format amendment links the new item to 4.02 by the text of the SEC rule, before any reading of the analysis's 8-Ks.
+
+## 6. Deviations and amendments (f)
+
+- **A deviation** is any difference between what was done and this text, once registered: a date, a data source, a line of code, a rule. Each deviation goes into the "Deviations" section of the report of the analysis where it happened, with what, why, when and the expected effect on the result, and into a versioned JSON record, with the commit.
+- **An amendment before any reading of the reserved data** (up to the 2025 annual reading): written in PT and EN, with the reason, approved by Roberto, in a commit of its own and stamped with OpenTimestamps before the reading. It may change any rule.
+- **After the first reading of the reserved data:** only format amendments (section 5, items 3 and 8), stamped before reading the data they affect. No amendment changes the questions, the statistics, the boundaries, the factors, the seed or the definitions of section 4. If such a change is unavoidable, the result is reported under both rules, the registered one as primary.
+- **Publication of every result:** the interim, the final and the annual readings are published in PT and EN, positive or null, within 30 days after each calculation, outside the README and the product until Roberto decides.
+
+## 7. Calendar (g)
+
+| Date | Step |
+| --- | --- |
+| 2027-02-26 (Friday) | The lab candidates chosen (done on 2026-12-07: C1 and R2a as secondary questions). |
+| by 2027-03-15 (proposal) | The confirmation code ready, tested on synthetic data and in the rehearsal (section 8), and this text reviewed by Roberto. |
+| by 2027-03-31 (Wednesday) | The text registered (the registration commit), the code frozen (the SHA-256 registry) and both stamped with OpenTimestamps. |
+| 2027-05-03 (Monday) | 2025 annual reading (description): the first business day after 2027-04-30; download `submissions.zip`, the quarters up to 2026q2 and DFF on that day. |
+| 2028-05-01 (Monday) | 2026 annual reading (description); quarters up to 2027q2. |
+| 2029-05-01 (Tuesday) | The interim (2025 to 2027) of the main question and the 2027 annual reading; quarters up to 2028q2. |
+| 2030-05-01 (Wednesday) | 2028 annual reading (description); quarters up to 2029q2. |
+| 2031-05-01 (Thursday) | The final (2025 to 2029): the main question, if it did not stop, the secondary questions with Holm and the descriptions; quarters up to 2030q2. |
+
+Until the final, the lab reserve stays in force: no lab experiment reads the reserved data.
+
+## 8. Plan for the confirmation code
+
+### 8.1 What already exists and can be reused
+
+- **From the registered study (frozen):** reading the quarters with the fiscal-year filter before opening the numbers (`estudo.le_trimestre`, which takes the fiscal years as a parameter), the public version at the cutoff (`estudo.versoes`), the company-years (`estudo.empresa_anos`, with the DFF series as a parameter), the engines (`estudo.motores`), leverage, the episode (`estudo.episodios`, with the last date as a parameter), the window (`estudo.fim_da_janela`) and the outcome (`estudo.desfecho`), and study 2's bootstrap by company.
+- **From the lab:** the RD within the deciles, the deciles and C1 (`us_exp_005`), the logistic regression with the linearization error (`poder`), the bootstrap error that recomputes the deciles (`poder_alerta`), R2a and Z'' (`us_exp_006_v2`), variant (d) (`us_exp_008`), the boundaries (`poder_sequencial`), Holm (`poder_r2a`), provenance and the manifest (`procedencia`), and the reserve (`reserva`), which today filters only up to 2024.
+
+### 8.2 What is missing
+
+1. **A package of its own, outside the lab (proposal: `chiocca/confirmacao_eua/`),** which calls the functions above without changing any line of them and adds only what is missing.
+2. **Reading the filings after 2026-04-30:** `itens.entregas` (frozen) discards every filing after 2026-04-30 by a constant, and the quarters of `fsds.TRIMESTRES` go up to 2025q4. The confirmation needs a reader with the cutoff date as a parameter, with a test showing output identical to the frozen one with the 2026-04-30 limit (on synthetic data, in CI, and on the local `submissions.zip` of the single calculation, outside CI).
+3. **A reserve per analysis:** each analysis opens only its own fiscal years and dates (for example, at the interim, the fiscal years up to 2027 and the 8-Ks up to 2029-04-30) and refuses the rest, with the check after reading, like the lab reserve.
+4. **Dated downloads:** `submissions.zip`, the quarters and DFF downloaded only from the date in the table of section 7 (refused before), with the SHA-256 in the manifest.
+5. **The information fraction, the boundaries, the scale correction and the decision** of the main question; Holm at the final; the descriptions; and the PT and EN report generated from the JSON, with a test.
+6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`.
+
+### 8.3 How to test it with 2011 to 2024 data only
+
+- **In CI:** synthetic data only, with a hand-built case for each rule (the window, the episode, the fraction, the boundaries, the correction, Holm, the reserve's refusal), like the hand-calculated example of the registered study.
+- **The rehearsal, outside CI:** the whole pipeline with fiscal years 2018 to 2022 in place of 2025 to 2029, shifting everything by 7 years: the interim with 2018 to 2020 "after 2022-04-30", with only the quarters up to 2021q2 and the 8-Ks up to 2022-04-30; the final with 2018 to 2022 "after 2024-04-30", with the quarters up to 2023q2 and the 8-Ks up to 2024-04-30; the planned company-years by the 2013 to 2017 mean times 5. The 2018 to 2022 data have already been seen in the lab and in the registered result: the rehearsal's numbers are not evidence and only check the code. The rehearsal's company-year counts and RDs by fiscal year must match those of the registered result and of US-EXP-005 in the same fiscal years; any difference is explained before the freeze.
+- **No reserved data is read before the registration and the stamp:** the rehearsal uses only the files already downloaded (the 68 quarters up to 2025q4 and the `submissions.zip` of the single calculation), through the lab reserve, which refuses any fiscal year from 2025 on and any 8-K after 2026-04-30.
+- **Deadline:** the code ready, frozen and stamped together with the text by 2027-03-31.
+
+## 9. Decisions that are still Roberto's, with Claude's recommendation
+
+1. **The name of this file:** `docs/pre-registro-confirmacao-eua-rascunho.md`, with the EN at `docs/en/us-confirmation-preregistration-draft.md`; at registration, without the "-rascunho"/"-draft". Recommendation: accept.
+2. **The C1 error:** the sentence of the 2026-12-07 decision says "the bootstrap error" for both secondary questions, but the C1 definition in the draft and in the power simulations (the 3.0% and 3.2% rates) uses the error clustered by linearization. Recommendation: keep linearization for C1 and the bootstrap for R2a, as in the simulations.
+3. **The resamples:** 10,000, with seed 20270430, for the main question and R2a (the simulations used 100 and 1,000). Recommendation: 10,000, as in the registered study.
+4. **The main question's z statistic** by the bootstrap standard deviation (as in the simulations), not by the percentile. Recommendation: the standard deviation.
+5. **The planned company-years:** 12,084 (the 2020 to 2024 mean times 5). Recommendation: accept.
+6. **The fraction's edge rule** (t₁ at 0.95 or above: the interim only describes). Recommendation: accept.
+7. **v2 and the simple rule:** section 10 of the lab listed them among the candidates of 2026-11-30; the design of 12-01 and 12-07 left only v1 in the main question. Recommendation: leave them out, also as descriptions, so the text does not grow beyond what was decided.
+8. **The final deadline** for late data (2032-04-30). Recommendation: accept.
+9. **The rehearsal** with 2018 to 2022 and the planned count from 2013 to 2017. Recommendation: accept.
+10. **Publication** of every result, positive or null, within 30 days. Recommendation: accept.
+11. **Where the code lives:** a package outside the lab (`chiocca/confirmacao_eua/`). Recommendation: accept, because the lab is exploratory.
+12. **The review date for the text and the code:** 2027-03-15, two weeks before the deadline. Recommendation: accept.
