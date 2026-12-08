@@ -46,7 +46,7 @@ from chiocca.eua import estudo, fsds, itens, sec
 from chiocca.eua import taxa as dff
 
 ROTULO = {"pt": "Ensaio do código, não é resultado.", "en": "Code rehearsal, not a result."}
-REFERENCIA = RAIZ / "docs" / "confirmacao_eua_referencia_cobertura.json"
+REFERENCIA = calculo.REFERENCIA  # a leitura fica no cálculo (`calculo.le_referencia`), que o comando importa
 RESUMO = RAIZ / "docs" / "confirmacao_eua_ensaio.json"
 RELATORIOS = {
     "pt": RAIZ / "docs" / "confirmacao-eua-ensaio.md",
@@ -103,9 +103,7 @@ def referencia(
     }
 
 
-def le_referencia(caminho: Path = REFERENCIA) -> dict[str, float]:
-    """A média de 2020 a 2024 de cada conta, como `calculo.analisa` a recebe."""
-    return {k: float(v) for k, v in json.loads(caminho.read_text(encoding="utf-8"))["media"].items()}
+le_referencia = calculo.le_referencia
 
 
 # ---- o ensaio ----

@@ -20,17 +20,18 @@ The registry goes in `docs/confirmacao_eua_codigo_congelado.json`, the path the 
 Left out of the registry:
 
 - **the tests**, as in the US study: the freeze test has to pass, but no test is registered;
-- **the rehearsal** (`chiocca/confirmacao_eua/ensaio.py`), which is not part of the calculation, unless the calculation command imports it (for example, to read the coverage reference). The measured closure decides; no file is removed by hand;
+- **the rehearsal** (`chiocca/confirmacao_eua/ensaio.py`), which is not part of the calculation: the calculation command reads the coverage reference through `calculo.le_referencia`, and the command's measured closure does not bring the rehearsal. The measured closure decides; no file is removed by hand;
 - **the deviations register** (`docs/confirmacao-eua/desvios.json`), created empty at the freeze, which grows afterwards;
 - **the confirmation's manifest** (`data/confirmacao_eua_manifesto.csv`) and each analysis's DFF, created only by the dated downloads, from 2027-05-03.
 
 ## 2. How the registry is generated
 
 - **The module:** `chiocca/confirmacao_eua/registro.py`, like `chiocca/eua/registro.py`, already exists and is tested only in temporary folders (`tests/test_confirmacao_eua_registro.py`). The function `calcular()` returns the registry, `python -m chiocca.confirmacao_eua.registro --commit <hash> --data <YYYY-MM-DD>` only shows it, and `--gravar` writes the JSON. Writing only accepts a registration commit that already holds the registered text (`docs/pre-registro-confirmacao-eua.md`), and never overwrites a registry: today, it is refused. The module was not run to write the real registry (Roberto's decision of 2026-12-08); the freeze test comes in only at the freeze.
-- **The import closure:** a fresh process imports the calculation command and lists the `chiocca.*` modules loaded, like `chiocca.eua.registro.fecho`.
+- **The import closure:** a fresh process imports the calculation command (`chiocca.confirmacao_eua.comando`) and lists the `chiocca.*` modules loaded, like `chiocca.eua.registro.fecho`.
 - **Where and how it runs:** on Python 3.13, in a clean checkout of the commit to be frozen (empty `git status`), with the dependencies from the lock.
 - **Before writing:** every file of the closure that is also in an earlier registry must have its SHA-256 there. The lab files in the table of the text's section 4 must have the table's SHA-256. If any differs, nothing is written, and I report it.
 - **The check in the calculation:** before reading any reserved data, downloading or writing to the confirmation folders, the reserve, the downloads and the report check the whole registry (each SHA-256, the lock and Python 3.13), like `chiocca.eua.estudo.confere_congelamento`, and the stamp (`registro.confere_congelamento`), and not only that they exist. Any difference refuses, without opening any data file.
+- **The calculation command:** `python -m chiocca.confirmacao_eua.comando <analysis>` (`chiocca/confirmacao_eua/comando.py`, Roberto's decision of 2026-12-08), one analysis at a time, by the name in the draft's section 8 table (the annual readings from 2025 to 2029, the interim and the final); the rehearsal is refused and has its own command. Before creating the SEC client and before any request, it checks the registry, the stamp and the table date (`reserva.autoriza`), that the analysis's JSON does not exist yet (it is never overwritten), that the deviation log exists and, for the final, that the interim's JSON exists. Only then does it download the day's files, calculate through the reserve (in the interim and the final, with the planned company-years; in the final, with the boundary and the stop kept in the interim's JSON) and write the JSON and the reports in PT and EN. It is tested only with synthetic data, a fake client and a fake calculation (`tests/test_confirmacao_eua_comando.py`), and has never run for real.
 
 ## 3. The freeze test
 
@@ -64,8 +65,8 @@ Each commit goes in its own push, with the whole Python suite before it and CI r
 
 | When | Step |
 | --- | --- |
-| by 2027-03-15 | What the code still lacks, with synthetic tests: the command for the real calculation of each analysis on its date; today, only the rehearsal has a command line. The registry module and the check in the calculation (section 2) already exist. The text reviewed by Roberto (draft, section 8). |
-| before the registration | The rehearsal, mandatory (Roberto's decision of 2026-12-08): it runs once, outside CI, on the commit to be frozen, after the pieces the code still lacks, because the code changed after the rehearsal of 2026-12-08 (the mask and the jackknife); and the comparison with the registered result and with US-EXP-005 is done again before the freeze. |
+| by 2027-03-15 | The text reviewed by Roberto (draft, section 8). The code pieces requested for this date already exist, with synthetic tests: the registry module, the check in the calculation and the command for the real calculation of each analysis on its date (section 2). |
+| before the registration | The rehearsal, mandatory (Roberto's decision of 2026-12-08): it runs once, outside CI, on the commit to be frozen, after the code pieces (section 2), because the code changed after the rehearsal of 2026-12-08 (the mask and the jackknife); and the comparison with the registered result and with US-EXP-005 is done again before the freeze. |
 | before the registration | The whole suite and CI on both Python versions; the tests of the earlier registries passing (no registered file changed); no dependency outside the lock. |
 | before the registration | Roberto's explicit approval of the text and the code, citing the approved commit. |
 | by 2027-03-31 | Steps 1 to 3 of section 4, in this order. |

@@ -11,6 +11,7 @@ Alerta, não acusação.
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Callable, Iterable, Mapping
 from datetime import date
@@ -21,6 +22,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises, baixar, decisao, reserva
 from chiocca.confirmacao_eua.analises import Analise
 from chiocca.eua import estudo, fsds, mapa, sec
@@ -33,6 +35,7 @@ from chiocca.sinais_amostra import CORTE_M
 REAMOSTRAGENS = estudo.REAMOSTRAGENS  # 10.000
 SEMENTE = estudo.SEMENTE  # 20270430
 MINIMO = 5
+REFERENCIA = RAIZ / "docs" / "confirmacao_eua_referencia_cobertura.json"  # gravada pelo ensaio, versionada
 MENOS_DE_5 = "menos de 5"
 Z_95 = NormalDist().inv_cdf(0.975)
 ORIGEM_ALTERNATIVA = f"{mapa.PASSIVO_E_PL} - {mapa.EQUITY_COM_MINORITARIOS[1]}"  # a alternativa do EUA-06e
@@ -439,6 +442,11 @@ def analisa(
     out["descricoes"] = descricoes
     out["leitura_anual"] = leitura_anual(s_pos, a, max(a.exercicios), reamostragens, semente)
     return out
+
+
+def le_referencia(caminho: Path = REFERENCIA) -> dict[str, float]:
+    """A referência de cobertura (a média de 2020 a 2024 de cada conta, do ensaio), como `analisa` a recebe."""
+    return {k: float(v) for k, v in json.loads(caminho.read_text(encoding="utf-8"))["media"].items()}
 
 
 def calcula(

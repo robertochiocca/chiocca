@@ -365,5 +365,6 @@ def test_lista_de_verificacao_do_congelamento() -> None:
         assert aviso in texto and all(d in texto for d in datas), lang
         assert f"`{registro}.ots`" not in texto  # um carimbo só, em docs/carimbos (decisão de 08/12/2026)
         for caminho in (registro, carimbo, f"{carimbo}.ots", desvios, "chiocca/confirmacao_eua/registro.py",
+                        "chiocca/confirmacao_eua/comando.py",
                         "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
             assert f"`{caminho}`" in texto, (lang, caminho)

@@ -176,7 +176,8 @@ def test_confere_o_registro_gravado(tmp_path: Path) -> None:
 def test_fecho_do_calculo_no_repositorio() -> None:
     codigo = set(registro.fecho())
     confirmacao = {f"chiocca/confirmacao_eua/{m}.py" for m in ("__init__", "analises", "baixar", "calculo", "decisao")}
-    confirmacao |= {f"chiocca/confirmacao_eua/{m}.py" for m in ("entregas", "registro", "relatorio", "reserva")}
+    confirmacao |= {f"chiocca/confirmacao_eua/{m}.py" for m in ("comando", "entregas", "registro", "relatorio")}
+    confirmacao.add("chiocca/confirmacao_eua/reserva.py")
     laboratorio = {f"chiocca/laboratorio/eua/{m}.py" for m in ("us_exp_005", "us_exp_006_v2", "us_exp_008", "poder")}
     laboratorio |= {f"chiocca/laboratorio/eua/{m}.py" for m in ("poder_alerta", "poder_sequencial", "poder_r2a")}
     estudo = {

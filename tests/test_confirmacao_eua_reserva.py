@@ -280,7 +280,10 @@ def _nomes(caminho: Path) -> tuple[set[str], set[str]]:
 def test_so_a_reserva_e_a_leitura_das_entregas_abrem_dados_e_so_os_downloads_usam_a_rede() -> None:
     """As barreiras do pacote, como as do laboratório: só `reserva.py` (pelas funções congeladas) e `entregas.py` (a
     leitura com a data-limite) abrem os dados americanos; só a reserva chama a leitura das entregas; só `baixar.py`
-    (os downloads datados, seção 9.2, item 4) usa a rede, sem abrir nenhum dado, e nenhum outro módulo baixa nada."""
+    (os downloads datados, seção 9.2, item 4) usa a rede, sem abrir nenhum dado, e nenhum outro módulo baixa nada. A
+    única exceção é o comando do cálculo (`comando.py`, seção 9.2, item 7), que chama os downloads de `baixar.py` com o
+    cliente da SEC depois da reserva: ele só nomeia `baixa`, `busca` e `Cliente` pelos módulos `baixar` e `sec`, não
+    importa nenhum módulo de rede e não abre nenhum dado."""
     leituras = {"read_csv", "read_parquet", "read_table", "le_trimestre", "datas_dos_8k", "submissoes", "ZipFile"}
     rede = ("urllib.request", "requests", "http", "httpx", "socket", "ftplib")
     pacote = sorted((RAIZ / "chiocca" / "confirmacao_eua").glob("*.py"))
@@ -291,7 +294,19 @@ def test_so_a_reserva_e_a_leitura_das_entregas_abrem_dados_e_so_os_downloads_usa
             assert importados & {"urllib.request"} and "zipfile" not in importados and not usados & leituras
         else:
             assert not any(m == r or m.startswith(r + ".") for m in importados for r in rede), p.name
-            assert not usados & {"urlopen", "baixa", "busca", "Cliente", "baixar_de_novo", "grava_manifesto"}, p.name
+            downloads = {"baixa", "busca", "Cliente"} if p.name == "comando.py" else set()
+            proibidos = {"urlopen", "baixa", "busca", "Cliente", "baixar_de_novo", "grava_manifesto"} - downloads
+            assert not usados & proibidos, p.name
         if p.name not in ("reserva.py", "entregas.py"):
             assert "zipfile" not in importados and not usados & leituras, p.name
             assert "chiocca.confirmacao_eua.entregas" not in importados, p.name
+    # no comando, os downloads só pelos módulos baixar e sec, nunca por um nome solto ou importado de outro lugar
+    arvore = ast.parse((RAIZ / "chiocca" / "confirmacao_eua" / "comando.py").read_text(encoding="utf-8"))
+    nomes = {"baixa", "busca", "Cliente"}
+    pelos_modulos = {
+        (no.value.id, no.attr)
+        for no in ast.walk(arvore)
+        if isinstance(no, ast.Attribute) and no.attr in nomes and isinstance(no.value, ast.Name)
+    }
+    assert pelos_modulos == {("baixar", "baixa"), ("baixar", "busca"), ("baixar", "Cliente"), ("sec", "Cliente")}
+    assert not {no.id for no in ast.walk(arvore) if isinstance(no, ast.Name)} & nomes

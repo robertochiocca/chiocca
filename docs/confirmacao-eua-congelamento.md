@@ -20,17 +20,18 @@ O registro fica em `docs/confirmacao_eua_codigo_congelado.json`, o caminho que a
 Ficam fora do registro:
 
 - **os testes**, como no estudo dos EUA: o teste do congelamento tem de passar, mas nenhum teste é registrado;
-- **o ensaio** (`chiocca/confirmacao_eua/ensaio.py`), que não entra no cálculo, a não ser que o comando do cálculo o importe (por exemplo, para ler a referência de cobertura). Quem decide é o fecho medido; nenhum arquivo é tirado à mão;
+- **o ensaio** (`chiocca/confirmacao_eua/ensaio.py`), que não entra no cálculo: o comando do cálculo lê a referência de cobertura por `calculo.le_referencia`, e o fecho medido do comando não traz o ensaio. Quem decide é o fecho medido; nenhum arquivo é tirado à mão;
 - **o registro de desvios** (`docs/confirmacao-eua/desvios.json`), criado vazio no congelamento, que cresce depois;
 - **o manifesto da confirmação** (`data/confirmacao_eua_manifesto.csv`) e a DFF de cada análise, criados só pelos downloads datados, a partir de 03/05/2027.
 
 ## 2. Como o registro é gerado
 
 - **O módulo:** `chiocca/confirmacao_eua/registro.py`, como `chiocca/eua/registro.py`, já existe e é testado só em pastas temporárias (`tests/test_confirmacao_eua_registro.py`). A função `calcular()` devolve o registro, `python -m chiocca.confirmacao_eua.registro --commit <hash> --data <AAAA-MM-DD>` só o mostra, e `--gravar` grava o JSON. A gravação só aceita um commit de registro que já traga o texto registrado (`docs/pre-registro-confirmacao-eua.md`), e nunca sobrescreve um registro: hoje, ela é recusada. O módulo não foi executado para gravar o registro de verdade (decisão de Roberto de 08/12/2026); o teste do congelamento só entra no congelamento.
-- **O fecho dos imports:** um processo novo importa o comando do cálculo e lista os módulos `chiocca.*` carregados, como `chiocca.eua.registro.fecho`.
+- **O fecho dos imports:** um processo novo importa o comando do cálculo (`chiocca.confirmacao_eua.comando`) e lista os módulos `chiocca.*` carregados, como `chiocca.eua.registro.fecho`.
 - **Onde e como roda:** no Python 3.13, numa cópia limpa do commit a congelar (`git status` vazio), com as dependências do lock.
 - **Antes de gravar:** cada arquivo do fecho que também está num registro anterior tem de ter o mesmo SHA-256 dele. Os arquivos do laboratório da tabela da seção 4 do texto têm de ter o SHA-256 da tabela. Se algum diferir, nada é gravado, e eu relato.
 - **A conferência no cálculo:** antes de ler qualquer dado reservado, de baixar e de escrever nas pastas da confirmação, a reserva, os downloads e o relatório conferem o registro inteiro (cada SHA-256, o lock e o Python 3.13), como `chiocca.eua.estudo.confere_congelamento`, e o carimbo (`registro.confere_congelamento`), e não só que eles existem. Qualquer diferença recusa, sem abrir nenhum arquivo de dados.
+- **O comando do cálculo:** `python -m chiocca.confirmacao_eua.comando <análise>` (`chiocca/confirmacao_eua/comando.py`, decisão de Roberto de 08/12/2026), uma análise por vez, pelo nome da tabela da seção 8 do rascunho (as leituras anuais de 2025 a 2029, a intermediária e a final); o ensaio é recusado e tem o comando próprio. Antes de criar o cliente da SEC e de qualquer pedido, ele confere o registro, o carimbo e a data da tabela (`reserva.autoriza`), que o JSON da análise ainda não existe (nunca é sobrescrito), que o registro de desvios existe e, na final, que o JSON da intermediária existe. Só então baixa os arquivos do dia, calcula pela reserva (na intermediária e na final, com as planejadas; na final, com a fronteira e a parada guardadas no JSON da intermediária) e grava o JSON e os relatórios em PT e EN. É testado só com dados sintéticos, um cliente falso e um cálculo falso (`tests/test_confirmacao_eua_comando.py`), e nunca rodou de verdade.
 
 ## 3. O teste do congelamento
 
@@ -64,8 +65,8 @@ Cada commit vai num push próprio, com a suíte Python inteira antes e o CI rela
 
 | Quando | Passo |
 | --- | --- |
-| até 15/03/2027 | O que falta no código, com testes sintéticos: o comando do cálculo real de cada análise na data dela; hoje, só o ensaio tem linha de comando. O módulo do registro e a conferência no cálculo (seção 2) já existem. O texto revisto por Roberto (rascunho, seção 8). |
-| antes do registro | O ensaio, obrigatório (decisão de Roberto de 08/12/2026): roda uma vez, fora do CI, no commit a congelar, depois das peças que faltam no código, porque o código mudou depois do ensaio de 08/12/2026 (a máscara e o jackknife); e a comparação com o resultado registrado e com o US-EXP-005 é feita de novo antes do congelamento. |
+| até 15/03/2027 | O texto revisto por Roberto (rascunho, seção 8). As peças do código pedidas para esta data já existem, com testes sintéticos: o módulo do registro, a conferência no cálculo e o comando do cálculo real de cada análise na data dela (seção 2). |
+| antes do registro | O ensaio, obrigatório (decisão de Roberto de 08/12/2026): roda uma vez, fora do CI, no commit a congelar, depois das peças do código (seção 2), porque o código mudou depois do ensaio de 08/12/2026 (a máscara e o jackknife); e a comparação com o resultado registrado e com o US-EXP-005 é feita de novo antes do congelamento. |
 | antes do registro | A suíte inteira e o CI nas duas versões do Python; os testes dos registros anteriores passando (nenhum arquivo registrado mudou); nenhuma dependência fora do lock. |
 | antes do registro | A aprovação explícita de Roberto do texto e do código, citando o commit aprovado. |
 | até 31/03/2027 | Os passos 1 a 3 da seção 4, nesta ordem. |

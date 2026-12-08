@@ -160,6 +160,7 @@ Until the final, the lab reserve stays in force: no lab experiment reads the res
 4. **Dated downloads:** `submissions.zip`, the quarters and DFF downloaded only from the date in the table of section 8 (refused before), with the SHA-256 in the manifest.
 5. **The information fraction, the boundaries, the scale correction and the decision** of the main question; Holm at the final; the descriptions; the counts of the inherited limitations (section 7); and the PT and EN report generated from the JSON, with a test.
 6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`. The module that generates and checks the registry already exists (`chiocca/confirmacao_eua/registro.py`, Roberto's decision of 2026-12-08), but the registry and the freeze test are written only at the freeze ([checklist](us-confirmation-freeze-checklist.md)).
+7. **The command for the real calculation of each analysis** (`python -m chiocca.confirmacao_eua.comando <analysis>`, Roberto's decision of 2026-12-08): one analysis at a time, by the name in the section 8 table (the annual readings, the interim and the final), which refuses to run before the registration, the stamp and the table date, without creating the SEC client or requesting anything, and never overwrites an analysis's JSON. It already exists, tested only with synthetic data and a fake client, and has never run for real.
 
 ### 9.3 How to test it with 2011 to 2024 data only
 

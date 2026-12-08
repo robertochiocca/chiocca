@@ -160,6 +160,7 @@ Até a final, a reserva do laboratório continua: nenhum experimento do laborat�
 4. **Os downloads datados:** o `submissions.zip`, os trimestres e a DFF baixados só a partir da data da tabela da seção 8 (recusa antes), com o SHA-256 no manifesto.
 5. **A fração de informação, as fronteiras, a correção de escala e a decisão** da principal; Holm na final; as descrições; as contagens das limitações herdadas (seção 7); e o relatório em PT e EN gerado do JSON, com teste.
 6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`. O módulo que gera e confere o registro já existe (`chiocca/confirmacao_eua/registro.py`, decisão de Roberto de 08/12/2026), mas o registro e o teste do congelamento só são gravados no congelamento ([lista de verificação](confirmacao-eua-congelamento.md)).
+7. **O comando do cálculo de verdade de cada análise** (`python -m chiocca.confirmacao_eua.comando <análise>`, decisão de Roberto de 08/12/2026): uma análise por vez, pelo nome da tabela da seção 8 (as leituras anuais, a intermediária e a final), que recusa rodar antes do registro, do carimbo e da data da tabela, sem criar o cliente da SEC nem pedir nada, e nunca sobrescreve o JSON de uma análise. Já existe, testado só com dados sintéticos e um cliente falso, e nunca rodou de verdade.
 
 ### 9.3 Como testar só com os dados de 2011 a 2024
 

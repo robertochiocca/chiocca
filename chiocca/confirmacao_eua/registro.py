@@ -7,7 +7,8 @@ carimbado antes de 31/03/2027 e da aprovação de Roberto. O registro guarda, co
 - `pre_registro`: o texto registrado em PT e o hash do commit de registro;
 - `congelado_em`, `prazo` (31/03/2027) e `primeira_leitura` (a data da primeira análise, `analises.ANALISES`);
 - `python` e `requirements_lock_sha256`;
-- `codigo`: o fecho dos imports do cálculo, medido num processo novo, mais este módulo; o `chiocca/v2/lacre.py` entra
+- `codigo`: o fecho dos imports do comando do cálculo (`chiocca.confirmacao_eua.comando`, que importa o cálculo,
+  os downloads e o relatório), medido num processo novo, mais este módulo; o `chiocca/v2/lacre.py` entra
   sem o bloco da abertura, como nos registros anteriores (`sha256_registrado`, pelo registro do estudo dos EUA);
 - `entradas_versionadas`: os arquivos versionados que o cálculo lê ou que a seção 4 do texto cita: a referência de
   cobertura de 2020 a 2024, o manifesto do estudo (decisão de Roberto de 08/12/2026), o resultado registrado do estudo
@@ -54,7 +55,7 @@ TEXTO_REGISTRADO = "docs/pre-registro-confirmacao-eua.md"  # o nome do texto dep
 RASCUNHO = "docs/pre-registro-confirmacao-eua-rascunho.md"
 PRAZO = "2027-03-31"
 PRIMEIRA_LEITURA = min(a.data_do_calculo for a in analises.ANALISES.values()).isoformat()
-MODULOS = ("chiocca.confirmacao_eua.calculo", "chiocca.confirmacao_eua.baixar", "chiocca.confirmacao_eua.relatorio")
+MODULOS = ("chiocca.confirmacao_eua.comando",)  # importa o cálculo, os downloads e o relatório
 ESTE_MODULO = "chiocca/confirmacao_eua/registro.py"
 ENTRADAS = (
     "docs/confirmacao_eua_referencia_cobertura.json",
