@@ -518,5 +518,6 @@ Citations only: no code or data from these sources enters the repository. The pr
 - Dechow, P. M., Sloan, R. G. and Sweeney, A. P. (1995). Detecting earnings management. *The Accounting Review* 70(2):193-225.
 - Dechow, P. M. and Dichev, I. D. (2002). The quality of accruals and earnings: the role of accrual estimation errors. *The Accounting Review* 77(supplement):35-59.
 - Hribar, P. and Collins, D. W. (2002). Errors in estimating accruals: implications for empirical research. *Journal of Accounting Research* 40(1):105-134.
+- Gow, I. D., Ormazabal, G. and Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in Accounting Research. *The Accounting Review* 85(2):483-512. DOI `10.2308/accr.2010.85.2.483`.
 - Bao, Y., Ke, B., Li, B., Yu, Y. J. and Zhang, J. (2020). Detecting accounting fraud in publicly traded U.S. firms using a machine learning approach. *Journal of Accounting Research* 58(1):199-235; erratum in *Journal of Accounting Research* 60(4):1635-1646, 2022.
 

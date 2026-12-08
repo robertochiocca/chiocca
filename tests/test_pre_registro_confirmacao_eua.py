@@ -223,3 +223,53 @@ def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> No
         assert rel(reserva.MANIFESTO_DA_CONFIRMACAO) in secoes["2. "] and rel(sec.MANIFESTO) in secoes["2. "]
         for p in (*relatorio.PASTAS.values(), relatorio.DESVIOS):
             assert rel(p) in secoes["6. "], (lingua, p)
+
+
+REFERENCIA_GOW = (
+    "Gow, I. D., Ormazabal, G. {e} Taylor, D. J. (2010). Correcting for Cross-Sectional and Time-Series Dependence in "
+    "Accounting Research. *The Accounting Review* 85(2):483-512. DOI `10.2308/accr.2010.85.2.483`."
+)
+
+
+def test_dependencia_no_erro_gow_ormazabal_taylor_na_secao_1_1() -> None:
+    """Decisão de Roberto de 08/12/2026: na seção 1.1, ao lado da correção de escala, o parágrafo sobre a dependência
+    que o bootstrap por companhia cobre e a que não cobre, com "compatível com" (nunca "causado por"), os desvios de z
+    sem efeito, os 3 e 5 exercícios e as outras explicações prováveis; a referência no rascunho e na lista do
+    laboratório, nas duas línguas."""
+    from chiocca.confirmacao_eua import analises
+
+    cal = _json(RESULTADOS / "PODER-CALIBRACAO-v1.json")
+    n = cal["replicas_nulas"]
+    erros = {round(v / (2 * (n - 1)) ** 0.5, 3) for v in cal["escala_da_calibracao"].values()}
+    assert len(erros) == 1  # o erro de Monte Carlo de cada desvio, cerca de 0,034
+    assert (len(analises.EXERCICIOS_DA_INTERMEDIARIA), len(analises.EXERCICIOS)) == (3, 5)
+    frases = {
+        "pt": ("Gow, Ormazabal e Taylor, 2010", "é compatível com essa sobra",
+               "a intermediária terá 3 exercícios e a final 5",
+               "não deixar o erro subestimado gerar falso positivo", "as secundárias continuam sem fator",
+               "Outras explicações prováveis", "500 réplicas sem efeito", "causado por"),
+        "en": ("Gow, Ormazabal and Taylor, 2010", "is compatible with that remainder",
+               "the interim will have 3 fiscal years and the final 5",
+               "not letting an underestimated error produce a false positive",
+               "the secondary questions remain without a factor", "Other likely explanations", "500 replicates without",
+               "caused by"),
+    }  # fmt: skip
+    pop = cal["populacao"]
+    for lingua, texto in _textos().items():
+        s11 = texto[texto.index("### 1.1 ") : texto.index("### 1.2 ")]
+        paragrafo = next(x for x in s11.splitlines() if "Gow, Ormazabal" in x)
+        assert s11.index("Correção de escala" if lingua == "pt" else "Scale correction") < s11.index(paragrafo)
+        *presentes, proibida = frases[lingua]
+        for frase in presentes:
+            assert frase in paragrafo, (lingua, frase)
+        assert proibida not in texto
+        for v in cal["escala_da_calibracao"].values():
+            assert _num(v, 4, lingua) in paragrafo
+        assert _num(next(iter(erros)), 3, lingua) in paragrafo
+        assert _num(pop["positivas"], 0, lingua) in paragrafo and _num(pop["empresa_anos"], 0, lingua) in paragrafo
+        ref = REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and")
+        assert f"- {ref}" in _secao(texto, "## 11. ")
+    lab = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
+    for lingua, caminho in lab.items():
+        lista = _secao(caminho.read_text(encoding="utf-8"), "## 11. ")
+        assert "- " + REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and") in lista
