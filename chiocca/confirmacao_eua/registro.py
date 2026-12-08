@@ -8,7 +8,7 @@ carimbado antes de 31/03/2027 e da aprovação de Roberto. O registro guarda, co
 - `congelado_em`, `prazo` (31/03/2027) e `primeira_leitura` (a data da primeira análise, `analises.ANALISES`);
 - `python` e `requirements_lock_sha256`;
 - `codigo`: o fecho dos imports do cálculo, medido num processo novo, mais este módulo; o `chiocca/v2/lacre.py` entra
-  sem o bloco da abertura, como nos registros anteriores (`chiocca.v2.estudo2.registro.sha256_registrado`);
+  sem o bloco da abertura, como nos registros anteriores (`sha256_registrado`, pelo registro do estudo dos EUA);
 - `entradas_versionadas`: os arquivos versionados que o cálculo lê ou que a seção 4 do texto cita: a referência de
   cobertura de 2020 a 2024, o manifesto do estudo (decisão de Roberto de 08/12/2026), o resultado registrado do estudo
   dos EUA (as planejadas), a simulação sequencial (a fração esperada) e a calibração (os fatores de escala);
@@ -38,8 +38,7 @@ from typing import Any
 
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises
-from chiocca.v2.estudo2 import abertura
-from chiocca.v2.estudo2.registro import LACRE
+from chiocca.eua import registro as registro_dos_eua
 
 REGISTRO = RAIZ / "docs" / "confirmacao_eua_codigo_congelado.json"  # ainda não existe: só no congelamento
 TEXTO_REGISTRADO = "docs/pre-registro-confirmacao-eua.md"  # o nome do texto depois do registro (lista, seção 4)
@@ -69,12 +68,11 @@ LINHA_DA_SECAO_4 = re.compile(r"^\| [^|\n]+ \| `([^`]+)` \| `([0-9a-f]{7})` \| `
 
 
 def sha256_de(caminho: str, raiz: Path = RAIZ) -> str:
-    """O SHA-256 de um arquivo do repositório; o do lacre, sem o bloco da abertura (a regra de `sha256_registrado`)."""
-    p = raiz / caminho
-    if caminho == LACRE:
-        sem_o_bloco = abertura.sem_o_bloco_da_abertura(p.read_text(encoding="utf-8"))
-        return hashlib.sha256(sem_o_bloco.encode("utf-8")).hexdigest()
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """O SHA-256 de um arquivo: no repositório, pela função dos registros anteriores (`sha256_registrado`, a mesma do
+    registro do estudo dos EUA: o lacre sem o bloco da abertura); numa árvore sintética dos testes, o dos bytes."""
+    if raiz.resolve() == RAIZ.resolve():
+        return registro_dos_eua.sha256_registrado(caminho)
+    return hashlib.sha256((raiz / caminho).read_bytes()).hexdigest()
 
 
 def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
