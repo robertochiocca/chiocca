@@ -425,8 +425,9 @@ def a_explicar(resultados: Mapping[str, Mapping[str, Any]], registrado: Mapping[
 
 
 def calendario(resultados: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
-    """O que cada análise do ensaio abriu e o que guardou antes do desfecho (a fração e as fronteiras); a estatística e
-    a decisão ficam só nas saídas inteiras, fora do Git."""
+    """O que cada análise do ensaio abriu e o que guardou antes do desfecho (a fração e as fronteiras); as estatísticas
+    e a decisão da final ficam só nas saídas inteiras, fora do Git. O que a final guarda antes do desfecho dela inclui
+    se a intermediária parou (o c2 só existe quando ela não parou)."""
     out: dict[str, Any] = {}
     for nome, r in resultados.items():
         x: dict[str, Any] = {

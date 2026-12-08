@@ -1,0 +1,760 @@
+{
+ "rotulo": {
+  "pt": "Ensaio do código, não é resultado.",
+  "en": "Code rehearsal, not a result."
+ },
+ "secao": "9.3",
+ "execucao": {
+  "commit": "577d24c181b8bdddbd79334ff0e0479005af7958",
+  "data_do_ensaio": "2026-12-08",
+  "inicio": "2026-12-08T14:41:07+00:00",
+  "fim": "2026-12-08T15:16:12+00:00",
+  "reamostragens": 10000,
+  "semente": 20270430,
+  "commit_da_comparacao": "577d24c181b8bdddbd79334ff0e0479005af7958",
+  "data_da_comparacao": "2026-12-08",
+  "entradas": {
+   "submissions.zip": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
+   "eua_dff.csv": "dde81ce4ff14adbff6fa161e0059bdafad19f047810a83d407b3dec72629602f",
+   "US-EXP-005-v1_empresa_anos.csv": "0d6d77a407eaebb0ed1f1e540e29c936c055a43f663d8a4c4e05cb05eb5a0ab1",
+   "confirmacao_eua_referencia_cobertura.json": "2e9b901cda19867fd2ec1643b699f899519a70ecb6d5764ba4375f83a2876998"
+  }
+ },
+ "planejadas": 13003,
+ "anos_das_planejadas": [
+  2013,
+  2017
+ ],
+ "analises": {
+  "ensaio_leitura_2018": {
+   "papel": "descricao",
+   "exercicios": [
+    2018
+   ],
+   "trimestres": [
+    "2018q1",
+    "2019q2"
+   ],
+   "ultima_data_8k": "2020-04-30",
+   "data_do_calculo": "2020-05-01",
+   "observadas": 2491,
+   "guardado_antes_do_desfecho": {},
+   "chegou_a_decisao": null,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_leitura_2019": {
+   "papel": "descricao",
+   "exercicios": [
+    2019
+   ],
+   "trimestres": [
+    "2019q1",
+    "2020q2"
+   ],
+   "ultima_data_8k": "2021-04-30",
+   "data_do_calculo": "2021-05-03",
+   "observadas": 2319,
+   "guardado_antes_do_desfecho": {},
+   "chegou_a_decisao": null,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_leitura_2020": {
+   "papel": "descricao",
+   "exercicios": [
+    2020
+   ],
+   "trimestres": [
+    "2020q1",
+    "2021q2"
+   ],
+   "ultima_data_8k": "2022-04-30",
+   "data_do_calculo": "2022-05-02",
+   "observadas": 2393,
+   "guardado_antes_do_desfecho": {},
+   "chegou_a_decisao": null,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_leitura_2021": {
+   "papel": "descricao",
+   "exercicios": [
+    2021
+   ],
+   "trimestres": [
+    "2021q1",
+    "2022q2"
+   ],
+   "ultima_data_8k": "2023-04-30",
+   "data_do_calculo": "2023-05-01",
+   "observadas": 2575,
+   "guardado_antes_do_desfecho": {},
+   "chegou_a_decisao": null,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_leitura_2022": {
+   "papel": "descricao",
+   "exercicios": [
+    2022
+   ],
+   "trimestres": [
+    "2022q1",
+    "2023q2"
+   ],
+   "ultima_data_8k": "2024-04-30",
+   "data_do_calculo": "2024-05-01",
+   "observadas": 2479,
+   "guardado_antes_do_desfecho": {},
+   "chegou_a_decisao": null,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_intermediaria": {
+   "papel": "intermediaria",
+   "exercicios": [
+    2018,
+    2019,
+    2020
+   ],
+   "trimestres": [
+    "2018q1",
+    "2021q2"
+   ],
+   "ultima_data_8k": "2022-04-30",
+   "data_do_calculo": "2022-05-02",
+   "observadas": 7203,
+   "guardado_antes_do_desfecho": {
+    "planejadas": 13003,
+    "fronteira": {
+     "t1": 0.553949088671845,
+     "testa": true,
+     "gasto": 0.008454025897739914,
+     "c1": 2.388701104978087
+    }
+   },
+   "fracao": {
+    "observadas": 7203,
+    "planejadas": 13003,
+    "observada": 0.553949088671845,
+    "esperada": 0.6067498800065513
+   },
+   "chegou_a_decisao": true,
+   "contas_abaixo_de_metade": 0
+  },
+  "ensaio_final": {
+   "papel": "final",
+   "exercicios": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022
+   ],
+   "trimestres": [
+    "2018q1",
+    "2023q2"
+   ],
+   "ultima_data_8k": "2024-04-30",
+   "data_do_calculo": "2024-05-01",
+   "observadas": 12257,
+   "guardado_antes_do_desfecho": {
+    "observadas_da_intermediaria": 7203,
+    "c2": 1.667517234246219,
+    "parou_na_intermediaria": false
+   },
+   "fracao": {
+    "observadas": 12257,
+    "planejadas": 13003,
+    "observada": 0.9426286241636546,
+    "esperada": 1.0
+   },
+   "chegou_a_decisao": true,
+   "contas_abaixo_de_metade": 0
+  }
+ },
+ "comparacao": {
+  "us_exp_005_de_2011_a_2024": {
+   "dr_decis_publicada": 0.01446388114171934,
+   "dr_decis_da_tabela": 0.01446388114171934,
+   "bate": true
+  },
+  "por_exercicio": {
+   "2018": {
+    "ensaio": {
+     "empresa_anos": 5651,
+     "fora_sem_versao_publica": 127,
+     "fora_financeira": 1260,
+     "fora_spac": 114,
+     "fora_sem_receita": 621,
+     "nao_financeiras": 3529,
+     "avaliadas_v1": 2491,
+     "em_alerta_v1": 311,
+     "positivas": 35,
+     "positivas_em_alerta": 6,
+     "dr_simples": 0.005989852208029736,
+     "dr_decis": 0.001024097567412498,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "empresa_anos": 5781,
+     "fora_sem_versao_publica": 257,
+     "fora_financeira": 1260,
+     "fora_spac": 114,
+     "fora_sem_receita": 621,
+     "nao_financeiras": 3529,
+     "avaliadas_v1": 2491,
+     "em_alerta_v1": 311,
+     "positivas": 35,
+     "positivas_em_alerta": 6,
+     "dr_simples": 0.005989852208029736
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 2491,
+     "em_alerta_v1": 311,
+     "positivas": 35,
+     "positivas_em_alerta": 6,
+     "dr_decis": 0.001024097567412498,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "empresa_anos": false,
+     "fora_sem_versao_publica": false,
+     "fora_financeira": true,
+     "fora_spac": true,
+     "fora_sem_receita": true,
+     "nao_financeiras": true,
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_simples": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   },
+   "2019": {
+    "ensaio": {
+     "empresa_anos": 5472,
+     "fora_sem_versao_publica": 289,
+     "fora_financeira": 1192,
+     "fora_spac": 124,
+     "fora_sem_receita": 589,
+     "nao_financeiras": 3278,
+     "avaliadas_v1": 2319,
+     "em_alerta_v1": 304,
+     "positivas": 28,
+     "positivas_em_alerta": 6,
+     "dr_simples": 0.008818727961342561,
+     "dr_decis": 0.004813613931877223,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "empresa_anos": 5623,
+     "fora_sem_versao_publica": 440,
+     "fora_financeira": 1192,
+     "fora_spac": 124,
+     "fora_sem_receita": 589,
+     "nao_financeiras": 3278,
+     "avaliadas_v1": 2319,
+     "em_alerta_v1": 304,
+     "positivas": 28,
+     "positivas_em_alerta": 6,
+     "dr_simples": 0.008818727961342561
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 2319,
+     "em_alerta_v1": 304,
+     "positivas": 28,
+     "positivas_em_alerta": 6,
+     "dr_decis": 0.004813613931877223,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "empresa_anos": false,
+     "fora_sem_versao_publica": false,
+     "fora_financeira": true,
+     "fora_spac": true,
+     "fora_sem_receita": true,
+     "nao_financeiras": true,
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_simples": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   },
+   "2020": {
+    "ensaio": {
+     "empresa_anos": 5661,
+     "fora_sem_versao_publica": 143,
+     "fora_financeira": 1187,
+     "fora_spac": 269,
+     "fora_sem_receita": 625,
+     "nao_financeiras": 3437,
+     "avaliadas_v1": 2393,
+     "em_alerta_v1": 310,
+     "positivas": 41,
+     "positivas_em_alerta": 13,
+     "dr_simples": 0.028493333126848687,
+     "dr_decis": 0.028355669132762083,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "empresa_anos": 5780,
+     "fora_sem_versao_publica": 262,
+     "fora_financeira": 1187,
+     "fora_spac": 269,
+     "fora_sem_receita": 625,
+     "nao_financeiras": 3437,
+     "avaliadas_v1": 2393,
+     "em_alerta_v1": 310,
+     "positivas": 41,
+     "positivas_em_alerta": 13,
+     "dr_simples": 0.028493333126848687
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 2393,
+     "em_alerta_v1": 310,
+     "positivas": 41,
+     "positivas_em_alerta": 13,
+     "dr_decis": 0.028355669132762083,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "empresa_anos": false,
+     "fora_sem_versao_publica": false,
+     "fora_financeira": true,
+     "fora_spac": true,
+     "fora_sem_receita": true,
+     "nao_financeiras": true,
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_simples": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   },
+   "2021": {
+    "ensaio": {
+     "empresa_anos": 6421,
+     "fora_sem_versao_publica": 102,
+     "fora_financeira": 1188,
+     "fora_spac": 619,
+     "fora_sem_receita": 778,
+     "nao_financeiras": 3734,
+     "avaliadas_v1": 2575,
+     "em_alerta_v1": 372,
+     "positivas": 57,
+     "positivas_em_alerta": 11,
+     "dr_simples": 0.00868927513312736,
+     "dr_decis": 0.011105208231900891,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "empresa_anos": 6482,
+     "fora_sem_versao_publica": 163,
+     "fora_financeira": 1188,
+     "fora_spac": 619,
+     "fora_sem_receita": 778,
+     "nao_financeiras": 3734,
+     "avaliadas_v1": 2575,
+     "em_alerta_v1": 372,
+     "positivas": 57,
+     "positivas_em_alerta": 11,
+     "dr_simples": 0.00868927513312736
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 2575,
+     "em_alerta_v1": 372,
+     "positivas": 57,
+     "positivas_em_alerta": 11,
+     "dr_decis": 0.011105208231900891,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "empresa_anos": false,
+     "fora_sem_versao_publica": false,
+     "fora_financeira": true,
+     "fora_spac": true,
+     "fora_sem_receita": true,
+     "nao_financeiras": true,
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_simples": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   },
+   "2022": {
+    "ensaio": {
+     "empresa_anos": 6186,
+     "fora_sem_versao_publica": 155,
+     "fora_financeira": 1175,
+     "fora_spac": 422,
+     "fora_sem_receita": 803,
+     "nao_financeiras": 3631,
+     "avaliadas_v1": 2479,
+     "em_alerta_v1": 324,
+     "positivas": 61,
+     "positivas_em_alerta": 12,
+     "dr_simples": 0.014299218011514993,
+     "dr_decis": 0.014996152239325366,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "empresa_anos": 6252,
+     "fora_sem_versao_publica": 221,
+     "fora_financeira": 1175,
+     "fora_spac": 422,
+     "fora_sem_receita": 803,
+     "nao_financeiras": 3631,
+     "avaliadas_v1": 2479,
+     "em_alerta_v1": 324,
+     "positivas": 61,
+     "positivas_em_alerta": 12,
+     "dr_simples": 0.014299218011514993
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 2479,
+     "em_alerta_v1": 324,
+     "positivas": 61,
+     "positivas_em_alerta": 12,
+     "dr_decis": 0.014996152239325366,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "empresa_anos": false,
+     "fora_sem_versao_publica": false,
+     "fora_financeira": true,
+     "fora_spac": true,
+     "fora_sem_receita": true,
+     "nao_financeiras": true,
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_simples": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   }
+  },
+  "juntos": {
+   "ensaio_intermediaria": {
+    "exercicios": [
+     2018,
+     2019,
+     2020
+    ],
+    "ensaio": {
+     "avaliadas_v1": 7203,
+     "em_alerta_v1": 925,
+     "positivas": 104,
+     "positivas_em_alerta": 25,
+     "dr_decis": 0.011216065572171597,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "avaliadas_v1": 7203,
+     "em_alerta_v1": 925,
+     "positivas": 104,
+     "positivas_em_alerta": 25
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 7203,
+     "em_alerta_v1": 925,
+     "positivas": 104,
+     "positivas_em_alerta": 25,
+     "dr_decis": 0.011216065572171597,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   },
+   "ensaio_final": {
+    "exercicios": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ],
+    "ensaio": {
+     "avaliadas_v1": 12257,
+     "em_alerta_v1": 1621,
+     "positivas": 222,
+     "positivas_em_alerta": 48,
+     "dr_decis": 0.01196077749152679,
+     "decis_fora": 0
+    },
+    "registrado": {
+     "avaliadas_v1": 12257,
+     "em_alerta_v1": 1621,
+     "positivas": 222,
+     "positivas_em_alerta": 48
+    },
+    "us_exp_005": {
+     "avaliadas_v1": 12257,
+     "em_alerta_v1": 1621,
+     "positivas": 222,
+     "positivas_em_alerta": 48,
+     "dr_decis": 0.01196077749152679,
+     "decis_fora": 0
+    },
+    "bate_com_o_registrado": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true
+    },
+    "bate_com_o_us_exp_005": {
+     "avaliadas_v1": true,
+     "em_alerta_v1": true,
+     "positivas": true,
+     "positivas_em_alerta": true,
+     "dr_decis": true
+    }
+   }
+  },
+  "explicacoes": {
+   "2018": {
+    "exercicio": 2018,
+    "empresa_anos_na_leitura_anual": 5651,
+    "empresa_anos_ate_2025q4": 5781,
+    "so_depois_da_leitura_anual": 130,
+    "exclusao_das_que_so_aparecem_depois": {
+     "fora_sem_versao_publica": 130
+    },
+    "so_na_leitura_anual": "menos de 5",
+    "exclusao_igual_nas_comuns": true,
+    "nao_financeiras_comuns": 3529,
+    "colunas_diferentes_nas_nao_financeiras": [],
+    "versao_diferente_por_exclusao": {
+     "fora_sem_versao_publica": 127
+    },
+    "explica": true,
+    "trimestres": {
+     "leitura_anual": [
+      "2018q1",
+      "2019q2"
+     ],
+     "ate_o_fim_do_estudo": [
+      "2018q1",
+      "2025q4"
+     ]
+    }
+   },
+   "2019": {
+    "exercicio": 2019,
+    "empresa_anos_na_leitura_anual": 5472,
+    "empresa_anos_ate_2025q4": 5623,
+    "so_depois_da_leitura_anual": 151,
+    "exclusao_das_que_so_aparecem_depois": {
+     "fora_sem_versao_publica": 151
+    },
+    "so_na_leitura_anual": "menos de 5",
+    "exclusao_igual_nas_comuns": true,
+    "nao_financeiras_comuns": 3278,
+    "colunas_diferentes_nas_nao_financeiras": [],
+    "versao_diferente_por_exclusao": {
+     "fora_sem_versao_publica": 289
+    },
+    "explica": true,
+    "trimestres": {
+     "leitura_anual": [
+      "2019q1",
+      "2020q2"
+     ],
+     "ate_o_fim_do_estudo": [
+      "2019q1",
+      "2025q4"
+     ]
+    }
+   },
+   "2020": {
+    "exercicio": 2020,
+    "empresa_anos_na_leitura_anual": 5661,
+    "empresa_anos_ate_2025q4": 5780,
+    "so_depois_da_leitura_anual": 119,
+    "exclusao_das_que_so_aparecem_depois": {
+     "fora_sem_versao_publica": 119
+    },
+    "so_na_leitura_anual": "menos de 5",
+    "exclusao_igual_nas_comuns": true,
+    "nao_financeiras_comuns": 3437,
+    "colunas_diferentes_nas_nao_financeiras": [],
+    "versao_diferente_por_exclusao": {
+     "fora_sem_versao_publica": 143
+    },
+    "explica": true,
+    "trimestres": {
+     "leitura_anual": [
+      "2020q1",
+      "2021q2"
+     ],
+     "ate_o_fim_do_estudo": [
+      "2020q1",
+      "2025q4"
+     ]
+    }
+   },
+   "2021": {
+    "exercicio": 2021,
+    "empresa_anos_na_leitura_anual": 6421,
+    "empresa_anos_ate_2025q4": 6482,
+    "so_depois_da_leitura_anual": 61,
+    "exclusao_das_que_so_aparecem_depois": {
+     "fora_sem_versao_publica": 61
+    },
+    "so_na_leitura_anual": "menos de 5",
+    "exclusao_igual_nas_comuns": true,
+    "nao_financeiras_comuns": 3734,
+    "colunas_diferentes_nas_nao_financeiras": [],
+    "versao_diferente_por_exclusao": {
+     "fora_sem_versao_publica": 102
+    },
+    "explica": true,
+    "trimestres": {
+     "leitura_anual": [
+      "2021q1",
+      "2022q2"
+     ],
+     "ate_o_fim_do_estudo": [
+      "2021q1",
+      "2025q4"
+     ]
+    }
+   },
+   "2022": {
+    "exercicio": 2022,
+    "empresa_anos_na_leitura_anual": 6186,
+    "empresa_anos_ate_2025q4": 6252,
+    "so_depois_da_leitura_anual": 66,
+    "exclusao_das_que_so_aparecem_depois": {
+     "fora_sem_versao_publica": 66
+    },
+    "so_na_leitura_anual": "menos de 5",
+    "exclusao_igual_nas_comuns": true,
+    "nao_financeiras_comuns": 3631,
+    "colunas_diferentes_nas_nao_financeiras": [],
+    "versao_diferente_por_exclusao": {
+     "fora_sem_versao_publica": 155
+    },
+    "explica": true,
+    "trimestres": {
+     "leitura_anual": [
+      "2022q1",
+      "2023q2"
+     ],
+     "ate_o_fim_do_estudo": [
+      "2022q1",
+      "2025q4"
+     ]
+    }
+   }
+  },
+  "diferencas": [
+   {
+    "onde": "2018",
+    "contra": "registrado",
+    "campo": "empresa_anos",
+    "explicada": true
+   },
+   {
+    "onde": "2018",
+    "contra": "registrado",
+    "campo": "fora_sem_versao_publica",
+    "explicada": true
+   },
+   {
+    "onde": "2019",
+    "contra": "registrado",
+    "campo": "empresa_anos",
+    "explicada": true
+   },
+   {
+    "onde": "2019",
+    "contra": "registrado",
+    "campo": "fora_sem_versao_publica",
+    "explicada": true
+   },
+   {
+    "onde": "2020",
+    "contra": "registrado",
+    "campo": "empresa_anos",
+    "explicada": true
+   },
+   {
+    "onde": "2020",
+    "contra": "registrado",
+    "campo": "fora_sem_versao_publica",
+    "explicada": true
+   },
+   {
+    "onde": "2021",
+    "contra": "registrado",
+    "campo": "empresa_anos",
+    "explicada": true
+   },
+   {
+    "onde": "2021",
+    "contra": "registrado",
+    "campo": "fora_sem_versao_publica",
+    "explicada": true
+   },
+   {
+    "onde": "2022",
+    "contra": "registrado",
+    "campo": "empresa_anos",
+    "explicada": true
+   },
+   {
+    "onde": "2022",
+    "contra": "registrado",
+    "campo": "fora_sem_versao_publica",
+    "explicada": true
+   }
+  ],
+  "tudo_bate": false,
+  "toda_diferenca_explicada": true
+ }
+}

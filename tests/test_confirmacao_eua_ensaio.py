@@ -342,3 +342,90 @@ def test_o_relatorio_curto_com_as_diferencas_explicadas(rodado: tuple, painel: t
     c["toda_diferenca_explicada"] = False
     c["explicacoes"]["2020"]["explica"] = False
     assert "o diagnóstico dos trimestres não explica a diferença" in ensaio.documento_curto(r, "pt")
+
+
+# ---- os arquivos versionados do ensaio de 08/12/2026 (rodado fora do CI, nos arquivos já baixados) ----
+
+
+def test_a_referencia_versionada_de_2020_a_2024() -> None:
+    """A referência de cobertura (seção 5, itens 1 e 2): os exercícios de 2020 a 2024, os trimestres até 2025q2, só as
+    contas do mapa congelado, a média refeita da cobertura de cada exercício e as não financeiras iguais às do resultado
+    registrado."""
+    r = json.loads(ensaio.REFERENCIA.read_text(encoding="utf-8"))
+    assert r["exercicios"] == list(range(2020, 2025)) and r["trimestres"] == ["2020q1", "2025q2"]
+    assert re.fullmatch(r"[0-9a-f]{40}", r["execucao"]["commit"])
+    assert r["execucao"]["dff"] == ensaio.sha256(ensaio.dff.ARQUIVO)
+    contas = set(calculo.mapa.contas({}, "20201231")[0])
+    assert set(r["media"]) == contas and all(set(c) <= contas for c in r["por_exercicio"].values())
+    assert all(0 <= v <= 1 for c in r["por_exercicio"].values() for v in c.values() if v is not None)
+    media = ensaio.media_da_cobertura(r["por_exercicio"])
+    assert r["media"] == {k: pytest.approx(v, abs=1e-15) for k, v in media.items()}
+    assert ensaio.le_referencia() == r["media"]
+    por = json.loads(decisao.RESULTADO.read_text(encoding="utf-8"))["por_exercicio"]
+    assert r["nao_financeiras"] == {str(a): por[str(a)]["nao_financeiras"] for a in range(2020, 2025)}
+
+
+def test_o_resumo_versionado_do_ensaio() -> None:
+    """O resumo agregado: o rótulo, o commit do código que rodou, as entradas com o SHA-256 (a referência é a
+    versionada), as sete análises com os trimestres e os 8-K de cada uma, as planejadas de 2013 a 2017 e a comparação
+    refeita dos próprios números do resumo, com o diagnóstico de cada exercício com diferença; sem a estatística e sem
+    a decisão da final (a final guarda, antes do desfecho dela, só se a intermediária parou e o c2)."""
+    r = json.loads(ensaio.RESUMO.read_text(encoding="utf-8"))
+    assert r["rotulo"] == ensaio.ROTULO and r["secao"] == "9.3"
+    ex = r["execucao"]
+    assert re.fullmatch(r"[0-9a-f]{40}", ex["commit"]) and ex["reamostragens"] == 10000 and ex["semente"] == 20270430
+    assert re.fullmatch(r"[0-9a-f]{40}", ex["commit_da_comparacao"])
+    assert ex["data_da_comparacao"] >= ex["data_do_ensaio"]
+    assert ex["entradas"][ensaio.REFERENCIA.name] == ensaio.sha256(ensaio.REFERENCIA)
+    assert ex["entradas"]["eua_dff.csv"] == ensaio.sha256(ensaio.dff.ARQUIVO)
+    manifesto = {x["arquivo"]: x["sha256"] for x in calculo.sec.le_manifesto(calculo.sec.MANIFESTO)}
+    assert ex["entradas"]["submissions.zip"] == manifesto["edgar/submissions.zip"]
+    nomes = [f"ensaio_leitura_{a}" for a in range(2018, 2023)] + ["ensaio_intermediaria", "ensaio_final"]
+    assert list(r["analises"]) == nomes
+    for nome, a in r["analises"].items():
+        x = analises.ENSAIO[nome]
+        assert a["exercicios"] == list(x.exercicios) and a["ultima_data_8k"] == x.ultima_data_8k
+        assert a["trimestres"] == [x.primeiro_trimestre, x.ultimo_trimestre]
+    assert r["planejadas"] == decisao.planejadas(range(2013, 2018)) and r["anos_das_planejadas"] == [2013, 2017]
+    inter = r["analises"]["ensaio_intermediaria"]
+    fr = decisao.fronteira_intermediaria(decisao.fracao(inter["observadas"], r["planejadas"]))
+    assert inter["guardado_antes_do_desfecho"]["fronteira"] == fr.para_json()
+    final = r["analises"]["ensaio_final"]
+    assert final["observadas"] == sum(r["analises"][f"ensaio_leitura_{a}"]["observadas"] for a in range(2018, 2023))
+    assert inter["observadas"] == sum(r["analises"][f"ensaio_leitura_{a}"]["observadas"] for a in range(2018, 2021))
+    texto = json.dumps(r)
+    assert '"z"' not in texto and "rejeita" not in texto and "z_corrigida" not in texto
+    assert set(r["analises"]["ensaio_final"]["guardado_antes_do_desfecho"]) == {
+        "observadas_da_intermediaria",
+        "c2",
+        "parou_na_intermediaria",
+    }
+    c = r["comparacao"]
+    assert c["diferencas"] == ensaio.diferencas(c)
+    assert c["tudo_bate"] == (not c["diferencas"] and bool(c["us_exp_005_de_2011_a_2024"]["bate"]))
+    ok = bool(c["us_exp_005_de_2011_a_2024"]["bate"])
+    assert c["toda_diferenca_explicada"] == (ok and all(d["explicada"] for d in c["diferencas"]))
+    explicaveis = ensaio.EXPLICAVEIS
+    com_diferenca = [
+        a for a, x in c["por_exercicio"].items() if any(x["ensaio"][k] != x["registrado"][k] for k in explicaveis)
+    ]
+    assert sorted(c["explicacoes"]) == com_diferenca
+    for a, e in c["explicacoes"].items():
+        assert e["exercicio"] == int(a) and e["trimestres"]["ate_o_fim_do_estudo"] == [f"{a}q1", "2025q4"]
+        assert e["trimestres"]["leitura_anual"] == r["analises"][f"ensaio_leitura_{a}"]["trimestres"]
+    assert c["us_exp_005_de_2011_a_2024"]["dr_decis_publicada"] == ensaio._dr_publicada_do_005()
+    por = json.loads(decisao.RESULTADO.read_text(encoding="utf-8"))["por_exercicio"]
+    for ano, x in c["por_exercicio"].items():
+        reg = {k: v for k, v in ensaio.do_registrado(por[ano]).items() if k != "_bruto"}
+        assert x["registrado"] == reg
+        assert x["bate_com_o_registrado"] == ensaio.confere(x["ensaio"], reg, ensaio.CONTAGENS, ["dr_simples"])
+        assert x["bate_com_o_us_exp_005"] == ensaio.confere(
+            x["ensaio"], x["us_exp_005"], ensaio.DO_LABORATORIO, ["dr_decis"]
+        )
+        assert x["ensaio"]["avaliadas_v1"] == r["analises"][f"ensaio_leitura_{ano}"]["observadas"]
+
+
+def test_o_relatorio_curto_versionado_sai_do_resumo() -> None:
+    r = json.loads(ensaio.RESUMO.read_text(encoding="utf-8"))
+    for lang, caminho in ensaio.RELATORIOS.items():
+        assert caminho.read_text(encoding="utf-8") == ensaio.documento_curto(r, lang), lang
