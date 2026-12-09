@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/chiocca/previa-mapa/_next/static/chunks/11_dcd-mct8fv.js"
+3:"/chiocca/previa-mapa/_next/static/chunks/3u2bugaj4mo1t.js"
+4:I[62949,["$2","$3"],"ProvedorIdioma"]
+5:I[96760,["$2","$3"],"default"]
+6:I[39756,["$2","$3"],"default"]
+7:I[37457,["$2","$3"],"default"]
+8:"/chiocca/previa-mapa/_next/static/chunks/09glzkb_jmr7z.js"
+9:I[36768,["$2","$3","$8"],"default"]
+a:I[78687,["$2","$3"],"default"]
+b:I[68863,["$2","$3"],"default"]
+f:I[47257,["$2","$3"],"ClientPageRoot"]
+12:I[97367,["$2","$3"],"OutletBoundary"]
+13:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$2","$3"],"$15"]
+18:"MetadataBoundary"
+19:I[97367,["$2","$3"],"$18"]
+1b:I[68027,["$2","$3"],"default",1]
+:HL["/chiocca/previa-mapa/_next/static/chunks/12zp5lmvqrvbm.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","$Lf",null,{"Component":"$9","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@10","$@11"]}}],[["$","script","script-0",{"src":"/chiocca/previa-mapa/_next/static/chunks/09glzkb_jmr7z.js","async":true,"nonce":"$undefined"}]],["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}],"p":false,"v":null}}]]
+c:[["children",{"s":"/_not-found","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$d"},"c":"$Qe"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/chiocca/previa-mapa/_next/static/chunks/12zp5lmvqrvbm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/chiocca/previa-mapa/_next/static/chunks/11_dcd-mct8fv.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/chiocca/previa-mapa/_next/static/chunks/3u2bugaj4mo1t.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"pt-BR","suppressHydrationWarning":true,"children":[["$","head",null,{"children":[["$","meta",null,{"httpEquiv":"Content-Security-Policy","content":"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"}],["$","meta",null,{"name":"referrer","content":"strict-origin-when-cross-origin"}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"\n(function(){\n  try{\n    var t = localStorage.getItem(\"chiocca-tema\") ||\n      (matchMedia(\"(prefers-color-scheme: dark)\").matches ? \"dark\" : \"light\");\n    document.documentElement.setAttribute(\"data-theme\", t);\n  }catch(e){}\n})();"}}]]}],["$","body",null,{"children":["$","$L4",null,{"children":[["$","$L5",null,{}],["$","main",null,{"id":"conteudo","className":"wrap","children":["$","$L6",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L7",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","$L9",null,{}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$La",null,{}],["$","$Lb",null,{}]]}]}]]}]]}],"p":false,"v":null},"c":"$Qc"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L16",null,{"children":"$L17"}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":"$L1a"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$1b",[["$","link","0",{"rel":"stylesheet","href":"/chiocca/previa-mapa/_next/static/chunks/12zp5lmvqrvbm.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","l":"$undefined","p":"$undefined","d":"$undefined","b":"TeQBpgYF6H7zPpdHmAUbe"}
+d:C
+10:{}
+11:"$e:0:1:d:r:props:children:0:props:serverProvidedParams:params"
+17:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]
+14:null
+1a:[["$","title","0",{"children":"Chiocca — alerta, não acusação"}],["$","meta","1",{"name":"description","content":"Sinais estatísticos sobre demonstrações financeiras públicas de companhias abertas brasileiras, como eram em cada data. Não é acusação, não é recomendação de investimento."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}]]
