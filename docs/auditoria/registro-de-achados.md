@@ -204,7 +204,7 @@ Nenhuma regra da última categoria pode mudar um número registrado: a conta rep
 
 # Passada 2: o resto (BR-nn)
 
-Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e a gravidade proposta do BR-14 passa para BAIXA.
+Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e as gravidades BAIXA do BR-14 e do BR-15 foram aceitas por Roberto no mesmo dia.
 
 ## Gravidade MÉDIA
 
@@ -312,12 +312,12 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 | 2022 | cópias de 23/11/2026 e de 08/12/2026, não os bytes do lacre (a mesma contagem nas duas) | 729 | 11 | 0 | 0 |
 | 2023 | cópias de 23/11/2026 e de 08/12/2026, não os bytes do lacre (a mesma contagem nas duas) | 718 | 20 | 0 | 0 |
 
-- **Resultado:** nenhuma empresa-ano de 2010 a 2023 tem a conta da DVA repetida na mesma coluna com valores diferentes. As repetições só de valores iguais aparecem a partir de 2021 e crescem em 2022 e 2023; nelas, a primeira linha tem o valor das outras, e a depreciação sai a mesma pela emenda 8 e pelo código.
+- **Resultado:** nenhuma empresa-ano de 2010 a 2023 tem a conta da DVA repetida na mesma coluna com valores diferentes. As repetições só de valores iguais aparecem a partir de 2021 e crescem em 2022 e 2023; nelas, a primeira linha tem o valor das outras, e a depreciação sai a mesma pela emenda 8 e pelo código. A contagem de 2022 e 2023 não foi feita nos bytes do lacre, que não estão aqui, e as duas cópias disponíveis, a de 23/11/2026 e a de 08/12/2026, deram o mesmo resultado.
 - **Impacto:** o caso que mudaria um número é o da conta escolhida repetida na mesma coluna com valores diferentes numa empresa-ano do DEPI pela DVA (não financeiras do plano não financeiro, versão dos dados abertos, DEPI do v1 não calculável): pela emenda 8, a depreciação da DVA ficaria não calculável e o DEPI ficaria como no v1; pelo código, entra o primeiro valor, e o M-score do v2 pode ser outro. O código congelado não desvia do texto registrado do v2, que não trata do caso: a diferença é entre duas regras do projeto. De 2010 a 2023, nos arquivos e nas versões contados, o caso não ocorre. Os exercícios de 2024 e 2025, os da lista lacrada do v2, não são lidos, e o caso não está medido neles.
 - **Gravidade proposta de novo: BAIXA (era MÉDIA).** Pelo critério de Roberto (ALTA se a leitura soma as repetidas e há ao menos um caso no universo do v2), não é ALTA: a leitura não soma, fica com a primeira linha, e nenhum caso de valores diferentes apareceu de 2010 a 2023. Fica a lacuna de documentação: a regra da primeira linha está só no docstring do código congelado, não no pré-registro do v2.
 - **Como verificar:** `sed -n 1,10p chiocca/v2/motor_v2/dva.py` e `sed -n 56,64p chiocca/v2/motor_v2/dva.py`; `python -m pytest tests/test_v2_motor_v2_br14_br15.py`, que confere a leitura com dados sintéticos e os números desta seção e da do BR-15 com o JSON; com os zips de 2010 a 2023, `python -m chiocca.v2.motor_v2_br14_br15`.
 - **Correção proposta:** nada muda no código congelado, na lista lacrada nem em arquivo registrado, e nenhum recálculo de lista é proposto. A forma de tratar o efeito na avaliação do braço do v2 fica para uma decisão de Roberto antes de 31/05/2027.
-- **Situação:** aberto; registrado em 09/12/2026 e lido e contado no mesmo dia, sem correção. A gravidade proposta espera a decisão de Roberto.
+- **Situação:** gravidade BAIXA aceita por Roberto (09/12/2026). A lacuna de documentação da regra da primeira linha fica registrada neste achado, sem mudança no código congelado. Aberto só até a decisão de Roberto sobre o tratamento na avaliação do braço do v2, antes de 31/05/2027.
 - **Estudos congelados afetados:** nenhum arquivo muda.
 
 ### BR-15 · As duas DFCs numa chave só, depois da regra das contas repetidas
@@ -331,7 +331,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Gravidade proposta de novo: BAIXA (a mesma).** Pelo critério de Roberto, o caminho do Benford soma as duas DFCs na contagem, e um caso no universo do v2 faria a gravidade proposta subir para ALTA; nenhum caso apareceu de 2010 a 2023, e o ENET traz uma DFC só por documento.
 - **Como verificar:** `sed -n 57,60p chiocca/v2/comparativo.py` e `sed -n 42,60p chiocca/v2/motor_v2/benford.py`; o teste e o script do BR-14.
 - **Correção proposta:** nada muda no código congelado, na lista lacrada nem em arquivo registrado, e nenhum recálculo de lista é proposto. O tratamento na avaliação do braço do v2, se houver algum, fica para a mesma decisão de Roberto do BR-14, antes de 31/05/2027.
-- **Situação:** aberto; registrado em 09/12/2026 e lido e contado no mesmo dia, sem correção. A gravidade proposta espera a decisão de Roberto.
+- **Situação:** gravidade BAIXA aceita por Roberto (09/12/2026), sem mudança no código congelado. Aberto só até a mesma decisão do BR-14, antes de 31/05/2027.
 - **Estudos congelados afetados:** nenhum arquivo muda.
 
 ### BR-06 · Produção

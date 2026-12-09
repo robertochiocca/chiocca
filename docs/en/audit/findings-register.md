@@ -204,7 +204,7 @@ No rule in the last category can change a registered number: the repeated accoun
 
 # Pass 2: the rest (BR-nn)
 
-No pass 2 finding has HIGH severity: nothing that was checked changes a registered Brazilian result. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the proposed severity of BR-14 goes down to LOW.
+No pass 2 finding has HIGH severity: nothing that was checked changes a registered Brazilian result. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the LOW severities of BR-14 and BR-15 were accepted by Roberto on the same day.
 
 ## MEDIUM severity
 
@@ -312,12 +312,12 @@ No pass 2 finding has HIGH severity: nothing that was checked changes a register
 | 2022 | copies of 2026-11-23 and 2026-12-08, not the seal bytes (the same count in both) | 729 | 11 | 0 | 0 |
 | 2023 | copies of 2026-11-23 and 2026-12-08, not the seal bytes (the same count in both) | 718 | 20 | 0 | 0 |
 
-- **Result:** no company-year from 2010 to 2023 has the DVA account repeated in the same column with different values. Repetitions of equal values only appear from 2021 and grow in 2022 and 2023; in them, the first line has the value of the others, and the depreciation comes out the same under amendment 8 and under the code.
+- **Result:** no company-year from 2010 to 2023 has the DVA account repeated in the same column with different values. Repetitions of equal values only appear from 2021 and grow in 2022 and 2023; in them, the first line has the value of the others, and the depreciation comes out the same under amendment 8 and under the code. The 2022 and 2023 count was not done on the seal bytes, which are not here, and the two available copies, of 2026-11-23 and 2026-12-08, gave the same result.
 - **Impact:** the case that would change a number is the chosen account repeated in the same column with different values in a DEPI-from-DVA company-year (non-financial companies on the non-financial chart of accounts, open-data version, v1 DEPI not computable): under amendment 8, the DVA depreciation would be not computable and the DEPI would stay as in v1; under the code, the first value enters, and the v2 M-score can be different. The frozen code does not deviate from the registered v2 text, which does not address the case: the difference is between two rules of the project. From 2010 to 2023, in the files and versions counted, the case does not occur. Fiscal years 2024 and 2025, those of the sealed v2 list, are not read, and the case is not measured in them.
 - **Severity proposed again: LOW (it was MEDIUM).** Under Roberto's criterion (HIGH if the reading sums the repeated lines and there is at least one case in the v2 universe), it is not HIGH: the reading does not sum, it keeps the first line, and no case of different values appeared from 2010 to 2023. The documentation gap remains: the first-line rule is only in the docstring of the frozen code, not in the v2 pre-registration.
 - **How to verify:** `sed -n 1,10p chiocca/v2/motor_v2/dva.py` and `sed -n 56,64p chiocca/v2/motor_v2/dva.py`; `python -m pytest tests/test_v2_motor_v2_br14_br15.py`, which checks the reading with synthetic data and the numbers of this section and of the BR-15 one against the JSON; with the 2010 to 2023 zips, `python -m chiocca.v2.motor_v2_br14_br15`.
 - **Proposed correction:** nothing changes in the frozen code, in the sealed list or in any registered file, and no list recomputation is proposed. How to handle the effect in the evaluation of the v2 arm is left to a decision by Roberto before 2027-05-31.
-- **Status:** open; registered on 2026-12-09 and read and counted on the same day, without correction. The proposed severity awaits Roberto's decision.
+- **Status:** LOW severity accepted by Roberto (2026-12-09). The documentation gap of the first-line rule stays registered in this finding, with no change to the frozen code. Open only until Roberto's decision on the handling in the evaluation of the v2 arm, before 2027-05-31.
 - **Frozen studies affected:** no file changes.
 
 ### BR-15 · The two DFCs under one key, after the repeated-accounts rule
@@ -331,7 +331,7 @@ No pass 2 finding has HIGH severity: nothing that was checked changes a register
 - **Severity proposed again: LOW (the same).** Under Roberto's criterion, the Benford path adds up both DFCs in the count, and one case in the v2 universe would raise the proposed severity to HIGH; no case appeared from 2010 to 2023, and ENET brings a single DFC per document.
 - **How to verify:** `sed -n 57,60p chiocca/v2/comparativo.py` and `sed -n 42,60p chiocca/v2/motor_v2/benford.py`; the BR-14 test and script.
 - **Proposed correction:** nothing changes in the frozen code, in the sealed list or in any registered file, and no list recomputation is proposed. The handling in the evaluation of the v2 arm, if any, is left to the same decision by Roberto as BR-14, before 2027-05-31.
-- **Status:** open; registered on 2026-12-09 and read and counted on the same day, without correction. The proposed severity awaits Roberto's decision.
+- **Status:** LOW severity accepted by Roberto (2026-12-09), with no change to the frozen code. Open only until the same decision as BR-14, before 2027-05-31.
 - **Frozen studies affected:** no file changes.
 
 ### BR-06 · Production
