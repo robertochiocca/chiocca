@@ -204,7 +204,7 @@ Nenhuma regra da última categoria pode mudar um número registrado: a conta rep
 
 # Passada 2: o resto (BR-nn)
 
-Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C.
+Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles.
 
 ## Gravidade MÉDIA
 
@@ -250,6 +250,17 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
   - **4ª execução** (run 17, `903e782`, na main, 07/12/2026, depois da republicação oficial da demonstração, gh-pages `00231b9`): os 19 passos antes dos testes passaram, com as mesmas tabelas de montagem, do ENET e de sinais da 3ª (6.938 empresa-anos não financeiras e 517 financeiras); 62 arquivos baixados, 52 iguais ao manifesto e 10 diferentes (os mesmos da 2ª e da 3ª); a guarda do lacre não achou nada fora dele (no FRE de 2024, as mesmas 1.897 de 5.115 versões recebidas depois de 31/12/2024, sem uso pelo produto); a demonstração pública (1.299 arquivos, 267 investigações) e os 96 documentos do leitor, sem falha; a contagem do BR-12, igual às anteriores. O diagnóstico mostra os quatro exemplos e as três entradas da amostra da demonstração iguais aos guardados depois de ignorar os dois campos voláteis. Nos testes, 821 passaram, 6 pularam (os mesmos motivos da 2ª e da 3ª) e nenhum falhou; os sete testes que pulavam por falta de dados passaram, entre eles `test_amostra_da_demonstracao_real_igual_a_api`, que falhou na 3ª.
 - **Situação: fechado, resolvido (07/12/2026), pela 4ª execução (run 17, `903e782`, na main), que passou inteira.** O FRE de 2024 regerado pela CVM fica anotado como causa externa sem efeito. O CI automático continua sem os dados do estudo 1, e os sete testes seguem pulando nele; a reprodução fica com o job manual, que continua no repositório.
 
+### BR-14 · A DVA do v2 fora da regra das contas repetidas (emenda 8)
+
+- **Classificação:** POTENTIAL ISSUE — REQUIRES INVESTIGATION, mais DOCUMENTATION GAP; gravidade MÉDIA proposta.
+- **Onde:** `chiocca/v2/motor_v2/dva.py`, congelado no registro do v2: `le` (linhas 42 a 53) lê os arquivos da DVA direto do zip da DFP, sem passar por `chiocca.base.como_era`; `depreciacao` (linha 64) fica com a primeira linha de cada empresa-ano, tipo, versão e coluna (`sort_values("preferencia", kind="stable").drop_duplicates([*CHAVE, "ordem"])`), sem comparar valores. O docstring (linha 9) escreve a regra: "Se a mesma conta e coluna aparecem mais de uma vez, vale a primeira linha do arquivo". Chamada em `chiocca/v2/motor_v2/lista.py`, linha 116, e usada por `motor.aplica_depi_dva`.
+- **Descrição:** pela emenda 8 do estudo 1 (`docs/base.md`), a conta repetida na mesma demonstração fica uma se os valores são iguais e deixa a empresa-ano não calculável se são diferentes. BPA, BPP, DRE e DFC passam por essa regra em `base._deduplica`; a DVA, que só o v2 lê, não passa: com a conta da depreciação repetida na mesma coluna e valores diferentes, vale o primeiro valor na ordem do arquivo. O pré-registro do v2 (seção 3.1) não trata do caso; a regra da primeira linha está só no docstring do código congelado.
+- **Impacto:** só nas empresa-anos do DEPI pela DVA (não financeiras do plano não financeiro, versão dos dados abertos, DEPI do v1 não calculável) em que a conta escolhida aparece mais de uma vez na mesma coluna com valores diferentes. Nelas, pela emenda 8, a depreciação da DVA ficaria não calculável e o DEPI ficaria como no v1; pelo código, entra o primeiro valor, e o M-score do v2 pode ser outro. O código congelado não desvia do texto registrado do v2, que não trata do caso: a diferença é entre duas regras do projeto e afeta a interpretação. Não contado: a base de 2010 a 2023 não está aqui, e nada de 2024 e 2025 é lido. Na base, contas repetidas existem (`docs/base.md`: 5 empresa-anos com valores diferentes e 22 com valores iguais), o que torna o caso possível na DVA.
+- **Como verificar:** `sed -n 1,10p chiocca/v2/motor_v2/dva.py` e `sed -n 56,64p chiocca/v2/motor_v2/dva.py`. Nenhum teste cobre a conta da DVA repetida: `tests/test_v2_motor_v2.py` confere a preferência entre as contas, não a repetição.
+- **Correção proposta, para Roberto decidir:** nada muda no código congelado. Uma contagem agregada, sem rótulo e só de 2010 a 2023, no job manual do BR-03, como a do BR-12: empresa-anos candidatas ao DEPI pela DVA em que a conta escolhida aparece repetida na mesma coluna, com valores iguais e com valores diferentes. Sem nenhum caso de valores diferentes, fecha como NO ISSUE IDENTIFIED para 2010 a 2023, com a regra da primeira linha anotada; com algum, a gravidade proposta sobe para ALTA, porque a mesma regra calculou a lista lacrada do v2.
+- **Situação:** aberto; registrado em 09/12/2026, sem correção.
+- **Estudos congelados afetados:** nenhum arquivo muda.
+
 ## Gravidade BAIXA
 
 ### BR-04 · Regras de cálculo só no catálogo ou no docstring
@@ -287,6 +298,16 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Correção proposta:** só registrar; se Roberto quiser, a leitura pode ser fixada antes da avaliação de 2027.
 - **Situação: leitura fixada (30/11/2026, `bdbb839`),** numa nota datada nas notas para o relatório da avaliação secundária (plano do v2, PT e EN), antes de qualquer leitura do índice da DFP de 2026: "posterior ao commit" se lê por dia, e a entrega no próprio dia 23/11/2026 não é prospectiva, como o código congelado faz. Não é emenda.
 
+### BR-15 · As duas DFCs numa chave só, depois da regra das contas repetidas
+
+- **Classificação:** POTENTIAL ISSUE — REQUIRES INVESTIGATION; gravidade BAIXA proposta pela leitura do código, como no BR-12, **não verificada** (sem a base brasileira).
+- **Onde:** `chiocca/v2/comparativo.py`, `_coluna` (linhas 57 a 60), congelado no registro do v2 (conjunto da avaliação) e no do estudo 2 (conjunto da secundária): `DFC_MI` e `DFC_MD` viram `DFC`, e `drop_duplicates(["dem", "cd_conta"])` fica com a primeira linha de cada código, sem comparar valores. Usada por `chiocca/v2/estudo2/secundaria.py`, `republicacoes` (linha 83), na versão usada de t e na de t+1. No mesmo caso, `chiocca/v2/motor_v2/benford.py`, `contagens` (linhas 42 a 60), conta os números das duas DFCs.
+- **Descrição:** a emenda 8 compara contas da mesma demonstração (`base._deduplica`, com a chave demonstração, coluna e código), e `DFC_MI` e `DFC_MD` são demonstrações diferentes. Se a versão usada dos dados abertos tiver as duas DFCs (`cvm.Fontes.contas_abertas` junta, por empresa-ano e tipo, as linhas de todos os arquivos), elas passam pela regra e, no comparativo, viram uma chave só, em que vale a DFC pelo método indireto, lida antes. O caso fica fora da regra por construção, não por um erro dela.
+- **Impacto:** no cálculo dos sinais das não financeiras do plano não financeiro, `variaveis.metodo_dfc` (linhas 137 a 141) para o cálculo com erro quando a empresa-ano tem as duas DFCs; o cálculo do estudo 1 (2010 a 2023) rodou até o fim, o que, pela leitura do código, quer dizer que nenhuma delas tinha as duas. Ficam sem essa barreira as financeiras (o Benford do v2) e a versão de t+1 na republicação da secundária do estudo 2, que ainda não rodou. Na secundária, só contam as diferenças destacadas, do grupo (a), e, da DFC, só o total 6.01, que é o mesmo pelos dois métodos numa demonstração coerente. No Benford, os números das duas DFCs mudariam a contagem e o desvio da empresa-ano. Não contado.
+- **Correção proposta, para Roberto decidir:** nada muda no código congelado. Uma contagem agregada, sem rótulo e só de 2010 a 2023, no job manual do BR-03: empresa-anos com status ok cuja versão usada tem `DFC_MI` e `DFC_MD`, separadas em financeiras e não financeiras, em t e em t+1. Sem nenhuma, fecha como NO ISSUE IDENTIFIED.
+- **Situação:** aberto; registrado em 09/12/2026, sem correção.
+- **Estudos congelados afetados:** nenhum arquivo muda.
+
 ### BR-06 · Produção
 
 - **Classificação:** ENGINEERING WEAKNESS.
@@ -300,6 +321,7 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **BR-09 · Invariante:** registrado com 9.474 de 9.474 empresa-anos iguais e nenhuma coluna diferente. NO ISSUE IDENTIFIED (conferido pelo registro).
 - **BR-10 · Números da revisão de 28/11 (Brasil):** 49,9%, 10,1%, 7/13, 3/13, 108,3 e 121 batem com os documentos. NO ISSUE IDENTIFIED.
 - **BR-11 · Fórmulas do v1 e do v2:** M-score, DPO, juro, peso, regra boba, DVA, Benford e escore batem com o texto registrado. NO ISSUE IDENTIFIED.
+- **BR-16 · Emenda 8 nos caminhos de BPA, BPP, DRE e DFC do v2 e do estudo 2 (leitura de código de 09/12/2026, sem dados):** os arquivos brutos são lidos por `cvm.Fontes.contas_abertas`, sem regra própria, e o cache do ENET por `enet.le_cache`; as duas leituras passam por `base.como_era`, que aplica `base._deduplica` (chave demonstração, coluna e código; compara só o valor) e põe o status `nao_calculavel_conta_repetida` quando os valores diferem. Só as empresa-anos com status ok seguem: `montar_base.monta` e `estudo2.lista._meta_e_contas` guardam só as contas delas; `sinais_amostra.calcula` lê essas contas e deixa fora da amostra quem não tem status ok; `motor_v2.lista.calcular` relê as mesmas contas para `motor.calcula` (DEPI pela DVA e Benford); `comparativo.diferencas`, `comparativo.contagem` e `estudo2.secundaria.republicacoes` chamam `como_era` e exigem status ok. `estudo2.gabarito` e `motor_v2.avaliacao` leem do índice só metadados; `motor_v2.escore` e os dois `registro` não leem contas. O teste `tests/test_base.py::test_conta_repetida` cobre os dois casos da regra. Fora da regra: a DVA (BR-14) e as duas DFCs numa chave só depois dela (BR-15). No resto, NO ISSUE IDENTIFIED.
 
 ## Anexo C · Varredura do v2 e do estudo 2 (portão 2a, 29/11/2026)
 
