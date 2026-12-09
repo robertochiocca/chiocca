@@ -57,13 +57,32 @@ class Repo:
         f.write_text(f"commit {sha}\n{corpo}{saida}\n", encoding="utf-8")
         return f
 
-    def envia(self, sha: str, suite: Path) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(["bash", str(SCRIPT), sha, str(suite)], cwd=self.local, capture_output=True, text=True,
-                              env=_env())  # fmt: skip
+    def envia(self, sha: str, suite: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(["bash", str(SCRIPT), sha, str(suite), *extra], cwd=self.local, capture_output=True,
+                              text=True, env=_env())  # fmt: skip
 
-    def no_remoto(self) -> str:
-        return subprocess.run(["git", "rev-parse", "ramo"], cwd=self.remoto, check=True, capture_output=True, text=True,
+    def no_remoto(self, ramo: str = "ramo") -> str:
+        return subprocess.run(["git", "rev-parse", ramo], cwd=self.remoto, check=True, capture_output=True, text=True,
                               env=_env()).stdout.strip()  # fmt: skip
+
+    def gh_pages(self) -> None:
+        """Um gh-pages com o site oficial na raiz, já no remoto; o ramo de trabalho volta a ser o atual."""
+        _git(self.local, "checkout", "-q", "--orphan", "gh-pages")
+        _git(self.local, "rm", "-rq", "--cached", ".")
+        for velho in self.local.glob("arquivo_*"):
+            velho.unlink()
+        (self.local / "index.html").write_text("oficial", encoding="utf-8")
+        _git(self.local, "add", "index.html")
+        _git(self.local, "commit", "-q", "-m", "site oficial")
+        _git(self.local, "push", "-q", "origin", "gh-pages")
+
+    def publica(self, mensagem: str, arquivos: dict[str, str]) -> str:
+        for nome, conteudo in arquivos.items():
+            (self.local / nome).parent.mkdir(parents=True, exist_ok=True)
+            (self.local / nome).write_text(conteudo, encoding="utf-8")
+            _git(self.local, "add", nome)
+        _git(self.local, "commit", "-q", "-m", mensagem)
+        return _git(self.local, "rev-parse", "HEAD").strip()
 
 
 @pytest.fixture
@@ -132,3 +151,59 @@ def test_o_readme_de_scripts_diz_em_pt_e_en_que_todo_envio_passa_pelo_script() -
     assert "Todo envio de commit passa por [`envia.sh`](envia.sh)" in texto
     assert "Every commit push goes through [`envia.sh`](envia.sh)" in texto
     assert LINHA in SCRIPT.read_text(encoding="utf-8")
+
+
+# ---- o gh-pages: a suíte do commit do site e a pasta (decisão de Roberto de 09/12/2026) ----
+
+
+def _site(repo: Repo) -> str:
+    """O commit de onde o site é montado, já enviado ao ramo de trabalho."""
+    sha = repo.commit(BOA)
+    assert repo.envia(sha, repo.suite(sha)).returncode == 0
+    return sha
+
+
+def test_publica_no_gh_pages_com_a_suite_do_commit_do_site_e_so_dentro_da_pasta(repo: Repo) -> None:
+    site = _site(repo)
+    repo.gh_pages()
+    pub = repo.publica(f"Prévia, site do commit {site[:7]}\n\n{LINHA}\n", {"previa-mapa/index.html": "prévia"})
+    r = repo.envia(pub, repo.suite(site), "gh-pages", "previa-mapa/")
+    assert r.returncode == 0, r.stderr
+    assert repo.no_remoto("gh-pages") == pub
+
+
+def test_gh_pages_recusa_sem_o_commit_do_site_ou_com_a_suite_de_outro_commit(repo: Repo) -> None:
+    site = _site(repo)
+    repo.gh_pages()
+    antes = repo.no_remoto("gh-pages")
+    sem = repo.publica(f"Prévia\n\n{LINHA}\n", {"previa-mapa/index.html": "prévia"})
+    _recusado(repo.envia(sem, repo.suite(site), "gh-pages", "previa-mapa"), "site do commit")
+    _git(repo.local, "reset", "-q", "--hard", "HEAD~1")
+    pub = repo.publica(f"Prévia, site do commit {site[:7]}\n\n{LINHA}\n", {"previa-mapa/index.html": "prévia"})
+    _recusado(repo.envia(pub, repo.suite(pub), "gh-pages", "previa-mapa"), "primeira linha")
+    assert repo.no_remoto("gh-pages") == antes
+
+
+def test_gh_pages_recusa_mudanca_fora_da_pasta(repo: Repo) -> None:
+    site = _site(repo)
+    repo.gh_pages()
+    antes = repo.no_remoto("gh-pages")
+    pub = repo.publica(f"Prévia, site do commit {site[:7]}\n\n{LINHA}\n",
+                       {"previa-mapa/index.html": "prévia", "index.html": "mudou o oficial"})  # fmt: skip
+    _recusado(repo.envia(pub, repo.suite(site), "gh-pages", "previa-mapa/"), "fora de previa-mapa/")
+    assert repo.no_remoto("gh-pages") == antes
+
+
+def test_gh_pages_recusa_site_de_commit_que_nao_esta_em_ramo_remoto(repo: Repo) -> None:
+    local = repo.commit(BOA)  # não enviado
+    repo.gh_pages()
+    antes = repo.no_remoto("gh-pages")
+    pub = repo.publica(f"Prévia, site do commit {local[:7]}\n\n{LINHA}\n", {"previa-mapa/index.html": "prévia"})
+    _recusado(repo.envia(pub, repo.suite(local), "gh-pages", "previa-mapa"), "nenhum ramo remoto")
+    assert repo.no_remoto("gh-pages") == antes
+
+
+def test_o_readme_de_scripts_explica_o_gh_pages_em_pt_e_en() -> None:
+    texto = (RAIZ / "scripts" / "README.md").read_text(encoding="utf-8")
+    assert "No gh-pages, a suíte é a do commit de onde o site foi montado" in texto
+    assert "On gh-pages, the suite is that of the commit the site was built from" in texto

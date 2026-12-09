@@ -17,3 +17,11 @@ scripts/envia.sh SHA ../suite_SHA.txt
 ```
 
 O ramo padrão é o atual; um terceiro argumento escolhe outro. The default branch is the current one; a third argument picks another.
+
+**PT.** No gh-pages, a suíte é a do commit de onde o site foi montado, que a primeira linha da mensagem nomeia ("site do commit <hash>") e que já tem de estar num ramo remoto; um quarto argumento, a pasta, recusa qualquer mudança fora dela (decisão de Roberto de 09/12/2026).
+
+**EN.** On gh-pages, the suite is that of the commit the site was built from, which the first line of the message names ("site do commit <hash>") and which must already be on a remote branch; a fourth argument, the folder, refuses any change outside it (Roberto's decision of 2026-12-09).
+
+```bash
+scripts/envia.sh SHA_DO_GH_PAGES ../suite_SHA_DO_SITE.txt gh-pages previa-mapa/
+```
