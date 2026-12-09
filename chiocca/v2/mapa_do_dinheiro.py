@@ -46,16 +46,17 @@ TOLERANCIA_SOMA = 0.5  # diferenças de arredondamento nas somas da própria DFC
 ANOS_MINIBARRA = 5
 
 # As regras da seção 3 do documento, na ordem: (seção, classe, grupos "todos", termos "nenhum").
+ATIVOS = ["imobilizado", "intangivel", "intangiveis", "ativo biologico", "ativos biologicos",
+          "propriedade para investimento", "propriedades para investimento", "diferido"]  # fmt: skip
 REGRAS: list[tuple[str, str, list[list[str]], list[str]]] = [
+    ("6.02", "aplicacoes_financeiras", [["aplicac", "resgate", "valores mobiliarios", "tvm",
+                                         "fundos de investimento"]], [*ATIVOS, "controlad", "coligad", "participac"]),
     ("6.02", "aquisicoes", [["aquisicao de controlad", "aquisicao de participac", "aquisicao de empresa",
                              "aquisicao de sociedade", "aquisicao de investimento", "aquisicao de subsidiaria",
                              "combinacao de negocio", "aporte de capital em", "aumento de capital em",
                              "adiantamento para futuro aumento de capital em", "afac em"]], ["venda", "alienac"]),
     ("6.02", "venda_ativos", [["venda", "alienac"]], []),
-    ("6.02", "investimento", [["aquisic", "adic", "compra", "investimento", "aplicac", "desembolso", "pagamento"],
-                              ["imobilizado", "intangivel", "ativo biologico", "ativos biologicos",
-                               "propriedade para investimento", "propriedades para investimento", "diferido"]],
-     ["venda", "alienac", "baixa"]),
+    ("6.02", "investimento", [ATIVOS], ["venda", "alienac", "baixa"]),
     ("6.03", "recompra", [["acoes em tesouraria", "recompra", "acoes proprias"]], ["venda", "alienac"]),
     ("6.03", "dividendos_jcp", [["dividendo", "juros sobre capital proprio", "juros sobre o capital proprio", "jcp"]],
      ["recebid"]),
@@ -63,14 +64,21 @@ REGRAS: list[tuple[str, str, list[list[str]], list[str]]] = [
                                 "subscricao de acoes", "aporte de capital",
                                 "adiantamento para futuro aumento de capital", "afac"]], []),
     ("6.03", "divida", [["emprestimo", "financiamento", "debenture", "divida", "arrendamento", "nota promissoria",
-                         "notas promissorias", "bond", "cedula de credito", "mutuo", "titulos a pagar"]], []),
+                         "notas promissorias", "bond", "cedula de credito", "mutuo", "titulos a pagar", "captacao",
+                         "captacoes", "amortizacao", "pagamento de principal"]], []),
 ]  # fmt: skip
+# O sentido esperado de cada classe (seção 3): -1 é saída (valor negativo), +1 é entrada (valor positivo). A linha com
+# o sinal oposto vai para "outros" do mesmo grupo. A dívida se divide pelo sinal e as aplicações entram pelo líquido:
+# nenhuma das duas tem sinal oposto.
+SENTIDO = {"aquisicoes": -1, "investimento": -1, "recompra": -1, "dividendos_jcp": -1, "venda_ativos": 1,
+           "emissao_acoes": 1}  # fmt: skip
 OUTROS = {"6.02": "outros_investimento", "6.03": "outros_financiamento"}
 CLASSES = ("operacoes", "divida_nova", "emissao_acoes", "venda_ativos", "investimento", "aquisicoes",
-           "pagamento_divida", "dividendos_jcp", "recompra", "variacao_cambial", "outros_investimento",
-           "outros_financiamento", "diferenca_dfc", "variacao_caixa")  # fmt: skip
-CLASSES_LIVRES = ("divida_nova", "emissao_acoes", "venda_ativos", "investimento", "aquisicoes", "pagamento_divida",
-                  "dividendos_jcp", "recompra", "outros_investimento", "outros_financiamento")  # fmt: skip
+           "aplicacoes_financeiras", "pagamento_divida", "dividendos_jcp", "recompra", "variacao_cambial",
+           "outros_investimento", "outros_financiamento", "diferenca_dfc", "variacao_caixa")  # fmt: skip
+CLASSES_LIVRES = ("divida_nova", "emissao_acoes", "venda_ativos", "investimento", "aquisicoes",
+                  "aplicacoes_financeiras", "pagamento_divida", "dividendos_jcp", "recompra", "outros_investimento",
+                  "outros_financiamento")  # fmt: skip
 FILHA = re.compile(r"^6\.0[23]\.\d{2}$")
 
 
@@ -80,18 +88,32 @@ def norm(texto: object) -> str:
     return " ".join("".join(c for c in t if not unicodedata.combining(c)).lower().split())
 
 
-def classe_da_linha(cd_conta: str, ds_conta: str, valor: float) -> str:
-    """Classe de uma linha livre (`6.02.XX` ou `6.03.XX`): a primeira regra que casa; sem regra, "outros"."""
+def classe_pelo_texto(cd_conta: str, ds_conta: str) -> str | None:
+    """A classe que o texto de uma linha livre (`6.02.XX` ou `6.03.XX`) indica: a primeira regra que casa, com a dívida
+    ainda sem o sinal ("divida"); sem regra, None."""
     secao = cd_conta[:4]
     texto = norm(ds_conta)
     for sec, classe, todos, nenhum in REGRAS:
         if sec != secao:
             continue
         if all(any(t in texto for t in grupo) for grupo in todos) and not any(t in texto for t in nenhum):
-            if classe == "divida":
-                return "divida_nova" if valor >= 0 else "pagamento_divida"
             return classe
-    return OUTROS[secao]
+    return None
+
+
+def classe_da_linha(cd_conta: str, ds_conta: str, valor: float) -> str:
+    """Classe de uma linha livre: a do texto, com a dívida dividida pelo sinal; sem regra, ou com o sinal oposto ao
+    sentido esperado da classe, "outros" do mesmo grupo (do lado das fontes, "outras entradas"; dos usos, "outras
+    saídas"). Valor zero fica na classe do texto."""
+    secao = cd_conta[:4]
+    classe = classe_pelo_texto(cd_conta, ds_conta)
+    if classe is None:
+        return OUTROS[secao]
+    if classe == "divida":
+        return "divida_nova" if valor >= 0 else "pagamento_divida"
+    if classe in SENTIDO and valor * SENTIDO[classe] < 0:
+        return OUTROS[secao]
+    return classe
 
 
 def _valor(contas: pd.DataFrame, cd: str) -> float | None:
@@ -131,8 +153,12 @@ def calcula(dfc: pd.DataFrame, caixa_bp: tuple[float, float] | None) -> dict[str
     for sec in ("6.02", "6.03"):
         filhas = dfc[dfc.cd_conta.str.match(FILHA) & dfc.cd_conta.str.startswith(sec + ".")]
         for r in filhas.itertuples(index=False):
-            linhas.append({"classe": classe_da_linha(r.cd_conta, r.ds_conta, r.valor), "cd_conta": r.cd_conta,
-                           "ds_conta": r.ds_conta, "valor": float(r.valor)})  # fmt: skip
+            linha = {"classe": classe_da_linha(r.cd_conta, r.ds_conta, r.valor), "cd_conta": r.cd_conta,
+                     "ds_conta": r.ds_conta, "valor": float(r.valor)}  # fmt: skip
+            pelo_texto = classe_pelo_texto(r.cd_conta, r.ds_conta)
+            if pelo_texto in SENTIDO and linha["classe"] != pelo_texto:
+                linha["classe_pelo_texto"] = pelo_texto  # sinal oposto: a tabela mostra a classe que o texto indicava
+            linhas.append(linha)
         soma = float(filhas.valor.sum())
         total = _valor(dfc, sec)
         totais[sec] = soma if total is None else total
@@ -149,9 +175,16 @@ def calcula(dfc: pd.DataFrame, caixa_bp: tuple[float, float] | None) -> dict[str
         linhas.append({"classe": "diferenca_dfc", "cd_conta": None, "ds_conta": "diferença dentro da DFC",
                        "valor": v605 - soma_atividades})  # fmt: skip
     faixas: dict[tuple[str, str], float] = defaultdict(float)
+    aplicacoes = [x for x in linhas if x["classe"] == "aplicacoes_financeiras"]
+    liquido = sum(x["valor"] for x in aplicacoes)
     for x in linhas:
-        x["lado"] = "fonte" if x["valor"] >= 0 else "uso"
-        faixas[(x["classe"], x["lado"])] += abs(x["valor"])
+        if x["classe"] == "aplicacoes_financeiras":
+            x["lado"] = "fonte" if liquido >= 0 else "uso"  # uma faixa só, pelo líquido; a tabela mostra o bruto
+        else:
+            x["lado"] = "fonte" if x["valor"] >= 0 else "uso"
+            faixas[(x["classe"], x["lado"])] += abs(x["valor"])
+    if aplicacoes:
+        faixas[("aplicacoes_financeiras", aplicacoes[0]["lado"])] += abs(liquido)
     lado_caixa = "uso" if v605 >= 0 else "fonte"
     faixas[("variacao_caixa", lado_caixa)] += abs(v605)
     fontes = sum(v for (_, lado), v in faixas.items() if lado == "fonte")
@@ -344,6 +377,8 @@ def cobertura(leitor: Leitor, anos: range | None = None) -> dict[str, Any]:
         valor = dict.fromkeys(CLASSES_LIVRES, 0.0)
         com_classe = dict.fromkeys(CLASSES_LIVRES, 0)
         linhas = dict.fromkeys(CLASSES_LIVRES, 0)
+        oposto = dict.fromkeys(OUTROS.values(), 0.0)
+        com_oposto = dict.fromkeys(SENTIDO, 0)
         metodo = {"DFC_MI": 0, "DFC_MD": 0}
         tipo = {"con": 0, "ind": 0}
         fecha = {"fecha": 0, "nao_fecha": 0, "sem_balanco": 0}
@@ -360,11 +395,17 @@ def cobertura(leitor: Leitor, anos: range | None = None) -> dict[str, Any]:
             conf = m["destaques"]["variacao_do_caixa"]["fecha"]
             fecha["sem_balanco" if conf is None else "fecha" if conf else "nao_fecha"] += 1
             vistas = set()
+            opostas = set()
             for x in m["linhas"]:
                 if x["classe"] in valor:
                     valor[x["classe"]] += abs(x["valor"])
                     linhas[x["classe"]] += 1
                     vistas.add(x["classe"])
+                if "classe_pelo_texto" in x:
+                    oposto[x["classe"]] += abs(x["valor"])
+                    opostas.add(x["classe_pelo_texto"])
+            for c in opostas:
+                com_oposto[c] += 1
                 diferenca_secao += x["ds_conta"] == DESCRICAO_DIFERENCA_SECAO
                 diferenca_dfc += x["classe"] == "diferenca_dfc"
             for c in vistas:
@@ -384,6 +425,10 @@ def cobertura(leitor: Leitor, anos: range | None = None) -> dict[str, Any]:
             "empresas_anos_com_a_classe": {c: mascara(com_classe[c]) for c in CLASSES_LIVRES},
             "fracao_do_valor_das_linhas_livres": {c: round(valor[c] / total, 4) if total else None
                                                   for c in CLASSES_LIVRES},  # fmt: skip
+            "fracao_do_valor_das_linhas_livres_em_outros_por_sinal_oposto": {
+                c: round(v / total, 4) if total else None for c, v in oposto.items()},  # fmt: skip
+            "empresas_anos_com_linha_de_sinal_oposto_por_classe_do_texto": {
+                c: mascara(n) for c, n in com_oposto.items()},  # fmt: skip
         }
     return {
         "descricao": "Cobertura do mapa do dinheiro por exercício, em todas as companhias do armazém da mudança 5. "

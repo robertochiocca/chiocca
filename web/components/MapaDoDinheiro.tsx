@@ -6,14 +6,21 @@
 // da época, do FCA (campo nome_da_epoca); nunca o nome atual do cadastro. Descritivo, não é alerta nem acusação.
 import { useEffect, useId, useState } from "react";
 import GraficoOuTabela from "@/components/GraficoOuTabela";
-import { data as fdata, milhoes, pct } from "@/lib/formato";
+import { data as fdata, inteiro, milhoes, pct } from "@/lib/formato";
 import { fmt, type Textos } from "@/lib/textos";
 import type { Idioma } from "@/lib/tipos";
 
 const PREFIXO = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 type Faixa = { classe: string; lado: "fonte" | "uso"; valor: number };
-type Linha = { classe: string; lado: string; cd_conta: string | null; ds_conta: string | null; valor: number };
+type Linha = {
+  classe: string;
+  lado: string;
+  cd_conta: string | null;
+  ds_conta: string | null;
+  valor: number;
+  classe_pelo_texto?: string; // a linha com o sinal oposto ao da classe que o texto indicava (seção 3 das regras)
+};
 type Conferencia = { variacao_dfc: number; variacao_balanco: number | null; diferenca: number | null; fecha: boolean | null };
 export type MapaAno = {
   exercicio: number;
@@ -42,11 +49,22 @@ export type MapasDaCompanhia = {
   exercicios_sem_mapa_conta_repetida_com_conteudo_diferente: number[];
 };
 
-/** O rótulo de uma faixa: a variação do caixa e as operações mudam de nome com o lado. */
+const PELO_LADO = new Set(["variacao_caixa", "operacoes", "outros_investimento", "outros_financiamento"]);
+
+/** O rótulo de uma faixa: a variação do caixa, as operações e os "outros" mudam de nome com o lado (os "outros" são
+ * "outras entradas" do lado das fontes e "outras saídas" do lado dos usos). */
 export function rotulo(f: { classe: string; lado: string }, t: Textos): string {
   const c = t.mapa_classes as Record<string, string>;
-  if (f.classe === "variacao_caixa" || f.classe === "operacoes") return c[`${f.classe}_${f.lado}`];
+  if (PELO_LADO.has(f.classe)) return c[`${f.classe}_${f.lado}`];
   return c[f.classe] ?? f.classe;
+}
+
+/** O rótulo de uma linha na tabela: o da faixa e, se o sinal é oposto ao da classe do texto, a classe que o texto
+ * indicava. */
+export function rotuloLinha(l: Linha, t: Textos): string {
+  const c = t.mapa_classes as Record<string, string>;
+  if (!l.classe_pelo_texto) return rotulo(l, t);
+  return `${rotulo(l, t)} (${fmt(t.mapa_sinal_oposto, { c: c[l.classe_pelo_texto] ?? l.classe_pelo_texto })})`;
 }
 
 function Minibarra({ x, y, valores }: { x: number; y: number; valores: (number | null)[] }) {
@@ -171,20 +189,20 @@ export function MapaDoAno({ m, versaoUsada, t, idioma }: { m: MapaAno; versaoUsa
             [t.mapa_devolvido, d.devolvido_aos_acionistas],
             [t.mapa_variacao, c.variacao_dfc],
           ] as [string, number][]
-        ).map(([r, v]) => (
+        ).map(([r, v], i) => (
           <div key={r} className="cartao">
             <p className="rotulo">{r}</p>
             <p className="mapa-numero">R$ {milhoes(v, idioma)} mi</p>
+            {/* a conferência com o balanço fica junto dos números em destaque, no cartão da variação do caixa;
+                a diferença vai em reais e o texto não sugere causa (seção 4 das regras) */}
+            {i === 3 && (
+              <p className="mapa-conferencia">
+                {c.fecha === null ? t.mapa_sem_balanco : c.fecha ? t.mapa_confere : fmt(t.mapa_nao_fecha, { x: inteiro(c.diferenca, idioma) })}
+              </p>
+            )}
           </div>
         ))}
       </div>
-      <p>
-        {c.fecha === null
-          ? t.mapa_sem_balanco
-          : c.fecha
-            ? t.mapa_confere
-            : fmt(t.mapa_nao_fecha, { x: `R$ ${milhoes(c.diferenca, idioma)} mi` })}
-      </p>
       <GraficoOuTabela
         legenda={t.mapa_legenda_tabela}
         cabecalhos={[t.tab_linha_mapa, t.tab_lado, t.tab_valor_mi, t.tab_fracao, fmt(t.tab_ultimos, { n: anos.length })]}
@@ -223,13 +241,14 @@ export function MapaDoAno({ m, versaoUsada, t, idioma }: { m: MapaAno; versaoUsa
                 <tr key={i}>
                   <th scope="row">{l.cd_conta ?? "—"}</th>
                   <td>{l.ds_conta ?? "—"}</td>
-                  <td>{rotulo(l, t)}</td>
+                  <td>{rotuloLinha(l, t)}</td>
                   <td>{milhoes(l.valor, idioma)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
+        {m.linhas.some((l) => l.classe === "aplicacoes_financeiras") && <p className="discreto">{t.mapa_nota_aplicacoes}</p>}
       </details>
       <p className="discreto mapa-fonte">
         {fmt(t.mapa_fonte, {

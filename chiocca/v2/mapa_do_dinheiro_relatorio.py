@@ -14,16 +14,18 @@ from pathlib import Path
 from typing import Any
 
 from chiocca.base import RAIZ
-from chiocca.v2.mapa_do_dinheiro import CLASSES_LIVRES, COBERTURA
+from chiocca.v2.mapa_do_dinheiro import CLASSES_LIVRES, COBERTURA, SENTIDO
 
 DESTINOS = {"pt": RAIZ / "docs" / "mapa-do-dinheiro-cobertura.md", "en": RAIZ / "docs" / "en" / "money-map-coverage.md"}
 ROTULOS = {
     "pt": {"divida_nova": "Dívida nova", "emissao_acoes": "Emissão de ações", "venda_ativos": "Venda de ativos",
            "investimento": "Investimento", "aquisicoes": "Aquisições e participações",
-           "pagamento_divida": "Pagamento de dívida", "dividendos_jcp": "Dividendos e JCP", "recompra": "Recompra",
+           "aplicacoes_financeiras": "Aplicações financeiras e resgates", "pagamento_divida": "Pagamento de dívida",
+           "dividendos_jcp": "Dividendos e JCP", "recompra": "Recompra",
            "outros_investimento": "Outros do investimento", "outros_financiamento": "Outros do financiamento"},
     "en": {"divida_nova": "New debt", "emissao_acoes": "Share issuance", "venda_ativos": "Sale of assets",
-           "investimento": "Investment", "aquisicoes": "Acquisitions and stakes", "pagamento_divida": "Debt repayment",
+           "investimento": "Investment", "aquisicoes": "Acquisitions and stakes",
+           "aplicacoes_financeiras": "Financial investments and redemptions", "pagamento_divida": "Debt repayment",
            "dividendos_jcp": "Dividends and interest on equity", "recompra": "Buybacks",
            "outros_investimento": "Other investing", "outros_financiamento": "Other financing"},
 }  # fmt: skip
@@ -44,7 +46,11 @@ TEXTOS = {
                "Com linhas repetidas iguais no arquivo (contadas uma vez)",
                "Sem mapa: a mesma conta repetida com descrição ou valor diferentes"],
         "t3": "## 3. Para onde vai o valor das linhas livres (fração do valor absoluto das linhas de 6.02 e 6.03)",
-        "fim": "A fração em \"outros\" (investimento e financiamento somados) vai de {mn} a {mx} por exercício.",
+        "t4": "## 4. Quanto de \"outros\" vem de linhas com o sinal oposto ao da classe",
+        "c4": ["Exercício", "Em \"outros\" (fração do valor das linhas livres)", "Dos quais, com o sinal oposto",
+               "Empresas-anos com linha de sinal oposto: {c}"],
+        "fim": "A fração em \"outros\" (investimento e financiamento somados) vai de {mn} a {mx} por exercício; a "
+        "parte que vem de linhas com o sinal oposto ao da classe, de {omn} a {omx}.",
         "menos": "menos de 5",
     },
     "en": {
@@ -66,7 +72,11 @@ TEXTOS = {
                "No map: the same account repeated with a different description or value"],
         "t3": "## 3. Where the value of the free lines goes "
         "(fraction of the absolute value of the 6.02 and 6.03 lines)",
-        "fim": "The fraction in \"other\" (investing and financing together) ranges from {mn} to {mx} per fiscal year.",
+        "t4": "## 4. How much of \"other\" comes from lines with the sign opposite to the class",
+        "c4": ["Fiscal year", "In \"other\" (fraction of the value of the free lines)",
+               "Of which, with the opposite sign", "Company-years with an opposite-sign line: {c}"],
+        "fim": "The fraction in \"other\" (investing and financing together) ranges from {mn} to {mx} per fiscal year; "
+        "the part that comes from lines with the sign opposite to the class, from {omn} to {omx}.",
         "menos": "fewer than 5",
     },
 }  # fmt: skip
@@ -121,13 +131,23 @@ def gera(cobertura: dict[str, Any], lang: str) -> str:
     rot = ROTULOS[lang]
     linhas3 = [[a, *(_pct(ex[a]["fracao_do_valor_das_linhas_livres"][c], lang) for c in CLASSES_LIVRES)] for a in anos]
     partes += _tabela([str(t["c1"][0]), *(rot[c] for c in CLASSES_LIVRES)], linhas3)
-    outros = [
-        f["outros_investimento"] + f["outros_financiamento"]
-        for f in (ex[a]["fracao_do_valor_das_linhas_livres"] for a in anos)
-        if f["outros_investimento"] is not None
-    ]
+    partes += ["", str(t["t4"]), ""]
+    linhas4, outros, opostos = [], [], []
+    for a in anos:
+        f = ex[a]["fracao_do_valor_das_linhas_livres"]
+        o = ex[a]["fracao_do_valor_das_linhas_livres_em_outros_por_sinal_oposto"]
+        em_outros = None if f["outros_investimento"] is None else f["outros_investimento"] + f["outros_financiamento"]
+        de_oposto = None if o["outros_investimento"] is None else o["outros_investimento"] + o["outros_financiamento"]
+        if em_outros is not None and de_oposto is not None:
+            outros.append(em_outros)
+            opostos.append(de_oposto)
+        com = ex[a]["empresas_anos_com_linha_de_sinal_oposto_por_classe_do_texto"]
+        linhas4.append([a, _pct(em_outros, lang), _pct(de_oposto, lang), *(_n(com[c], lang) for c in SENTIDO)])
+    c4 = list(t["c4"])
+    partes += _tabela([*c4[:3], *(c4[3].format(c=rot[c]) for c in SENTIDO)], linhas4)
     if outros:
-        partes += ["", str(t["fim"]).format(mn=_pct(min(outros), lang), mx=_pct(max(outros), lang))]
+        partes += ["", str(t["fim"]).format(mn=_pct(min(outros), lang), mx=_pct(max(outros), lang),
+                                            omn=_pct(min(opostos), lang), omx=_pct(max(opostos), lang))]  # fmt: skip
     return "\n".join(partes) + "\n"
 
 

@@ -8,6 +8,8 @@ import hashlib
 import json
 import zipfile
 from pathlib import Path
+from types import SimpleNamespace
+from typing import cast
 
 import pandas as pd
 import pytest
@@ -36,19 +38,34 @@ def _faixas(r: dict) -> dict[tuple[str, str], float]:
         ("6.02.01", "Aquisição de Imobilizado", -1, "investimento"),
         ("6.02.01", "Adições ao intangível", -1, "investimento"),
         ("6.02.01", "Pagamento por aquisição de ativo biológico", -1, "investimento"),
+        ("6.02.01", "Imobilizado", -1, "investimento"),  # o termo do ativo sozinho (emenda de 09/12/2026)
+        ("6.02.01", "Em intangível", -1, "investimento"),
+        ("6.02.01", "Aquisição de ativos intangíveis", -1, "investimento"),  # o plural
+        ("6.02.01", "Aplicação em imobilizado", -1, "investimento"),  # o ativo tira a linha das aplicações
         ("6.02.01", "Venda de imobilizado", 1, "venda_ativos"),
         ("6.02.01", "Alienação de participação em controlada", 1, "venda_ativos"),
         ("6.02.01", "Aquisição de controlada, líquida do caixa adquirido", -1, "aquisicoes"),
         ("6.02.01", "Aumento de capital em controladas", -1, "aquisicoes"),
         ("6.02.01", "AFAC em controladas", -1, "aquisicoes"),
         ("6.02.01", "Baixa de imobilizado", 1, "outros_investimento"),
-        ("6.02.01", "Aplicações financeiras", -1, "outros_investimento"),
+        ("6.02.01", "Aplicações financeiras", -1, "aplicacoes_financeiras"),
+        ("6.02.01", "Resgate de aplicações financeiras", 1, "aplicacoes_financeiras"),
+        ("6.02.01", "Aquisição de títulos e valores mobiliários", -1, "aplicacoes_financeiras"),
+        ("6.02.01", "Venda de aplicações financeiras", 1, "aplicacoes_financeiras"),
+        ("6.02.01", "Aplicações em fundos de investimento", 1, "aplicacoes_financeiras"),  # pelo líquido, sem oposto
+        ("6.02.01", "Aquisição de participação em controlada", 1, "outros_investimento"),  # sinal oposto
+        ("6.02.01", "Aquisição de imobilizado", 1, "outros_investimento"),  # sinal oposto
+        ("6.02.01", "Venda de imobilizado", -1, "outros_investimento"),  # sinal oposto
+        ("6.02.01", "Aquisição de controlada", 0, "aquisicoes"),  # valor zero fica na classe do texto
         ("6.02.01", "Dividendos recebidos", 1, "outros_investimento"),
         ("6.03.01", "Aquisição de ações em tesouraria", -1, "recompra"),
         ("6.03.01", "Alienação de ações em tesouraria", 1, "outros_financiamento"),
         ("6.03.01", "Dividendos pagos", -1, "dividendos_jcp"),
         ("6.03.01", "Juros sobre o Capital Próprio pagos", -1, "dividendos_jcp"),
         ("6.03.01", "Dividendos recebidos", 1, "outros_financiamento"),
+        ("6.03.01", "Dividendos pagos", 1, "outros_financiamento"),  # sinal oposto
+        ("6.03.01", "Custos na emissão de ações", -1, "outros_financiamento"),  # sinal oposto
+        ("6.03.01", "Recompra de ações", 1, "outros_financiamento"),  # sinal oposto
         ("6.03.01", "Aumento de capital", 1, "emissao_acoes"),
         ("6.03.01", "Adiantamento para futuro aumento de capital", 1, "emissao_acoes"),
         ("6.03.01", "Captação de empréstimos e financiamentos", 1, "divida_nova"),
@@ -58,6 +75,10 @@ def _faixas(r: dict) -> dict[tuple[str, str], float]:
         ("6.03.01", "Pagamento de arrendamento", -1, "pagamento_divida"),
         ("6.03.01", "Empréstimos e financiamentos", 1, "divida_nova"),
         ("6.03.01", "Empréstimos e financiamentos", -1, "pagamento_divida"),
+        ("6.03.01", "Captações", 1, "divida_nova"),  # emenda de 09/12/2026
+        ("6.03.01", "Captacoes líquidas", -1, "pagamento_divida"),
+        ("6.03.01", "Amortização", -1, "pagamento_divida"),
+        ("6.03.01", "Pagamento de principal", -1, "pagamento_divida"),
         ("6.03.01", "Partes relacionadas", 1, "outros_financiamento"),
     ],
 )
@@ -109,7 +130,7 @@ def test_exemplo_2_holding_individual_com_aporte_em_controlada_e_outros_dos_dois
         ("6.02", "Caixa Líquido Atividades de Investimento", -300),
         ("6.02.01", "Aumento de capital em controladas", -250),
         ("6.02.02", "Dividendos recebidos", 80),
-        ("6.02.03", "Aplicações financeiras", -130),
+        ("6.02.03", "Depósitos judiciais", -130),
         ("6.03", "Caixa Líquido Atividades de Financiamento", 330),
         ("6.03.01", "Aumento de capital", 200),
         ("6.03.02", "Emissão de debêntures", 300),
@@ -225,6 +246,95 @@ def test_exemplo_8_a_mesma_conta_com_valor_ou_descricao_diferente_fica_sem_mapa(
         m.calcula(_dfc(*base, ("6.03.01", "Juros sobre capital próprio pagos", -10)), None)
 
 
+def test_exemplo_9_aquisicao_positiva_vai_para_outras_entradas_do_investimento() -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 100),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -150),
+        ("6.02.01", "Aquisição de imobilizado", -200),
+        ("6.02.02", "Aquisição de participação em controlada", 50),  # o texto diz aquisição, o sinal diz entrada
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", -50),
+    )
+    r = m.calcula(dfc, (100, 150))
+    assert _faixas(r) == {
+        ("operacoes", "fonte"): 100, ("outros_investimento", "fonte"): 50, ("variacao_caixa", "fonte"): 50,
+        ("investimento", "uso"): 200,
+    }  # fmt: skip
+    assert r["caixa_do_ano"] == 200 and r["fecha_fontes_e_usos"]
+    linha = next(x for x in r["linhas"] if x["cd_conta"] == "6.02.02")
+    assert linha == {"classe": "outros_investimento", "cd_conta": "6.02.02",
+                     "ds_conta": "Aquisição de participação em controlada", "valor": 50,
+                     "classe_pelo_texto": "aquisicoes", "lado": "fonte"}  # fmt: skip
+    assert r["por_classe"]["aquisicoes"] == 0  # a faixa de aquisições não recebe nada
+    assert not any("classe_pelo_texto" in x for x in r["linhas"] if x["cd_conta"] != "6.02.02")
+    assert r["destaques"]["variacao_do_caixa"]["fecha"] is True
+
+
+def test_exemplo_10_aplicacoes_financeiras_e_resgates_pelo_valor_liquido() -> None:
+    linhas = [
+        ("6.01", "Caixa Líquido Atividades Operacionais", 300),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -100),
+        ("6.02.01", "Aplicações financeiras", -1000),
+        ("6.02.02", "Resgate de aplicações financeiras", 950),
+        ("6.02.03", "Aquisição de imobilizado", -50),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -100),
+        ("6.03.01", "Dividendos pagos", -100),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 100),
+    ]
+    r = m.calcula(_dfc(*linhas), (400, 300))
+    assert _faixas(r) == {
+        ("operacoes", "fonte"): 300,
+        ("investimento", "uso"): 50, ("aplicacoes_financeiras", "uso"): 50, ("dividendos_jcp", "uso"): 100,
+        ("variacao_caixa", "uso"): 100,
+    }  # fmt: skip
+    assert r["caixa_do_ano"] == 300 and r["fecha_fontes_e_usos"]  # pelo bruto seriam 1.250
+    aplic = [(x["valor"], x["lado"]) for x in r["linhas"] if x["classe"] == "aplicacoes_financeiras"]
+    assert aplic == [(-1000, "uso"), (950, "uso")]  # a tabela mostra o bruto; o lado é o do líquido
+    assert r["por_classe"]["aplicacoes_financeiras"] == -50
+    # o líquido positivo vai para as fontes
+    linhas[2:4] = [("6.02.01", "Aplicações financeiras", -900), ("6.02.02", "Resgate de aplicações financeiras", 950)]
+    linhas[1] = ("6.02", "Caixa Líquido Atividades de Investimento", 0)
+    linhas[-1] = ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 200)
+    r = m.calcula(_dfc(*linhas), (500, 300))
+    assert _faixas(r)[("aplicacoes_financeiras", "fonte")] == 50 and r["fecha_fontes_e_usos"]
+    assert ("aplicacoes_financeiras", "uso") not in _faixas(r)
+
+
+def test_cobertura_conta_o_sinal_oposto_e_as_aplicacoes_linha_a_linha(tmp_path: Path) -> None:
+    dfcs = [
+        _dfc(("6.01", "Caixa Líquido Atividades Operacionais", 100),
+             ("6.02", "Caixa Líquido Atividades de Investimento", -150),
+             ("6.02.01", "Aquisição de imobilizado", -200),
+             ("6.02.02", "Aquisição de participação em controlada", 50),
+             ("6.05", "Aumento (Redução) de Caixa e Equivalentes", -50)),
+        _dfc(("6.01", "Caixa Líquido Atividades Operacionais", 300),
+             ("6.02", "Caixa Líquido Atividades de Investimento", -100),
+             ("6.02.01", "Aplicações financeiras", -1000),
+             ("6.02.02", "Resgate de aplicações financeiras", 950),
+             ("6.02.03", "Aquisição de imobilizado", -50),
+             ("6.03", "Caixa Líquido Atividades de Financiamento", -100),
+             ("6.03.01", "Dividendos pagos", -100),
+             ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 100)),
+    ]  # fmt: skip
+    (tmp_path / "manifesto.json").write_text("{}", encoding="utf-8")
+    falso = SimpleNamespace(
+        arm=SimpleNamespace(pasta=tmp_path),
+        exercicio=lambda ano: SimpleNamespace(depois=set()),
+        documentos=lambda ano: [m.Documento(str(i), f"{ano}-12-31", 1, "con", "DFC_MI") for i in range(len(dfcs))],
+        mapa=lambda ano, d: m.calcula(dfcs[int(d.cd_cvm)], None),
+    )
+    e = m.cobertura(cast(m.Leitor, falso), anos=range(2021, 2022))["exercicios"]["2021"]
+    total = 200 + 50 + 1000 + 950 + 50 + 100  # em valor absoluto, linha a linha, também nas aplicações
+    f = e["fracao_do_valor_das_linhas_livres"]
+    assert f["aplicacoes_financeiras"] == round(1950 / total, 4) and f["aquisicoes"] == 0
+    assert f["outros_investimento"] == round(50 / total, 4)
+    assert e["fracao_do_valor_das_linhas_livres_em_outros_por_sinal_oposto"] == {
+        "outros_investimento": round(50 / total, 4), "outros_financiamento": 0.0}  # fmt: skip
+    assert e["empresas_anos_com_linha_de_sinal_oposto_por_classe_do_texto"] == {
+        "aquisicoes": "menos de 5", "investimento": 0, "recompra": 0, "dividendos_jcp": 0, "venda_ativos": 0,
+        "emissao_acoes": 0}  # fmt: skip
+    assert e["linhas_livres"]["aplicacoes_financeiras"] == 2
+
+
 # ---- o armazém: o nome da época, a versão e o lacre ----
 
 NOME_INDICE = "NOME NO INDICE DA DFP S.A."
@@ -338,6 +448,8 @@ def test_cobertura_so_com_agregados_e_mascara_abaixo_de_5(leitor: m.Leitor) -> N
     assert e["empresas_anos_sem_valores_versao_depois_da_data_maxima"] == "menos de 5"
     assert e["conferencia_com_o_balanco"]["fecha"] == "menos de 5"
     assert e["fracao_do_valor_das_linhas_livres"]["investimento"] == 1.0
+    oposto = e["fracao_do_valor_das_linhas_livres_em_outros_por_sinal_oposto"]
+    assert oposto == {"outros_investimento": 0.0, "outros_financiamento": 0.0}
     assert '"21"' not in json.dumps(c) and "cd_cvm" not in json.dumps(c) and NOME_EPOCA not in json.dumps(c)
 
 
@@ -400,3 +512,17 @@ def test_a_regra_das_linhas_repetidas_esta_no_documento_pt_e_en() -> None:
     assert "Lines with the same account, the same description and the same value count once" in en
     assert m.TELA_CONTA_REPETIDA["en"] in en
     assert "correção de erro, relatada a Roberto" in pt and "error fix, reported to Roberto" in en
+    assert "É a mesma regra da base do estudo 1 (emenda 8, [`base.md`](base.md))" in pt
+    assert "It is the same rule as the study 1 base (amendment 8, [`base.md`](base.md))" in en
+
+
+def test_as_emendas_de_09_12_estao_no_documento_pt_e_en() -> None:
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    pt = (docs / "mapa-do-dinheiro-regras.md").read_text(encoding="utf-8")
+    en = (docs / "en" / "money-map-rules.md").read_text(encoding="utf-8")
+    assert "é a movimentação da tesouraria, e pelo bruto ela inflaria as fontes e os usos" in pt
+    assert "it is the treasury's movement, and by the gross it would inflate sources and uses" in en
+    assert "Aquisição de participação em controlada" in pt and "Aquisição de participação em controlada" in en
+    assert "O texto não sugere causa." in pt and "The text does not suggest a cause." in en
+    for doc in (pt, en):
+        assert "restrito" not in doc and "restricted" not in doc  # o texto da conferência não sugere causa

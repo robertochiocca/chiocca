@@ -27,38 +27,57 @@ Gerado de [`mapa_do_dinheiro_cobertura.json`](mapa_do_dinheiro_cobertura.json) p
 
 | Exercício | Com diferença entre o total da seção e as linhas | Com diferença dentro da DFC | Com linhas repetidas iguais no arquivo (contadas uma vez) | Sem mapa: a mesma conta repetida com descrição ou valor diferentes |
 |---|---|---|---|---|
-| 2010 | menos de 5 | 0 | 0 | 0 |
-| 2011 | menos de 5 | 0 | 0 | 0 |
+| 2010 | 0 | 0 | 0 | 0 |
+| 2011 | 0 | 0 | 0 | 0 |
 | 2012 | 0 | 0 | 0 | 0 |
-| 2013 | menos de 5 | 0 | 0 | 0 |
-| 2014 | menos de 5 | 0 | 0 | 0 |
+| 2013 | 0 | 0 | 0 | 0 |
+| 2014 | 0 | 0 | 0 | 0 |
 | 2015 | menos de 5 | 0 | 0 | 0 |
-| 2016 | menos de 5 | 0 | 0 | 0 |
+| 2016 | 0 | 0 | 0 | 0 |
 | 2017 | 0 | 0 | 0 | 0 |
-| 2018 | menos de 5 | 0 | 0 | menos de 5 |
-| 2019 | menos de 5 | 0 | 0 | 0 |
-| 2020 | menos de 5 | 0 | 0 | 0 |
-| 2021 | menos de 5 | 8 | menos de 5 | 0 |
-| 2022 | 6 | 7 | 11 | 0 |
-| 2023 | menos de 5 | 0 | 20 | 0 |
+| 2018 | 0 | 0 | 0 | menos de 5 |
+| 2019 | 0 | 0 | 0 | 0 |
+| 2020 | 0 | 0 | 0 | 0 |
+| 2021 | 0 | menos de 5 | menos de 5 | 0 |
+| 2022 | menos de 5 | menos de 5 | 11 | 0 |
+| 2023 | 0 | 0 | 20 | 0 |
 
 ## 3. Para onde vai o valor das linhas livres (fração do valor absoluto das linhas de 6.02 e 6.03)
 
-| Exercício | Dívida nova | Emissão de ações | Venda de ativos | Investimento | Aquisições e participações | Pagamento de dívida | Dividendos e JCP | Recompra | Outros do investimento | Outros do financiamento |
-|---|---|---|---|---|---|---|---|---|---|---|
-| 2010 | 16,6% | 5,2% | 10,6% | 7,6% | 0,7% | 11,0% | 6,1% | 0,3% | 20,2% | 21,7% |
-| 2011 | 17,0% | 3,4% | 14,9% | 9,8% | 1,0% | 12,0% | 7,2% | 0,5% | 16,9% | 17,3% |
-| 2012 | 16,2% | 1,5% | 21,3% | 10,0% | 0,8% | 10,6% | 5,1% | 0,1% | 15,0% | 19,5% |
-| 2013 | 16,6% | 1,2% | 18,3% | 13,6% | 0,7% | 11,5% | 5,1% | 0,1% | 12,3% | 20,6% |
-| 2014 | 12,4% | 1,5% | 15,1% | 12,2% | 0,7% | 11,9% | 5,5% | 0,2% | 14,5% | 26,0% |
-| 2015 | 15,7% | 1,6% | 10,4% | 11,4% | 1,5% | 15,0% | 4,4% | 0,3% | 13,4% | 26,5% |
-| 2016 | 12,7% | 1,8% | 16,7% | 9,2% | 1,2% | 15,8% | 4,2% | 0,1% | 12,1% | 26,2% |
-| 2017 | 13,2% | 2,0% | 15,7% | 7,6% | 0,9% | 17,4% | 4,0% | 0,1% | 10,4% | 28,7% |
-| 2018 | 13,7% | 0,9% | 10,1% | 7,0% | 0,8% | 14,6% | 5,0% | 0,3% | 23,4% | 24,1% |
-| 2019 | 14,4% | 2,0% | 9,9% | 6,3% | 2,2% | 16,1% | 5,2% | 0,1% | 26,2% | 17,7% |
-| 2020 | 13,7% | 2,2% | 8,1% | 6,2% | 0,7% | 19,1% | 4,4% | 0,3% | 27,2% | 18,2% |
-| 2021 | 15,5% | 2,9% | 10,4% | 7,4% | 1,3% | 16,7% | 7,6% | 0,9% | 26,8% | 10,3% |
-| 2022 | 14,3% | 2,6% | 8,8% | 9,3% | 1,5% | 15,1% | 9,2% | 1,1% | 29,0% | 9,2% |
-| 2023 | 17,0% | 1,6% | 9,8% | 9,9% | 0,6% | 17,0% | 7,4% | 0,9% | 25,6% | 10,4% |
+| Exercício | Dívida nova | Emissão de ações | Venda de ativos | Investimento | Aquisições e participações | Aplicações financeiras e resgates | Pagamento de dívida | Dividendos e JCP | Recompra | Outros do investimento | Outros do financiamento |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2010 | 21,3% | 5,2% | 4,1% | 10,5% | 0,5% | 6,1% | 11,9% | 6,1% | 0,3% | 17,8% | 16,2% |
+| 2011 | 20,3% | 3,4% | 8,0% | 12,1% | 0,7% | 5,6% | 12,4% | 7,2% | 0,5% | 16,2% | 13,6% |
+| 2012 | 19,7% | 1,5% | 8,4% | 11,2% | 0,8% | 6,4% | 11,2% | 5,1% | 0,1% | 20,4% | 15,4% |
+| 2013 | 17,6% | 1,1% | 9,0% | 14,4% | 0,6% | 6,4% | 12,1% | 5,1% | 0,1% | 14,3% | 19,1% |
+| 2014 | 17,3% | 1,5% | 8,5% | 13,2% | 0,5% | 7,0% | 12,1% | 5,5% | 0,2% | 13,2% | 20,9% |
+| 2015 | 19,9% | 1,6% | 5,8% | 12,1% | 1,4% | 6,6% | 15,5% | 4,4% | 0,3% | 10,7% | 21,7% |
+| 2016 | 16,6% | 1,6% | 9,4% | 9,8% | 1,2% | 4,9% | 16,4% | 4,2% | 0,1% | 13,9% | 21,9% |
+| 2017 | 17,4% | 2,0% | 7,5% | 8,2% | 0,8% | 5,7% | 17,7% | 4,0% | 0,1% | 12,4% | 24,2% |
+| 2018 | 15,7% | 0,9% | 9,3% | 7,5% | 0,8% | 9,6% | 15,0% | 5,0% | 0,3% | 14,1% | 21,8% |
+| 2019 | 16,1% | 2,0% | 9,0% | 6,9% | 2,1% | 8,7% | 16,5% | 5,2% | 0,1% | 17,8% | 15,6% |
+| 2020 | 17,4% | 2,1% | 7,4% | 6,6% | 0,7% | 10,5% | 19,6% | 4,4% | 0,2% | 16,9% | 14,1% |
+| 2021 | 16,6% | 2,9% | 9,7% | 7,9% | 1,1% | 9,7% | 16,9% | 7,6% | 0,9% | 17,6% | 9,1% |
+| 2022 | 15,5% | 2,5% | 8,2% | 10,0% | 1,3% | 10,7% | 15,3% | 9,2% | 1,1% | 18,4% | 7,8% |
+| 2023 | 17,8% | 1,5% | 8,8% | 10,4% | 0,5% | 12,7% | 17,4% | 7,4% | 0,8% | 13,4% | 9,2% |
 
-A fração em "outros" (investimento e financiamento somados) vai de 33,0% a 47,6% por exercício.
+## 4. Quanto de "outros" vem de linhas com o sinal oposto ao da classe
+
+| Exercício | Em "outros" (fração do valor das linhas livres) | Dos quais, com o sinal oposto | Empresas-anos com linha de sinal oposto: Aquisições e participações | Empresas-anos com linha de sinal oposto: Investimento | Empresas-anos com linha de sinal oposto: Recompra | Empresas-anos com linha de sinal oposto: Dividendos e JCP | Empresas-anos com linha de sinal oposto: Venda de ativos | Empresas-anos com linha de sinal oposto: Emissão de ações |
+|---|---|---|---|---|---|---|---|---|
+| 2010 | 34,0% | 5,9% | 9 | 17 | 6 | 8 | 28 | 18 |
+| 2011 | 29,8% | 6,7% | 13 | 10 | 8 | 14 | 32 | 27 |
+| 2012 | 35,8% | 12,8% | 12 | 20 | 8 | 9 | 27 | 17 |
+| 2013 | 33,4% | 9,2% | 13 | 16 | 9 | 8 | 15 | 19 |
+| 2014 | 34,1% | 6,6% | 16 | 23 | 9 | 8 | 18 | 16 |
+| 2015 | 32,4% | 4,5% | 16 | 17 | 7 | 11 | 16 | 11 |
+| 2016 | 35,8% | 7,0% | 9 | 22 | 12 | 5 | 25 | 20 |
+| 2017 | 36,6% | 7,7% | 12 | 17 | 16 | menos de 5 | 29 | 22 |
+| 2018 | 35,9% | 0,1% | 7 | 15 | 13 | 6 | 15 | 14 |
+| 2019 | 33,4% | 0,3% | 18 | 17 | 13 | 6 | 14 | 29 |
+| 2020 | 31,0% | 0,1% | 13 | 25 | 13 | menos de 5 | 19 | 28 |
+| 2021 | 26,7% | 0,6% | 19 | 22 | 11 | menos de 5 | 18 | 30 |
+| 2022 | 26,2% | 0,4% | 25 | 25 | 9 | menos de 5 | 25 | 24 |
+| 2023 | 22,7% | 0,5% | 26 | 26 | 14 | 5 | 31 | 17 |
+
+A fração em "outros" (investimento e financiamento somados) vai de 22,7% a 36,6% por exercício; a parte que vem de linhas com o sinal oposto ao da classe, de 0,1% a 12,8%.

@@ -359,6 +359,7 @@ body:has(.faixa-previa){padding-bottom:56px}
 /* o mapa do dinheiro (mudança 5, só na prévia): a faixa fixa no topo da seção, os números e o desenho */
 .mapa-faixa{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:6px 10px;margin:0 0 10px;font-weight:600}
 .mapa-numero{font-family:var(--serif);font-size:1.4rem;margin:4px 0 0}
+.mapa-conferencia{font-size:.9rem;margin:6px 0 0} /* a conferência com o balanço, no cartão da variação do caixa */
 .mapa-destaques{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
 .mapa-cabecalho{display:flex;justify-content:space-between;font-weight:600;margin:8px 0 4px}
 .mapa-desenho{max-width:100%;height:auto;display:block}
