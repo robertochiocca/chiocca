@@ -57,8 +57,8 @@ Generated from [`mapa_do_dinheiro_cobertura.json`](../mapa_do_dinheiro_cobertura
 | 2018 | 15.7% | 0.9% | 9.3% | 7.5% | 0.8% | 9.6% | 15.0% | 5.0% | 0.3% | 14.1% | 21.8% |
 | 2019 | 16.1% | 2.0% | 9.0% | 6.9% | 2.1% | 8.7% | 16.5% | 5.2% | 0.1% | 17.8% | 15.6% |
 | 2020 | 17.4% | 2.1% | 7.4% | 6.6% | 0.7% | 10.5% | 19.6% | 4.4% | 0.2% | 16.9% | 14.1% |
-| 2021 | 16.6% | 2.9% | 9.7% | 7.9% | 1.1% | 9.7% | 16.9% | 7.6% | 0.9% | 17.6% | 9.1% |
-| 2022 | 15.5% | 2.5% | 8.2% | 10.0% | 1.3% | 10.7% | 15.3% | 9.2% | 1.1% | 18.4% | 7.8% |
+| 2021 | 16.6% | 2.9% | 9.7% | 7.9% | 1.2% | 9.7% | 16.9% | 7.6% | 0.9% | 17.5% | 9.1% |
+| 2022 | 15.5% | 2.5% | 8.2% | 10.0% | 1.4% | 10.7% | 15.3% | 9.2% | 1.1% | 18.4% | 7.8% |
 | 2023 | 17.8% | 1.5% | 8.8% | 10.4% | 0.5% | 12.7% | 17.4% | 7.4% | 0.8% | 13.4% | 9.2% |
 
 ## 4. How much of "other" comes from lines with the sign opposite to the class
@@ -73,11 +73,11 @@ Generated from [`mapa_do_dinheiro_cobertura.json`](../mapa_do_dinheiro_cobertura
 | 2015 | 32.4% | 4.5% | 16 | 17 | 7 | 11 | 16 | 11 |
 | 2016 | 35.8% | 7.0% | 9 | 22 | 12 | 5 | 25 | 20 |
 | 2017 | 36.6% | 7.7% | 12 | 17 | 16 | fewer than 5 | 29 | 22 |
-| 2018 | 35.9% | 0.1% | 7 | 15 | 13 | 6 | 15 | 14 |
+| 2018 | 35.9% | 0.1% | 9 | 15 | 13 | 6 | 15 | 14 |
 | 2019 | 33.4% | 0.3% | 18 | 17 | 13 | 6 | 14 | 29 |
 | 2020 | 31.0% | 0.1% | 13 | 25 | 13 | fewer than 5 | 19 | 28 |
 | 2021 | 26.7% | 0.6% | 19 | 22 | 11 | fewer than 5 | 18 | 30 |
-| 2022 | 26.2% | 0.4% | 25 | 25 | 9 | fewer than 5 | 25 | 24 |
-| 2023 | 22.7% | 0.5% | 26 | 26 | 14 | 5 | 31 | 17 |
+| 2022 | 26.2% | 0.4% | 26 | 25 | 9 | fewer than 5 | 25 | 24 |
+| 2023 | 22.6% | 0.5% | 26 | 26 | 14 | 5 | 31 | 17 |
 
-The fraction in "other" (investing and financing together) ranges from 22.7% to 36.6% per fiscal year; the part that comes from lines with the sign opposite to the class, from 0.1% to 12.8%.
+The fraction in "other" (investing and financing together) ranges from 22.6% to 36.6% per fiscal year; the part that comes from lines with the sign opposite to the class, from 0.1% to 12.8%.

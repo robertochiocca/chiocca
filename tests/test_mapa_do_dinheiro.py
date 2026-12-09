@@ -57,6 +57,8 @@ def _faixas(r: dict) -> dict[tuple[str, str], float]:
         ("6.02.01", "Aquisição de imobilizado", 1, "outros_investimento"),  # sinal oposto
         ("6.02.01", "Venda de imobilizado", -1, "outros_investimento"),  # sinal oposto
         ("6.02.01", "Aquisição de controlada", 0, "aquisicoes"),  # valor zero fica na classe do texto
+        ("6.02.01", "Aquisições de controladas, líquido do caixa adquirido", -1, "aquisicoes"),  # o plural
+        ("6.02.01", "Valor pago pelas aquisições de controladas", -1, "aquisicoes"),
         ("6.02.01", "Dividendos recebidos", 1, "outros_investimento"),
         ("6.03.01", "Aquisição de ações em tesouraria", -1, "recompra"),
         ("6.03.01", "Alienação de ações em tesouraria", 1, "outros_financiamento"),
@@ -299,6 +301,28 @@ def test_exemplo_10_aplicacoes_financeiras_e_resgates_pelo_valor_liquido() -> No
     assert ("aplicacoes_financeiras", "uso") not in _faixas(r)
 
 
+def test_exemplo_11_o_plural_de_aquisicoes_vai_para_aquisicoes(monkeypatch: pytest.MonkeyPatch) -> None:
+    dfc = _dfc(
+        ("6.01", "Caixa Líquido Atividades Operacionais", 100),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -80),
+        ("6.02.01", "Aquisições de controladas, líquido do caixa adquirido", -80),  # o plural, emenda de 09/12/2026
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 20),
+    )
+    r = m.calcula(dfc, (120, 100))  # caixa no fim e no início do ano: +20, como a 6.05
+    assert _faixas(r) == {("operacoes", "fonte"): 100, ("aquisicoes", "uso"): 80, ("variacao_caixa", "uso"): 20}
+    assert r["por_classe"]["aquisicoes"] == -80 and r["por_classe"]["outros_investimento"] == 0
+    assert r["caixa_do_ano"] == 100 and r["fecha_fontes_e_usos"]
+    linha = next(x for x in r["linhas"] if x["cd_conta"] == "6.02.01")
+    assert linha["classe"] == "aquisicoes" and "classe_pelo_texto" not in linha
+    assert r["destaques"]["variacao_do_caixa"]["fecha"] is True
+    # antes da emenda, sem o plural, nenhuma regra a classificava: "outras saídas do investimento"
+    sem_plural = [(sec, c, [[x for x in g if x != "aquisicoes de controlad"] for g in grupos], nenhum)
+                  for sec, c, grupos, nenhum in m.REGRAS]  # fmt: skip
+    monkeypatch.setattr(m, "REGRAS", sem_plural)
+    texto = "Aquisições de controladas, líquido do caixa adquirido"
+    assert m.classe_da_linha("6.02.01", texto, -80) == "outros_investimento"
+
+
 def test_cobertura_conta_o_sinal_oposto_e_as_aplicacoes_linha_a_linha(tmp_path: Path) -> None:
     dfcs = [
         _dfc(("6.01", "Caixa Líquido Atividades Operacionais", 100),
@@ -524,5 +548,8 @@ def test_as_emendas_de_09_12_estao_no_documento_pt_e_en() -> None:
     assert "it is the treasury's movement, and by the gross it would inflate sources and uses" in en
     assert "Aquisição de participação em controlada" in pt and "Aquisição de participação em controlada" in en
     assert "O texto não sugere causa." in pt and "The text does not suggest a cause." in en
+    assert "o plural `aquisicoes de controlad` na regra 2" in pt  # emenda de 09/12/2026, depois da primeira cobertura
+    assert "the plural `aquisicoes de controlad` in rule 2" in en
+    assert "Aquisições de controladas, líquido do caixa adquirido" in pt and "Aquisições de controladas" in en
     for doc in (pt, en):
         assert "restrito" not in doc and "restricted" not in doc  # o texto da conferência não sugere causa
