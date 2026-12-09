@@ -23,6 +23,7 @@ The check of 2026-12-08 (cash flow statement by the indirect and direct methods,
 - **The statement:** the consolidated cash flow statement, if there is one; otherwise, the individual one. The method (indirect or direct) is the one the company delivered. Only the fiscal-year column (`ÚLTIMO`).
 - **The name:** the company name of the time, from the FCA: the last FCA version delivered up to the DFP delivery date. Never the DFP's `DENOM_CIA` nor the current registry name. Without an FCA up to that date, the screen says "FCA name not available on the date", without swapping in another name.
 - **The source of each number:** the DFP, the fiscal year, the version, the delivery date, the open-data file and its SHA-256, from the storage manifest.
+- **Repeated lines:** the open-data files sometimes repeat a line of the cash flow statement, mostly in fiscal years 2021 to 2023. Lines with the same account, the same description and the same value count once, and the source says how many were merged. If the same account appears more than once with a different description or value, there is no way to know which one holds: the company-year has no map, and the screen says "No map for this fiscal year: the cash flow statement has the same account more than once, with a different description or value." In the balance-sheet cash (`1.01.01`), different values in the same column leave the company-year without the balance-sheet check. This rule came in on 2026-12-09, after the first coverage run, which counted these lines twice (error fix, reported to Roberto).
 
 ## 3. Classifying the lines
 
@@ -71,7 +72,7 @@ For each class, the class's net value (sum of the lines, with sign) in the 5 fis
 
 ## 6. Coverage
 
-Before the screen, the aggregate coverage per fiscal year, from 2010 to 2023, across all companies in the storage: how many company-years have a cash flow statement with accounts, how many have a map, how much of the value of the free lines (in absolute value) falls in each class and in "other", and in how many the balance-sheet check closes. Only counts and fractions, with no company name, no list and no order; the coverage numbers come from a generated JSON, with a test.
+Before the screen, the aggregate coverage per fiscal year, from 2010 to 2023, across all companies in the storage: how many company-years have a cash flow statement with accounts, how many have a map, in how many the file repeats identical lines and in how many the same account repeats with different content, how much of the value of the free lines (in absolute value) falls in each class and in "other", and in how many the balance-sheet check closes. Only counts and fractions, with no company name, no list and no order; the coverage numbers come from a generated JSON, with a test, and are in [`money-map-coverage.md`](money-map-coverage.md).
 
 ## 7. Limits
 

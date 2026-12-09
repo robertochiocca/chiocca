@@ -23,6 +23,7 @@ A conferência de 08/12/2026 (DFC pelos métodos indireto e direto, consolidada 
 - **A demonstração:** a DFC consolidada, se existir; senão, a individual. O método (indireto ou direto) é o que a companhia entregou. Só a coluna do exercício (`ÚLTIMO`).
 - **O nome:** o nome empresarial da época, do FCA: a última versão do FCA entregue até a data de entrega da DFP. Nunca o `DENOM_CIA` da DFP nem o nome atual do cadastro. Sem FCA até essa data, a tela diz "nome do FCA não disponível na data", sem trocar por outro nome.
 - **A fonte de cada número:** a DFP, o exercício, a versão, a data de entrega, o arquivo dos dados abertos e o SHA-256 dele, do manifesto do armazém.
+- **As linhas repetidas:** os arquivos dos dados abertos às vezes repetem uma linha da DFC, sobretudo nos exercícios de 2021 a 2023. Linhas com a mesma conta, a mesma descrição e o mesmo valor contam uma vez, e a fonte diz quantas foram juntadas. Se a mesma conta aparece mais de uma vez com descrição ou valor diferentes, não há como saber qual vale: a empresa-ano fica sem mapa, e a tela diz "Sem mapa para este exercício: a DFC tem a mesma conta mais de uma vez, com descrição ou valor diferentes." No caixa do balanço (`1.01.01`), valores diferentes na mesma coluna deixam a empresa-ano sem a conferência com o balanço. Esta regra entrou em 09/12/2026, depois da primeira cobertura, que somava essas linhas em dobro (correção de erro, relatada a Roberto).
 
 ## 3. A classificação das linhas
 
@@ -71,7 +72,7 @@ Para cada classe, o valor líquido da classe (soma das linhas, com sinal) nos 5 
 
 ## 6. A cobertura
 
-Antes da tela, a cobertura agregada por exercício, de 2010 a 2023, em todas as companhias do armazém: quantas empresas-anos têm DFC com contas, quantas têm mapa, quanto do valor das linhas livres (em valor absoluto) cai em cada classe e em "outros", e em quantas a conferência com o balanço fecha. Só contagens e frações, sem nome de companhia, sem lista e sem ordem; os números da cobertura vêm de um JSON gerado, com teste.
+Antes da tela, a cobertura agregada por exercício, de 2010 a 2023, em todas as companhias do armazém: quantas empresas-anos têm DFC com contas, quantas têm mapa, em quantas o arquivo repete linhas iguais e em quantas a mesma conta se repete com conteúdo diferente, quanto do valor das linhas livres (em valor absoluto) cai em cada classe e em "outros", e em quantas a conferência com o balanço fecha. Só contagens e frações, sem nome de companhia, sem lista e sem ordem; os números da cobertura vêm de um JSON gerado, com teste, e estão em [`mapa-do-dinheiro-cobertura.md`](mapa-do-dinheiro-cobertura.md).
 
 ## 7. Os limites
 

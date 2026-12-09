@@ -1,0 +1,806 @@
+{
+ "descricao": "Cobertura do mapa do dinheiro por exercício, em todas as companhias do armazém da mudança 5. Só agregados: sem nome de companhia, sem lista e sem ordem. Descritivo, não é alerta nem acusação.",
+ "ultimo_exercicio": 2023,
+ "data_maxima_das_versoes": "2024-12-31",
+ "manifesto_do_armazem_sha256": "9db00fb532ee8ff43facf85d32f384bfb045018440c779b10547f7f6e83105c7",
+ "exercicios": {
+  "2010": {
+   "empresas_anos_com_mapa": 663,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 623,
+    "DFC_MD": 40
+   },
+   "por_tipo": {
+    "con": 372,
+    "ind": 291
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 432,
+    "nao_fecha": 196,
+    "sem_balanco": 35
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 502,
+    "emissao_acoes": 246,
+    "venda_ativos": 329,
+    "investimento": 510,
+    "aquisicoes": 113,
+    "pagamento_divida": 445,
+    "dividendos_jcp": 394,
+    "recompra": 83,
+    "outros_investimento": 1289,
+    "outros_financiamento": 870
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 351,
+    "emissao_acoes": 200,
+    "venda_ativos": 221,
+    "investimento": 352,
+    "aquisicoes": 94,
+    "pagamento_divida": 325,
+    "dividendos_jcp": 344,
+    "recompra": 82,
+    "outros_investimento": 498,
+    "outros_financiamento": 462
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1661,
+    "emissao_acoes": 0.0522,
+    "venda_ativos": 0.1061,
+    "investimento": 0.0764,
+    "aquisicoes": 0.0066,
+    "pagamento_divida": 0.1101,
+    "dividendos_jcp": 0.061,
+    "recompra": 0.003,
+    "outros_investimento": 0.2017,
+    "outros_financiamento": 0.2169
+   }
+  },
+  "2011": {
+   "empresas_anos_com_mapa": 684,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 651,
+    "DFC_MD": 33
+   },
+   "por_tipo": {
+    "con": 369,
+    "ind": 315
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 475,
+    "nao_fecha": 180,
+    "sem_balanco": 29
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 572,
+    "emissao_acoes": 329,
+    "venda_ativos": 367,
+    "investimento": 563,
+    "aquisicoes": 149,
+    "pagamento_divida": 503,
+    "dividendos_jcp": 434,
+    "recompra": 103,
+    "outros_investimento": 1390,
+    "outros_financiamento": 919
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 367,
+    "emissao_acoes": 244,
+    "venda_ativos": 238,
+    "investimento": 375,
+    "aquisicoes": 121,
+    "pagamento_divida": 346,
+    "dividendos_jcp": 372,
+    "recompra": 100,
+    "outros_investimento": 494,
+    "outros_financiamento": 466
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1699,
+    "emissao_acoes": 0.0342,
+    "venda_ativos": 0.1494,
+    "investimento": 0.098,
+    "aquisicoes": 0.0101,
+    "pagamento_divida": 0.1198,
+    "dividendos_jcp": 0.0719,
+    "recompra": 0.0047,
+    "outros_investimento": 0.169,
+    "outros_financiamento": 0.173
+   }
+  },
+  "2012": {
+   "empresas_anos_com_mapa": 662,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 637,
+    "DFC_MD": 25
+   },
+   "por_tipo": {
+    "con": 363,
+    "ind": 299
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 500,
+    "nao_fecha": 143,
+    "sem_balanco": 19
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": 0,
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 593,
+    "emissao_acoes": 365,
+    "venda_ativos": 394,
+    "investimento": 582,
+    "aquisicoes": 170,
+    "pagamento_divida": 536,
+    "dividendos_jcp": 447,
+    "recompra": 102,
+    "outros_investimento": 1498,
+    "outros_financiamento": 930
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 369,
+    "emissao_acoes": 267,
+    "venda_ativos": 252,
+    "investimento": 392,
+    "aquisicoes": 135,
+    "pagamento_divida": 367,
+    "dividendos_jcp": 381,
+    "recompra": 100,
+    "outros_investimento": 505,
+    "outros_financiamento": 457
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1624,
+    "emissao_acoes": 0.0146,
+    "venda_ativos": 0.2128,
+    "investimento": 0.1001,
+    "aquisicoes": 0.0081,
+    "pagamento_divida": 0.1059,
+    "dividendos_jcp": 0.0506,
+    "recompra": 0.0006,
+    "outros_investimento": 0.1501,
+    "outros_financiamento": 0.1948
+   }
+  },
+  "2013": {
+   "empresas_anos_com_mapa": 651,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 628,
+    "DFC_MD": 23
+   },
+   "por_tipo": {
+    "con": 354,
+    "ind": 297
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 498,
+    "nao_fecha": 137,
+    "sem_balanco": 16
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 645,
+    "emissao_acoes": 396,
+    "venda_ativos": 425,
+    "investimento": 603,
+    "aquisicoes": 203,
+    "pagamento_divida": 557,
+    "dividendos_jcp": 477,
+    "recompra": 113,
+    "outros_investimento": 1652,
+    "outros_financiamento": 1003
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 405,
+    "emissao_acoes": 284,
+    "venda_ativos": 265,
+    "investimento": 413,
+    "aquisicoes": 149,
+    "pagamento_divida": 372,
+    "dividendos_jcp": 399,
+    "recompra": 108,
+    "outros_investimento": 522,
+    "outros_financiamento": 462
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1663,
+    "emissao_acoes": 0.0118,
+    "venda_ativos": 0.1827,
+    "investimento": 0.1359,
+    "aquisicoes": 0.0067,
+    "pagamento_divida": 0.1147,
+    "dividendos_jcp": 0.0512,
+    "recompra": 0.0011,
+    "outros_investimento": 0.1232,
+    "outros_financiamento": 0.2064
+   }
+  },
+  "2014": {
+   "empresas_anos_com_mapa": 651,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 631,
+    "DFC_MD": 20
+   },
+   "por_tipo": {
+    "con": 347,
+    "ind": 304
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 501,
+    "nao_fecha": 120,
+    "sem_balanco": 30
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 683,
+    "emissao_acoes": 407,
+    "venda_ativos": 432,
+    "investimento": 625,
+    "aquisicoes": 220,
+    "pagamento_divida": 557,
+    "dividendos_jcp": 490,
+    "recompra": 115,
+    "outros_investimento": 1667,
+    "outros_financiamento": 1039
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 408,
+    "emissao_acoes": 303,
+    "venda_ativos": 261,
+    "investimento": 422,
+    "aquisicoes": 156,
+    "pagamento_divida": 373,
+    "dividendos_jcp": 408,
+    "recompra": 108,
+    "outros_investimento": 514,
+    "outros_financiamento": 458
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1236,
+    "emissao_acoes": 0.0153,
+    "venda_ativos": 0.1507,
+    "investimento": 0.1219,
+    "aquisicoes": 0.0068,
+    "pagamento_divida": 0.1192,
+    "dividendos_jcp": 0.0555,
+    "recompra": 0.0024,
+    "outros_investimento": 0.1449,
+    "outros_financiamento": 0.2598
+   }
+  },
+  "2015": {
+   "empresas_anos_com_mapa": 633,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 612,
+    "DFC_MD": 21
+   },
+   "por_tipo": {
+    "con": 341,
+    "ind": 292
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 502,
+    "nao_fecha": 111,
+    "sem_balanco": 20
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 726,
+    "emissao_acoes": 415,
+    "venda_ativos": 446,
+    "investimento": 623,
+    "aquisicoes": 233,
+    "pagamento_divida": 564,
+    "dividendos_jcp": 488,
+    "recompra": 127,
+    "outros_investimento": 1692,
+    "outros_financiamento": 1087
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 411,
+    "emissao_acoes": 299,
+    "venda_ativos": 265,
+    "investimento": 419,
+    "aquisicoes": 161,
+    "pagamento_divida": 375,
+    "dividendos_jcp": 399,
+    "recompra": 114,
+    "outros_investimento": 506,
+    "outros_financiamento": 458
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1566,
+    "emissao_acoes": 0.0157,
+    "venda_ativos": 0.1039,
+    "investimento": 0.1138,
+    "aquisicoes": 0.0147,
+    "pagamento_divida": 0.1503,
+    "dividendos_jcp": 0.0437,
+    "recompra": 0.0032,
+    "outros_investimento": 0.1337,
+    "outros_financiamento": 0.2645
+   }
+  },
+  "2016": {
+   "empresas_anos_com_mapa": 626,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 609,
+    "DFC_MD": 17
+   },
+   "por_tipo": {
+    "con": 340,
+    "ind": 286
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 488,
+    "nao_fecha": 119,
+    "sem_balanco": 19
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 728,
+    "emissao_acoes": 446,
+    "venda_ativos": 482,
+    "investimento": 634,
+    "aquisicoes": 242,
+    "pagamento_divida": 570,
+    "dividendos_jcp": 493,
+    "recompra": 122,
+    "outros_investimento": 1732,
+    "outros_financiamento": 1133
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 410,
+    "emissao_acoes": 320,
+    "venda_ativos": 280,
+    "investimento": 416,
+    "aquisicoes": 169,
+    "pagamento_divida": 375,
+    "dividendos_jcp": 402,
+    "recompra": 108,
+    "outros_investimento": 508,
+    "outros_financiamento": 468
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.127,
+    "emissao_acoes": 0.0179,
+    "venda_ativos": 0.167,
+    "investimento": 0.0916,
+    "aquisicoes": 0.0125,
+    "pagamento_divida": 0.1578,
+    "dividendos_jcp": 0.0418,
+    "recompra": 0.0011,
+    "outros_investimento": 0.1211,
+    "outros_financiamento": 0.2621
+   }
+  },
+  "2017": {
+   "empresas_anos_com_mapa": 631,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 612,
+    "DFC_MD": 19
+   },
+   "por_tipo": {
+    "con": 340,
+    "ind": 291
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 493,
+    "nao_fecha": 117,
+    "sem_balanco": 21
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": 0,
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 741,
+    "emissao_acoes": 476,
+    "venda_ativos": 496,
+    "investimento": 639,
+    "aquisicoes": 258,
+    "pagamento_divida": 594,
+    "dividendos_jcp": 496,
+    "recompra": 133,
+    "outros_investimento": 1805,
+    "outros_financiamento": 1148
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 413,
+    "emissao_acoes": 336,
+    "venda_ativos": 295,
+    "investimento": 424,
+    "aquisicoes": 174,
+    "pagamento_divida": 377,
+    "dividendos_jcp": 405,
+    "recompra": 115,
+    "outros_investimento": 520,
+    "outros_financiamento": 470
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1324,
+    "emissao_acoes": 0.0203,
+    "venda_ativos": 0.1566,
+    "investimento": 0.0756,
+    "aquisicoes": 0.0092,
+    "pagamento_divida": 0.174,
+    "dividendos_jcp": 0.04,
+    "recompra": 0.0014,
+    "outros_investimento": 0.1039,
+    "outros_financiamento": 0.2866
+   }
+  },
+  "2018": {
+   "empresas_anos_com_mapa": 629,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": "menos de 5",
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 610,
+    "DFC_MD": 19
+   },
+   "por_tipo": {
+    "con": 340,
+    "ind": 289
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 493,
+    "nao_fecha": 112,
+    "sem_balanco": 24
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 779,
+    "emissao_acoes": 475,
+    "venda_ativos": 487,
+    "investimento": 631,
+    "aquisicoes": 258,
+    "pagamento_divida": 603,
+    "dividendos_jcp": 493,
+    "recompra": 140,
+    "outros_investimento": 1794,
+    "outros_financiamento": 1112
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 427,
+    "emissao_acoes": 329,
+    "venda_ativos": 288,
+    "investimento": 421,
+    "aquisicoes": 178,
+    "pagamento_divida": 377,
+    "dividendos_jcp": 401,
+    "recompra": 120,
+    "outros_investimento": 516,
+    "outros_financiamento": 463
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.137,
+    "emissao_acoes": 0.0088,
+    "venda_ativos": 0.1006,
+    "investimento": 0.0703,
+    "aquisicoes": 0.008,
+    "pagamento_divida": 0.1465,
+    "dividendos_jcp": 0.0498,
+    "recompra": 0.0031,
+    "outros_investimento": 0.2344,
+    "outros_financiamento": 0.2414
+   }
+  },
+  "2019": {
+   "empresas_anos_com_mapa": 670,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 644,
+    "DFC_MD": 26
+   },
+   "por_tipo": {
+    "con": 386,
+    "ind": 284
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 536,
+    "nao_fecha": 114,
+    "sem_balanco": 20
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 846,
+    "emissao_acoes": 500,
+    "venda_ativos": 477,
+    "investimento": 687,
+    "aquisicoes": 304,
+    "pagamento_divida": 879,
+    "dividendos_jcp": 517,
+    "recompra": 125,
+    "outros_investimento": 1943,
+    "outros_financiamento": 1222
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 471,
+    "emissao_acoes": 357,
+    "venda_ativos": 284,
+    "investimento": 464,
+    "aquisicoes": 202,
+    "pagamento_divida": 449,
+    "dividendos_jcp": 428,
+    "recompra": 111,
+    "outros_investimento": 553,
+    "outros_financiamento": 505
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.144,
+    "emissao_acoes": 0.0204,
+    "venda_ativos": 0.0986,
+    "investimento": 0.0628,
+    "aquisicoes": 0.0217,
+    "pagamento_divida": 0.1607,
+    "dividendos_jcp": 0.0516,
+    "recompra": 0.0007,
+    "outros_investimento": 0.2621,
+    "outros_financiamento": 0.1774
+   }
+  },
+  "2020": {
+   "empresas_anos_com_mapa": 733,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 0,
+   "por_metodo": {
+    "DFC_MI": 711,
+    "DFC_MD": 22
+   },
+   "por_tipo": {
+    "con": 442,
+    "ind": 291
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 597,
+    "nao_fecha": 122,
+    "sem_balanco": 14
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 955,
+    "emissao_acoes": 562,
+    "venda_ativos": 489,
+    "investimento": 774,
+    "aquisicoes": 357,
+    "pagamento_divida": 1076,
+    "dividendos_jcp": 574,
+    "recompra": 142,
+    "outros_investimento": 2159,
+    "outros_financiamento": 1371
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 534,
+    "emissao_acoes": 397,
+    "venda_ativos": 298,
+    "investimento": 520,
+    "aquisicoes": 232,
+    "pagamento_divida": 526,
+    "dividendos_jcp": 467,
+    "recompra": 121,
+    "outros_investimento": 599,
+    "outros_financiamento": 557
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1368,
+    "emissao_acoes": 0.0217,
+    "venda_ativos": 0.0814,
+    "investimento": 0.0615,
+    "aquisicoes": 0.0069,
+    "pagamento_divida": 0.1908,
+    "dividendos_jcp": 0.0439,
+    "recompra": 0.0027,
+    "outros_investimento": 0.2723,
+    "outros_financiamento": 0.1821
+   }
+  },
+  "2021": {
+   "empresas_anos_com_mapa": 771,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": "menos de 5",
+   "por_metodo": {
+    "DFC_MI": 740,
+    "DFC_MD": 31
+   },
+   "por_tipo": {
+    "con": 466,
+    "ind": 305
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 622,
+    "nao_fecha": 122,
+    "sem_balanco": 27
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 8,
+   "linhas_livres": {
+    "divida_nova": 1050,
+    "emissao_acoes": 624,
+    "venda_ativos": 501,
+    "investimento": 819,
+    "aquisicoes": 406,
+    "pagamento_divida": 1172,
+    "dividendos_jcp": 622,
+    "recompra": 178,
+    "outros_investimento": 2360,
+    "outros_financiamento": 1435
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 577,
+    "emissao_acoes": 439,
+    "venda_ativos": 318,
+    "investimento": 549,
+    "aquisicoes": 259,
+    "pagamento_divida": 557,
+    "dividendos_jcp": 503,
+    "recompra": 156,
+    "outros_investimento": 643,
+    "outros_financiamento": 573
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1548,
+    "emissao_acoes": 0.0291,
+    "venda_ativos": 0.1042,
+    "investimento": 0.0745,
+    "aquisicoes": 0.013,
+    "pagamento_divida": 0.167,
+    "dividendos_jcp": 0.0759,
+    "recompra": 0.0095,
+    "outros_investimento": 0.2684,
+    "outros_financiamento": 0.1034
+   }
+  },
+  "2022": {
+   "empresas_anos_com_mapa": 731,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 0,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 11,
+   "por_metodo": {
+    "DFC_MI": 700,
+    "DFC_MD": 31
+   },
+   "por_tipo": {
+    "con": 477,
+    "ind": 254
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 604,
+    "nao_fecha": 121,
+    "sem_balanco": 6
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": 6,
+   "empresas_anos_com_diferenca_dentro_da_dfc": 7,
+   "linhas_livres": {
+    "divida_nova": 1122,
+    "emissao_acoes": 644,
+    "venda_ativos": 508,
+    "investimento": 851,
+    "aquisicoes": 478,
+    "pagamento_divida": 1251,
+    "dividendos_jcp": 635,
+    "recompra": 216,
+    "outros_investimento": 2507,
+    "outros_financiamento": 1491
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 595,
+    "emissao_acoes": 442,
+    "venda_ativos": 333,
+    "investimento": 562,
+    "aquisicoes": 289,
+    "pagamento_divida": 565,
+    "dividendos_jcp": 514,
+    "recompra": 189,
+    "outros_investimento": 638,
+    "outros_financiamento": 567
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1428,
+    "emissao_acoes": 0.0258,
+    "venda_ativos": 0.0876,
+    "investimento": 0.0934,
+    "aquisicoes": 0.0147,
+    "pagamento_divida": 0.1511,
+    "dividendos_jcp": 0.0915,
+    "recompra": 0.0111,
+    "outros_investimento": 0.2904,
+    "outros_financiamento": 0.0917
+   }
+  },
+  "2023": {
+   "empresas_anos_com_mapa": 719,
+   "empresas_anos_sem_valores_versao_depois_da_data_maxima": 14,
+   "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": 0,
+   "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": 20,
+   "por_metodo": {
+    "DFC_MI": 688,
+    "DFC_MD": 31
+   },
+   "por_tipo": {
+    "con": 465,
+    "ind": 254
+   },
+   "conferencia_com_o_balanco": {
+    "fecha": 607,
+    "nao_fecha": 106,
+    "sem_balanco": 6
+   },
+   "empresas_anos_com_diferenca_entre_total_e_linhas": "menos de 5",
+   "empresas_anos_com_diferenca_dentro_da_dfc": 0,
+   "linhas_livres": {
+    "divida_nova": 1217,
+    "emissao_acoes": 632,
+    "venda_ativos": 507,
+    "investimento": 848,
+    "aquisicoes": 476,
+    "pagamento_divida": 1281,
+    "dividendos_jcp": 623,
+    "recompra": 230,
+    "outros_investimento": 2634,
+    "outros_financiamento": 1511
+   },
+   "empresas_anos_com_a_classe": {
+    "divida_nova": 581,
+    "emissao_acoes": 433,
+    "venda_ativos": 338,
+    "investimento": 552,
+    "aquisicoes": 290,
+    "pagamento_divida": 570,
+    "dividendos_jcp": 511,
+    "recompra": 198,
+    "outros_investimento": 629,
+    "outros_financiamento": 555
+   },
+   "fracao_do_valor_das_linhas_livres": {
+    "divida_nova": 0.1695,
+    "emissao_acoes": 0.0157,
+    "venda_ativos": 0.0979,
+    "investimento": 0.0987,
+    "aquisicoes": 0.0056,
+    "pagamento_divida": 0.1702,
+    "dividendos_jcp": 0.0737,
+    "recompra": 0.0085,
+    "outros_investimento": 0.2562,
+    "outros_financiamento": 0.104
+   }
+  }
+ }
+}

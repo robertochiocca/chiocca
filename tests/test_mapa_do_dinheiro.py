@@ -199,6 +199,32 @@ def test_exemplo_6_sem_6_05_a_variacao_e_a_soma_das_atividades() -> None:
     assert r["destaques"]["variacao_do_caixa"]["fecha"] is True
 
 
+def test_exemplo_7_linhas_repetidas_iguais_contam_uma_vez() -> None:
+    linhas = [
+        ("6.01", "Caixa Líquido Atividades Operacionais", 70),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -20),
+        ("6.02.01", "Compra de imobilizado", -20),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -10),
+        ("6.03.01", "Dividendos pagos", -10),
+        ("6.05", "Aumento (Redução) de Caixa e Equivalentes", 40),
+    ]
+    r = m.calcula(_dfc(*linhas, *linhas[1:3], linhas[4]), (140, 100))  # o arquivo repete três linhas iguais
+    assert r["linhas_repetidas_contadas_uma_vez"] == 3
+    assert _faixas(r) == {("operacoes", "fonte"): 70, ("investimento", "uso"): 20, ("dividendos_jcp", "uso"): 10,
+                          ("variacao_caixa", "uso"): 40}  # fmt: skip
+    assert r["caixa_do_ano"] == 70 and r["fecha_fontes_e_usos"]
+    assert not any(x["ds_conta"] == m.DESCRICAO_DIFERENCA_SECAO for x in r["linhas"])  # sem soma em dobro
+    assert m.calcula(_dfc(*linhas), (140, 100))["linhas_repetidas_contadas_uma_vez"] == 0
+
+
+def test_exemplo_8_a_mesma_conta_com_valor_ou_descricao_diferente_fica_sem_mapa() -> None:
+    base = [("6.01", "Caixa Líquido Atividades Operacionais", 70), ("6.03.01", "Dividendos pagos", -10)]
+    with pytest.raises(m.ContaRepetida):
+        m.calcula(_dfc(*base, ("6.03.01", "Dividendos pagos", -12)), None)
+    with pytest.raises(m.ContaRepetida):
+        m.calcula(_dfc(*base, ("6.03.01", "Juros sobre capital próprio pagos", -10)), None)
+
+
 # ---- o armazém: o nome da época, a versão e o lacre ----
 
 NOME_INDICE = "NOME NO INDICE DA DFP S.A."
@@ -247,9 +273,15 @@ def leitor(tmp_path: Path) -> m.Leitor:
         dt = f"{ano}-12-31"
         indice = [{**fx.doc("21", dt, 1, receb, 100 + ano), "DENOM_CIA": NOME_INDICE}]
         indice.append({**fx.doc("22", dt, 1, "2025-03-01", 300 + ano)})  # entregue depois de 31/12/2024
+        indice.append({**fx.doc("23", dt, 1, receb, 500 + ano)})  # a mesma conta duas vezes, com valores diferentes
+        dfc21 = _dfc_linhas("21", dt, 1)
+        if ano == 2022:
+            dfc21.append(dict(dfc21[2]))  # o arquivo repete a linha 6.02.01, igual: conta uma vez
+        dfc23 = _dfc_linhas("23", dt, 1)
+        dfc23.append({**dfc23[2], "VL_CONTA": f"{-61:.10f}"})
         bpa = [{**fx.linha("21", dt, 1, o, "1.01.01", "Caixa e Equivalentes de Caixa", v), "DENOM_CIA": NOME_INDICE}
                for o, v in (("ÚLTIMO", 140), ("PENÚLTIMO", 100))]  # fmt: skip
-        fx.escreve_dfp(pasta, ano, indice, {"DFC_MI_con": _dfc_linhas("21", dt, 1) + _dfc_linhas("22", dt, 1),
+        fx.escreve_dfp(pasta, ano, indice, {"DFC_MI_con": dfc21 + _dfc_linhas("22", dt, 1) + dfc23,
                                             "BPA_con": bpa})  # fmt: skip
         _fca(pasta, ano, [("21", 1, f"{ano}-05-10", NOME_EPOCA), ("21", 2, "2024-06-01", NOME_DEPOIS),
                           ("22", 1, f"{ano}-05-10", "OUTRA S.A.")])  # fmt: skip
@@ -274,12 +306,21 @@ def test_a_tela_recebe_o_nome_da_epoca_do_fca_nunca_o_do_cadastro_nem_o_da_dfp(l
     assert m22["destaques"]["variacao_do_caixa"]["fecha"] is True
     assert m22["minibarras_exercicios"] == [2018, 2019, 2020, 2021, 2022]
     assert m22["minibarras"]["operacoes"] == [None, None, None, 100_000, 100_000]  # escala MIL
+    assert m22["minibarras"]["investimento"] == [None, None, None, -60_000, -60_000]  # a linha repetida conta uma vez
+    assert [x["linhas_repetidas_contadas_uma_vez"] for x in mapas["exercicios"].values()] == [0, 1]
     assert mapas["aviso"] == "descritivo, não é alerta nem acusação"
 
 
 def test_versao_entregue_depois_de_31_12_2024_fica_sem_mapa(leitor: m.Leitor) -> None:
     mapas = m.mapas_das_companhias(leitor, ["22"], anos=range(2021, 2023))["22"]
     assert mapas["exercicios"] == {} and mapas["exercicios_entregues_depois_da_data_maxima"] == [2021, 2022]
+
+
+def test_a_mesma_conta_com_valor_diferente_deixa_a_empresa_ano_sem_mapa(leitor: m.Leitor) -> None:
+    mapas = m.mapas_das_companhias(leitor, ["23"], anos=range(2021, 2023))["23"]
+    assert mapas["exercicios"] == {}
+    assert mapas["exercicios_sem_mapa_conta_repetida_com_conteudo_diferente"] == [2021, 2022]
+    assert mapas["exercicios_entregues_depois_da_data_maxima"] == []
 
 
 def test_o_lacre_recusa_exercicio_acima_de_2023(leitor: m.Leitor) -> None:
@@ -290,7 +331,10 @@ def test_o_lacre_recusa_exercicio_acima_de_2023(leitor: m.Leitor) -> None:
 def test_cobertura_so_com_agregados_e_mascara_abaixo_de_5(leitor: m.Leitor) -> None:
     c = m.cobertura(leitor, anos=range(2021, 2023))
     e = c["exercicios"]["2022"]
-    assert e["empresas_anos_com_mapa"] == 1
+    assert e["empresas_anos_com_mapa"] == 1  # a 23 tem DFC com contas, mas a mesma conta com valores diferentes
+    assert e["empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente"] == "menos de 5"
+    assert e["empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez"] == "menos de 5"
+    assert c["exercicios"]["2021"]["empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez"] == 0
     assert e["empresas_anos_sem_valores_versao_depois_da_data_maxima"] == "menos de 5"
     assert e["conferencia_com_o_balanco"]["fecha"] == "menos de 5"
     assert e["fracao_do_valor_das_linhas_livres"]["investimento"] == 1.0
@@ -345,3 +389,14 @@ def test_o_codigo_segue_a_ordem_das_regras_do_documento() -> None:
         grupos = [g.strip("[] ").split(", ") for g in partes[4].replace("] e [", "]|[").split("|")]
         assert grupos == todos
         assert (partes[5].split(", ") if partes[5] != "—" else []) == nenhum
+
+
+def test_a_regra_das_linhas_repetidas_esta_no_documento_pt_e_en() -> None:
+    docs = Path(__file__).resolve().parents[1] / "docs"
+    pt = (docs / "mapa-do-dinheiro-regras.md").read_text(encoding="utf-8")
+    en = (docs / "en" / "money-map-rules.md").read_text(encoding="utf-8")
+    assert "Linhas com a mesma conta, a mesma descrição e o mesmo valor contam uma vez" in pt
+    assert m.TELA_CONTA_REPETIDA["pt"] in pt
+    assert "Lines with the same account, the same description and the same value count once" in en
+    assert m.TELA_CONTA_REPETIDA["en"] in en
+    assert "correção de erro, relatada a Roberto" in pt and "error fix, reported to Roberto" in en

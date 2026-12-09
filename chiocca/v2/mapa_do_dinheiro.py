@@ -99,11 +99,31 @@ def _valor(contas: pd.DataFrame, cd: str) -> float | None:
     return None if v.empty else float(v.iloc[0])
 
 
+TELA_CONTA_REPETIDA = {
+    "pt": "Sem mapa para este exercício: a DFC tem a mesma conta mais de uma vez, com descrição ou valor diferentes.",
+    "en": "No map for this fiscal year: the cash flow statement has the same account more than once, with a different "
+    "description or value.",
+}  # o texto da tela (seção 2 das regras); o teste da tela confere que é o mesmo
+
+
+class ContaRepetida(ValueError):
+    """A DFC tem a mesma conta mais de uma vez, com descrição ou valor diferentes: a empresa-ano fica sem mapa."""
+
+
+def linhas_unicas(dfc: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """Linhas repetidas iguais (mesma conta, mesma descrição e mesmo valor) contam uma vez. Devolve as linhas e quantas
+    foram juntadas; se a mesma conta ainda aparece mais de uma vez, levanta `ContaRepetida` (seção 2 das regras)."""
+    unicas = dfc.drop_duplicates(["cd_conta", "ds_conta", "valor"])
+    if unicas.cd_conta.duplicated().any():
+        raise ContaRepetida("a DFC tem a mesma conta mais de uma vez com descrição ou valor diferentes: sem mapa")
+    return unicas, len(dfc) - len(unicas)
+
+
 def calcula(dfc: pd.DataFrame, caixa_bp: tuple[float, float] | None) -> dict[str, Any]:
     """O mapa de uma DFC (linhas `cd_conta`, `ds_conta`, `valor` da coluna do exercício, em reais).
 
     `caixa_bp`: (saldo de `1.01.01` no fim do exercício, no fim do anterior), do balanço da mesma DFP e tipo."""
-    dfc = dfc[["cd_conta", "ds_conta", "valor"]].astype({"valor": float})
+    dfc, repetidas = linhas_unicas(dfc[["cd_conta", "ds_conta", "valor"]].astype({"valor": float}))
     linhas: list[dict[str, Any]] = []
     v601 = _valor(dfc, "6.01") or 0.0
     linhas.append({"classe": "operacoes", "cd_conta": "6.01", "ds_conta": _ds(dfc, "6.01"), "valor": v601})
@@ -146,6 +166,7 @@ def calcula(dfc: pd.DataFrame, caixa_bp: tuple[float, float] | None) -> dict[str
     return {
         "caixa_do_ano": fontes,
         "fecha_fontes_e_usos": abs(fontes - usos) <= TOLERANCIA_SOMA,
+        "linhas_repetidas_contadas_uma_vez": repetidas,
         "faixas": [{"classe": c, "lado": lado, "valor": v} for (c, lado), v in sorted(faixas.items(), key=_ordem) if v],
         "linhas": linhas,
         "por_classe": por_classe,
@@ -250,8 +271,10 @@ class Leitor:
         g = g[g.tipo == doc.tipo]
         dfc = g[g.demonstracao == doc.metodo]
         bp = g[g.demonstracao == "BPA"]
-        ult, pen = bp[bp.ordem == "ÚLTIMO"].valor, bp[bp.ordem == "PENÚLTIMO"].valor
-        caixa = (float(ult.iloc[0]), float(pen.iloc[0])) if len(ult) and len(pen) else None
+        ult = bp[bp.ordem == "ÚLTIMO"].valor.astype(float).unique()
+        pen = bp[bp.ordem == "PENÚLTIMO"].valor.astype(float).unique()
+        # caixa do balanço com valores diferentes na mesma coluna: sem a conferência com o balanço
+        caixa = (float(ult[0]), float(pen[0])) if len(ult) == 1 and len(pen) == 1 else None
         m = calcula(dfc, caixa)
         e = ex.entregas[(doc.cd_cvm, doc.dt_refer)]
         receb = pd.Timestamp(e[e.versao == doc.versao].dt_receb.max()).date()
@@ -272,6 +295,7 @@ def mapas_das_companhias(leitor: Leitor, cds: list[str], anos: range | None = No
     anos = anos or range(armazem.PRIMEIRO_EXERCICIO, ULTIMO_EXERCICIO_LIBERADO + 1)
     por_ano: dict[str, dict[int, dict[str, Any]]] = {cd: {} for cd in cds}
     sem_valores: dict[str, list[int]] = {cd: [] for cd in cds}
+    conta_repetida: dict[str, list[int]] = {cd: [] for cd in cds}
     for ano in anos:
         docs: dict[str, Documento] = {}
         for d in leitor.documentos(ano):
@@ -279,7 +303,10 @@ def mapas_das_companhias(leitor: Leitor, cds: list[str], anos: range | None = No
                 docs[d.cd_cvm] = d  # a última data de referência do exercício
         for cd in cds:
             if cd in docs:
-                por_ano[cd][ano] = leitor.mapa(ano, docs[cd])
+                try:
+                    por_ano[cd][ano] = leitor.mapa(ano, docs[cd])
+                except ContaRepetida:
+                    conta_repetida[cd].append(ano)
             elif cd in leitor.exercicio(ano).depois:
                 sem_valores[cd].append(ano)
     saida = {}
@@ -295,6 +322,7 @@ def mapas_das_companhias(leitor: Leitor, cds: list[str], anos: range | None = No
             "data_maxima_das_versoes": DATA_REFERENCIA_MAXIMA.isoformat(),
             "exercicios": {str(a): por_ano[cd][a] for a in sorted(por_ano[cd])},
             "exercicios_entregues_depois_da_data_maxima": sem_valores[cd],
+            "exercicios_sem_mapa_conta_repetida_com_conteudo_diferente": conta_repetida[cd],
         }
     return saida
 
@@ -319,9 +347,14 @@ def cobertura(leitor: Leitor, anos: range | None = None) -> dict[str, Any]:
         metodo = {"DFC_MI": 0, "DFC_MD": 0}
         tipo = {"con": 0, "ind": 0}
         fecha = {"fecha": 0, "nao_fecha": 0, "sem_balanco": 0}
-        diferenca_secao = diferenca_dfc = 0
+        diferenca_secao = diferenca_dfc = repetida = juntadas = 0
         for d in docs:
-            m = leitor.mapa(ano, d)
+            try:
+                m = leitor.mapa(ano, d)
+            except ContaRepetida:
+                repetida += 1
+                continue
+            juntadas += m["linhas_repetidas_contadas_uma_vez"] > 0
             metodo[d.metodo] += 1
             tipo[d.tipo] += 1
             conf = m["destaques"]["variacao_do_caixa"]["fecha"]
@@ -338,8 +371,10 @@ def cobertura(leitor: Leitor, anos: range | None = None) -> dict[str, Any]:
                 com_classe[c] += 1
         total = sum(valor.values())
         saida[str(ano)] = {
-            "empresas_anos_com_mapa": len(docs),
+            "empresas_anos_com_mapa": len(docs) - repetida,
             "empresas_anos_sem_valores_versao_depois_da_data_maxima": mascara(int(len(depois))),
+            "empresas_anos_sem_mapa_conta_repetida_com_conteudo_diferente": mascara(repetida),
+            "empresas_anos_com_linhas_repetidas_iguais_contadas_uma_vez": mascara(juntadas),
             "por_metodo": {k: mascara(v) for k, v in metodo.items()},
             "por_tipo": {k: mascara(v) for k, v in tipo.items()},
             "conferencia_com_o_balanco": {k: mascara(v) for k, v in fecha.items()},
