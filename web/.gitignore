@@ -5,6 +5,8 @@ next-env.d.ts
 *.tsbuildinfo
 # demonstração estática: gerada por python -m chiocca.v2.demonstracao_estatica (JSON e PDF; PDF não entra no Git)
 public/demo/
+# mapa do dinheiro da prévia (mudança 5): gerado por python -m chiocca.v2.mapa_do_dinheiro previa, fora do Git
+public/mapa/
 .env*.local
 # capturas para revisão (npm run capturas): artefato do CI, fora do git
 capturas/

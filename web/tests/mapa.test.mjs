@@ -1,0 +1,65 @@
+// O mapa do dinheiro (mudança 5, docs/mapa-do-dinheiro-regras.md) conferido no código da interface.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), "..");
+const fonte = (p) => readFileSync(join(raiz, p), "utf-8");
+
+test("a tela mostra o nome da época, do FCA (nome_da_epoca), nunca o nome atual do cadastro", () => {
+  const c = fonte("components/MapaDoDinheiro.tsx");
+  assert.match(c, /m\.nome_da_epoca \?\? t\.mapa_sem_nome/);
+  // nenhum outro nome entra no mapa: nem o da DFP, nem o do cadastro, nem o da busca
+  assert.ok(!/denominacao|DENOM_|cadastro|nome_do_caso|empresa\.nome/i.test(c.replace(/^\/\/.*$/gm, "")));
+});
+
+test("o mapa só aparece no build da prévia, com a faixa 'descritivo, não é alerta nem acusação'", () => {
+  const p = fonte("app/investigacao/page.tsx");
+  assert.match(p, /const PREVIA_MAPA = process\.env\.NEXT_PUBLIC_PREVIA === "1";/);
+  assert.equal((p.match(/<MapaDoDinheiro /g) ?? []).length, 1);
+  assert.match(p, /\{PREVIA_MAPA && \(\s*<Secao id="mapa"/);
+  const t = fonte("lib/textos.ts");
+  assert.match(t, /mapa_faixa: "Descritivo, não é alerta nem acusação\."/);
+  assert.match(t, /mapa_faixa: "Descriptive, not an alert nor an accusation\."/);
+  assert.match(t, /mapa_nao_fecha: "Diferença não explicada pelos dados públicos: \{x\}\."/);
+});
+
+test("todas as classes do mapa têm rótulo em PT e EN", () => {
+  const classes = ["operacoes_fonte", "operacoes_uso", "divida_nova", "emissao_acoes", "venda_ativos", "investimento",
+    "aquisicoes", "pagamento_divida", "dividendos_jcp", "recompra", "variacao_cambial", "outros_investimento",
+    "outros_financiamento", "diferenca_dfc", "variacao_caixa_uso", "variacao_caixa_fonte"];
+  const t = fonte("lib/textos.ts");
+  for (const c of classes) assert.equal((t.match(new RegExp(`^\\s+${c}: "`, "gm")) ?? []).length, 2, c);
+  // as mesmas classes do código Python (chiocca/v2/mapa_do_dinheiro.py, CLASSES)
+  const py = readFileSync(join(raiz, "..", "chiocca", "v2", "mapa_do_dinheiro.py"), "utf-8");
+  const bloco = py.slice(py.indexOf("CLASSES = ("), py.indexOf(")", py.indexOf("CLASSES = (")));
+  const doPython = [...bloco.matchAll(/"(\w+)"/g)].map((m) => m[1]);
+  const esperado = doPython.flatMap((c) => (c === "operacoes" || c === "variacao_caixa" ? [`${c}_fonte`, `${c}_uso`] : [c]));
+  assert.deepEqual([...esperado].sort(), [...classes].sort());
+});
+
+test("o aviso da conta repetida é o mesmo da regra (seção 2) e do código Python, em PT e EN", () => {
+  const t = fonte("lib/textos.ts");
+  const py = readFileSync(join(raiz, "..", "chiocca", "v2", "mapa_do_dinheiro.py"), "utf-8");
+  const bloco = py.slice(py.indexOf("TELA_CONTA_REPETIDA = {"), py.indexOf("}", py.indexOf("TELA_CONTA_REPETIDA = {")));
+  const pt = /"pt": "([^"]+)"/.exec(bloco)[1];
+  const en = [.../"en": "([^"]+)"\s*"([^"]+)"/.exec(bloco).slice(1)].join("");
+  assert.ok(t.includes(`mapa_conta_repetida: "${pt}"`), pt);
+  assert.ok(t.includes(`mapa_conta_repetida: "${en}"`), en);
+  const c = fonte("components/MapaDoDinheiro.tsx");
+  assert.match(c, /exercicios_sem_mapa_conta_repetida_com_conteudo_diferente\.includes\(exercicio\)/);
+  assert.match(c, /m\.linhas_repetidas_contadas_uma_vez > 0/);
+});
+
+test("a faixa fica logo abaixo do aviso fixo do site, e no celular o desenho rola dentro da própria caixa", () => {
+  const c = fonte("components/MapaDoDinheiro.tsx");
+  assert.match(c, /document\.querySelector\("\.aviso"\)/);
+  assert.match(c, /<p className="mapa-faixa" role="note" style=\{\{ top: topoFaixa \}\}>/);
+  assert.match(c, /<div className="mapa-rolagem">\s*<Desenho /);
+  assert.match(c, /viewBox=\{`-60 0 760 \$\{H\}`\}/);
+  const css = fonte("app/globals.css");
+  assert.match(css, /\.mapa-rolagem\{overflow-x:auto\}/);
+  assert.match(css, /\.mapa-fonte\{overflow-wrap:anywhere\}/);
+});
