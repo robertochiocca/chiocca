@@ -4,12 +4,14 @@
 // (código CVM, CNPJ, setor e códigos de negociação), logo abaixo do título e antes das datas; as datas como botões com
 // rótulo (na demonstração, a data inicial é a do primeiro exercício do período afetado do caso), o caso do gabarito,
 // antes da lista, e os exercícios com DFP entregue até a data. A situação e o nome de hoje ficam numa seção separada,
-// no fim.
+// no fim. Cada exercício com mapa do dinheiro (mudança 5, aprovada para o site oficial em 09/12/2026) tem o link para a
+// seção do mapa na investigação (#mapa); o mapa só é desenhado lá.
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import CabecalhoEmpresa from "@/components/CabecalhoEmpresa";
 import InformacaoDeHoje from "@/components/InformacaoDeHoje";
+import { useMapas } from "@/components/MapaDoDinheiro";
 import { CartaoCaso } from "@/components/Resumo";
 import { api, FalhaApi, MODO_ESTATICO } from "@/lib/api";
 import { useIdioma } from "@/lib/idioma";
@@ -24,6 +26,8 @@ function Empresa() {
   const [demo, setDemo] = useState<Demonstracao | null | undefined>(undefined);
   const [r, setR] = useState<EmpresaNaData | null>(null);
   const [erro, setErro] = useState<string | null>(null);
+  const mapas = useMapas(cd);
+  const temMapa = (ex: number) => mapas !== null && mapas !== "erro" && String(ex) in mapas.exercicios;
 
   useEffect(() => {
     api
@@ -94,9 +98,16 @@ function Empresa() {
                 <span>
                   {t.exercicio} {ex}
                 </span>
-                <Link className="botao" href={`/investigacao?cd=${e.cd_cvm}&ex=${ex}&data=${r.data_referencia}`}>
-                  {t.investigar}
-                </Link>
+                <span className="acoes">
+                  {temMapa(ex) && (
+                    <Link className="link-mapa" href={`/investigacao?cd=${e.cd_cvm}&ex=${ex}&data=${r.data_referencia}#mapa`}>
+                      {t.idx_mapa}
+                    </Link>
+                  )}
+                  <Link className="botao" href={`/investigacao?cd=${e.cd_cvm}&ex=${ex}&data=${r.data_referencia}`}>
+                    {t.investigar}
+                  </Link>
+                </span>
               </li>
             ))}
         </ul>

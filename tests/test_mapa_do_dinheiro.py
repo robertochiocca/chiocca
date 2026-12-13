@@ -6,6 +6,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import zipfile
 from pathlib import Path
 from types import SimpleNamespace
@@ -455,6 +456,85 @@ def test_a_mesma_conta_com_valor_diferente_deixa_a_empresa_ano_sem_mapa(leitor: 
     assert mapas["exercicios"] == {}
     assert mapas["exercicios_sem_mapa_conta_repetida_com_conteudo_diferente"] == [2021, 2022]
     assert mapas["exercicios_entregues_depois_da_data_maxima"] == []
+
+
+def test_site_escreve_os_mapas_com_o_manifesto_de_sha256(leitor: m.Leitor, tmp_path: Path) -> None:
+    """O comando `site` (o mapa aprovado para o site oficial em 09/12/2026): um JSON por companhia do índice da
+    demonstração e o manifesto com o SHA-256 de cada um, do índice e do manifesto do armazém; o que havia antes na
+    pasta sai, e os mesmos dados dão os mesmos bytes (sem data nem commit no manifesto)."""
+    indice = tmp_path / "indice.json"
+    indice.write_text(json.dumps({"empresas": [{"cd_cvm": "22"}, {"cd_cvm": "21"}]}), encoding="utf-8")
+    destino = tmp_path / "mapa"
+    destino.mkdir()
+    (destino / "velho.json").write_text("{}", encoding="utf-8")
+    sha = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()  # noqa: E731
+    man = m.site(indice, destino, leitor.arm.pasta)
+    assert sorted(f.name for f in destino.iterdir()) == ["21.json", "22.json", "manifesto.json"]
+    assert man == json.loads((destino / "manifesto.json").read_text(encoding="utf-8"))
+    assert man["arquivos"] == {f: sha(destino / f) for f in ("21.json", "22.json")}
+    assert man["companhias"] == 2 and man["empresas_anos_com_mapa"] == 2  # a 21 em 2021 e 2022; a 22 sem mapa
+    assert man["indice_sha256"] == sha(indice)
+    assert man["armazem"] == {"ultimo_exercicio_liberado": 2023, "data_referencia_maxima": "2024-12-31",
+                              "manifesto_sha256": sha(leitor.arm.pasta / "manifesto.json")}  # fmt: skip
+    assert man["aviso"] == "descritivo, não é alerta nem acusação" and not {"data", "commit"} & set(man)
+    assert json.loads((destino / "21.json").read_text(encoding="utf-8"))["exercicios"]["2021"]["nome_da_epoca"] == (
+        NOME_EPOCA
+    )
+    bytes_antes = {f.name: f.read_bytes() for f in destino.iterdir()}
+    m.site(indice, destino, leitor.arm.pasta)
+    assert {f.name: f.read_bytes() for f in destino.iterdir()} == bytes_antes
+
+
+# ---- o mapa guardado para o teste de tela do site (CI), da companhia fictícia 100 da fixture do contrato ----
+
+FIXTURE_DA_TELA = Path(__file__).resolve().parents[1] / "web" / "tests" / "contrato" / "mapa_100.json"
+NOME_EPOCA_100 = "COMPANHIA FICTÍCIA DA ÉPOCA S.A."  # o índice da DFP e a fixture do contrato dizem "EMPRESA 100"
+
+
+def test_mapa_guardado_para_o_teste_de_tela(tmp_path: Path) -> None:
+    """O teste de tela do CI (web/tests/tela/) roda no build normal do site, sem dados de verdade: o mapa da companhia
+    fictícia 100 (exercício 2020, o da investigação da fixture do contrato) sai deste armazém sintético pelo mesmo
+    código do comando `site`, com o nome da época do FCA diferente do nome do índice. O SHA-256 do zip sintético muda
+    a cada montagem e fica fixo na fixture. Para regerar: CHIOCCA_REGERAR_CONTRATO_WEB=1 python -m pytest
+    tests/test_mapa_do_dinheiro.py -k guardado"""
+    pasta, cache = tmp_path / "cvm", tmp_path / "enet"
+    pasta.mkdir()
+    cache.mkdir()
+    dt = "2020-12-31"
+    contas = [
+        ("6.01", "Caixa Líquido Atividades Operacionais", 500),
+        ("6.02", "Caixa Líquido Atividades de Investimento", -220),
+        ("6.02.01", "Aquisição de imobilizado", -250),
+        ("6.02.02", "Venda de imobilizado", 30),
+        ("6.03", "Caixa Líquido Atividades de Financiamento", -180),
+        ("6.03.01", "Captação de empréstimos", 200),
+        ("6.03.02", "Pagamento de empréstimos", -250),
+        ("6.03.03", "Dividendos pagos", -130),
+        ("6.05", "Aumento (Redução) de Caixa", 100),
+    ]
+    dfc = [fx.linha("100", dt, 1, "ÚLTIMO", c, d, v) for c, d, v in contas]
+    bpa = [fx.linha("100", dt, 1, o, "1.01.01", "Caixa e Equivalentes de Caixa", v)
+           for o, v in (("ÚLTIMO", 400), ("PENÚLTIMO", 300))]  # fmt: skip
+    fx.escreve_dfp(pasta, 2020, [fx.doc("100", dt, 1, "2021-03-20", 9100)], {"DFC_MI_con": dfc, "BPA_con": bpa})
+    _fca(pasta, 2020, [("100", 1, "2020-05-10", NOME_EPOCA_100)])
+    cad = pd.DataFrame([{"CNPJ_CIA": "00.000.100/0001-00", "DENOM_SOCIAL": NOME_CADASTRO, "SIT": "ATIVO",
+                         "CD_CVM": "100", "SETOR_ATIV": "Comércio"}])  # fmt: skip
+    (pasta / "cad_cia_aberta.csv").write_bytes(cad.to_csv(sep=";", index=False).encode("latin1"))
+    destino = tmp_path / "armazem"
+    armazem.montar(Fontes(pasta, cache), destino, anos=range(2020, 2021))
+    mapas = m.mapas_das_companhias(m.Leitor(armazem.Armazem(destino)), ["100"], anos=range(2020, 2021))["100"]
+    m20 = mapas["exercicios"]["2020"]
+    assert m20["nome_da_epoca"] == NOME_EPOCA_100
+    assert all(n not in json.dumps(mapas, ensure_ascii=False) for n in ("EMPRESA 100", NOME_CADASTRO))
+    assert m20["destaques"]["variacao_do_caixa"]["fecha"] is True
+    assert {"divida_nova", "pagamento_divida", "dividendos_jcp", "venda_ativos", "investimento"} <= {
+        f["classe"] for f in m20["faixas"]
+    }
+    m20["fonte"]["sha256"] = "0" * 64
+    texto = json.dumps(mapas, ensure_ascii=False, indent=1, allow_nan=False) + "\n"
+    if os.environ.get("CHIOCCA_REGERAR_CONTRATO_WEB") == "1":
+        FIXTURE_DA_TELA.write_text(texto, encoding="utf-8")
+    assert FIXTURE_DA_TELA.read_text(encoding="utf-8") == texto
 
 
 def test_o_lacre_recusa_exercicio_acima_de_2023(leitor: m.Leitor) -> None:

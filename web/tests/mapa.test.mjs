@@ -15,14 +15,35 @@ test("a tela mostra o nome da época, do FCA (nome_da_epoca), nunca o nome atual
   assert.ok(!/denominacao|DENOM_|cadastro|nome_do_caso|empresa\.nome/i.test(c.replace(/^\/\/.*$/gm, "")));
 });
 
-test("o mapa só aparece no build da prévia, com a faixa 'descritivo, não é alerta nem acusação'", () => {
+test("o mapa no build normal (aprovado por Roberto em 09/12/2026), com a faixa 'descritivo, não é alerta nem acusação'", () => {
+  // a seção e o item do índice na investigação, sem depender do build da prévia; o desenho só na investigação
   const p = fonte("app/investigacao/page.tsx");
-  assert.match(p, /const PREVIA_MAPA = process\.env\.NEXT_PUBLIC_PREVIA === "1";/);
+  assert.ok(!/PREVIA/.test(p), "a investigação ainda depende do build da prévia");
   assert.equal((p.match(/<MapaDoDinheiro /g) ?? []).length, 1);
-  assert.match(p, /\{PREVIA_MAPA && \(\s*<Secao id="mapa"/);
+  assert.match(p, /\n\s+<Secao id="mapa" titulo=\{t\.sec_mapa\} sub=\{t\.sub_mapa\}>/);
+  assert.match(p, /\["mapa", t\.idx_mapa\],/);
+  // a empresa: o link de cada exercício com mapa para a seção do mapa na investigação, sem desenhar o mapa
+  const e = fonte("app/empresa/page.tsx");
+  assert.ok(!/PREVIA|<MapaDoDinheiro /.test(e));
+  assert.match(e, /const mapas = useMapas\(cd\);/);
+  assert.match(e, /\{temMapa\(ex\) && \(\s*<Link className="link-mapa" href=\{`\/investigacao\?cd=\$\{e\.cd_cvm\}&ex=\$\{ex\}&data=\$\{r\.data_referencia\}#mapa`\}>\s*\{t\.idx_mapa\}/);
+  // o componente lê o JSON publicado em mapa/ (o mesmo caminho do build normal e da prévia)
+  const c = fonte("components/MapaDoDinheiro.tsx");
+  assert.ok(!/NEXT_PUBLIC_PREVIA/.test(c));
+  assert.match(c, /fetch\(`\$\{PREFIXO\}\/mapa\/\$\{cd\}\.json`\)/);
+  // noindex e a faixa da prévia continuam só no build da prévia: NEXT_PUBLIC_PREVIA só no layout (e no texto da api)
+  for (const f of ["app/investigacao/page.tsx", "app/empresa/page.tsx", "components/MapaDoDinheiro.tsx"]) {
+    assert.ok(!/NEXT_PUBLIC_PREVIA/.test(fonte(f)), f);
+  }
+  const layout = fonte("app/layout.tsx");
+  assert.match(layout, /\.\.\.\(PREVIA \? \{ robots: \{ index: false, follow: false \} \} : \{\}\)/);
+  // os textos do mapa: a faixa, nenhum "prévia" (o site oficial) e nenhum "fraude"
   const t = fonte("lib/textos.ts");
   assert.match(t, /mapa_faixa: "Descritivo, não é alerta nem acusação\."/);
   assert.match(t, /mapa_faixa: "Descriptive, not an alert nor an accusation\."/);
+  const doMapa = [...t.matchAll(/^\s+(?:sec_mapa|sub_mapa|idx_mapa|mapa_\w+): "([^"]*)"/gm)].map((m) => m[1]);
+  assert.ok(doMapa.length >= 2 * 25, String(doMapa.length));
+  for (const x of doMapa) assert.ok(!/prévia|previa|preview|fraud|suspeit|suspect/i.test(x), x);
 });
 
 test("a conferência com o balanço: a frase da regra (seção 4), em reais, junto dos números em destaque", () => {
@@ -42,6 +63,8 @@ test("a conferência com o balanço: a frase da regra (seção 4), em reais, jun
 test("a linha com o sinal oposto mostra a classe que o texto indicava, e as aplicações têm a nota do líquido", () => {
   const c = fonte("components/MapaDoDinheiro.tsx");
   assert.match(c, /<td>\{rotuloLinha\(l, t\)\}<\/td>/);
+  // a descrição da DFC é texto da companhia, literal e em português (como os trechos dos documentos), também em EN
+  assert.match(c, /<td lang="pt">\{l\.ds_conta \?\? "—"\}<\/td>/);
   assert.match(c, /fmt\(t\.mapa_sinal_oposto, \{ c: c\[l\.classe_pelo_texto\]/);
   assert.match(c, /m\.linhas\.some\(\(l\) => l\.classe === "aplicacoes_financeiras"\) && <p className="discreto">\{t\.mapa_nota_aplicacoes\}<\/p>/);
   const t = fonte("lib/textos.ts");
@@ -82,7 +105,8 @@ test("a faixa fica logo abaixo do aviso fixo do site, e no celular o desenho rol
   const c = fonte("components/MapaDoDinheiro.tsx");
   assert.match(c, /document\.querySelector\("\.aviso"\)/);
   assert.match(c, /<p className="mapa-faixa" role="note" style=\{\{ top: topoFaixa \}\}>/);
-  assert.match(c, /<div className="mapa-rolagem">\s*<Desenho /);
+  // a caixa que rola recebe o foco do teclado (axe, scrollable-region-focusable), com o nome da seção
+  assert.match(c, /<div className="mapa-rolagem" tabIndex=\{0\} role="region" aria-label=\{t\.sec_mapa\}>\s*<Desenho /);
   assert.match(c, /viewBox=\{`-60 0 760 \$\{H\}`\}/);
   const css = fonte("app/globals.css");
   assert.match(css, /\.mapa-rolagem\{overflow-x:auto\}/);

@@ -55,11 +55,14 @@ function casoDaAmericanas(g) {
 }
 
 /** Monta os dados de teste: Americanas, exercício 2021, em 30/04/2022 e em 31/12/2024 (os exemplos guardados), e a
- * companhia da fixture (as respostas da API guardadas em tests/contrato/, só em PT). O índice segue o formato da rota
+ * companhia da fixture (as respostas da API guardadas em tests/contrato/, só em PT, com o mapa do dinheiro sintético). O índice segue o formato da rota
  * /api/v1/demonstracao, com os destaques que o Python tirou dos mesmos exemplos. Com `ficticias: false` (o make demo,
  * 21/11/2026), só a Americanas: ficam de fora a companhia da fixture e a investigação com documentos fictícios. */
 export function montarDados(raiz, { ficticias = true } = {}) {
   rmSync(join(raiz, "demo"), { recursive: true, force: true });
+  // o mapa do dinheiro (mudança 5): só o mapa sintético da companhia fictícia 100, gerado pelo Python
+  // (tests/test_mapa_do_dinheiro.py::test_mapa_guardado_para_o_teste_de_tela); a Americanas fica sem mapa
+  rmSync(join(raiz, "mapa"), { recursive: true, force: true });
   const datas = ["2022-04-30", "2024-12-31"];
   const nomes = new Set();
   let ultima = null;
@@ -99,6 +102,8 @@ export function montarDados(raiz, { ficticias = true } = {}) {
     inv.leitura_documental = contrato(`leitura_documental_${lang}`);
     grava(raiz, `investigacoes/${INV_LEITURA_CD}/2021/2024-12-31/${lang}.json`, inv);
   }
+  mkdirSync(join(raiz, "mapa"), { recursive: true });
+  cpSync(join(web, "tests", "contrato", "mapa_100.json"), join(raiz, "mapa", "100.json"));
   // a investigação da fixture (resposta da API guardada, só em PT): M-score com componentes não calculáveis
   const inv = contrato("investigacao");
   grava(raiz, `investigacoes/${inv.empresa.cd_cvm}/2020/${inv.data_referencia}/pt.json`, inv);

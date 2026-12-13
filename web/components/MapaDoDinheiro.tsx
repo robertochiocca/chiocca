@@ -1,8 +1,9 @@
 "use client";
 
-// O mapa do dinheiro (mudança 5 da proposta de UX), só na prévia (NEXT_PUBLIC_PREVIA=1): de onde veio e para onde foi
-// o caixa do ano, como a companhia declarou na DFC. As regras estão em docs/mapa-do-dinheiro-regras.md; os números
-// vêm do JSON gerado por chiocca/v2/mapa_do_dinheiro.py, sem conta feita aqui além de largura e fração. O nome é o
+// O mapa do dinheiro (mudança 5 da proposta de UX), aprovado por Roberto para o site oficial em 09/12/2026: de onde
+// veio e para onde foi o caixa do ano, como a companhia declarou na DFC. As regras estão em
+// docs/mapa-do-dinheiro-regras.md; os números vêm do JSON gerado por chiocca/v2/mapa_do_dinheiro.py (o comando `site`,
+// com o manifesto de SHA-256), sem conta feita aqui além de largura e fração. O nome é o
 // da época, do FCA (campo nome_da_epoca); nunca o nome atual do cadastro. Descritivo, não é alerta nem acusação.
 import { useEffect, useId, useState } from "react";
 import GraficoOuTabela from "@/components/GraficoOuTabela";
@@ -219,7 +220,8 @@ export function MapaDoAno({ m, versaoUsada, t, idioma }: { m: MapaAno; versaoUsa
           <span>{t.mapa_fontes}</span>
           <span>{t.mapa_usos}</span>
         </div>
-        <div className="mapa-rolagem">
+        {/* no celular, o desenho rola na horizontal: a região recebe o foco do teclado (axe, scrollable-region-focusable) */}
+        <div className="mapa-rolagem" tabIndex={0} role="region" aria-label={t.sec_mapa}>
           <Desenho m={m} t={t} idioma={idioma} />
         </div>
       </GraficoOuTabela>
@@ -240,7 +242,8 @@ export function MapaDoAno({ m, versaoUsada, t, idioma }: { m: MapaAno; versaoUsa
               {m.linhas.map((l, i) => (
                 <tr key={i}>
                   <th scope="row">{l.cd_conta ?? "—"}</th>
-                  <td>{l.ds_conta ?? "—"}</td>
+                  {/* a descrição como a companhia escreveu na DFC: dado literal, em português, fica como veio */}
+                  <td lang="pt">{l.ds_conta ?? "—"}</td>
                   <td>{rotuloLinha(l, t)}</td>
                   <td>{milhoes(l.valor, idioma)}</td>
                 </tr>
@@ -264,6 +267,21 @@ export function MapaDoAno({ m, versaoUsada, t, idioma }: { m: MapaAno; versaoUsa
   );
 }
 
+/** Os mapas de uma companhia (mapa/{cd}.json, gerado por `python -m chiocca.v2.mapa_do_dinheiro site`): null enquanto
+ * carrega, "erro" sem o arquivo. A página da investigação desenha o mapa; a da empresa só põe o link de cada exercício. */
+export function useMapas(cd: string): MapasDaCompanhia | null | "erro" {
+  const [mapas, setMapas] = useState<MapasDaCompanhia | null | "erro">(null);
+  useEffect(() => {
+    setMapas(null);
+    if (!/^\d{1,6}$/.test(cd)) return setMapas("erro");
+    fetch(`${PREFIXO}/mapa/${cd}.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((x: MapasDaCompanhia) => setMapas(x))
+      .catch(() => setMapas("erro"));
+  }, [cd]);
+  return mapas;
+}
+
 export default function MapaDoDinheiro({
   cd,
   exercicio,
@@ -277,13 +295,11 @@ export default function MapaDoDinheiro({
   t: Textos;
   idioma: Idioma;
 }) {
-  const [mapas, setMapas] = useState<MapasDaCompanhia | null | "erro">(null);
+  const mapas = useMapas(cd);
+  // o link "Mapa do dinheiro" da página da empresa abre a investigação em #mapa: a seção só tem altura depois do JSON
   useEffect(() => {
-    fetch(`${PREFIXO}/mapa/${cd}.json`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then((x: MapasDaCompanhia) => setMapas(x))
-      .catch(() => setMapas("erro"));
-  }, [cd]);
+    if (mapas !== null && window.location.hash === "#mapa") document.getElementById("mapa")?.scrollIntoView();
+  }, [mapas]);
   if (mapas === null) return <p className="discreto">{t.carregando}</p>;
   if (mapas === "erro") return <p className="discreto">{t.mapa_sem_dados}</p>;
   const m = mapas.exercicios[String(exercicio)];

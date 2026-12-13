@@ -46,9 +46,6 @@ function Diferencas({ lista, idioma, t }: { lista: Diferenca[]; idioma: "pt" | "
   );
 }
 
-// O mapa do dinheiro (mudança 5) só aparece no build da prévia (NEXT_PUBLIC_PREVIA=1), nunca no site oficial.
-const PREVIA_MAPA = process.env.NEXT_PUBLIC_PREVIA === "1";
-
 function Secao({ id, titulo, sub, children }: { id: string; titulo: string; sub?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="secao" aria-labelledby={`titulo-${id}`}>
@@ -119,7 +116,7 @@ function Pagina() {
     ["manipulacao", t.sec_manipulacao],
     ["risco", t.sec_risco],
     ["qualidade", t.sec_qualidade],
-    ...(PREVIA_MAPA ? ([["mapa", t.idx_mapa]] as [string, string][]) : []),
+    ["mapa", t.idx_mapa],
     ...(pa ? ([["parecer", t.sec_parecer]] as [string, string][]) : []),
     ...(inv.leitura_documental ? ([["trechos", t.idx_trechos]] as [string, string][]) : []),
     ["mudancas", t.sec_mudancas],
@@ -183,11 +180,10 @@ function Pagina() {
             <Grade itens={(inv.achados.qualidade_financeira ?? []).map(cartao)} />
           </Secao>
 
-          {PREVIA_MAPA && (
-            <Secao id="mapa" titulo={t.sec_mapa} sub={t.sub_mapa}>
-              <MapaDoDinheiro cd={inv.empresa.cd_cvm} exercicio={e0.exercicio} versaoUsada={e0.versao_usada ?? null} t={t} idioma={idioma} />
-            </Secao>
-          )}
+          {/* O mapa do dinheiro (mudança 5), aprovado por Roberto para o site oficial em 09/12/2026. */}
+          <Secao id="mapa" titulo={t.sec_mapa} sub={t.sub_mapa}>
+            <MapaDoDinheiro cd={inv.empresa.cd_cvm} exercicio={e0.exercicio} versaoUsada={e0.versao_usada ?? null} t={t} idioma={idioma} />
+          </Secao>
 
           {pa && (
             <Secao id="parecer" titulo={t.sec_parecer} sub={t.sub_parecer}>

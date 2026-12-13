@@ -11,7 +11,12 @@ de versões entregues até `DATA_REFERENCIA_MAXIMA`. As fontes do armazém da mu
 Uso:
     python -m chiocca.v2.mapa_do_dinheiro armazem            # fontes conferidas e armazém em data/armazem_mudanca5
     python -m chiocca.v2.mapa_do_dinheiro cobertura          # docs/mapa_do_dinheiro_cobertura.json (agregados)
-    python -m chiocca.v2.mapa_do_dinheiro previa INDICE DESTINO   # um JSON por companhia do indice.json da demonstração
+    python -m chiocca.v2.mapa_do_dinheiro site INDICE DESTINO   # um JSON por companhia do indice.json da demonstração
+
+O comando `site` escreve os JSON que o site publica em `mapa/` (aprovado por Roberto para o site oficial em
+09/12/2026), com `manifesto.json` ao lado: o SHA-256 de cada JSON, do `indice.json` e do manifesto do armazém. A
+montagem do gh-pages (`chiocca.v2.gh_pages`) confere esse manifesto antes de publicar. Uso na publicação:
+`python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa`.
 """
 
 from __future__ import annotations
@@ -501,17 +506,46 @@ def monta_armazem(destino: Path = PASTA_ARMAZEM) -> dict[str, Any]:
     return armazem.montar(Fontes(pasta, CACHE_ENET), destino)
 
 
-def previa(indice: Path, destino: Path, pasta_armazem: Path = PASTA_ARMAZEM) -> list[Path]:
-    """Um JSON por companhia do `indice.json` da demonstração, para a tela da prévia (fora do git e do site)."""
+MANIFESTO_DO_SITE = "manifesto.json"
+
+
+def escreve_mapas(
+    mapas: dict[str, dict[str, Any]], destino: Path, indice: Path, manifesto_armazem: Path
+) -> dict[str, Any]:
+    """Escreve um JSON por companhia em `destino` (só esses e o manifesto: o que havia antes sai) e o `manifesto.json`
+    com o SHA-256 de cada um. O manifesto não tem data nem commit: os mesmos dados dão os mesmos bytes."""
+    destino.mkdir(parents=True, exist_ok=True)
+    for velho in destino.glob("*.json"):
+        velho.unlink()
+    arquivos = {}
+    for cd in sorted(mapas, key=int):
+        f = destino / f"{cd}.json"
+        f.write_text(json.dumps(mapas[cd], ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
+        arquivos[f.name] = _sha256(f)
+    arm = json.loads(manifesto_armazem.read_text(encoding="utf-8"))
+    manifesto = {
+        "gerado_por": "python -m chiocca.v2.mapa_do_dinheiro site",
+        "aviso": "descritivo, não é alerta nem acusação",
+        "regras": {"pt": "docs/mapa-do-dinheiro-regras.md", "en": "docs/en/money-map-rules.md"},
+        "armazem": {"ultimo_exercicio_liberado": arm["ultimo_exercicio_liberado"],
+                    "data_referencia_maxima": arm["data_referencia_maxima"],
+                    "manifesto_sha256": _sha256(manifesto_armazem)},
+        "indice_sha256": _sha256(indice),
+        "companhias": len(arquivos),
+        "empresas_anos_com_mapa": sum(len(m["exercicios"]) for m in mapas.values()),
+        "arquivos": arquivos,
+    }  # fmt: skip
+    texto = json.dumps(manifesto, ensure_ascii=False, indent=1) + "\n"
+    (destino / MANIFESTO_DO_SITE).write_text(texto, encoding="utf-8")
+    return manifesto
+
+
+def site(indice: Path, destino: Path, pasta_armazem: Path = PASTA_ARMAZEM) -> dict[str, Any]:
+    """Os JSON do mapa que o site publica em `mapa/`: um por companhia do `indice.json` da demonstração, com o
+    manifesto de SHA-256 (os dados ficam fora do git; vão para o site pela montagem do gh-pages)."""
     leitor = Leitor(armazem.Armazem(pasta_armazem))
     empresas = [str(e["cd_cvm"]) for e in json.loads(indice.read_text(encoding="utf-8"))["empresas"]]
-    destino.mkdir(parents=True, exist_ok=True)
-    escritos = []
-    for cd, mapas in mapas_das_companhias(leitor, empresas).items():
-        f = destino / f"{cd}.json"
-        f.write_text(json.dumps(mapas, ensure_ascii=False, allow_nan=False) + "\n", encoding="utf-8")
-        escritos.append(f)
-    return escritos
+    return escreve_mapas(mapas_das_companhias(leitor, empresas), destino, indice, pasta_armazem / "manifesto.json")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -519,7 +553,7 @@ def main(argv: list[str] | None = None) -> None:
     sub = p.add_subparsers(dest="comando", required=True)
     sub.add_parser("armazem")
     sub.add_parser("cobertura")
-    pv = sub.add_parser("previa")
+    pv = sub.add_parser("site")
     pv.add_argument("indice", type=Path)
     pv.add_argument("destino", type=Path)
     a = p.parse_args(argv)
@@ -531,7 +565,8 @@ def main(argv: list[str] | None = None) -> None:
         COBERTURA.write_text(json.dumps(c, ensure_ascii=False, indent=1, allow_nan=False) + "\n", encoding="utf-8")
         print(COBERTURA)
     else:
-        print(len(previa(a.indice, a.destino)), "companhias")
+        m = site(a.indice, a.destino)
+        print(json.dumps({k: v for k, v in m.items() if k != "arquivos"}, ensure_ascii=False, indent=1))
 
 
 if __name__ == "__main__":

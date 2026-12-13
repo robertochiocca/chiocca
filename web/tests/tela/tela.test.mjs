@@ -341,7 +341,7 @@ for (const idioma of ["pt", "en"]) {
     // índice "Nesta página" com as âncoras; o título não fica debaixo do aviso fixo
     const ancoras = await p.locator("nav.indice a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     // "Notas explicativas" (Fase F1) vem depois de "Parecer e auditor", com a seção ligada
-    assert.deepEqual(ancoras, ["#resumo", "#manipulacao", "#risco", "#qualidade", "#parecer", "#trechos", "#mudancas", "#limites", "#hoje"]);
+    assert.deepEqual(ancoras, ["#resumo", "#manipulacao", "#risco", "#qualidade", "#mapa", "#parecer", "#trechos", "#mudancas", "#limites", "#hoje"]);
     for (const a of ancoras) assert.equal(await p.locator(a).count(), 1, a);
     await p.locator('nav.indice a[href="#qualidade"]').click();
     await p.waitForFunction(() => Math.abs(document.querySelector("#qualidade").getBoundingClientRect().top) < 200);
@@ -350,6 +350,55 @@ for (const idioma of ["pt", "en"]) {
     assert.ok(titulo.y >= fixo.y + fixo.height, `título escondido: ${titulo.y} < ${fixo.y + fixo.height}`);
     assert.match(await texto(p.locator("#manipulacao .subtitulo")), pt ? /É a única família que dispara alerta/ : /only family that triggers alerts/);
     assert.match(await texto(p.locator("#risco .subtitulo")), pt ? /não manipulação/ : /not manipulation/);
+    await contexto.close();
+  });
+
+  // O mapa do dinheiro (mudança 5), aprovado por Roberto para o site oficial em 09/12/2026: no build normal (este, sem
+  // NEXT_PUBLIC_PREVIA), sem noindex nem faixa de prévia, com o nome da época do FCA e nenhum "fraude".
+  test(`mapa do dinheiro no build normal: seção, sem noindex, sem "fraude" (${idioma})`, async () => {
+    const { p, contexto, erros } = await pagina(idioma);
+    const semNoindex = async () => {
+      const robots = await p.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute("content") ?? "");
+      assert.ok(!/noindex/i.test(robots), `noindex fora da prévia: ${robots}`);
+      assert.equal(await p.locator(".faixa-previa").count(), 0);
+    };
+    // a Americanas não tem mapa nos dados de teste: a seção aparece com a frase de quando não há mapa
+    await abrir(p, INV_2024, "#mapa");
+    await p.locator("#mapa").getByText(pt ? "Sem mapa para este exercício" : "No map for this fiscal year").waitFor();
+    assert.equal(await texto(p.locator("#titulo-mapa")), pt ? "Mapa do dinheiro" : "Money map");
+    assert.equal(
+      await texto(p.locator("#mapa .subtitulo")),
+      pt
+        ? "De onde veio e para onde foi o caixa do ano, como a companhia declarou na DFC."
+        : "Where the year's cash came from and where it went, as the company declared it in the cash flow statement.",
+    );
+    assert.ok(!/fraud|prévia|preview/i.test(await texto(p.locator("#mapa"))));
+    await semNoindex();
+    if (pt) {
+      // a companhia fictícia 100: o mapa desenhado, com o nome da época do FCA, nunca o do índice ("EMPRESA 100")
+      await abrir(p, INV_FIXTURE, "#mapa .mapa");
+      const mapa = await texto(p.locator("#mapa"));
+      assert.equal(await texto(p.locator("#mapa .mapa-faixa")), "Descritivo, não é alerta nem acusação.");
+      assert.match(mapa, /Nome da época \(FCA\): COMPANHIA FICTÍCIA DA ÉPOCA S\.A\. · DFP 2020/);
+      assert.ok(!mapa.includes("EMPRESA 100"), "o mapa mostra o nome do índice da DFP");
+      assert.ok(!/fraud/i.test(mapa));
+      assert.equal(await p.locator("#mapa svg.mapa-desenho").count(), 1);
+      await semNoindex();
+      // a página da empresa: o link "Mapa do dinheiro" só no exercício com mapa, para a seção do mapa na investigação
+      await abrir(p, "/empresa/?cd=100&data=2022-04-30", ".linha-exercicio");
+      const links = await p.locator(".linha-exercicio").evaluateAll((ls) =>
+        ls.map((l) => [l.querySelector("span")?.textContent?.trim(), l.querySelector("a.link-mapa")?.getAttribute("href") ?? null]),
+      );
+      assert.deepEqual(links.map(([ex, href]) => [ex, href === null]), [["Exercício 2021", true], ["Exercício 2020", false]]);
+      assert.match(links[1][1], /\/investigacao\/?\?cd=100&ex=2020&data=2022-04-30#mapa$/);
+      assert.equal(await texto(p.locator("a.link-mapa")), "Mapa do dinheiro");
+      await semNoindex();
+      await p.locator("a.link-mapa").click();
+      await p.waitForURL(/ex=2020.*#mapa$/);
+      await p.locator("#mapa .mapa").waitFor();
+      await p.waitForFunction(() => Math.abs(document.querySelector("#mapa").getBoundingClientRect().top) < 200);
+    }
+    assert.deepEqual(erros, []);
     await contexto.close();
   });
 
@@ -784,6 +833,14 @@ for (const idioma of ["pt", "en"]) {
         [METODO, ".destinos", COMPUTADOR],
         ["/", ".linha-companhia", CELULAR],
         [INV_2024, ".cartao-mscore", CELULAR],
+        // o mapa do dinheiro desenhado e o link da empresa (a companhia fictícia 100, só em PT)
+        ...(pt
+          ? [
+              [INV_FIXTURE, "#mapa .mapa", COMPUTADOR],
+              ["/empresa/?cd=100&data=2022-04-30", "a.link-mapa", COMPUTADOR],
+              [INV_FIXTURE, "#mapa .mapa", CELULAR],
+            ]
+          : []),
       ];
       const problemas = [];
       for (const [caminho, esperar, aparelho] of telas) {

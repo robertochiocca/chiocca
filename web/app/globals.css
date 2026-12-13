@@ -204,6 +204,9 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .outra-data{margin:4px 0 10px}
 .linha-exercicio{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.linha-exercicio .acoes{align-items:center;justify-content:flex-end}
+.linha-exercicio .botao{align-self:center;margin-top:0}
+.link-mapa{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 
 /* ---- investigação: índice "Nesta página" e seções ---- */
 .secao,.hoje,[id]{scroll-margin-top:72px}
