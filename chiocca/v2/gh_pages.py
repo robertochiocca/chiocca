@@ -5,10 +5,16 @@ usados, a data e o hash (SHA-256) de cada arquivo.
 O gh-pages é um branch gerado: é a única exceção à regra de nenhum PDF no Git (docs/contratos.md, seção 7). A
 primeira montagem cria o branch órfão; as seguintes entram como commits normais, sem force push.
 
+O mapa do dinheiro (mudança 5, aprovado por Roberto para o site oficial em 09/12/2026) entra no site pelo mesmo
+caminho: os JSON de `mapa/` são gerados do armazém da mudança 5 para as companhias do `indice.json` da demonstração,
+em `web/public/mapa/`, com o `mapa/manifesto.json` de SHA-256; a montagem confere esse manifesto (nenhum arquivo
+sobra nem falta, cada SHA-256 confere e as companhias são as do índice) e o registra no manifesto da raiz (`mapa`).
+
 Uso, da raiz do repositório, com a árvore limpa no commit de origem e uma cópia de trabalho do gh-pages em DESTINO
 (`git worktree add DESTINO gh-pages`, ou `git worktree add --orphan -b gh-pages DESTINO` na primeira vez):
 
     python -m chiocca.v2.demonstracao_estatica --processos 4
+    python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa
     cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
     npm run -s varrer:demo > ../varredura.json && cd ..
     python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json
@@ -22,6 +28,7 @@ publicado, e que não sobra nem falta nenhum; o manifesto registra o commit do g
 commit que a gerou (`demonstracao_publicada`), e os comandos dessa rota (`COMANDOS_PUBLICADA`).
 
     cp -a DESTINO/demo web/public/demo
+    python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa
     cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
     npm run -s varrer:demo > VARREDURA && cd ..
     python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada
@@ -34,6 +41,7 @@ ao lado dele; o manifesto registra quantos PDFs foram regerados e quantos mudara
 
     cp -a DESTINO/demo web/public/demo
     python -m chiocca.v2.gh_pages regerar-pdfs web/public/demo
+    python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa
     cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
     npm run -s varrer:demo > VARREDURA && cd ..
     python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada --pdfs-regerados
@@ -54,14 +62,17 @@ from chiocca import base
 
 BASE_PATH = "/chiocca"  # o repositório chiocca (antes Chiocca-System-), decisão de 23/11/2026
 SITE = base.RAIZ / "web" / "out"
+MAPA = "python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa"
 COMANDOS = [
     "python -m chiocca.v2.demonstracao_estatica --processos 4",
+    MAPA,
     f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
     "cd web && npm run -s varrer:demo",
     "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json",
 ]
 COMANDOS_PUBLICADA = [
     "cp -a DESTINO/demo web/public/demo",
+    MAPA,
     f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
     "cd web && npm run -s varrer:demo",
     "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada",
@@ -69,6 +80,7 @@ COMANDOS_PUBLICADA = [
 COMANDOS_PDFS = [
     "cp -a DESTINO/demo web/public/demo",
     "python -m chiocca.v2.gh_pages regerar-pdfs web/public/demo",
+    MAPA,
     f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
     "cd web && npm run -s varrer:demo",
     "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada --pdfs-regerados",
@@ -100,6 +112,30 @@ def conferir_site(site: Path, base_path: str = BASE_PATH) -> dict[str, Any]:
     return manifesto
 
 
+def conferir_mapa(site: Path) -> dict[str, Any]:
+    """Os JSON do mapa do dinheiro (`mapa/`) com o manifesto de SHA-256 gerado por `chiocca.v2.mapa_do_dinheiro site`:
+    nenhum arquivo sobra nem falta, cada SHA-256 confere, as companhias são as do `indice.json` da demonstração e o
+    índice é o mesmo do qual o mapa foi gerado."""
+    pasta = site / "mapa"
+    if not (pasta / MANIFESTO).exists():
+        raise SystemExit(f"falta o mapa do dinheiro com o manifesto em {pasta}: gere antes do build (veja o uso)")
+    manifesto: dict[str, Any] = json.loads((pasta / MANIFESTO).read_text(encoding="utf-8"))
+    no_site = {p.name: _sha256(p) for p in sorted(pasta.iterdir()) if p.is_file() and p.name != MANIFESTO}
+    if no_site != manifesto["arquivos"]:
+        lista = manifesto["arquivos"]
+        diferentes = sorted(
+            set(no_site) ^ set(lista) | {a for a in set(no_site) & set(lista) if no_site[a] != lista[a]}
+        )
+        raise SystemExit(f"o mapa do site não confere com o manifesto: {len(diferentes)} arquivos {diferentes[:5]}")
+    indice = site / "demo" / "indice.json"
+    empresas = {f"{e['cd_cvm']}.json" for e in json.loads(indice.read_text(encoding="utf-8"))["empresas"]}
+    if set(no_site) != empresas or manifesto["indice_sha256"] != _sha256(indice):
+        raise SystemExit("o mapa do site não é o das companhias do índice da demonstração")
+    return {"companhias": manifesto["companhias"], "empresas_anos_com_mapa": manifesto["empresas_anos_com_mapa"],
+            "armazem": manifesto["armazem"], "manifesto_sha256": _sha256(pasta / MANIFESTO),
+            "bytes": sum((pasta / a).stat().st_size for a in no_site)}  # fmt: skip
+
+
 def conferir_varredura(varredura: dict[str, Any], demo: dict[str, Any], base_path: str = BASE_PATH) -> dict[str, Any]:
     """A varredura (npm run varrer:demo) tem de ter rodado no mesmo site, debaixo da subpasta, sem nenhum problema."""
     if varredura.get("problemas") or varredura.get("prefixo") != base_path:
@@ -108,7 +144,11 @@ def conferir_varredura(varredura: dict[str, Any], demo: dict[str, Any], base_pat
         )
     if varredura.get("investigacoes_abertas") != 2 * demo["investigacoes"]:  # as duas línguas
         raise SystemExit("a varredura não abriu todas as investigações da demonstração")
-    return {k: varredura[k] for k in ("prefixo", "empresas", "investigacoes_abertas", "com_aviso_de_diferenca")}
+    if "mapas_desenhados" not in varredura:  # a varredura de antes do mapa do dinheiro no site oficial (09/12/2026)
+        raise SystemExit("a varredura não conferiu o mapa do dinheiro: rode a de agora (npm run varrer:demo)")
+    chaves = ("prefixo", "empresas", "investigacoes_abertas", "com_aviso_de_diferenca", "mapas_desenhados",
+              "links_do_mapa_nas_empresas")  # fmt: skip
+    return {k: varredura[k] for k in chaves}
 
 
 def hashes_da_demo(raiz: Path) -> dict[str, str]:
@@ -178,12 +218,13 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
            publicada: str | None = None, pdfs_regerados: bool = False) -> dict[str, Any]:  # fmt: skip
     """Troca o conteúdo de `destino` (menos o .git) pelo site, com o .nojekyll e o manifesto; devolve o manifesto. Com
     `publicada` (o commit do gh-pages em `destino`), a demonstração tem de ser a já publicada, byte a byte, salvo os
-    PDFs regerados do JSON, com `pdfs_regerados`."""
+    PDFs regerados do JSON, com `pdfs_regerados`. O mapa do dinheiro tem de conferir com o próprio manifesto."""
     if pdfs_regerados and not publicada:
         raise SystemExit("--pdfs-regerados só vale com --demonstracao-publicada")
     demo = conferir_site(site)
     resumo_varredura = conferir_varredura(varredura, demo)
     reaproveitada = conferir_demonstracao_publicada(site, destino, publicada, pdfs_regerados) if publicada else None
+    mapa = conferir_mapa(site)
     for item in destino.iterdir():
         if item.name == ".git":
             continue
@@ -199,6 +240,7 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
         "data": data,
         "base_path": BASE_PATH,
         "demonstracao": {k: demo[k] for k in ("empresas", "investigacoes", "arquivos", "bytes", "segundos")},
+        "mapa": mapa,
         "varredura": resumo_varredura,
         **({"demonstracao_publicada": reaproveitada} if reaproveitada else {}),
         "total": {"arquivos": len(arquivos), "bytes": sum((destino / a).stat().st_size for a in arquivos)},

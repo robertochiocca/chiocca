@@ -25,6 +25,8 @@ data/base/
 
 # Armazém temporal da v2 (Parquet montado dos brutos; reproduzível por script)
 data/armazem/
+# Armazém da mudança 5 (mapa do dinheiro): montado das fontes conferidas por data/mudanca5_manifesto.csv
+data/armazem_mudanca5/
 # Fase 0 dos EUA: dados baixados fora do Git, com o manifesto de SHA-256 versionado (data/eua_manifesto.csv)
 data/eua/*
 # Confirmação dos EUA: o submissions.zip de cada análise fora do Git (manifesto data/confirmacao_eua_manifesto.csv);

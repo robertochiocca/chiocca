@@ -204,6 +204,9 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
 .outra-data{margin:4px 0 10px}
 .linha-exercicio{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.linha-exercicio .acoes{align-items:center;justify-content:flex-end}
+.linha-exercicio .botao{align-self:center;margin-top:0}
+.link-mapa{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 
 /* ---- investigação: índice "Nesta página" e seções ---- */
 .secao,.hoje,[id]{scroll-margin-top:72px}
@@ -355,3 +358,13 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .faixa-previa{position:fixed;left:0;right:0;bottom:0;z-index:90;background:var(--ink);color:var(--paper);text-align:center;
   font-weight:600;font-size:.9rem;padding:8px 16px}
 body:has(.faixa-previa){padding-bottom:56px}
+
+/* o mapa do dinheiro (mudança 5, só na prévia): a faixa fixa no topo da seção, os números e o desenho */
+.mapa-faixa{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--paper);padding:6px 10px;margin:0 0 10px;font-weight:600}
+.mapa-numero{font-family:var(--serif);font-size:1.4rem;margin:4px 0 0}
+.mapa-conferencia{font-size:.9rem;margin:6px 0 0} /* a conferência com o balanço, no cartão da variação do caixa */
+.mapa-destaques{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.mapa-cabecalho{display:flex;justify-content:space-between;font-weight:600;margin:8px 0 4px}
+.mapa-desenho{max-width:100%;height:auto;display:block}
+.mapa-rolagem{overflow-x:auto} .mapa-rolagem .mapa-desenho{min-width:680px;max-width:none} /* no celular, o desenho rola na caixa */
+.mapa-fonte{overflow-wrap:anywhere} /* o SHA-256 do arquivo não alarga a página no celular */

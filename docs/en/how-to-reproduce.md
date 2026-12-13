@@ -52,6 +52,7 @@ python -m chiocca.v2.api 8000         # API at http://127.0.0.1:8000/api/v1 (doc
 CHIOCCA_MODO_DEMONSTRACAO=1 python -m chiocca.v2.api 8000   # the same API in demo mode (ground-truth cases only)
 cd web && npm ci && npm run build && npm start   # interface at http://localhost:3000 (talks to the API on :8000)
 python -m chiocca.v2.demonstracao_estatica --processos 4   # static demo in web/public/demo/ (JSON and PDF, outside git)
+python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa   # the site's money map in web/public/mapa/ (JSON and SHA-256 manifest, outside git; reads the change 5 storage)
 cd web && npm run build:estatico && npm run test:tela   # static site in web/out/, no API, and the screen test
 cd web && npm run varrer:demo   # before publishing: every demo investigation in the browser, PT and EN
 make demo                       # at the root: the demo on your computer, with the examples in docs/exemplos/ and no download (port 3000; another: make demo PORTA=8080)

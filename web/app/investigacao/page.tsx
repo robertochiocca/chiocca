@@ -11,6 +11,7 @@ import { Suspense, useEffect, useState } from "react";
 import CabecalhoEmpresa from "@/components/CabecalhoEmpresa";
 import FatosEComunicados from "@/components/FatosEComunicados";
 import LeituraDocumental from "@/components/LeituraDocumental";
+import MapaDoDinheiro from "@/components/MapaDoDinheiro";
 import InformacaoDeHoje from "@/components/InformacaoDeHoje";
 import Resumo from "@/components/Resumo";
 import Resumo30 from "@/components/Resumo30";
@@ -115,6 +116,7 @@ function Pagina() {
     ["manipulacao", t.sec_manipulacao],
     ["risco", t.sec_risco],
     ["qualidade", t.sec_qualidade],
+    ["mapa", t.idx_mapa],
     ...(pa ? ([["parecer", t.sec_parecer]] as [string, string][]) : []),
     ...(inv.leitura_documental ? ([["trechos", t.idx_trechos]] as [string, string][]) : []),
     ["mudancas", t.sec_mudancas],
@@ -176,6 +178,11 @@ function Pagina() {
 
           <Secao id="qualidade" titulo={t.sec_qualidade} sub={t.sub_qualidade}>
             <Grade itens={(inv.achados.qualidade_financeira ?? []).map(cartao)} />
+          </Secao>
+
+          {/* O mapa do dinheiro (mudança 5), aprovado por Roberto para o site oficial em 09/12/2026. */}
+          <Secao id="mapa" titulo={t.sec_mapa} sub={t.sub_mapa}>
+            <MapaDoDinheiro cd={inv.empresa.cd_cvm} exercicio={e0.exercicio} versaoUsada={e0.versao_usada ?? null} t={t} idioma={idioma} />
           </Secao>
 
           {pa && (

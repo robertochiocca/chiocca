@@ -1,0 +1,287 @@
+{
+ "descricao": "Contagens dos achados BR-14 e BR-15 (decisão de Roberto de 09/12/2026), por exercício. Só agregados: sem nome, CNPJ, código ou valor. 2010 a 2021: os bytes do lacre do v2 (manifesto do BR-03). 2022 e 2023: as cópias de 23/11/2026 e de 08/12/2026, que não são os bytes do lacre.",
+ "data_maxima_das_versoes": "2024-12-31",
+ "manifestos": {
+  "bytes_do_lacre_br03": "data/manifesto_brutos.csv",
+  "copias_de_23_11_2026": null,
+  "copias_de_08_12_2026": "data/mudanca5_manifesto.csv"
+ },
+ "linhas": [
+  {
+   "exercicio": 2010,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2010.zip",
+   "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 662,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2011,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2011.zip",
+   "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 678,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2012,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2012.zip",
+   "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 660,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2013,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2013.zip",
+   "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 648,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2014,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2014.zip",
+   "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 650,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2015,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2015.zip",
+   "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 633,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2016,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2016.zip",
+   "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 624,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2017,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2017.zip",
+   "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 631,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2018,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2018.zip",
+   "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 627,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2019,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2019.zip",
+   "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 668,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2020,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2020.zip",
+   "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 729,
+    "com_repeticao_so_de_valores_iguais": 0,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2021,
+   "fonte": "bytes_do_lacre_br03",
+   "arquivo": "dfp_cia_aberta_2021.zip",
+   "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 766,
+    "com_repeticao_so_de_valores_iguais": "menos de 5",
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2022,
+   "fonte": "copias_de_23_11_2026",
+   "arquivo": "dfp_cia_aberta_2022.zip",
+   "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 729,
+    "com_repeticao_so_de_valores_iguais": 11,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2023,
+   "fonte": "copias_de_23_11_2026",
+   "arquivo": "dfp_cia_aberta_2023.zip",
+   "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 718,
+    "com_repeticao_so_de_valores_iguais": 20,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2022,
+   "fonte": "copias_de_08_12_2026",
+   "arquivo": "dfp_cia_aberta_2022.zip",
+   "sha256": "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 729,
+    "com_repeticao_so_de_valores_iguais": 11,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  },
+  {
+   "exercicio": 2023,
+   "fonte": "copias_de_08_12_2026",
+   "arquivo": "dfp_cia_aberta_2023.zip",
+   "sha256": "8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec",
+   "br14": {
+    "empresas_anos_com_a_dva_lida": 718,
+    "com_repeticao_so_de_valores_iguais": 20,
+    "com_repeticao_de_valores_diferentes": 0,
+    "com_valores_diferentes_na_conta_escolhida": 0
+   },
+   "br15": {
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  }
+ ],
+ "br15_no_armazem": {
+  "arquivo": "data/armazem_mudanca5/contas.parquet",
+  "sha256": "4095dee9b9061fae61c926cb5ea809803135e48c1b3dd5ae50eac86f45b52f02",
+  "exercicios": [
+   2010,
+   2023
+  ],
+  "por_origem": {
+   "dados_abertos": {
+    "empresas_anos_com_dfc": 9435,
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   },
+   "enet": {
+    "empresas_anos_com_dfc": 139,
+    "empresas_anos_com_as_duas_dfcs": 0,
+    "com_a_mesma_conta_nas_duas": 0
+   }
+  }
+ }
+}

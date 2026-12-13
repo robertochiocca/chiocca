@@ -1,0 +1,251 @@
+{
+ "cd_cvm": "100",
+ "aviso": "descritivo, não é alerta nem acusação",
+ "data_maxima_das_versoes": "2024-12-31",
+ "exercicios": {
+  "2020": {
+   "caixa_do_ano": 730000.0,
+   "fecha_fontes_e_usos": true,
+   "linhas_repetidas_contadas_uma_vez": 0,
+   "faixas": [
+    {
+     "classe": "operacoes",
+     "lado": "fonte",
+     "valor": 500000.0
+    },
+    {
+     "classe": "divida_nova",
+     "lado": "fonte",
+     "valor": 200000.0
+    },
+    {
+     "classe": "venda_ativos",
+     "lado": "fonte",
+     "valor": 30000.0
+    },
+    {
+     "classe": "investimento",
+     "lado": "uso",
+     "valor": 250000.0
+    },
+    {
+     "classe": "pagamento_divida",
+     "lado": "uso",
+     "valor": 250000.0
+    },
+    {
+     "classe": "dividendos_jcp",
+     "lado": "uso",
+     "valor": 130000.0
+    },
+    {
+     "classe": "variacao_caixa",
+     "lado": "uso",
+     "valor": 100000.0
+    }
+   ],
+   "linhas": [
+    {
+     "classe": "operacoes",
+     "cd_conta": "6.01",
+     "ds_conta": "Caixa Líquido Atividades Operacionais",
+     "valor": 500000.0,
+     "lado": "fonte"
+    },
+    {
+     "classe": "investimento",
+     "cd_conta": "6.02.01",
+     "ds_conta": "Aquisição de imobilizado",
+     "valor": -250000.0,
+     "lado": "uso"
+    },
+    {
+     "classe": "venda_ativos",
+     "cd_conta": "6.02.02",
+     "ds_conta": "Venda de imobilizado",
+     "valor": 30000.0,
+     "lado": "fonte"
+    },
+    {
+     "classe": "divida_nova",
+     "cd_conta": "6.03.01",
+     "ds_conta": "Captação de empréstimos",
+     "valor": 200000.0,
+     "lado": "fonte"
+    },
+    {
+     "classe": "pagamento_divida",
+     "cd_conta": "6.03.02",
+     "ds_conta": "Pagamento de empréstimos",
+     "valor": -250000.0,
+     "lado": "uso"
+    },
+    {
+     "classe": "dividendos_jcp",
+     "cd_conta": "6.03.03",
+     "ds_conta": "Dividendos pagos",
+     "valor": -130000.0,
+     "lado": "uso"
+    }
+   ],
+   "por_classe": {
+    "operacoes": 500000.0,
+    "divida_nova": 200000.0,
+    "emissao_acoes": 0,
+    "venda_ativos": 30000.0,
+    "investimento": -250000.0,
+    "aquisicoes": 0,
+    "aplicacoes_financeiras": 0,
+    "pagamento_divida": -250000.0,
+    "dividendos_jcp": -130000.0,
+    "recompra": 0,
+    "variacao_cambial": 0,
+    "outros_investimento": 0,
+    "outros_financiamento": 0,
+    "diferenca_dfc": 0,
+    "variacao_caixa": 100000.0
+   },
+   "destaques": {
+    "gerado_nas_operacoes": 500000.0,
+    "captado_de_terceiros": 200000.0,
+    "devolvido_aos_acionistas": 130000.0,
+    "variacao_do_caixa": {
+     "variacao_dfc": 100000.0,
+     "variacao_balanco": 100000.0,
+     "diferenca": 0.0,
+     "fecha": true
+    }
+   },
+   "exercicio": 2020,
+   "cd_cvm": "100",
+   "dt_refer": "2020-12-31",
+   "tipo": "con",
+   "metodo": "DFC_MI",
+   "nome_da_epoca": "COMPANHIA FICTÍCIA DA ÉPOCA S.A.",
+   "fonte": {
+    "documento": "DFP",
+    "versao": 1,
+    "entregue_em": "2021-03-20",
+    "primeira_entrega": "2021-03-20",
+    "arquivo": "dfp_cia_aberta_2020.zip",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "minibarras": {
+    "operacoes": [
+     null,
+     null,
+     null,
+     null,
+     500000.0
+    ],
+    "divida_nova": [
+     null,
+     null,
+     null,
+     null,
+     200000.0
+    ],
+    "emissao_acoes": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "venda_ativos": [
+     null,
+     null,
+     null,
+     null,
+     30000.0
+    ],
+    "investimento": [
+     null,
+     null,
+     null,
+     null,
+     -250000.0
+    ],
+    "aquisicoes": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "aplicacoes_financeiras": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "pagamento_divida": [
+     null,
+     null,
+     null,
+     null,
+     -250000.0
+    ],
+    "dividendos_jcp": [
+     null,
+     null,
+     null,
+     null,
+     -130000.0
+    ],
+    "recompra": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "variacao_cambial": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "outros_investimento": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "outros_financiamento": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "diferenca_dfc": [
+     null,
+     null,
+     null,
+     null,
+     0
+    ],
+    "variacao_caixa": [
+     null,
+     null,
+     null,
+     null,
+     100000.0
+    ]
+   },
+   "minibarras_exercicios": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020
+   ]
+  }
+ },
+ "exercicios_entregues_depois_da_data_maxima": [],
+ "exercicios_sem_mapa_conta_repetida_com_conteudo_diferente": []
+}
