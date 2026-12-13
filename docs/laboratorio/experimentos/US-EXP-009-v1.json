@@ -1,0 +1,198 @@
+{
+ "id": "US-EXP-009",
+ "versao": 1,
+ "sequencia": 7,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "o R2a e a C1 dentro dos decis de ROA e de crescimento das vendas",
+  "en": "R2a and C1 within ROA and sales-growth deciles"
+ },
+ "objetivo": {
+  "pt": "Responder à pergunta do plano de Roberto de 09/12/2026 (item 5): o R2a e a C1, as secundárias da confirmação, continuam ligados ao desfecho (o 8-K com o item 4.02 nos 12 meses depois do corte) dentro de decis de ROA e de crescimento das vendas? A resposta diz se a ligação do R2a é artefato de crescimento. Só descrição, nos exercícios de 2011 a 2024, sem escolha de candidata, com as definições de ROA e de crescimento das vendas da confirmação (rascunho do pré-registro, seção 1.3), a precisão nos 5% e 10% do topo com a taxa de base ao lado e a alavancagem como comparação. A motivação vem de Kothari, Leone e Wasley (2005) e de Collins, Pungaliya e Vijh (2017).",
+  "en": "Answer the question in Roberto's plan of 2026-12-09 (item 5): do R2a and C1, the confirmation's secondary questions, remain linked to the outcome (the 8-K with item 4.02 in the 12 months after the cutoff) within ROA and sales-growth deciles? The answer says whether R2a's link is a growth artifact. Description only, in fiscal years 2011 to 2024, with no choice of candidate, with the confirmation's definitions of ROA and sales growth (preregistration draft, section 1.3), the precision in the top 5% and 10% with the base rate beside it, and leverage as the comparison. The motivation comes from Kothari, Leone and Wasley (2005) and from Collins, Pungaliya and Vijh (2017)."
+ },
+ "hipotese": {
+  "pt": "Proposta de Claude, para a aprovação de Roberto: Kothari, Leone e Wasley (2005) mostram que as medidas de accruals discricionários ficam mal especificadas em companhias de desempenho extremo e propõem comparar companhias de ROA parecido; Collins, Pungaliya e Vijh (2017), em dados trimestrais, apontam o mesmo problema para o crescimento da companhia. O R2a já desconta dos fornecedores o crescimento do custo: esperamos que a DR do alerta dele dentro dos decis de crescimento das vendas fique perto da DR dentro dos decis de alavancagem e acima de zero. A C1 tem o TATA, os accruals totais sobre o ativo, que andam com o lucro: esperamos que o coeficiente dela caia mais dentro dos decis de ROA do que dentro dos de alavancagem. Não há expectativa numérica.",
+  "en": "Claude's proposal, for Roberto's approval: Kothari, Leone and Wasley (2005) show that discretionary accrual measures are misspecified for companies with extreme performance and propose comparing companies with similar ROA; Collins, Pungaliya and Vijh (2017), in quarterly data, point to the same problem for company growth. R2a already removes the growth in cost from payables: we expect the RD of its alert within the sales-growth deciles to stay close to the RD within the leverage deciles and above zero. C1 contains TATA, total accruals over assets, which move with earnings: we expect its coefficient to fall more within the ROA deciles than within the leverage deciles. There is no numerical expectation."
+ },
+ "universo": {
+  "pt": "As avaliadas pelo v1 de 2011 a 2024 (34.984 empresa-anos, 5.959 companhias), como no US-EXP-005. A pergunta é medida na amostra comum: as empresa-anos do universo com o ROA, com o crescimento das vendas e com a alavancagem, para que entre as colunas só mude a variável dos decis. As que ficam fora da amostra comum são contadas, por motivo e por exercício, com as positivas entre elas como agregado; a ponte para a confirmação (as mesmas medidas dentro dos decis de alavancagem) é medida também no universo inteiro.",
+  "en": "The companies evaluated by v1 from 2011 to 2024 (34,984 company-years, 5,959 companies), as in US-EXP-005. The question is measured in the common sample: the universe's company-years with ROA, with sales growth and with leverage, so that only the decile variable changes between the columns. Those left out of the common sample are counted, by reason and by fiscal year, with the positives among them as an aggregate; the bridge to the confirmation (the same measures within the leverage deciles) is also measured in the whole universe."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A alavancagem, a comparação: as mesmas medidas dentro dos 10 decis de alavancagem de cada exercício (a conta da confirmação); e, na precisão, a ordenação pelo passivo total ÷ ativo total da tabela (a da regra boba), com o desempate da função congelada ordem_da_regra_boba do estudo 2, como no US-EXP-005.",
+   "en": "Leverage, the comparison: the same measures within the 10 leverage deciles of each fiscal year (the confirmation's computation); and, in the precision, the ranking by total liabilities ÷ total assets from the table (that of the naive rule), with the tie-break of the frozen function ordem_da_regra_boba of study 2, as in US-EXP-005."
+  },
+  {
+   "pt": "O sorteio com o mesmo orçamento, cuja precisão esperada é a taxa de base (as positivas ÷ as empresa-anos da mesma amostra), analítica, sem semente: ela fica ao lado de cada precisão.",
+   "en": "The random draw with the same budget, whose expected precision is the base rate (the positives ÷ the company-years of the same sample), analytical, with no seed: it sits beside each precision."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Parte A, a pergunta (amostra comum): para o alerta do R2a, a DR sem estratificar e a DR dentro dos 10 decis de alavancagem, de ROA e de crescimento das vendas de cada exercício, combinada como no US-EXP-005, pela função da confirmação (calculo.dr_nos_decis): o erro pelo bootstrap por companhia que refaz os decis a cada reamostragem, z = DR ÷ erro e o intervalo DR ± 1,96 × erro. Para a C1, o coeficiente do percentil numa logística com as dummies dos 10 decis de cada uma das três variáveis, com o erro agrupado por companhia pela linearização (poder_r2a.logistica_c1, a conta da secundária da C1, trocando só a variável dos decis), z e o intervalo coeficiente ± 1,96 × erro. Tudo como descrição.",
+   "en": "Part A, the question (common sample): for R2a's alert, the unstratified RD and the RD within the 10 leverage, ROA and sales-growth deciles of each fiscal year, combined as in US-EXP-005, by the confirmation's function (calculo.dr_nos_decis): the error from the bootstrap by company that redoes the deciles in each resample, z = RD ÷ error and the interval RD ± 1.96 × error. For C1, the coefficient of the percentile in a logistic regression with the dummies of the 10 deciles of each of the three variables, with the error clustered by company by linearization (poder_r2a.logistica_c1, the computation of the C1 secondary question, changing only the decile variable), z and the interval coefficient ± 1.96 × error. All as description."
+  },
+  {
+   "pt": "Ponte para a confirmação (universo inteiro): as mesmas duas medidas dentro dos decis de alavancagem, para mostrar o que muda só com a restrição à amostra comum.",
+   "en": "Bridge to the confirmation (whole universe): the same two measures within the leverage deciles, to show what changes only with the restriction to the common sample."
+  },
+  {
+   "pt": "Parte B, a precisão (no universo inteiro e na amostra comum): a precisão e o lift (precisão ÷ taxa de base) nos orçamentos de 5% e 10% (k = ⌈p × n⌉, sobre a lista de 2011 a 2024, como no US-EXP-005) das ordenações do R2a, da C1 e da alavancagem, com a taxa de base ao lado; e a diferença pareada de precisão do R2a e da C1 contra a alavancagem, com o bootstrap por companhia (a função congelada do estudo 2) e o limite inferior unilateral de 95%, como descrição.",
+   "en": "Part B, the precision (in the whole universe and in the common sample): the precision and the lift (precision ÷ base rate) at the budgets of 5% and 10% (k = ⌈p × n⌉, over the 2011 to 2024 list, as in US-EXP-005) of the R2a, C1 and leverage rankings, with the base rate beside them; and the paired difference in precision of R2a and C1 against leverage, with the bootstrap by company (the frozen study 2 function) and the one-sided 95% lower bound, as description."
+  },
+  {
+   "pt": "Parte B, a precisão dentro dos decis (amostra comum): o topo de 5% e de 10% do R2a e da C1 escolhido dentro de cada célula de exercício × decil de ROA, depois de exercício × decil de crescimento das vendas e, como comparação, de exercício × decil de alavancagem (k = ⌈p × n⌉ da célula, sem valor no fim), juntado em 2011 a 2024; a precisão desse topo, ao lado da taxa de base. É a precisão de quem não pode escolher pelo ROA nem pelo crescimento.",
+   "en": "Part B, the precision within the deciles (common sample): the top 5% and 10% of R2a and C1 chosen within each cell of fiscal year × ROA decile, then of fiscal year × sales-growth decile and, as the comparison, of fiscal year × leverage decile (k = ⌈p × n⌉ of the cell, with no value at the end), pooled over 2011 to 2024; the precision of that top, beside the base rate. It is the precision of a ranking that cannot pick by ROA or by growth."
+  },
+  {
+   "pt": "Descrição sem o desfecho: quantas empresa-anos têm o ROA, o crescimento das vendas e os dois, por exercício, e por que faltam (conta ausente, ativo médio ≤ 0, receita em t−1 ≤ 0); a fração do alerta do R2a e o percentil médio da C1 em cada decil de ROA e de crescimento das vendas, em 2011 a 2024; e a correlação de Spearman, dentro de cada exercício, do R2a e da C1 com o ROA e com o crescimento das vendas (a mediana entre os exercícios, com a menor e a maior).",
+   "en": "Description without the outcome: how many company-years have ROA, sales growth and both, by fiscal year, and why they are missing (missing account, average assets ≤ 0, revenue at t−1 ≤ 0); the share of R2a's alert and C1's mean percentile in each ROA and sales-growth decile, in 2011 to 2024; and the Spearman correlation, within each fiscal year, of R2a and C1 with ROA and with sales growth (the median across fiscal years, with the smallest and the largest)."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Decis: 10 por variável, dentro de cada exercício, por qcut sobre rank(method=\"first\") (us_exp_005.decis; no bootstrap, a função equivalente poder_alerta.decis), refeitos na amostra em que cada medida é feita; a empresa-ano sem o valor fica fora dos decis e é contada.",
+   "en": "Deciles: 10 per variable, within each fiscal year, by qcut on rank(method=\"first\") (us_exp_005.decis; in the bootstrap, the equivalent function poder_alerta.decis), redone in the sample where each measure is taken; a company-year without the value stays out of the deciles and is counted."
+  },
+  {
+   "pt": "Alerta do R2a: o da confirmação (poder_r2a.alerta_r2a), o decil superior dentro de exercício × setor (SIC de 2 dígitos; setores com menos de 5 companhias com o R2a juntados em \"outros\" dentro do exercício), calculado entre as avaliadas pelo v1 que têm o R2a; sem o R2a, fora de alerta. É calculado uma vez, no universo inteiro, e depois restrito à amostra comum.",
+   "en": "R2a's alert: the confirmation's (poder_r2a.alerta_r2a), the top decile within fiscal year × sector (2-digit SIC; sectors with fewer than 5 companies with R2a pooled into \"other\" within the fiscal year), computed among the companies evaluated by v1 that have R2a; without R2a, out of alert. It is computed once, in the whole universe, and then restricted to the common sample."
+  },
+  {
+   "pt": "C1: o maior percentil, dentro do exercício, entre o TATA, o DSRI e o salto do DPO (us_exp_008.c1, a do US-EXP-005). Na logística, o percentil é refeito dentro de cada exercício da amostra, como faz a função da secundária; na precisão, a ordenação é pelo percentil do universo, o maior primeiro e sem valor no fim. Na ordenação do R2a, o valor do R2a, o maior primeiro e sem valor no fim, como no US-EXP-007.",
+   "en": "C1: the largest percentile, within the fiscal year, among TATA, DSRI and the DPO jump (us_exp_008.c1, that of US-EXP-005). In the logistic regression, the percentile is redone within each fiscal year of the sample, as the secondary question's function does; in the precision, the ranking is by the universe's percentile, the largest first and with no value at the end. In the R2a ranking, the value of R2a, the largest first and with no value at the end, as in US-EXP-007."
+  },
+  {
+   "pt": "Orçamentos: 5% e 10%. Bootstrap: por companhia, 10.000 reamostragens, semente 20270430. Intervalos de 95%: ± 1,96 × erro na parte A, como na confirmação; o limite inferior unilateral de 95% na diferença de precisão, como no US-EXP-005.",
+   "en": "Budgets: 5% and 10%. Bootstrap: by company, 10,000 resamples, seed 20270430. 95% intervals: ± 1.96 × error in part A, as in the confirmation; the one-sided 95% lower bound in the precision difference, as in US-EXP-005."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\".",
+   "en": "Cells: no cell published with fewer than 5 companies; counts from 1 to 4 appear as \"fewer than 5\"."
+  }
+ ],
+ "semente": 20270430,
+ "reamostragens": 10000,
+ "entradas": {
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "A pergunta e o que ela não decide",
+    "en": "The question and what it does not decide"
+   },
+   "decisao": {
+    "pt": "Pedido de Roberto de 09/12/2026 (item 5 do plano até o congelamento): só descrição, em 2011 a 2024, sem escolha de candidata. Nada desta ficha muda a confirmação: as secundárias (a C1 e o R2a) foram escolhidas em 07/12/2026 e só reabrem com um motivo novo e escrito, por decisão de Roberto, antes do congelamento (31/03/2027). O resultado vai a Roberto, que decide; a ficha da injeção sintética vem depois dessa decisão (item 7 do plano).",
+    "en": "Roberto's request of 2026-12-09 (item 5 of the plan until the freeze): description only, in 2011 to 2024, with no choice of candidate. Nothing in this card changes the confirmation: the secondary questions (C1 and R2a) were chosen on 2026-12-07 and only reopen with a new, written reason, by Roberto's decision, before the freeze (2027-03-31). The result goes to Roberto, who decides; the card for the synthetic injection comes after that decision (item 7 of the plan)."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As definições do ROA e do crescimento das vendas",
+    "en": "The definitions of ROA and sales growth"
+   },
+   "decisao": {
+    "pt": "As da confirmação (rascunho do pré-registro, seção 1.3; item 4 do plano), pelas mesmas funções, sem cópia: ROA = lucro líquido em t (lucro_liquido: NetIncomeLoss, senão ProfitLoss) ÷ ativo médio [(ativo total em t + ativo total em t−1) ÷ 2] (calculo.roa); crescimento das vendas = (receita em t − receita em t−1) ÷ receita em t−1 (receita_liquida; calculo.crescimento_das_vendas). Sem a conta, com o ativo médio ≤ 0 ou com a receita em t−1 ≤ 0, o valor fica ausente e é contado. As contas são as do mapa congelado em t e em t−1 da versão pública no corte (mapa.contas), lidas pela reserva do laboratório (só exercícios de 2011 a 2024, com o filtro antes da leitura), como no US-EXP-006 v2.",
+    "en": "The confirmation's (preregistration draft, section 1.3; item 4 of the plan), by the same functions, with no copy: ROA = net income at t (lucro_liquido: NetIncomeLoss, otherwise ProfitLoss) ÷ average assets [(total assets at t + total assets at t−1) ÷ 2] (calculo.roa); sales growth = (revenue at t − revenue at t−1) ÷ revenue at t−1 (receita_liquida; calculo.crescimento_das_vendas). Without the account, with average assets ≤ 0 or with revenue at t−1 ≤ 0, the value is missing and is counted. The accounts are those of the frozen map at t and at t−1 of the public version at the cutoff (mapa.contas), read through the laboratory reserve (only fiscal years 2011 to 2024, with the filter before reading), as in US-EXP-006 v2."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O R2a e a C1, os mesmos da confirmação",
+    "en": "R2a and C1, the same as in the confirmation"
+   },
+   "decisao": {
+    "pt": "R2a = [(fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × (custo em t − custo em t−1) ÷ custo em t−1] ÷ ativo médio (us_exp_006_v2.r2a), com as mesmas contas. O alerta do R2a e a medida da C1 são os da confirmação (calculo.dr_nos_decis e poder_r2a.logistica_c1); só a variável dos decis muda. Antes de medir: o universo e as DR têm de bater com o resultado registrado (us_exp_005.confere_registrado), o R2a refeito com o da tabela intermediária do US-EXP-006 v2 e a C1 com a do resultado do US-EXP-005; se algum não bater, nada é medido.",
+    "en": "R2a = [(payables at t − payables at t−1) − payables at t−1 × (cost at t − cost at t−1) ÷ cost at t−1] ÷ average assets (us_exp_006_v2.r2a), with the same accounts. R2a's alert and C1's measure are the confirmation's (calculo.dr_nos_decis and poder_r2a.logistica_c1); only the decile variable changes. Before measuring: the universe and the RDs must match the registered result (us_exp_005.confere_registrado), the redone R2a must match the one in the US-EXP-006 v2 intermediate table, and C1 the one in the US-EXP-005 result; if any does not match, nothing is measured."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que a amostra comum",
+    "en": "Why the common sample"
+   },
+   "decisao": {
+    "pt": "Sem o ROA ou o crescimento das vendas, a empresa-ano fica fora dos decis daquela variável; se cada coluna usasse a própria amostra, a diferença entre as colunas misturaria a variável dos decis com a troca de empresa-anos. Na amostra comum, só a variável muda. A ponte (as medidas dentro dos decis de alavancagem no universo inteiro) mostra o efeito da restrição. As que ficam fora da amostra comum (por exemplo, sem receita em t−1, como as companhias novas) não são descritas por esta ficha; elas e as positivas entre elas são contadas.",
+    "en": "Without ROA or sales growth, the company-year stays out of that variable's deciles; if each column used its own sample, the difference between the columns would mix the decile variable with the change in company-years. In the common sample, only the variable changes. The bridge (the measures within the leverage deciles in the whole universe) shows the effect of the restriction. Those left out of the common sample (for example, without revenue at t−1, like new companies) are not described by this card; they and the positives among them are counted."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura escrita antes, sem decisão",
+    "en": "Reading written beforehand, with no decision"
+   },
+   "decisao": {
+    "pt": "Para cada variável de decis (ROA e crescimento das vendas), com a alavancagem na mesma amostra como comparação: o R2a continua ligado ao desfecho dentro dos decis se o intervalo de 95% da DR do alerta ficar acima de zero; a C1, se o intervalo de 95% do coeficiente ficar acima de zero. Se o intervalo do R2a dentro dos decis de crescimento das vendas incluir o zero enquanto o de dentro dos decis de alavancagem fica acima de zero, a ligação do R2a passa, nestes dados, pelo crescimento: é o artefato de crescimento da pergunta; o mesmo vale para a C1 e para o ROA. Se os dois intervalos incluírem o zero, a amostra não distingue. A precisão e o lift descrevem o tamanho, ao lado da taxa de base. Essa leitura não escolhe nem descarta candidata: é a forma de relatar, escrita antes de ver os números.",
+    "en": "For each decile variable (ROA and sales growth), with leverage in the same sample as the comparison: R2a remains linked to the outcome within the deciles if the 95% interval of the alert's RD stays above zero; C1, if the 95% interval of the coefficient stays above zero. If R2a's interval within the sales-growth deciles includes zero while the one within the leverage deciles stays above zero, R2a's link goes, in these data, through growth: it is the question's growth artifact; the same holds for C1 and for ROA. If both intervals include zero, the sample does not distinguish. The precision and the lift describe the size, beside the base rate. This reading neither chooses nor discards a candidate: it is the way of reporting, written before seeing the numbers."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que 2011 a 2024 sem divisão no tempo",
+    "en": "Why 2011 to 2024 with no time split"
+   },
+   "decisao": {
+    "pt": "Nada é escolhido, então não há período de escolha a proteger: a ficha descreve os 14 exercícios de uma vez, como a parte A do US-EXP-005 e do US-EXP-006 v2. Todos já foram vistos (o R2a e a C1 foram escolhidos com 2011 a 2016 e medidos em 2018 a 2024), e por isso o resultado é descrição, não teste.",
+    "en": "Nothing is chosen, so there is no choice period to protect: the card describes the 14 fiscal years at once, as part A of US-EXP-005 and of US-EXP-006 v2. All have already been seen (R2a and C1 were chosen with 2011 to 2016 and measured in 2018 to 2024), and so the result is description, not a test."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/resultados/ e num documento gerado em PT e EN, sem nenhuma lista de companhias, nem no log; nenhuma célula com menos de 5 companhias; os valores por empresa-ano ficam em resultados/laboratorio/, fora do Git. Depois, um relatório curto. O laboratório chama as funções da confirmação sem mudar nenhuma linha delas e não lê nada pela reserva da confirmação (exercícios de 2025 em diante); nada entra no produto.",
+    "en": "Only aggregates, in a JSON in docs/laboratorio/resultados/ and in a document generated in PT and EN, with no list of companies, not even in the log; no cell with fewer than 5 companies; the values per company-year stay in resultados/laboratorio/, outside Git. Then, a short report. The laboratory calls the confirmation's functions without changing any line of them and reads nothing through the confirmation's reserve (fiscal years 2025 onward); nothing goes into the product."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Todos os exercícios de 2011 a 2024 já foram vistos: o R2a e a C1 foram escolhidos com 2011 a 2016 e medidos em 2018 a 2024, e o período entrou no resultado registrado como agregado. É descrição, não teste; só a confirmação, nos exercícios de 2025 em diante, testa.",
+   "en": "All fiscal years from 2011 to 2024 have already been seen: R2a and C1 were chosen with 2011 to 2016 and measured in 2018 to 2024, and the period entered the registered result as an aggregate. It is description, not a test; only the confirmation, in fiscal years 2025 onward, tests."
+  },
+  {
+   "pt": "Dez decis são um controle grosso: dentro de cada decil o ROA e o crescimento ainda variam; uma ligação que sobra dentro dos decis não prova que o sinal independe do desempenho, e uma que some não prova que o sinal é só desempenho. A DR descreve associação, não causa.",
+   "en": "Ten deciles are a coarse control: within each decile ROA and growth still vary; a link that remains within the deciles does not prove that the signal is independent of performance, and one that vanishes does not prove that the signal is only performance. The RD describes association, not cause."
+  },
+  {
+   "pt": "As definições são as da confirmação, escolhidas por nós, sem teste de sensibilidade: o ROA usa o lucro líquido inteiro (com os itens não recorrentes e as operações descontinuadas), e o crescimento das vendas inclui o que vem de aquisições.",
+   "en": "The definitions are the confirmation's, chosen by us, with no sensitivity test: ROA uses the whole net income (with non-recurring items and discontinued operations), and sales growth includes what comes from acquisitions."
+  },
+  {
+   "pt": "São muitas medidas (dois sinais, três variáveis de decis, dois orçamentos, duas amostras), sem correção para comparações múltiplas: os intervalos são descrição e não servem para escolher.",
+   "en": "There are many measures (two signals, three decile variables, two budgets, two samples), with no correction for multiple comparisons: the intervals are description and do not serve to choose."
+  },
+  {
+   "pt": "A amostra comum deixa de fora as empresa-anos sem t−1, com receita em t−1 ausente ou ≤ 0 e com ativo médio ≤ 0; sobre elas, o resultado não diz nada.",
+   "en": "The common sample leaves out the company-years without t−1, with revenue at t−1 missing or ≤ 0 and with average assets ≤ 0; about them, the result says nothing."
+  },
+  {
+   "pt": "O desfecho é a declaração de não confiabilidade, e a ausência dele não prova ausência de problema. Um alerta não é acusação. Os EUA não valem automaticamente para o Brasil.",
+   "en": "The outcome is the non-reliance statement, and its absence does not prove the absence of a problem. An alert is not an accusation. The US does not automatically carry over to Brazil."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}
