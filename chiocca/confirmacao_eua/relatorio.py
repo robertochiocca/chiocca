@@ -36,6 +36,8 @@ LIMITACOES = (
     "so_juro",
     "mais_de_um",
 )
+EMENDA_PARCIAL = ("versao_usada_e_emenda", "original_depois_do_corte", "sem_conta_do_original")
+MUDANCAS = (("exclusao_4", "sairia"), ("exclusao_4", "entraria"), ("exclusao_5", "sairia"), ("exclusao_5", "entraria"))
 
 T: dict[str, dict[str, str]] = {
     "pt": {
@@ -104,6 +106,25 @@ T: dict[str, dict[str, str]] = {
         "crescimento_das_vendas": "### O alerta do v1 dentro dos decis de crescimento das vendas",
         "sem_entrega": "### Empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte",
         "limitacoes": "## As limitações herdadas, por exercício (só descrição, sem o desfecho)",
+        "emenda_parcial": "## A 10-K/A como versão usada, por exercício (EUA-19; só descrição, sem o desfecho)",
+        "emenda_parcial_nota": (
+            "A regra das versões é a do estudo registrado: a última entrega até o corte entre o 10-K original e os "
+            "10-K/A com pelo menos um valor de uma tag do mapa na data de referência. Aqui, as empresa-anos cuja "
+            "versão usada é uma 10-K/A, comparadas com a versão original, o último 10-K entregue até o corte. "
+            '"Sairia" está na exclusão pela versão usada e não estaria pela original; "entraria", o contrário. '
+            "(4): sem receita; (5): sem nenhum sinal calculável."
+        ),
+        "versao_usada_e_emenda": "Versão usada: 10-K/A",
+        "original_depois_do_corte": "10-K original depois do corte",
+        "sem_conta_do_original": "Sem alguma conta do original",
+        "exclusao_4_sairia": "Sairia da (4)",
+        "exclusao_4_entraria": "Entraria na (4)",
+        "exclusao_5_sairia": "Sairia da (5)",
+        "exclusao_5_entraria": "Entraria na (5)",
+        "muda_4_ou_5": "Muda na (4) ou na (5)",
+        "total": "Total",
+        "emenda_por_conta": "### As contas do original que faltam na versão usada",
+        "sem_contas_faltando": "Nenhuma conta do original falta na versão usada.",
         "cobertura": "## A cobertura das contas do mapa, por exercício",
         "sem_referencia": "A referência de 2020 a 2024 não foi dada a esta análise.",
         "sem_quedas": "Nenhuma conta abaixo de metade da referência.",
@@ -228,6 +249,27 @@ T: dict[str, dict[str, str]] = {
         "crescimento_das_vendas": "### The v1 alert within sales-growth deciles",
         "sem_entrega": "### Company-years whose company filed no 10-K, 10-Q or 8-K after the cut-off",
         "limitacoes": "## The inherited limitations, by fiscal year (description only, without the outcome)",
+        "emenda_parcial": (
+            "## The 10-K/A as the version used, by fiscal year (EUA-19; description only, without the outcome)"
+        ),
+        "emenda_parcial_nota": (
+            "The version rule is the registered study's: the last filing by the cut-off between the original 10-K and "
+            "the 10-K/As with at least one value of a map tag on the reference date. Here, the company-years whose "
+            "version used is a 10-K/A, compared with the original version, the last 10-K filed by the cut-off. "
+            '"Would leave" is in the exclusion under the version used and would not be under the original; "would '
+            'enter", the opposite. (4): no revenue; (5): no computable signal.'
+        ),
+        "versao_usada_e_emenda": "Version used: 10-K/A",
+        "original_depois_do_corte": "Original 10-K after the cut-off",
+        "sem_conta_do_original": "Missing some account of the original",
+        "exclusao_4_sairia": "Would leave (4)",
+        "exclusao_4_entraria": "Would enter (4)",
+        "exclusao_5_sairia": "Would leave (5)",
+        "exclusao_5_entraria": "Would enter (5)",
+        "muda_4_ou_5": "Changes in (4) or (5)",
+        "total": "Total",
+        "emenda_por_conta": "### The original's accounts missing from the version used",
+        "sem_contas_faltando": "No account of the original is missing from the version used.",
         "cobertura": "## The coverage of the map accounts, by fiscal year",
         "sem_referencia": "The 2020 to 2024 reference was not given to this analysis.",
         "sem_quedas": "No account below half of the reference.",
@@ -513,6 +555,27 @@ def _limitacoes(lim: Mapping[str, Mapping[str, Any]], lang: str) -> list[str]:
     return ["", t["limitacoes"], ""] + _tabela([t["exercicio"]] + [t[c] for c in LIMITACOES], linhas)
 
 
+def _emenda_parcial(ep: Mapping[str, Any], lang: str) -> list[str]:
+    """A contagem da emenda parcial (EUA-19): por exercício e no total, e as contas do original que faltam na versão
+    usada, só as que faltam em alguma empresa-ano."""
+    t = T[lang]
+    blocos = {**ep["por_exercicio"], t["total"]: ep["total"]}
+    cab = [t["exercicio"], *(t[c] for c in EMENDA_PARCIAL), *(t[f"{e}_{x}"] for e, x in MUDANCAS), t["muda_4_ou_5"]]
+    linhas = [
+        [a]
+        + [contagem(v[c], lang) for c in EMENDA_PARCIAL]
+        + [contagem(v[e][x], lang) for e, x in MUDANCAS]
+        + [contagem(v["muda_4_ou_5"], lang)]
+        for a, v in blocos.items()
+    ]
+    out = ["", t["emenda_parcial"], "", t["emenda_parcial_nota"], ""] + _tabela(cab, linhas)
+    contas = [c for c in ep["total"]["por_conta"] if any(v["por_conta"][c] != 0 for v in blocos.values())]
+    if not contas:
+        return out + ["", t["sem_contas_faltando"]]
+    linhas = [[f"`{c}`"] + [contagem(v["por_conta"][c], lang) for v in blocos.values()] for c in contas]
+    return out + ["", t["emenda_por_conta"], ""] + _tabela([t["conta"], *blocos], linhas)
+
+
 def _cobertura(cob: Mapping[str, Any], lang: str) -> list[str]:
     t = T[lang]
     por, ref = cob["por_exercicio"], cob.get("referencia") or {}
@@ -570,6 +633,8 @@ def documento(r: Mapping[str, Any], lang: str, desvios: Sequence[Mapping[str, An
         out += _secundarias(r, lang)
     out += _descricoes(r.get("descricoes", {}), lang)
     out += _limitacoes(r["limitacoes"], lang)
+    if r.get("emenda_parcial"):
+        out += _emenda_parcial(r["emenda_parcial"], lang)
     out += _cobertura(r["cobertura"], lang)
     out += _leitura(r["leitura_anual"], lang)
     out += _episodios(r["episodios"], lang)

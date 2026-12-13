@@ -12,14 +12,31 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 
 from chiocca.confirmacao_eua import analises, calculo, decisao, relatorio, reserva
+from chiocca.eua import emenda_parcial, estudo
 from tests import fixtures_confirmacao_eua
 from tests.test_confirmacao_eua_calculo import FINAL, INTER, POUCAS, _no_intervalo, _tabela
 
 PLAN = 700
 REFERENCIA = {"fornecedores": 0.9, "ativo_total": 0.95, "receita_liquida": 0.8}
+
+
+def _emendas() -> Any:
+    """Uma contagem da emenda parcial feita à mão (EUA-19): em 2018, sete empresa-anos com a 10-K/A como versão usada,
+    cinco sem a receita do original (da (4) para avaliada); em 2020, uma com o 10-K original depois do corte (da (5)
+    para sem versão) e uma sem os fornecedores (avaliada pelas duas)."""
+    sem_receita = ("2018", estudo.FORA_SEM_RECEITA, emenda_parcial.AVALIADA_V1, True, ("receita_liquida",))
+    linhas = [sem_receita] * 5 + [("2018", emenda_parcial.AVALIADA_V1, emenda_parcial.AVALIADA_V1, True, ())] * 2
+    linhas += [("2020", emenda_parcial.EXCLUSAO_5, estudo.FORA_SEM_VERSAO, False, ())]
+    linhas += [("2020", emenda_parcial.AVALIADA_V1, emenda_parcial.AVALIADA_V1, True, ("fornecedores",))]
+    return pd.DataFrame(
+        [{"cd_cvm": f"e{i}", "dt_refer": f"{x[0]}-12-31", "exercicio": int(x[0]), "situacao_usada": x[1],
+          "situacao_original": x[2], "original_no_corte": x[3], "faltam": x[4]} for i, x in enumerate(linhas)],
+        columns=emenda_parcial.COLUNAS,
+    )  # fmt: skip
 
 
 @cache
@@ -32,7 +49,14 @@ def _analises() -> dict[str, Any]:
     opcoes: dict[str, Any] = {"planejadas": PLAN, "intermediaria": inter, "reamostragens": POUCAS}
     ultimas = {"1000": "2030-01-01"}
     r2 = calculo.analisa(
-        FINAL, s, detalhe, lambda: datas, le_ultimas=lambda: ultimas, referencia_cobertura=REFERENCIA, **opcoes
+        FINAL,
+        s,
+        detalhe,
+        lambda: datas,
+        le_ultimas=lambda: ultimas,
+        referencia_cobertura=REFERENCIA,
+        emendas=_emendas(),
+        **opcoes,
     )
     r3 = calculo.analisa(FINAL, s, detalhe, lambda: datas, parou=True, **opcoes)
     leitura = analises.ENSAIO["ensaio_leitura_2019"]
@@ -134,6 +158,35 @@ def test_os_numeros_saem_do_json() -> None:
     trocado["principal"]["dr"] = 0.123456
     assert "12,35 p.p." in relatorio.documento(trocado, "pt") and "12,35 p.p." not in relatorio.documento(r, "pt")
     assert "12.35 pp" in relatorio.documento(trocado, "en")
+
+
+def test_a_emenda_parcial_no_relatorio() -> None:
+    """A contagem da emenda parcial (EUA-19) vem do JSON, por exercício e no total, com as contas que faltam em alguma
+    empresa-ano; sem a contagem no JSON (as saídas guardadas do ensaio), a seção não aparece."""
+    r = _r("final")
+    ep = r["emenda_parcial"]
+    assert ep["por_exercicio"]["2018"]["versao_usada_e_emenda"] == 7 and ep["total"]["versao_usada_e_emenda"] == 9
+    assert ep["por_exercicio"]["2018"]["exclusao_4"]["sairia"] == 5
+    assert ep["por_exercicio"]["2020"]["exclusao_5"]["sairia"] == calculo.MENOS_DE_5
+    for lang, doc in _docs(r).items():
+        t = relatorio.T[lang]
+        assert t["emenda_parcial"] in doc and t["emenda_parcial_nota"] in doc and t["emenda_por_conta"] in doc
+        for ano, v in [*ep["por_exercicio"].items(), (t["total"], ep["total"])]:
+            celulas = [v[c] for c in relatorio.EMENDA_PARCIAL] + [v[e][x] for e, x in relatorio.MUDANCAS]
+            linha = f"| {ano} | " + " | ".join(relatorio.contagem(x, lang) for x in [*celulas, v["muda_4_ou_5"]])
+            assert linha + " |" in doc, (lang, ano)
+        assert "| `receita_liquida` | 5 | 0 | 0 | 0 | 0 | 5 |" in doc
+        menos = relatorio.contagem(calculo.MENOS_DE_5, lang)
+        assert f"| `fornecedores` | 0 | 0 | {menos} | 0 | 0 | {menos} |" in doc
+        assert "`ativo_total`" not in doc.split(t["emenda_por_conta"])[1].split("##")[0]
+        assert not re.search(r"\bv2\b", doc)
+    for nome in ("inter", "parou", "leitura"):
+        assert _r(nome)["emenda_parcial"] is None
+        assert relatorio.T["pt"]["emenda_parcial"] not in relatorio.documento(_r(nome), "pt")
+    sem = copy.deepcopy(r)
+    for v in [*sem["emenda_parcial"]["por_exercicio"].values(), sem["emenda_parcial"]["total"]]:
+        v["por_conta"] = {k: 0 for k in v["por_conta"]}
+    assert relatorio.T["en"]["sem_contas_faltando"] in relatorio.documento(sem, "en")
 
 
 def test_pt_e_en_com_os_mesmos_numeros_na_mesma_ordem() -> None:

@@ -1,6 +1,7 @@
 """O cálculo de cada análise da confirmação dos EUA (rascunho do pré-registro, seções 1, 2, 3, 5 e 7; seção 9.2,
 item 5): a amostra, a fração de informação e a fronteira antes do desfecho, o desfecho, a estatística da principal e a
-decisão, as secundárias na final, as descrições e as contagens das limitações herdadas.
+decisão, as secundárias na final, as descrições e as contagens das limitações herdadas, entre elas a da emenda parcial
+como versão usada (achado EUA-19, `chiocca.eua.emenda_parcial`; decisão de Roberto de 13/12/2026).
 
 As funções recebem a tabela das empresa-anos já lida pela reserva e passada pelas funções congeladas
 (`estudo.empresa_anos` e `estudo.motores`), e chamam as do estudo e as do laboratório sem mudar nenhuma linha. A
@@ -25,7 +26,7 @@ import pandas as pd
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises, baixar, decisao, reserva
 from chiocca.confirmacao_eua.analises import Analise
-from chiocca.eua import estudo, fsds, mapa, sec
+from chiocca.eua import emenda_parcial, estudo, fsds, mapa, sec
 from chiocca.laboratorio.eua import eua_03, poder_alerta, poder_r2a
 from chiocca.laboratorio.eua import us_exp_005 as e5
 from chiocca.laboratorio.eua import us_exp_006_v2 as v2
@@ -389,11 +390,13 @@ def analisa(
     le_ultimas: Callable[[], Mapping[str, str]] | None = None,
     le_num: Callable[[frozenset[str], set[str]], pd.DataFrame] | None = None,
     referencia_cobertura: Mapping[str, float] | None = None,
+    emendas: pd.DataFrame | None = None,
     reamostragens: int = REAMOSTRAGENS,
     semente: int = SEMENTE,
 ) -> dict[str, Any]:
-    """Uma análise do calendário: (1) sem o desfecho, a amostra, as contagens das limitações, a cobertura e, na
-    intermediária e na final, a fração e a fronteira, guardadas antes de qualquer leitura dos 8-K; (2) só então os 8-K
+    """Uma análise do calendário: (1) sem o desfecho, a amostra, as contagens das limitações (com a da emenda parcial,
+    de `emendas`, a saída de `emenda_parcial.compara`), a cobertura e, na intermediária e na final, a fração e a
+    fronteira, guardadas antes de qualquer leitura dos 8-K; (2) só então os 8-K
     e o desfecho; (3) a principal (DR dentro dos decis, erro do bootstrap, z) e a decisão; na final, as secundárias com
     Holm; as descrições e a leitura anual do último exercício."""
     if "positiva" in s.columns:
@@ -415,6 +418,7 @@ def analisa(
     u0 = universo(s, a)
     out["observadas"] = len(u0)
     out["limitacoes"] = limitacoes(s, detalhe, a)
+    out["emenda_parcial"] = None if emendas is None else emenda_parcial.resumo(emendas, a.exercicios, conta)
     cob = cobertura(s, detalhe, a.exercicios)
     out["cobertura"] = {"por_exercicio": cob, "referencia": dict(referencia_cobertura or {})}
     out["cobertura"]["abaixo_de_metade"] = quedas(cob, referencia_cobertura) if referencia_cobertura else None
@@ -518,7 +522,8 @@ def calcula(
 ) -> dict[str, Any]:
     """Uma análise lida pela reserva: os trimestres dela (`reserva.le_fsds`), as empresa-anos e os motores pelas
     funções congeladas (com a série DFF `taxa`) e `analisa`, que só chama a leitura dos 8-K, das últimas entregas e
-    das tags das descrições depois de guardar a fração e a fronteira. A reserva recusa antes de abrir qualquer
+    das tags das descrições depois de guardar a fração e a fronteira; a contagem da emenda parcial (EUA-19) sai das
+    mesmas entregas, antes do desfecho. A reserva recusa antes de abrir qualquer
     arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo, ou com um
     arquivo, o Python ou o carimbo diferentes do registro. Depois, em toda
     análise, o SHA-256 dos 68 trimestres até 2025q4 é conferido contra o manifesto do estudo. Numa análise
@@ -531,6 +536,7 @@ def calcula(
     e = reserva.le_fsds(a, hoje, pasta, manifesto, registro, confirmacao)
     ea = estudo.empresa_anos(e, taxa)
     s, _ = estudo.motores(ea)
+    emendas = emenda_parcial.compara(e, taxa, a.exercicios)  # a emenda parcial (EUA-19), sem o desfecho
 
     def le_num(tags: frozenset[str], versoes: set[str]) -> pd.DataFrame:
         return reserva.le_tags(a, hoje, tags, versoes, pasta, manifesto, registro, confirmacao=confirmacao)
@@ -542,6 +548,7 @@ def calcula(
         lambda: reserva.datas_8k(a, hoje, submissions, registro),
         le_ultimas=lambda: reserva.ultimas_entregas(a, hoje, submissions, registro),
         le_num=le_num,
+        emendas=emendas,
         **opcoes,
     )
     r["data_real_do_calculo"] = hoje.isoformat()  # seção 5, item 5: a data real, se a janela não fechou na data

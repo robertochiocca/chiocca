@@ -17,7 +17,7 @@ import pytest
 
 from chiocca.confirmacao_eua import analises, calculo, decisao, reserva
 from chiocca.corte import data_corte
-from chiocca.eua import estudo, mapa
+from chiocca.eua import emenda_parcial, estudo, mapa
 from chiocca.laboratorio.eua import poder_alerta, poder_r2a
 
 NF = estudo.AMOSTRA_NF
@@ -510,8 +510,36 @@ def test_calcula_guarda_a_data_real_do_calculo(monkeypatch: pytest.MonkeyPatch, 
     monkeypatch.setattr(reserva, "le_fsds", lambda *_: "e")
     monkeypatch.setattr(estudo, "empresa_anos", lambda e, taxa: ea)
     monkeypatch.setattr(estudo, "motores", lambda x: (s, None))
+    monkeypatch.setattr(emenda_parcial, "compara", lambda *_: pd.DataFrame(columns=emenda_parcial.COLUNAS))
     monkeypatch.setattr(reserva, "datas_8k", lambda *_: datas)
     monkeypatch.setattr(reserva, "ultimas_entregas", lambda *_: {})
     monkeypatch.setattr(reserva, "le_tags", lambda *_, **__: pd.DataFrame(columns=mapa.COLUNAS_NUM))
     r = calculo.calcula(a, date(2021, 5, 7), tmp_path / "s.zip", tmp_path / "dff.csv", reamostragens=POUCAS)
     assert r["data_real_do_calculo"] == "2021-05-07" and r["data_do_calculo"] == a.data_do_calculo.isoformat()
+    assert r["emenda_parcial"]["por_exercicio"]["2019"]["versao_usada_e_emenda"] == 0  # a contagem do EUA-19
+
+
+def test_a_emenda_parcial_entra_antes_do_desfecho_com_a_mascara() -> None:
+    """A contagem da emenda parcial (EUA-19; decisão de Roberto de 13/12/2026) é a de `emenda_parcial.resumo`, com a
+    máscara da confirmação, guardada no passo (1), antes da leitura dos 8-K; sem as emendas, fica ausente."""
+    a = analises.ENSAIO["ensaio_leitura_2019"]
+    s, detalhe, datas = _tabela(range(2019, 2020))
+    linhas = [
+        {"cd_cvm": str(i), "dt_refer": "2019-12-31", "exercicio": 2019, "situacao_usada": estudo.FORA_SEM_RECEITA,
+         "situacao_original": emenda_parcial.AVALIADA_V1, "original_no_corte": True, "faltam": ("receita_liquida",)}
+        for i in range(6)
+    ]  # fmt: skip
+    emendas = pd.DataFrame(linhas, columns=emenda_parcial.COLUNAS)
+    lidos: list[str] = []
+
+    def le() -> Any:
+        lidos.append("8-K")
+        return datas
+
+    r = calculo.analisa(a, s, detalhe, le, emendas=emendas, reamostragens=POUCAS)
+    assert r["emenda_parcial"] == emenda_parcial.resumo(emendas, a.exercicios, calculo.conta)
+    ano = r["emenda_parcial"]["por_exercicio"]["2019"]
+    assert ano["versao_usada_e_emenda"] == 6 and ano["exclusao_4"] == {"sairia": 6, "entraria": 0}
+    assert ano["por_conta"]["receita_liquida"] == 6 and ano["por_conta"]["ativo_total"] == 0
+    assert list(r).index("emenda_parcial") < list(r).index("episodios") and lidos == ["8-K"]
+    assert calculo.analisa(a, s, detalhe, lambda: datas, reamostragens=POUCAS)["emenda_parcial"] is None

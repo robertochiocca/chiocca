@@ -98,8 +98,26 @@ def test_eua_19_e_eua_20_no_registro(lang: str) -> None:
         < texto.index("- **EUA-20 · ")
         < texto.index("## Anexo A" if lang == "pt" else "## Annex A")
     )
-    gravidade = "**Gravidade proposta: MÉDIA.**" if lang == "pt" else "**Proposed severity: MEDIUM.**"
+    gravidade = (
+        "**Gravidade: MÉDIA, sem desvio (decisão de Roberto de 13/12/2026).**"
+        if lang == "pt"
+        else "**Severity: MEDIUM, no deviation (Roberto's decision of 2026-12-13).**"
+    )
     assert gravidade in eua19 and "POTENTIAL ISSUE — REQUIRES INVESTIGATION" in eua19
+    decisao = {
+        "pt": ("**Correção (decisão de Roberto de 13/12/2026, opção (a)):**", "**Dimensionamento de 2011 a 2024 "
+               "(aprovado por Roberto em 13/12/2026; não é experimento do laboratório):**",
+               "só com o `num.txt` e o `sub.txt` já baixados, nenhum desfecho, nenhuma DR"),
+        "en": ("**Correction (Roberto's decision of 2026-12-13, option (a)):**",
+               "**Sizing of 2011 to 2024 (approved by Roberto on 2026-12-13; not a lab experiment):**",
+               "with only the `num.txt` and `sub.txt` already downloaded, no outcome, no RD"),
+    }  # fmt: skip
+    for trecho in decisao[lang]:
+        assert trecho in eua19, trecho
+    for caminho in ("chiocca/eua/emenda_parcial.py", "chiocca/eua/contagem_eua_19.py",
+                    "tests/test_eua_emenda_parcial.py", "tests/test_eua_contagem_eua_19.py"):  # fmt: skip
+        assert f"`{caminho}`" in eua19 and (RAIZ / caminho).exists(), caminho
+    assert "Gravidade proposta" not in eua19 and "Proposed severity" not in eua19
     for trecho in (
         "`versoes`",
         "`empresa_anos`",

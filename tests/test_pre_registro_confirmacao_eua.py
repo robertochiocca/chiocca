@@ -221,8 +221,8 @@ def test_limitacoes_do_desfecho_e_das_medidas_do_plano_de_09_12() -> None:
         secao = _secao(texto, TITULOS[lingua][0])
         for frase in (*frases[lingua], *numeros[lingua]):
             assert frase in secao, (lingua, frase)
-        itens = re.findall(r"^- \*\*\(([a-h])\) ", secao, re.M)
-        assert itens == list("abcdefgh")
+        itens = re.findall(r"^- \*\*\(([a-i])\) ", secao, re.M)
+        assert itens == list("abcdefghi")
         assert "`chiocca/sinais/mscore.py`" in secao and "`NetCashProvidedByUsedInOperatingActivities`" in secao
         e = "e" if lingua == "pt" else "and"
         referencias = _secao(texto, "## 11. ")
@@ -478,3 +478,51 @@ def test_lista_de_verificacao_do_congelamento() -> None:
                         "chiocca/confirmacao_eua/comando.py",
                         "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
             assert f"`{caminho}`" in texto, (lang, caminho)
+
+
+def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -> None:
+    """Resposta de Roberto de 13/12/2026: (1) o EUA-19 fica com a regra do estudo registrado, e a contagem da emenda
+    parcial entra nas descrições (seção 1.3) e nas limitações (seção 7, item (i)), pela função que o código chama; (2)
+    as descrições por ROA e crescimento ficam sem tabela ano a ano, com o motivo numa frase."""
+    from chiocca.confirmacao_eua import calculo
+    from chiocca.eua import emenda_parcial
+
+    assert calculo.emenda_parcial is emenda_parcial and callable(emenda_parcial.compara)
+    descricoes = {
+        "pt": ("**A emenda parcial como versão usada (achado EUA-19; decisão de Roberto de 13/12/2026):**",
+               "a regra das versões fica a do estudo registrado e do ensaio (seção 7, item (i))",
+               "quantas não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de "
+               "referência, conta por conta",
+               "nas exclusões (4), sem receita, e (5), sem nenhum sinal calculável, pela versão original, o último "
+               "10-K entregue até o corte", "`chiocca/eua/emenda_parcial.py`",
+               "Os decis são os de cada exercício, e a DR junta os exercícios da análise, sem tabela ano a ano "
+               "(decisão de Roberto de 13/12/2026): as células por exercício ficam pequenas, e o jackknife por "
+               "exercício já mostra se um exercício carrega o resultado."),
+        "en": ("**The partial amendment as the version used (finding EUA-19; Roberto's decision of 2026-12-13):**",
+               "the version rule stays that of the registered study and of the rehearsal (section 7, item (i))",
+               "how many lack some map account that the original 10-K filed by the cut-off had on the reference date, "
+               "account by account", "in exclusions (4), no revenue, and (5), no computable signal, under the original "
+               "version, the last 10-K filed by the cut-off", "`chiocca/eua/emenda_parcial.py`",
+               "The deciles are those of each fiscal year, and the RD pools the fiscal years of the analysis, with no "
+               "year-by-year table (Roberto's decision of 2026-12-13): the cells by fiscal year are small, and the "
+               "jackknife by fiscal year already shows whether one fiscal year carries the result."),
+    }  # fmt: skip
+    limitacao = {
+        "pt": ("**A limitação da regra das versões (achado EUA-19; decisão de Roberto de 13/12/2026).**",
+               "- **(i) A 10-K/A parcial como versão usada (EUA-19).**", "(\"pelo menos um valor de uma tag do mapa\")",
+               "quer dizer alguma conta, não todas", "Não é desvio: é uma limitação empírica da regra, de gravidade "
+               "média (decisão de Roberto de 13/12/2026)", "só para menos dados, nunca para valores trocados"),
+        "en": ("**The limitation of the version rule (finding EUA-19; Roberto's decision of 2026-12-13).**",
+               "- **(i) The partial 10-K/A as the version used (EUA-19).**", "(\"at least one value of a map tag\")",
+               "means some account, not all of them", "It is not a deviation: it is an empirical limitation of the "
+               "rule, of medium severity (Roberto's decision of 2026-12-13)",
+               "only toward less data, never toward swapped values"),
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in descricoes[lingua]:
+            assert frase in secao, (lingua, frase)
+        sete = _secao(texto, TITULOS[lingua][0])
+        for frase in limitacao[lingua]:
+            assert frase in sete, (lingua, frase)
+        assert sete.index("(h)") < sete.index("EUA-19")
