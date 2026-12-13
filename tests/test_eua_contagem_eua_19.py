@@ -1,7 +1,8 @@
 """O dimensionamento do EUA-19 (aprovado por Roberto em 13/12/2026) em dois trimestres sintéticos feitos à mão, com o
-exemplo de `tests/test_eua_emenda_parcial.py`: só o `sub.txt` e o `num.txt` (os zips nem precisam do `pre.txt`), a
-conferência pelo manifesto e pela tabela registrada (lida sem o desfecho), os limites da (5) sem o Benford e a regra de
-1%. Nenhum arquivo da SEC é lido.
+exemplo de `tests/test_eua_emenda_parcial.py`: a primeira passada só com o `sub.txt` e o `num.txt` (os zips nem precisam
+do `pre.txt`), a conferência pelo manifesto e pela tabela registrada (lida sem o desfecho), os limites da (5) sem o
+Benford; a segunda, com o `pre.txt` só dos 10-K originais (resposta de Roberto da noite de 13/12/2026), o número exato,
+que só pode mudar a situação das originais indeterminadas; e a regra de 1%. Nenhum arquivo da SEC é lido.
 """
 
 from __future__ import annotations
@@ -30,9 +31,11 @@ def _txt(df: pd.DataFrame) -> bytes:
     return b.getvalue().encode("utf-8")
 
 
-def _zips(pasta: Path, com_pre: bool = False) -> Path:
-    """Os dois trimestres (o primeiro com o que saiu em março; o segundo, o resto) e o manifesto deles."""
+def _zips(pasta: Path, com_pre: bool = False, sem_no_pre: tuple[str, ...] = ()) -> Path:
+    """Os dois trimestres (o primeiro com o que saiu em março; o segundo, o resto) e o manifesto deles; `sem_no_pre`
+    tira tags do `pre.txt`."""
     sub_todo, num, pre = _dados()
+    pre = pre[~pre.tag.isin(sem_no_pre)]
     pasta.mkdir(parents=True, exist_ok=True)
     linhas = []
     for q, no_trimestre in zip(TRIMESTRES, (sub_todo.filed < "20230401", sub_todo.filed >= "20230401"), strict=True):
@@ -77,6 +80,9 @@ def test_a_leitura_sem_o_pre_da_os_mesmos_numeros_que_a_do_estudo(tmp_path: Path
         lida, teto = ce.le_num(caminho, ce.le_sub(caminho))
         assert lida.valores == do_estudo.valores and lida.anterior == do_estudo.anterior
         assert lida.sub.equals(do_estudo.sub) and lida.benford.empty
+        com_pre, _ = ce.le_num(caminho, ce.le_sub(caminho), com_pre=True)  # a segunda passada: igual à do estudo
+        assert com_pre.valores == do_estudo.valores and com_pre.anterior == do_estudo.anterior
+        assert com_pre.benford.equals(do_estudo.benford)
         if q == "2023q1":
             assert teto["g1"] == 22 and teto["a1"] == 2 and teto["b1"] == 4  # B: t-1 fica fora do teto
             assert len(do_estudo.benford[do_estudo.benford.adsh == "g1"]) == 20  # os de verdade: só os do balanço
@@ -101,34 +107,83 @@ def test_so_as_empresa_anos_com_emenda_sao_lidas(tmp_path: Path) -> None:
     assert ce.chaves_com_emenda(sub) == {(c, "20221231") for c in ("20", "30", "40", "50", "60", "70", "80")}
 
 
+def test_le_originais_so_os_pedidos(tmp_path: Path) -> None:
+    _zips(tmp_path, com_pre=True)
+    b = ce.le_originais(tmp_path, TRIMESTRES, {"g1", "a1"}, processos=1)
+    assert set(b.adsh) == {"g1"} and len(b) == 20  # a1 não tem nenhuma tag no pre.txt do exemplo
+    with pytest.raises(SystemExit, match="não foi achado"):
+        ce.le_originais(tmp_path, TRIMESTRES, {"g2"}, processos=1)  # a 10-K/A não é original
+    with pytest.raises(SystemExit, match="não foi achado"):
+        ce.le_originais(tmp_path, TRIMESTRES, {"zz"}, processos=1)
+
+
 def test_calcular_a_mao(tmp_path: Path) -> None:
     """Pela versão usada, a tabela; pela original: A e E na (5) exata (teto 2), B avaliada pelo v1, F sem versão e G
     indeterminada (teto 22). Limite inferior: A sai da (4) e entra na (5), E entra na (5), B e F saem da (5): 4 mudam.
-    Limite superior: G também sai da (5): 5 mudam. Com 450 avaliadas pelo v1: 0,89% e 1,11%."""
-    manifesto = _zips(tmp_path)
+    Limite superior: G também sai da (5): 5 mudam. Com 450 avaliadas pelo v1: 0,89% e 1,11%. O pre.txt da G tem as 20
+    tags próprias no balanço: ela é elegível, e o exato é o limite superior."""
+    manifesto = _zips(tmp_path, com_pre=True)
     tabela = _tabela(tmp_path / "t.csv.gz")
     d = ce.calcular(tmp_path, manifesto, tabela, TRIMESTRES, processos=1)
     a = d["por_exercicio"]["2022"]
-    assert a["avaliadas_v1"] == 450 and a["indeterminadas_na_5"] == ce.MENOS_DE_5
-    baixo, alto = a["limite_inferior"], a["limite_superior"]
-    for lim in (baixo, alto):
+    antes = a["antes_do_pre"]
+    assert a["avaliadas_v1"] == 450 and antes["indeterminadas_na_5"] == ce.MENOS_DE_5
+    assert antes["indeterminadas_elegiveis_pelo_pre"] == ce.MENOS_DE_5
+    baixo, alto, certo = antes["limite_inferior"], antes["limite_superior"], a["exato"]
+    for lim in (baixo, alto, certo):
         assert lim["versao_usada_e_emenda"] == 5 and lim["exclusao_4"] == {"sairia": ce.MENOS_DE_5, "entraria": 0}
         assert lim["por_conta"]["receita_liquida"] == ce.MENOS_DE_5 and lim["por_conta"]["ativo_total"] == 0
     assert baixo["exclusao_5"] == {"sairia": ce.MENOS_DE_5, "entraria": ce.MENOS_DE_5}
-    assert baixo["muda_4_ou_5"] == ce.MENOS_DE_5 and alto["muda_4_ou_5"] == 5
-    assert a["fracao_das_avaliadas_inferior"] is None and a["fracao_das_avaliadas_superior"] == pytest.approx(5 / 450)
-    assert d["acima_de_1_por_cento"] == {"inferior": [], "superior": ["2022"]}
+    assert baixo["muda_4_ou_5"] == ce.MENOS_DE_5 and alto["muda_4_ou_5"] == 5 and certo == alto
+    assert antes["fracao_das_avaliadas_inferior"] is None
+    assert antes["fracao_das_avaliadas_superior"] == pytest.approx(5 / 450) == a["fracao_das_avaliadas"]
+    assert d["acima_de_1_por_cento"] == ["2022"]
+    assert d["antes_do_pre"]["acima_de_1_por_cento"] == {"inferior": [], "superior": ["2022"]}
+    assert d["originais_lidos_com_o_pre"] == ce.MENOS_DE_5  # a1, b1, e1 e g1
     assert set(d["por_exercicio"]) == {str(x) for x in estudo.EXERCICIOS}
-    assert (
-        d["por_exercicio"]["2011"]["avaliadas_v1"] == 0
-        and d["por_exercicio"]["2011"]["fracao_das_avaliadas_inferior"] is None
-    )
-    assert d["total"]["limite_superior"] == alto and d["execucao"]["trimestres_conferidos"] == 2
+    vazio = d["por_exercicio"]["2011"]
+    assert vazio["avaliadas_v1"] == 0 and vazio["fracao_das_avaliadas"] is None
+    assert d["total"]["exato"] == certo and d["total"]["antes_do_pre"]["limite_superior"] == alto
+    assert d["execucao"]["trimestres_conferidos"] == 2
     texto = json.dumps({k: v for k, v in d.items() if k != "execucao"})
     for ident in ('"a1"', '"a2"', '"g1"', '"20"', '"80"', "positiva"):
         assert ident not in texto  # só agregados, sem o desfecho
     d2 = ce.calcular(tmp_path, manifesto, _tabela(tmp_path / "t2.csv.gz", 600), TRIMESTRES, processos=1)
-    assert d2["acima_de_1_por_cento"] == {"inferior": [], "superior": []}
+    assert d2["acima_de_1_por_cento"] == [] and d2["antes_do_pre"]["acima_de_1_por_cento"]["superior"] == []
+
+
+def test_calcular_a_mao_com_a_original_nao_elegivel(tmp_path: Path) -> None:
+    """Sem uma das 20 tags próprias no pre.txt, a G fica com 19 números do Benford: não é elegível, fica na (5) pela
+    original como pela usada, e o exato é o limite inferior (4 mudam, abaixo de 1% das 450)."""
+    manifesto = _zips(tmp_path, com_pre=True, sem_no_pre=("Linha19",))
+    d = ce.calcular(tmp_path, manifesto, _tabela(tmp_path / "t.csv.gz"), TRIMESTRES, processos=1)
+    a = d["por_exercicio"]["2022"]
+    assert a["exato"] == a["antes_do_pre"]["limite_inferior"] and a["exato"]["muda_4_ou_5"] == ce.MENOS_DE_5
+    assert a["antes_do_pre"]["indeterminadas_elegiveis_pelo_pre"] == 0
+    assert d["acima_de_1_por_cento"] == [] and d["antes_do_pre"]["acima_de_1_por_cento"]["superior"] == ["2022"]
+
+
+def test_exato_so_muda_as_indeterminadas() -> None:
+    """A segunda passada só pode levar uma original indeterminada da (5) para avaliada só pelo Benford."""
+    c = pd.DataFrame(
+        [("1", "2022-12-31", 2022, "u1", "o1", ep.EXCLUSAO_5, ep.EXCLUSAO_5, True, ()),
+         ("2", "2022-12-31", 2022, "u2", "o2", ep.EXCLUSAO_5, ep.EXCLUSAO_5, True, ())],
+        columns=ep.COLUNAS,
+    )  # fmt: skip
+    registrada = pd.Series([ep.SO_V2, ep.EXCLUSAO_5])
+    teto = {"o1": 25, "o2": 3}
+    numeros = pd.DataFrame({"adsh": ["o1"] * 21, "demonstracao": "BP", "valor": 1.0})
+    certo = ce.exato(c, c.assign(situacao_original=[ep.SO_V2, ep.EXCLUSAO_5]), registrada, teto, numeros)
+    assert certo.situacao_original.tolist() == [ep.SO_V2, ep.EXCLUSAO_5]
+    assert certo.indeterminada.tolist() == [True, False]
+    with pytest.raises(SystemExit, match="fora das indeterminadas"):  # o2 tem teto 3: não estava indeterminada
+        ce.exato(c, c.assign(situacao_original=ep.SO_V2), registrada, teto, numeros)
+    with pytest.raises(SystemExit, match="fora das indeterminadas"):  # só para avaliada só pelo Benford
+        ce.exato(c, c.assign(situacao_original=[ep.AVALIADA_V1, ep.EXCLUSAO_5]), registrada, teto, numeros)
+    with pytest.raises(SystemExit, match="mudou mais"):
+        ce.exato(c, c.assign(faltam=[("ativo_total",), ()]), registrada, teto, numeros)
+    with pytest.raises(SystemExit, match="mais números do Benford que o teto"):
+        ce.exato(c, c, registrada, {"o1": 20, "o2": 3}, numeros)
 
 
 def test_a_leitura_tem_de_bater_com_a_tabela(tmp_path: Path) -> None:
@@ -165,3 +220,17 @@ def test_fora_do_registro_da_confirmacao_e_do_estudo() -> None:
     assert "chiocca/eua/contagem_eua_19.py" not in registro["codigo"]
     assert "chiocca/eua/emenda_parcial.py" not in registro["codigo"]
     assert ep.EMENDA == "10-K/A"
+
+
+def test_o_resultado_guardado_e_do_codigo_versionado() -> None:
+    """O JSON guardado em docs/auditoria/ saiu do código versionado (o SHA-256 de cada arquivo, gravado na execução),
+    leu os 68 trimestres conferidos pelo manifesto e só tem agregados: o número exato e, ao lado, os limites antigos."""
+    from chiocca.base import RAIZ
+
+    d = json.loads(ce.SAIDA.read_text(encoding="utf-8"))
+    assert d["execucao"]["codigo_sha256"] == {c: sec.sha256(RAIZ / c) for c in ce.CODIGO}
+    assert d["execucao"]["trimestres_conferidos"] == 68 and d["limite_de_roberto"] == ce.LIMITE
+    assert d["minimo_do_benford"] == ce.MINIMO_DO_BENFORD
+    for a, x in d["por_exercicio"].items():
+        assert set(x) == {"avaliadas_v1", "exato", "fracao_das_avaliadas", "antes_do_pre"}, a
+    assert not {"cik", "cd_cvm", "adsh", "versao"} & set(json.dumps(d).replace('"', " ").split())

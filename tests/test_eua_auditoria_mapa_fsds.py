@@ -137,3 +137,70 @@ def test_eua_19_e_eua_20_no_registro(lang: str) -> None:
     ):
         assert trecho in eua20, trecho
     assert "(EUA-19) |" in texto
+
+
+def _n(x: int, lang: str) -> str:
+    s = f"{x:,}"
+    return s.replace(",", ".") if lang == "pt" else s
+
+
+def _pct(x: float, lang: str) -> str:
+    s = f"{100 * x:.2f}%"
+    return s.replace(".", ",") if lang == "pt" else s
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_eua_19_dimensionamento_com_os_numeros_do_json(lang: str) -> None:
+    """O resultado do dimensionamento no EUA-19 (resposta de Roberto da noite de 13/12/2026) vem do JSON: o número exato
+    da exclusão (5), com o `pre.txt` dos 10-K originais, no lugar dos limites, e os dois limites antigos ao lado."""
+    from tests.test_v2_docs import numeros
+
+    d = json.loads((RAIZ / "docs/auditoria/contagem_eua_19.json").read_text(encoding="utf-8"))
+    textos = {x: _bloco(REGISTROS[x].read_text(encoding="utf-8"), "### EUA-19 · ") for x in ("pt", "en")}
+    eua19 = textos[lang]
+    t = d["total"]
+    ex, antes = t["exato"], t["antes_do_pre"]
+    inf, sup = antes["limite_inferior"], antes["limite_superior"]
+    assert ex == inf and ex["exclusao_5"] == {"sairia": 0, "entraria": 0} and ex["original_depois_do_corte"] == 0
+    assert d["originais_lidos_com_o_pre"] == ex["versao_usada_e_emenda"]
+    assert antes["indeterminadas_elegiveis_pelo_pre"] == antes["indeterminadas_na_5"] == sup["exclusao_5"]["entraria"]
+    assert d["acima_de_1_por_cento"] == [] and d["antes_do_pre"]["acima_de_1_por_cento"] == {
+        "inferior": [],
+        "superior": ["2012"],
+    }
+    muda = {a: x["exato"]["muda_4_ou_5"] for a, x in d["por_exercicio"].items()}
+    assert [a for a, m in muda.items() if m == 0] == ["2011", "2012", *map(str, range(2017, 2023)), "2024"]
+    assert [a for a, m in muda.items() if m == "menos de 5"] == ["2013", "2014", "2015", "2016", "2023"]
+    p12 = d["por_exercicio"]["2012"]
+    pt = lang == "pt"
+    trechos = [
+        f"{ex['versao_usada_e_emenda']} {'empresa-anos têm uma 10-K/A' if pt else 'company-years have a 10-K/A'}",
+        f"{ex['sem_conta_do_original']} {'não têm alguma conta do mapa' if pt else 'lack some map account'}",
+        f"{'Pela original' if pt else 'Under the original'}, {ex['muda_4_ou_5']} "
+        f"{'mudariam' if pt else 'would change'}",
+        f"{_pct(t['fracao_das_avaliadas'], lang)} {'das' if pt else 'of the'} {_n(t['avaliadas_v1'], lang)} "
+        f"{'avaliadas pelo v1' if pt else 'evaluated by v1'}",
+        f"{ex['exclusao_4']['sairia']} {'estão na (4)' if pt else 'are in (4)'}",
+        "menos de 5 estariam na (4) só pela original" if pt else "fewer than 5 would be in (4) only under the original",
+        "nenhuma muda na (5)" if pt else "none changes in (5)",
+        (
+            "0 em 2011, 2012, de 2017 a 2022 e em 2024, e menos de 5 em 2013, 2014, 2015, 2016 e 2023"
+            if pt
+            else "0 in 2011, 2012, from 2017 to 2022 and in 2024, and fewer than 5 in 2013, 2014, 2015, 2016 and 2023"
+        ),
+        "nenhum exercício passa de 1%" if pt else "no fiscal year exceeds 1%",
+        f"{'As' if pt else 'The'} {antes['indeterminadas_na_5']} {'originais' if pt else 'originals'}",
+        "são todas elegíveis pelo Benford" if pt else "are all eligible under Benford",
+        f"{'de' if pt else 'from'} {inf['muda_4_ou_5']} ({_pct(antes['fracao_das_avaliadas_inferior'], lang)}, "
+        f"{'o limite inferior, igual ao número exato' if pt else 'the lower bound, equal to the exact number'})",
+        f"{sup['muda_4_ou_5']} ({_pct(antes['fracao_das_avaliadas_superior'], lang)}, "
+        f"{'o limite superior' if pt else 'the upper bound'})",
+        f"2012 ({p12['antes_do_pre']['limite_superior']['muda_4_ou_5']} {'de' if pt else 'of'} "
+        f"{_n(p12['avaliadas_v1'], lang)} {'avaliadas' if pt else 'evaluated'}, "
+        f"{_pct(p12['antes_do_pre']['fracao_das_avaliadas_superior'], lang)})",
+        "a gravidade continua MÉDIA" if pt else "the severity stays MEDIUM",
+    ]
+    for trecho in trechos:
+        assert trecho in eua19, trecho
+    assert "O resultado entra aqui" not in eua19 and "The result goes here" not in eua19
+    assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")

@@ -2,26 +2,33 @@
 achado, não como experimento do laboratório): a contagem da emenda parcial (`chiocca.eua.emenda_parcial`) nos exercícios
 de 2011 a 2024.
 
-Escopo aprovado: só o `sub.txt` e o `num.txt` dos 68 trimestres já baixados, conferidos pelo manifesto antes de qualquer
-leitura; nenhum desfecho, nenhuma DR, só agregados por exercício, com a máscara de "menos de 5" (de 1 a 4 empresa-anos;
-o zero fica 0). A tabela registrada (`resultados/eua/empresa_anos.csv.gz`) é lida sem a coluna do desfecho, só para a
-situação pela versão usada, para conferir a leitura e para o denominador (as avaliadas pelo v1 de cada exercício).
+Escopo aprovado: o `sub.txt` e o `num.txt` dos 68 trimestres já baixados, conferidos pelo manifesto antes de qualquer
+leitura, e, desde a resposta de Roberto da noite de 13/12/2026, o `pre.txt` dos mesmos zips só para os 10-K originais
+das empresa-anos cuja versão usada é uma 10-K/A; nenhum desfecho, nenhuma DR, só agregados por exercício, com a máscara
+de "menos de 5" (de 1 a 4 empresa-anos; o zero fica 0). A tabela registrada (`resultados/eua/empresa_anos.csv.gz`) é
+lida sem a coluna do desfecho, só para a situação pela versão usada, para conferir a leitura e para o denominador (as
+avaliadas pelo v1 de cada exercício).
 
-Sem o `pre.txt`, fora do escopo aprovado, os números do Benford não são lidos, e isso decide como cada situação sai:
+A contagem tem duas passadas:
 
-- pela versão usada, a situação vem da tabela registrada; a lida aqui (`emenda_parcial.compara`, com as entregas lidas
-  do `num.txt` como em `estudo.le_trimestre`) tem de bater com ela nas exclusões (1) a (4), nas contas que levam à (4)
-  e na avaliação do v1, e a não financeira sem sinal do v1 lida aqui na (5) só pode estar na (5) ou avaliada só pelo
-  Benford na tabela; senão, nada é gravado;
-- pela versão original, as exclusões (1) a (4), a avaliação do v1 e as contas que faltam são exatas; a não financeira
-  sem sinal do v1 está na (5) se não for elegível ao Benford (pelo menos `MINIMO_DO_BENFORD` números), o que só o
-  `pre.txt` diz. Com menos de 20 valores próprios em dólar, diferentes de zero, na data de referência (o teto dos
-  números do Benford: `mapa.numeros_do_benford` com todas as tags tomadas como do balanço), ela não é elegível, e a
-  situação é exata; com 20 ou mais, fica indeterminada, e a contagem dá os dois limites (`limite_inferior` e
-  `limite_superior`).
+- a primeira, sem o `pre.txt`: pela versão usada, a situação vem da tabela registrada; a lida aqui
+  (`emenda_parcial.compara`, com as entregas lidas do `num.txt` como em `estudo.le_trimestre`) tem de bater com ela nas
+  exclusões (1) a (4), nas contas que levam à (4) e na avaliação do v1, e a não financeira sem sinal do v1 lida aqui na
+  (5) só pode estar na (5) ou avaliada só pelo Benford na tabela; senão, nada é gravado. Pela versão original, as
+  exclusões (1) a (4), a avaliação do v1 e as contas que faltam são exatas; a não financeira sem sinal do v1 está na (5)
+  se não for elegível ao Benford (pelo menos `MINIMO_DO_BENFORD` números), o que só o `pre.txt` diz. Com menos de 20
+  valores próprios em dólar, diferentes de zero, na data de referência (o teto dos números do Benford:
+  `mapa.numeros_do_benford` com todas as tags tomadas como do balanço), ela não é elegível; com 20 ou mais, fica
+  indeterminada, e a primeira passada dá os dois limites (`limite_inferior` e `limite_superior`), guardados no
+  resultado como o que se sabia antes do `pre.txt`;
+- a segunda lê o `num.txt` e o `pre.txt` só dos 10-K originais, como `estudo.le_trimestre` (as demonstrações em que
+  cada número aparece), e refaz a comparação com os números do Benford deles: a situação pela original fica exata. Só
+  a situação de uma original indeterminada pode mudar, da (5) para avaliada só pelo Benford; qualquer outra diferença
+  para a primeira passada para a contagem.
 
 A regra de Roberto: se a contagem mostrar que mais de 1% das empresa-anos avaliadas pelo v1 de algum exercício mudaria
-de situação nas exclusões (4) ou (5), isso é relatado antes de qualquer outra coisa (`acima_de_1_por_cento`).
+de situação nas exclusões (4) ou (5), isso é registrado no achado (`acima_de_1_por_cento`; pela resposta da noite de
+13/12/2026, a decisão de 13/12 já cobre esse caso).
 
 Uso: python -m chiocca.eua.contagem_eua_19   (grava docs/auditoria/contagem_eua_19.json; só agregados)
 """
@@ -48,7 +55,7 @@ MINIMO_DO_BENFORD = 20  # o mínimo de números do Benford do v2 (o teste confer
 LIMITE = 0.01  # a regra de Roberto de 13/12/2026: mais de 1% das avaliadas pelo v1 de algum exercício
 MINIMO = 5
 MENOS_DE_5 = "menos de 5"
-INDETERMINADA = "indeterminada_sem_o_pre"
+CODIGO = ("chiocca/eua/contagem_eua_19.py", "chiocca/eua/emenda_parcial.py")  # o SHA-256 de cada um vai no resultado
 COLUNAS_DA_TABELA = ["cd_cvm", "dt_refer", "exercicio", "versao", "form", "amostra", "avaliada", "avaliada_v2"]
 
 
@@ -94,12 +101,15 @@ def chaves_com_emenda(sub: pd.DataFrame) -> set[tuple[str, str]]:
     return {k for k, f in forms.items() if emenda_parcial.ORIGINAL in f and emenda_parcial.EMENDA in f}
 
 
-def le_num(caminho: Path, sub: pd.DataFrame, bloco: int = 1_000_000) -> tuple[estudo.Entregas, dict[str, int]]:
+def le_num(caminho: Path, sub: pd.DataFrame, bloco: int = 1_000_000, com_pre: bool = False
+           ) -> tuple[estudo.Entregas, dict[str, int]]:  # fmt: skip
     """As entregas de `sub` (de um trimestre) com os números do `num.txt`, lidos como em `estudo.le_trimestre` (as
-    mesmas colunas, a mesma contagem das datas de t-1 e o mesmo filtro das linhas), sem abrir o `pre.txt`, e o teto
-    dos números do Benford de cada entrega."""
+    mesmas colunas, a mesma contagem das datas de t-1 e o mesmo filtro das linhas), e o teto dos números do Benford de
+    cada entrega. Sem `com_pre`, o `pre.txt` nem é aberto e as entregas ficam sem os números do Benford; com ele, as
+    linhas do `pre.txt` só das entregas de `sub` entram como em `estudo.le_trimestre`."""
     alvo, periodos = set(sub.adsh), dict(zip(sub.adsh, sub.period, strict=True))
     partes: list[pd.DataFrame] = []
+    partes_pre: list[pd.DataFrame] = []
     contagens: list[pd.Series] = []
     with zipfile.ZipFile(caminho) as z:
         with z.open("num.txt") as f:
@@ -111,9 +121,17 @@ def le_num(caminho: Path, sub: pd.DataFrame, bloco: int = 1_000_000) -> tuple[es
             contagens.append(mapa.contagem_de_datas(b))
             na_data = b.ddate.to_numpy() == b.adsh.map(periodos).to_numpy()
             partes.append(b[b.tag.isin(mapa.TAGS_DO_MAPA) | na_data][mapa.COLUNAS_NUM])
+        if com_pre:
+            with z.open("pre.txt") as f:
+                cabecalho = f.readline().decode("utf-8").rstrip("\r\n").split("\t")
+            fsds.exige(cabecalho, mapa.COLUNAS_PRE, f"{caminho.name}/pre.txt")
+            for b in pd.read_csv(z.open("pre.txt"), sep="\t", dtype=str, keep_default_na=False,
+                                 usecols=mapa.COLUNAS_PRE, chunksize=bloco, quoting=3):  # fmt: skip
+                partes_pre.append(b[b.adsh.isin(alvo)][mapa.COLUNAS_PRE])
     num = pd.concat(partes, ignore_index=True) if partes else pd.DataFrame(columns=mapa.COLUNAS_NUM)
+    pre = pd.concat(partes_pre, ignore_index=True) if partes_pre else pd.DataFrame(columns=mapa.COLUNAS_PRE)
     contagem = pd.concat(contagens).groupby(level=[0, 1]).sum() if contagens else pd.Series(dtype=int)
-    e = estudo.extrai(sub, num, pd.DataFrame(columns=mapa.COLUNAS_PRE), contagem)
+    e = estudo.extrai(sub, num, pre, contagem)
     return e, teto_do_benford(num, periodos)
 
 
@@ -128,30 +146,53 @@ def teto_do_benford(num: pd.DataFrame, periodos: Mapping[str, str]) -> dict[str,
     return {str(a): int(x) for a, x in n.items()}
 
 
-def _um_trimestre(args: tuple[Path, pd.DataFrame]) -> tuple[estudo.Entregas, dict[str, int]]:
-    return le_num(*args)
+def _um_trimestre(args: tuple[Path, pd.DataFrame, bool]) -> tuple[estudo.Entregas, dict[str, int]]:
+    caminho, sub, com_pre = args
+    return le_num(caminho, sub, com_pre=com_pre)
+
+
+def _le(tarefas: list[tuple[Path, pd.DataFrame, bool]], processos: int) -> list[tuple[estudo.Entregas, dict[str, int]]]:
+    if processos > 1:
+        with ProcessPoolExecutor(max_workers=processos) as ex:
+            return list(ex.map(_um_trimestre, tarefas))
+    return [_um_trimestre(x) for x in tarefas]
 
 
 def le_entregas(pasta: Path, trimestres: Sequence[str], processos: int = 3
                 ) -> tuple[estudo.Entregas, dict[str, int]]:  # fmt: skip
-    """As entregas das empresa-anos com 10-K/A de 2011 a 2024 (o 10-K e as 10-K/A de cada uma), de todos os trimestres,
-    e o teto dos números do Benford de cada entrega."""
+    """A primeira passada: as entregas das empresa-anos com 10-K/A de 2011 a 2024 (o 10-K e as 10-K/A de cada uma), de
+    todos os trimestres, sem o `pre.txt`, e o teto dos números do Benford de cada entrega."""
     subs = {q: le_sub(pasta / f"{q}.zip") for q in trimestres}
     chaves = chaves_com_emenda(pd.concat(subs.values(), ignore_index=True))
     tarefas = []
     for q, s in subs.items():
         nas = [(c, p) in chaves for c, p in zip(s.cik, s.period, strict=True)]
         if any(nas):
-            tarefas.append((pasta / f"{q}.zip", s[nas].reset_index(drop=True)))
-    if processos > 1:
-        with ProcessPoolExecutor(max_workers=processos) as ex:
-            partes = list(ex.map(_um_trimestre, tarefas))
-    else:
-        partes = [_um_trimestre(x) for x in tarefas]
+            tarefas.append((pasta / f"{q}.zip", s[nas].reset_index(drop=True), False))
+    partes = _le(tarefas, processos)
     teto: dict[str, int] = {}
     for _, t in partes:
         teto.update(t)
     return estudo.junta(e for e, _ in partes), teto
+
+
+def le_originais(pasta: Path, trimestres: Sequence[str], originais: Iterable[str], processos: int = 3) -> pd.DataFrame:
+    """A segunda passada: os números do Benford (`estudo.extrai`, com as demonstrações do `pre.txt`) só dos 10-K
+    originais pedidos, cada um lido no trimestre em que foi entregue; para com erro se algum não for achado, ou se for
+    achado em dois trimestres."""
+    pedidos = set(map(str, originais))
+    tarefas, achados = [], []
+    for q in trimestres:
+        s = le_sub(pasta / f"{q}.zip")
+        s = s[s.adsh.isin(pedidos) & (s.form == emenda_parcial.ORIGINAL)]
+        if len(s):
+            tarefas.append((pasta / f"{q}.zip", s.reset_index(drop=True), True))
+            achados += list(s.adsh)
+    if sorted(achados) != sorted(pedidos):
+        raise SystemExit("contagem do EUA-19: um 10-K original não foi achado, ou foi achado duas vezes")
+    partes = _le(tarefas, processos)
+    benford = [e.benford for e, _ in partes]
+    return pd.concat(benford, ignore_index=True) if benford else estudo.Entregas(sub=pd.DataFrame()).benford
 
 
 # ---- a situação pela tabela registrada e a conferência ----
@@ -204,21 +245,48 @@ def confere_com_a_tabela(c: pd.DataFrame, t: pd.DataFrame, exercicios: Iterable[
     return pd.Series(registrada.to_numpy(), index=c.index)
 
 
-# ---- os limites e o resumo ----
+# ---- os limites, o número exato e o resumo ----
+
+
+def indeterminadas(c: pd.DataFrame, teto: Mapping[str, int]) -> pd.Series:
+    """A original não financeira sem sinal do v1 com o teto do Benford de pelo menos `MINIMO_DO_BENFORD`: sem o
+    `pre.txt`, ela pode estar na (5) ou ser avaliada só pelo Benford."""
+    n = c.versao_original.map(lambda a: teto.get(str(a), 0) if isinstance(a, str) else 0)
+    out: pd.Series = (c.situacao_original == emenda_parcial.EXCLUSAO_5) & (n >= MINIMO_DO_BENFORD)
+    return out
 
 
 def limites(c: pd.DataFrame, registrada: pd.Series, teto: Mapping[str, int]) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """As duas tabelas dos limites: a situação pela usada é a registrada; pela original, a não financeira sem sinal do
-    v1 com o teto do Benford de pelo menos `MINIMO_DO_BENFORD` fica indeterminada, e cada limite escolhe o lado que
-    muda menos (inferior) ou mais (superior) na (5)."""
+    """As duas tabelas dos limites: a situação pela usada é a registrada; pela original, a indeterminada
+    (`indeterminadas`) fica do lado que muda menos (inferior) ou mais (superior) na (5)."""
     c = c.assign(situacao_usada=registrada.to_numpy())
-    n = c.versao_original.map(lambda a: teto.get(str(a), 0) if isinstance(a, str) else 0)
-    ind = (c.situacao_original == emenda_parcial.EXCLUSAO_5) & (n >= MINIMO_DO_BENFORD)
+    ind = indeterminadas(c, teto)
     usada_5 = c.situacao_usada == emenda_parcial.EXCLUSAO_5
     # a original na (5) muda a (5) quando a usada não está nela; avaliada só pelo Benford, quando está
     menos = c.situacao_original.mask(ind & ~usada_5, emenda_parcial.SO_V2)
     mais = c.situacao_original.mask(ind & usada_5, emenda_parcial.SO_V2)
     return c.assign(situacao_original=menos, indeterminada=ind), c.assign(situacao_original=mais, indeterminada=ind)
+
+
+def exato(c: pd.DataFrame, c2: pd.DataFrame, registrada: pd.Series, teto: Mapping[str, int],
+          benford: pd.DataFrame) -> pd.DataFrame:  # fmt: skip
+    """A tabela exata: a segunda passada (`c2`, com os números do Benford dos 10-K originais) com a situação pela usada
+    registrada. Para com erro se ela mudar alguma coisa além da situação pela original, se mudar a de uma original que
+    não estava indeterminada, ou para outro lado que não da (5) para avaliada só pelo Benford, ou se alguma original
+    tiver mais números do Benford que o teto."""
+    a, b = c.reset_index(drop=True), c2.reset_index(drop=True)
+    fixas = [x for x in emenda_parcial.COLUNAS if x != "situacao_original"]
+    if len(a) != len(b) or not a[fixas].astype(str).equals(b[fixas].astype(str)):
+        raise SystemExit("contagem do EUA-19: a segunda passada mudou mais que a situação pela original")
+    ind = indeterminadas(a, teto)
+    mudou = a.situacao_original.to_numpy() != b.situacao_original.to_numpy()
+    if (mudou & ~(ind & (b.situacao_original == emenda_parcial.SO_V2)).to_numpy(bool)).any():
+        raise SystemExit("contagem do EUA-19: a situação pela original mudou fora das indeterminadas")
+    reais = benford.groupby("adsh").size()
+    if any(int(reais.get(str(x), 0)) > teto.get(str(x), 0) for x in a.versao_original.dropna()):
+        raise SystemExit("contagem do EUA-19: um 10-K original com mais números do Benford que o teto")
+    out = b.assign(situacao_usada=registrada.to_numpy(), indeterminada=ind.to_numpy())
+    return out.set_axis(c.index)
 
 
 def avaliadas_v1(t: pd.DataFrame, exercicios: Iterable[int]) -> dict[str, int]:
@@ -228,26 +296,49 @@ def avaliadas_v1(t: pd.DataFrame, exercicios: Iterable[int]) -> dict[str, int]:
     return {str(a): int(n.get(a, 0)) for a in exercicios}
 
 
-def resumo(baixo: pd.DataFrame, alto: pd.DataFrame, denominador: Mapping[str, int],
+def resumo(certo: pd.DataFrame, baixo: pd.DataFrame, alto: pd.DataFrame, denominador: Mapping[str, int],
            exercicios: Iterable[int]) -> dict[str, Any]:  # fmt: skip
-    """Só agregados, com a máscara: por exercício e no total, os dois limites, as indeterminadas, as avaliadas pelo v1
-    e a fração das avaliadas que muda na (4) ou na (5), em cada limite; e os exercícios acima de 1%."""
+    """Só agregados, com a máscara: por exercício e no total, o número exato, as avaliadas pelo v1 e a fração das
+    avaliadas que muda na (4) ou na (5); ao lado (`antes_do_pre`), as indeterminadas da primeira passada, quantas
+    delas o `pre.txt` mostrou elegíveis ao Benford e os dois limites; e os exercícios acima de 1%, no exato e em cada
+    limite."""
     anos = [int(a) for a in exercicios]
-    cru = {k: emenda_parcial.resumo(x, anos, int) for k, x in (("inferior", baixo), ("superior", alto))}
-    com = {k: emenda_parcial.resumo(x, anos, conta) for k, x in (("inferior", baixo), ("superior", alto))}
-    ex = baixo.exercicio.astype(int)
-    out: dict[str, Any] = {"por_exercicio": {}, "acima_de_1_por_cento": {"inferior": [], "superior": []}}
+    tabelas = {"exato": certo, "inferior": baixo, "superior": alto}
+    cru = {k: emenda_parcial.resumo(x, anos, int) for k, x in tabelas.items()}
+    com = {k: emenda_parcial.resumo(x, anos, conta) for k, x in tabelas.items()}
+    ex = certo.exercicio.astype(int)
+    elegivel = certo.indeterminada & (certo.situacao_original == emenda_parcial.SO_V2)
+    out: dict[str, Any] = {
+        "por_exercicio": {},
+        "acima_de_1_por_cento": [],
+        "antes_do_pre": {"acima_de_1_por_cento": {"inferior": [], "superior": []}},
+    }
     for a in [*map(str, anos), "total"]:
-        den = sum(denominador.values()) if a == "total" else denominador[a]
-        ind = int(baixo.indeterminada[ex.isin(anos) if a == "total" else ex == int(a)].sum())
-        linha: dict[str, Any] = {"avaliadas_v1": conta(den), "indeterminadas_na_5": conta(ind)}
+        total = a == "total"
+        den = sum(denominador.values()) if total else denominador[a]
+        sel = ex.isin(anos) if total else ex == int(a)
+
+        def de(k: str, x: dict[str, Any], ano: str = a) -> Any:
+            return x[k]["total"] if ano == "total" else x[k]["por_exercicio"][ano]
+
+        antes: dict[str, Any] = {
+            "indeterminadas_na_5": conta(int(certo.indeterminada[sel].sum())),
+            "indeterminadas_elegiveis_pelo_pre": conta(int(elegivel[sel].sum())),
+        }
         for k in ("inferior", "superior"):
-            v = cru[k]["total"] if a == "total" else cru[k]["por_exercicio"][a]
-            linha[f"limite_{k}"] = com[k]["total"] if a == "total" else com[k]["por_exercicio"][a]
-            linha[f"fracao_das_avaliadas_{k}"] = fracao(v["muda_4_ou_5"], den)
-            if a != "total" and den and v["muda_4_ou_5"] / den > LIMITE:
-                out["acima_de_1_por_cento"][k].append(a)
-        if a == "total":
+            antes[f"limite_{k}"] = de(k, com)
+            antes[f"fracao_das_avaliadas_{k}"] = fracao(de(k, cru)["muda_4_ou_5"], den)
+            if not total and den and de(k, cru)["muda_4_ou_5"] / den > LIMITE:
+                out["antes_do_pre"]["acima_de_1_por_cento"][k].append(a)
+        linha = {
+            "avaliadas_v1": conta(den),
+            "exato": de("exato", com),
+            "fracao_das_avaliadas": fracao(de("exato", cru)["muda_4_ou_5"], den),
+            "antes_do_pre": antes,
+        }
+        if not total and den and de("exato", cru)["muda_4_ou_5"] / den > LIMITE:
+            out["acima_de_1_por_cento"].append(a)
+        if total:
             out["total"] = linha
         else:
             out["por_exercicio"][a] = linha
@@ -264,22 +355,34 @@ def calcular(pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO, tabela: 
     t = le_tabela(tabela)
     registrada = confere_com_a_tabela(c, t, exercicios)
     baixo, alto = limites(c, registrada, teto)
+    originais = set(c.versao_original.dropna().astype(str))
+    benford = le_originais(pasta, trimestres, originais, processos)
+    com_pre = estudo.Entregas(sub=e.sub, valores=e.valores, anterior=e.anterior,
+                              benford=pd.concat([e.benford, benford], ignore_index=True))  # fmt: skip
+    certo = exato(c, emenda_parcial.compara(com_pre, taxa, exercicios), registrada, teto, benford)
     return {
         "o_que_e": "dimensionamento do achado EUA-19 no estudo registrado, de 2011 a 2024 (aprovado por Roberto em "
         "13/12/2026; não é experimento do laboratório): as empresa-anos cuja versão usada é uma 10-K/A e, delas, "
         "quantas não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de referência, "
         "conta por conta, e quantas mudariam de situação nas exclusões (4) e (5) pela versão original; sem o desfecho "
         "e sem a DR",
-        "escopo": "só o sub.txt e o num.txt dos trimestres já baixados, conferidos pelo manifesto; a tabela registrada "
-        "sem a coluna do desfecho; só agregados por exercício, com a máscara de menos de 5",
-        "limites": "sem o pre.txt, a original não financeira sem sinal do v1 e com o teto do Benford de pelo menos "
-        f"{MINIMO_DO_BENFORD} números fica indeterminada entre a (5) e avaliada só pelo Benford; o limite inferior e o "
-        "superior escolhem o lado que muda menos e o que muda mais na (5)",
+        "escopo": "o sub.txt e o num.txt dos trimestres já baixados, conferidos pelo manifesto, e o pre.txt dos mesmos "
+        "zips só para os 10-K originais das empresa-anos cuja versão usada é uma 10-K/A (resposta de Roberto da noite "
+        "de 13/12/2026); a tabela registrada sem a coluna do desfecho; só agregados por exercício, com a máscara de "
+        "menos de 5",
+        "exato": "com o pre.txt dos 10-K originais, a elegibilidade de cada original pela regra do Benford (as "
+        "demonstrações em que cada número aparece) é a do estudo, e a situação pela original é exata",
+        "antes_do_pre": "o que se sabia antes do pre.txt, guardado como registro: a original não financeira sem sinal "
+        f"do v1 e com o teto do Benford de pelo menos {MINIMO_DO_BENFORD} números ficava indeterminada entre a (5) e "
+        "avaliada só pelo Benford; o limite inferior e o superior escolhiam o lado que muda menos e o que muda mais "
+        "na (5)",
         "minimo_do_benford": MINIMO_DO_BENFORD,
         "limite_de_roberto": LIMITE,
-        **resumo(baixo, alto, avaliadas_v1(t, exercicios), exercicios),
+        "originais_lidos_com_o_pre": conta(len(originais)),
+        **resumo(certo, baixo, alto, avaliadas_v1(t, exercicios), exercicios),
         "execucao": {"inicio_utc": inicio, "trimestres_conferidos": n, "tabela_sha256": sec.sha256(tabela),
-                     "manifesto_sha256": sec.sha256(manifesto)},  # fmt: skip
+                     "manifesto_sha256": sec.sha256(manifesto),
+                     "codigo_sha256": {c: sec.sha256(RAIZ / c) for c in CODIGO}},  # fmt: skip
     }
 
 
