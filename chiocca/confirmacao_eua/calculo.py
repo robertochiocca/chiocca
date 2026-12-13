@@ -209,6 +209,61 @@ def valores_z2(
     return np.array(out, dtype=float)
 
 
+def roa(c: Mapping[str, float | None], c1: Mapping[str, float | None]) -> float | None:
+    """O ROA (seção 1.3; plano de Roberto de 09/12/2026): lucro líquido em t ÷ ativo médio [(ativo total em t + ativo
+    total em t−1) ÷ 2], com as contas do mapa congelado (`lucro_liquido` e `ativo_total`); sem conta, ou com o ativo
+    médio ≤ 0, não calculável (None)."""
+    lucro, a, a1 = c["lucro_liquido"], c["ativo_total"], c1["ativo_total"]
+    if lucro is None or a is None or a1 is None or a + a1 <= 0:
+        return None
+    return lucro / ((a + a1) / 2)
+
+
+def crescimento_das_vendas(c: Mapping[str, float | None], c1: Mapping[str, float | None]) -> float | None:
+    """O crescimento das vendas (seção 1.3; plano de Roberto de 09/12/2026): (receita em t − receita em t−1) ÷ receita
+    em t−1, com a conta do mapa congelado (`receita_liquida`); sem conta, ou com a receita em t−1 ≤ 0, não calculável
+    (None)."""
+    r, r1 = c["receita_liquida"], c1["receita_liquida"]
+    if r is None or r1 is None or r1 <= 0:
+        return None
+    return (r - r1) / r1
+
+
+DESEMPENHO: dict[str, Callable[[Mapping[str, float | None], Mapping[str, float | None]], float | None]] = {
+    "roa": roa,
+    "crescimento_das_vendas": crescimento_das_vendas,
+}
+
+
+def valores_das_contas(
+    u: pd.DataFrame,
+    detalhe: Mapping[tuple[str, str], Mapping[str, Any]],
+    f: Callable[[Mapping[str, float | None], Mapping[str, float | None]], float | None],
+) -> np.ndarray:
+    """`f` de cada empresa-ano com as contas do mapa congelado em t e t−1 (do mesmo 10-K) que o estudo já devolve
+    (`EmpresaAnos.detalhe`); sem valor, nan."""
+    out = []
+    for cd, dt in zip(u.cd_cvm, u.dt_refer, strict=True):
+        d = detalhe.get((str(cd), str(dt)))
+        v = None if d is None else f(d["contas_t"], d["contas_t1"])
+        out.append(math.nan if v is None else v)
+    return np.array(out, dtype=float)
+
+
+def nos_decis_de_desempenho(
+    u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]], alerta: np.ndarray
+) -> dict[str, dict[str, Any]]:
+    """A DR do alerta dentro dos decis de ROA e, à parte, dentro dos decis de crescimento das vendas (seção 1.3; plano
+    de Roberto de 09/12/2026; Kothari, Leone e Wasley, 2005; Collins, Pungaliya e Vijh, 2017), pela mesma função da
+    principal, sem reamostragens, com o decil de cada exercício (`us_exp_005.decis`). Só descrição: não decide nada e
+    não muda as fronteiras."""
+    out = {}
+    for nome, f in DESEMPENHO.items():
+        v = valores_das_contas(u, detalhe, f)
+        out[f"v1_nos_decis_de_{nome}"] = dr_nos_decis(u.assign(**{nome: v}), {"v1": alerta}, nome, 0)["v1"]
+    return out
+
+
 def valores_m_d(u: pd.DataFrame, v_mapa: Mapping[str, Any], v_cand: Mapping[str, Any]) -> np.ndarray:
     """O M-score da variante (d) do US-EXP-008 (`us_exp_008.calcula_variantes`)."""
     if u.empty:
@@ -432,6 +487,7 @@ def analisa(
     descricoes: dict[str, Any] = {}
     if a.papel != analises.DESCRICAO:
         descricoes["jackknife_por_exercicio"] = jackknife_por_exercicio(u, alertas["v1"])
+        descricoes |= nos_decis_de_desempenho(u, detalhe, alertas["v1"])
     if valores_extra is not None:
         z2 = valores_z2(u, detalhe, valores_extra[2])
         descricoes["v1_nos_decis_do_z2"] = dr_nos_decis(u.assign(z2=z2), {"v1": alertas["v1"]}, "z2", 0)["v1"]

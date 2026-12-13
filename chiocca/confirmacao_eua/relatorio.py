@@ -100,6 +100,8 @@ T: dict[str, dict[str, str]] = {
         "dr_decis": "DR dentro dos decis",
         "variante_d": "### A variante (d) do M-score dentro dos decis de alavancagem",
         "z2": "### O alerta do v1 dentro dos decis do Z''",
+        "roa": "### O alerta do v1 dentro dos decis de ROA",
+        "crescimento_das_vendas": "### O alerta do v1 dentro dos decis de crescimento das vendas",
         "sem_entrega": "### Empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte",
         "limitacoes": "## As limitações herdadas, por exercício (só descrição, sem o desfecho)",
         "cobertura": "## A cobertura das contas do mapa, por exercício",
@@ -222,6 +224,8 @@ T: dict[str, dict[str, str]] = {
         "dr_decis": "RD within deciles",
         "variante_d": "### The M-score variant (d) within leverage deciles",
         "z2": "### The v1 alert within Z'' deciles",
+        "roa": "### The v1 alert within ROA deciles",
+        "crescimento_das_vendas": "### The v1 alert within sales-growth deciles",
         "sem_entrega": "### Company-years whose company filed no 10-K, 10-Q or 8-K after the cut-off",
         "limitacoes": "## The inherited limitations, by fiscal year (description only, without the outcome)",
         "cobertura": "## The coverage of the map accounts, by fiscal year",
@@ -358,7 +362,8 @@ def _secundaria(s: Mapping[str, Any], lang: str) -> str:
 
 
 def _medidas(m: Mapping[str, Any], lang: str) -> list[list[str]]:
-    """As linhas de uma DR dentro dos decis (a principal, o R2a, a variante (d), os decis do Z'', a leitura anual)."""
+    """As linhas de uma DR dentro dos decis (a principal, o R2a, a variante (d), os decis do Z'', de ROA e de
+    crescimento das vendas, a leitura anual)."""
     t = T[lang]
     linhas = [[t[k], contagem(m[k], lang)] for k in ("empresa_anos", "companhias", "em_alerta", "positivas")]
     linhas += [[t[k], contagem(m[k], lang)] for k in ("positivas_em_alerta", "sem_valor_para_os_decis")]
@@ -493,6 +498,9 @@ def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
         out += ["", t["variante_d"], ""] + _tabela(cab, _medidas(d["variante_d"], lang))
     if "v1_nos_decis_do_z2" in d:
         out += ["", t["z2"], ""] + _tabela(cab, _medidas(d["v1_nos_decis_do_z2"], lang))
+    for nome in ("roa", "crescimento_das_vendas"):
+        if f"v1_nos_decis_de_{nome}" in d:
+            out += ["", t[nome], ""] + _tabela(cab, _medidas(d[f"v1_nos_decis_de_{nome}"], lang))
     if "sem_entrega_depois_do_corte" in d:
         linhas = [[a, contagem(v, lang)] for a, v in d["sem_entrega_depois_do_corte"].items()]
         out += ["", t["sem_entrega"], ""] + _tabela([t["exercicio"], t["empresa_anos"]], linhas)

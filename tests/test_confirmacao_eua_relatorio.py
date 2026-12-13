@@ -119,7 +119,11 @@ def test_os_numeros_saem_do_json() -> None:
             assert len(jk) == len(r["exercicios"]) and relatorio.T[lang]["jackknife"] in doc
             for tirado, dr in jk.items():
                 assert f"| {tirado.removeprefix('sem_')} | {relatorio.pontos(dr, lang)} |" in doc
+            for nome in ("roa", "crescimento_das_vendas"):  # ao lado dos decis do Z'', só descrição
+                m = r["descricoes"][f"v1_nos_decis_de_{nome}"]
+                assert relatorio.T[lang][nome] in doc and m["erro"] is None and m["z"] is None
     assert relatorio.T["pt"]["jackknife"] not in relatorio.documento(_r("leitura"), "pt")
+    assert relatorio.T["pt"]["roa"] not in relatorio.documento(_r("leitura"), "pt")
     r = _r("final")
     s = r["decisao"]["secundarias"]
     for lang, doc in _docs(r).items():

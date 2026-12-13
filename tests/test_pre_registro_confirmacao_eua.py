@@ -380,6 +380,56 @@ def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
         assert "pela reserva do laboratório, que recusa" not in texto and "through the lab reserve, which" not in texto
 
 
+REFERENCIAS_DOS_DECIS_DE_DESEMPENHO = (
+    "Kothari, S. P., Leone, A. J. {e} Wasley, C. E. (2005). Performance matched discretionary accrual measures. "
+    "*Journal of Accounting and Economics* 39(1):163-197. DOI `10.1016/j.jacceco.2004.11.002`.",
+    "Collins, D. W., Pungaliya, R. S. {e} Vijh, A. M. (2017). The Effects of Firm Growth and Model Specification "
+    "Choices on Tests of Earnings Management in Quarterly Settings. *The Accounting Review* 92(2):69-100. DOI "
+    "`10.2308/accr-51551`.",
+)
+
+
+def test_decis_de_roa_e_de_crescimento_nas_descricoes() -> None:
+    """Plano de Roberto de 09/12/2026, item 4: na seção 1.3, ao lado dos decis do Z'', a DR do v1 dentro dos decis de
+    ROA e dentro dos decis de crescimento das vendas, só descrição, com as definições pelas contas que o mapa congelado
+    já devolve; as funções citadas existem no código, as tags do lucro líquido são as do mapa, na mesma ordem, e as
+    duas referências estão na seção 11."""
+    from chiocca.confirmacao_eua import calculo
+    from chiocca.eua import mapa
+
+    assert callable(calculo.nos_decis_de_desempenho) and list(calculo.DESEMPENHO) == ["roa", "crescimento_das_vendas"]
+    assert calculo.DESEMPENHO["roa"] is calculo.roa
+    assert calculo.DESEMPENHO["crescimento_das_vendas"] is calculo.crescimento_das_vendas
+    assert mapa.FLUXO["lucro_liquido"] == ("NetIncomeLoss", "ProfitLoss")
+    comuns = ["`calculo.nos_decis_de_desempenho`", "`calculo.roa`", "`calculo.crescimento_das_vendas`",
+              "`lucro_liquido`: `NetIncomeLoss`", "`ProfitLoss`", "`receita_liquida`"]  # fmt: skip
+    frases = {
+        "pt": [*comuns, "**Os decis de ROA e de crescimento das vendas (plano de Roberto de 09/12/2026; Kothari, Leone "
+               "e Wasley, 2005; Collins, Pungaliya e Vijh, 2017):**", "ao lado dos decis do Z''",
+               "na intermediária e na final", "sem reamostragens", "com o decil de cada exercício",
+               "÷ ativo médio [(ativo total em t + ativo total em t−1) ÷ 2]",
+               "(receita em t − receita em t−1) ÷ receita em t−1", "com o ativo médio ≤ 0 ou com a receita em t−1 ≤ 0",
+               "Só descrição: sem teste, não decide nada e não muda as fronteiras.",
+               "O ensaio do commit a congelar cobre a mudança."],
+        "en": [*comuns, "**The ROA and sales-growth deciles (Roberto's plan of 2026-12-09; Kothari, Leone and Wasley, "
+               "2005; Collins, Pungaliya and Vijh, 2017):**", "alongside the Z'' deciles",
+               "at the interim and at the final", "without resamples", "with the decile of each fiscal year",
+               "÷ average assets [(total assets in t + total assets in t−1) ÷ 2]",
+               "(revenue in t − revenue in t−1) ÷ revenue in t−1",
+               "with average assets ≤ 0 or with revenue in t−1 ≤ 0",
+               "Description only: no test, it decides nothing and does not change the boundaries.",
+               "The rehearsal of the commit to be frozen covers the change."],
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        assert secao.index("Z''") < secao.index("ROA")
+        e = "e" if lingua == "pt" else "and"
+        for ref in REFERENCIAS_DOS_DECIS_DE_DESEMPENHO:
+            assert f"- {ref.format(e=e)}" in _secao(texto, "## 11. "), (lingua, ref[:20])
+
+
 def test_jackknife_por_exercicio_nas_descricoes() -> None:
     """O jackknife por exercício da principal na seção 1.3 (decisão de Roberto de 08/12/2026): 3 valores na
     intermediária e 5 na final, só descrição, e o nome da função que o calcula, que existe no código."""
