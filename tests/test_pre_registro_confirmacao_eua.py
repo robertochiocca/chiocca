@@ -173,6 +173,66 @@ def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() ->
         )
 
 
+REFERENCIAS_DAS_LIMITACOES = {
+    "karpoff": "Karpoff, J. M., Koester, A., Lee, D. S. {e} Martin, G. S. (2017). Proxies and Databases in Financial "
+    "Misconduct Research. *The Accounting Review* 92(6):129-163. DOI `10.2308/accr-51766`.",
+    "hribar": "Hribar, P. {e} Collins, D. W. (2002). Errors in estimating accruals: implications for empirical "
+    "research. *Journal of Accounting Research* 40(1):105-134.",
+    "dyck": "Dyck, A., Morse, A. {e} Zingales, L. (2024). How pervasive is corporate fraud? *Review of Accounting "
+    "Studies* 29(1):736-769. DOI `10.1007/s11142-022-09738-5`.",
+}
+
+
+def test_limitacoes_do_desfecho_e_das_medidas_do_plano_de_09_12() -> None:
+    """Plano de Roberto de 09/12/2026, item 2: na seção 7, só texto, o desfecho como proxy de uma declaração (Karpoff et
+    al., 2017), os negativos com casos não descobertos (Dyck, Morse e Zingales), a ressalva da descoberta entre as
+    empresas em dificuldade e o TATA com Hribar e Collins (2002). O TATA do código congelado é pelo fluxo de caixa, e o
+    caixa operacional do mapa congelado começa pelo total: o texto diz isso, e o teste confere no código. As referências
+    com o título sem a palavra proibida ficam no rascunho; a de Dyck, Morse e Zingales, na lista do laboratório."""
+    import inspect
+
+    from chiocca.eua import mapa
+    from chiocca.sinais import mscore
+
+    fonte = inspect.getsource(mscore.tata)
+    assert 'conta(t, "lucro_operacoes_continuadas") - conta(t, "caixa_operacional")' in fonte
+    assert 'conta(t, "ativo_total")' in fonte
+    assert mapa.FLUXO["caixa_operacional"][0] == "NetCashProvidedByUsedInOperatingActivities"
+    frases = {
+        "pt": ("**As limitações do desfecho e das medidas (plano de Roberto de 09/12/2026).**",
+               "nenhuma muda as perguntas, as definições, as fronteiras nem o código congelado, e nenhuma é testada",
+               "não de má conduta financeira", "Karpoff, Koester, Lee e Martin (2017)", "Audit Analytics",
+               "Dyck, Morse e Zingales (2024", "é um piso", "(ressalva de interpretação, não um teste)",
+               "Hribar e Collins (2002)", "pela demonstração dos fluxos de caixa, e não pelo balanço",
+               "aquisições, operações descontinuadas e conversão cambial", "sem mudança no código congelado",
+               "leitura nossa"),
+        "en": ("**The limitations of the outcome and of the measures (Roberto's plan of 2026-12-09).**",
+               "none changes the questions, the definitions, the boundaries or the frozen code, and none is tested",
+               "not for financial misconduct", "Karpoff, Koester, Lee and Martin (2017)", "Audit Analytics",
+               "Dyck, Morse and Zingales (2024", "is a floor", "(an interpretation caveat, not a test)",
+               "Hribar and Collins (2002)", "from the cash flow statement, not from the balance sheet",
+               "acquisitions, discontinued operations and currency translation", "with no change to the frozen code",
+               "our reading"),
+    }  # fmt: skip
+    numeros = {"pt": ("1.243", "109 a 1.008 dias", "2,6% a 42,6%", "13% a 61%"),
+               "en": ("1,243", "109 to 1,008 days", "2.6% to 42.6%", "13% to 61%")}  # fmt: skip
+    lab = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
+    for lingua, texto in _textos().items():
+        secao = _secao(texto, TITULOS[lingua][0])
+        for frase in (*frases[lingua], *numeros[lingua]):
+            assert frase in secao, (lingua, frase)
+        itens = re.findall(r"^- \*\*\(([a-h])\) ", secao, re.M)
+        assert itens == list("abcdefgh")
+        assert "`chiocca/sinais/mscore.py`" in secao and "`NetCashProvidedByUsedInOperatingActivities`" in secao
+        e = "e" if lingua == "pt" else "and"
+        referencias = _secao(texto, "## 11. ")
+        for chave in ("karpoff", "hribar"):
+            assert "- " + REFERENCIAS_DAS_LIMITACOES[chave].format(e=e) in referencias, (lingua, chave)
+        assert "Dyck" not in referencias
+        lista = _secao(lab[lingua].read_text(encoding="utf-8"), "## 11. ")
+        assert "- " + REFERENCIAS_DAS_LIMITACOES["dyck"].format(e=e) in lista
+
+
 def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> None:
     """Resposta de Roberto de 08/12/2026 (madrugada): Holm com um p ausente (seção 1.2), as interpretações aceitas, cada
     uma no seu lugar, as duas regras dos downloads e a trava dos 68 trimestres (seção 2) e os caminhos (seção 6), com
