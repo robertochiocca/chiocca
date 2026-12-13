@@ -1,6 +1,7 @@
 """A ficha do US-EXP-009 (plano de Roberto de 09/12/2026, item 5): o R2a e a C1 dentro dos decis de ROA e de
-crescimento das vendas, só descrição em 2011 a 2024, com as definições da confirmação. A ficha espera a aprovação de
-Roberto e não roda: nenhum módulo do experimento existe até a aprovação."""
+crescimento das vendas, só descrição em 2011 a 2024, com as definições da confirmação. Aprovada por Roberto em
+13/12/2026, com os ajustes da leitura de artefato (as duas condições escritas antes de rodar) e da barreira (só o módulo
+do experimento importa da confirmação, e só calculo.roa e calculo.crescimento_das_vendas)."""
 
 from __future__ import annotations
 
@@ -41,14 +42,29 @@ def test_a_ficha_do_us_exp_009_na_fila_e_so_descricao() -> None:
     anterior = registro.le(registro.PASTA / "US-EXP-007-v1.json")
     assert f["entradas"] == {k: anterior["entradas"][k] for k in ("fsds", "tabela_eua")}
     assert (f["semente"], f["reamostragens"], f["ambiente"]) == (20270430, 10000, anterior["ambiente"])
-    assert "US-EXP-009" not in eua.EXPERIMENTOS  # nenhum módulo até a aprovação e a implementação
+    assert f["aprovacao"]["data"] == "2026-12-13"
+    for lingua, ajustes in {
+        "pt": ("leitura de artefato", "barreira", "inconclusivo por poder", "calculo.crescimento_das_vendas"),
+        "en": ("artifact reading", "barrier", "inconclusive for power", "calculo.crescimento_das_vendas"),
+    }.items():
+        for ajuste in ajustes:
+            assert ajuste in f["aprovacao"]["mensagem"][lingua], (lingua, ajuste)
+    assert "US-EXP-009" not in eua.EXPERIMENTOS  # o módulo entra no commit seguinte, o da implementação
     for lingua, frases in {
         "pt": ("sem escolha de candidata", "artefato de crescimento", "5% e 10% do topo", "taxa de base",
                "a alavancagem como comparação", "amostra comum", "Leitura escrita antes, sem decisão",
-               "Kothari, Leone e Wasley (2005)", "Collins, Pungaliya e Vijh (2017)"),
+               "Kothari, Leone e Wasley (2005)", "Collins, Pungaliya e Vijh (2017)",
+               "Hipótese do agente (Claude), escrita antes de rodar", "exige as duas condições",
+               "no máximo a metade", "inconclusivo por poder", "essa leitura vem antes das duas condições",
+               "Relatamos sempre o tamanho da amostra comum e a largura de cada intervalo",
+               "tests/test_eua_fase0.py", "us_exp_005.dr_nos_decis", "poder_alerta.erro_bootstrap"),
         "en": ("no choice of candidate", "growth artifact", "top 5% and 10%", "base rate",
                "leverage as the comparison", "common sample", "Reading written beforehand, with no decision",
-               "Kothari, Leone and Wasley (2005)", "Collins, Pungaliya and Vijh (2017)"),
+               "Kothari, Leone and Wasley (2005)", "Collins, Pungaliya and Vijh (2017)",
+               "The agent's hypothesis (Claude), written before running", "requires both conditions",
+               "at most half", "inconclusive for power", "this reading comes before the two conditions",
+               "We always report the size of the common sample and the width of each interval",
+               "tests/test_eua_fase0.py", "us_exp_005.dr_nos_decis", "poder_alerta.erro_bootstrap"),
     }.items():  # fmt: skip
         texto = _texto(f, lingua)
         for frase in frases:
@@ -78,3 +94,5 @@ def test_a_fila_do_laboratorio_cita_a_ficha_em_pt_e_en() -> None:
         secao = secao[: secao.index("\n### ", 1)]
         assert f"]({link})" in secao and documentos[lingua].is_file()
         assert texto.index(titulo) < texto.index("### Na fila" if lingua == "pt" else "### In the queue")
+        aprovada = "escrita e aprovada em 13/12/2026" if lingua == "pt" else "written and approved on 2026-12-13"
+        assert aprovada in secao and "espera a aprovação" not in texto and "awaits Roberto's approval" not in texto
