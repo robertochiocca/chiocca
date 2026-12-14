@@ -1,0 +1,326 @@
+{
+ "id": "BR-EXP-001",
+ "versao": 1,
+ "sequencia": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "injeção sintética de manipulação conhecida no Brasil: a sensibilidade do alerta do v1 e de cada parte dele",
+  "en": "synthetic injection of known manipulation in Brazil: the sensitivity of v1's alert and of each of its parts"
+ },
+ "objetivo": {
+  "pt": "Medir, por pedido de Roberto de 14/12/2026 (item 6), quanto o alerta do v1 brasileiro nas não financeiras e cada parte dele (o M-score acima de −1,78, o salto do DPO no decil superior do exercício e o juro implícito acima do CDI médio do ano mais 10 p.p.) respondem a uma manipulação conhecida, injetada por nós: despesa pelo passivo circulante, receita pelos recebíveis e margem, de 1%, 2%, 5% e 10% do ativo total do exercício anterior, com o desenho do US-EXP-010 (Dechow, Sloan e Sweeney, 1995, citado pelo capítulo 16 de Gow e Ding, 2024; o artigo não foi lido) e uma troca na margem: o custo dela vai para fornecedores pela proporção da própria companhia (fornecedores ÷ custo das vendas em t). Cada empresa-ano não financeira avaliada pelo v1 de 2010 a 2023 recebe cada injeção sozinha, só no exercício t, e a medida é a taxa de alerta depois da injeção ao lado da taxa antes, nas mesmas empresa-anos. Mede sensibilidade, não eficácia: a mecânica é escolhida por nós. Não usa o desfecho nem o gabarito, não toca o estudo 2 nem as listas lacradas, e só saem agregados. Nada roda antes da aprovação de Roberto.",
+  "en": "Measure, at Roberto's request of 2026-12-14 (item 6), how much the alert of the Brazilian v1 for non-financial companies and each of its parts (the M-score above −1.78, the DPO jump in the fiscal year's top decile and the implied interest rate above the year's average CDI plus 10 p.p.) respond to a known manipulation that we inject: expense through current liabilities, revenue through receivables, and margin, of 1%, 2%, 5% and 10% of the previous fiscal year's total assets, with the design of US-EXP-010 (Dechow, Sloan and Sweeney, 1995, cited by chapter 16 of Gow and Ding, 2024; the article was not read) and one change under margin: its cost goes to payables in the company's own proportion (payables ÷ cost of sales at t). Each non-financial company-year evaluated by v1 from 2010 to 2023 receives each injection alone, only in fiscal year t, and the measure is the alert rate after the injection beside the rate before, in the same company-years. It measures sensitivity, not effectiveness: the mechanics are chosen by us. It uses neither the outcome nor the ground truth, does not touch study 2 or the sealed lists, and only aggregates come out. Nothing runs before Roberto's approval."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente (Claude), escrita antes de rodar, para a aprovação de Roberto: (1) a taxa antes é alta: no estudo 1, 3.345 de 6.704 empresa-anos não financeiras avaliadas de 2010 a 2023 estavam em alerta (49,9%), então a diferença na taxa fica limitada pela metade que já está em alerta, e a fração das que não estavam e entram é a medida mais informativa; (2) a sensibilidade cresce com o tamanho; (3) o salto do DPO e o juro implícito não mudam em nenhuma das três mecânicas, por construção (são controles negativos exatos), então o alerta do v1 só muda pelo M-score, e a resposta do v1 é menor que a do M-score sozinho, porque parte das que entram pelo M-score já estava em alerta pelo DPO ou pelo juro; (4) o M-score deve responder mais na receita e na margem que na despesa, porque elas mexem em mais componentes: na receita, o GMI e o AQI puxam o M-score para baixo e os outros cinco que mudam puxam para cima; na despesa, só o TATA e o LVGI mudam, e os dois puxam para cima (o LVGI cai, com coeficiente negativo, −0,327); (5) na margem, sem teto para a receita fictícia, o M-score deve responder mais que na receita no mesmo tamanho, porque a receita fictícia é maior que o lucro injetado. Não há expectativa numérica por célula.",
+  "en": "The agent's hypothesis (Claude), written before running, for Roberto's approval: (1) the rate before is high: in study 1, 3,345 of 6,704 evaluated non-financial company-years from 2010 to 2023 were in alert (49.9%), so the difference in the rate is limited by the half already in alert, and the share of those not in alert that enter is the most informative measure; (2) sensitivity grows with size; (3) the DPO jump and the implied interest rate do not change under any of the three mechanics, by construction (they are exact negative controls), so v1's alert changes only through the M-score, and v1's response is smaller than the M-score's alone, because some of those entering through the M-score were already in alert through the DPO or the interest rate; (4) the M-score should respond more under revenue and margin than under expense, because they move more components: under revenue, GMI and AQI pull the M-score down and the other five that change pull it up; under expense, only TATA and LVGI change, and both pull it up (LVGI falls, with a negative coefficient, −0.327); (5) under margin, with no cap on the fictitious revenue, the M-score should respond more than under revenue at the same size, because the fictitious revenue is larger than the injected profit. There is no numerical expectation per cell."
+ },
+ "universo": {
+  "pt": "As empresa-anos não financeiras avaliadas pelo v1 de 2010 a 2023 no estudo 1 (3.345 em alerta de 6.704 avaliadas; docs/resultados_numeros.json, taxa.nf), da base remontada por `python -m chiocca.montar_base_ate_2023` (versões da época, entregues até a data de corte, no máximo 30/04/2024) e dos sinais de `python -m chiocca.sinais_amostra`. As financeiras ficam fora, como no estudo 1. Cada mecânica vale nas elegíveis: as contas que ela precisa existem, e nenhum saldo que ela reduz fica negativo no maior tamanho; as mesmas empresa-anos recebem os quatro tamanhos. As não elegíveis são contadas, por motivo e por exercício. Para cada sinal, a medida é feita nas elegíveis com o sinal calculável antes da injeção.",
+  "en": "The non-financial company-years evaluated by v1 from 2010 to 2023 in study 1 (3,345 in alert of 6,704 evaluated; docs/resultados_numeros.json, taxa.nf), from the base rebuilt by `python -m chiocca.montar_base_ate_2023` (the versions of the time, delivered by the cutoff date, at the latest 2024-04-30) and the signals of `python -m chiocca.sinais_amostra`. Financial companies stay out, as in study 1. Each mechanic applies to the eligible ones: the accounts it needs exist, and no balance it reduces turns negative at the largest size; the same company-years receive the four sizes. The ineligible ones are counted, by reason and by fiscal year. For each signal, the measure is taken in the eligible company-years with the signal computable before the injection."
+ },
+ "usa_desfecho": false,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2010,
+  "ate": 2023
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A taxa de alerta antes da injeção, nas mesmas empresa-anos (os números como entregues): o ponto de partida de cada medida.",
+   "en": "The alert rate before the injection, in the same company-years (the numbers as filed): the starting point of each measure."
+  },
+  {
+   "pt": "A injeção de 0%, como conferência: com ela, cada sinal e cada alerta têm de ser iguais aos da execução limpa de `chiocca.sinais_amostra`, e as não financeiras, as avaliadas e as em alerta pelo v1 em cada exercício têm de bater com o resultado registrado do estudo 1 (docs/resultados_numeros.json, taxa.nf); se algum não bater, nada é medido.",
+   "en": "The 0% injection, as a check: with it, each signal and each alert must equal those of the clean run of `chiocca.sinais_amostra`, and the non-financial, evaluated and in-alert company-years under v1 in each fiscal year must match the registered result of study 1 (docs/resultados_numeros.json, taxa.nf); if any does not, nothing is measured."
+  },
+  {
+   "pt": "Os controles negativos exatos: o juro implícito fica exatamente igual nas três mecânicas (nenhuma toca a despesa financeira nem os empréstimos); o salto do DPO fica exatamente igual na despesa e na receita (nem fornecedores nem o custo das vendas mudam) e, na margem, igual pela proporção (fornecedores ÷ custo das vendas em t não muda), com tolerância de `1e-9` dia no valor, por arredondamento; na despesa, seis dos oito componentes do M-score (o DSRI, o GMI, o AQI, o SGI, o DEPI e o SGAI) ficam exatamente iguais, e o DEPI fica exatamente igual nas três.",
+   "en": "The exact negative controls: the implied interest rate stays exactly the same under all three mechanics (none touches financial expense or borrowings); the DPO jump stays exactly the same under expense and revenue (neither payables nor cost of sales change) and, under margin, the same through the proportion (payables ÷ cost of sales at t does not change), with a tolerance of `1e-9` day in the value, for rounding; under expense, six of the eight M-score components (DSRI, GMI, AQI, SGI, DEPI and SGAI) stay exactly the same, and DEPI stays exactly the same under all three."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Para cada mecânica, tamanho e sinal (o alerta do v1 e as três partes dele: o M-score acima de −1,78, o salto do DPO no decil superior e o juro implícito acima do CDI médio mais 10 p.p.): as empresa-anos e as companhias medidas, a taxa de alerta antes e depois, a diferença (depois − antes), a fração das que não estavam em alerta e entram e a das que estavam e saem. A diferença tem o erro pelo bootstrap por companhia e o intervalo diferença ± 1,96 × erro.",
+   "en": "For each mechanic, size and signal (v1's alert and its three parts: the M-score above −1.78, the DPO jump in the top decile and the implied interest rate above the average CDI plus 10 p.p.): the company-years and companies measured, the alert rate before and after, the difference (after − before), the share of those not in alert that enter and the share of those in alert that leave. The difference has its error from the bootstrap by company and the interval difference ± 1.96 × error."
+  },
+  {
+   "pt": "O tamanho da mudança, na unidade de cada sinal: a mediana e os percentis 10 e 90 da variação do M-score e de cada um dos oito componentes, por mecânica e tamanho; na margem, também a receita fictícia G ÷ ativo total em t−1 e G ÷ receita em t (a mediana e os percentis 90 e 99) e a proporção de fornecedores p (a mediana e os percentis 10 e 90).",
+   "en": "The size of the change, in each signal's unit: the median and the 10th and 90th percentiles of the change in the M-score and in each of its eight components, by mechanic and size; under margin, also the fictitious revenue G ÷ total assets at t−1 and G ÷ revenue at t (the median and the 90th and 99th percentiles) and the payables proportion p (the median and the 10th and 90th percentiles)."
+  },
+  {
+   "pt": "As mesmas medidas na interseção das elegíveis das três mecânicas, para comparar as mecânicas nas mesmas empresa-anos; e, por exercício, só a diferença do v1 em cada mecânica e tamanho, com a menor e a maior entre os exercícios. Tudo como descrição.",
+   "en": "The same measures in the intersection of the eligible company-years of the three mechanics, to compare the mechanics on the same company-years; and, by fiscal year, only v1's difference for each mechanic and size, with the smallest and the largest across fiscal years. All as description."
+  },
+  {
+   "pt": "Na margem, ao lado da medida principal (sem teto para G, como no livro e no US-EXP-010), as mesmas medidas no recorte com G ≤ receita em t, marcadas como recorte, com a contagem de quantas elegíveis da margem ficam nele, por exercício e tamanho.",
+   "en": "Under margin, beside the main measure (no cap on G, as in the book and in US-EXP-010), the same measures in the subset with G ≤ revenue at t, marked as a subset, with the count of how many margin-eligible company-years fall in it, by fiscal year and size."
+  },
+  {
+   "pt": "A elegibilidade: quantas empresa-anos e companhias recebem cada mecânica e por que as outras não recebem (conta ausente, saldo que ficaria negativo, proporção de fornecedores acima de 1, sem margem mediana positiva com pelo menos 3 exercícios), por exercício; e, para cada sinal, quantas elegíveis ficam fora da medida porque o sinal não é calculável antes ou deixa de ser depois.",
+   "en": "Eligibility: how many company-years and companies receive each mechanic and why the others do not (missing account, balance that would turn negative, payables proportion above 1, no positive median margin with at least 3 fiscal years), by fiscal year; and, for each signal, how many eligible company-years stay out of the measure because the signal is not computable before or stops being computable after."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Tamanhos: 1%, 2%, 5% e 10% do ativo total em t−1 (a coluna do exercício anterior da mesma DFP, como nos sinais do v1): X = tamanho × ativo total em t−1, com ativo total em t−1 > 0; e 0% só para a conferência.",
+   "en": "Sizes: 1%, 2%, 5% and 10% of total assets at t−1 (the previous fiscal year's column of the same DFP, as in v1's signals): X = size × total assets at t−1, with total assets at t−1 > 0; and 0% only for the check."
+  },
+  {
+   "pt": "Limites, todos da população limpa: o corte do M-score (−1,78, sinais_amostra.CORTE_M) e o do juro implícito (10 p.p. acima do CDI médio do ano, sinais_amostra.SPREAD_PP, com cdi.medio), fixos; o percentil 90 do salto do DPO nas não financeiras de cada exercício (sinais_amostra.decil_superior, o limite_p90 da execução limpa).",
+   "en": "Thresholds, all from the clean population: the M-score cutoff (−1.78, sinais_amostra.CORTE_M) and the implied interest cutoff (10 p.p. above the year's average CDI, sinais_amostra.SPREAD_PP, with cdi.medio), fixed; the 90th percentile of the DPO jump among non-financial companies in each fiscal year (sinais_amostra.decil_superior, the limite_p90 of the clean run)."
+  },
+  {
+   "pt": "Margem: m = a mediana do lucro líquido (3.11) ÷ receita (3.01) da própria companhia nos outros exercícios do universo com receita maior que zero, com pelo menos 3, como no US-EXP-010; G = X ÷ m, só com m > 0. Proporção de fornecedores: p = fornecedores (2.01.02) ÷ |custo das vendas (3.02)| em t, como entregue, só com 0 ≤ p ≤ 1. Recorte: G ≤ receita em t, julgado em cada tamanho.",
+   "en": "Margin: m = the median of net income (3.11) ÷ revenue (3.01) of the company itself in the other fiscal years of the universe with revenue above zero, with at least 3, as in US-EXP-010; G = X ÷ m, only with m > 0. Payables proportion: p = payables (2.01.02) ÷ |cost of sales (3.02)| at t, as filed, only with 0 ≤ p ≤ 1. Subset: G ≤ revenue at t, judged at each size."
+  },
+  {
+   "pt": "Bootstrap: por companhia, pelas somas de cada companhia, 10.000 reamostragens, semente 20261214; intervalo de 95%: diferença ± 1,96 × erro, como no US-EXP-010.",
+   "en": "Bootstrap: by company, through each company's sums, 10,000 resamples, seed 20261214; 95% interval: difference ± 1.96 × error, as in US-EXP-010."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\".",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\"."
+  }
+ ],
+ "semente": 20261214,
+ "reamostragens": 10000,
+ "entradas": {
+  "dfp_2010": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+  "dfp_2011": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+  "dfp_2012": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+  "dfp_2013": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+  "dfp_2014": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+  "dfp_2015": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+  "dfp_2016": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+  "dfp_2017": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+  "dfp_2018": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+  "dfp_2019": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+  "dfp_2020": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+  "dfp_2021": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+  "dfp_2022": "0a40fd3cf0f151e0e2f8b608426768958324308e3dfc9c462c35d5a212036c9e",
+  "dfp_2023": "76502c1044a51fa688a748aeca1a0325b47c670da99f2c7044e5accdad2c3cca",
+  "fca_2010": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+  "fca_2011": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+  "fca_2012": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+  "fca_2013": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+  "fca_2014": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+  "fca_2015": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+  "fca_2016": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+  "fca_2017": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+  "fca_2018": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+  "fca_2019": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+  "fca_2020": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+  "fca_2021": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+  "fca_2022": "1cf67f61d3fae38ae09e4bc333c9dada9eb30617abf4128350a23d5b0e4edeea",
+  "fca_2023": "62b09231d90e9140f1fa17b36432c24e50e80eaf684ba8cdbadc74626b8956a7",
+  "cad_cia_aberta": "0068866ab4488bd6110209d05243006085ee34234eef4d5b4bc0207d750f874c",
+  "cdi_sgs4389": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "A pergunta e o que ela não decide",
+    "en": "The question and what it does not decide"
+   },
+   "decisao": {
+    "pt": "Pedido de Roberto de 14/12/2026 (item 6): ficha para aprovação, sem rodar. Mede sensibilidade, não eficácia: a mecânica é escolhida por nós, então o resultado diz quanto o alerta do v1 responde a esta manipulação, e não quanto ele encontra manipulação de verdade. O resultado não escolhe, não descarta nem muda sinal, não muda o estudo 2, a política de sinais nem o produto, e a ficha não traz sinal novo.",
+    "en": "Roberto's request of 2026-12-14 (item 6): a card for approval, without running. It measures sensitivity, not effectiveness: the mechanics are chosen by us, so the result says how much v1's alert responds to this manipulation, not how much real manipulation it finds. The result does not choose, discard or change any signal, does not change study 2, the signal policy or the product, and the card brings no new signal."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda, e o que não toca",
+    "en": "When it runs, and what it does not touch"
+   },
+   "decisao": {
+    "pt": "Só depois da aprovação de Roberto, gravada nesta ficha num commit próprio, e sem outro experimento do laboratório rodando. Não lê o desfecho nem o gabarito (os arquivos data/gabarito_*.csv e os casos em observação), não abre as listas lacradas do estudo 2 (a do v1, de 21/11/2026, e a do v2, de 23/11/2026) e não lê nenhum exercício de 2024 em diante: a base é a de 2010 a 2023, pelo lacre do produto. O módulo do experimento não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2, e um teste confere.",
+    "en": "Only after Roberto's approval, recorded in this card in its own commit, and with no other laboratory experiment running. It reads neither the outcome nor the ground truth (the data/gabarito_*.csv files and the cases under observation), does not open the sealed lists of study 2 (v1's, of 2026-11-21, and v2's, of 2026-11-23) and reads no fiscal year from 2024 on: the base is that of 2010 to 2023, through the product seal. The experiment's module imports nothing from study 2 (chiocca.v2.estudo2) or from engine v2, and a test checks it."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que vale para as três mecânicas",
+    "en": "What holds for the three mechanics"
+   },
+   "decisao": {
+    "pt": "Como no US-EXP-010: o valor X = tamanho × ativo total em t−1 entra só no exercício t (a coluna do último exercício da DFP); a coluna do exercício anterior fica como entregue. Sem imposto: o lucro sobe X inteiro. Mudam juntas todas as contas do mapa (variaveis.CONTAS) que os sinais do v1 leem, e o balanço fecha: o ativo total (1) muda o mesmo que o passivo circulante (2.01) mais o patrimônio líquido (2.03). O caixa e o caixa operacional (6.01) não mudam: a manipulação é só de accruals. Os subtotais do resultado (3.05, 3.07, 3.09 e 3.11) e o patrimônio líquido (2.03) sobem X. As contas que a mecânica muda e que a empresa-ano não tem continuam ausentes.",
+    "en": "As in US-EXP-010: the amount X = size × total assets at t−1 enters only in fiscal year t (the DFP's last fiscal year column); the previous fiscal year's column stays as filed. No tax: earnings rise by the whole X. All the accounts of the map (variaveis.CONTAS) that v1's signals read change together, and the balance sheet closes: total assets (1) change by the same as current liabilities (2.01) plus equity (2.03). Cash and operating cash flow (6.01) do not change: the manipulation is accruals only. The income subtotals (3.05, 3.07, 3.09 and 3.11) and equity (2.03) rise by X. Accounts the mechanic changes and the company-year does not have stay missing."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A despesa pelo passivo circulante",
+    "en": "Expense through current liabilities"
+   },
+   "decisao": {
+    "pt": "Uma despesa de X deixa de ser reconhecida em t. O passivo circulante (2.01) cai X, na parte fora de fornecedores (2.01.02) e de empréstimos (2.01.04), que não mudam; o ativo total não muda. Nenhuma linha de despesa mapeada muda (nem o custo das vendas, 3.02, nem as despesas de vendas e administrativas, 3.04.01 e 3.04.02): a despesa omitida sai das outras despesas operacionais, fora das linhas que os sinais leem, como no livro, em que só o passivo circulante muda. No M-score, só o TATA e o LVGI mudam.",
+    "en": "An expense of X is not recognized in t. Current liabilities (2.01) fall by X, in the part outside payables (2.01.02) and borrowings (2.01.04), which do not change; total assets do not change. No mapped expense line changes (neither cost of sales, 3.02, nor selling and administrative expenses, 3.04.01 and 3.04.02): the omitted expense comes out of other operating expenses, outside the lines the signals read, as in the book, where only current liabilities change. In the M-score, only TATA and LVGI change."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A receita pelos recebíveis",
+    "en": "Revenue through receivables"
+   },
+   "decisao": {
+    "pt": "Uma receita fictícia de X, a prazo, sem custo. A receita (3.01), as contas a receber (1.01.03), o ativo circulante (1.01) e o ativo total (1) sobem X; o resultado bruto (3.03), os subtotais do resultado e o patrimônio líquido sobem X; o custo e as despesas não mudam. No livro, as vendas caem X em t+1; aqui só t é medido.",
+    "en": "A fictitious credit sale of X, with no cost. Revenue (3.01), receivables (1.01.03), current assets (1.01) and total assets (1) rise by X; gross profit (3.03), the income subtotals and equity rise by X; cost and expenses do not change. In the book, sales fall by X in t+1; here only t is measured."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A margem, com fornecedores pela proporção da companhia",
+    "en": "Margin, with payables in the company's proportion"
+   },
+   "decisao": {
+    "pt": "Uma receita fictícia G = X ÷ m, a prazo, com o custo dela, G − X, de modo que o lucro sobe X; m como no US-EXP-010. A receita, as contas a receber, o ativo circulante e o ativo total sobem G; o custo das vendas sobe G − X em valor absoluto; o resultado bruto, os subtotais do resultado e o patrimônio líquido sobem X. O passivo circulante sobe G − X: fornecedores sobem p × (G − X), com p = fornecedores ÷ |custo das vendas| da própria companhia em t, e o resto, (1 − p) × (G − X), fica no passivo circulante fora de fornecedores e de empréstimos. É a troca pedida por Roberto em 14/12/2026 em relação ao US-EXP-010, em que o custo ia todo para fornecedores e a margem media a mecânica, não a sensibilidade (decisão de Roberto de 14/12/2026 sobre o resultado do US-EXP-010): com o p da própria companhia, o prazo de fornecedores em t não muda, e o salto do DPO fica igual. Sem m > 0 com pelo menos 3 outros exercícios, ou com p acima de 1 (prazo acima de 365 dias), a empresa-ano não é elegível para a margem. A medida principal fica sem teto para G; o recorte G ≤ receita em t vem ao lado, como no US-EXP-010.",
+    "en": "A fictitious credit sale G = X ÷ m, with its cost, G − X, so that earnings rise by X; m as in US-EXP-010. Revenue, receivables, current assets and total assets rise by G; cost of sales rises by G − X in absolute value; gross profit, the income subtotals and equity rise by X. Current liabilities rise by G − X: payables rise by p × (G − X), with p = payables ÷ |cost of sales| of the company itself at t, and the rest, (1 − p) × (G − X), stays in current liabilities outside payables and borrowings. This is the change Roberto asked for on 2026-12-14 relative to US-EXP-010, where the whole cost went to payables and the margin measured the mechanics, not sensitivity (Roberto's decision of 2026-12-14 on the result of US-EXP-010): with the company's own p, the payables period at t does not change, and the DPO jump stays the same. Without m > 0 with at least 3 other fiscal years, or with p above 1 (a period above 365 days), the company-year is not eligible for margin. The main measure has no cap on G; the subset G ≤ revenue at t comes beside it, as in US-EXP-010."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quem recebe cada injeção e os dados ausentes",
+    "en": "Who receives each injection, and missing data"
+   },
+   "decisao": {
+    "pt": "Todas: não financeira avaliada pelo v1 e ativo total em t−1 > 0. Despesa: passivo circulante em t presente, e o passivo circulante menos fornecedores e empréstimos de curto prazo (ausentes contam zero) de pelo menos 10% do ativo total em t−1, para que nenhum saldo fique negativo no maior tamanho. Receita: receita e contas a receber em t presentes. Margem: as da receita, mais o custo das vendas diferente de zero e fornecedores em t presentes, 0 ≤ p ≤ 1 e m > 0 com pelo menos 3 outros exercícios. A elegibilidade é julgada no maior tamanho, então as mesmas empresa-anos recebem os quatro tamanhos. Para cada sinal, entra na medida a elegível com o sinal calculável antes; se ele deixar de ser calculável depois, a empresa-ano sai da medida daquele sinal, antes e depois, e é contada. No v1, a empresa-ano sai da medida se alguma das três partes deixar de ser calculável depois da injeção, ou passar a ser, como no US-EXP-010.",
+    "en": "All: a non-financial company evaluated by v1 and total assets at t−1 > 0. Expense: current liabilities at t present, and current liabilities minus payables and short-term borrowings (missing ones count as zero) of at least 10% of total assets at t−1, so that no balance turns negative at the largest size. Revenue: revenue and receivables at t present. Margin: those of revenue, plus cost of sales different from zero and payables at t present, 0 ≤ p ≤ 1 and m > 0 with at least 3 other fiscal years. Eligibility is judged at the largest size, so the same company-years receive the four sizes. For each signal, an eligible company-year with the signal computable before enters the measure; if the signal stops being computable after, the company-year leaves that signal's measure, before and after, and is counted. Under v1, the company-year leaves the measure if any of the three parts stops being computable after the injection, or becomes computable, as in US-EXP-010."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Uma de cada vez, com os limites limpos",
+    "en": "One at a time, with the clean thresholds"
+   },
+   "decisao": {
+    "pt": "Cada empresa-ano recebe a injeção sozinha; as outras ficam como entregues. O percentil 90 do salto do DPO de cada exercício é o da população limpa, e os cortes do M-score e do juro são fixos; a empresa-ano injetada é comparada com o limite limpo do seu exercício. Se todas fossem injetadas de uma vez, o limite andaria com a injeção.",
+    "en": "Each company-year receives the injection alone; the others stay as filed. The 90th percentile of the DPO jump in each fiscal year is that of the clean population, and the M-score and interest cutoffs are fixed; the injected company-year is compared with the clean threshold of its fiscal year. If all were injected at once, the threshold would move with the injection."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Unidade de análise e sementes",
+    "en": "Unit of analysis and seeds"
+   },
+   "decisao": {
+    "pt": "A unidade é a empresa-ano. Não há sorteio: toda empresa-ano elegível recebe cada mecânica em cada tamanho. O único acaso é o bootstrap por companhia, com a semente 20261214 e 10.000 reamostragens, que reamostra as companhias e refaz as taxas antes e depois; os limites ficam fixos, e o erro não inclui a variação deles.",
+    "en": "The unit is the company-year. There is no draw: every eligible company-year receives each mechanic at each size. The only randomness is the bootstrap by company, with seed 20261214 and 10,000 resamples, which resamples companies and recomputes the rates before and after; the thresholds stay fixed, and the error does not include their variation."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As funções e as conferências antes de medir",
+    "en": "The functions and the checks before measuring"
+   },
+   "decisao": {
+    "pt": "Os sinais vêm das funções congeladas do v1, chamadas sem mudar nenhuma linha: mscore.calcula, dpo.variacao, juro_implicito.juro e juro_implicito.spread_pp com cdi.medio, sobre as leituras de variaveis.le_ordem (t e t−1), como em sinais_amostra.sinais_nao_financeira; as regras de alerta são as de sinais_amostra (CORTE_M, SPREAD_PP e o decil superior do exercício). A injeção é uma função nova do módulo deste experimento, que muda cópias dos valores de t; a base não muda. Um teste sintético confere cada mecânica à mão (o balanço fecha, o caixa operacional não muda e, na margem, o prazo de fornecedores em t não muda). Antes de medir: a execução limpa tem de reproduzir o resultado registrado do estudo 1 (as não financeiras, as avaliadas e as em alerta pelo v1 em cada exercício, docs/resultados_numeros.json, taxa.nf); a injeção de 0% tem de reproduzir cada sinal e cada alerta; e os controles negativos exatos têm de dar diferença zero. Se algum não bater, nada é medido, e vai a Roberto.",
+    "en": "The signals come from v1's frozen functions, called without changing any line: mscore.calcula, dpo.variacao, juro_implicito.juro and juro_implicito.spread_pp with cdi.medio, on the readings of variaveis.le_ordem (t and t−1), as in sinais_amostra.sinais_nao_financeira; the alert rules are those of sinais_amostra (CORTE_M, SPREAD_PP and the fiscal year's top decile). The injection is a new function in this experiment's module, which changes copies of the values at t; the base does not change. A synthetic test checks each mechanic by hand (the balance sheet closes, operating cash flow does not change and, under margin, the payables period at t does not change). Before measuring: the clean run must reproduce the registered result of study 1 (the non-financial, evaluated and in-alert company-years under v1 in each fiscal year, docs/resultados_numeros.json, taxa.nf); the 0% injection must reproduce each signal and each alert; and the exact negative controls must give a zero difference. If any does not match, nothing is measured, and it goes to Roberto."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura escrita antes, sem decisão",
+    "en": "Reading written beforehand, with no decision"
+   },
+   "decisao": {
+    "pt": "Para cada mecânica, tamanho e sinal: \"sensível\" se o intervalo de 95% da diferença (depois − antes) ficar acima de zero; \"sem diferença distinguível\" se incluir o zero; \"na direção contrária\" se ficar abaixo de zero. Os controles negativos exatos que não derem zero param a leitura: o resultado é relatado como \"controle negativo falhou\", nada mais é lido, e vai a Roberto. Na margem, a leitura do recorte vem ao lado da principal, marcada como recorte. A frase do livro (seção 16.3, no texto da figura 16.1: \"power is generally well under 50% for earnings management less than 10% of assets\") é comparada com as taxas depois em 1%, 2% e 5% só como descrição, com a ressalva de que a taxa antes já é de 49,9%. Relatamos sempre o número medido, a taxa antes ao lado e a largura de cada intervalo. A leitura não escolhe nada.",
+    "en": "For each mechanic, size and signal: \"sensitive\" if the 95% interval of the difference (after − before) lies above zero; \"no distinguishable difference\" if it includes zero; \"in the opposite direction\" if it lies below zero. Exact negative controls that do not give zero stop the reading: the result is reported as \"negative control failed\", nothing else is read, and it goes to Roberto. Under margin, the reading of the subset comes beside the main one, marked as a subset. The book's sentence (section 16.3, in the text of Figure 16.1: \"power is generally well under 50% for earnings management less than 10% of assets\") is compared with the rates after at 1%, 2% and 5% only as description, with the caveat that the rate before is already 49.9%. We always report the measured number, the rate before beside it and the width of each interval. The reading chooses nothing."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que 2010 a 2023, as não financeiras e sem o desfecho",
+    "en": "Why 2010 to 2023, the non-financial companies and without the outcome"
+   },
+   "decisao": {
+    "pt": "A injeção não usa o desfecho: os 14 exercícios do estudo 1 servem como uma população de números entregues, não como teste. Pelo lacre do produto, nada de 2024 em diante é lido. As financeiras ficam fora, como no estudo 1: o alerta delas é outro (o peso de ganhos não recorrentes, achado por texto nas linhas da DRE), e as três mecânicas são escritas nas contas do plano não financeiro.",
+    "en": "The injection does not use the outcome: the 14 fiscal years of study 1 serve as a population of filed numbers, not as a test. Under the product seal, nothing from 2024 on is read. Financial companies stay out, as in study 1: their alert is a different one (the weight of non-recurring gains, found by text in the income statement lines), and the three mechanics are written on the accounts of the non-financial chart of accounts."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que muda em relação ao US-EXP-010",
+    "en": "What differs from US-EXP-010"
+   },
+   "decisao": {
+    "pt": "As contas são as da DFP (códigos acima), não as do XBRL; os exercícios são de 2010 a 2023; só o v1 e as três partes dele são medidos (sem a C1, o R2a, o R2b e o R4); a margem leva o custo para fornecedores pela proporção da companhia, e não todo; por isso o salto do DPO fica exatamente igual também na margem (o juro implícito já ficava igual nas três, como no US-EXP-010); e a despesa sai do passivo circulante fora de fornecedores e de empréstimos (no US-EXP-010, com a tag larga, saía também de fornecedores). Dechow, Sloan e Sweeney (1995) continua citado pelo capítulo 16 de Gow e Ding (2024), sem o artigo lido, e nenhum código nem dado do livro entra no repositório.",
+    "en": "The accounts are the DFP's (codes above), not XBRL's; the fiscal years are 2010 to 2023; only v1 and its three parts are measured (no C1, R2a, R2b or R4); margin takes the cost to payables in the company's proportion, not all of it; hence the DPO jump stays exactly the same under margin too (the implied interest rate already stayed the same under all three, as in US-EXP-010); and the expense comes out of current liabilities outside payables and borrowings (in US-EXP-010, with the broad tag, it also came out of payables). Dechow, Sloan and Sweeney (1995) is still cited by chapter 16 of Gow and Ding (2024), without the article read, and no code or data from the book enters the repository."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Entradas",
+    "en": "Inputs"
+   },
+   "decisao": {
+    "pt": "Os SHA-256 registrados são os dos arquivos que a montagem da base lê, do manifesto versionado (data/manifesto_brutos.csv): a DFP e o FCA (o setor) de 2010 a 2023 e o cadastro das companhias; e o da série do CDI (data/cdi_sgs4389.csv, no registro congelado do estudo 2). Os documentos do ENET que a base usa ficam no cache, fora do Git, sem SHA aqui; a conferência da execução limpa contra o resultado registrado do estudo 1 cobre a base inteira. A base não está montada no ambiente em que esta ficha foi escrita, e nada foi lido dela.",
+    "en": "The registered SHA-256 values are those of the files the base build reads, from the versioned manifest (data/manifesto_brutos.csv): the DFP and the FCA (the sector) from 2010 to 2023 and the company register; and that of the CDI series (data/cdi_sgs4389.csv, in the frozen registry of study 2). The ENET documents the base uses stay in the cache, outside Git, with no SHA here; the check of the clean run against the registered result of study 1 covers the whole base. The base is not built in the environment where this card was written, and nothing was read from it."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Saída",
+    "en": "Output"
+   },
+   "decisao": {
+    "pt": "Só agregados, num JSON em docs/laboratorio/brasil/resultados/ e num documento gerado em PT e EN, sem nenhuma lista de companhias, nem no log; nenhuma célula com menos de 5 companhias; os valores por empresa-ano ficam em resultados/laboratorio/, fora do Git. Depois, um relatório curto. Nada entra no produto.",
+    "en": "Aggregates only, in a JSON in docs/laboratorio/brasil/resultados/ and in a generated document in PT and EN, with no list of companies, not even in the log; no cell with fewer than 5 companies; the values per company-year stay in resultados/laboratorio/, outside Git. Then, a short report. Nothing enters the product."
+   }
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Sensibilidade, não eficácia: a mecânica é escolhida por nós. Uma manipulação real escolhe as contas, se espalha por vários exercícios e mistura linhas; o resultado não diz quantas manipulações reais o v1 encontra.",
+   "en": "Sensitivity, not effectiveness: the mechanics are chosen by us. A real manipulation chooses the accounts, spreads over several fiscal years and mixes lines; the result does not say how many real manipulations v1 finds."
+  },
+  {
+   "pt": "Só accruals, com o caixa intocado: ficam de fora as manipulações com caixa de verdade e as reclassificações entre linhas.",
+   "en": "Accruals only, with cash untouched: manipulations with real cash and reclassifications between lines are left out."
+  },
+  {
+   "pt": "Os números limpos são os entregues: algumas empresa-anos podem já ter manipulação, e a taxa antes (49,9% em alerta) não é a taxa das companhias honestas; com metade já em alerta, a diferença na taxa tem pouco espaço para subir.",
+   "en": "The clean numbers are the filed ones: some company-years may already contain manipulation, and the rate before (49.9% in alert) is not the rate of honest companies; with half already in alert, the difference in the rate has little room to rise."
+  },
+  {
+   "pt": "Uma de cada vez ignora o que acontece quando muitas manipulam ao mesmo tempo; os limites ficam fixos, e o erro do bootstrap não inclui a variação deles.",
+   "en": "One at a time ignores what happens when many manipulate at once; the thresholds stay fixed, and the bootstrap error does not include their variation."
+  },
+  {
+   "pt": "Sem imposto e só em t: a volta em t+1 e o efeito nos sinais de t+1, que comparam t+1 com t, não são medidos.",
+   "en": "No tax and only t: the reversal in t+1 and the effect on the signals of t+1, which compare t+1 with t, are not measured."
+  },
+  {
+   "pt": "As linhas são escolhas nossas: a despesa omitida fora das linhas de despesa, e o resto do custo da margem no passivo circulante fora de fornecedores. Com outra escolha (a despesa no custo das vendas, por exemplo), o GMI e o salto do DPO também mudariam.",
+   "en": "The lines are our choices: the omitted expense outside the expense lines, and the rest of the margin's cost in current liabilities outside payables. With another choice (the expense in cost of sales, for example), GMI and the DPO jump would also change."
+  },
+  {
+   "pt": "Os controles negativos do DPO e do juro dizem que essas partes não respondem a estas mecânicas, por construção, e não que não responderiam a outras manipulações (atraso no pagamento a fornecedores, dívida fora da linha de empréstimos), que são o que elas procuram.",
+   "en": "The negative controls of the DPO and the interest rate say that these parts do not respond to these mechanics, by construction, not that they would not respond to other manipulations (delayed payment to suppliers, debt outside the borrowings line), which are what they look for."
+  },
+  {
+   "pt": "A margem principal não tem teto: com m pequeno, G pode ser várias vezes o ativo; o tamanho de G é descrito, e o recorte G ≤ receita em t vem ao lado.",
+   "en": "The main margin has no cap: with a small m, G can be several times the assets; the size of G is described, and the subset G ≤ revenue at t comes beside it."
+  },
+  {
+   "pt": "As elegíveis são diferentes em cada mecânica; a comparação entre mecânicas nas mesmas empresa-anos é só a da interseção. São muitas medidas, sem correção para comparações múltiplas: os intervalos são descrição.",
+   "en": "The eligible company-years differ by mechanic; the comparison between mechanics on the same company-years is only the intersection's. There are many measures, with no correction for multiple comparisons: the intervals are description."
+  },
+  {
+   "pt": "Companhias abertas brasileiras não financeiras de 2010 a 2023, pela DFP. Um alerta não é acusação.",
+   "en": "Brazilian non-financial listed companies from 2010 to 2023, through the DFP. An alert is not an accusation."
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}

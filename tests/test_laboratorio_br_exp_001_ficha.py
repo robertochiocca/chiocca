@@ -1,0 +1,198 @@
+"""A ficha do BR-EXP-001 (pedido de Roberto de 14/12/2026, item 6): a injeção sintética de manipulação conhecida no
+Brasil, no alerta do v1 e em cada parte dele, para aprovação, sem rodar. A margem leva o custo para fornecedores pela
+proporção da própria companhia; a hipótese, a leitura, as conferências de 0% e os controles negativos ficam escritos
+antes. A fila do Brasil é separada da dos EUA (chiocca.laboratorio.ficha_br)."""
+
+from __future__ import annotations
+
+import ast
+import copy
+import json
+import re
+from typing import Any
+
+import pytest
+
+from chiocca import cdi, sinais_amostra, variaveis
+from chiocca.base import RAIZ
+from chiocca.laboratorio import eua, ficha_br, registro, saida
+from chiocca.sinais import dpo, juro_implicito, mscore
+from chiocca.v2 import lacre
+from tests.test_v2_docs import numeros
+
+FICHA = ficha_br.PASTA / "BR-EXP-001-v1.json"
+FRASE_DO_LIVRO = '"power is generally well under 50% for earnings management less than 10% of assets"'
+FUNCOES = {
+    "mscore.calcula": mscore.calcula,
+    "dpo.variacao": dpo.variacao,
+    "juro_implicito.juro": juro_implicito.juro,
+    "juro_implicito.spread_pp": juro_implicito.spread_pp,
+    "cdi.medio": cdi.medio,
+    "variaveis.le_ordem": variaveis.le_ordem,
+    "sinais_amostra.sinais_nao_financeira": sinais_amostra.sinais_nao_financeira,
+    "sinais_amostra.decil_superior": sinais_amostra.decil_superior,
+}
+# as contas citadas pelo código, com o nome no mapa congelado (variaveis.CONTAS)
+CONTAS = {
+    "ativo_total": "1",
+    "ativo_circulante": "1.01",
+    "contas_a_receber": "1.01.03",
+    "passivo_circulante": "2.01",
+    "fornecedores": "2.01.02",
+    "emprestimos_cp": "2.01.04",
+    "patrimonio_liquido": "2.03",
+    "receita_liquida": "3.01",
+    "custo_vendas": "3.02",
+    "resultado_bruto": "3.03",
+    "despesas_vendas": "3.04.01",
+    "despesas_gerais_adm": "3.04.02",
+    "ebit": "3.05",
+    "lucro_operacoes_continuadas": "3.09",
+    "lucro_liquido": "3.11",
+    "caixa_operacional_apresentado": "6.01",
+}
+
+
+def _ficha() -> dict[str, Any]:
+    return registro.le(FICHA)
+
+
+def _texto(f: dict[str, Any], lingua: str) -> str:
+    partes = [f[c][lingua] for c in registro.TEXTOS]
+    partes += [x[lingua] for c in registro.LISTAS for x in f[c]]
+    partes += [x[k][lingua] for x in f["decisoes"] for k in ("tema", "decisao")]
+    return "\n".join(partes)
+
+
+def test_a_ficha_para_aprovacao_sem_rodar_e_sem_o_desfecho() -> None:
+    f = _ficha()
+    assert ficha_br.problemas_da_ficha(f, FICHA.name) == []
+    assert [p.name for p, _ in ficha_br.fichas()] == [FICHA.name]
+    assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-001", 1, 1)
+    assert f["exercicios"] == {"de": 2010, "ate": lacre.ULTIMO_EXERCICIO_LIBERADO} == {"de": 2010, "ate": 2023}
+    assert f["usa_desfecho"] is False and f["usa_aaer"] is False
+    assert f["aprovacao"] is None  # nada roda antes da aprovação de Roberto
+    assert (f["semente"], f["reamostragens"]) == (20261214, 10000)
+    assert f["ambiente"] == registro.le(registro.PASTA / "US-EXP-010-v1.json")["ambiente"]
+    assert tuple(f["entradas"]) == ficha_br.ENTRADAS
+    assert f["entradas"] == {k: ficha_br.sha_registrado(k) for k in ficha_br.ENTRADAS}
+    # sem módulo nem comando: a ficha não roda
+    assert not any(k.startswith("BR-") for k in eua.EXPERIMENTOS)
+    assert not list((RAIZ / "chiocca" / "laboratorio").rglob("br_exp_001*.py"))
+
+
+def test_as_entradas_sao_as_do_manifesto_e_do_registro_do_cdi() -> None:
+    manifesto = (RAIZ / "data" / "manifesto_brutos.csv").read_text(encoding="utf-8")
+    f = _ficha()
+    for ano in range(2010, 2024):
+        for prefixo in ("dfp", "fca"):
+            assert f"{prefixo}_cia_aberta_{ano}.zip,https://" in manifesto
+            sha = f["entradas"][f"{prefixo}_{ano}"]
+            assert re.search(rf"{prefixo}_cia_aberta_{ano}\.zip,[^,]+,\d+,{sha},", manifesto)
+    assert re.search(rf"cad_cia_aberta\.csv,[^,]+,\d+,{f['entradas']['cad_cia_aberta']},", manifesto)
+    congelado = json.loads((RAIZ / "docs" / "estudo_2_codigo_congelado.json").read_text(encoding="utf-8"))
+    assert f["entradas"]["cdi_sgs4389"] == congelado["entradas_versionadas"]["data/cdi_sgs4389.csv"]
+    assert not any(k.endswith(("2024", "2025", "2026")) for k in f["entradas"])
+
+
+@pytest.mark.parametrize(
+    "mudanca,trecho",
+    [
+        ({"id": "US-EXP-011"}, "começa com BR-EXP-"),
+        ({"usa_aaer": True}, "usa_aaer é falso"),
+        ({"exercicios": {"de": 2010, "ate": 2024}}, "lacre do produto"),
+        ({"exercicios": {"de": 2009, "ate": 2023}}, "lacre do produto"),
+        ({"entradas": {"fsds": "0" * 64}}, "entradas: o SHA-256 registrado de cada uma"),
+        ({"entradas": {"dfp_2024": "0" * 64}}, "entradas: o SHA-256 registrado de cada uma"),
+        ({"entradas": {"dfp_2010": "0" * 64}}, "o do manifesto versionado"),
+        ({"rotulo": {"pt": "registrado", "en": "registered"}}, "o rótulo é"),
+    ],
+)
+def test_a_ficha_do_brasil_com_problema(mudanca: dict[str, Any], trecho: str) -> None:
+    f = copy.deepcopy(_ficha()) | mudanca
+    assert any(trecho in p for p in ficha_br.problemas_da_ficha(f)), ficha_br.problemas_da_ficha(f)
+
+
+def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
+    f = _ficha()
+    caminhos = ficha_br.caminhos_dos_documentos(f)
+    assert caminhos == {
+        "pt": RAIZ / "docs" / "laboratorio" / "brasil" / "BR-EXP-001-v1.md",
+        "en": RAIZ / "docs" / "en" / "lab" / "brazil" / "BR-EXP-001-v1.md",
+    }
+    textos = {lingua: caminho.read_text(encoding="utf-8") for lingua, caminho in caminhos.items()}
+    for lingua, texto in textos.items():
+        assert texto == ficha_br.documento(f, lingua), lingua
+        assert any(caminhos[lingua].is_relative_to(p) for p in saida.PUBLICADOS)
+        assert "chiocca.laboratorio.ficha_br --documentos" in texto
+        assert "chiocca.laboratorio.registro --documentos" not in texto and "laboratorio-eua.md" not in texto
+    assert "Ainda sem a aprovação de Roberto: nada roda antes dela." in textos["pt"]
+    assert "Not yet approved by Roberto: nothing runs before that." in textos["en"]
+    assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
+    # a fila dos EUA não vê a ficha do Brasil
+    assert "BR-EXP-001" not in {x["id"] for _, x in registro.fichas()}
+
+
+def test_o_desenho_escrito_antes_em_pt_e_en() -> None:
+    f = _ficha()
+    for lingua, frases in {
+        "pt": ("sensibilidade, não eficácia", "1%, 2%, 5% e 10% do ativo total do exercício anterior",
+               "Hipótese do agente (Claude), escrita antes de rodar", "Não há expectativa numérica por célula",
+               "pela proporção da própria companhia", "p × (G − X)", "(1 − p) × (G − X)", "0 ≤ p ≤ 1",
+               "o prazo de fornecedores em t não muda", "controles negativos exatos", "`1e-9`",
+               "A injeção de 0%, como conferência", "nada é medido", "controle negativo falhou",
+               "Leitura escrita antes, sem decisão", "Uma de cada vez, com os limites limpos",
+               "recorte com G ≤ receita em t", "marcadas como recorte", "Dechow, Sloan e Sweeney, 1995",
+               "citado pelo capítulo 16 de Gow e Ding", "o artigo não foi lido", "seção 16.3", FRASE_DO_LIVRO,
+               "não abre as listas lacradas do estudo 2", "não lê nenhum exercício de 2024 em diante",
+               "não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2",
+               "`python -m chiocca.montar_base_ate_2023`", "Um alerta não é acusação."),
+        "en": ("sensitivity, not effectiveness", "1%, 2%, 5% and 10% of the previous fiscal year's total assets",
+               "The agent's hypothesis (Claude), written before running", "There is no numerical expectation per cell",
+               "in the company's own proportion", "p × (G − X)", "(1 − p) × (G − X)", "0 ≤ p ≤ 1",
+               "the payables period at t does not change", "exact negative controls", "`1e-9`",
+               "The 0% injection, as a check", "nothing is measured", "negative control failed",
+               "Reading written beforehand, with no decision", "One at a time, with the clean thresholds",
+               "subset with G ≤ revenue at t", "marked as a subset", "Dechow, Sloan and Sweeney, 1995",
+               "cited by chapter 16 of Gow and Ding", "the article was not read", "section 16.3", FRASE_DO_LIVRO,
+               "does not open the sealed lists of study 2", "reads no fiscal year from 2024 on",
+               "imports nothing from study 2 (chiocca.v2.estudo2) or from engine v2",
+               "`python -m chiocca.montar_base_ate_2023`", "An alert is not an accusation."),
+    }.items():  # fmt: skip
+        texto = _texto(f, lingua)
+        for frase in frases:
+            assert frase in texto, (lingua, frase)
+        assert not re.search(r"fraud|United States|Estados Unidos|recomenda", texto, re.IGNORECASE), lingua
+        for nome in FUNCOES:  # as funções congeladas do v1, citadas pelo nome
+            assert nome in texto, (lingua, nome)
+        for codigo in CONTAS.values():
+            assert re.search(rf"\({re.escape(codigo)}[,)]|\b{re.escape(codigo)}\b", texto), (lingua, codigo)
+
+
+def test_as_funcoes_as_contas_e_os_numeros_citados_existem_e_batem() -> None:
+    assert all(callable(g) for g in FUNCOES.values())
+    assert {n: variaveis.CONTAS[n][1] for n in CONTAS} == CONTAS
+    f = _ficha()
+    pt, en = _texto(f, "pt"), _texto(f, "en")
+    assert sinais_amostra.CORTE_M == -1.78 and "−1,78" in pt and "−1.78" in en
+    assert sinais_amostra.SPREAD_PP == 10.0 and "10 p.p." in pt and "10 p.p." in en
+    assert sinais_amostra.PERCENTIL == 0.9 and "percentil 90" in pt and "90th percentile" in en
+    assert sinais_amostra.ANOS == range(2010, 2024)
+    assert mscore.COEFICIENTES["LVGI"] == -0.327 and "−0,327" in pt and "−0.327" in en
+    assert set(mscore.COEFICIENTES) == {"DSRI", "GMI", "AQI", "SGI", "DEPI", "SGAI", "TATA", "LVGI"}
+    assert dpo.DIAS == 365 and "365 dias" in pt and "365 days" in en
+    # a taxa antes, do resultado registrado do estudo 1
+    nf = json.loads((RAIZ / "docs" / "resultados_numeros.json").read_text(encoding="utf-8"))["taxa"]["nf"]
+    assert sorted(nf) == [str(a) for a in range(2010, 2024)]
+    em_alerta, avaliadas = sum(x["em_alerta"] for x in nf.values()), sum(x["avaliadas"] for x in nf.values())
+    assert (em_alerta, avaliadas) == (3345, 6704)
+    pct = f"{100 * em_alerta / avaliadas:.1f}"
+    assert "3.345 de 6.704" in pt and f"{pct.replace('.', ',')}%" in pt
+    assert "3,345 of 6,704" in en and f"{pct}%" in en
+
+
+def test_o_modulo_das_fichas_do_brasil_so_le_e_nao_importa_o_estudo_2() -> None:
+    arvore = ast.parse((RAIZ / "chiocca" / "laboratorio" / "ficha_br.py").read_text(encoding="utf-8"))
+    importados = {n.module for n in ast.walk(arvore) if isinstance(n, ast.ImportFrom)}
+    importados |= {a.name for n in ast.walk(arvore) if isinstance(n, ast.Import) for a in n.names}
+    assert not [m for m in importados if m and ("estudo2" in m or "motor_v2" in m or "eua" in m.split("."))]
