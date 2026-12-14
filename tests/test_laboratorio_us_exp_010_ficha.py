@@ -52,7 +52,7 @@ def test_a_ficha_da_injecao_sintetica_aprovada_com_os_tres_ajustes_e_sem_o_desfe
     anterior = registro.le(registro.PASTA / "US-EXP-009-v1.json")
     assert f["entradas"] == anterior["entradas"]
     assert (f["semente"], f["reamostragens"], f["ambiente"]) == (20270430, 10000, anterior["ambiente"])
-    assert "US-EXP-010" not in eua.EXPERIMENTOS  # nenhum módulo até a aprovação e a implementação
+    assert eua.EXPERIMENTOS["US-EXP-010"] == "us_exp_010"  # o módulo, depois da aprovação de 14/12/2026
     for lingua, frases in {
         "pt": ("sensibilidade, não eficácia", "1%, 2%, 5% e 10% do ativo total defasado",
                "Dechow, Sloan e Sweeney (1995)", "capítulo 16 de Gow e Ding (2024)",
