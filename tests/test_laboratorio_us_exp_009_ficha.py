@@ -82,14 +82,6 @@ def test_as_funcoes_citadas_existem_e_as_definicoes_sao_as_da_confirmacao() -> N
     assert calculo.roa(c, c1) == 0.06 and calculo.crescimento_das_vendas(c, c1) == 0.2
 
 
-def _sem_o_us_exp_010(texto: str) -> str:
-    """O texto sem a seção do US-EXP-010 e sem as frases sobre ele: a ficha da injeção sintética espera a aprovação de
-    Roberto, e só ela pode dizer isso."""
-    i = texto.index("### US-EXP-010 · ")
-    j = texto.index("\n### ", i + 1)
-    return "; ".join(p for p in (texto[:i] + texto[j + 1 :]).split("; ") if "US-EXP-010" not in p)
-
-
 def test_a_fila_do_laboratorio_cita_a_ficha_em_pt_e_en() -> None:
     documentos = registro.caminhos_dos_documentos(json.loads(FICHA.read_text(encoding="utf-8")))
     lab = {
@@ -103,8 +95,7 @@ def test_a_fila_do_laboratorio_cita_a_ficha_em_pt_e_en() -> None:
         assert f"]({link})" in secao and documentos[lingua].is_file()
         assert texto.index(titulo) < texto.index("### Na fila" if lingua == "pt" else "### In the queue")
         aprovada = "escrita e aprovada em 13/12/2026" if lingua == "pt" else "written and approved on 2026-12-13"
-        outras = _sem_o_us_exp_010(texto)
-        assert aprovada in secao and "espera a aprovação" not in outras and "awaits Roberto's approval" not in outras
+        assert aprovada in secao and "espera a aprovação" not in texto and "awaits Roberto's approval" not in texto
         # Depois da execução de 14/12/2026: a seção e a lista da fila dizem que rodou, com o resultado e o relatório.
         rodou = "rodou em 14/12/2026" if lingua == "pt" else "ran on 2026-12-14"
         links = {

@@ -1,7 +1,8 @@
 """A ficha do US-EXP-010 (plano de Roberto de 09/12/2026, item 7): a injeção sintética de manipulação conhecida
 (despesa pelo passivo circulante, receita pelos recebíveis e margem), com a hipótese e a leitura escritas antes. A ficha
-espera a aprovação de Roberto e não roda: nenhum módulo do experimento existe até a aprovação, e a execução só vem
-depois do congelamento da confirmação."""
+foi aprovada por Roberto em 14/12/2026 com três ajustes: a execução logo depois da aprovação, antes do congelamento da
+confirmação; o recorte G ≤ receita em t ao lado da margem do livro; e as citações (o artigo de 1995 não foi lido, e a
+frase do livro sobre o poder entre aspas, com a seção)."""
 
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ from chiocca.laboratorio.eua import us_exp_005, us_exp_006_v2, us_exp_008
 from chiocca.sinais import dpo, juro_implicito, mscore
 
 FICHA = registro.PASTA / "US-EXP-010-v1.json"
+FRASE_DO_LIVRO = '"power is generally well under 50% for earnings management less than 10% of assets"'
 FUNCOES = {
     "estudo.sinais": estudo.sinais,
     "mscore.calcula": mscore.calcula,
@@ -41,12 +43,12 @@ def _texto(f: dict, lingua: str) -> str:
     return "\n".join(partes)
 
 
-def test_a_ficha_da_injecao_sintetica_espera_a_aprovacao_e_nao_usa_o_desfecho() -> None:
+def test_a_ficha_da_injecao_sintetica_aprovada_com_os_tres_ajustes_e_sem_o_desfecho() -> None:
     f = registro.le(FICHA)
     assert registro.problemas_da_ficha(f, FICHA.name) == []
     assert (f["id"], f["versao"], f["sequencia"]) == ("US-EXP-010", 1, 8)
     assert f["exercicios"] == {"de": 2011, "ate": 2024} and not f["usa_desfecho"] and not f["usa_aaer"]
-    assert f["aprovacao"] is None
+    assert f["aprovacao"] is not None and f["aprovacao"]["data"] == "2026-12-14"
     anterior = registro.le(registro.PASTA / "US-EXP-009-v1.json")
     assert f["entradas"] == anterior["entradas"]
     assert (f["semente"], f["reamostragens"], f["ambiente"]) == (20270430, 10000, anterior["ambiente"])
@@ -57,19 +59,33 @@ def test_a_ficha_da_injecao_sintetica_espera_a_aprovacao_e_nao_usa_o_desfecho() 
                "Hipótese do agente (Claude), escrita antes de rodar", "Leitura escrita antes, sem decisão",
                "Uma de cada vez, com os limites limpos", "controles negativos",
                "Quem recebe cada injeção e os dados ausentes", "Unidade de análise e sementes", "31/03/2027",
-               "nada é medido", "Não há expectativa numérica por célula", "não vale automaticamente para o Brasil"),
+               "nada é medido", "Não há expectativa numérica por célula", "não vale automaticamente para o Brasil",
+               # os três ajustes da aprovação de 14/12/2026
+               "Quando roda, e a regra escrita antes", "antes do congelamento da confirmação (31/03/2027)",
+               "não mudam a confirmação nem as secundárias", "não importa nada da confirmação",
+               "recorte com G ≤ receita em t", "marcadas como recorte",
+               "citado pelo capítulo 16 de Gow e Ding (2024)", "o artigo não foi lido", "seção 16.3", FRASE_DO_LIVRO),
         "en": ("sensitivity, not effectiveness", "1%, 2%, 5% and 10% of lagged total assets",
                "Dechow, Sloan and Sweeney (1995)", "chapter 16 of Gow and Ding (2024)",
                "The agent's hypothesis (Claude), written before running",
                "Reading written beforehand, with no decision", "One at a time, with the clean thresholds",
                "negative controls", "Who receives each injection, and missing data", "Unit of analysis and seeds",
                "2027-03-31", "nothing is measured", "There is no numerical expectation per cell",
-               "does not automatically carry over to Brazil"),
+               "does not automatically carry over to Brazil",
+               "When it runs, and the rule written beforehand", "before the confirmation freeze (2027-03-31)",
+               "do not change the confirmation or the secondary questions", "imports nothing from the confirmation",
+               "subset with G ≤ revenue at t", "marked as a subset",
+               "cited by chapter 16 of Gow and Ding (2024)", "the article was not read", "section 16.3",
+               FRASE_DO_LIVRO),
     }.items():  # fmt: skip
         texto = _texto(f, lingua)
         for frase in frases:
             assert frase in texto, (lingua, frase)
         assert not re.search(r"fraud", texto, re.IGNORECASE)
+        # a paráfrase antiga da frase do livro e a execução depois do congelamento saíram
+        for velho in ("bem abaixo de 50% para manipulação", "well below 50% for manipulation",
+                      "Só roda depois do congelamento", "runs only after the confirmation freeze"):  # fmt: skip
+            assert velho not in texto, (lingua, velho)
         for nome in FUNCOES:  # as funções congeladas e do laboratório, citadas pelo nome
             assert nome in texto, (lingua, nome)
 
@@ -106,6 +122,9 @@ def test_a_fila_do_laboratorio_cita_a_ficha_e_tira_a_injecao_de_sem_ficha() -> N
         secao = texto[texto.index(titulo) :]
         secao = secao[: secao.index("\n### ", 1)]
         assert f"]({link})" in secao and documentos[lingua].is_file()
+        aprovada = {"pt": "aprovada por Roberto em 14/12/2026", "en": "approved by Roberto on 2026-12-14"}[lingua]
+        assert aprovada in secao and FRASE_DO_LIVRO in secao
+        assert "espera a aprovação" not in secao and "awaits Roberto's approval" not in secao
         assert texto.index("### US-EXP-009 · ") < texto.index(titulo) < texto.index(fila)
         sem_ficha = texto[texto.index(fila) :]
         sem_ficha = sem_ficha[: sem_ficha.index("\n#", 1)]
