@@ -49,7 +49,7 @@ def test_a_ficha_do_us_exp_009_na_fila_e_so_descricao() -> None:
     }.items():
         for ajuste in ajustes:
             assert ajuste in f["aprovacao"]["mensagem"][lingua], (lingua, ajuste)
-    assert "US-EXP-009" not in eua.EXPERIMENTOS  # o módulo entra no commit seguinte, o da implementação
+    assert eua.EXPERIMENTOS["US-EXP-009"] == "us_exp_009"  # o módulo, depois da aprovação
     for lingua, frases in {
         "pt": ("sem escolha de candidata", "artefato de crescimento", "5% e 10% do topo", "taxa de base",
                "a alavancagem como comparação", "amostra comum", "Leitura escrita antes, sem decisão",
