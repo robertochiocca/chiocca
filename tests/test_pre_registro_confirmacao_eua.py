@@ -658,3 +658,51 @@ def test_limitacao_j_da_injecao_sintetica_com_os_numeros_do_us_exp_010() -> None
         assert numeros == esperado[lingua]
         assert all(x in j for x in (*numeros, *frases, link)), lingua
         assert "86,55" not in j and "86.55" not in j and "66,9" not in j and "66.9" not in j
+
+
+def test_a_ligacao_de_cada_parte_do_v1_nas_descricoes() -> None:
+    """Decisão de Roberto de 14/12/2026, item 3: na intermediária e na final, a DR do alerta de cada parte do v1 sozinha
+    (o M-score, o salto do DPO e o juro implícito, pelo corte congelado) dentro dos decis de alavancagem, pela mesma
+    função da principal, sem reamostragens; a do M-score só nas calculáveis, com a contagem ao lado; só descrição, com
+    o motivo (o item (b) da seção 7), e o item (b) aponta para a medida. As colunas citadas são as da função."""
+    from chiocca.confirmacao_eua import calculo
+
+    assert calculo.PARTES_DO_V1 == dict(zip(("mscore", "dpo", "juro"), calculo.SINAIS_DO_V1, strict=True))
+    frases = {
+        "pt": [
+            "**A ligação de cada parte do v1 (decisão de Roberto de 14/12/2026):** na intermediária e na final",
+            "a DR do alerta de cada parte do v1 sozinha (o M-score, o salto do DPO e o juro implícito, cada uma pelo "
+            "corte congelado",
+            "`alerta_mscore`, `alerta_dpo` e `alerta_juro`",
+            "dentro dos decis de alavancagem, pela mesma função da principal, sem reamostragens "
+            "(`calculo.partes_do_v1`)",
+            "A do M-score só nas empresa-anos em que ele é calculável, com os decis de cada exercício refeitos nelas e "
+            "a contagem ao lado. Com a máscara de sempre.",
+            "esta descrição troca a suposição por uma medida",
+            "Só descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras.",
+        ],
+        "en": [
+            "**The link of each v1 part (Roberto's decision of 2026-12-14):** in the interim and in the final",
+            "the RD of the alert of each v1 part alone (the M-score, the DPO jump and the implied interest rate, each "
+            "by the frozen cut-off",
+            "`alerta_mscore`, `alerta_dpo` and `alerta_juro`",
+            "within leverage deciles, by the same function as the main question, with no resamples "
+            "(`calculo.partes_do_v1`)",
+            "The M-score's only in the company-years in which it is computable, with each fiscal year's deciles redone "
+            "in them and the count beside it. With the usual mask.",
+            "this description replaces the assumption with a measure",
+            "Description only: no test, outside Holm; it decides nothing and does not change the boundaries.",
+        ],
+    }
+    b = {
+        "pt": "Na intermediária e na final, a DR de cada parte sozinha é medida como descrição (seção 1.3; decisão de "
+        "Roberto de 14/12/2026).",
+        "en": "In the interim and in the final, the RD of each part alone is measured as description (section 1.3; "
+        "Roberto's decision of 2026-12-14).",
+    }
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        item_b = next(x for x in _secao(texto, TITULOS[lingua][0]).splitlines() if x.startswith("- **(b) "))
+        assert item_b.endswith(b[lingua])

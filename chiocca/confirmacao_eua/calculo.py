@@ -266,6 +266,25 @@ def nos_decis_de_desempenho(
     return out
 
 
+PARTES_DO_V1 = {"mscore": "alerta_mscore", "dpo": "alerta_dpo", "juro": "alerta_juro"}
+
+
+def partes_do_v1(u: pd.DataFrame) -> dict[str, dict[str, Any]]:
+    """A DR do alerta de cada parte do v1 sozinha (o M-score, o salto do DPO e o juro implícito, cada uma pelo corte
+    congelado: as colunas `alerta_mscore`, `alerta_dpo` e `alerta_juro` da tabela do estudo) dentro dos decis de
+    alavancagem, pela mesma função da principal, sem reamostragens (seção 1.3; decisão de Roberto de 14/12/2026). A do
+    M-score só nas empresa-anos em que ele é calculável (`mscore` com valor), com os decis de cada exercício refeitos
+    nelas; a contagem delas é a `empresa_anos` da própria medida. Troca a suposição do item (b) da seção 7 (a DR da
+    principal mede sobretudo o DPO e o juro implícito) por uma medida. Só descrição: sem teste, fora do Holm; não
+    decide nada e não muda as fronteiras."""
+    calculavel = u.mscore.notna().to_numpy(bool)
+    out: dict[str, dict[str, Any]] = {}
+    for nome, coluna in PARTES_DO_V1.items():
+        un = u[calculavel].reset_index(drop=True) if nome == "mscore" else u
+        out[nome] = dr_nos_decis(un, {nome: un[coluna].to_numpy(bool)}, "alavancagem", 0)[nome]
+    return out
+
+
 def secundarias_nos_decis_de_desempenho(
     u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]], alerta_r2a: np.ndarray
 ) -> dict[str, dict[str, Any]]:
@@ -519,6 +538,7 @@ def analisa(
     if a.papel != analises.DESCRICAO:
         descricoes["jackknife_por_exercicio"] = jackknife_por_exercicio(u, alertas["v1"])
         descricoes |= nos_decis_de_desempenho(u, detalhe, alertas["v1"])
+        descricoes["partes_do_v1"] = partes_do_v1(u)  # decisão de Roberto de 14/12/2026
     if a.papel == analises.FINAL:  # as secundárias também, só como descrição (decisão de Roberto de 14/12/2026)
         descricoes |= secundarias_nos_decis_de_desempenho(u, detalhe, alertas["r2a"])
     if valores_extra is not None:

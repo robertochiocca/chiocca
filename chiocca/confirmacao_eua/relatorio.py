@@ -105,6 +105,16 @@ T: dict[str, dict[str, str]] = {
         "z2": "### O alerta do v1 dentro dos decis do Z''",
         "roa": "### O alerta do v1 dentro dos decis de ROA",
         "crescimento_das_vendas": "### O alerta do v1 dentro dos decis de crescimento das vendas",
+        "partes_do_v1": "### O alerta de cada parte do v1 sozinha dentro dos decis de alavancagem",
+        "partes_do_v1_nota": (
+            "Cada parte pelo corte congelado, pela mesma função da principal, sem reamostragens; a do M-score só nas "
+            "empresa-anos em que ele é calculável, com os decis de cada exercício refeitos nelas. Mede quanto da DR "
+            "da principal vem de cada parte, em vez de supor (seção 7, item (b), do rascunho). Só descrição: sem "
+            "teste, fora do Holm; não decide nada e não muda as fronteiras."
+        ),
+        "parte_mscore": "#### O M-score (só nas empresa-anos com o M-score calculável)",
+        "parte_dpo": "#### O salto do DPO",
+        "parte_juro": "#### O juro implícito",
         "secundarias_desempenho": "### As secundárias dentro dos decis de ROA e de crescimento das vendas",
         "secundarias_desempenho_nota": (
             "Na final, ao lado do v1: o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens; a C1 "
@@ -265,6 +275,17 @@ T: dict[str, dict[str, str]] = {
         "z2": "### The v1 alert within Z'' deciles",
         "roa": "### The v1 alert within ROA deciles",
         "crescimento_das_vendas": "### The v1 alert within sales-growth deciles",
+        "partes_do_v1": "### The alert of each v1 part alone within leverage deciles",
+        "partes_do_v1_nota": (
+            "Each part by the frozen cut-off, by the same function as the main question, with no resamples; the "
+            "M-score's only in the company-years in which it is computable, with each fiscal year's deciles redone "
+            "in them. It measures how much of the main question's RD comes from each part, instead of assuming it "
+            "(section 7, item (b), of the draft). Description only: no test, outside Holm; it decides nothing and "
+            "does not change the boundaries."
+        ),
+        "parte_mscore": "#### The M-score (only in the company-years with a computable M-score)",
+        "parte_dpo": "#### The DPO jump",
+        "parte_juro": "#### The implied interest rate",
         "secundarias_desempenho": "### The secondary questions within ROA and sales-growth deciles",
         "secundarias_desempenho_nota": (
             "In the final, beside v1: R2a by the RD of the alert, by the same function as the main question, with no "
@@ -441,7 +462,7 @@ def _secundaria(s: Mapping[str, Any], lang: str) -> str:
 
 def _medidas(m: Mapping[str, Any], lang: str) -> list[list[str]]:
     """As linhas de uma DR dentro dos decis (a principal, o R2a, a variante (d), os decis do Z'', de ROA e de
-    crescimento das vendas, a leitura anual)."""
+    crescimento das vendas, as partes do v1, a leitura anual)."""
     t = T[lang]
     linhas = [[t[k], contagem(m[k], lang)] for k in ("empresa_anos", "companhias", "em_alerta", "positivas")]
     linhas += [[t[k], contagem(m[k], lang)] for k in ("positivas_em_alerta", "sem_valor_para_os_decis")]
@@ -590,6 +611,10 @@ def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
     for nome in ("roa", "crescimento_das_vendas"):
         if f"v1_nos_decis_de_{nome}" in d:
             out += ["", t[nome], ""] + _tabela(cab, _medidas(d[f"v1_nos_decis_de_{nome}"], lang))
+    if "partes_do_v1" in d:
+        out += ["", t["partes_do_v1"], "", t["partes_do_v1_nota"]]
+        for nome, m in d["partes_do_v1"].items():
+            out += ["", t[f"parte_{nome}"], ""] + _tabela(cab, _medidas(m, lang))
     if any(k.startswith(("r2a_nos_decis_de_", "c1_nos_decis_de_")) for k in d):
         out += ["", t["secundarias_desempenho"], "", t["secundarias_desempenho_nota"]]
         for nome in ("roa", "crescimento_das_vendas"):

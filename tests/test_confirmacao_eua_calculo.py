@@ -328,6 +328,7 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     assert list(jk1) == ["sem_2018", "sem_2019", "sem_2020"]
     for chave, m in calculo.nos_decis_de_desempenho(u1, detalhe, u1.em_alerta.to_numpy(bool)).items():
         assert r1["descricoes"][chave] == m  # ao lado dos decis do Z'', só descrição
+    assert r1["descricoes"]["partes_do_v1"] == calculo.partes_do_v1(u1)  # cada parte do v1 sozinha, só descrição
     json.dumps(r1, allow_nan=False)
 
     inter = decisao.Intermediaria.de_json(json.loads(json.dumps(r1["decisao"]["fronteira"])))
@@ -348,6 +349,7 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     assert list(r2["descricoes"]["jackknife_por_exercicio"]) == [f"sem_{a}" for a in range(2018, 2023)]  # 5 valores
     assert {"v1_nos_decis_de_roa", "v1_nos_decis_de_crescimento_das_vendas"} <= set(r2["descricoes"])
     u2 = calculo.universo(calculo.com_desfecho(s, FINAL, datas)[0], FINAL)
+    assert r2["descricoes"]["partes_do_v1"] == calculo.partes_do_v1(u2)
     a2 = poder_r2a.alerta_r2a(u2, calculo.valores_r2a(u2, detalhe))
     for chave, m in calculo.secundarias_nos_decis_de_desempenho(u2, detalhe, a2).items():
         assert r2["descricoes"][chave] == m  # as secundárias nos decis de desempenho, só descrição, só na final
@@ -446,6 +448,49 @@ def test_dr_nos_decis_de_roa_e_de_crescimento_a_mao() -> None:
     for nome, f in calculo.DESEMPENHO.items():  # a mesma função da principal, com a coluna pronta
         v = calculo.valores_das_contas(u, detalhe, f)
         assert calculo.dr_nos_decis(u.assign(c=v), {"v1": x}, "c", 0)["v1"] == d[f"v1_nos_decis_de_{nome}"]
+
+
+def test_partes_do_v1_a_mao() -> None:
+    """Decisão de Roberto de 14/12/2026: a DR do alerta de cada parte do v1 sozinha dentro dos decis de alavancagem,
+    sem reamostragens. Dois exercícios com 40 empresa-anos cada (i de 0 a 39), alavancagem = i + 1; positivas: i = 0 e
+    i = 30. M-score calculável só em i de 0 a 9 e de 30 a 39, com o alerta em i par. Nas 20 calculáveis, os decis
+    refeitos têm i = (0, 1), (2, 3), …, (8, 9), (30, 31), …, (38, 39): só os decis 0 e 5 têm DR 1, e a DR é 2 ÷ 10 =
+    0,2. Com os decis das 40 (i de 4d a 4d + 3), seria 0,25: (0,5 + 1) ÷ 6, com 4 decis sem alerta fora. Salto do DPO
+    em i múltiplo de 4, nas 40: o decil 0 tem DR 1 (i = 0) e o decil 7 (i de 28 a 31), DR −1/3 (o alerta em i = 28 e a
+    positiva i = 30 fora dele): DR = (1 − 1/3) ÷ 10 = 1/15. Juro implícito sem alerta: nenhum decil fica, DR None."""
+    linhas = []
+    for ano in (2018, 2019):
+        for i in range(40):
+            calc = i < 10 or i >= 30
+            linhas.append(
+                _linha(
+                    5000 + i,
+                    ano,
+                    alavancagem=float(i + 1),
+                    positiva=i in (0, 30),
+                    mscore=-2.0 if calc else math.nan,
+                    alerta_mscore=calc and i % 2 == 0,
+                    alerta_dpo=i % 4 == 0,
+                )
+            )
+    u = pd.DataFrame(linhas)
+    u["em_alerta"] = u.alerta_mscore | u.alerta_dpo | u.alerta_juro
+    d = calculo.partes_do_v1(u)
+    assert list(d) == ["mscore", "dpo", "juro"]
+    m, p, j = d["mscore"], d["dpo"], d["juro"]
+    assert m["dr"] == pytest.approx(0.2, abs=1e-15) and m["decis_fora"] == 0
+    assert (m["empresa_anos"], m["em_alerta"], m["positivas"], m["positivas_em_alerta"]) == (
+        40,
+        20,
+        calculo.MENOS_DE_5,
+        calculo.MENOS_DE_5,
+    )
+    toda = calculo.dr_nos_decis(u, {"m": u.alerta_mscore.to_numpy(bool)}, "alavancagem", 0)["m"]
+    assert toda["dr"] == pytest.approx(0.25, abs=1e-15) and toda["decis_fora"] == 4  # os decis não são os das 80
+    assert p["dr"] == pytest.approx(1 / 15, abs=1e-15) and p["empresa_anos"] == 80 and p["em_alerta"] == 20
+    assert j["dr"] is None and j["decis_fora"] == 10 and j["em_alerta"] == 0
+    for x in (m, p, j):  # só descrição: sem erro, sem z e sem intervalo
+        assert x["erro"] is None and x["z"] is None and x["intervalo_95"] is None
 
 
 def test_secundarias_nos_decis_de_roa_e_de_crescimento() -> None:
