@@ -19,6 +19,7 @@ LINHA = (
     "Built with an AI agent under Roberto Chiocca's direction"
 )
 BOA = f"Assunto\n\nCorpo.\n\n{LINHA}\n"
+LINT = "All checks passed!\nRUFF 0\nAll done!\nBLACK 0\nSuccess: no issues found\nMYPY 0\n"
 
 pytestmark = pytest.mark.skipif(shutil.which("bash") is None or shutil.which("git") is None, reason="sem bash ou git")
 
@@ -52,7 +53,7 @@ class Repo:
         _git(self.local, "commit", "-q", "-m", mensagem)
         return _git(self.local, "rev-parse", "HEAD").strip()
 
-    def suite(self, sha: str, corpo: str = "....\n12 passed\n", saida: str = "EXIT 0") -> Path:
+    def suite(self, sha: str, corpo: str = LINT + "....\n12 passed\n", saida: str = "EXIT 0") -> Path:
         f = self.local.parent / f"suite_{sha[:7]}.txt"
         f.write_text(f"commit {sha}\n{corpo}{saida}\n", encoding="utf-8")
         return f
@@ -121,6 +122,27 @@ def test_recusa_suite_sem_exit_0_ou_com_failed(repo: Repo) -> None:
 
 
 @pytest.mark.parametrize(
+    ("lint", "motivo"),
+    [
+        (LINT.replace("RUFF 0\n", ""), "falta a saída do ruff"),
+        (LINT.replace("BLACK 0\n", ""), "falta a saída do black"),
+        (LINT.replace("MYPY 0\n", ""), "falta a saída do mypy"),
+        (LINT.replace("RUFF 0", "RUFF 1"), "o ruff de"),
+        (LINT.replace("BLACK 0", "BLACK 123"), "o black de"),
+        (LINT.replace("MYPY 0", "MYPY 1"), "o mypy de"),
+        (LINT + "MYPY 1\n", "a saída do mypy aparece mais de uma vez"),
+        ("", "falta a saída do ruff"),
+    ],
+)
+def test_recusa_sem_ruff_black_e_mypy_em_0_no_arquivo_da_suite(repo: Repo, lint: str, motivo: str) -> None:
+    """Decisão de Roberto de 14/12/2026: o envio confere o que o CI confere (ruff, black e mypy, no mesmo commit)."""
+    antes = repo.no_remoto()
+    sha = repo.commit(BOA)
+    _recusado(repo.envia(sha, repo.suite(sha, corpo=lint + "....\n12 passed\n")), motivo)
+    assert repo.no_remoto() == antes
+
+
+@pytest.mark.parametrize(
     ("mensagem", "motivo"),
     [
         ("Assunto\n\nCorpo.\n", "linha da direção"),
@@ -151,6 +173,12 @@ def test_o_readme_de_scripts_diz_em_pt_e_en_que_todo_envio_passa_pelo_script() -
     assert "Todo envio de commit passa por [`envia.sh`](envia.sh)" in texto
     assert "Every commit push goes through [`envia.sh`](envia.sh)" in texto
     assert LINHA in SCRIPT.read_text(encoding="utf-8")
+    pt, en = texto[texto.index("**PT.**") : texto.index("**EN.**")], texto[texto.index("**EN.**") :]
+    for comando, marca in (("ruff check chiocca tests", "RUFF"), ("black --check chiocca tests", "BLACK"),
+                           ("mypy chiocca tests", "MYPY")):  # fmt: skip
+        assert f"`{comando}`" in pt and f"`{comando}`" in en and f"`{marca} 0`" in pt and f"`{marca} 0`" in en
+        assert f'  {comando}; echo "{marca} $?"\n' in texto  # o comando do arquivo da suíte
+    assert "decisão de Roberto de 14/12/2026" in pt and "Roberto's decision of 2026-12-14" in en
 
 
 # ---- o gh-pages: a suíte do commit do site e a pasta (decisão de Roberto de 09/12/2026) ----

@@ -3,7 +3,9 @@
 #
 # Só envia o commit se:
 # 1. a suíte Python inteira rodou nele: o arquivo da suíte começa com "commit <hash completo>", a última linha é
-#    "EXIT 0" e não há nenhum FAILED;
+#    "EXIT 0" e não há nenhum FAILED; e, no mesmo arquivo, rodados no mesmo commit, ruff check chiocca tests,
+#    black --check chiocca tests e mypy chiocca tests, cada um com a linha do código de saída ("RUFF 0", "BLACK 0" e
+#    "MYPY 0"), uma vez só e em 0, como o CI confere (decisão de Roberto de 14/12/2026);
 # 2. a mensagem termina com a linha da direção, sozinha, depois de uma linha em branco, sem Co-Authored-By, sem link
 #    de sessão do claude.ai e sem "Generated with";
 # 3. é um commit só por cima do ramo remoto (um commit por envio), sem reescrever nada já enviado;
@@ -48,6 +50,13 @@ alvo_curto=$(git rev-parse --short=7 "$alvo")
 [ "$(head -n 1 "$suite")" = "commit $alvo" ] || recusa "$suite não é a suíte de $alvo_curto (primeira linha)"
 [ "$(tail -n 1 "$suite")" = "EXIT 0" ] || recusa "a suíte de $alvo_curto não terminou com EXIT 0"
 [ "$(grep -c FAILED "$suite" || true)" = "0" ] || recusa "há FAILED na suíte de $alvo_curto"
+for ferramenta in RUFF BLACK MYPY; do
+    nome=$(printf '%s' "$ferramenta" | tr '[:upper:]' '[:lower:]')
+    saidas=$(grep -E "^$ferramenta -?[0-9]+\$" "$suite" || true)
+    [ -n "$saidas" ] || recusa "falta a saída do $nome na suíte de $alvo_curto"
+    [ "$(printf '%s\n' "$saidas" | wc -l | tr -d ' ')" = "1" ] || recusa "a saída do $nome aparece mais de uma vez"
+    [ "$saidas" = "$ferramenta 0" ] || recusa "o $nome de $alvo_curto não terminou em 0 ($saidas)"
+done
 
 # 2. A mensagem.
 msg=$(git log -1 --format=%B "$sha" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')

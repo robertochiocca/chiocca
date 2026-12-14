@@ -1,15 +1,21 @@
 # scripts/
 
-**PT.** Todo envio de commit passa por [`envia.sh`](envia.sh): ele recusa o envio se a suíte Python inteira, rodada naquele commit, não terminar com `EXIT 0` ou tiver algum `FAILED`, se a mensagem não terminar com a linha da direção depois de uma linha em branco, se houver Co-Authored-By, link de sessão ou "Generated with", ou se houver mais de um commit por cima do ramo remoto (regra de Roberto de 08/12/2026).
+**PT.** Todo envio de commit passa por [`envia.sh`](envia.sh): ele recusa o envio se a suíte Python inteira, rodada naquele commit, não terminar com `EXIT 0` ou tiver algum `FAILED`, se faltar no arquivo da suíte, ou não terminar em 0, a saída de `ruff check chiocca tests`, `black --check chiocca tests` ou `mypy chiocca tests`, rodados no mesmo commit, cada um com a linha do código de saída (`RUFF 0`, `BLACK 0` e `MYPY 0`, como o CI confere; decisão de Roberto de 14/12/2026), se a mensagem não terminar com a linha da direção depois de uma linha em branco, se houver Co-Authored-By, link de sessão ou "Generated with", ou se houver mais de um commit por cima do ramo remoto (regra de Roberto de 08/12/2026).
 
-**EN.** Every commit push goes through [`envia.sh`](envia.sh): it refuses to push if the full Python suite, run on that commit, does not end with `EXIT 0` or has any `FAILED`, if the message does not end with the direction line after a blank line, if there is a Co-Authored-By, a session link or "Generated with", or if there is more than one commit on top of the remote branch (Roberto's rule of 2026-12-08).
+**EN.** Every commit push goes through [`envia.sh`](envia.sh): it refuses to push if the full Python suite, run on that commit, does not end with `EXIT 0` or has any `FAILED`, if the suite file lacks, or does not end in 0, the output of `ruff check chiocca tests`, `black --check chiocca tests` or `mypy chiocca tests`, run on the same commit, each with the line of its exit code (`RUFF 0`, `BLACK 0` and `MYPY 0`, as CI checks; Roberto's decision of 2026-12-14), if the message does not end with the direction line after a blank line, if there is a Co-Authored-By, a session link or "Generated with", or if there is more than one commit on top of the remote branch (Roberto's rule of 2026-12-08).
 
 ```bash
 git worktree add --detach ../suite SHA
 ```
 
 ```bash
-(cd ../suite && { echo "commit $(git rev-parse HEAD)"; python -m pytest -q; echo "EXIT $?"; } > ../suite_SHA.txt 2>&1)
+(cd ../suite && {
+  echo "commit $(git rev-parse HEAD)"
+  ruff check chiocca tests; echo "RUFF $?"
+  black --check chiocca tests; echo "BLACK $?"
+  mypy chiocca tests; echo "MYPY $?"
+  python -m pytest -q; echo "EXIT $?"
+} > ../suite_SHA.txt 2>&1)
 ```
 
 ```bash
