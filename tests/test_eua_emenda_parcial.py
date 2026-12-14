@@ -122,6 +122,9 @@ def test_resumo_a_mao_sem_e_com_a_mascara() -> None:
     assert ano["exclusao_4"] == {"sairia": 1, "entraria": 0}  # A
     assert ano["exclusao_5"] == {"sairia": 3, "entraria": 1}  # B, F e G saem; A entra
     assert ano["muda_4_ou_5"] == 4  # A, B, F e G
+    # a avaliação do v1 (decisão de Roberto de 14/12/2026): só B, que entraria e também sai da (5)
+    assert ano["avaliada_v1"] == {"sairia": 0, "entraria": 1} and ano["muda_v1"] == 1
+    assert ano["muda_v1_fora_da_4_e_da_5"] == 0 and ano["muda_4_5_ou_v1"] == 4
     assert r["total"] == ano
     vazio = r["por_exercicio"]["2021"]
     assert vazio["versao_usada_e_emenda"] == 0 and vazio["exclusao_5"] == {"sairia": 0, "entraria": 0}
@@ -129,6 +132,26 @@ def test_resumo_a_mao_sem_e_com_a_mascara() -> None:
     assert m["versao_usada_e_emenda"] == 5 and m["sem_conta_do_original"] == calculo.MENOS_DE_5
     assert m["exclusao_4"] == {"sairia": calculo.MENOS_DE_5, "entraria": 0}
     assert m["muda_4_ou_5"] == calculo.MENOS_DE_5
+
+
+def test_a_mudanca_na_avaliacao_do_v1_dentro_e_fora_da_4_e_da_5() -> None:
+    """A amostra das três perguntas da confirmação é a das avaliadas pelo v1 (decisão de Roberto de 14/12/2026): a
+    empresa-ano avaliada pelo v1 por uma versão e só pelo Benford pela outra muda essa amostra sem mudar na (4) nem na
+    (5); a que sai da (4) para avaliada pelo v1 muda nas duas e conta uma vez em alguma das três."""
+    linhas = [
+        ("1", ep.AVALIADA_V1, ep.SO_V2),  # sairia da avaliação do v1, fora da (4) e da (5)
+        ("2", estudo.FORA_SEM_RECEITA, ep.AVALIADA_V1),  # sai da (4) e entraria na avaliação do v1
+        ("3", ep.AVALIADA_V1, ep.AVALIADA_V1),  # nada muda
+        ("4", ep.EXCLUSAO_5, ep.SO_V2),  # sai da (5), sem mudar a avaliação do v1
+        ("5", ep.SO_V2, ep.AVALIADA_V1),  # entraria na avaliação do v1, fora da (4) e da (5)
+    ]
+    c = pd.DataFrame([(k, "2019-12-31", 2019, "x", "y", u, o, True, ()) for k, u, o in linhas], columns=ep.COLUNAS)
+    t = ep.resumo(c, [2019], int)["total"]
+    assert t["avaliada_v1"] == {"sairia": 1, "entraria": 2} and t["muda_v1"] == 3
+    assert t["muda_v1_fora_da_4_e_da_5"] == 2 and t["muda_4_ou_5"] == 2 and t["muda_4_5_ou_v1"] == 4
+    m = ep.resumo(c, [2019], calculo.conta)["total"]
+    assert m["avaliada_v1"] == {"sairia": calculo.MENOS_DE_5, "entraria": calculo.MENOS_DE_5}
+    assert m["muda_4_5_ou_v1"] == calculo.MENOS_DE_5
 
 
 def test_a_avaliacao_do_v1_e_a_do_motor_e_o_benford_pela_faixa() -> None:

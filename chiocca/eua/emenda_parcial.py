@@ -6,7 +6,10 @@ Este módulo só mede o caso, chamando as funções congeladas sem mudar nenhuma
 `estudo.empresa_anos`, `estudo.motores` e `mapa.contas`): entre as empresa-anos cuja versão usada é uma 10-K/A, quantas
 não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de referência, conta por conta, e
 quantas mudariam de situação nas exclusões (4) (sem receita) e (5) (não financeira sem nenhum sinal calculável, nem do
-v1 nem do v2) se a versão fosse o 10-K original.
+v1 nem do v2) se a versão fosse o 10-K original, e quantas são avaliáveis pelo v1 por uma versão e não pela outra (a
+amostra das três perguntas da confirmação é a das avaliadas pelo v1; decisão de Roberto de 14/12/2026). Essa última
+mudança pode não estar na (4) nem na (5): a empresa-ano avaliada pelo v1 por uma versão pode ser avaliada só pelo v2
+(pelo Benford) pela outra.
 
 A versão original é a que a regra (iii) escolheria sem as 10-K/A daquela empresa-ano: o último 10-K entregue até o
 corte; sem nenhum, a empresa-ano ficaria sem versão pública (exclusão (1)), e nenhuma conta conta como faltando. A
@@ -146,6 +149,7 @@ def _agrega(g: pd.DataFrame, conta: Callable[[int], int | str]) -> dict[str, Any
 
     u4, o4 = g.situacao_usada == EXCLUSAO_4, g.situacao_original == EXCLUSAO_4
     u5, o5 = g.situacao_usada == EXCLUSAO_5, g.situacao_original == EXCLUSAO_5
+    u1, o1 = g.situacao_usada == AVALIADA_V1, g.situacao_original == AVALIADA_V1
     com_falta = g.faltam.map(bool) if len(g) else pd.Series(dtype=bool)
     return {
         "versao_usada_e_emenda": n(len(g)),
@@ -155,13 +159,20 @@ def _agrega(g: pd.DataFrame, conta: Callable[[int], int | str]) -> dict[str, Any
         "exclusao_4": {"sairia": n((u4 & ~o4).sum()), "entraria": n((~u4 & o4).sum())},
         "exclusao_5": {"sairia": n((u5 & ~o5).sum()), "entraria": n((~u5 & o5).sum())},
         "muda_4_ou_5": n(((u4 != o4) | (u5 != o5)).sum()),
+        "avaliada_v1": {"sairia": n((u1 & ~o1).sum()), "entraria": n((~u1 & o1).sum())},
+        "muda_v1": n((u1 != o1).sum()),
+        "muda_v1_fora_da_4_e_da_5": n(((u1 != o1) & (u4 == o4) & (u5 == o5)).sum()),
+        "muda_4_5_ou_v1": n(((u4 != o4) | (u5 != o5) | (u1 != o1)).sum()),
     }
 
 
 def resumo(c: pd.DataFrame, exercicios: Iterable[int], conta: Callable[[int], int | str]) -> dict[str, Any]:
     """As contagens por exercício e no total dos exercícios, cada uma passada pela função de contagem dada (a máscara
     de "menos de 5", ou `int` para as contagens sem máscara, que não saem do processo). "sairia" e "entraria" são pela
-    versão original: "sairia" está na exclusão pela versão usada e não pela original; "entraria", o contrário."""
+    versão original: "sairia" está na exclusão pela versão usada e não pela original; "entraria", o contrário. Na
+    avaliação do v1 (`avaliada_v1`), "sairia" é avaliada pelo v1 pela versão usada e não pela original, e "entraria",
+    o contrário; `muda_v1_fora_da_4_e_da_5` são as que mudam na avaliação do v1 sem mudar na (4) nem na (5), e
+    `muda_4_5_ou_v1`, as que mudam em alguma das três."""
     anos = [int(a) for a in exercicios]
     ex = c.exercicio.astype(int) if len(c) else pd.Series(dtype=int)
     return {

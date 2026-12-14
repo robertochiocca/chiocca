@@ -204,3 +204,56 @@ def test_eua_19_dimensionamento_com_os_numeros_do_json(lang: str) -> None:
         assert trecho in eua19, trecho
     assert "O resultado entra aqui" not in eua19 and "The result goes here" not in eua19
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_eua_19_avaliacao_do_v1_com_os_numeros_do_json(lang: str) -> None:
+    """A mudança na avaliação do v1 (decisão de Roberto de 14/12/2026) no EUA-19 vem do JSON: as que sairiam da amostra
+    das três perguntas pela original estão fora da (4) e da (5), as que entrariam estão entre as 8, e a soma, contada
+    uma vez, por exercício e no total."""
+    d = json.loads((RAIZ / "docs/auditoria/contagem_eua_19.json").read_text(encoding="utf-8"))
+    eua19 = _bloco(REGISTROS[lang].read_text(encoding="utf-8"), "### EUA-19 · ")
+    t, pe = d["total"], d["por_exercicio"]
+    ex = t["exato"]
+    pt = lang == "pt"
+
+    def c(x: int | str) -> str:
+        return ("menos de 5" if pt else "fewer than 5") if x == "menos de 5" else _n(int(x), lang)
+
+    sai = [a for a, x in pe.items() if x["exato"]["avaliada_v1"]["sairia"] != 0]
+    entra = [a for a, x in pe.items() if x["exato"]["avaliada_v1"]["entraria"] != 0]
+    fora = [a for a, x in pe.items() if x["exato"]["muda_v1_fora_da_4_e_da_5"] != 0]
+    assert sai == fora == ["2019"] and not set(entra) & set(sai)
+    assert all(pe[a]["exato"]["muda_4_ou_5"] != 0 for a in entra)
+    soma = {a: x["exato"]["muda_4_5_ou_v1"] for a, x in pe.items()}
+    assert [a for a, m in soma.items() if m == 0] == ["2011", "2012", "2017", "2018", "2020", "2021", "2022", "2024"]
+    assert [a for a, m in soma.items() if m == "menos de 5"] == ["2013", "2014", "2015", "2016", "2019", "2023"]
+    assert d["acima_de_1_por_cento_4_5_ou_v1"] == [] and ex["muda_4_ou_5"] == 8
+    trechos = [
+        f"{'pela outra' if pt else 'and not the other'}, {'porque' if pt else 'because'}",
+        f": {ex['muda_v1']}, {'das quais' if pt else 'of which'} {c(ex['avaliada_v1']['sairia'])} "
+        f"{'sairiam dessa amostra pela original e' if pt else 'would leave that sample under the original and'} "
+        f"{c(ex['avaliada_v1']['entraria'])} {'entrariam' if pt else 'would enter it'}",
+        f"{'estão entre as' if pt else 'are among the'} {ex['muda_4_ou_5']} "
+        f"({'sem receita pela versão usada' if pt else 'without revenue under the version used'})",
+        f"{c(ex['muda_v1_fora_da_4_e_da_5'])}, {'todas em' if pt else 'all in'} {sai[0]}, "
+        f"{'não estão na (4) nem na (5)' if pt else 'are in neither (4) nor (5)'}",
+        "na direção contrária à do achado" if pt else "in the opposite direction to the finding's",
+        "10-K/A traz contas que o original não tinha" if pt else "10-K/A brings accounts that the original did not",
+        f"{'são' if pt else 'are'} {ex['muda_4_5_ou_v1']}, {_pct(t['fracao_das_avaliadas_4_5_ou_v1'], lang)} "
+        f"{'das' if pt else 'of the'} {_n(t['avaliadas_v1'], lang)} {'avaliadas pelo v1' if pt else 'evaluated by v1'}",
+        (
+            "0 em 2011, 2012, 2017, 2018, de 2020 a 2022 e em 2024, e menos de 5 em 2013, 2014, 2015, 2016, 2019 "
+            "e 2023; nenhum exercício passa de 1%"
+            if pt
+            else "0 in 2011, 2012, 2017, 2018, from 2020 to 2022 and in 2024, and fewer than 5 in 2013, 2014, 2015, "
+            "2016, 2019 and 2023; no fiscal year exceeds 1%"
+        ),
+        (
+            "A gravidade continua MÉDIA, e o resultado registrado não é recalculado"
+            if pt
+            else "The severity stays MEDIUM, and the registered result is not recomputed"
+        ),
+    ]
+    for trecho in trechos:
+        assert trecho in eua19, trecho

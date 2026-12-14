@@ -139,6 +139,12 @@ def test_calcular_a_mao(tmp_path: Path) -> None:
     assert antes["fracao_das_avaliadas_superior"] == pytest.approx(5 / 450) == a["fracao_das_avaliadas"]
     assert d["acima_de_1_por_cento"] == ["2022"]
     assert d["antes_do_pre"]["acima_de_1_por_cento"] == {"inferior": [], "superior": ["2022"]}
+    # a avaliação do v1 (decisão de Roberto de 14/12/2026): só B entraria, e ela já muda na (5); não depende do pre.txt
+    for lim in (baixo, alto, certo):
+        assert lim["avaliada_v1"] == {"sairia": 0, "entraria": ce.MENOS_DE_5} and lim["muda_v1_fora_da_4_e_da_5"] == 0
+    assert certo["muda_4_5_ou_v1"] == 5 and a["fracao_das_avaliadas_v1"] is None  # 1 de 450: a máscara esconde
+    assert a["fracao_das_avaliadas_4_5_ou_v1"] == pytest.approx(5 / 450)
+    assert d["acima_de_1_por_cento_4_5_ou_v1"] == ["2022"]
     assert d["originais_lidos_com_o_pre"] == ce.MENOS_DE_5  # a1, b1, e1 e g1
     assert set(d["por_exercicio"]) == {str(x) for x in estudo.EXERCICIOS}
     vazio = d["por_exercicio"]["2011"]
@@ -150,6 +156,7 @@ def test_calcular_a_mao(tmp_path: Path) -> None:
         assert ident not in texto  # só agregados, sem o desfecho
     d2 = ce.calcular(tmp_path, manifesto, _tabela(tmp_path / "t2.csv.gz", 600), TRIMESTRES, processos=1)
     assert d2["acima_de_1_por_cento"] == [] and d2["antes_do_pre"]["acima_de_1_por_cento"]["superior"] == []
+    assert d2["acima_de_1_por_cento_4_5_ou_v1"] == []
 
 
 def test_calcular_a_mao_com_a_original_nao_elegivel(tmp_path: Path) -> None:
@@ -213,6 +220,24 @@ def test_o_resultado_nao_e_sobrescrito(tmp_path: Path, monkeypatch: pytest.Monke
         ce.main([])
 
 
+def test_refaz_so_se_os_numeros_gravados_nao_mudam(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Com --refaz, o JSON já gravado é refeito pelo código atual só se cada número dele continuar igual; as chaves
+    novas entram, e os textos e a execução podem mudar."""
+    saida = tmp_path / "contagem.json"
+    velho = {"o_que_e": "antigo", "acima_de_1_por_cento": [], "total": {"exato": {"muda_4_ou_5": 8}}, "execucao": {}}
+    saida.write_text(json.dumps(velho), encoding="utf-8")
+    monkeypatch.setattr(ce, "SAIDA", saida)
+    novo = {"o_que_e": "novo", "acima_de_1_por_cento": [], "acima_de_1_por_cento_4_5_ou_v1": [],
+            "total": {"exato": {"muda_4_ou_5": 8, "muda_v1": 1}}, "execucao": {"inicio_utc": "x"}}  # fmt: skip
+    monkeypatch.setattr(ce, "calcular", lambda **_: novo)
+    assert ce.main(["--refaz"]) == 0 and json.loads(saida.read_text(encoding="utf-8")) == novo
+    monkeypatch.setattr(ce, "calcular", lambda **_: {**novo, "total": {"exato": {"muda_4_ou_5": 9}}})
+    with pytest.raises(SystemExit, match="/total/exato/muda_4_ou_5"):
+        ce.main(["--refaz"])
+    assert json.loads(saida.read_text(encoding="utf-8")) == novo
+    assert ce.contem({"a": [1], "b": 2}, {"b": 2}) == ["/a"] and ce.contem({"a": {"b": 1}}, {"a": 1}) == ["/a"]
+
+
 def test_fora_do_registro_da_confirmacao_e_do_estudo() -> None:
     from chiocca.base import RAIZ
 
@@ -232,5 +257,7 @@ def test_o_resultado_guardado_e_do_codigo_versionado() -> None:
     assert d["execucao"]["trimestres_conferidos"] == 68 and d["limite_de_roberto"] == ce.LIMITE
     assert d["minimo_do_benford"] == ce.MINIMO_DO_BENFORD
     for a, x in d["por_exercicio"].items():
-        assert set(x) == {"avaliadas_v1", "exato", "fracao_das_avaliadas", "antes_do_pre"}, a
+        assert set(x) == {"avaliadas_v1", "exato", "fracao_das_avaliadas", "fracao_das_avaliadas_v1",
+                          "fracao_das_avaliadas_4_5_ou_v1", "antes_do_pre"}, a  # fmt: skip
+        assert x["exato"]["avaliada_v1"] == x["antes_do_pre"]["limite_superior"]["avaliada_v1"], a  # sem o pre.txt
     assert not {"cik", "cd_cvm", "adsh", "versao"} & set(json.dumps(d).replace('"', " ").split())

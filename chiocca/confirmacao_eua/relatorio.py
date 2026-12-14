@@ -38,6 +38,7 @@ LIMITACOES = (
 )
 EMENDA_PARCIAL = ("versao_usada_e_emenda", "original_depois_do_corte", "sem_conta_do_original")
 MUDANCAS = (("exclusao_4", "sairia"), ("exclusao_4", "entraria"), ("exclusao_5", "sairia"), ("exclusao_5", "entraria"))
+MUDANCAS_V1 = (("avaliada_v1", "sairia"), ("avaliada_v1", "entraria"))  # a amostra das três perguntas (Roberto, 14/12)
 
 T: dict[str, dict[str, str]] = {
     "pt": {
@@ -112,7 +113,10 @@ T: dict[str, dict[str, str]] = {
             "10-K/A com pelo menos um valor de uma tag do mapa na data de referência. Aqui, as empresa-anos cuja "
             "versão usada é uma 10-K/A, comparadas com a versão original, o último 10-K entregue até o corte. "
             '"Sairia" está na exclusão pela versão usada e não estaria pela original; "entraria", o contrário. '
-            "(4): sem receita; (5): sem nenhum sinal calculável."
+            "(4): sem receita; (5): sem nenhum sinal calculável. Na avaliação do v1, a amostra das três perguntas, "
+            '"sairia" é avaliada pelo v1 pela versão usada e não seria pela original; "entraria", o contrário. Essa '
+            "mudança pode não estar na (4) nem na (5): a empresa-ano avaliada pelo v1 por uma versão pode ser "
+            "avaliada só pelo Benford pela outra."
         ),
         "versao_usada_e_emenda": "Versão usada: 10-K/A",
         "original_depois_do_corte": "10-K original depois do corte",
@@ -122,6 +126,9 @@ T: dict[str, dict[str, str]] = {
         "exclusao_5_sairia": "Sairia da (5)",
         "exclusao_5_entraria": "Entraria na (5)",
         "muda_4_ou_5": "Muda na (4) ou na (5)",
+        "avaliada_v1_sairia": "Sairia da avaliação do v1",
+        "avaliada_v1_entraria": "Entraria na avaliação do v1",
+        "muda_4_5_ou_v1": "Muda na (4), na (5) ou na avaliação do v1",
         "total": "Total",
         "emenda_por_conta": "### As contas do original que faltam na versão usada",
         "sem_contas_faltando": "Nenhuma conta do original falta na versão usada.",
@@ -257,7 +264,10 @@ T: dict[str, dict[str, str]] = {
             "the 10-K/As with at least one value of a map tag on the reference date. Here, the company-years whose "
             "version used is a 10-K/A, compared with the original version, the last 10-K filed by the cut-off. "
             '"Would leave" is in the exclusion under the version used and would not be under the original; "would '
-            'enter", the opposite. (4): no revenue; (5): no computable signal.'
+            'enter", the opposite. (4): no revenue; (5): no computable signal. In the v1 evaluation, the sample of the '
+            'three questions, "would leave" is evaluated by v1 under the version used and would not be under the '
+            'original; "would enter", the opposite. This change may be in neither (4) nor (5): a company-year '
+            "evaluated by v1 under one version may be evaluated only by Benford under the other."
         ),
         "versao_usada_e_emenda": "Version used: 10-K/A",
         "original_depois_do_corte": "Original 10-K after the cut-off",
@@ -267,6 +277,9 @@ T: dict[str, dict[str, str]] = {
         "exclusao_5_sairia": "Would leave (5)",
         "exclusao_5_entraria": "Would enter (5)",
         "muda_4_ou_5": "Changes in (4) or (5)",
+        "avaliada_v1_sairia": "Would leave the v1 evaluation",
+        "avaliada_v1_entraria": "Would enter the v1 evaluation",
+        "muda_4_5_ou_v1": "Changes in (4), (5) or the v1 evaluation",
         "total": "Total",
         "emenda_por_conta": "### The original's accounts missing from the version used",
         "sem_contas_faltando": "No account of the original is missing from the version used.",
@@ -560,12 +573,15 @@ def _emenda_parcial(ep: Mapping[str, Any], lang: str) -> list[str]:
     usada, só as que faltam em alguma empresa-ano."""
     t = T[lang]
     blocos = {**ep["por_exercicio"], t["total"]: ep["total"]}
-    cab = [t["exercicio"], *(t[c] for c in EMENDA_PARCIAL), *(t[f"{e}_{x}"] for e, x in MUDANCAS), t["muda_4_ou_5"]]
+    cab = [t["exercicio"], *(t[c] for c in EMENDA_PARCIAL), *(t[f"{e}_{x}"] for e, x in MUDANCAS), t["muda_4_ou_5"],
+           *(t[f"{e}_{x}"] for e, x in MUDANCAS_V1), t["muda_4_5_ou_v1"]]  # fmt: skip
     linhas = [
         [a]
         + [contagem(v[c], lang) for c in EMENDA_PARCIAL]
         + [contagem(v[e][x], lang) for e, x in MUDANCAS]
         + [contagem(v["muda_4_ou_5"], lang)]
+        + [contagem(v[e][x], lang) for e, x in MUDANCAS_V1]
+        + [contagem(v["muda_4_5_ou_v1"], lang)]
         for a, v in blocos.items()
     ]
     out = ["", t["emenda_parcial"], "", t["emenda_parcial_nota"], ""] + _tabela(cab, linhas)

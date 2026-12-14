@@ -495,6 +495,9 @@ def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -
                "referência, conta por conta",
                "nas exclusões (4), sem receita, e (5), sem nenhum sinal calculável, pela versão original, o último "
                "10-K entregue até o corte", "`chiocca/eua/emenda_parcial.py`",
+               "quantas são avaliáveis pelo v1 por uma versão e não pela outra, as que sairiam e as que entrariam da "
+               "amostra das três perguntas, que é a das avaliadas pelo v1 (decisão de Roberto de 14/12/2026; essa "
+               "mudança pode não estar na (4) nem na (5)",
                "Os decis são os de cada exercício, e a DR junta os exercícios da análise, sem tabela ano a ano "
                "(decisão de Roberto de 13/12/2026): as células por exercício ficam pequenas, e o jackknife por "
                "exercício já mostra se um exercício carrega o resultado."),
@@ -503,6 +506,9 @@ def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -
                "how many lack some map account that the original 10-K filed by the cut-off had on the reference date, "
                "account by account", "in exclusions (4), no revenue, and (5), no computable signal, under the original "
                "version, the last 10-K filed by the cut-off", "`chiocca/eua/emenda_parcial.py`",
+               "how many are evaluable by v1 under one version and not under the other, those that would leave and "
+               "those that would enter the sample of the three questions, which is that of the company-years "
+               "evaluated by v1 (Roberto's decision of 2026-12-14; this change may be in neither (4) nor (5)",
                "The deciles are those of each fiscal year, and the RD pools the fiscal years of the analysis, with no "
                "year-by-year table (Roberto's decision of 2026-12-13): the cells by fiscal year are small, and the "
                "jackknife by fiscal year already shows whether one fiscal year carries the result."),

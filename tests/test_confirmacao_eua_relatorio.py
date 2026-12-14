@@ -168,12 +168,16 @@ def test_a_emenda_parcial_no_relatorio() -> None:
     assert ep["por_exercicio"]["2018"]["versao_usada_e_emenda"] == 7 and ep["total"]["versao_usada_e_emenda"] == 9
     assert ep["por_exercicio"]["2018"]["exclusao_4"]["sairia"] == 5
     assert ep["por_exercicio"]["2020"]["exclusao_5"]["sairia"] == calculo.MENOS_DE_5
+    # a avaliação do v1 (decisão de Roberto de 14/12/2026): as cinco de 2018 entrariam, e também saem da (4)
+    assert ep["por_exercicio"]["2018"]["avaliada_v1"] == {"sairia": 0, "entraria": 5}
+    assert ep["por_exercicio"]["2018"]["muda_4_5_ou_v1"] == 5 and ep["total"]["muda_v1_fora_da_4_e_da_5"] == 0
     for lang, doc in _docs(r).items():
         t = relatorio.T[lang]
         assert t["emenda_parcial"] in doc and t["emenda_parcial_nota"] in doc and t["emenda_por_conta"] in doc
         for ano, v in [*ep["por_exercicio"].items(), (t["total"], ep["total"])]:
             celulas = [v[c] for c in relatorio.EMENDA_PARCIAL] + [v[e][x] for e, x in relatorio.MUDANCAS]
-            linha = f"| {ano} | " + " | ".join(relatorio.contagem(x, lang) for x in [*celulas, v["muda_4_ou_5"]])
+            celulas += [v["muda_4_ou_5"], *(v[e][x] for e, x in relatorio.MUDANCAS_V1), v["muda_4_5_ou_v1"]]
+            linha = f"| {ano} | " + " | ".join(relatorio.contagem(x, lang) for x in celulas)
             assert linha + " |" in doc, (lang, ano)
         assert "| `receita_liquida` | 5 | 0 | 0 | 0 | 0 | 5 |" in doc
         menos = relatorio.contagem(calculo.MENOS_DE_5, lang)

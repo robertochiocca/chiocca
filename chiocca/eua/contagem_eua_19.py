@@ -30,6 +30,13 @@ A regra de Roberto: se a contagem mostrar que mais de 1% das empresa-anos avalia
 de situação nas exclusões (4) ou (5), isso é registrado no achado (`acima_de_1_por_cento`; pela resposta da noite de
 13/12/2026, a decisão de 13/12 já cobre esse caso).
 
+Desde a decisão de Roberto de 14/12/2026, a contagem também diz quantas empresa-anos são avaliáveis pelo v1 por uma
+versão e não pela outra (`avaliada_v1`, as que sairiam e as que entrariam da amostra das três perguntas da
+confirmação), quantas dessas não mudam na (4) nem na (5), e quantas mudam em alguma das três; a mesma regra de 1% vale
+para estas (`acima_de_1_por_cento_4_5_ou_v1`). A avaliação do v1 não depende do `pre.txt`: é a mesma no número exato e
+nos dois limites. O JSON já gravado só é refeito com `--refaz`, e só se todos os números que ele tinha continuarem
+iguais (`contem`).
+
 Uso: python -m chiocca.eua.contagem_eua_19   (grava docs/auditoria/contagem_eua_19.json; só agregados)
 """
 
@@ -299,9 +306,9 @@ def avaliadas_v1(t: pd.DataFrame, exercicios: Iterable[int]) -> dict[str, int]:
 def resumo(certo: pd.DataFrame, baixo: pd.DataFrame, alto: pd.DataFrame, denominador: Mapping[str, int],
            exercicios: Iterable[int]) -> dict[str, Any]:  # fmt: skip
     """Só agregados, com a máscara: por exercício e no total, o número exato, as avaliadas pelo v1 e a fração das
-    avaliadas que muda na (4) ou na (5); ao lado (`antes_do_pre`), as indeterminadas da primeira passada, quantas
-    delas o `pre.txt` mostrou elegíveis ao Benford e os dois limites; e os exercícios acima de 1%, no exato e em cada
-    limite."""
+    avaliadas que muda na (4) ou na (5), na avaliação do v1 e em alguma das três; ao lado (`antes_do_pre`), as
+    indeterminadas da primeira passada, quantas delas o `pre.txt` mostrou elegíveis ao Benford e os dois limites; e os
+    exercícios acima de 1%, no exato e em cada limite, e, no exato, em alguma das três."""
     anos = [int(a) for a in exercicios]
     tabelas = {"exato": certo, "inferior": baixo, "superior": alto}
     cru = {k: emenda_parcial.resumo(x, anos, int) for k, x in tabelas.items()}
@@ -311,6 +318,7 @@ def resumo(certo: pd.DataFrame, baixo: pd.DataFrame, alto: pd.DataFrame, denomin
     out: dict[str, Any] = {
         "por_exercicio": {},
         "acima_de_1_por_cento": [],
+        "acima_de_1_por_cento_4_5_ou_v1": [],
         "antes_do_pre": {"acima_de_1_por_cento": {"inferior": [], "superior": []}},
     }
     for a in [*map(str, anos), "total"]:
@@ -334,10 +342,14 @@ def resumo(certo: pd.DataFrame, baixo: pd.DataFrame, alto: pd.DataFrame, denomin
             "avaliadas_v1": conta(den),
             "exato": de("exato", com),
             "fracao_das_avaliadas": fracao(de("exato", cru)["muda_4_ou_5"], den),
+            "fracao_das_avaliadas_v1": fracao(de("exato", cru)["muda_v1"], den),
+            "fracao_das_avaliadas_4_5_ou_v1": fracao(de("exato", cru)["muda_4_5_ou_v1"], den),
             "antes_do_pre": antes,
         }
         if not total and den and de("exato", cru)["muda_4_ou_5"] / den > LIMITE:
             out["acima_de_1_por_cento"].append(a)
+        if not total and den and de("exato", cru)["muda_4_5_ou_v1"] / den > LIMITE:
+            out["acima_de_1_por_cento_4_5_ou_v1"].append(a)
         if total:
             out["total"] = linha
         else:
@@ -364,8 +376,9 @@ def calcular(pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO, tabela: 
         "o_que_e": "dimensionamento do achado EUA-19 no estudo registrado, de 2011 a 2024 (aprovado por Roberto em "
         "13/12/2026; não é experimento do laboratório): as empresa-anos cuja versão usada é uma 10-K/A e, delas, "
         "quantas não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de referência, "
-        "conta por conta, e quantas mudariam de situação nas exclusões (4) e (5) pela versão original; sem o desfecho "
-        "e sem a DR",
+        "conta por conta, quantas mudariam de situação nas exclusões (4) e (5) pela versão original e quantas são "
+        "avaliáveis pelo v1 por uma versão e não pela outra (decisão de Roberto de 14/12/2026); sem o desfecho e sem a "
+        "DR",
         "escopo": "o sub.txt e o num.txt dos trimestres já baixados, conferidos pelo manifesto, e o pre.txt dos mesmos "
         "zips só para os 10-K originais das empresa-anos cuja versão usada é uma 10-K/A (resposta de Roberto da noite "
         "de 13/12/2026); a tabela registrada sem a coluna do desfecho; só agregados por exercício, com a máscara de "
@@ -386,15 +399,33 @@ def calcular(pasta: Path = fsds.PASTA, manifesto: Path = sec.MANIFESTO, tabela: 
     }
 
 
+TEXTOS = ("o_que_e", "escopo", "exato", "execucao")  # o que muda ao refazer: os textos e a execução
+
+
+def contem(velho: Any, novo: Any, caminho: str = "") -> list[str]:
+    """Onde o resultado novo não tem, igual, um número do já gravado (as chaves novas podem entrar; os textos e a
+    execução, que dizem o que é e de onde veio, podem mudar)."""
+    if isinstance(velho, dict):
+        if not isinstance(novo, dict):
+            return [caminho or "/"]
+        return [x for k, v in velho.items() if not (caminho == "" and k in TEXTOS)
+                for x in (contem(v, novo[k], f"{caminho}/{k}") if k in novo else [f"{caminho}/{k}"])]  # fmt: skip
+    return [] if velho == novo else [caminho]
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Dimensionamento do achado EUA-19 (só agregados).")
     p.add_argument("--processos", type=int, default=3)
+    p.add_argument("--refaz", action="store_true", help="refaz o JSON já gravado, se os números dele não mudarem")
     args = p.parse_args(argv)
-    if SAIDA.exists():
+    if SAIDA.exists() and not args.refaz:
         raise SystemExit(f"contagem do EUA-19: {SAIDA.name} já existe e não é sobrescrito")
     d = calcular(processos=args.processos)
+    if SAIDA.exists() and (diferentes := contem(json.loads(SAIDA.read_text(encoding="utf-8")), d)):
+        raise SystemExit("contagem do EUA-19: o refeito muda números já gravados: " + ", ".join(diferentes[:10]))
     SAIDA.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps({k: d[k] for k in ("acima_de_1_por_cento", "total")}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: d[k] for k in ("acima_de_1_por_cento", "acima_de_1_por_cento_4_5_ou_v1", "total")},
+                     ensure_ascii=False, indent=1))  # fmt: skip
     return 0
 
 
