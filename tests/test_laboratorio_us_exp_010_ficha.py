@@ -143,3 +143,79 @@ def test_a_fila_do_laboratorio_cita_a_ficha_e_tira_a_injecao_de_sem_ficha() -> N
             "rodou logo depois da aprovação, em 14/12/2026" in fila_
             or "ran right after the approval, on 2026-12-14" in fila_
         )
+
+
+def test_a_decisao_de_roberto_de_14_12_no_laboratorio_e_no_relatorio_curto() -> None:
+    """A decisão de Roberto de 14/12/2026 sobre o resultado: aceito como está; a margem mede a mecânica, não a
+    sensibilidade dos sinais; o R2b tira do alerta a maior parte das que estavam nele na receita em 10%; as quatro
+    escolhas de código aceitas. A margem e o R2b entram também como linhas do relatório curto, sem mudar nenhum número,
+    e os números citados vêm do JSON do resultado."""
+    res = json.loads((RAIZ / "docs" / "laboratorio" / "resultados" / "US-EXP-010-v1.json").read_text(encoding="utf-8"))
+    mud = {(c["mecanica"], c["valor"], c["tamanho"]): c for c in res["tamanho_da_mudanca"]["celulas"]}
+    g = {c["tamanho"]: c for c in res["tamanho_de_g"]["celulas"]}
+    r2b = {(c["mecanica"], c["sinal"], c["tamanho"]): c for c in res["medidas"]["celulas"]}[("receita", "R2b", 0.1)]
+    assert r2b["leitura"] == "na_direcao_contraria" and r2b["saem"] > 0.5
+    casos = {
+        "pt": (
+            RAIZ / "docs" / "laboratorio-eua.md",
+            RAIZ / "docs" / "laboratorio" / "relatorios" / "US-EXP-010-v1.md",
+            "- **Decisões de 14/12/2026, depois do US-EXP-010:**",
+            "Roberto aceitou o resultado como está em 14/12/2026, com as ressalvas da margem e do R2b",
+            "e o resultado foi aceito em 14/12/2026, com as ressalvas da margem e do R2b (seção 8)",
+            ("- **A margem:** ", "- **O R2b:** "),
+            (
+                "os números dela medem a mecânica, não a sensibilidade dos sinais",
+                "não toca nessa alocação",
+                "Os números da margem não podem ser citados como sensibilidade do v1, da C1 ou do R2a à manipulação de "
+                "margem",
+                "pela própria proporção fornecedores ÷ custo da companhia fica na fila, sem ficha, para depois do "
+                "congelamento, se Roberto pedir",
+                "Qualquer uso futuro do R2b tem de dizer isso",
+            ),
+            ("o limite do salto do DPO no P90 limpo", "a margem mediana só com os exercícios de receita maior que"),
+            "### Na fila, sem ficha nem código",
+            "pela proporção de fornecedores, depois do congelamento, se Roberto pedir",
+        ),
+        "en": (
+            RAIZ / "docs" / "en" / "us-lab.md",
+            RAIZ / "docs" / "en" / "lab" / "reports" / "US-EXP-010-v1.md",
+            "- **Decisions of 2026-12-14, after US-EXP-010:**",
+            "Roberto accepted the result as it stands on 2026-12-14, with the margin and R2b caveats",
+            "and the result was accepted on 2026-12-14, with the margin and R2b caveats (section 8)",
+            ("- **Margin:** ", "- **R2b:** "),
+            (
+                "its numbers measure the mechanics, not the signals' sensitivity",
+                "does not touch this allocation",
+                "The margin numbers cannot be cited as the sensitivity of v1, C1 or R2a to margin manipulation",
+                "by the company's own payables ÷ cost ratio stays in the queue, with no card, for after the freeze, if "
+                "Roberto asks",
+                "Any future use of R2b has to say so",
+            ),
+            ("the DPO-jump limit at each fiscal year's clean P90", "the median margin only with the fiscal years"),
+            "### In the queue, with no card or code",
+            "by the payables ratio, after the freeze, if Roberto asks",
+        ),
+    }
+    for lingua, (lab, rel, titulo, secao_6, fila, linhas_rel, pontos, escolhas, sem_ficha, margem_2) in casos.items():
+        texto, relatorio = lab.read_text(encoding="utf-8"), rel.read_text(encoding="utf-8")
+        numeros_ = (
+            us_exp_005._f(mud[("margem", "dpo", 0.01)]["mediana"], lingua, 1),
+            us_exp_005._f(g[0.01]["g_sobre_ativo_mediana"] / 0.01, lingua, 1),
+            us_exp_005._pct(r2b["saem"], lingua),
+        )
+        assert numeros_ == (("66,9", "17,4", "77,10%") if lingua == "pt" else ("66.9", "17.4", "77.10%"))
+        bloco = texto[texto.index(titulo) :]
+        bloco = bloco[: bloco.index("\n- **", 1)]
+        assert all(x in bloco for x in pontos + escolhas + numeros_), lingua
+        assert secao_6 in texto and fila in texto
+        secao = texto[texto.index("### US-EXP-010 · ") :]
+        secao = secao[: secao.index("\n### ", 1)]
+        assert "a decisão é de Roberto" not in secao and "the decision is Roberto's" not in secao
+        fila_ = texto[texto.index(sem_ficha) :]
+        assert margem_2 in fila_[: fila_.index("\n#", 1)]
+        # A margem e o R2b como linhas do relatório curto, depois do relatório, com os mesmos números.
+        depois = relatorio[relatorio.index("\n## ") :]
+        for inicio, (a, b) in zip(linhas_rel, ((0, 4), (4, 5))):
+            linhas = [x for x in depois.splitlines() if x.startswith(inicio)]
+            assert len(linhas) == 1 and all(x in linhas[0] for x in pontos[a:b])
+        assert all(x in depois for x in numeros_)

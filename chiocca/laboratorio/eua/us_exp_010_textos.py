@@ -261,6 +261,12 @@ TEXTO_DO_RELATORIO: dict[str, str] | None = {
 - **Leitura:** nestes dados, o v1 e a C1 respondem à receita fictícia desde 1%, e à despesa omitida de modo mais fraco: a C1 desde 1%, pelo TATA, e o v1 só em 10%, porque a parte dele que responde, o M-score, só é calculável em cerca de um quarto das elegíveis, e a do DPO vai na direção contrária com a tag larga. Na margem, a resposta diz mais sobre a mecânica que sobre os sinais: a receita fictícia é várias vezes o lucro injetado, e o custo todo em fornecedores move o salto do DPO e o R2a por construção. O R2b e o R4 não respondem a estas mecânicas na direção do alerta: o R2b, pela direção fixada, vai contra recebíveis inflados, e o R4 só vê o que não fecha na DFC, que aqui fecha. Nada disto escolhe, descarta nem reordena sinal.
 - **O que isto não diz:** as mecânicas são nossas: só accruals, com a DFC fechada e o caixa intocado, uma empresa-ano de cada vez, só em t, sem imposto e sem a volta em t+1. Uma manipulação real escolhe as contas, mistura linhas e se espalha por vários exercícios, e o R4 procura justamente o que não fecha. As linhas da despesa e do custo da margem são escolhas nossas, sem teste de sensibilidade. Os números limpos são os entregues, e a taxa antes não é a das companhias honestas. São muitas medidas, sem correção para comparações múltiplas: os intervalos são descrição.
 - **Para Roberto:** nenhuma conferência nem controle negativo falhou; pela regra escrita antes, nada volta para correção no código da confirmação, e o resultado não muda a confirmação nem as secundárias. A decisão sobre este resultado é de Roberto.
+
+## Depois do relatório
+
+- **Decisão de Roberto de 14/12/2026:** o resultado aceito como está; pela regra escrita antes, ele não escolhe, não descarta nem reordena sinal, e não muda a confirmação nem as secundárias.
+- **A margem:** os números dela medem a mecânica, não a sensibilidade dos sinais. O custo inteiro em fornecedores sobe o salto do DPO em {m_dpod_1} dias na mediana em 1%, e a receita fictícia é, na mediana, {gx} vezes o lucro injetado. O recorte G ≤ receita em t não mudou a leitura porque não toca nessa alocação. Os números da margem não podem ser citados como sensibilidade do v1, da C1 ou do R2a à manipulação de margem. Sem versão 2 agora: uma margem com a parte do custo em fornecedores pela própria proporção fornecedores ÷ custo da companhia fica na fila, sem ficha, para depois do congelamento, se Roberto pedir.
+- **O R2b:** na receita pelos recebíveis, ele não só vai na direção contrária, como tira do alerta {r_r2b_saem_10} das empresa-anos que estavam nele em 10%. Qualquer uso futuro do R2b tem de dizer isso.
 """,
     "en": """# US-EXP-010 short report, version 1
 
@@ -277,6 +283,12 @@ TEXTO_DO_RELATORIO: dict[str, str] | None = {
 - **Reading:** in these data, v1 and C1 respond to fictitious revenue from 1%, and more weakly to the omitted expense: C1 from 1%, through TATA, and v1 only at 10%, because the part of it that responds, the M-score, is computable in only about a quarter of the eligible, and the DPO part goes in the opposite direction with the broad tag. Under margin, the response says more about the mechanics than about the signals: the fictitious revenue is several times the injected earnings, and the whole cost in payables moves the DPO jump and R2a by construction. R2b and R4 do not respond to these mechanics in the alert's direction: R2b, by its fixed direction, goes against inflated receivables, and R4 only sees what does not close in the cash flow statement, which here closes. None of this chooses, discards or reorders any signal.
 - **What this does not say:** the mechanics are ours: accruals only, with the cash flow statement closed and cash untouched, one company-year at a time, only in t, no tax and no reversal in t+1. A real manipulation chooses its accounts, mixes lines and spreads over several fiscal years, and R4 looks precisely for what does not close. The expense lines and the margin's cost lines are our choices, with no sensitivity test. The clean numbers are the filed ones, and the rate before is not that of honest companies. There are many measures, with no correction for multiple comparisons: the intervals are description.
 - **For Roberto:** no check or negative control failed; by the rule written beforehand, nothing goes back for a correction in the confirmation's code, and the result does not change the confirmation or the secondary questions. The decision on this result is Roberto's.
+
+## After the report
+
+- **Roberto's decision of 2026-12-14:** the result accepted as it stands; by the rule written beforehand, it does not choose, discard or reorder any signal, and does not change the confirmation or the secondary questions.
+- **Margin:** its numbers measure the mechanics, not the signals' sensitivity. The whole cost in payables raises the DPO jump by {m_dpod_1} days at the median at 1%, and the fictitious revenue is, at the median, {gx} times the injected earnings. The subset G ≤ revenue at t did not change the reading because it does not touch this allocation. The margin numbers cannot be cited as the sensitivity of v1, C1 or R2a to margin manipulation. No version 2 now: a margin with the part of the cost in payables by the company's own payables ÷ cost ratio stays in the queue, with no card, for after the freeze, if Roberto asks.
+- **R2b:** under revenue through receivables, it not only goes in the opposite direction, but takes out of the alert {r_r2b_saem_10} of the company-years that were in it at 10%. Any future use of R2b has to say so.
 """,
 }
 
@@ -597,6 +609,7 @@ def relatorio(res: Mapping[str, Any], lang: str) -> str:
         "r_r2b_10": d("receita", "R2b", 0.10),
         "r_r2a_10": d("receita", "R2a", 0.10),
         "r_r4_10": d("receita", "R4", 0.10),
+        "r_r2b_saem_10": pct(med[("receita", "R2b", 0.10)]["saem"]),
         "m_a": pct(med[("margem", "v1", 0.01)]["taxa_antes"]),
         "m_v1d_1": pct(med[("margem", "v1", 0.01)]["taxa_depois"]),
         "m_v1_1": d("margem", "v1", 0.01),
