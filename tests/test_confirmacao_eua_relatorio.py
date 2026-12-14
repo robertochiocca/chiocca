@@ -386,8 +386,8 @@ def test_as_secundarias_nos_decis_de_desempenho_so_na_final_e_so_descricao() -> 
     for nome in ("inter", "leitura"):
         assert relatorio.T["pt"]["secundarias_desempenho"] not in relatorio.documento(_r(nome), "pt")
     trocado = copy.deepcopy(r)
-    c1 = {"coeficiente": 0.5635, "erro": 0.1, "intervalo_95": [0.3675, 0.7595]}
-    trocado["descricoes"]["c1_nos_decis_de_roa"] |= c1
+    novo_c1 = {"coeficiente": 0.5635, "erro": 0.1, "intervalo_95": [0.3675, 0.7595]}
+    trocado["descricoes"]["c1_nos_decis_de_roa"] |= novo_c1
     trocado["descricoes"]["r2a_nos_decis_de_crescimento_das_vendas"]["dr"] = 0.012345
     pt, en = relatorio.documento(trocado, "pt"), relatorio.documento(trocado, "en")
     assert "| Coeficiente do percentil da C1 | 0,5635 |" in pt and "| 0,3675 a 0,7595 |" in pt
