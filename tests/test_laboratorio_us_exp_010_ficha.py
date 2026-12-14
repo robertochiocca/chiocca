@@ -129,3 +129,17 @@ def test_a_fila_do_laboratorio_cita_a_ficha_e_tira_a_injecao_de_sem_ficha() -> N
         sem_ficha = texto[texto.index(fila) :]
         sem_ficha = sem_ficha[: sem_ficha.index("\n#", 1)]
         assert nome not in sem_ficha
+        # Depois da execução de 14/12/2026: a seção e a lista da fila dizem que rodou, com o resultado e o relatório.
+        rodou = (
+            "Rodou em 14/12/2026, logo depois da aprovação" if lingua == "pt" else "It ran on 2026-12-14, right after"
+        )
+        links = {
+            "pt": ("laboratorio/resultados/US-EXP-010-v1.md", "laboratorio/relatorios/US-EXP-010-v1.md"),
+            "en": ("lab/results/US-EXP-010-v1.md", "lab/reports/US-EXP-010-v1.md"),
+        }[lingua]
+        assert rodou in secao and all(f"]({x})" in secao and (caminho.parent / x).is_file() for x in links)
+        fila_ = texto[texto.index("Os quatro primeiros" if lingua == "pt" else "The first four") :].split("\n")[0]
+        assert (
+            "rodou logo depois da aprovação, em 14/12/2026" in fila_
+            or "ran right after the approval, on 2026-12-14" in fila_
+        )

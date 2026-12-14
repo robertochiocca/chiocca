@@ -7,7 +7,9 @@ módulo não importa nada da confirmação."""
 from __future__ import annotations
 
 import ast
+import copy
 import inspect
+import json
 import math
 from typing import Any
 
@@ -339,8 +341,38 @@ def test_resultado_sintetico_publicavel_e_documento_igual_em_pt_e_en() -> None:
     assert numeros(pt, "pt") == numeros(en, "en")
     assert "Exploratório, não registrado" in pt and "Exploratory, not registered" in en
     assert "recorte" in pt and "subset" in en and "fraud" not in (pt + en).lower()
-    with pytest.raises(ValueError):
-        textos.relatorio(res, "pt")  # o relatório curto só depois do resultado
+    # O relatório curto foi escrito para o resultado de 14/12/2026: num resultado sintético, as premissas falham.
+    assert textos.premissas_da_leitura(res) != []
+    with pytest.raises(ValueError, match="a leitura do relatório não vale"):
+        textos.relatorio(res, "pt")
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    caminho = registro.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json"
+    if not caminho.exists():
+        pytest.skip("o US-EXP-010 ainda não rodou")
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and not res["usa_desfecho"]
+    assert res["execucao"]["commit"] == "e60f1e523e3a586bc3f65652459a4fdf2fb93709"  # a implementação enviada
+    assert all(c["alertas_que_mudam"] == 0 for c in res["conferencias"]["controles_negativos"])
+    for lang, destino in x.DOCUMENTOS.items():
+        assert destino.read_text(encoding="utf-8") == x.documento(res, lang)
+    assert textos.premissas_da_leitura(res) == []
+    for lang, destino in x.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == x.relatorio(res, lang)
+    assert numeros(x.documento(res, "pt"), "pt") == numeros(x.documento(res, "en"), "en")
+    assert numeros(x.relatorio(res, "pt"), "pt") == numeros(x.relatorio(res, "en"), "en")
+    for texto in (x.relatorio(res, "pt"), x.relatorio(res, "en")):
+        assert "fraud" not in texto.lower() and "Roberto" in texto
+    # O relatório foi escrito para este resultado: uma afirmação que deixa de valer impede que ele seja gerado.
+    outro = copy.deepcopy(res)
+    r4 = next(
+        c for c in outro["medidas"]["celulas"] if (c["mecanica"], c["sinal"], c["tamanho"]) == ("receita", "R4", 0.1)
+    )
+    r4["leitura"] = "sensivel"
+    assert textos.premissas_da_leitura(outro) == ["receita: o R2b, o R2a e o R4 contrários em todos os tamanhos"]
+    with pytest.raises(ValueError, match="o R2b, o R2a e o R4 contrários"):
+        x.relatorio(outro, "pt")
 
 
 # ---- a barreira, o registro e a ficha ----
