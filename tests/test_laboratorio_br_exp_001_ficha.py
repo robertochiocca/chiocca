@@ -64,14 +64,25 @@ def _texto(f: dict[str, Any], lingua: str) -> str:
     return "\n".join(partes)
 
 
-def test_a_ficha_para_aprovacao_sem_rodar_e_sem_o_desfecho() -> None:
+def test_a_ficha_aprovada_com_os_dois_ajustes_e_sem_o_desfecho() -> None:
     f = _ficha()
     assert ficha_br.problemas_da_ficha(f, FICHA.name) == []
     assert [p.name for p, _ in ficha_br.fichas()] == [FICHA.name]
     assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-001", 1, 1)
     assert f["exercicios"] == {"de": 2010, "ate": lacre.ULTIMO_EXERCICIO_LIBERADO} == {"de": 2010, "ate": 2023}
     assert f["usa_desfecho"] is False and f["usa_aaer"] is False
-    assert f["aprovacao"] is None  # nada roda antes da aprovação de Roberto
+    a = f["aprovacao"]  # aprovada por Roberto em 14/12/2026, com dois ajustes (item 4)
+    assert a["data"] == "2026-12-14" and set(a["mensagem"]) == {"pt", "en"}
+    for frase in ("aprovada com dois ajustes, aplicados nesta ficha.", "(1) A fração das que entram",
+                  "a taxa depois abaixo ou acima de 50% não diz nada", "(2) O lacre: um teste confere",
+                  "como a reserva do laboratório dos EUA", "docs/laboratorio/brasil/resultados/",
+                  "conferência da injeção de 0% contra o resultado registrado do estudo 1"):  # fmt: skip
+        assert frase in a["mensagem"]["pt"], frase
+    for frase in ("approved with two adjustments, applied in this card.", "(1) The share that enters",
+                  "a rate after below or above 50% says nothing", "(2) The seal: a test checks",
+                  "like the US laboratory's reserve", "docs/laboratorio/brasil/resultados/",
+                  "check of the 0% injection against the registered result of study 1"):  # fmt: skip
+        assert frase in a["mensagem"]["en"], frase
     assert (f["semente"], f["reamostragens"]) == (20261214, 10000)
     assert f["ambiente"] == registro.le(registro.PASTA / "US-EXP-010-v1.json")["ambiente"]
     assert tuple(f["entradas"]) == ficha_br.ENTRADAS
@@ -126,8 +137,8 @@ def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
         assert any(caminhos[lingua].is_relative_to(p) for p in saida.PUBLICADOS)
         assert "chiocca.laboratorio.ficha_br --documentos" in texto
         assert "chiocca.laboratorio.registro --documentos" not in texto and "laboratorio-eua.md" not in texto
-    assert "Ainda sem a aprovação de Roberto: nada roda antes dela." in textos["pt"]
-    assert "Not yet approved by Roberto: nothing runs before that." in textos["en"]
+    assert "Aprovada por Roberto em 14/12/2026: aprovada com dois ajustes" in textos["pt"]
+    assert "Approved by Roberto on 2026-12-14: approved with two adjustments" in textos["en"]
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
     # a fila dos EUA não vê a ficha do Brasil
     assert "BR-EXP-001" not in {x["id"] for _, x in registro.fichas()}
@@ -146,7 +157,13 @@ def test_o_desenho_escrito_antes_em_pt_e_en() -> None:
                "citado pelo capítulo 16 de Gow e Ding", "o artigo não foi lido", "seção 16.3", FRASE_DO_LIVRO,
                "não abre as listas lacradas do estudo 2", "não lê nenhum exercício de 2024 em diante",
                "não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2",
-               "`python -m chiocca.montar_base_ate_2023`", "Um alerta não é acusação."),
+               "`python -m chiocca.montar_base_ate_2023`", "Um alerta não é acusação.",
+               "a fração das que não estavam em alerta antes e entram tem o erro pelo mesmo bootstrap",
+               "o intervalo fração ± 1,96 × erro (ajuste 1 da aprovação de 14/12/2026)",
+               "e não com a taxa depois: com 49,9% já em alerta antes, a taxa depois abaixo ou acima de 50% não diz",
+               "A leitura da diferença fica como está; a fração vem ao lado dela, com o intervalo, sem leitura",
+               "O módulo só lê a base pelo leitor com o lacre do produto (chiocca.laboratorio.reserva_br",
+               "como a reserva do laboratório dos EUA, e um teste confere (ajuste 2 da aprovação de 14/12/2026)"),
         "en": ("sensitivity, not effectiveness", "1%, 2%, 5% and 10% of the previous fiscal year's total assets",
                "The agent's hypothesis (Claude), written before running", "There is no numerical expectation per cell",
                "in the company's own proportion", "p × (G − X)", "(1 − p) × (G − X)", "0 ≤ p ≤ 1",
@@ -157,7 +174,13 @@ def test_o_desenho_escrito_antes_em_pt_e_en() -> None:
                "cited by chapter 16 of Gow and Ding", "the article was not read", "section 16.3", FRASE_DO_LIVRO,
                "does not open the sealed lists of study 2", "reads no fiscal year from 2024 on",
                "imports nothing from study 2 (chiocca.v2.estudo2) or from engine v2",
-               "`python -m chiocca.montar_base_ate_2023`", "An alert is not an accusation."),
+               "`python -m chiocca.montar_base_ate_2023`", "An alert is not an accusation.",
+               "the share of those not in alert before that enter has its error from the same bootstrap",
+               "the interval share ± 1.96 × error (adjustment 1 of the approval of 2026-12-14)",
+               "and not with the rate after: with 49.9% already in alert before, a rate after below or above 50% says",
+               "The reading of the difference stays as it is; the share comes beside it, with its interval, without a",
+               "The module reads the base only through the reader with the product seal (chiocca.laboratorio.",
+               "like the US laboratory's reserve, and a test checks it (adjustment 2 of the approval of 2026-12-14)"),
     }.items():  # fmt: skip
         texto = _texto(f, lingua)
         for frase in frases:
