@@ -13,8 +13,8 @@ Um sinal novo só entra se o teste mostrar que ele acrescenta ao que já está n
 ## 3. Saída escrita antes: o v1 no estudo 2
 
 - **O critério** é o da avaliação secundária do estudo 2, numa sessão a partir de 31/05/2027, como está no [pré-registro do estudo 2](pre-registro-estudo-2.md), seção 7.2, sem mudar nada nele: a DR da republicação relevante entre as não financeiras em alerta e fora de alerta, comparada com a da regra boba por bootstrap pareado; "o motor separa melhor que a regra boba" só se o limite inferior do intervalo unilateral de 95% da diferença ficar acima de zero.
-- **Se o resultado for "o motor separa melhor que a regra boba"**, o v1 continua como alerta no produto, com os números do teste ao lado.
-- **Em qualquer outro resultado** ("associação positiva" sem vencedor, ou "sem evidência de associação"), o v1 deixa de ser alerta no produto quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento." Não comprovado não quer dizer inútil, e o texto não diz que o v1 falhou.
+- **Só se o resultado tiver as duas conclusões juntas, "associação positiva" e "o motor separa melhor que a regra boba"** (decisão de Roberto de 14/12/2026), o v1 continua como alerta no produto, com os números do teste ao lado.
+- **Em qualquer outro resultado**, o v1 deixa de ser alerta no produto quando o resultado for publicado: "associação positiva" sem vencedor, "sem evidência de associação" e também "o motor separa melhor que a regra boba" sem "associação positiva". Este último é o caso de borda: as duas conclusões vêm de intervalos diferentes (o da DR do motor e o da diferença entre a DR do motor e a da regra boba), e uma pode sair sem a outra. Os sinais continuam visíveis como descrição, com esta frase: "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento." Não comprovado não quer dizer inútil, e o texto não diz que o v1 falhou.
 - **A avaliação primária** (depois de 01/01/2030, com os casos públicos até 31/12/2029) é descritiva pelo pré-registro, seção 7.1, e não muda esta regra.
 - **Só o produto:** a regra decide o que o produto mostra; não muda o pré-registro do estudo 2, a lista lacrada nem a avaliação.
 
@@ -25,7 +25,7 @@ A mesma lógica vale para qualquer outro alerta do produto que esteja num teste 
 | Alerta | Em que teste está | Critério de saída |
 | --- | --- | --- |
 | Motor v1, não financeiras: M > −1,78; salto do DPO no decil superior do exercício; juro implícito acima do CDI médio do ano mais 10 p.p. | Estudo 2: a avaliação secundária, a partir de 31/05/2027 (seção 7.2), e a primária, descritiva, depois de 01/01/2030 (seção 7.1) | O da seção 3 desta página |
-| Motor v1, financeiras: peso de ganhos não recorrentes no decil superior do exercício | Estudo 2: só a avaliação primária, descritiva; a secundária avalia só as não financeiras (seção 2 do pré-registro) | Nenhum escrito ainda: a decidir por Roberto |
+| Motor v1, financeiras: peso de ganhos não recorrentes no decil superior do exercício | Estudo 2: só a avaliação primária, descritiva; a secundária avalia só as não financeiras (seção 2 do pré-registro) | Nenhum teste pré-registrado com critério cobre este alerta, e nenhum está previsto (decisão de Roberto de 14/12/2026). Quando o selo entrar, em janeiro de 2027, ele passa a ser descrição, com o selo "exploratório"; volta a ser alerta só se passar num teste pré-registrado. |
 
 O resto da investigação não gera alerta: o lucro que não vira caixa, o Altman Z'' e o Piotroski F (só contexto), os trechos dos documentos, os fatos relevantes e comunicados da data e o mapa do dinheiro.
 

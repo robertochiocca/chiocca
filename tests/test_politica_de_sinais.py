@@ -109,6 +109,14 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             "Um sinal novo só entra se o teste mostrar que ele acrescenta ao que já está no produto, pelo critério "
             "escrito na ficha antes de rodar.",
             "o v1 continua como alerta no produto, com os números do teste ao lado",
+            '**Só se o resultado tiver as duas conclusões juntas, "associação positiva" e "o motor separa melhor que a '
+            'regra boba"** (decisão de Roberto de 14/12/2026), o v1 continua como alerta no produto',
+            'e também "o motor separa melhor que a regra boba" sem "associação positiva". Este último é o caso de '
+            "borda",
+            "| Nenhum teste pré-registrado com critério cobre este alerta, e nenhum está previsto (decisão de "
+            "Roberto de 14/12/2026).",
+            'Quando o selo entrar, em janeiro de 2027, ele passa a ser descrição, com o selo "exploratório"; volta a '
+            "ser alerta só se passar num teste pré-registrado. |",
             "o v1 deixa de ser alerta no produto quando o resultado for publicado",
             '"Não foi comprovado que o motor separa melhor que uma regra simples de endividamento."',
             "Não comprovado não quer dizer inútil, e o texto não diz que o v1 falhou.",
@@ -127,6 +135,14 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             "A new signal only enters if the test shows that it adds to what is already in the product, by the "
             "criterion written in the card before running.",
             "v1 stays as an alert in the product, with the test's numbers alongside",
+            '**Only if the result has both conclusions together, "positive association" and "the engine separates '
+            "better than the naive rule\"** (Roberto's decision of 2026-12-14), v1 stays as an alert in the product",
+            'and also "the engine separates better than the naive rule" without "positive association". This last one '
+            "is the edge case",
+            "| No pre-registered test with a criterion covers this alert, and none is planned (Roberto's decision of "
+            "2026-12-14).",
+            'When the badge comes in, in January 2027, it becomes description, with the "exploratory" badge; it '
+            "becomes an alert again only if it passes a pre-registered test. |",
             "v1 stops being an alert in the product when the result is published",
             '"It was not shown that the engine separates better than a simple leverage rule."',
             "Not shown does not mean useless, and the text does not say that v1 failed.",
@@ -142,6 +158,7 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
     for lingua, (pagina, _) in _textos().items():
         for regra in regras[lingua]:
             assert regra in pagina, (lingua, regra)
+        assert "a decidir por Roberto" not in pagina and "for Roberto to decide" not in pagina
 
 
 def test_sem_eua_sem_a_palavra_proibida_sem_readme_e_com_os_links_existentes() -> None:

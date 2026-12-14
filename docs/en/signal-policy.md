@@ -13,8 +13,8 @@ A new signal only enters if the test shows that it adds to what is already in th
 ## 3. Exit written beforehand: v1 in study 2
 
 - **The criterion** is that of study 2's secondary evaluation, in a session from 2027-05-31, as it stands in [study 2's pre-registration](study-2-preregistration.md), section 7.2, with nothing changed in it: the RD of a relevant restatement between the non-financial company-years in alert and not in alert, compared with the naive rule's by a paired bootstrap; "the engine separates better than the naive rule" only if the lower bound of the one-sided 95% interval of the difference is above zero.
-- **If the result is "the engine separates better than the naive rule"**, v1 stays as an alert in the product, with the test's numbers alongside.
-- **In any other result** ("positive association" with no winner, or "no evidence of association"), v1 stops being an alert in the product when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule." Not shown does not mean useless, and the text does not say that v1 failed.
+- **Only if the result has both conclusions together, "positive association" and "the engine separates better than the naive rule"** (Roberto's decision of 2026-12-14), v1 stays as an alert in the product, with the test's numbers alongside.
+- **In any other result**, v1 stops being an alert in the product when the result is published: "positive association" with no winner, "no evidence of association", and also "the engine separates better than the naive rule" without "positive association". This last one is the edge case: the two conclusions come from different intervals (that of the engine's RD and that of the difference between the engine's RD and the naive rule's), and one can come out without the other. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule." Not shown does not mean useless, and the text does not say that v1 failed.
 - **The primary evaluation** (after 2030-01-01, with the cases public by 2029-12-31) is descriptive under the pre-registration, section 7.1, and does not change this rule.
 - **Only the product:** the rule decides what the product shows; it does not change study 2's pre-registration, the sealed list or the evaluation.
 
@@ -25,7 +25,7 @@ The same logic applies to any other product alert that is in a pre-registered te
 | Alert | Which test it is in | Exit criterion |
 | --- | --- | --- |
 | Engine v1, non-financial companies: M > −1.78; DPO jump in the top decile of the fiscal year; implied interest above the year's average CDI plus 10 p.p. | Study 2: the secondary evaluation, from 2027-05-31 (section 7.2), and the primary, descriptive, after 2030-01-01 (section 7.1) | The one in section 3 of this page |
-| Engine v1, financial companies: weight of non-recurring gains in the top decile of the fiscal year | Study 2: only the primary evaluation, descriptive; the secondary evaluates only non-financial companies (section 2 of the pre-registration) | None written yet: for Roberto to decide |
+| Engine v1, financial companies: weight of non-recurring gains in the top decile of the fiscal year | Study 2: only the primary evaluation, descriptive; the secondary evaluates only non-financial companies (section 2 of the pre-registration) | No pre-registered test with a criterion covers this alert, and none is planned (Roberto's decision of 2026-12-14). When the badge comes in, in January 2027, it becomes description, with the "exploratory" badge; it becomes an alert again only if it passes a pre-registered test. |
 
 The rest of the investigation raises no alert: accruals, Altman Z'' and Piotroski F (context only), the document excerpts, the material facts and announcements as of the date, and the money map.
 
