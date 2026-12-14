@@ -480,6 +480,28 @@ def test_lista_de_verificacao_do_congelamento() -> None:
             assert f"`{caminho}`" in texto, (lang, caminho)
 
 
+def test_lista_do_congelamento_confere_a_mascara_por_subtracao() -> None:
+    """Decisão de Roberto de 14/12/2026: antes do registro, conferir se uma célula mascarada de uma saída com o desfecho
+    ou o alerta pode ser recuperada por subtração de totais exatos da mesma saída, e relatar a Roberto. Só o item."""
+    for lang, antes, frases in (
+        ("pt", "| antes do registro | ",
+         ("A conferência da máscara por subtração (decisão de Roberto de 14/12/2026)",
+          "que traga o desfecho ou o alerta", "pode ser recuperada por subtração de totais exatos da mesma saída",
+          "é relatado a Roberto antes do registro", "Só a conferência: nada muda agora",
+          "`docs/auditoria/contagem_eua_19.json`")),
+        ("en", "| before the registration | ",
+         ("The check of masking by subtraction (Roberto's decision of 2026-12-14)",
+          "that carries the outcome or the alert", "can be recovered by subtracting exact totals of the same output",
+          "is reported to Roberto before the registration", "Only the check: nothing changes now",
+          "`docs/auditoria/contagem_eua_19.json`")),
+    ):  # fmt: skip
+        texto = LISTA[lang].read_text(encoding="utf-8")
+        linha = next(x for x in texto.splitlines() if x.startswith(antes) and frases[0] in x)
+        assert all(f in linha for f in frases), lang
+        secao = texto[texto.index("## 5.") :]
+        assert linha in secao
+
+
 def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -> None:
     """Resposta de Roberto de 13/12/2026: (1) o EUA-19 fica com a regra do estudo registrado, e a contagem da emenda
     parcial entra nas descrições (seção 1.3) e nas limitações (seção 7, item (i)), pela função que o código chama; (2)
