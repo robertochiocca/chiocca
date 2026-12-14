@@ -39,6 +39,8 @@ Os dados abertos guardam, em cada tabela do formulário, só a última versão d
 - As tabelas só trazem a data de referência do formulário (`Data_Referencia`), que é o fim do exercício em curso na primeira entrega. É 31 de dezembro do ano do formulário em 499 de 499 documentos no exercício de 2022 e em 78 de 88 no de 2023. As 9 companhias com exercício fora de dezembro entregaram a primeira versão no ano anterior (9 de 9), o que mantém a convenção.
 - A nota do Anexo C que dizia que, na entrega anual, o item 10.1 se refere ao último exercício social foi revogada pela Resolução CVM 180, de 22/03/2023, e o texto atual não diz a data da contagem. Antes de qualquer uso, essa data (o fim do exercício anterior ou a data da versão) precisa ser conferida nos próprios formulários; esta verificação não abriu nenhum.
 
-## Para a ideia de depois
+## Para a ideia de depois: parada
 
 A comparação do crescimento da receita com o de medidas não financeiras (Brazel, Jones e Zimbelman, 2009, Journal of Accounting Research, 47(5)) pede o número em dois exercícios seguidos da mesma companhia. Com a regra dos dados, só há o par 2022 e 2023, com 65 companhias. Nada foi calculado com receita, e nenhuma ficha foi escrita.
+
+**Decisão de Roberto de 14/12/2026:** o sinal de receita contra empregados fica parado, sem ficha. O número só existe desde o exercício de 2022; pela regra dos dados, só 65 companhias têm dois exercícios seguidos; e a data da contagem não é conhecida. Ele só volta a ser considerado quando a regra dos dados permitir pelo menos três exercícios seguidos com o número e a data da contagem tiver sido conferida nos próprios formulários. A decisão está também na fila do [laboratório do Brasil](laboratorio-brasil.md).

@@ -39,6 +39,8 @@ In each form table, the open data keeps only the last version of each company, a
 - The tables only carry the form's reference date (`Data_Referencia`), which is the end of the fiscal year under way at the first delivery. It is 31 December of the form's year in 499 of 499 documents in fiscal year 2022 and in 78 of 88 in 2023. The 9 companies whose fiscal year does not end in December delivered their first version in the year before (9 of 9), which keeps the convention.
 - The Annex C note that said that, in the annual delivery, item 10.1 refers to the last fiscal year was revoked by CVM Resolution 180 of 2023-03-22, and the current text does not say the date of the count. Before any use, that date (the end of the previous fiscal year or the date of the version) has to be checked in the forms themselves; this check opened none.
 
-## For the later idea
+## For the later idea: parked
 
 Comparing revenue growth with growth in non-financial measures (Brazel, Jones and Zimbelman, 2009, Journal of Accounting Research, 47(5)) needs the number in two consecutive fiscal years of the same company. Under the data rule, there is only the 2022 and 2023 pair, with 65 companies. Nothing was computed with revenue, and no card was written.
+
+**Roberto's decision of 2026-12-14:** the revenue-against-employees signal is parked, without a card. The number only exists from fiscal year 2022; under the data rule, only 65 companies have two consecutive fiscal years; and the date of the count is not known. It is considered again only when the data rule allows at least three consecutive fiscal years with the number and the date of the count has been checked in the forms themselves. The decision is also in the queue of the [Brazil lab](brazil-lab.md).

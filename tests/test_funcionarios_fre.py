@@ -257,3 +257,34 @@ def test_documento_sem_palavras_proibidas_e_com_links_que_existem(lang: str) -> 
     for alvo in re.findall(r"\]\(([^)]+)\)", doc):
         assert (DOC[lang].parent / alvo).resolve().exists(), alvo
     assert {"pt": "Nada foi calculado com receita", "en": "Nothing was computed with revenue"}[lang] in doc
+
+
+FILA = {"pt": base.RAIZ / "docs" / "laboratorio-brasil.md", "en": base.RAIZ / "docs" / "en" / "brazil-lab.md"}
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_sinal_de_empregados_fica_parado(lang: str) -> None:
+    """Decisão de Roberto de 14/12/2026 (item 2): parado, sem ficha, no documento e na fila do laboratório do Brasil."""
+    r = json.loads(ff.NUMEROS.read_text(encoding="utf-8"))
+    n = _fmt(r["com_o_numero_nos_dois_exercicios"], lang)
+    doc, fila = DOC[lang].read_text(encoding="utf-8"), FILA[lang].read_text(encoding="utf-8")
+    if lang == "pt":
+        decisao = "**Decisão de Roberto de 14/12/2026:** o sinal de receita contra empregados fica parado, sem ficha."
+        assert decisao in doc
+        assert f"pela regra dos dados, só {n} companhias têm dois exercícios seguidos" in doc
+        assert f"pela regra dos dados, só {n} companhias têm o número em dois exercícios seguidos" in fila
+        assert "**Decisão de Roberto de 14/12/2026:** o sinal fica parado, sem ficha" in fila
+        volta = ("quando a regra dos dados permitir pelo menos três exercícios seguidos com o número e a data da "
+                 "contagem tiver sido conferida nos próprios formulários")  # fmt: skip
+    else:
+        decisao = "**Roberto's decision of 2026-12-14:** the revenue-against-employees signal is parked, without a card"
+        assert decisao in doc
+        assert f"under the data rule, only {n} companies have two consecutive fiscal years" in doc
+        assert f"under the data rule, only {n} companies have the number in two consecutive fiscal years" in fila
+        assert "**Roberto's decision of 2026-12-14:** the signal is parked, without a card" in fila
+        volta = ("only when the data rule allows at least three consecutive fiscal years with the number and the date "
+                 "of the count has been checked in the forms themselves")  # fmt: skip
+    assert volta in doc and volta in fila
+    assert not re.search(r"fraud", fila, re.IGNORECASE)
+    for alvo in re.findall(r"\]\(([^)]+)\)", fila):
+        assert (FILA[lang].parent / alvo).resolve().exists(), alvo
