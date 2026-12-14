@@ -96,3 +96,12 @@ def test_a_fila_do_laboratorio_cita_a_ficha_em_pt_e_en() -> None:
         assert texto.index(titulo) < texto.index("### Na fila" if lingua == "pt" else "### In the queue")
         aprovada = "escrita e aprovada em 13/12/2026" if lingua == "pt" else "written and approved on 2026-12-13"
         assert aprovada in secao and "espera a aprovação" not in texto and "awaits Roberto's approval" not in texto
+        # Depois da execução de 14/12/2026: a seção e a lista da fila dizem que rodou, com o resultado e o relatório.
+        rodou = "rodou em 14/12/2026" if lingua == "pt" else "ran on 2026-12-14"
+        links = {
+            "pt": ("laboratorio/resultados/US-EXP-009-v1.md", "laboratorio/relatorios/US-EXP-009-v1.md"),
+            "en": ("lab/results/US-EXP-009-v1.md", "lab/reports/US-EXP-009-v1.md"),
+        }[lingua]
+        assert rodou in secao and all(f"]({x})" in secao and (caminho.parent / x).is_file() for x in links)
+        fila = texto[texto.index("Os quatro primeiros" if lingua == "pt" else "The first four") :]
+        assert rodou in fila.split("\n")[0]

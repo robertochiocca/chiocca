@@ -6,6 +6,7 @@ medir; e o documento gerado em PT e EN, só com agregados. Nenhum dado da SEC é
 from __future__ import annotations
 
 import ast
+import copy
 import itertools
 import json
 import math
@@ -24,6 +25,7 @@ from chiocca.laboratorio.eua import us_exp_005 as e5
 from chiocca.laboratorio.eua import us_exp_006_v2 as v2
 from chiocca.laboratorio.eua import us_exp_008 as e8
 from chiocca.laboratorio.eua import us_exp_009 as e
+from chiocca.laboratorio.eua import us_exp_009_textos as textos
 from tests.test_laboratorio_us_exp_005 import _base
 from tests.test_v2_docs import numeros
 
@@ -252,7 +254,14 @@ def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
     assert saida.problemas(res) == []
     for lang, destino in e.DOCUMENTOS.items():
         assert destino.read_text(encoding="utf-8") == e.documento(res, lang)
+    assert textos.premissas_da_leitura(res) == []
     for lang, destino in e.RELATORIOS.items():
         assert destino.read_text(encoding="utf-8") == e.relatorio(res, lang)
     assert numeros(e.documento(res, "pt"), "pt") == numeros(e.documento(res, "en"), "en")
     assert numeros(e.relatorio(res, "pt"), "pt") == numeros(e.relatorio(res, "en"), "en")
+    # O relatório foi escrito para este resultado: uma afirmação que deixa de valer impede que ele seja gerado.
+    outro = copy.deepcopy(res)
+    outro["parte_a"]["leituras"]["celulas"][0]["leitura"] = "inconclusivo_por_poder"
+    assert textos.premissas_da_leitura(outro) == ["as quatro leituras são ligado"]
+    with pytest.raises(ValueError, match="as quatro leituras são ligado"):
+        e.relatorio(outro, "pt")

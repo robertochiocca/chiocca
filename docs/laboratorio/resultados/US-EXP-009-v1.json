@@ -1,0 +1,888 @@
+{
+ "id": "US-EXP-009",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "exercicios": [
+  2011,
+  2024
+ ],
+ "universo": {
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "positivas": 676
+ },
+ "amostra_comum": {
+  "empresa_anos": 33668,
+  "companhias": 5825,
+  "positivas": 654
+ },
+ "parte_a": {
+  "empresa_anos": 33668,
+  "companhias": 5825,
+  "positivas": 654,
+  "r2a_sem_estratificar": {
+   "em_alerta": 3170,
+   "positivas_em_alerta": 107,
+   "dr": 0.0158183408830863
+  },
+  "medidas": {
+   "celulas": [
+    {
+     "sinal": "r2a",
+     "variavel": "alavancagem",
+     "companhias": 5825,
+     "em_alerta": 3170,
+     "positivas_em_alerta": 107,
+     "sem_valor_para_os_decis": 0,
+     "decis_fora": 0,
+     "estimativa": 0.015858426280676123,
+     "erro": 0.0038843506365303106,
+     "z": 4.08264540578181,
+     "intervalo_95": [
+      0.008245238929751483,
+      0.023471613631600764
+     ],
+     "largura_do_intervalo": 0.015226374701849283
+    },
+    {
+     "sinal": "c1",
+     "variavel": "alavancagem",
+     "companhias": 5825,
+     "estimativa": 0.4978708006771772,
+     "erro": 0.2098306464593317,
+     "z": 2.3727268112557236,
+     "intervalo_95": [
+      0.08661029076413018,
+      0.9091313105902242
+     ],
+     "largura_do_intervalo": 0.822521019826094
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "roa",
+     "companhias": 5825,
+     "em_alerta": 3170,
+     "positivas_em_alerta": 107,
+     "sem_valor_para_os_decis": 0,
+     "decis_fora": 0,
+     "estimativa": 0.012543643453271549,
+     "erro": 0.003724276581293278,
+     "z": 3.368075162912764,
+     "intervalo_95": [
+      0.005244195485470767,
+      0.01984309142107233
+     ],
+     "largura_do_intervalo": 0.014598895935601564
+    },
+    {
+     "sinal": "c1",
+     "variavel": "roa",
+     "companhias": 5825,
+     "estimativa": 0.5634540651381807,
+     "erro": 0.18727428234086754,
+     "z": 3.008710315667418,
+     "intervalo_95": [
+      0.196403216519495,
+      0.9305049137568665
+     ],
+     "largura_do_intervalo": 0.7341016972373715
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5825,
+     "em_alerta": 3170,
+     "positivas_em_alerta": 107,
+     "sem_valor_para_os_decis": 0,
+     "decis_fora": 0,
+     "estimativa": 0.012428596057835266,
+     "erro": 0.0034487460682766664,
+     "z": 3.603801443127362,
+     "intervalo_95": [
+      0.005669177972188888,
+      0.019188014143481646
+     ],
+     "largura_do_intervalo": 0.013518836171292757
+    },
+    {
+     "sinal": "c1",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5825,
+     "estimativa": 0.4595992722227136,
+     "erro": 0.19238370955689305,
+     "z": 2.3889718795904478,
+     "intervalo_95": [
+      0.08253413027898909,
+      0.8366644141664381
+     ],
+     "largura_do_intervalo": 0.754130283887449
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "leituras": {
+   "celulas": [
+    {
+     "sinal": "r2a",
+     "variavel": "roa",
+     "companhias": 5825,
+     "leitura": "ligado"
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5825,
+     "leitura": "ligado"
+    },
+    {
+     "sinal": "c1",
+     "variavel": "roa",
+     "companhias": 5825,
+     "leitura": "ligado"
+    },
+    {
+     "sinal": "c1",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5825,
+     "leitura": "ligado"
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "ponte": {
+  "empresa_anos": 34984,
+  "companhias": 5959,
+  "positivas": 676,
+  "r2a_sem_estratificar": {
+   "em_alerta": 3242,
+   "positivas_em_alerta": 112,
+   "dr": 0.016778319618954346
+  },
+  "medidas": {
+   "celulas": [
+    {
+     "sinal": "r2a",
+     "variavel": "alavancagem",
+     "companhias": 5959,
+     "em_alerta": 3242,
+     "positivas_em_alerta": 112,
+     "sem_valor_para_os_decis": 358,
+     "decis_fora": 0,
+     "estimativa": 0.016533798394997478,
+     "erro": 0.0038801419943787006,
+     "z": 4.261132303650376,
+     "intervalo_95": [
+      0.00892885983111381,
+      0.024138736958881146
+     ],
+     "largura_do_intervalo": 0.015209877127767337
+    },
+    {
+     "sinal": "c1",
+     "variavel": "alavancagem",
+     "companhias": 5959,
+     "estimativa": 0.5430699823471224,
+     "erro": 0.20660497138893252,
+     "z": 2.6285426662110503,
+     "intervalo_95": [
+      0.1381316793978865,
+      0.9480082852963584
+     ],
+     "largura_do_intervalo": 0.8098766058984719
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "leituras": {
+   "celulas": [],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "precisao": {
+  "universo": {
+   "empresa_anos": 34984,
+   "companhias": 5959,
+   "positivas": 676,
+   "taxa_de_base": 0.01932311914017837,
+   "ordenacoes": {
+    "celulas": [
+     {
+      "ordenacao": "r2a",
+      "companhias": 5959,
+      "precisao_5%": 0.04114285714285714,
+      "lift_5%": 2.1292037193575655,
+      "dif_5%_contra_alavancagem": 0.008,
+      "dif_5%_limite_inferior": 0.0005691357760895362,
+      "precisao_10%": 0.03372392112032009,
+      "lift_10%": 1.7452628054338433,
+      "dif_10%_contra_alavancagem": 0.002286367533581024,
+      "dif_10%_limite_inferior": -0.0034160785526737526
+     },
+     {
+      "ordenacao": "c1",
+      "companhias": 5959,
+      "precisao_5%": 0.044571428571428574,
+      "lift_5%": 2.3066373626373626,
+      "dif_5%_contra_alavancagem": 0.011428571428571434,
+      "dif_5%_limite_inferior": 0.0011500862564692363,
+      "precisao_10%": 0.03801086024578451,
+      "lift_10%": 1.967118246802552,
+      "dif_10%_contra_alavancagem": 0.006573306659045444,
+      "dif_10%_limite_inferior": 0.0
+     },
+     {
+      "ordenacao": "alavancagem",
+      "companhias": 5959,
+      "precisao_5%": 0.03314285714285714,
+      "lift_5%": 1.7151918850380385,
+      "precisao_10%": 0.03143755358673907,
+      "lift_10%": 1.6269399033705316
+     },
+     {
+      "ordenacao": "sorteio",
+      "companhias": 5959,
+      "precisao_5%": 0.01932311914017837,
+      "lift_5%": 1.0,
+      "precisao_10%": 0.01932311914017837,
+      "lift_10%": 1.0
+     }
+    ],
+    "celulas_em_outros": 0,
+    "celulas_suprimidas": 0
+   }
+  },
+  "amostra_comum": {
+   "empresa_anos": 33668,
+   "companhias": 5825,
+   "positivas": 654,
+   "taxa_de_base": 0.01942497326838541,
+   "ordenacoes": {
+    "celulas": [
+     {
+      "ordenacao": "r2a",
+      "companhias": 5825,
+      "precisao_5%": 0.040973871733966744,
+      "lift_5%": 2.10933992895901,
+      "dif_5%_contra_alavancagem": 0.00831353919239905,
+      "dif_5%_limite_inferior": 0.0,
+      "precisao_10%": 0.033264033264033266,
+      "lift_10%": 1.7124365014273273,
+      "dif_10%_contra_alavancagem": 0.000891000891000894,
+      "dif_10%_limite_inferior": -0.004185413850566079
+     },
+     {
+      "ordenacao": "c1",
+      "companhias": 5825,
+      "precisao_5%": 0.04513064133016627,
+      "lift_5%": 2.3233309362447065,
+      "dif_5%_contra_alavancagem": 0.012470308788598575,
+      "dif_5%_limite_inferior": 0.0023557126030624292,
+      "precisao_10%": 0.03801603801603801,
+      "lift_10%": 1.9570702873455166,
+      "dif_10%_contra_alavancagem": 0.005643005643005641,
+      "dif_10%_limite_inferior": -0.0005894488653109337
+     },
+     {
+      "ordenacao": "alavancagem",
+      "companhias": 5825,
+      "precisao_5%": 0.032660332541567694,
+      "lift_5%": 1.6813579143876165,
+      "precisao_10%": 0.03237303237303237,
+      "lift_10%": 1.6665676665676665
+     },
+     {
+      "ordenacao": "sorteio",
+      "companhias": 5825,
+      "precisao_5%": 0.01942497326838541,
+      "lift_5%": 1.0,
+      "precisao_10%": 0.01942497326838541,
+      "lift_10%": 1.0
+     }
+    ],
+    "celulas_em_outros": 0,
+    "celulas_suprimidas": 0
+   }
+  }
+ },
+ "precisao_nas_celulas": {
+  "empresa_anos": 33668,
+  "companhias": 5825,
+  "positivas": 654,
+  "taxa_de_base": 0.01942497326838541,
+  "topos": {
+   "celulas": [
+    {
+     "sinal": "r2a",
+     "variavel": "alavancagem",
+     "orcamento": "5%",
+     "companhias": 1193,
+     "no_topo": 1744,
+     "positivas_no_topo": 66,
+     "precisao": 0.03784403669724771,
+     "lift": 1.948215638414275
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "alavancagem",
+     "orcamento": "10%",
+     "companhias": 1990,
+     "no_topo": 3434,
+     "positivas_no_topo": 104,
+     "precisao": 0.030285381479324403,
+     "lift": 1.5590951431894404
+    },
+    {
+     "sinal": "c1",
+     "variavel": "alavancagem",
+     "orcamento": "5%",
+     "companhias": 1245,
+     "no_topo": 1744,
+     "positivas_no_topo": 76,
+     "precisao": 0.04357798165137615,
+     "lift": 2.243399826052802
+    },
+    {
+     "sinal": "c1",
+     "variavel": "alavancagem",
+     "orcamento": "10%",
+     "companhias": 2071,
+     "no_topo": 3434,
+     "positivas_no_topo": 129,
+     "precisao": 0.037565521258008154,
+     "lift": 1.933877629533056
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "roa",
+     "orcamento": "5%",
+     "companhias": 1204,
+     "no_topo": 1744,
+     "positivas_no_topo": 51,
+     "precisao": 0.029243119266055047,
+     "lift": 1.5054393569564852
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "roa",
+     "orcamento": "10%",
+     "companhias": 1969,
+     "no_topo": 3434,
+     "positivas_no_topo": 95,
+     "precisao": 0.02766453115899825,
+     "lift": 1.4241734481057389
+    },
+    {
+     "sinal": "c1",
+     "variavel": "roa",
+     "orcamento": "5%",
+     "companhias": 1233,
+     "no_topo": 1744,
+     "positivas_no_topo": 68,
+     "precisao": 0.0389908256880734,
+     "lift": 2.0072524759419803
+    },
+    {
+     "sinal": "c1",
+     "variavel": "roa",
+     "orcamento": "10%",
+     "companhias": 2085,
+     "no_topo": 3434,
+     "positivas_no_topo": 123,
+     "precisao": 0.03581828771112405,
+     "lift": 1.8439298328105882
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "crescimento_das_vendas",
+     "orcamento": "5%",
+     "companhias": 1236,
+     "no_topo": 1744,
+     "positivas_no_topo": 55,
+     "precisao": 0.03153669724770642,
+     "lift": 1.6235130320118958
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "crescimento_das_vendas",
+     "orcamento": "10%",
+     "companhias": 2061,
+     "no_topo": 3434,
+     "positivas_no_topo": 98,
+     "precisao": 0.028538147932440302,
+     "lift": 1.4691473464669726
+    },
+    {
+     "sinal": "c1",
+     "variavel": "crescimento_das_vendas",
+     "orcamento": "5%",
+     "companhias": 1293,
+     "no_topo": 1744,
+     "positivas_no_topo": 60,
+     "precisao": 0.034403669724770644,
+     "lift": 1.7711051258311592
+    },
+    {
+     "sinal": "c1",
+     "variavel": "crescimento_das_vendas",
+     "orcamento": "10%",
+     "companhias": 2150,
+     "no_topo": 3434,
+     "positivas_no_topo": 107,
+     "precisao": 0.031158998252766454,
+     "lift": 1.6040690415506744
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "descricao": {
+  "por_exercicio": {
+   "celulas": [
+    {
+     "exercicio": 2011,
+     "companhias": 2354,
+     "empresa_anos": 2354,
+     "com_roa": 2239,
+     "com_crescimento_das_vendas": 2338,
+     "com_os_dois": 2225,
+     "sem_alavancagem": 34,
+     "na_amostra_comum": 2204,
+     "roa_conta_ausente": 115,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 11,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": 5
+    },
+    {
+     "exercicio": 2012,
+     "companhias": 2733,
+     "empresa_anos": 2733,
+     "com_roa": 2577,
+     "com_crescimento_das_vendas": 2721,
+     "com_os_dois": 2565,
+     "sem_alavancagem": 23,
+     "na_amostra_comum": 2549,
+     "roa_conta_ausente": 156,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 10,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2013,
+     "companhias": 2754,
+     "empresa_anos": 2754,
+     "com_roa": 2612,
+     "com_crescimento_das_vendas": 2744,
+     "com_os_dois": 2603,
+     "sem_alavancagem": 30,
+     "na_amostra_comum": 2583,
+     "roa_conta_ausente": 142,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 9,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2014,
+     "companhias": 2729,
+     "empresa_anos": 2730,
+     "com_roa": 2618,
+     "com_crescimento_das_vendas": 2727,
+     "com_os_dois": 2615,
+     "sem_alavancagem": 24,
+     "na_amostra_comum": 2597,
+     "roa_conta_ausente": 112,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2015,
+     "companhias": 2620,
+     "empresa_anos": 2620,
+     "com_roa": 2517,
+     "com_crescimento_das_vendas": 2607,
+     "com_os_dois": 2505,
+     "sem_alavancagem": 32,
+     "na_amostra_comum": 2480,
+     "roa_conta_ausente": 103,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 11,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2016,
+     "companhias": 2447,
+     "empresa_anos": 2447,
+     "com_roa": 2353,
+     "com_crescimento_das_vendas": 2440,
+     "com_os_dois": 2346,
+     "sem_alavancagem": 32,
+     "na_amostra_comum": 2320,
+     "roa_conta_ausente": 94,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 6,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2017,
+     "companhias": 2452,
+     "empresa_anos": 2452,
+     "com_roa": 2399,
+     "com_crescimento_das_vendas": 2448,
+     "com_os_dois": 2395,
+     "sem_alavancagem": 32,
+     "na_amostra_comum": 2368,
+     "roa_conta_ausente": 53,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2018,
+     "companhias": 2491,
+     "empresa_anos": 2491,
+     "com_roa": 2454,
+     "com_crescimento_das_vendas": 2481,
+     "com_os_dois": 2444,
+     "sem_alavancagem": 33,
+     "na_amostra_comum": 2417,
+     "roa_conta_ausente": 37,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 8,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2019,
+     "companhias": 2319,
+     "empresa_anos": 2319,
+     "com_roa": 2286,
+     "com_crescimento_das_vendas": 2311,
+     "com_os_dois": 2278,
+     "sem_alavancagem": 28,
+     "na_amostra_comum": 2256,
+     "roa_conta_ausente": 33,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 6,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2020,
+     "companhias": 2393,
+     "empresa_anos": 2393,
+     "com_roa": 2368,
+     "com_crescimento_das_vendas": 2384,
+     "com_os_dois": 2359,
+     "sem_alavancagem": 24,
+     "na_amostra_comum": 2339,
+     "roa_conta_ausente": 25,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": 6,
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2021,
+     "companhias": 2575,
+     "empresa_anos": 2575,
+     "com_roa": 2557,
+     "com_crescimento_das_vendas": 2569,
+     "com_os_dois": 2551,
+     "sem_alavancagem": 20,
+     "na_amostra_comum": 2533,
+     "roa_conta_ausente": 18,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2022,
+     "companhias": 2479,
+     "empresa_anos": 2479,
+     "com_roa": 2463,
+     "com_crescimento_das_vendas": 2472,
+     "com_os_dois": 2456,
+     "sem_alavancagem": 21,
+     "na_amostra_comum": 2438,
+     "roa_conta_ausente": 16,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2023,
+     "companhias": 2358,
+     "empresa_anos": 2358,
+     "com_roa": 2347,
+     "com_crescimento_das_vendas": 2353,
+     "com_os_dois": 2342,
+     "sem_alavancagem": 17,
+     "na_amostra_comum": 2327,
+     "roa_conta_ausente": 11,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    },
+    {
+     "exercicio": 2024,
+     "companhias": 2279,
+     "empresa_anos": 2279,
+     "com_roa": 2270,
+     "com_crescimento_das_vendas": 2274,
+     "com_os_dois": 2265,
+     "sem_alavancagem": 8,
+     "na_amostra_comum": 2257,
+     "roa_conta_ausente": 9,
+     "roa_ativo_medio_nao_positivo": 0,
+     "crescimento_das_vendas_conta_ausente": "menos de 5",
+     "crescimento_das_vendas_receita_anterior_nao_positiva": "menos de 5"
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "fora_da_amostra_comum": {
+   "empresa_anos": 1316,
+   "positivas": 22
+  },
+  "por_decil": {
+   "celulas": [
+    {
+     "variavel": "roa",
+     "decil": 1,
+     "companhias": 1443,
+     "empresa_anos": 3371,
+     "fracao_em_alerta_r2a": 0.3598338771877781,
+     "percentil_medio_c1": 67.76210676093241
+    },
+    {
+     "variavel": "roa",
+     "decil": 2,
+     "companhias": 1660,
+     "empresa_anos": 3368,
+     "fracao_em_alerta_r2a": 0.14014251781472684,
+     "percentil_medio_c1": 69.0303100317326
+    },
+    {
+     "variavel": "roa",
+     "decil": 3,
+     "companhias": 1800,
+     "empresa_anos": 3363,
+     "fracao_em_alerta_r2a": 0.08177222717811478,
+     "percentil_medio_c1": 67.56326496043799
+    },
+    {
+     "variavel": "roa",
+     "decil": 4,
+     "companhias": 1875,
+     "empresa_anos": 3367,
+     "fracao_em_alerta_r2a": 0.0692010692010692,
+     "percentil_medio_c1": 67.38775320648328
+    },
+    {
+     "variavel": "roa",
+     "decil": 5,
+     "companhias": 1813,
+     "empresa_anos": 3369,
+     "fracao_em_alerta_r2a": 0.055506084891659244,
+     "percentil_medio_c1": 69.0115642962375
+    },
+    {
+     "variavel": "roa",
+     "decil": 6,
+     "companhias": 1635,
+     "empresa_anos": 3362,
+     "fracao_em_alerta_r2a": 0.046698393813206424,
+     "percentil_medio_c1": 69.84284241743225
+    },
+    {
+     "variavel": "roa",
+     "decil": 7,
+     "companhias": 1598,
+     "empresa_anos": 3366,
+     "fracao_em_alerta_r2a": 0.046939988116458706,
+     "percentil_medio_c1": 71.59945739420873
+    },
+    {
+     "variavel": "roa",
+     "decil": 8,
+     "companhias": 1536,
+     "empresa_anos": 3364,
+     "fracao_em_alerta_r2a": 0.034482758620689655,
+     "percentil_medio_c1": 71.91587425899438
+    },
+    {
+     "variavel": "roa",
+     "decil": 9,
+     "companhias": 1414,
+     "empresa_anos": 3367,
+     "fracao_em_alerta_r2a": 0.041283041283041284,
+     "percentil_medio_c1": 73.40754497810612
+    },
+    {
+     "variavel": "roa",
+     "decil": 10,
+     "companhias": 1384,
+     "empresa_anos": 3371,
+     "fracao_em_alerta_r2a": 0.06526253337288639,
+     "percentil_medio_c1": 77.25890987200694
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 1,
+     "companhias": 2045,
+     "empresa_anos": 3371,
+     "fracao_em_alerta_r2a": 0.2948679916938594,
+     "percentil_medio_c1": 78.79325102062495
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 2,
+     "companhias": 2075,
+     "empresa_anos": 3368,
+     "fracao_em_alerta_r2a": 0.10124703087885986,
+     "percentil_medio_c1": 70.72553155576622
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 3,
+     "companhias": 1965,
+     "empresa_anos": 3363,
+     "fracao_em_alerta_r2a": 0.06749925661611657,
+     "percentil_medio_c1": 69.24402707821248
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 4,
+     "companhias": 1958,
+     "empresa_anos": 3367,
+     "fracao_em_alerta_r2a": 0.05405405405405406,
+     "percentil_medio_c1": 69.64308442680945
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 5,
+     "companhias": 1909,
+     "empresa_anos": 3369,
+     "fracao_em_alerta_r2a": 0.053428317008014245,
+     "percentil_medio_c1": 70.18866458209158
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 6,
+     "companhias": 2009,
+     "empresa_anos": 3362,
+     "fracao_em_alerta_r2a": 0.052647233789411066,
+     "percentil_medio_c1": 70.38710360249615
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 7,
+     "companhias": 2061,
+     "empresa_anos": 3366,
+     "fracao_em_alerta_r2a": 0.05020796197266786,
+     "percentil_medio_c1": 70.55328053989692
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 8,
+     "companhias": 2062,
+     "empresa_anos": 3364,
+     "fracao_em_alerta_r2a": 0.06450653983353151,
+     "percentil_medio_c1": 70.35975852899296
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 9,
+     "companhias": 2082,
+     "empresa_anos": 3367,
+     "fracao_em_alerta_r2a": 0.08583308583308584,
+     "percentil_medio_c1": 70.54675245621928
+    },
+    {
+     "variavel": "crescimento_das_vendas",
+     "decil": 10,
+     "companhias": 2024,
+     "empresa_anos": 3371,
+     "fracao_em_alerta_r2a": 0.11687926431326016,
+     "percentil_medio_c1": 64.3403217521676
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "spearman": {
+   "celulas": [
+    {
+     "sinal": "r2a",
+     "variavel": "roa",
+     "companhias": 5089,
+     "exercicios": 14,
+     "mediana": -0.019340810075561626,
+     "menor": -0.06840217424248957,
+     "maior": 0.041144170666694936
+    },
+    {
+     "sinal": "r2a",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5089,
+     "exercicios": 14,
+     "mediana": -0.22050100036011624,
+     "menor": -0.3047393149931815,
+     "maior": -0.18502987588073574
+    },
+    {
+     "sinal": "c1",
+     "variavel": "roa",
+     "companhias": 5825,
+     "exercicios": 14,
+     "mediana": 0.005106897130768673,
+     "menor": -0.04267121118026983,
+     "maior": 0.04616544569598988
+    },
+    {
+     "sinal": "c1",
+     "variavel": "crescimento_das_vendas",
+     "companhias": 5825,
+     "exercicios": 14,
+     "mediana": -0.08314440616680782,
+     "menor": -0.14313746694951335,
+     "maior": 0.02033962227913816
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "execucao": {
+  "commit": "8835f6249ead9b66d9cc5b29ea692ad654574b83",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-14T02:19:20+00:00",
+  "semente": 20270430,
+  "reamostragens": 10000,
+  "fim": "2026-12-14T02:32:31+00:00",
+  "entradas": {
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "origem": "local"
+   },
+   "fsds": {
+    "sha256": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+    "origem": "local",
+    "trimestres": 68
+   },
+   "intermediaria_us_exp_006_v2": {
+    "sha256": "f62e14372407441f117d82be181633aabbaba1a4a559677305b1b7e0c259604c",
+    "origem": "local"
+   }
+  }
+ }
+}
