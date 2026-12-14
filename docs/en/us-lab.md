@@ -301,7 +301,8 @@ All with the label "exploratory, not registered". Default universe, unless the c
 - **Decisions of 2026-12-14, after US-EXP-009:**
   - the result accepted as it stands: all four readings are "linked", and the confirmation's secondary questions (C1 and R2a) do not reopen;
   - the caveat, also in the short report, with no number changed: the top chosen within the ROA or growth cells does not compare like for like with the free ranking by leverage. Leverage chooses at will among the low-performance company-years, where the outcome concentrates; the top within the cells is forced to spread across all deciles. The card did not measure leverage within the same cells, and this will not be measured now. Therefore, the result does not show that R2a hits less than leverage;
-  - the rise of C1's coefficient within the ROA deciles, relative to the one within the leverage deciles, is recorded as compatible with Kothari, Leone and Wasley (2005): high-ROA companies have high accruals from their own performance, and comparing within ROA removes this noise. It is a compatibility, not the explanation.
+  - the rise of C1's coefficient within the ROA deciles, relative to the one within the leverage deciles, is recorded as compatible with Kothari, Leone and Wasley (2005): high-ROA companies have high accruals from their own performance, and comparing within ROA removes this noise. It is a compatibility, not the explanation;
+  - in the confirmation, the two secondary questions within ROA deciles and, separately, within sales-growth deciles, in the final analysis, alongside the v1 descriptions, as description only, with no test and outside Holm (preregistration draft, section 1.3).
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)

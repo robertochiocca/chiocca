@@ -368,3 +368,28 @@ def test_caminhos_da_secao_6_e_nada_antes_do_congelamento(tmp_path: Path) -> Non
         relatorio.confere_destinos(destinos.values(), ensaio=True, registro=sem)
     relatorio.confere_destinos([tmp_path / "x.md", raiz / "docs/confirmacao-eua-ensaio.md"], ensaio=True)  # fora
     assert not any(p.exists() for p in relatorio.PASTAS.values())
+
+
+def test_as_secundarias_nos_decis_de_desempenho_so_na_final_e_so_descricao() -> None:
+    """As duas secundárias dentro dos decis de ROA e de crescimento das vendas (decisão de Roberto de 14/12/2026): só
+    na final, ao lado do v1, com a nota de que são só descrição, e os números do JSON; a C1 sem z e sem p."""
+    r = _r("final")
+    for lang, doc in _docs(r).items():
+        t = relatorio.T[lang]
+        assert t["secundarias_desempenho"] in doc and t["secundarias_desempenho_nota"] in doc
+        assert doc.index(t["crescimento_das_vendas"]) < doc.index(t["secundarias_desempenho"])
+        for nome in ("roa", "crescimento_das_vendas"):
+            assert t[f"r2a_{nome}"] in doc and t[f"c1_{nome}"] in doc
+            c1 = doc[doc.index(t[f"c1_{nome}"]) :]
+            c1 = c1[: c1.index("\n#", 1)]
+            assert f"| {t['z']} |" not in c1 and f"| {t['p']} |" not in c1 and f"| {t['coeficiente']} |" in c1
+    for nome in ("inter", "leitura"):
+        assert relatorio.T["pt"]["secundarias_desempenho"] not in relatorio.documento(_r(nome), "pt")
+    trocado = copy.deepcopy(r)
+    c1 = {"coeficiente": 0.5635, "erro": 0.1, "intervalo_95": [0.3675, 0.7595]}
+    trocado["descricoes"]["c1_nos_decis_de_roa"] |= c1
+    trocado["descricoes"]["r2a_nos_decis_de_crescimento_das_vendas"]["dr"] = 0.012345
+    pt, en = relatorio.documento(trocado, "pt"), relatorio.documento(trocado, "en")
+    assert "| Coeficiente do percentil da C1 | 0,5635 |" in pt and "| 0,3675 a 0,7595 |" in pt
+    assert "| Coefficient of the C1 percentile | 0.5635 |" in en and "0.3675 to 0.7595" in en
+    assert "1,23 p.p." in pt and "1.23 pp" in en and "1,23 p.p." not in relatorio.documento(r, "pt")

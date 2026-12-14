@@ -301,7 +301,8 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões de 14/12/2026, depois do US-EXP-009:**
   - o resultado aceito como está: as quatro leituras são "ligado", e as secundárias da confirmação (a C1 e o R2a) não reabrem;
   - a ressalva, também no relatório curto, sem mudar nenhum número: o topo escolhido dentro das células de ROA ou de crescimento não se compara de igual para igual com a ordenação livre pela alavancagem. A alavancagem escolhe à vontade entre as empresa-anos de desempenho baixo, onde o desfecho se concentra; o topo dentro das células é obrigado a se espalhar por todos os decis. A ficha não mediu a alavancagem dentro das mesmas células, e isso não será medido agora. Por isso, o resultado não mostra que o R2a acerta menos que a alavancagem;
-  - a subida do coeficiente da C1 dentro dos decis de ROA, em relação ao de dentro dos decis de alavancagem, fica registrada como compatível com Kothari, Leone e Wasley (2005): companhias de ROA alto têm accruals altos pelo próprio desempenho, e comparar dentro do ROA tira esse ruído. É uma compatibilidade, não a explicação.
+  - a subida do coeficiente da C1 dentro dos decis de ROA, em relação ao de dentro dos decis de alavancagem, fica registrada como compatível com Kothari, Leone e Wasley (2005): companhias de ROA alto têm accruals altos pelo próprio desempenho, e comparar dentro do ROA tira esse ruído. É uma compatibilidade, não a explicação;
+  - na confirmação, as duas secundárias dentro dos decis de ROA e, à parte, dentro dos de crescimento das vendas, na análise final, ao lado das descrições do v1, só como descrição, sem teste e fora do Holm (rascunho do pré-registro, seção 1.3).
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)

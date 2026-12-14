@@ -183,12 +183,13 @@ def valores_r2a(u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, 
     return np.array(out, dtype=float)
 
 
-def teste_c1(u: pd.DataFrame) -> dict[str, Any]:
-    """A C1 (seção 1.2): o coeficiente do percentil da C1 numa logística com as dummies dos decis de alavancagem e o
-    erro agrupado por companhia pela linearização (`poder_r2a.logistica_c1`); z = coeficiente ÷ erro."""
+def teste_c1(u: pd.DataFrame, valor: str = "alavancagem") -> dict[str, Any]:
+    """A C1 (seção 1.2): o coeficiente do percentil da C1 numa logística com as dummies dos decis de `valor` (na
+    secundária, a alavancagem) e o erro agrupado por companhia pela linearização (`poder_r2a.logistica_c1`);
+    z = coeficiente ÷ erro."""
     beta, erro = poder_r2a.logistica_c1(
         u.exercicio.to_numpy(np.int64),
-        u.alavancagem.to_numpy(float),
+        u[valor].to_numpy(float),
         u[poder_r2a.COLUNAS_C1].to_numpy(float),
         u.positiva.to_numpy(bool),
         u.cd_cvm.to_numpy(),
@@ -262,6 +263,32 @@ def nos_decis_de_desempenho(
     for nome, f in DESEMPENHO.items():
         v = valores_das_contas(u, detalhe, f)
         out[f"v1_nos_decis_de_{nome}"] = dr_nos_decis(u.assign(**{nome: v}), {"v1": alerta}, nome, 0)["v1"]
+    return out
+
+
+def secundarias_nos_decis_de_desempenho(
+    u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]], alerta_r2a: np.ndarray
+) -> dict[str, dict[str, Any]]:
+    """As duas secundárias dentro dos decis de ROA e, à parte, dentro dos decis de crescimento das vendas, na final, ao
+    lado das descrições do v1 (seção 1.3; decisão de Roberto de 14/12/2026), com as definições e os decis de cada
+    exercício de `nos_decis_de_desempenho`: o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens;
+    a C1 pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização
+    (`teste_c1`, trocando só a variável dos decis), e o coeficiente ± 1,96 × erro como descrição. Só descrição: sem
+    teste e sem z, fora do Holm; não decide nada e não muda as fronteiras."""
+    out: dict[str, dict[str, Any]] = {}
+    for nome, f in DESEMPENHO.items():
+        v = valores_das_contas(u, detalhe, f)
+        ud = u.assign(**{nome: v})
+        out[f"r2a_nos_decis_de_{nome}"] = dr_nos_decis(ud, {"r2a": alerta_r2a}, nome, 0)["r2a"]
+        c1 = teste_c1(ud, nome)
+        b, e = c1["coeficiente"], c1["erro"]
+        out[f"c1_nos_decis_de_{nome}"] = {
+            "empresa_anos": conta(len(u)),
+            "sem_valor_para_os_decis": conta(int(np.isnan(v).sum())),
+            "coeficiente": b,
+            "erro": e,
+            "intervalo_95": [b - Z_95 * e, b + Z_95 * e] if c1["z"] is not None else None,
+        }
     return out
 
 
@@ -492,6 +519,8 @@ def analisa(
     if a.papel != analises.DESCRICAO:
         descricoes["jackknife_por_exercicio"] = jackknife_por_exercicio(u, alertas["v1"])
         descricoes |= nos_decis_de_desempenho(u, detalhe, alertas["v1"])
+    if a.papel == analises.FINAL:  # as secundárias também, só como descrição (decisão de Roberto de 14/12/2026)
+        descricoes |= secundarias_nos_decis_de_desempenho(u, detalhe, alertas["r2a"])
     if valores_extra is not None:
         z2 = valores_z2(u, detalhe, valores_extra[2])
         descricoes["v1_nos_decis_do_z2"] = dr_nos_decis(u.assign(z2=z2), {"v1": alertas["v1"]}, "z2", 0)["v1"]

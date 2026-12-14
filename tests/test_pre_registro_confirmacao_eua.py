@@ -532,3 +532,48 @@ def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -
         for frase in limitacao[lingua]:
             assert frase in sete, (lingua, frase)
         assert sete.index("(h)") < sete.index("EUA-19")
+
+
+def test_secundarias_nos_decis_de_desempenho_nas_descricoes() -> None:
+    """Decisão de Roberto de 14/12/2026: na final, ao lado das descrições do v1, as duas secundárias dentro dos decis de
+    ROA e, à parte, dentro dos de crescimento das vendas (o R2a pela DR do alerta, sem reamostragens; a C1 pelo
+    coeficiente na logística com as dummies desses decis, com o erro pela linearização), só descrição, fora do Holm,
+    com o motivo escrito no rascunho; as funções citadas existem no código."""
+    import inspect
+
+    from chiocca.confirmacao_eua import calculo
+
+    assert callable(calculo.secundarias_nos_decis_de_desempenho)
+    assert inspect.signature(calculo.teste_c1).parameters["valor"].default == "alavancagem"
+    frases = {
+        "pt": [
+            "**As secundárias dentro dos decis de ROA e de crescimento das vendas (decisão de Roberto de "
+            "14/12/2026):**",
+            "na final, ao lado das descrições do v1 nos decis do Z'', de ROA e de crescimento das vendas",
+            "`calculo.secundarias_nos_decis_de_desempenho`",
+            "o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens",
+            "a C1 pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização",
+            "`calculo.teste_c1`, trocando só a variável dos decis",
+            "Só descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras.",
+            "Motivo: se uma secundária passar em 2031, a primeira pergunta de quem ler será se a ligação é só "
+            "desempenho, e a resposta deve vir de exercícios ainda não vistos",
+        ],
+        "en": [
+            "**The secondary questions within ROA and sales-growth deciles (Roberto's decision of 2026-12-14):**",
+            "at the final, alongside the v1 descriptions in the Z'', ROA and sales-growth deciles",
+            "`calculo.secundarias_nos_decis_de_desempenho`",
+            "R2a by the RD of the alert, by the same function as the main question, without resamples",
+            "C1 by the coefficient of the percentile in the logistic regression with the dummies of these deciles, "
+            "with the error by linearization",
+            "`calculo.teste_c1`, changing only the decile variable",
+            "Description only: no test, outside Holm; it decides nothing and does not change the boundaries.",
+            "Reason: if a secondary question passes in 2031, the first question of whoever reads it will be whether "
+            "the link is only performance, and the answer should come from fiscal years not yet seen",
+        ],
+    }
+    v1 = {"pt": "**Os decis de ROA e de crescimento das vendas", "en": "**The ROA and sales-growth deciles"}
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        assert secao.index(v1[lingua]) < secao.index(frases[lingua][0])  # ao lado das descrições do v1, depois delas

@@ -105,6 +105,17 @@ T: dict[str, dict[str, str]] = {
         "z2": "### O alerta do v1 dentro dos decis do Z''",
         "roa": "### O alerta do v1 dentro dos decis de ROA",
         "crescimento_das_vendas": "### O alerta do v1 dentro dos decis de crescimento das vendas",
+        "secundarias_desempenho": "### As secundárias dentro dos decis de ROA e de crescimento das vendas",
+        "secundarias_desempenho_nota": (
+            "Na final, ao lado do v1: o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens; a C1 "
+            "pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização. Só "
+            "descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras."
+        ),
+        "r2a_roa": "#### O alerta do R2a dentro dos decis de ROA",
+        "r2a_crescimento_das_vendas": "#### O alerta do R2a dentro dos decis de crescimento das vendas",
+        "c1_roa": "#### A C1 dentro dos decis de ROA",
+        "c1_crescimento_das_vendas": "#### A C1 dentro dos decis de crescimento das vendas",
+        "intervalo_c1": "Coeficiente ± 1,96 × erro (descrição)",
         "sem_entrega": "### Empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte",
         "limitacoes": "## As limitações herdadas, por exercício (só descrição, sem o desfecho)",
         "emenda_parcial": "## A 10-K/A como versão usada, por exercício (EUA-19; só descrição, sem o desfecho)",
@@ -254,6 +265,18 @@ T: dict[str, dict[str, str]] = {
         "z2": "### The v1 alert within Z'' deciles",
         "roa": "### The v1 alert within ROA deciles",
         "crescimento_das_vendas": "### The v1 alert within sales-growth deciles",
+        "secundarias_desempenho": "### The secondary questions within ROA and sales-growth deciles",
+        "secundarias_desempenho_nota": (
+            "In the final, beside v1: R2a by the RD of the alert, by the same function as the main question, with no "
+            "resamples; C1 by the coefficient of the percentile in the logistic regression with the dummies of these "
+            "deciles, with the error by linearization. Description only: no test, outside Holm; it decides nothing "
+            "and does not change the boundaries."
+        ),
+        "r2a_roa": "#### The R2a alert within ROA deciles",
+        "r2a_crescimento_das_vendas": "#### The R2a alert within sales-growth deciles",
+        "c1_roa": "#### C1 within ROA deciles",
+        "c1_crescimento_das_vendas": "#### C1 within sales-growth deciles",
+        "intervalo_c1": "Coefficient ± 1.96 × error (description)",
         "sem_entrega": "### Company-years whose company filed no 10-K, 10-Q or 8-K after the cut-off",
         "limitacoes": "## The inherited limitations, by fiscal year (description only, without the outcome)",
         "emenda_parcial": (
@@ -540,6 +563,17 @@ def _secundarias(r: Mapping[str, Any], lang: str) -> list[str]:
     return out + ["", t["r2a"], ""] + _tabela(cab, linhas_r2a)
 
 
+def _c1_descricao(m: Mapping[str, Any], lang: str) -> list[list[str]]:
+    """As linhas da C1 dentro dos decis de ROA ou de crescimento das vendas: só descrição, sem z nem p."""
+    t = T[lang]
+    linhas = [[t[k], contagem(m[k], lang)] for k in ("empresa_anos", "sem_valor_para_os_decis")]
+    linhas += [[t["coeficiente"], numero(m["coeficiente"], 4, lang)], [t["erro_c1"], numero(m["erro"], 4, lang)]]
+    if m.get("intervalo_95"):
+        a, b = m["intervalo_95"]
+        linhas.append([t["intervalo_c1"], f"{numero(a, 4, lang)} {t['ate']} {numero(b, 4, lang)}"])
+    return linhas
+
+
 def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
     t = T[lang]
     if not d:
@@ -556,6 +590,13 @@ def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
     for nome in ("roa", "crescimento_das_vendas"):
         if f"v1_nos_decis_de_{nome}" in d:
             out += ["", t[nome], ""] + _tabela(cab, _medidas(d[f"v1_nos_decis_de_{nome}"], lang))
+    if any(k.startswith(("r2a_nos_decis_de_", "c1_nos_decis_de_")) for k in d):
+        out += ["", t["secundarias_desempenho"], "", t["secundarias_desempenho_nota"]]
+        for nome in ("roa", "crescimento_das_vendas"):
+            if f"r2a_nos_decis_de_{nome}" in d:
+                out += ["", t[f"r2a_{nome}"], ""] + _tabela(cab, _medidas(d[f"r2a_nos_decis_de_{nome}"], lang))
+            if f"c1_nos_decis_de_{nome}" in d:
+                out += ["", t[f"c1_{nome}"], ""] + _tabela(cab, _c1_descricao(d[f"c1_nos_decis_de_{nome}"], lang))
     if "sem_entrega_depois_do_corte" in d:
         linhas = [[a, contagem(v, lang)] for a, v in d["sem_entrega_depois_do_corte"].items()]
         out += ["", t["sem_entrega"], ""] + _tabela([t["exercicio"], t["empresa_anos"]], linhas)

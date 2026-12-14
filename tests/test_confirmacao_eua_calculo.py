@@ -347,6 +347,11 @@ def test_intermediaria_e_final_do_ensaio_de_ponta_a_ponta() -> None:
     assert r2["fracao"] == {"observadas": len(u), "planejadas": plan, "observada": len(u) / plan, "esperada": 1.0}
     assert list(r2["descricoes"]["jackknife_por_exercicio"]) == [f"sem_{a}" for a in range(2018, 2023)]  # 5 valores
     assert {"v1_nos_decis_de_roa", "v1_nos_decis_de_crescimento_das_vendas"} <= set(r2["descricoes"])
+    u2 = calculo.universo(calculo.com_desfecho(s, FINAL, datas)[0], FINAL)
+    a2 = poder_r2a.alerta_r2a(u2, calculo.valores_r2a(u2, detalhe))
+    for chave, m in calculo.secundarias_nos_decis_de_desempenho(u2, detalhe, a2).items():
+        assert r2["descricoes"][chave] == m  # as secundárias nos decis de desempenho, só descrição, só na final
+    assert not any(k.startswith(("r2a_nos_decis_de_", "c1_nos_decis_de_")) for k in r1["descricoes"])
     json.dumps(r2, allow_nan=False)
 
     r3 = calculo.analisa(
@@ -397,13 +402,8 @@ def test_roa_e_crescimento_das_vendas_a_mao() -> None:
     assert list(calculo.DESEMPENHO) == ["roa", "crescimento_das_vendas"]
 
 
-def test_dr_nos_decis_de_roa_e_de_crescimento_a_mao() -> None:
-    """Dois exercícios com 20 empresa-anos cada (i de 0 a 19) e 3 sem valor. Em alerta: i par; positivas: i = 0 e
-    i = 4. ROA = (i + 1) ÷ 1.000 (no segundo exercício, × 100: os decis são os de cada exercício): o decil d tem
-    i = 2d e 2d + 1, um em alerta e um fora; só os decis 0 e 2 têm DR 1, os outros 0: DR = 2 ÷ 10 = 0,2. Crescimento
-    das vendas na ordem 0, 2, 1, 3, 4, 5, …, 19: o decil 0 (i = 0 e 2) só tem empresa-anos em alerta, e o decil 1
-    (i = 1 e 3) só fora: os dois ficam fora; entre os 8 que ficam, só o decil 2 (i = 4 e 5) tem DR 1: DR = 1 ÷ 8 =
-    0,125. As 6 sem valor (sem lucro ou sem receita em t−1 positiva, ou sem o detalhe) ficam fora e são contadas."""
+def _desempenho_a_mao() -> tuple[pd.DataFrame, dict[tuple[str, str], dict[str, Any]]]:
+    """Os dados do teste à mão dos decis de ROA e de crescimento das vendas (descritos nele)."""
     ordem = [0, 2, 1, 3, *range(4, 20)]
     linhas, detalhe = [], {}
     for ano, escala in ((2018, 1.0), (2019, 100.0)):
@@ -423,7 +423,17 @@ def test_dr_nos_decis_de_roa_e_de_crescimento_a_mao() -> None:
             elif i == 21:
                 detalhe[chave] = {"contas_t": _contas(lucro_liquido=5.0, ativo_total=10.0, receita_liquida=100.0),
                                   "contas_t1": _contas(ativo_total=-10.0, receita_liquida=-5.0)}  # fmt: skip
-    u = pd.DataFrame(linhas)
+    return pd.DataFrame(linhas), detalhe
+
+
+def test_dr_nos_decis_de_roa_e_de_crescimento_a_mao() -> None:
+    """Dois exercícios com 20 empresa-anos cada (i de 0 a 19) e 3 sem valor. Em alerta: i par; positivas: i = 0 e
+    i = 4. ROA = (i + 1) ÷ 1.000 (no segundo exercício, × 100: os decis são os de cada exercício): o decil d tem
+    i = 2d e 2d + 1, um em alerta e um fora; só os decis 0 e 2 têm DR 1, os outros 0: DR = 2 ÷ 10 = 0,2. Crescimento
+    das vendas na ordem 0, 2, 1, 3, 4, 5, …, 19: o decil 0 (i = 0 e 2) só tem empresa-anos em alerta, e o decil 1
+    (i = 1 e 3) só fora: os dois ficam fora; entre os 8 que ficam, só o decil 2 (i = 4 e 5) tem DR 1: DR = 1 ÷ 8 =
+    0,125. As 6 sem valor (sem lucro ou sem receita em t−1 positiva, ou sem o detalhe) ficam fora e são contadas."""
+    u, detalhe = _desempenho_a_mao()
     x = u.em_alerta.to_numpy(bool)
     d = calculo.nos_decis_de_desempenho(u, detalhe, x)
     assert list(d) == ["v1_nos_decis_de_roa", "v1_nos_decis_de_crescimento_das_vendas"]
@@ -436,6 +446,71 @@ def test_dr_nos_decis_de_roa_e_de_crescimento_a_mao() -> None:
     for nome, f in calculo.DESEMPENHO.items():  # a mesma função da principal, com a coluna pronta
         v = calculo.valores_das_contas(u, detalhe, f)
         assert calculo.dr_nos_decis(u.assign(c=v), {"v1": x}, "c", 0)["v1"] == d[f"v1_nos_decis_de_{nome}"]
+
+
+def test_secundarias_nos_decis_de_roa_e_de_crescimento() -> None:
+    """As duas secundárias dentro dos decis de ROA e, à parte, dentro dos de crescimento das vendas, na final, só como
+    descrição (decisão de Roberto de 14/12/2026). O R2a, à mão, nos dados do teste do v1 com o alerta do R2a nas mesmas
+    empresa-anos: as mesmas DR (0,2 e 0,125), sem erro, sem z e sem intervalo. A C1, na tabela sintética, é a conta da
+    secundária (`poder_r2a.logistica_c1`) trocando só a variável dos decis, com o intervalo como descrição e sem z."""
+    u, detalhe = _desempenho_a_mao()
+    x = u.em_alerta.to_numpy(bool)
+    d = calculo.secundarias_nos_decis_de_desempenho(u, detalhe, x)
+    assert list(d) == [
+        "r2a_nos_decis_de_roa",
+        "c1_nos_decis_de_roa",
+        "r2a_nos_decis_de_crescimento_das_vendas",
+        "c1_nos_decis_de_crescimento_das_vendas",
+    ]
+    roa, cresc = d["r2a_nos_decis_de_roa"], d["r2a_nos_decis_de_crescimento_das_vendas"]
+    assert roa["dr"] == pytest.approx(0.2, abs=1e-15) and cresc["dr"] == pytest.approx(0.125, abs=1e-15)
+    for m in (roa, cresc):
+        assert m["sem_valor_para_os_decis"] == 6 and m["erro"] is None and m["z"] is None and m["intervalo_95"] is None
+    v1 = calculo.nos_decis_de_desempenho(u, detalhe, x)
+    for nome in calculo.DESEMPENHO:  # o mesmo alerta, a mesma função: a mesma descrição do v1
+        assert d[f"r2a_nos_decis_de_{nome}"] == v1[f"v1_nos_decis_de_{nome}"]
+
+    s, detalhe, datas = _tabela(range(2018, 2023), n=200)
+    rng = np.random.default_rng(14122026)  # o lucro e a receita, que a tabela sintética não traz; 1 em 10 sem lucro
+    detalhe = {
+        k: x
+        | {
+            "contas_t": x["contas_t"]
+            | {
+                "lucro_liquido": None if i % 10 == 0 else float(rng.normal(40, 120)),
+                "receita_liquida": float(rng.uniform(800, 1200)),
+            },
+            "contas_t1": x["contas_t1"] | {"receita_liquida": float(rng.uniform(800, 1200))},
+        }
+        for i, (k, x) in enumerate(detalhe.items())
+    }
+    u = calculo.universo(calculo.com_desfecho(s, FINAL, datas)[0], FINAL)
+    alerta = poder_r2a.alerta_r2a(u, calculo.valores_r2a(u, detalhe))
+    d = calculo.secundarias_nos_decis_de_desempenho(u, detalhe, alerta)
+    assert 0 < d["c1_nos_decis_de_roa"]["sem_valor_para_os_decis"] < len(u)
+    assert d["c1_nos_decis_de_crescimento_das_vendas"]["sem_valor_para_os_decis"] == 0
+    for nome, f in calculo.DESEMPENHO.items():
+        v = calculo.valores_das_contas(u, detalhe, f)
+        assert d[f"r2a_nos_decis_de_{nome}"] == calculo.dr_nos_decis(u.assign(c=v), {"r2a": alerta}, "c", 0)["r2a"]
+        beta, erro = poder_r2a.logistica_c1(
+            u.exercicio.to_numpy(np.int64),
+            v,
+            u[poder_r2a.COLUNAS_C1].to_numpy(float),
+            u.positiva.to_numpy(bool),
+            u.cd_cvm.to_numpy(),
+        )
+        assert math.isfinite(beta) and math.isfinite(erro) and erro > 0
+        c1 = d[f"c1_nos_decis_de_{nome}"]
+        assert c1 == {
+            "empresa_anos": len(u),
+            "sem_valor_para_os_decis": int(np.isnan(v).sum()),
+            "coeficiente": beta,
+            "erro": erro,
+            "intervalo_95": [beta - calculo.Z_95 * erro, beta + calculo.Z_95 * erro],
+        }
+        assert "z" not in c1 and "p" not in c1  # só descrição: fora do Holm
+    sem = calculo.secundarias_nos_decis_de_desempenho(u.assign(positiva=False), detalhe, alerta)
+    assert sem["c1_nos_decis_de_roa"]["coeficiente"] is None and sem["c1_nos_decis_de_roa"]["intervalo_95"] is None
 
 
 def test_leitura_anual_so_descreve() -> None:
