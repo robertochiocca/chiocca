@@ -105,3 +105,57 @@ def test_a_fila_do_laboratorio_cita_a_ficha_em_pt_e_en() -> None:
         assert rodou in secao and all(f"]({x})" in secao and (caminho.parent / x).is_file() for x in links)
         fila = texto[texto.index("Os quatro primeiros" if lingua == "pt" else "The first four") :]
         assert rodou in fila.split("\n")[0]
+
+
+def test_a_decisao_de_roberto_de_14_12_no_laboratorio_e_no_relatorio_curto() -> None:
+    """A decisão de Roberto de 14/12/2026 sobre o resultado: aceito como está, as secundárias não reabrem, a ressalva
+    sobre o topo dentro das células (no laboratório e numa linha do relatório curto, sem mudar nenhum número) e a C1
+    dentro dos decis de ROA como compatível com Kothari, Leone e Wasley (2005), não como a explicação."""
+    casos = {
+        "pt": (
+            RAIZ / "docs" / "laboratorio-eua.md",
+            RAIZ / "docs" / "laboratorio" / "relatorios" / "US-EXP-009-v1.md",
+            "- **Decisões de 14/12/2026, depois do US-EXP-009:**",
+            "Roberto aceitou o resultado como está em 14/12/2026",
+            "e o resultado foi aceito em 14/12/2026, com uma ressalva (seção 8)",
+            "- **Decisão de Roberto de 14/12/2026:** o resultado aceito como está",
+            (
+                'o resultado aceito como está: as quatro leituras são "ligado", e as secundárias da confirmação (a C1 '
+                "e o R2a) não reabrem",
+                "não se compara de igual para igual com a ordenação livre pela alavancagem",
+                "o topo dentro das células é obrigado a se espalhar por todos os decis",
+                "A ficha não mediu a alavancagem dentro das mesmas células, e isso não será medido agora",
+                "o resultado não mostra que o R2a acerta menos que a alavancagem",
+            ),
+            ("compatível com Kothari, Leone e Wasley (2005)", "É uma compatibilidade, não a explicação"),
+        ),
+        "en": (
+            RAIZ / "docs" / "en" / "us-lab.md",
+            RAIZ / "docs" / "en" / "lab" / "reports" / "US-EXP-009-v1.md",
+            "- **Decisions of 2026-12-14, after US-EXP-009:**",
+            "Roberto accepted the result as it stands on 2026-12-14",
+            "and the result was accepted on 2026-12-14, with a caveat (section 8)",
+            "- **Roberto's decision of 2026-12-14:** the result accepted as it stands",
+            (
+                'the result accepted as it stands: all four readings are "linked", and the confirmation\'s secondary '
+                "questions (C1 and R2a) do not reopen",
+                "does not compare like for like with the free ranking by leverage",
+                "the top within the cells is forced to spread across all deciles",
+                "The card did not measure leverage within the same cells, and this will not be measured now",
+                "the result does not show that R2a hits less than leverage",
+            ),
+            ("compatible with Kothari, Leone and Wasley (2005)", "It is a compatibility, not the explanation"),
+        ),
+    }
+    for lingua, (lab, rel, titulo, secao_6, fila, linha, ressalva, c1) in casos.items():
+        texto, relatorio = lab.read_text(encoding="utf-8"), rel.read_text(encoding="utf-8")
+        bloco = texto[texto.index(titulo) :]
+        bloco = bloco[: bloco.index("\n- **", 1)]
+        assert all(x in bloco for x in ressalva + c1), lingua
+        assert secao_6 in texto and fila in texto
+        assert "a decisão sobre o resultado é de Roberto" not in texto
+        assert "the decision on the result is Roberto's" not in texto
+        # A ressalva entra como uma linha só do relatório curto, depois do relatório, e não fala da C1.
+        linhas = [x for x in relatorio.splitlines() if x.startswith(linha)]
+        assert len(linhas) == 1 and all(x.split(": ", 1)[-1] in linhas[0] for x in ressalva[1:])
+        assert "Kothari" not in linhas[0] and relatorio.index(linhas[0]) > relatorio.index("\n## ")
