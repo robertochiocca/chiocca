@@ -221,8 +221,8 @@ def test_limitacoes_do_desfecho_e_das_medidas_do_plano_de_09_12() -> None:
         secao = _secao(texto, TITULOS[lingua][0])
         for frase in (*frases[lingua], *numeros[lingua]):
             assert frase in secao, (lingua, frase)
-        itens = re.findall(r"^- \*\*\(([a-i])\) ", secao, re.M)
-        assert itens == list("abcdefghi")
+        itens = re.findall(r"^- \*\*\(([a-z])\) ", secao, re.M)
+        assert itens == list("abcdefghij")
         assert "`chiocca/sinais/mscore.py`" in secao and "`NetCashProvidedByUsedInOperatingActivities`" in secao
         e = "e" if lingua == "pt" else "and"
         referencias = _secao(texto, "## 11. ")
@@ -599,3 +599,62 @@ def test_secundarias_nos_decis_de_desempenho_nas_descricoes() -> None:
         for frase in frases[lingua]:
             assert frase in secao, (lingua, frase)
         assert secao.index(v1[lingua]) < secao.index(frases[lingua][0])  # ao lado das descrições do v1, depois delas
+
+
+def test_limitacao_j_da_injecao_sintetica_com_os_numeros_do_us_exp_010() -> None:
+    """Decisão de Roberto de 14/12/2026, item 2: na seção 7, o item (j), ao lado do (b), só interpretação (sem mudar o
+    desenho, as fronteiras, os testes nem as secundárias). Os números citados vêm de US-EXP-010-v1.json, e as leituras
+    que o texto afirma (o v1 sensível à receita desde 1% e só em 10% na despesa, a C1 sensível às duas desde 1%, o R2a
+    contrário nas duas, o M-score calculável em cerca de um quarto) são conferidas no resultado; a margem não entra."""
+    from chiocca.laboratorio.eua import us_exp_005 as e5
+    from chiocca.laboratorio.eua import us_exp_010_textos as textos
+
+    res = _json(RESULTADOS / "US-EXP-010-v1.json")
+    med = {(c["mecanica"], c["sinal"], c["tamanho"]): c for c in res["medidas"]["celulas"]}
+    tamanhos = (0.01, 0.02, 0.05, 0.1)
+    s, z, c = "sensivel", "sem_diferenca_distinguivel", "na_direcao_contraria"
+    assert [med[("receita", "v1", t)]["leitura"] for t in tamanhos] == [s] * 4
+    assert [med[("despesa", "v1", t)]["leitura"] for t in tamanhos] == [z, c, z, s]
+    assert med[("despesa", "C1", 0.01)]["leitura"] == med[("receita", "C1", 0.01)]["leitura"] == s
+    assert all(med[(m, "R2a", t)]["leitura"] == c for m in ("despesa", "receita") for t in tamanhos)
+    assert [med[("despesa", "dpo", t)]["leitura"] for t in tamanhos] == [c] * 4
+    elegiveis = res["elegibilidade"]["despesa"]["empresa_anos"]
+    assert 0.2 < med[("despesa", "mscore", 0.01)]["empresa_anos"] / elegiveis < 0.3
+    titulos = {
+        "pt": ("**A limitação de interpretação da injeção sintética, ao lado do (b) (US-EXP-010; decisão de Roberto de "
+               "14/12/2026).** Só interpretação: não muda o desenho, as fronteiras, os testes nem as secundárias.",
+               "- **(j) O que o v1 e as secundárias enxergam (US-EXP-010, exploratório, não registrado; decisão de "
+               "Roberto de 14/12/2026).**",
+               ("não mostra que o v1 detecta manipulação por accruals em geral", "ele mede o prazo de fornecedores",
+                "escrita antes de ver os dados reservados", "quando a tag de fornecedores inclui as despesas a pagar",
+                "os da margem não entram"),
+               "](laboratorio/resultados/US-EXP-010-v1.md)"),
+        "en": ("**The interpretation limitation from the synthetic injection, alongside (b) (US-EXP-010; Roberto's "
+               "decision of 2026-12-14).** Interpretation only: it does not change the design, the boundaries, the "
+               "tests or the secondary questions.",
+               "- **(j) What v1 and the secondary questions see (US-EXP-010, exploratory, not registered; Roberto's "
+               "decision of 2026-12-14).**",
+               ("does not show that v1 detects accrual manipulation in general", "it measures the payables period",
+                "written before seeing the reserved data", "when the payables tag includes accrued expenses",
+                "the margin numbers do not go in"),
+               "](lab/results/US-EXP-010-v1.md)"),
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        titulo, item, frases, link = titulos[lingua]
+        secao = _secao(texto, TITULOS[lingua][0])
+        assert titulo in secao and secao.index(titulo) < secao.index(item)
+        j = next(x for x in secao.splitlines() if x.startswith(item))
+        numeros = (
+            *(e5._pp(med[k]["diferenca"], lingua) for k in (("receita", "v1", 0.01), ("despesa", "v1", 0.1))),
+            e5._n(med[("despesa", "mscore", 0.01)]["empresa_anos"], lingua),
+            e5._n(elegiveis, lingua),
+            e5._n(textos._tag_larga(res), lingua),
+            *(e5._pp(med[(m, "C1", 0.01)]["diferenca"], lingua) for m in ("despesa", "receita")),
+        )
+        esperado = {
+            "pt": ("+0,62 p.p.", "+1,83 p.p.", "7.472", "29.138", "2.860", "+0,28 p.p.", "+3,40 p.p."),
+            "en": ("+0.62 pp", "+1.83 pp", "7,472", "29,138", "2,860", "+0.28 pp", "+3.40 pp"),
+        }
+        assert numeros == esperado[lingua]
+        assert all(x in j for x in (*numeros, *frases, link)), lingua
+        assert "86,55" not in j and "86.55" not in j and "66,9" not in j and "66.9" not in j
