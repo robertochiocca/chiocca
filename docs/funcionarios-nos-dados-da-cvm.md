@@ -4,7 +4,7 @@ Verificação pedida por Roberto em 14/12/2026. Só contagens agregadas de compa
 
 ## Resposta curta
 
-- **Onde:** só o Formulário de Referência (FRE) traz o número de empregados de forma estruturada. Nos outros conjuntos que o projeto já tem (DFP, FCA e IPE de 2010 a 2024 e o cadastro), nenhum arquivo dentro dos zips e nenhuma coluna tem no nome "empreg", "funcion", "colaborador" ou "pessoal" (0 em 15, 15, 15 e 1 arquivos). A DVA da DFP traz o gasto com pessoal em reais, como conta, não o número de pessoas. O ITR não foi baixado, e os outros conjuntos do portal não foram procurados.
+- **Onde:** só o Formulário de Referência (FRE) traz o número de empregados de forma estruturada. Nos outros conjuntos que o projeto já tem (a DFP de 2010 a 2023, o FCA e o IPE de 2010 a 2024 e o cadastro), nenhum arquivo dentro dos zips e nenhuma coluna tem no nome "empreg", "funcion", "colaborador" ou "pessoal" (0 em 14, 15, 15 e 1 arquivos). Até 14/12/2026, a busca abria também o zip da DFP de 2024, só para os nomes dos arquivos e os cabeçalhos; desde então, todas as tabelas são lidas pelo leitor com o lacre, que não abre esse zip (achado BR-17 do [registro de achados](auditoria/registro-de-achados.md)). A DVA da DFP traz o gasto com pessoal em reais, como conta, não o número de pessoas. O ITR não foi baixado, e os outros conjuntos do portal não foram procurados.
 - **Desde quando:** do formulário de 2023 em diante, isto é, do exercício de 2022. Os arquivos do formulário de 2010 a 2022 (13 anos) não têm nenhuma tabela de empregados.
 - **Quantas companhias:** com total maior que zero, 492 no exercício de 2022 e 83 no de 2023; 65 têm o número nos dois exercícios.
 

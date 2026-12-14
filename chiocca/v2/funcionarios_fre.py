@@ -9,18 +9,18 @@ Anexo C da Resolução CVM 80), que aparecem nos arquivos do formulário de 2023
 é a soma das colunas Quantidade_* das linhas do documento (uma linha por posição, ou por local, conforme a tabela).
 
 Regras dos dados: exercício até 2023, pela convenção do leitor (`chiocca.v2.leitor.formulario`: o formulário do ano
-E + 1 traz o exercício E), e só versões entregues até 31/12/2024 (DT_RECEB do índice fre_cia_aberta_<ano>.csv). As
-linhas das tabelas de empregados são filtradas pelo documento entregue até essa data antes de qualquer soma. A categoria
-de registro (A ou B) vem do formulário cadastral (FCA) do mesmo ano, na última versão entregue até a data.
+E + 1 traz o exercício E), e só versões entregues até 31/12/2024 (DT_RECEB do índice fre_cia_aberta_<ano>.csv). Toda
+tabela é lida pelo leitor versionado com o lacre (`chiocca.v2.tabelas_cvm`, achado BR-17), que descarta as linhas de
+documento entregue depois dessa data logo depois de ler, antes de qualquer conta, e recusa os arquivos lacrados (a DFP
+de 2024 em diante, por exemplo). A categoria de registro (A ou B) vem do formulário cadastral (FCA) do mesmo ano, na
+última versão entregue até a data.
 
 Células de 1 a 4 companhias saem como "menos de 5" (a máscara do laboratório).
 """
 
 from __future__ import annotations
 
-import csv
 import hashlib
-import io
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -28,7 +28,7 @@ from typing import Any
 import pandas as pd
 
 from chiocca import base
-from chiocca.v2 import lacre
+from chiocca.v2 import lacre, tabelas_cvm
 
 PRIMEIRO_ANO, ULTIMO_ANO = 2010, 2024  # o formulário de 2024 traz o exercício de 2023; o de 2025 não é baixado
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()
@@ -47,7 +47,7 @@ def mascara(n: int) -> int | str:
 
 
 def arquivo(prefixo: str, ano: int, brutos: Path | None = None) -> Path:
-    return (brutos or base.BRUTOS) / f"{prefixo}_cia_aberta_{ano}.zip"
+    return tabelas_cvm.arquivo(prefixo, ano, brutos)
 
 
 def _sha256(p: Path) -> str:
@@ -58,19 +58,6 @@ def _sha256(p: Path) -> str:
     return h.hexdigest()
 
 
-def _csv(z: zipfile.ZipFile, nome: str) -> pd.DataFrame:
-    # Sem tratamento de aspas, como no leitor: aspas soltas dentro dos campos quebrariam a leitura.
-    return pd.read_csv(io.StringIO(z.read(nome).decode("latin1")), sep=";", dtype=str, quoting=csv.QUOTE_NONE,
-                       keep_default_na=False)  # fmt: skip
-
-
-def _indice(z: zipfile.ZipFile, prefixo: str, ano: int) -> pd.DataFrame:
-    idx = _csv(z, f"{prefixo}_cia_aberta_{ano}.csv")
-    idx["versao"] = pd.to_numeric(idx["VERSAO"]).astype(int)
-    idx["receb"] = idx["DT_RECEB"].str[:10]
-    return idx
-
-
 def tabelas_de_empregados(z: zipfile.ZipFile) -> list[str]:
     return sorted(n for n in z.namelist() if "_empregado_" in n)
 
@@ -78,32 +65,30 @@ def tabelas_de_empregados(z: zipfile.ZipFile) -> list[str]:
 PALAVRAS = ("empreg", "funcion", "colaborador", "pessoal")
 
 
-def _cabecalho(f: Any) -> str:
-    return str(f.readline().decode("latin1")).lower()
-
-
 def outros_conjuntos(brutos: Path | None = None) -> dict[str, dict[str, int]]:
     """Nos outros conjuntos já baixados (DFP, FCA, IPE e cadastro), quantas tabelas ou colunas têm no nome uma das
-    PALAVRAS: só os nomes dos arquivos dentro dos zips e a primeira linha (o cabeçalho) de cada um."""
+    PALAVRAS: só os nomes dos arquivos dentro dos zips e a primeira linha (o cabeçalho) de cada um, pelo leitor com o
+    lacre, que não abre os zips lacrados (a DFP de 2024 em diante)."""
     raiz = brutos or base.BRUTOS
     out: dict[str, dict[str, int]] = {}
     for prefixo in ("dfp", "fca", "ipe"):
         arquivos = achados = 0
-        for ano in range(PRIMEIRO_ANO, ULTIMO_ANO + 1):
+        for ano in range(PRIMEIRO_ANO, min(ULTIMO_ANO, tabelas_cvm.ULTIMO_ANO_DO_ARQUIVO[prefixo]) + 1):
             p = arquivo(prefixo, ano, raiz)
             if not p.exists():
                 continue
             arquivos += 1
             with zipfile.ZipFile(p) as z:
                 for nome in z.namelist():
-                    with z.open(nome) as f:
-                        texto = nome.lower() + ";" + _cabecalho(f)
+                    colunas = tabelas_cvm.cabecalho(z, prefixo, ano, nome)
+                    texto = nome.lower() + ";" + ";".join(colunas).lower()
                     achados += any(w in texto for w in PALAVRAS)
         out[prefixo] = {"arquivos": arquivos, "com_alguma_palavra": achados}
     cad = raiz / "cad_cia_aberta.csv"
     if cad.exists():
         with open(cad, "rb") as f:
-            out["cad"] = {"arquivos": 1, "com_alguma_palavra": int(any(w in _cabecalho(f) for w in PALAVRAS))}
+            primeira = f.readline().decode("latin1").lower()
+        out["cad"] = {"arquivos": 1, "com_alguma_palavra": int(any(w in primeira for w in PALAVRAS))}
     return out
 
 
@@ -113,18 +98,16 @@ def categorias(brutos: Path | None, ano: int) -> pd.Series:
     if not p.exists():
         return pd.Series(dtype=str)
     with zipfile.ZipFile(p) as z:
-        idx = _indice(z, "fca", ano)
-        geral = _csv(z, f"fca_cia_aberta_geral_{ano}.csv")
-    geral = geral[geral["ID_Documento"].isin(set(idx.loc[idx["receb"] <= DATA_MAXIMA, "ID_DOC"]))].copy()
+        geral = tabelas_cvm.tabela(z, "fca", ano, f"fca_cia_aberta_geral_{ano}.csv")
     geral["v"] = pd.to_numeric(geral["Versao"]).astype(int)
     ultima = geral.sort_values(["CNPJ_Companhia", "v"]).groupby("CNPJ_Companhia").tail(1)
     return ultima.set_index("CNPJ_Companhia")["Categoria_Registro_CVM"].map(CATEGORIAS)
 
 
 def totais(z: zipfile.ZipFile, ano: int, tabela: str, documentos: set[str]) -> pd.Series:
-    """Total de empregados por CNPJ numa tabela, só com documentos entregues até a data (filtrados antes da soma); com
-    mais de um documento da mesma companhia, o de maior versão."""
-    t = _csv(z, f"fre_cia_aberta_empregado_{tabela}_{ano}.csv")
+    """Total de empregados por CNPJ numa tabela, só com documentos entregues até a data (o leitor descarta os outros
+    logo depois de ler) e dentre `documentos`; com mais de um documento da mesma companhia, o de maior versão."""
+    t = tabelas_cvm.tabela(z, "fre", ano, f"fre_cia_aberta_empregado_{tabela}_{ano}.csv")
     t = t[t["ID_Documento"].isin(documentos)].copy()
     if t.empty:
         return pd.Series(dtype=float)
@@ -137,7 +120,7 @@ def totais(z: zipfile.ZipFile, ano: int, tabela: str, documentos: set[str]) -> p
 def conta_ano(brutos: Path | None, ano: int) -> dict[str, Any]:
     exercicio = lacre.garantir_liberado(ano - 1)
     with zipfile.ZipFile(arquivo("fre", ano, brutos)) as z:
-        idx = _indice(z, "fre", ano)
+        idx = tabelas_cvm.indice(z, "fre", ano)
         ate = idx[idx["receb"] <= DATA_MAXIMA]
         documentos = set(ate["ID_DOC"])
         cias = set(ate["CNPJ_CIA"])
@@ -145,7 +128,7 @@ def conta_ano(brutos: Path | None, ano: int) -> dict[str, Any]:
         depois = {c for c in cias if ultima.loc[c, "receb"] > DATA_MAXIMA}
         primeira = idx.sort_values(["CNPJ_CIA", "versao"]).groupby("CNPJ_CIA").head(1)
         tot = {tab: totais(z, ano, tab, documentos) for tab in TABELAS}
-        bruta = _csv(z, f"fre_cia_aberta_empregado_{PRINCIPAL}_{ano}.csv")
+        bruta = tabelas_cvm.tabela(z, "fre", ano, f"fre_cia_aberta_empregado_{PRINCIPAL}_{ano}.csv")
     cabecalho = list(bruta.columns)
     docs = bruta[bruta["ID_Documento"].isin(documentos)].drop_duplicates("ID_Documento")
     # Exercício fora de dezembro: a data de referência é o fim do exercício em curso na primeira entrega; a primeira

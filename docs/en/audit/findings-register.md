@@ -218,7 +218,7 @@ No rule in the last category can change a registered number: the repeated accoun
 
 # Pass 2: the rest (BR-nn)
 
-No pass 2 finding has HIGH severity: nothing that was checked changes a registered Brazilian result. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the LOW severities of BR-14 and BR-15 were accepted by Roberto on the same day.
+No pass 2 finding has HIGH severity: nothing that was checked changes a registered Brazilian result. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the LOW severities of BR-14 and BR-15 were accepted by Roberto on the same day. BR-17, of 2026-12-14, is a procedural breach of the seal in an exploration, reported by the agent and recorded by Roberto's decision, with the LOW severity given by Roberto.
 
 ## MEDIUM severity
 
@@ -354,6 +354,27 @@ No pass 2 finding has HIGH severity: nothing that was checked changes a register
 - **Description:** local-only API, without authentication or rate limiting; almost no logging; no backup besides the manifests; API deployment postponed (recorded decision).
 - **Proposed correction:** only when deployment is decided (confirmed by Roberto on 2026-11-30).
 
+### BR-17 · The exploration of the number of employees outside a reader with the seal
+
+- **Classification:** CONFIRMED TEMPORAL INTEGRITY PROBLEM, procedural, with no effect on any number. It is a procedural breach of the seal.
+- **Where:** the scratch scripts of the check on the number of employees (item 5 of Roberto's request of 2026-12-14), outside git and not kept; and `chiocca/v2/funcionarios_fre.py`, `outros_conjuntos`, in commit `3dc59df`.
+- **Description and evidence:**
+  - In the exploration, before the code that was sent, scratch scripts counted rows and summed over the whole employee table of the 2024 FRE (the form that carries fiscal year 2023), before the filter by delivery date, and versions delivered after 2024-12-31 entered those counts. Only results already filtered appeared on screen, and nothing was kept or used. The agent reported the case to Roberto in the report of 2026-12-14, without being asked.
+  - The code sent in `3dc59df` filters before any sum: `totais` keeps only the documents delivered by 2024-12-31 and only then sums.
+  - In the code review for this finding, one more point: the search in the same commit (`outros_conjuntos`) also opened the zip of the 2024 DFP, a sealed fiscal year, to read the file names and the first line of each file, that is, the column names, without any value. The employees document counted 15 DFP files; it now counts 14, from 2010 to 2023.
+  - It is the second exploration outside versioned code: the 2019 observation in EUA-19 also came from a scratch script.
+- **Impact:** no registered or published number changes. The employee tables are not in study 1, in study 2 or in the product, and the sealed lists were computed on 2026-11-21 and 2026-11-23. Through the new reader, the numbers of the employees document (`docs/funcionarios_fre_numeros.json`) are the same; only the count of DFP files in the search goes from 15 to 14.
+- **Severity: LOW (Roberto's decision of 2026-12-14).** Even so, it is a procedural breach of the seal.
+- **How to verify:** `python -m pytest tests/test_tabelas_cvm.py tests/test_funcionarios_fre.py`; with the zips, `python -m chiocca.v2.funcionarios_fre` rebuilds `docs/funcionarios_fre_numeros.json`.
+- **Correction (procedural, Roberto's decision of 2026-12-14):** no script, not even a scratch one, reads a CVM table with versions outside a versioned reader that drops the rows delivered after 2024-12-31 right after reading, before any computation. Exploration is still allowed, through the same path: from 2026-12-14 on, every exploration goes through the versioned readers.
+  - **The reader:** the one that already existed, the warehouse (`chiocca/v2/armazem.py`), does this drop for the DFP accounts, the FCA and the register, but does not read the FRE tables or the other tables in the zips. So `chiocca/v2/tabelas_cvm.py` was created, with a test (`tests/test_tabelas_cvm.py`).
+  - `tabela` drops, right after reading, the rows of documents delivered after 2024-12-31, by the receipt date in the index of the same zip, and refuses a table that cannot be linked to the index.
+  - The zip of a sealed fiscal year is refused before it is opened: the DFP and the ITR after 2023, the FRE after the 2024 form, and the FCA and the IPE after 2024.
+  - `indice` returns only metadata of all versions (when and which version was delivered, without any value), like the warehouse's `versoes` table (decision of 2026-11-07); `cabecalho` returns only the column names.
+  - `chiocca/v2/funcionarios_fre.py` now reads everything through it, and the employees document (PT and EN) says that the search opened the 2024 DFP zip until 2026-12-14.
+- **Status:** corrected on 2026-12-14, in the commit of this record: the reader is in the code, with a test, and the rule is in its docstring and in this finding.
+- **Frozen studies affected:** no file changes.
+
 ## No finding (pass 2)
 
 - **BR-07 · Reading 2024 on:** besides BR-01 and the study 2 script (with the seal block, registered), the paths checked respect the seal or read only authorized metadata. NO ISSUE IDENTIFIED.
@@ -424,3 +445,4 @@ No imported rule is left not applied and not written in v2 or study 2: both use 
 | Sentence in section 12 of the v2 pre-registration | written in the registration (`313c52d`), confirmed later | there is no record of the confirmation | BR-05 |
 | Two US tests adjusted in `9be6a97` | the manifest one and the refusal one | in the commit | consistent (EUA-17) |
 | AAER restriction, interest paid and the liabilities fallback | the agent's choices, unrecorded | only now, through the audit | EUA-01 (deviation, no numerical effect), EUA-02 (gap, US rule by Roberto's decision) and EUA-06e |
+| Exploration of the number of employees (12/14) | scratch scripts summed the 2024 FRE table before the delivery-date filter, keeping and using nothing; the code sent read the 2024 DFP headers | reported by the agent in the 12/14 report; BR-17 | procedural breach of the seal, no effect on any number; reader with the seal created (BR-17) |

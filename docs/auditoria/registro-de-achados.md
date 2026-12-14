@@ -218,7 +218,7 @@ Nenhuma regra da última categoria pode mudar um número registrado: a conta rep
 
 # Passada 2: o resto (BR-nn)
 
-Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e as gravidades BAIXA do BR-14 e do BR-15 foram aceitas por Roberto no mesmo dia.
+Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um resultado registrado do Brasil. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e as gravidades BAIXA do BR-14 e do BR-15 foram aceitas por Roberto no mesmo dia. BR-17, de 14/12/2026, é uma quebra de procedimento do lacre numa exploração, relatada pelo agente e registrada por decisão de Roberto, com a gravidade BAIXA dada por Roberto.
 
 ## Gravidade MÉDIA
 
@@ -354,6 +354,27 @@ Nenhum achado da passada 2 tem gravidade ALTA: nada do que foi conferido muda um
 - **Descrição:** API só local, sem autenticação nem limite de pedidos; quase nenhum log; sem backup além dos manifestos; deploy da API adiado (decisão registrada).
 - **Correção proposta:** só quando o deploy for decidido (confirmado por Roberto em 30/11/2026).
 
+### BR-17 · A exploração do número de empregados fora de um leitor com o lacre
+
+- **Classificação:** CONFIRMED TEMPORAL INTEGRITY PROBLEM, de procedimento, sem efeito em número. É uma quebra de procedimento do lacre.
+- **Onde:** os scripts de rascunho da verificação do número de empregados (item 5 do pedido de Roberto de 14/12/2026), fora do git e não guardados; e `chiocca/v2/funcionarios_fre.py`, `outros_conjuntos`, no commit `3dc59df`.
+- **Descrição e evidência:**
+  - Na exploração, antes do código enviado, scripts de rascunho contaram linhas e somaram sobre a tabela de empregados do FRE de 2024 (o formulário que traz o exercício de 2023) inteira, antes do filtro pela data de entrega, e versões entregues depois de 31/12/2024 entraram nessas contas. Só resultados já filtrados apareceram na tela, e nada foi guardado nem usado. O agente relatou o caso a Roberto no relatório de 14/12/2026, sem pergunta.
+  - O código enviado em `3dc59df` filtra antes de qualquer soma: `totais` fica só com os documentos entregues até 31/12/2024 e só depois soma.
+  - Na revisão do código para este achado, mais um ponto: a busca do mesmo commit (`outros_conjuntos`) abria também o zip da DFP de 2024, um exercício lacrado, para ler os nomes dos arquivos e a primeira linha de cada um, isto é, os nomes das colunas, sem nenhum valor. O documento dos empregados contava 15 arquivos da DFP; agora conta 14, de 2010 a 2023.
+  - É a segunda exploração fora do código versionado: a observação de 2019 do EUA-19 também veio de um rascunho.
+- **Impacto:** nenhum número registrado nem publicado muda. As tabelas de empregados não entram no estudo 1, no estudo 2 nem no produto, e as listas lacradas foram calculadas em 21/11/2026 e 23/11/2026. Pelo leitor novo, os números do documento dos empregados (`docs/funcionarios_fre_numeros.json`) são os mesmos; só a contagem de arquivos da DFP na busca passa de 15 para 14.
+- **Gravidade: BAIXA (decisão de Roberto de 14/12/2026).** Ainda assim, é uma quebra de procedimento do lacre.
+- **Como verificar:** `python -m pytest tests/test_tabelas_cvm.py tests/test_funcionarios_fre.py`; com os zips, `python -m chiocca.v2.funcionarios_fre` refaz `docs/funcionarios_fre_numeros.json`.
+- **Correção (de procedimento, decisão de Roberto de 14/12/2026):** nenhum script, nem de rascunho, lê tabela da CVM com versão fora de um leitor versionado que descarte as linhas entregues depois de 31/12/2024 logo depois de ler, antes de qualquer conta. A exploração continua permitida, pelo mesmo caminho: a partir de 14/12/2026, toda exploração passa pelos leitores versionados.
+  - **O leitor:** o que já existia, o armazém (`chiocca/v2/armazem.py`), faz esse descarte nas contas da DFP, no FCA e no cadastro, mas não lê as tabelas do FRE nem as outras tabelas dos zips. Por isso foi criado `chiocca/v2/tabelas_cvm.py`, com teste (`tests/test_tabelas_cvm.py`).
+  - `tabela` descarta, logo depois de ler, as linhas de documento entregue depois de 31/12/2024, pela data de recebimento no índice do mesmo zip, e recusa a tabela sem como se ligar ao índice.
+  - O zip de exercício lacrado é recusado antes de abrir: a DFP e o ITR depois de 2023, o FRE depois do formulário de 2024 e o FCA e o IPE depois de 2024.
+  - `indice` devolve só metadados de todas as versões (quando e qual versão foi entregue, sem nenhum valor), como a tabela `versoes` do armazém (decisão de 07/11/2026); `cabecalho` devolve só os nomes das colunas.
+  - `chiocca/v2/funcionarios_fre.py` passou a ler tudo por ele, e o documento dos empregados (PT e EN) diz que a busca abria o zip da DFP de 2024 até 14/12/2026.
+- **Situação:** corrigido em 14/12/2026, no commit deste registro: o leitor está no código, com teste, e a regra está no docstring dele e neste achado.
+- **Estudos congelados afetados:** nenhum arquivo muda.
+
 ## Sem achado (passada 2)
 
 - **BR-07 · Leitura de 2024 em diante:** além de BR-01 e do script do estudo 2 (com o bloco do lacre, registrado), os caminhos conferidos respeitam o lacre ou leem só metadados autorizados. NO ISSUE IDENTIFIED.
@@ -424,3 +445,4 @@ Nenhuma regra importada fica não aplicada e não escrita no v2 ou no estudo 2: 
 | Frase da seção 12 do pré-registro do v2 | escrita no registro (`313c52d`), confirmada depois | não há registro da confirmação | BR-05 |
 | Dois testes dos EUA ajustados no `9be6a97` | o do manifesto e o da recusa | no commit | coerente (EUA-17) |
 | Restrição dos AAERs, juros pagos e reserva do passivo | escolhas do agente sem registro | só agora, pela auditoria | EUA-01 (desvio, sem efeito numérico), EUA-02 (lacuna, regra americana pela decisão de Roberto) e EUA-06e |
+| Exploração do número de empregados (14/12) | rascunhos somaram a tabela do FRE de 2024 antes do filtro pela data de entrega, sem guardar nem usar nada; o código enviado lia os cabeçalhos da DFP de 2024 | relatado pelo agente no relatório de 14/12; BR-17 | quebra de procedimento do lacre, sem efeito em número; leitor com o lacre criado (BR-17) |
