@@ -27,6 +27,7 @@ PARES = [
     ("docs/eua-notas-de-procedimento.md", "docs/en/us-procedure-notes.md"),
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
+    ("docs/politica-de-sinais.md", "docs/en/signal-policy.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
