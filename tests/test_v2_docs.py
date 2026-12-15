@@ -55,6 +55,7 @@ PARES = [
     ("docs/auditoria/registro-de-achados.md", "docs/en/audit/findings-register.md"),
     ("docs/auditoria/inventario-dados-brutos.md", "docs/en/audit/raw-data-inventory.md"),
     ("docs/auditoria/reproducao-estudo-1.md", "docs/en/audit/study-1-reproduction.md"),
+    ("docs/mapa-dos-arquivos.md", "docs/en/file-map.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."
