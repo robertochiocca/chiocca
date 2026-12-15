@@ -1,0 +1,665 @@
+demonstracao,ordem,cd_conta,ds_conta,valor
+BPA,ÚLTIMO,1,Ativo Total,10516056000.0
+BPA,PENÚLTIMO,1,Ativo Total,8444615000.0
+BPA,ÚLTIMO,1.01,Ativo Circulante,1249601000.0
+BPA,PENÚLTIMO,1.01,Ativo Circulante,921557000.0
+BPA,ÚLTIMO,1.01.01,Caixa e Equivalentes de Caixa,622554000.0
+BPA,PENÚLTIMO,1.01.01,Caixa e Equivalentes de Caixa,247415000.0
+BPA,ÚLTIMO,1.01.01.01,Caixa e Bancos,54894000.0
+BPA,PENÚLTIMO,1.01.01.01,Caixa e Bancos,35891000.0
+BPA,ÚLTIMO,1.01.01.02,Fundo Multimercado MPX 63,374502000.0
+BPA,PENÚLTIMO,1.01.01.02,Fundo Multimercado MPX 63,173923000.0
+BPA,ÚLTIMO,1.01.01.03,Bradesco Corporate FIC FI Referenciado DI Federal,0.0
+BPA,PENÚLTIMO,1.01.01.03,Bradesco Corporate FIC FI Referenciado DI Federal,0.0
+BPA,ÚLTIMO,1.01.01.04,CDB,193158000.0
+BPA,PENÚLTIMO,1.01.01.04,CDB,37601000.0
+BPA,ÚLTIMO,1.01.01.05,Outras Aplicações em Renda FIxa,0.0
+BPA,PENÚLTIMO,1.01.01.05,Outras Aplicações em Renda FIxa,0.0
+BPA,ÚLTIMO,1.01.02,Aplicações Financeiras,4200000.0
+BPA,PENÚLTIMO,1.01.02,Aplicações Financeiras,1200000.0
+BPA,ÚLTIMO,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo,4200000.0
+BPA,PENÚLTIMO,1.01.02.01,Aplicações Financeiras Avaliadas a Valor Justo,1200000.0
+BPA,ÚLTIMO,1.01.02.01.01,Títulos para Negociação,0.0
+BPA,PENÚLTIMO,1.01.02.01.01,Títulos para Negociação,0.0
+BPA,ÚLTIMO,1.01.02.01.02,Títulos Disponíveis para Venda,0.0
+BPA,PENÚLTIMO,1.01.02.01.02,Títulos Disponíveis para Venda,0.0
+BPA,ÚLTIMO,1.01.02.01.03,Títulos e Valores Mobiliários,4200000.0
+BPA,PENÚLTIMO,1.01.02.01.03,Títulos e Valores Mobiliários,1200000.0
+BPA,ÚLTIMO,1.01.02.02,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+BPA,PENÚLTIMO,1.01.02.02,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+BPA,ÚLTIMO,1.01.02.02.01,Títulos Mantidos até o Vencimento,0.0
+BPA,PENÚLTIMO,1.01.02.02.01,Títulos Mantidos até o Vencimento,0.0
+BPA,ÚLTIMO,1.01.03,Contas a Receber,315153000.0
+BPA,PENÚLTIMO,1.01.03,Contas a Receber,338580000.0
+BPA,ÚLTIMO,1.01.03.01,Clientes,315153000.0
+BPA,PENÚLTIMO,1.01.03.01,Clientes,338580000.0
+BPA,ÚLTIMO,1.01.03.02,Outras Contas a Receber,0.0
+BPA,PENÚLTIMO,1.01.03.02,Outras Contas a Receber,0.0
+BPA,ÚLTIMO,1.01.04,Estoques,163188000.0
+BPA,PENÚLTIMO,1.01.04,Estoques,129203000.0
+BPA,ÚLTIMO,1.01.05,Ativos Biológicos,0.0
+BPA,PENÚLTIMO,1.01.05,Ativos Biológicos,0.0
+BPA,ÚLTIMO,1.01.06,Tributos a Recuperar,101341000.0
+BPA,PENÚLTIMO,1.01.06,Tributos a Recuperar,79050000.0
+BPA,ÚLTIMO,1.01.06.01,Tributos Correntes a Recuperar,101341000.0
+BPA,PENÚLTIMO,1.01.06.01,Tributos Correntes a Recuperar,79050000.0
+BPA,ÚLTIMO,1.01.07,Despesas Antecipadas,17724000.0
+BPA,PENÚLTIMO,1.01.07,Despesas Antecipadas,50076000.0
+BPA,ÚLTIMO,1.01.08,Outros Ativos Circulantes,25441000.0
+BPA,PENÚLTIMO,1.01.08,Outros Ativos Circulantes,76033000.0
+BPA,ÚLTIMO,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+BPA,PENÚLTIMO,1.01.08.01,Ativos Não-Correntes a Venda,0.0
+BPA,ÚLTIMO,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+BPA,PENÚLTIMO,1.01.08.02,Ativos de Operações Descontinuadas,0.0
+BPA,ÚLTIMO,1.01.08.03,Outros,25441000.0
+BPA,PENÚLTIMO,1.01.08.03,Outros,76033000.0
+BPA,ÚLTIMO,1.01.08.03.01,Adiantamentos Diversos,249000.0
+BPA,PENÚLTIMO,1.01.08.03.01,Adiantamentos Diversos,35356000.0
+BPA,ÚLTIMO,1.01.08.03.03,Ganhos com Derivativos,0.0
+BPA,PENÚLTIMO,1.01.08.03.03,Ganhos com Derivativos,103000.0
+BPA,ÚLTIMO,1.01.08.03.04,Depósitos Vinculados,51000.0
+BPA,PENÚLTIMO,1.01.08.03.04,Depósitos Vinculados,36328000.0
+BPA,ÚLTIMO,1.01.08.03.05,Subsídios a receber - CCC,0.0
+BPA,PENÚLTIMO,1.01.08.03.05,Subsídios a receber - CCC,0.0
+BPA,ÚLTIMO,1.01.08.03.06,Outros Créditos,25141000.0
+BPA,PENÚLTIMO,1.01.08.03.06,Outros Créditos,4246000.0
+BPA,ÚLTIMO,1.02,Ativo Não Circulante,9266455000.0
+BPA,PENÚLTIMO,1.02,Ativo Não Circulante,7523058000.0
+BPA,ÚLTIMO,1.02.01,Ativo Realizável a Longo Prazo,1040999000.0
+BPA,PENÚLTIMO,1.02.01,Ativo Realizável a Longo Prazo,785294000.0
+BPA,ÚLTIMO,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo,0.0
+BPA,PENÚLTIMO,1.02.01.01,Aplicações Financeiras Avaliadas a Valor Justo,0.0
+BPA,ÚLTIMO,1.02.01.01.01,Títulos para Negociação,0.0
+BPA,PENÚLTIMO,1.02.01.01.01,Títulos para Negociação,0.0
+BPA,ÚLTIMO,1.02.01.01.02,Títulos Disponíveis para Venda,0.0
+BPA,PENÚLTIMO,1.02.01.01.02,Títulos Disponíveis para Venda,0.0
+BPA,ÚLTIMO,1.02.01.02,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+BPA,PENÚLTIMO,1.02.01.02,Aplicações Financeiras Avaliadas ao Custo Amortizado,0.0
+BPA,ÚLTIMO,1.02.01.02.01,Títulos Mantidos até o Vencimento,0.0
+BPA,PENÚLTIMO,1.02.01.02.01,Títulos Mantidos até o Vencimento,0.0
+BPA,ÚLTIMO,1.02.01.03,Contas a Receber,10366000.0
+BPA,PENÚLTIMO,1.02.01.03,Contas a Receber,29210000.0
+BPA,ÚLTIMO,1.02.01.03.01,Clientes,10366000.0
+BPA,PENÚLTIMO,1.02.01.03.01,Clientes,29210000.0
+BPA,ÚLTIMO,1.02.01.03.02,Outras Contas a Receber,0.0
+BPA,PENÚLTIMO,1.02.01.03.02,Outras Contas a Receber,0.0
+BPA,ÚLTIMO,1.02.01.04,Estoques,0.0
+BPA,PENÚLTIMO,1.02.01.04,Estoques,0.0
+BPA,ÚLTIMO,1.02.01.05,Ativos Biológicos,0.0
+BPA,PENÚLTIMO,1.02.01.05,Ativos Biológicos,0.0
+BPA,ÚLTIMO,1.02.01.06,Tributos Diferidos,396295000.0
+BPA,PENÚLTIMO,1.02.01.06,Tributos Diferidos,308407000.0
+BPA,ÚLTIMO,1.02.01.06.01,Imposto de Renda e Contribuição Social Diferidos,396295000.0
+BPA,PENÚLTIMO,1.02.01.06.01,Imposto de Renda e Contribuição Social Diferidos,308407000.0
+BPA,ÚLTIMO,1.02.01.07,Despesas Antecipadas,7502000.0
+BPA,PENÚLTIMO,1.02.01.07,Despesas Antecipadas,5293000.0
+BPA,ÚLTIMO,1.02.01.08,Créditos com Partes Relacionadas,0.0
+BPA,PENÚLTIMO,1.02.01.08,Créditos com Partes Relacionadas,0.0
+BPA,ÚLTIMO,1.02.01.08.01,Créditos com Coligadas,0.0
+BPA,PENÚLTIMO,1.02.01.08.01,Créditos com Coligadas,0.0
+BPA,ÚLTIMO,1.02.01.08.03,Créditos com Controladores,0.0
+BPA,PENÚLTIMO,1.02.01.08.03,Créditos com Controladores,0.0
+BPA,ÚLTIMO,1.02.01.08.04,Créditos com Outras Partes Relacionadas,0.0
+BPA,PENÚLTIMO,1.02.01.08.04,Créditos com Outras Partes Relacionadas,0.0
+BPA,ÚLTIMO,1.02.01.09,Outros Ativos Não Circulantes,626836000.0
+BPA,PENÚLTIMO,1.02.01.09,Outros Ativos Não Circulantes,442384000.0
+BPA,ÚLTIMO,1.02.01.09.01,Ativos Não-Correntes a Venda,0.0
+BPA,PENÚLTIMO,1.02.01.09.01,Ativos Não-Correntes a Venda,0.0
+BPA,ÚLTIMO,1.02.01.09.02,Ativos de Operações Descontinuadas,0.0
+BPA,PENÚLTIMO,1.02.01.09.02,Ativos de Operações Descontinuadas,0.0
+BPA,ÚLTIMO,1.02.01.09.03,Ganhos com Derivativos,0.0
+BPA,PENÚLTIMO,1.02.01.09.03,Ganhos com Derivativos,0.0
+BPA,ÚLTIMO,1.02.01.09.04,Depósitos Vinculados,187637000.0
+BPA,PENÚLTIMO,1.02.01.09.04,Depósitos Vinculados,118947000.0
+BPA,ÚLTIMO,1.02.01.09.05,Subsídios a Receber - CCC,0.0
+BPA,PENÚLTIMO,1.02.01.09.05,Subsídios a Receber - CCC,0.0
+BPA,ÚLTIMO,1.02.01.09.07,Impostos a Recuperar,166946000.0
+BPA,PENÚLTIMO,1.02.01.09.07,Impostos a Recuperar,52111000.0
+BPA,ÚLTIMO,1.02.01.09.08,Contas a Receber com Outras Pessoas Ligadas,265239000.0
+BPA,PENÚLTIMO,1.02.01.09.08,Contas a Receber com Outras Pessoas Ligadas,271324000.0
+BPA,ÚLTIMO,1.02.01.09.09,AFAC com Controladas em Conjunto,0.0
+BPA,PENÚLTIMO,1.02.01.09.09,AFAC com Controladas em Conjunto,0.0
+BPA,ÚLTIMO,1.02.01.09.11,Mutuo com Controladas em Conjunto,0.0
+BPA,PENÚLTIMO,1.02.01.09.11,Mutuo com Controladas em Conjunto,0.0
+BPA,ÚLTIMO,1.02.01.09.12,Contas a Receber com Controladas em Conjuto,0.0
+BPA,PENÚLTIMO,1.02.01.09.12,Contas a Receber com Controladas em Conjuto,0.0
+BPA,ÚLTIMO,1.02.01.09.13,Derivativos embutidos,0.0
+BPA,PENÚLTIMO,1.02.01.09.13,Derivativos embutidos,0.0
+BPA,ÚLTIMO,1.02.01.09.14,Outros Créditos,7014000.0
+BPA,PENÚLTIMO,1.02.01.09.14,Outros Créditos,2000.0
+BPA,ÚLTIMO,1.02.01.09.15,Títulos e Valores Mobiliário,0.0
+BPA,PENÚLTIMO,1.02.01.09.15,Títulos e Valores Mobiliário,0.0
+BPA,ÚLTIMO,1.02.02,Investimentos,440843000.0
+BPA,PENÚLTIMO,1.02.02,Investimentos,519866000.0
+BPA,ÚLTIMO,1.02.02.01,Participações Societárias,440843000.0
+BPA,PENÚLTIMO,1.02.02.01,Participações Societárias,519866000.0
+BPA,ÚLTIMO,1.02.02.01.01,Participações em Coligadas,347513000.0
+BPA,PENÚLTIMO,1.02.02.01.01,Participações em Coligadas,519866000.0
+BPA,ÚLTIMO,1.02.02.01.04,Outras Participações Societárias,93330000.0
+BPA,PENÚLTIMO,1.02.02.01.04,Outras Participações Societárias,0.0
+BPA,ÚLTIMO,1.02.02.02,Propriedades para Investimento,0.0
+BPA,PENÚLTIMO,1.02.02.02,Propriedades para Investimento,0.0
+BPA,ÚLTIMO,1.02.02.02.01,Goodwill / Mais Valia,0.0
+BPA,PENÚLTIMO,1.02.02.02.01,Goodwill / Mais Valia,0.0
+BPA,ÚLTIMO,1.02.02.02.03,Participações em Controladas em Conjunto,0.0
+BPA,PENÚLTIMO,1.02.02.02.03,Participações em Controladas em Conjunto,0.0
+BPA,ÚLTIMO,1.02.02.02.04,Outras Participações Societárias,0.0
+BPA,PENÚLTIMO,1.02.02.02.04,Outras Participações Societárias,0.0
+BPA,ÚLTIMO,1.02.03,Imobilizado,6528059000.0
+BPA,PENÚLTIMO,1.02.03,Imobilizado,5451258000.0
+BPA,ÚLTIMO,1.02.03.01,Imobilizado em Operação,0.0
+BPA,PENÚLTIMO,1.02.03.01,Imobilizado em Operação,0.0
+BPA,ÚLTIMO,1.02.03.02,Imobilizado Arrendado,0.0
+BPA,PENÚLTIMO,1.02.03.02,Imobilizado Arrendado,0.0
+BPA,ÚLTIMO,1.02.03.03,Imobilizado em Andamento,0.0
+BPA,PENÚLTIMO,1.02.03.03,Imobilizado em Andamento,0.0
+BPA,ÚLTIMO,1.02.04,Intangível,1256554000.0
+BPA,PENÚLTIMO,1.02.04,Intangível,766640000.0
+BPA,ÚLTIMO,1.02.04.01,Intangíveis,0.0
+BPA,PENÚLTIMO,1.02.04.01,Intangíveis,0.0
+BPA,ÚLTIMO,1.02.04.01.01,Contrato de Concessão,0.0
+BPA,PENÚLTIMO,1.02.04.01.01,Contrato de Concessão,0.0
+BPA,ÚLTIMO,1.02.04.02,Goodwill,0.0
+BPA,PENÚLTIMO,1.02.04.02,Goodwill,0.0
+BPP,ÚLTIMO,2,Passivo Total,10516056000.0
+BPP,PENÚLTIMO,2,Passivo Total,8444615000.0
+BPP,ÚLTIMO,2.01,Passivo Circulante,1693375000.0
+BPP,PENÚLTIMO,2.01,Passivo Circulante,1433619000.0
+BPP,ÚLTIMO,2.01.01,Obrigações Sociais e Trabalhistas,37021000.0
+BPP,PENÚLTIMO,2.01.01,Obrigações Sociais e Trabalhistas,20598000.0
+BPP,ÚLTIMO,2.01.01.01,Obrigações Sociais,0.0
+BPP,PENÚLTIMO,2.01.01.01,Obrigações Sociais,0.0
+BPP,ÚLTIMO,2.01.01.02,Obrigações Trabalhistas,37021000.0
+BPP,PENÚLTIMO,2.01.01.02,Obrigações Trabalhistas,20598000.0
+BPP,ÚLTIMO,2.01.02,Fornecedores,177249000.0
+BPP,PENÚLTIMO,2.01.02,Fornecedores,122706000.0
+BPP,ÚLTIMO,2.01.02.01,Fornecedores Nacionais,177249000.0
+BPP,PENÚLTIMO,2.01.02.01,Fornecedores Nacionais,122706000.0
+BPP,ÚLTIMO,2.01.02.02,Fornecedores Estrangeiros,0.0
+BPP,PENÚLTIMO,2.01.02.02,Fornecedores Estrangeiros,0.0
+BPP,ÚLTIMO,2.01.03,Obrigações Fiscais,153454000.0
+BPP,PENÚLTIMO,2.01.03,Obrigações Fiscais,60476000.0
+BPP,ÚLTIMO,2.01.03.01,Obrigações Fiscais Federais,153454000.0
+BPP,PENÚLTIMO,2.01.03.01,Obrigações Fiscais Federais,60476000.0
+BPP,ÚLTIMO,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,153454000.0
+BPP,PENÚLTIMO,2.01.03.01.01,Imposto de Renda e Contribuição Social a Pagar,60476000.0
+BPP,ÚLTIMO,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+BPP,PENÚLTIMO,2.01.03.02,Obrigações Fiscais Estaduais,0.0
+BPP,ÚLTIMO,2.01.03.03,Obrigações Fiscais Municipais,0.0
+BPP,PENÚLTIMO,2.01.03.03,Obrigações Fiscais Municipais,0.0
+BPP,ÚLTIMO,2.01.04,Empréstimos e Financiamentos,1192973000.0
+BPP,PENÚLTIMO,2.01.04,Empréstimos e Financiamentos,1010619000.0
+BPP,ÚLTIMO,2.01.04.01,Empréstimos e Financiamentos,988021000.0
+BPP,PENÚLTIMO,2.01.04.01,Empréstimos e Financiamentos,837358000.0
+BPP,ÚLTIMO,2.01.04.01.01,Em Moeda Nacional,988021000.0
+BPP,PENÚLTIMO,2.01.04.01.01,Em Moeda Nacional,837358000.0
+BPP,ÚLTIMO,2.01.04.01.02,Em Moeda Estrangeira,0.0
+BPP,PENÚLTIMO,2.01.04.01.02,Em Moeda Estrangeira,0.0
+BPP,ÚLTIMO,2.01.04.02,Debêntures,204952000.0
+BPP,PENÚLTIMO,2.01.04.02,Debêntures,173261000.0
+BPP,ÚLTIMO,2.01.04.02.01,Principal,165391000.0
+BPP,PENÚLTIMO,2.01.04.02.01,Principal,169000000.0
+BPP,ÚLTIMO,2.01.04.02.02,Juros,39561000.0
+BPP,PENÚLTIMO,2.01.04.02.02,Juros,4261000.0
+BPP,ÚLTIMO,2.01.04.03,Financiamento por Arrendamento Financeiro,0.0
+BPP,PENÚLTIMO,2.01.04.03,Financiamento por Arrendamento Financeiro,0.0
+BPP,ÚLTIMO,2.01.05,Outras Obrigações,125161000.0
+BPP,PENÚLTIMO,2.01.05,Outras Obrigações,183424000.0
+BPP,ÚLTIMO,2.01.05.01,Passivos com Partes Relacionadas,19745000.0
+BPP,PENÚLTIMO,2.01.05.01,Passivos com Partes Relacionadas,67695000.0
+BPP,ÚLTIMO,2.01.05.01.01,Débitos com Coligadas,0.0
+BPP,PENÚLTIMO,2.01.05.01.01,Débitos com Coligadas,0.0
+BPP,ÚLTIMO,2.01.05.01.03,Débitos com Controladores,0.0
+BPP,PENÚLTIMO,2.01.05.01.03,Débitos com Controladores,0.0
+BPP,ÚLTIMO,2.01.05.01.04,Débitos com Outras Partes Relacionadas,19745000.0
+BPP,PENÚLTIMO,2.01.05.01.04,Débitos com Outras Partes Relacionadas,67695000.0
+BPP,ÚLTIMO,2.01.05.02,Outros,105416000.0
+BPP,PENÚLTIMO,2.01.05.02,Outros,115729000.0
+BPP,ÚLTIMO,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+BPP,PENÚLTIMO,2.01.05.02.01,Dividendos e JCP a Pagar,0.0
+BPP,ÚLTIMO,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+BPP,PENÚLTIMO,2.01.05.02.02,Dividendo Mínimo Obrigatório a Pagar,0.0
+BPP,ÚLTIMO,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+BPP,PENÚLTIMO,2.01.05.02.03,Obrigações por Pagamentos Baseados em Ações,0.0
+BPP,ÚLTIMO,2.01.05.02.04,Perdas em Operações com Derivativos,0.0
+BPP,PENÚLTIMO,2.01.05.02.04,Perdas em Operações com Derivativos,0.0
+BPP,ÚLTIMO,2.01.05.02.05,Retenções Contratuais,4330000.0
+BPP,PENÚLTIMO,2.01.05.02.05,Retenções Contratuais,4450000.0
+BPP,ÚLTIMO,2.01.05.02.06,Adiantamentos Diversos,0.0
+BPP,PENÚLTIMO,2.01.05.02.06,Adiantamentos Diversos,0.0
+BPP,ÚLTIMO,2.01.05.02.07,Participações nos Lucros,23843000.0
+BPP,PENÚLTIMO,2.01.05.02.07,Participações nos Lucros,22087000.0
+BPP,ÚLTIMO,2.01.05.02.08,Dividendos a Pagar,0.0
+BPP,PENÚLTIMO,2.01.05.02.08,Dividendos a Pagar,699000.0
+BPP,ÚLTIMO,2.01.05.02.09,Outras Obrigações,77243000.0
+BPP,PENÚLTIMO,2.01.05.02.09,Outras Obrigações,88493000.0
+BPP,ÚLTIMO,2.01.06,Provisões,7517000.0
+BPP,PENÚLTIMO,2.01.06,Provisões,35796000.0
+BPP,ÚLTIMO,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+BPP,PENÚLTIMO,2.01.06.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+BPP,ÚLTIMO,2.01.06.01.01,Provisões Fiscais,0.0
+BPP,PENÚLTIMO,2.01.06.01.01,Provisões Fiscais,0.0
+BPP,ÚLTIMO,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+BPP,PENÚLTIMO,2.01.06.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+BPP,ÚLTIMO,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+BPP,PENÚLTIMO,2.01.06.01.03,Provisões para Benefícios a Empregados,0.0
+BPP,ÚLTIMO,2.01.06.01.04,Provisões Cíveis,0.0
+BPP,PENÚLTIMO,2.01.06.01.04,Provisões Cíveis,0.0
+BPP,ÚLTIMO,2.01.06.02,Outras Provisões,7517000.0
+BPP,PENÚLTIMO,2.01.06.02,Outras Provisões,35796000.0
+BPP,ÚLTIMO,2.01.06.02.01,Provisões para Garantias,0.0
+BPP,PENÚLTIMO,2.01.06.02.01,Provisões para Garantias,0.0
+BPP,ÚLTIMO,2.01.06.02.02,Provisões para Reestruturação,0.0
+BPP,PENÚLTIMO,2.01.06.02.02,Provisões para Reestruturação,0.0
+BPP,ÚLTIMO,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+BPP,PENÚLTIMO,2.01.06.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+BPP,ÚLTIMO,2.01.06.02.04,Royalties a pagar,0.0
+BPP,PENÚLTIMO,2.01.06.02.04,Royalties a pagar,860000.0
+BPP,ÚLTIMO,2.01.06.02.05,Creditos a pagar,7517000.0
+BPP,PENÚLTIMO,2.01.06.02.05,Creditos a pagar,34927000.0
+BPP,ÚLTIMO,2.01.06.02.06,Adiantamentos de Clientes,0.0
+BPP,PENÚLTIMO,2.01.06.02.06,Adiantamentos de Clientes,9000.0
+BPP,ÚLTIMO,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+BPP,PENÚLTIMO,2.01.07,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+BPP,ÚLTIMO,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+BPP,PENÚLTIMO,2.01.07.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+BPP,ÚLTIMO,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+BPP,PENÚLTIMO,2.01.07.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+BPP,ÚLTIMO,2.02,Passivo Não Circulante,4341873000.0
+BPP,PENÚLTIMO,2.02,Passivo Não Circulante,3433817000.0
+BPP,ÚLTIMO,2.02.01,Empréstimos e Financiamentos,3902580000.0
+BPP,PENÚLTIMO,2.02.01,Empréstimos e Financiamentos,3198263000.0
+BPP,ÚLTIMO,2.02.01.01,Empréstimos e Financiamentos,3264762000.0
+BPP,PENÚLTIMO,2.02.01.01,Empréstimos e Financiamentos,3198263000.0
+BPP,ÚLTIMO,2.02.01.01.01,Em Moeda Nacional,3139655000.0
+BPP,PENÚLTIMO,2.02.01.01.01,Em Moeda Nacional,2993879000.0
+BPP,ÚLTIMO,2.02.01.01.02,Em Moeda Estrangeira,125107000.0
+BPP,PENÚLTIMO,2.02.01.01.02,Em Moeda Estrangeira,204384000.0
+BPP,ÚLTIMO,2.02.01.02,Debêntures,637818000.0
+BPP,PENÚLTIMO,2.02.01.02,Debêntures,0.0
+BPP,ÚLTIMO,2.02.01.02.01,Principal,596626000.0
+BPP,PENÚLTIMO,2.02.01.02.01,Principal,0.0
+BPP,ÚLTIMO,2.02.01.02.02,Juros,41192000.0
+BPP,PENÚLTIMO,2.02.01.02.02,Juros,0.0
+BPP,ÚLTIMO,2.02.01.02.03,Derivativos Embutidos,0.0
+BPP,PENÚLTIMO,2.02.01.02.03,Derivativos Embutidos,0.0
+BPP,ÚLTIMO,2.02.01.03,Financiamento por Arrendamento Financeiro,0.0
+BPP,PENÚLTIMO,2.02.01.03,Financiamento por Arrendamento Financeiro,0.0
+BPP,ÚLTIMO,2.02.02,Outras Obrigações,107246000.0
+BPP,PENÚLTIMO,2.02.02,Outras Obrigações,45517000.0
+BPP,ÚLTIMO,2.02.02.01,Passivos com Partes Relacionadas,101836000.0
+BPP,PENÚLTIMO,2.02.02.01,Passivos com Partes Relacionadas,41238000.0
+BPP,ÚLTIMO,2.02.02.01.01,Débitos com Coligadas,0.0
+BPP,PENÚLTIMO,2.02.02.01.01,Débitos com Coligadas,0.0
+BPP,ÚLTIMO,2.02.02.01.03,Débitos com Controladores,0.0
+BPP,PENÚLTIMO,2.02.02.01.03,Débitos com Controladores,0.0
+BPP,ÚLTIMO,2.02.02.01.04,Débitos com Outras Partes Relacionadas,101836000.0
+BPP,PENÚLTIMO,2.02.02.01.04,Débitos com Outras Partes Relacionadas,41238000.0
+BPP,ÚLTIMO,2.02.02.02,Outros,5410000.0
+BPP,PENÚLTIMO,2.02.02.02,Outros,4279000.0
+BPP,ÚLTIMO,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+BPP,PENÚLTIMO,2.02.02.02.01,Obrigações por Pagamentos Baseados em Ações,0.0
+BPP,ÚLTIMO,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+BPP,PENÚLTIMO,2.02.02.02.02,Adiantamento para Futuro Aumento de Capital,0.0
+BPP,ÚLTIMO,2.02.02.02.03,Perdas em Operações com Derivativos,0.0
+BPP,PENÚLTIMO,2.02.02.02.03,Perdas em Operações com Derivativos,0.0
+BPP,ÚLTIMO,2.02.02.02.04,Perdas em Investimentos,0.0
+BPP,PENÚLTIMO,2.02.02.02.04,Perdas em Investimentos,0.0
+BPP,ÚLTIMO,2.02.03,Tributos Diferidos,252657000.0
+BPP,PENÚLTIMO,2.02.03,Tributos Diferidos,23185000.0
+BPP,ÚLTIMO,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,252657000.0
+BPP,PENÚLTIMO,2.02.03.01,Imposto de Renda e Contribuição Social Diferidos,23185000.0
+BPP,ÚLTIMO,2.02.04,Provisões,79390000.0
+BPP,PENÚLTIMO,2.02.04,Provisões,166852000.0
+BPP,ÚLTIMO,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+BPP,PENÚLTIMO,2.02.04.01,Provisões Fiscais Previdenciárias Trabalhistas e Cíveis,0.0
+BPP,ÚLTIMO,2.02.04.01.01,Provisões Fiscais,0.0
+BPP,PENÚLTIMO,2.02.04.01.01,Provisões Fiscais,0.0
+BPP,ÚLTIMO,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+BPP,PENÚLTIMO,2.02.04.01.02,Provisões Previdenciárias e Trabalhistas,0.0
+BPP,ÚLTIMO,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+BPP,PENÚLTIMO,2.02.04.01.03,Provisões para Benefícios a Empregados,0.0
+BPP,ÚLTIMO,2.02.04.01.04,Provisões Cíveis,0.0
+BPP,PENÚLTIMO,2.02.04.01.04,Provisões Cíveis,0.0
+BPP,ÚLTIMO,2.02.04.02,Outras Provisões,79390000.0
+BPP,PENÚLTIMO,2.02.04.02,Outras Provisões,166852000.0
+BPP,ÚLTIMO,2.02.04.02.01,Provisões para Garantias,0.0
+BPP,PENÚLTIMO,2.02.04.02.01,Provisões para Garantias,0.0
+BPP,ÚLTIMO,2.02.04.02.02,Provisões para Reestruturação,0.0
+BPP,PENÚLTIMO,2.02.04.02.02,Provisões para Reestruturação,0.0
+BPP,ÚLTIMO,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+BPP,PENÚLTIMO,2.02.04.02.03,Provisões para Passivos Ambientais e de Desativação,0.0
+BPP,ÚLTIMO,2.02.04.02.04,Provisão para Desmantelamento,0.0
+BPP,PENÚLTIMO,2.02.04.02.04,Provisão para Desmantelamento,0.0
+BPP,ÚLTIMO,2.02.04.02.05,Passivo a Descoberto,2691000.0
+BPP,PENÚLTIMO,2.02.04.02.05,Passivo a Descoberto,0.0
+BPP,ÚLTIMO,2.02.04.02.06,Outras obrigaçoes,23714000.0
+BPP,PENÚLTIMO,2.02.04.02.06,Outras obrigaçoes,139147000.0
+BPP,ÚLTIMO,2.02.04.02.07,Provisao de Abandono,52985000.0
+BPP,PENÚLTIMO,2.02.04.02.07,Provisao de Abandono,27705000.0
+BPP,ÚLTIMO,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+BPP,PENÚLTIMO,2.02.05,Passivos sobre Ativos Não-Correntes a Venda e Descontinuados,0.0
+BPP,ÚLTIMO,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+BPP,PENÚLTIMO,2.02.05.01,Passivos sobre Ativos Não-Correntes a Venda,0.0
+BPP,ÚLTIMO,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+BPP,PENÚLTIMO,2.02.05.02,Passivos sobre Ativos de Operações Descontinuadas,0.0
+BPP,ÚLTIMO,2.02.06,Lucros e Receitas a Apropriar,0.0
+BPP,PENÚLTIMO,2.02.06,Lucros e Receitas a Apropriar,0.0
+BPP,ÚLTIMO,2.02.06.01,Lucros a Apropriar,0.0
+BPP,PENÚLTIMO,2.02.06.01,Lucros a Apropriar,0.0
+BPP,ÚLTIMO,2.02.06.02,Receitas a Apropriar,0.0
+BPP,PENÚLTIMO,2.02.06.02,Receitas a Apropriar,0.0
+BPP,ÚLTIMO,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+BPP,PENÚLTIMO,2.02.06.03,Subvenções de Investimento a Apropriar,0.0
+BPP,ÚLTIMO,2.03,Patrimônio Líquido Consolidado,4480808000.0
+BPP,PENÚLTIMO,2.03,Patrimônio Líquido Consolidado,3577179000.0
+BPP,ÚLTIMO,2.03.01,Capital Social Realizado,8025933000.0
+BPP,PENÚLTIMO,2.03.01,Capital Social Realizado,7007629000.0
+BPP,ÚLTIMO,2.03.02,Reservas de Capital,8328000.0
+BPP,PENÚLTIMO,2.03.02,Reservas de Capital,14438000.0
+BPP,ÚLTIMO,2.03.02.01,Ágio na Emissão de Ações,0.0
+BPP,PENÚLTIMO,2.03.02.01,Ágio na Emissão de Ações,0.0
+BPP,ÚLTIMO,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+BPP,PENÚLTIMO,2.03.02.02,Reserva Especial de Ágio na Incorporação,0.0
+BPP,ÚLTIMO,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+BPP,PENÚLTIMO,2.03.02.03,Alienação de Bônus de Subscrição,0.0
+BPP,ÚLTIMO,2.03.02.04,Opções Outorgadas,0.0
+BPP,PENÚLTIMO,2.03.02.04,Opções Outorgadas,14438000.0
+BPP,ÚLTIMO,2.03.02.05,Ações em Tesouraria,0.0
+BPP,PENÚLTIMO,2.03.02.05,Ações em Tesouraria,0.0
+BPP,ÚLTIMO,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+BPP,PENÚLTIMO,2.03.02.06,Adiantamento para Futuro Aumento de Capital,0.0
+BPP,ÚLTIMO,2.03.02.07,Reserva de Investimentos,0.0
+BPP,PENÚLTIMO,2.03.02.07,Reserva de Investimentos,0.0
+BPP,ÚLTIMO,2.03.02.08,Reservas de Capital,0.0
+BPP,PENÚLTIMO,2.03.02.08,Reservas de Capital,0.0
+BPP,ÚLTIMO,2.03.03,Reservas de Reavaliação,0.0
+BPP,PENÚLTIMO,2.03.03,Reservas de Reavaliação,0.0
+BPP,ÚLTIMO,2.03.04,Reservas de Lucros,0.0
+BPP,PENÚLTIMO,2.03.04,Reservas de Lucros,0.0
+BPP,ÚLTIMO,2.03.04.01,Reserva Legal,0.0
+BPP,PENÚLTIMO,2.03.04.01,Reserva Legal,0.0
+BPP,ÚLTIMO,2.03.04.02,Reserva Estatutária,0.0
+BPP,PENÚLTIMO,2.03.04.02,Reserva Estatutária,0.0
+BPP,ÚLTIMO,2.03.04.03,Reserva para Contingências,0.0
+BPP,PENÚLTIMO,2.03.04.03,Reserva para Contingências,0.0
+BPP,ÚLTIMO,2.03.04.04,Reserva de Lucros a Realizar,0.0
+BPP,PENÚLTIMO,2.03.04.04,Reserva de Lucros a Realizar,0.0
+BPP,ÚLTIMO,2.03.04.05,Reserva de Retenção de Lucros,0.0
+BPP,PENÚLTIMO,2.03.04.05,Reserva de Retenção de Lucros,0.0
+BPP,ÚLTIMO,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+BPP,PENÚLTIMO,2.03.04.06,Reserva Especial para Dividendos Não Distribuídos,0.0
+BPP,ÚLTIMO,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+BPP,PENÚLTIMO,2.03.04.07,Reserva de Incentivos Fiscais,0.0
+BPP,ÚLTIMO,2.03.04.08,Dividendo Adicional Proposto,0.0
+BPP,PENÚLTIMO,2.03.04.08,Dividendo Adicional Proposto,0.0
+BPP,ÚLTIMO,2.03.04.09,Ações em Tesouraria,0.0
+BPP,PENÚLTIMO,2.03.04.09,Ações em Tesouraria,0.0
+BPP,ÚLTIMO,2.03.05,Lucros/Prejuízos Acumulados,-3542462000.0
+BPP,PENÚLTIMO,2.03.05,Lucros/Prejuízos Acumulados,-3435053000.0
+BPP,ÚLTIMO,2.03.06,Ajustes de Avaliação Patrimonial,1879000.0
+BPP,PENÚLTIMO,2.03.06,Ajustes de Avaliação Patrimonial,0.0
+BPP,ÚLTIMO,2.03.07,Ajustes Acumulados de Conversão,0.0
+BPP,PENÚLTIMO,2.03.07,Ajustes Acumulados de Conversão,0.0
+BPP,ÚLTIMO,2.03.08,Outros Resultados Abrangentes,0.0
+BPP,PENÚLTIMO,2.03.08,Outros Resultados Abrangentes,0.0
+BPP,ÚLTIMO,2.03.09,Participação dos Acionistas Não Controladores,-12870000.0
+BPP,PENÚLTIMO,2.03.09,Participação dos Acionistas Não Controladores,-9835000.0
+DRE,ÚLTIMO,3.01,Receita de Venda de Bens e/ou Serviços,2160983000.0
+DRE,PENÚLTIMO,3.01,Receita de Venda de Bens e/ou Serviços,1518633000.0
+DRE,ÚLTIMO,3.02,Custo dos Bens e/ou Serviços Vendidos,-1429043000.0
+DRE,PENÚLTIMO,3.02,Custo dos Bens e/ou Serviços Vendidos,-1118838000.0
+DRE,ÚLTIMO,3.03,Resultado Bruto,731940000.0
+DRE,PENÚLTIMO,3.03,Resultado Bruto,399795000.0
+DRE,ÚLTIMO,3.04,Despesas/Receitas Operacionais,-171867000.0
+DRE,PENÚLTIMO,3.04,Despesas/Receitas Operacionais,-270028000.0
+DRE,ÚLTIMO,3.04.01,Despesas com Vendas,0.0
+DRE,PENÚLTIMO,3.04.01,Despesas com Vendas,0.0
+DRE,ÚLTIMO,3.04.02,Despesas Gerais e Administrativas,-174262000.0
+DRE,PENÚLTIMO,3.04.02,Despesas Gerais e Administrativas,-131082000.0
+DRE,ÚLTIMO,3.04.02.01,Pessoal e Administradores,-70314000.0
+DRE,PENÚLTIMO,3.04.02.01,Pessoal e Administradores,-75349000.0
+DRE,ÚLTIMO,3.04.02.02,Outras Despesas,-12048000.0
+DRE,PENÚLTIMO,3.04.02.02,Outras Despesas,-5980000.0
+DRE,ÚLTIMO,3.04.02.03,Serviços de Terceiros,-58203000.0
+DRE,PENÚLTIMO,3.04.02.03,Serviços de Terceiros,-40709000.0
+DRE,ÚLTIMO,3.04.02.04,Depreciação e Amortização,-28749000.0
+DRE,PENÚLTIMO,3.04.02.04,Depreciação e Amortização,-3319000.0
+DRE,ÚLTIMO,3.04.02.05,Arrendamentos e Aluguéis,-4948000.0
+DRE,PENÚLTIMO,3.04.02.05,Arrendamentos e Aluguéis,-5725000.0
+DRE,ÚLTIMO,3.04.02.06,Despesas Gerais e Administrativas,0.0
+DRE,PENÚLTIMO,3.04.02.06,Despesas Gerais e Administrativas,0.0
+DRE,ÚLTIMO,3.04.02.07,Despesas com opção de ações outorgadas,0.0
+DRE,PENÚLTIMO,3.04.02.07,Despesas com opção de ações outorgadas,0.0
+DRE,ÚLTIMO,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DRE,PENÚLTIMO,3.04.03,Perdas pela Não Recuperabilidade de Ativos,0.0
+DRE,ÚLTIMO,3.04.04,Outras Receitas Operacionais,207401000.0
+DRE,PENÚLTIMO,3.04.04,Outras Receitas Operacionais,63122000.0
+DRE,ÚLTIMO,3.04.04.01,Venda da PGN (OGX Maranhão),0.0
+DRE,PENÚLTIMO,3.04.04.01,Venda da PGN (OGX Maranhão),0.0
+DRE,ÚLTIMO,3.04.04.02,Venda Pecém II,0.0
+DRE,PENÚLTIMO,3.04.04.02,Venda Pecém II,0.0
+DRE,ÚLTIMO,3.04.04.03,Outros,207401000.0
+DRE,PENÚLTIMO,3.04.04.03,Outros,63122000.0
+DRE,ÚLTIMO,3.04.05,Outras Despesas Operacionais,-164195000.0
+DRE,PENÚLTIMO,3.04.05,Outras Despesas Operacionais,-154758000.0
+DRE,ÚLTIMO,3.04.05.01,Passivo a Descoberto,0.0
+DRE,PENÚLTIMO,3.04.05.01,Passivo a Descoberto,0.0
+DRE,ÚLTIMO,3.04.05.02,Provisão para Perda em Investimento,0.0
+DRE,PENÚLTIMO,3.04.05.02,Provisão para Perda em Investimento,8334000.0
+DRE,ÚLTIMO,3.04.05.03,Perdas na alienação de bens,0.0
+DRE,PENÚLTIMO,3.04.05.03,Perdas na alienação de bens,-8572000.0
+DRE,ÚLTIMO,3.04.05.05,Despesas com exploração e poço seco,-13176000.0
+DRE,PENÚLTIMO,3.04.05.05,Despesas com exploração e poço seco,0.0
+DRE,ÚLTIMO,3.04.05.06,Outros,-151019000.0
+DRE,PENÚLTIMO,3.04.05.06,Outros,-153000.0
+DRE,ÚLTIMO,3.04.05.07,Penalidade / Adomp CCEE,0.0
+DRE,PENÚLTIMO,3.04.05.07,Penalidade / Adomp CCEE,0.0
+DRE,ÚLTIMO,3.04.05.08,Perda de Participação acionária,0.0
+DRE,PENÚLTIMO,3.04.05.08,Perda de Participação acionária,241000.0
+DRE,ÚLTIMO,3.04.05.09,Venda Pecém II,0.0
+DRE,PENÚLTIMO,3.04.05.09,Venda Pecém II,0.0
+DRE,ÚLTIMO,3.04.05.10,Provisão para Perda em Investimento - Impairment,0.0
+DRE,PENÚLTIMO,3.04.05.10,Provisão para Perda em Investimento - Impairment,0.0
+DRE,ÚLTIMO,3.04.05.11,Perda na Operação Chile,0.0
+DRE,PENÚLTIMO,3.04.05.11,Perda na Operação Chile,0.0
+DRE,ÚLTIMO,3.04.05.12,IFRIC 19,0.0
+DRE,PENÚLTIMO,3.04.05.12,IFRIC 19,-131005000.0
+DRE,ÚLTIMO,3.04.05.13,Premios,0.0
+DRE,PENÚLTIMO,3.04.05.13,Premios,-2481000.0
+DRE,ÚLTIMO,3.04.05.14,Perda liquidação de derivativo,0.0
+DRE,PENÚLTIMO,3.04.05.14,Perda liquidação de derivativo,-21122000.0
+DRE,ÚLTIMO,3.04.06,Resultado de Equivalência Patrimonial,-40811000.0
+DRE,PENÚLTIMO,3.04.06,Resultado de Equivalência Patrimonial,-47310000.0
+DRE,ÚLTIMO,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,560073000.0
+DRE,PENÚLTIMO,3.05,Resultado Antes do Resultado Financeiro e dos Tributos,129767000.0
+DRE,ÚLTIMO,3.06,Resultado Financeiro,-548360000.0
+DRE,PENÚLTIMO,3.06,Resultado Financeiro,18094000.0
+DRE,ÚLTIMO,3.06.01,Receitas Financeiras,165913000.0
+DRE,PENÚLTIMO,3.06.01,Receitas Financeiras,650479000.0
+DRE,ÚLTIMO,3.06.01.01,Variação Cambial Positiva,51905000.0
+DRE,PENÚLTIMO,3.06.01.01,Variação Cambial Positiva,36121000.0
+DRE,ÚLTIMO,3.06.01.02,Aplicação Financeira,59837000.0
+DRE,PENÚLTIMO,3.06.01.02,Aplicação Financeira,42260000.0
+DRE,ÚLTIMO,3.06.01.03,Instrumentos Financeiros Derivativos,0.0
+DRE,PENÚLTIMO,3.06.01.03,Instrumentos Financeiros Derivativos,6560000.0
+DRE,ÚLTIMO,3.06.01.04,Valor Justo Debêntures,71000.0
+DRE,PENÚLTIMO,3.06.01.04,Valor Justo Debêntures,232000.0
+DRE,ÚLTIMO,3.06.01.05,Outras Receitas Financeiras,20491000.0
+DRE,PENÚLTIMO,3.06.01.05,Outras Receitas Financeiras,31860000.0
+DRE,ÚLTIMO,3.06.01.06,Juros Sobre Operações de Mútuo,33609000.0
+DRE,PENÚLTIMO,3.06.01.06,Juros Sobre Operações de Mútuo,44065000.0
+DRE,ÚLTIMO,3.06.01.07,Desconto Divida RJ (20%),0.0
+DRE,PENÚLTIMO,3.06.01.07,Desconto Divida RJ (20%),489381000.0
+DRE,ÚLTIMO,3.06.02,Despesas Financeiras,-714273000.0
+DRE,PENÚLTIMO,3.06.02,Despesas Financeiras,-632385000.0
+DRE,ÚLTIMO,3.06.02.01,Instrumentos Financeiros Derivativos,0.0
+DRE,PENÚLTIMO,3.06.02.01,Instrumentos Financeiros Derivativos,-2348000.0
+DRE,ÚLTIMO,3.06.02.02,Variação Cambial Negativa,-26156000.0
+DRE,PENÚLTIMO,3.06.02.02,Variação Cambial Negativa,-98249000.0
+DRE,ÚLTIMO,3.06.02.03,Juros / Custos Debêntures,-46002000.0
+DRE,PENÚLTIMO,3.06.02.03,Juros / Custos Debêntures,-824000.0
+DRE,ÚLTIMO,3.06.02.04,Valor Justo Debêntures,0.0
+DRE,PENÚLTIMO,3.06.02.04,Valor Justo Debêntures,0.0
+DRE,ÚLTIMO,3.06.02.05,Encargos de Dívidas,-574587000.0
+DRE,PENÚLTIMO,3.06.02.05,Encargos de Dívidas,-464707000.0
+DRE,ÚLTIMO,3.06.02.06,Outras Despesas Financeiras,-67528000.0
+DRE,PENÚLTIMO,3.06.02.06,Outras Despesas Financeiras,-66257000.0
+DRE,ÚLTIMO,3.06.02.07,Assessoria Financeira,0.0
+DRE,PENÚLTIMO,3.06.02.07,Assessoria Financeira,0.0
+DRE,ÚLTIMO,3.07,Resultado Antes dos Tributos sobre o Lucro,11713000.0
+DRE,PENÚLTIMO,3.07,Resultado Antes dos Tributos sobre o Lucro,147861000.0
+DRE,ÚLTIMO,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,-122852000.0
+DRE,PENÚLTIMO,3.08,Imposto de Renda e Contribuição Social sobre o Lucro,26109000.0
+DRE,ÚLTIMO,3.08.01,Corrente,-45191000.0
+DRE,PENÚLTIMO,3.08.01,Corrente,-13825000.0
+DRE,ÚLTIMO,3.08.02,Diferido,-77661000.0
+DRE,PENÚLTIMO,3.08.02,Diferido,39934000.0
+DRE,ÚLTIMO,3.09,Resultado Líquido das Operações Continuadas,-111139000.0
+DRE,PENÚLTIMO,3.09,Resultado Líquido das Operações Continuadas,173970000.0
+DRE,ÚLTIMO,3.10,Resultado Líquido de Operações Descontinuadas,0.0
+DRE,PENÚLTIMO,3.10,Resultado Líquido de Operações Descontinuadas,-36861000.0
+DRE,ÚLTIMO,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,0.0
+DRE,PENÚLTIMO,3.10.01,Lucro/Prejuízo Líquido das Operações Descontinuadas,-36861000.0
+DRE,ÚLTIMO,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DRE,PENÚLTIMO,3.10.02,Ganhos/Perdas Líquidas sobre Ativos de Operações Descontinuadas,0.0
+DRE,ÚLTIMO,3.11,Lucro/Prejuízo Consolidado do Período,-111139000.0
+DRE,PENÚLTIMO,3.11,Lucro/Prejuízo Consolidado do Período,137109000.0
+DRE,ÚLTIMO,3.11.01,Atribuído a Sócios da Empresa Controladora,-108107000.0
+DRE,PENÚLTIMO,3.11.01,Atribuído a Sócios da Empresa Controladora,142637000.0
+DRE,ÚLTIMO,3.11.02,Atribuído a Sócios Não Controladores,-3032000.0
+DRE,PENÚLTIMO,3.11.02,Atribuído a Sócios Não Controladores,-5528000.0
+DRE,ÚLTIMO,3.99,Lucro por Ação - (Reais / Ação),0.0
+DRE,PENÚLTIMO,3.99,Lucro por Ação - (Reais / Ação),0.0
+DRE,ÚLTIMO,3.99.01,Lucro Básico por Ação,0.0
+DRE,PENÚLTIMO,3.99.01,Lucro Básico por Ação,0.0
+DRE,ÚLTIMO,3.99.01.01,ON,-464.76
+DRE,PENÚLTIMO,3.99.01.01,ON,8.82
+DRE,ÚLTIMO,3.99.02,Lucro Diluído por Ação,0.0
+DRE,PENÚLTIMO,3.99.02,Lucro Diluído por Ação,0.0
+DRE,ÚLTIMO,3.99.02.01,ON,-18.74
+DRE,PENÚLTIMO,3.99.02.01,ON,44.089999999999996
+DFC,ÚLTIMO,6.01,Caixa Líquido Atividades Operacionais,664977000.0
+DFC,PENÚLTIMO,6.01,Caixa Líquido Atividades Operacionais,246761000.0
+DFC,ÚLTIMO,6.01.01,Caixa Gerado nas Operações,867784000.0
+DFC,PENÚLTIMO,6.01.01,Caixa Gerado nas Operações,414517000.0
+DFC,ÚLTIMO,6.01.01.01,Lucro Antes dos Impostos,11713000.0
+DFC,PENÚLTIMO,6.01.01.01,Lucro Antes dos Impostos,111002000.0
+DFC,ÚLTIMO,6.01.01.02,Depreciação e Amortização,356577000.0
+DFC,PENÚLTIMO,6.01.01.02,Depreciação e Amortização,147580000.0
+DFC,ÚLTIMO,6.01.01.03,Atualização Valor Justo - Aquisição de Investimentos,-190415000.0
+DFC,PENÚLTIMO,6.01.01.03,Atualização Valor Justo - Aquisição de Investimentos,-64386000.0
+DFC,ÚLTIMO,6.01.01.04,Provisão Para Desmantelamento,3232000.0
+DFC,PENÚLTIMO,6.01.01.04,Provisão Para Desmantelamento,0.0
+DFC,ÚLTIMO,6.01.01.05,Resultado de Equivalência Patrimonial,39070000.0
+DFC,PENÚLTIMO,6.01.01.05,Resultado de Equivalência Patrimonial,47310000.0
+DFC,ÚLTIMO,6.01.01.06,Baixa de Poços Secos e Áreas Subcomerciais,5191000.0
+DFC,PENÚLTIMO,6.01.01.06,Baixa de Poços Secos e Áreas Subcomerciais,0.0
+DFC,ÚLTIMO,6.01.01.07,Perda para Crédito de Liquidação Duvidosa,31262000.0
+DFC,PENÚLTIMO,6.01.01.07,Perda para Crédito de Liquidação Duvidosa,0.0
+DFC,ÚLTIMO,6.01.01.08,Resultado em Alienação/Baixa de Investimentos,34783000.0
+DFC,PENÚLTIMO,6.01.01.08,Resultado em Alienação/Baixa de Investimentos,45433000.0
+DFC,ÚLTIMO,6.01.01.09,Resultado de Disputas Administrativas - Setor Elétrico,-92275000.0
+DFC,PENÚLTIMO,6.01.01.09,Resultado de Disputas Administrativas - Setor Elétrico,0.0
+DFC,ÚLTIMO,6.01.01.10,Variação Cambial Ativa e Passiva,-29525000.0
+DFC,PENÚLTIMO,6.01.01.10,Variação Cambial Ativa e Passiva,62128000.0
+DFC,ÚLTIMO,6.01.01.11,Desconto Condicional - Efeito da Recuperação Judicial,0.0
+DFC,PENÚLTIMO,6.01.01.11,Desconto Condicional - Efeito da Recuperação Judicial,-489381000.0
+DFC,ÚLTIMO,6.01.01.12,Juros Empréstimos,596508000.0
+DFC,PENÚLTIMO,6.01.01.12,Juros Empréstimos,420642000.0
+DFC,ÚLTIMO,6.01.01.13,Juros Debêntures – Partes Relacionadas,19106000.0
+DFC,PENÚLTIMO,6.01.01.13,Juros Debêntures – Partes Relacionadas,0.0
+DFC,ÚLTIMO,6.01.01.14,Resultado na Extinção de Passivos Financeiros com Instrumentos Patrimoniais,0.0
+DFC,PENÚLTIMO,6.01.01.14,Resultado na Extinção de Passivos Financeiros com Instrumentos Patrimoniais,131005000.0
+DFC,ÚLTIMO,6.01.01.15,Operações com Instrumentos Financeiros Derivativos,0.0
+DFC,PENÚLTIMO,6.01.01.15,Operações com Instrumentos Financeiros Derivativos,16910000.0
+DFC,ÚLTIMO,6.01.01.16,Baixa/Reversão Impairment Ativo Imobilizado,97978000.0
+DFC,PENÚLTIMO,6.01.01.16,Baixa/Reversão Impairment Ativo Imobilizado,-13726000.0
+DFC,ÚLTIMO,6.01.01.17,Atualização Monetária Contratual,-12863000.0
+DFC,PENÚLTIMO,6.01.01.17,Atualização Monetária Contratual,0.0
+DFC,ÚLTIMO,6.01.01.18,Amortização de Custo de Captação,5148000.0
+DFC,PENÚLTIMO,6.01.01.18,Amortização de Custo de Captação,0.0
+DFC,ÚLTIMO,6.01.01.19,Participação nos Lucros a Pagar,3414000.0
+DFC,PENÚLTIMO,6.01.01.19,Participação nos Lucros a Pagar,0.0
+DFC,ÚLTIMO,6.01.01.20,Recuperação de Créditos Tributários,-11120000.0
+DFC,PENÚLTIMO,6.01.01.20,Recuperação de Créditos Tributários,0.0
+DFC,ÚLTIMO,6.01.02,Variações nos Ativos e Passivos,76063000.0
+DFC,PENÚLTIMO,6.01.02,Variações nos Ativos e Passivos,-159999000.0
+DFC,ÚLTIMO,6.01.02.01,Adiantamentos Diversos,28179000.0
+DFC,PENÚLTIMO,6.01.02.01,Adiantamentos Diversos,-26476000.0
+DFC,ÚLTIMO,6.01.02.02,Despesas Antecipadas,34883000.0
+DFC,PENÚLTIMO,6.01.02.02,Despesas Antecipadas,-17878000.0
+DFC,ÚLTIMO,6.01.02.03,Contas a Receber,98384000.0
+DFC,PENÚLTIMO,6.01.02.03,Contas a Receber,-33732000.0
+DFC,ÚLTIMO,6.01.02.04,Impostos a Recuperar / Recolher,4719000.0
+DFC,PENÚLTIMO,6.01.02.04,Impostos a Recuperar / Recolher,-61232000.0
+DFC,ÚLTIMO,6.01.02.05,Estoque,9369000.0
+DFC,PENÚLTIMO,6.01.02.05,Estoque,-30018000.0
+DFC,ÚLTIMO,6.01.02.06,"Impostos, Taxas e Contribuições",61154000.0
+DFC,PENÚLTIMO,6.01.02.06,"Impostos, Taxas e Contribuições",41118000.0
+DFC,ÚLTIMO,6.01.02.07,Fornecedores,47278000.0
+DFC,PENÚLTIMO,6.01.02.07,Fornecedores,-27079000.0
+DFC,ÚLTIMO,6.01.02.08,Provisões e Encargos Trabalhistas,-7279000.0
+DFC,PENÚLTIMO,6.01.02.08,Provisões e Encargos Trabalhistas,5664000.0
+DFC,ÚLTIMO,6.01.02.09,Contas a Pagar,2765000.0
+DFC,PENÚLTIMO,6.01.02.09,Contas a Pagar,-12851000.0
+DFC,ÚLTIMO,6.01.02.10,Dividendos Recebidos,0.0
+DFC,PENÚLTIMO,6.01.02.10,Dividendos Recebidos,0.0
+DFC,ÚLTIMO,6.01.02.11,Débitos/ Créditos partes Relacionadas,-149177000.0
+DFC,PENÚLTIMO,6.01.02.11,Débitos/ Créditos partes Relacionadas,-13933000.0
+DFC,ÚLTIMO,6.01.02.12,Outros Ativos e Passivos,-54212000.0
+DFC,PENÚLTIMO,6.01.02.12,Outros Ativos e Passivos,16418000.0
+DFC,ÚLTIMO,6.01.03,Outros,-278870000.0
+DFC,PENÚLTIMO,6.01.03,Outros,-7757000.0
+DFC,ÚLTIMO,6.01.03.01,Juros Pagos,-250082000.0
+DFC,PENÚLTIMO,6.01.03.01,Juros Pagos,0.0
+DFC,ÚLTIMO,6.01.03.02,Juros Pagos Debêntures – Partes Relacionadas,-2027000.0
+DFC,PENÚLTIMO,6.01.03.02,Juros Pagos Debêntures – Partes Relacionadas,0.0
+DFC,ÚLTIMO,6.01.03.03,Imposto de Renda e Contribuição Social Pagos,-26761000.0
+DFC,PENÚLTIMO,6.01.03.03,Imposto de Renda e Contribuição Social Pagos,-7757000.0
+DFC,ÚLTIMO,6.02,Caixa Líquido Atividades de Investimento,-99610000.0
+DFC,PENÚLTIMO,6.02,Caixa Líquido Atividades de Investimento,49978000.0
+DFC,ÚLTIMO,6.02.01,Aquisição de Imobilizado e Intangível,-156756000.0
+DFC,PENÚLTIMO,6.02.01,Aquisição de Imobilizado e Intangível,-233435000.0
+DFC,ÚLTIMO,6.02.02,Baixa de Imobilizado e Intangível,11743000.0
+DFC,PENÚLTIMO,6.02.02,Baixa de Imobilizado e Intangível,0.0
+DFC,ÚLTIMO,6.02.03,Aporte em Investimentos,-5215000.0
+DFC,PENÚLTIMO,6.02.03,Aporte em Investimentos,0.0
+DFC,ÚLTIMO,6.02.04,"Aquisição de controlada, liquida do caixa adquirido",53738000.0
+DFC,PENÚLTIMO,6.02.04,"Aquisição de controlada, liquida do caixa adquirido",0.0
+DFC,ÚLTIMO,6.02.05,Títulos e valores mobiliários,-3000000.0
+DFC,PENÚLTIMO,6.02.05,Títulos e valores mobiliários,0.0
+DFC,ÚLTIMO,6.02.06,Caixa proveniente da venda de ativo Imobilizado e Intangível,0.0
+DFC,PENÚLTIMO,6.02.06,Caixa proveniente da venda de ativo Imobilizado e Intangível,0.0
+DFC,ÚLTIMO,6.02.07,Adiantamento para futuro aumento de capital - Aporte,0.0
+DFC,PENÚLTIMO,6.02.07,Adiantamento para futuro aumento de capital - Aporte,0.0
+DFC,ÚLTIMO,6.02.08,Retenções Contratuais,-120000.0
+DFC,PENÚLTIMO,6.02.08,Retenções Contratuais,-16587000.0
+DFC,ÚLTIMO,6.02.09,Ativos Destinados a Negociação,0.0
+DFC,PENÚLTIMO,6.02.09,Ativos Destinados a Negociação,300000000.0
+DFC,ÚLTIMO,6.03,Caixa Líquido Atividades de Financiamento,-190228000.0
+DFC,PENÚLTIMO,6.03,Caixa Líquido Atividades de Financiamento,-206642000.0
+DFC,ÚLTIMO,6.03.01,Instrumentos Financeiros,39000.0
+DFC,PENÚLTIMO,6.03.01,Instrumentos Financeiros,4108000.0
+DFC,ÚLTIMO,6.03.02,Aumento de Capital,14607000.0
+DFC,PENÚLTIMO,6.03.02,Aumento de Capital,9126000.0
+DFC,ÚLTIMO,6.03.03,Variação Cambial Apurada,0.0
+DFC,PENÚLTIMO,6.03.03,Variação Cambial Apurada,0.0
+DFC,ÚLTIMO,6.03.04,Captações de Financiamentos,10192000.0
+DFC,PENÚLTIMO,6.03.04,Captações de Financiamentos,548222000.0
+DFC,ÚLTIMO,6.03.05,Amortizações do Principal - Financiamentos,-146217000.0
+DFC,PENÚLTIMO,6.03.05,Amortizações do Principal - Financiamentos,-723935000.0
+DFC,ÚLTIMO,6.03.06,Emissão/Liquidação de Debêntures,0.0
+DFC,PENÚLTIMO,6.03.06,Emissão/Liquidação de Debêntures,49000000.0
+DFC,ÚLTIMO,6.03.07,Depósitos Vinculados Resgate,98724000.0
+DFC,PENÚLTIMO,6.03.07,Depósitos Vinculados Resgate,63950000.0
+DFC,ÚLTIMO,6.03.08,Depósitos Vinculados Constituição,-167573000.0
+DFC,PENÚLTIMO,6.03.08,Depósitos Vinculados Constituição,-157113000.0
+DFC,ÚLTIMO,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFC,PENÚLTIMO,6.04,Variação Cambial s/ Caixa e Equivalentes,0.0
+DFC,ÚLTIMO,6.05,Aumento (Redução) de Caixa e Equivalentes,375139000.0
+DFC,PENÚLTIMO,6.05,Aumento (Redução) de Caixa e Equivalentes,90097000.0
+DFC,ÚLTIMO,6.05.01,Saldo Inicial de Caixa e Equivalentes,247415000.0
+DFC,PENÚLTIMO,6.05.01,Saldo Inicial de Caixa e Equivalentes,157318000.0
+DFC,ÚLTIMO,6.05.02,Saldo Final de Caixa e Equivalentes,622554000.0
+DFC,PENÚLTIMO,6.05.02,Saldo Final de Caixa e Equivalentes,247415000.0
