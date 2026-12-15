@@ -72,4 +72,6 @@ In the checkout, through the command `python -m chiocca.reproducao_estudo_1 roda
 
 ## Result
 
-Not run yet.
+- Ran on 2026-12-15, from `2026-12-15T11:49:33+00:00` to `2026-12-15T11:52:13+00:00`.
+- The checkout was at the commit and clean, Python imported its code, and the 19 registered files had the registered SHA-256.
+- **Stopped before the signals, as the rule requires:** the build asked for 364 ENET versions; 154 were in `dados-brutos` and 210 were not. No version was copied, no signal was computed and no number was compared. The list of the 210 missing versions is in the JSON. Study 1 stays as it was registered, and nothing was replaced.

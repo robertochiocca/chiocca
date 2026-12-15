@@ -278,5 +278,856 @@
    "igual_a_07_11": false
   }
  ],
- "resultado": null
+ "resultado": {
+  "inicio_utc": "2026-12-15T11:49:33+00:00",
+  "fim_utc": "2026-12-15T11:52:13+00:00",
+  "arquivos_registrados_conferidos": 19,
+  "parou": {
+   "etapa": "enet",
+   "pedidas": 364,
+   "guardadas": 154,
+   "faltam": [
+    {
+     "num_doc": "5489",
+     "versao": 1
+    },
+    {
+     "num_doc": "5656",
+     "versao": 1
+    },
+    {
+     "num_doc": "5731",
+     "versao": 1
+    },
+    {
+     "num_doc": "5914",
+     "versao": 1
+    },
+    {
+     "num_doc": "6111",
+     "versao": 1
+    },
+    {
+     "num_doc": "6347",
+     "versao": 4
+    },
+    {
+     "num_doc": "11610",
+     "versao": 2
+    },
+    {
+     "num_doc": "14563",
+     "versao": 1
+    },
+    {
+     "num_doc": "14583",
+     "versao": 2
+    },
+    {
+     "num_doc": "14773",
+     "versao": 1
+    },
+    {
+     "num_doc": "15032",
+     "versao": 1
+    },
+    {
+     "num_doc": "15099",
+     "versao": 1
+    },
+    {
+     "num_doc": "15225",
+     "versao": 1
+    },
+    {
+     "num_doc": "15230",
+     "versao": 3
+    },
+    {
+     "num_doc": "15425",
+     "versao": 1
+    },
+    {
+     "num_doc": "15872",
+     "versao": 1
+    },
+    {
+     "num_doc": "15889",
+     "versao": 2
+    },
+    {
+     "num_doc": "16196",
+     "versao": 1
+    },
+    {
+     "num_doc": "16538",
+     "versao": 1
+    },
+    {
+     "num_doc": "16561",
+     "versao": 1
+    },
+    {
+     "num_doc": "24535",
+     "versao": 1
+    },
+    {
+     "num_doc": "24542",
+     "versao": 1
+    },
+    {
+     "num_doc": "24646",
+     "versao": 3
+    },
+    {
+     "num_doc": "24811",
+     "versao": 2
+    },
+    {
+     "num_doc": "24850",
+     "versao": 1
+    },
+    {
+     "num_doc": "25178",
+     "versao": 2
+    },
+    {
+     "num_doc": "25373",
+     "versao": 2
+    },
+    {
+     "num_doc": "25692",
+     "versao": 1
+    },
+    {
+     "num_doc": "25933",
+     "versao": 2
+    },
+    {
+     "num_doc": "30100",
+     "versao": 2
+    },
+    {
+     "num_doc": "31274",
+     "versao": 1
+    },
+    {
+     "num_doc": "34905",
+     "versao": 1
+    },
+    {
+     "num_doc": "34940",
+     "versao": 1
+    },
+    {
+     "num_doc": "35427",
+     "versao": 1
+    },
+    {
+     "num_doc": "35576",
+     "versao": 1
+    },
+    {
+     "num_doc": "35852",
+     "versao": 1
+    },
+    {
+     "num_doc": "35994",
+     "versao": 1
+    },
+    {
+     "num_doc": "36083",
+     "versao": 2
+    },
+    {
+     "num_doc": "36474",
+     "versao": 1
+    },
+    {
+     "num_doc": "44619",
+     "versao": 2
+    },
+    {
+     "num_doc": "44922",
+     "versao": 1
+    },
+    {
+     "num_doc": "45032",
+     "versao": 1
+    },
+    {
+     "num_doc": "45616",
+     "versao": 1
+    },
+    {
+     "num_doc": "45746",
+     "versao": 1
+    },
+    {
+     "num_doc": "45906",
+     "versao": 1
+    },
+    {
+     "num_doc": "53543",
+     "versao": 1
+    },
+    {
+     "num_doc": "53578",
+     "versao": 1
+    },
+    {
+     "num_doc": "53610",
+     "versao": 1
+    },
+    {
+     "num_doc": "53731",
+     "versao": 1
+    },
+    {
+     "num_doc": "53836",
+     "versao": 1
+    },
+    {
+     "num_doc": "53997",
+     "versao": 1
+    },
+    {
+     "num_doc": "54131",
+     "versao": 1
+    },
+    {
+     "num_doc": "54521",
+     "versao": 2
+    },
+    {
+     "num_doc": "54543",
+     "versao": 1
+    },
+    {
+     "num_doc": "54668",
+     "versao": 1
+    },
+    {
+     "num_doc": "54670",
+     "versao": 3
+    },
+    {
+     "num_doc": "54869",
+     "versao": 1
+    },
+    {
+     "num_doc": "54916",
+     "versao": 1
+    },
+    {
+     "num_doc": "54973",
+     "versao": 2
+    },
+    {
+     "num_doc": "55088",
+     "versao": 2
+    },
+    {
+     "num_doc": "62483",
+     "versao": 2
+    },
+    {
+     "num_doc": "62614",
+     "versao": 1
+    },
+    {
+     "num_doc": "62710",
+     "versao": 1
+    },
+    {
+     "num_doc": "62839",
+     "versao": 1
+    },
+    {
+     "num_doc": "63076",
+     "versao": 2
+    },
+    {
+     "num_doc": "63099",
+     "versao": 4
+    },
+    {
+     "num_doc": "63120",
+     "versao": 2
+    },
+    {
+     "num_doc": "63139",
+     "versao": 1
+    },
+    {
+     "num_doc": "63482",
+     "versao": 1
+    },
+    {
+     "num_doc": "63486",
+     "versao": 1
+    },
+    {
+     "num_doc": "63492",
+     "versao": 1
+    },
+    {
+     "num_doc": "63622",
+     "versao": 1
+    },
+    {
+     "num_doc": "63753",
+     "versao": 1
+    },
+    {
+     "num_doc": "63825",
+     "versao": 1
+    },
+    {
+     "num_doc": "63836",
+     "versao": 1
+    },
+    {
+     "num_doc": "63891",
+     "versao": 3
+    },
+    {
+     "num_doc": "63902",
+     "versao": 1
+    },
+    {
+     "num_doc": "63909",
+     "versao": 1
+    },
+    {
+     "num_doc": "63943",
+     "versao": 1
+    },
+    {
+     "num_doc": "64047",
+     "versao": 1
+    },
+    {
+     "num_doc": "64174",
+     "versao": 4
+    },
+    {
+     "num_doc": "64527",
+     "versao": 1
+    },
+    {
+     "num_doc": "71213",
+     "versao": 1
+    },
+    {
+     "num_doc": "71428",
+     "versao": 1
+    },
+    {
+     "num_doc": "71561",
+     "versao": 2
+    },
+    {
+     "num_doc": "71658",
+     "versao": 1
+    },
+    {
+     "num_doc": "71782",
+     "versao": 3
+    },
+    {
+     "num_doc": "71795",
+     "versao": 1
+    },
+    {
+     "num_doc": "71851",
+     "versao": 1
+    },
+    {
+     "num_doc": "71894",
+     "versao": 1
+    },
+    {
+     "num_doc": "71980",
+     "versao": 1
+    },
+    {
+     "num_doc": "72318",
+     "versao": 1
+    },
+    {
+     "num_doc": "72337",
+     "versao": 1
+    },
+    {
+     "num_doc": "72557",
+     "versao": 1
+    },
+    {
+     "num_doc": "72857",
+     "versao": 1
+    },
+    {
+     "num_doc": "72869",
+     "versao": 1
+    },
+    {
+     "num_doc": "72993",
+     "versao": 1
+    },
+    {
+     "num_doc": "73014",
+     "versao": 1
+    },
+    {
+     "num_doc": "73070",
+     "versao": 1
+    },
+    {
+     "num_doc": "73074",
+     "versao": 2
+    },
+    {
+     "num_doc": "73112",
+     "versao": 1
+    },
+    {
+     "num_doc": "73284",
+     "versao": 1
+    },
+    {
+     "num_doc": "80730",
+     "versao": 1
+    },
+    {
+     "num_doc": "80785",
+     "versao": 1
+    },
+    {
+     "num_doc": "80865",
+     "versao": 2
+    },
+    {
+     "num_doc": "80934",
+     "versao": 1
+    },
+    {
+     "num_doc": "81412",
+     "versao": 1
+    },
+    {
+     "num_doc": "81415",
+     "versao": 1
+    },
+    {
+     "num_doc": "81418",
+     "versao": 1
+    },
+    {
+     "num_doc": "81667",
+     "versao": 1
+    },
+    {
+     "num_doc": "81691",
+     "versao": 1
+    },
+    {
+     "num_doc": "81846",
+     "versao": 2
+    },
+    {
+     "num_doc": "81847",
+     "versao": 1
+    },
+    {
+     "num_doc": "81848",
+     "versao": 2
+    },
+    {
+     "num_doc": "81860",
+     "versao": 1
+    },
+    {
+     "num_doc": "81879",
+     "versao": 2
+    },
+    {
+     "num_doc": "81920",
+     "versao": 1
+    },
+    {
+     "num_doc": "81945",
+     "versao": 4
+    },
+    {
+     "num_doc": "82446",
+     "versao": 2
+    },
+    {
+     "num_doc": "82502",
+     "versao": 2
+    },
+    {
+     "num_doc": "90922",
+     "versao": 1
+    },
+    {
+     "num_doc": "90948",
+     "versao": 1
+    },
+    {
+     "num_doc": "91057",
+     "versao": 1
+    },
+    {
+     "num_doc": "91094",
+     "versao": 1
+    },
+    {
+     "num_doc": "91182",
+     "versao": 2
+    },
+    {
+     "num_doc": "91273",
+     "versao": 1
+    },
+    {
+     "num_doc": "91363",
+     "versao": 1
+    },
+    {
+     "num_doc": "91508",
+     "versao": 1
+    },
+    {
+     "num_doc": "91558",
+     "versao": 1
+    },
+    {
+     "num_doc": "91563",
+     "versao": 1
+    },
+    {
+     "num_doc": "91626",
+     "versao": 1
+    },
+    {
+     "num_doc": "91852",
+     "versao": 1
+    },
+    {
+     "num_doc": "91911",
+     "versao": 2
+    },
+    {
+     "num_doc": "91963",
+     "versao": 1
+    },
+    {
+     "num_doc": "92005",
+     "versao": 1
+    },
+    {
+     "num_doc": "92066",
+     "versao": 1
+    },
+    {
+     "num_doc": "92122",
+     "versao": 2
+    },
+    {
+     "num_doc": "92208",
+     "versao": 2
+    },
+    {
+     "num_doc": "92412",
+     "versao": 1
+    },
+    {
+     "num_doc": "94365",
+     "versao": 2
+    },
+    {
+     "num_doc": "100011",
+     "versao": 1
+    },
+    {
+     "num_doc": "100096",
+     "versao": 1
+    },
+    {
+     "num_doc": "100122",
+     "versao": 1
+    },
+    {
+     "num_doc": "100140",
+     "versao": 1
+    },
+    {
+     "num_doc": "100981",
+     "versao": 1
+    },
+    {
+     "num_doc": "101033",
+     "versao": 1
+    },
+    {
+     "num_doc": "101043",
+     "versao": 1
+    },
+    {
+     "num_doc": "102325",
+     "versao": 1
+    },
+    {
+     "num_doc": "102340",
+     "versao": 1
+    },
+    {
+     "num_doc": "102601",
+     "versao": 1
+    },
+    {
+     "num_doc": "102606",
+     "versao": 1
+    },
+    {
+     "num_doc": "102620",
+     "versao": 2
+    },
+    {
+     "num_doc": "102657",
+     "versao": 1
+    },
+    {
+     "num_doc": "102706",
+     "versao": 2
+    },
+    {
+     "num_doc": "111573",
+     "versao": 1
+    },
+    {
+     "num_doc": "111793",
+     "versao": 1
+    },
+    {
+     "num_doc": "111885",
+     "versao": 2
+    },
+    {
+     "num_doc": "112389",
+     "versao": 1
+    },
+    {
+     "num_doc": "112461",
+     "versao": 1
+    },
+    {
+     "num_doc": "112586",
+     "versao": 2
+    },
+    {
+     "num_doc": "112593",
+     "versao": 1
+    },
+    {
+     "num_doc": "112673",
+     "versao": 1
+    },
+    {
+     "num_doc": "112681",
+     "versao": 1
+    },
+    {
+     "num_doc": "112709",
+     "versao": 2
+    },
+    {
+     "num_doc": "112806",
+     "versao": 1
+    },
+    {
+     "num_doc": "112887",
+     "versao": 1
+    },
+    {
+     "num_doc": "112928",
+     "versao": 4
+    },
+    {
+     "num_doc": "112949",
+     "versao": 1
+    },
+    {
+     "num_doc": "113023",
+     "versao": 1
+    },
+    {
+     "num_doc": "113035",
+     "versao": 1
+    },
+    {
+     "num_doc": "113074",
+     "versao": 2
+    },
+    {
+     "num_doc": "113171",
+     "versao": 1
+    },
+    {
+     "num_doc": "113249",
+     "versao": 3
+    },
+    {
+     "num_doc": "113359",
+     "versao": 1
+    },
+    {
+     "num_doc": "113449",
+     "versao": 1
+    },
+    {
+     "num_doc": "113486",
+     "versao": 1
+    },
+    {
+     "num_doc": "120419",
+     "versao": 1
+    },
+    {
+     "num_doc": "123445",
+     "versao": 1
+    },
+    {
+     "num_doc": "123854",
+     "versao": 1
+    },
+    {
+     "num_doc": "123919",
+     "versao": 2
+    },
+    {
+     "num_doc": "123983",
+     "versao": 1
+    },
+    {
+     "num_doc": "123990",
+     "versao": 1
+    },
+    {
+     "num_doc": "123998",
+     "versao": 2
+    },
+    {
+     "num_doc": "124189",
+     "versao": 3
+    },
+    {
+     "num_doc": "124210",
+     "versao": 1
+    },
+    {
+     "num_doc": "124262",
+     "versao": 1
+    },
+    {
+     "num_doc": "124360",
+     "versao": 1
+    },
+    {
+     "num_doc": "124521",
+     "versao": 1
+    },
+    {
+     "num_doc": "124592",
+     "versao": 1
+    },
+    {
+     "num_doc": "124707",
+     "versao": 1
+    },
+    {
+     "num_doc": "124864",
+     "versao": 2
+    },
+    {
+     "num_doc": "124911",
+     "versao": 3
+    },
+    {
+     "num_doc": "124943",
+     "versao": 1
+    },
+    {
+     "num_doc": "133901",
+     "versao": 1
+    },
+    {
+     "num_doc": "133958",
+     "versao": 1
+    },
+    {
+     "num_doc": "134435",
+     "versao": 1
+    },
+    {
+     "num_doc": "134538",
+     "versao": 1
+    },
+    {
+     "num_doc": "134712",
+     "versao": 1
+    },
+    {
+     "num_doc": "134753",
+     "versao": 1
+    },
+    {
+     "num_doc": "134770",
+     "versao": 2
+    },
+    {
+     "num_doc": "134858",
+     "versao": 1
+    },
+    {
+     "num_doc": "135029",
+     "versao": 2
+    },
+    {
+     "num_doc": "135035",
+     "versao": 1
+    },
+    {
+     "num_doc": "135091",
+     "versao": 1
+    },
+    {
+     "num_doc": "135220",
+     "versao": 1
+    },
+    {
+     "num_doc": "135283",
+     "versao": 2
+    },
+    {
+     "num_doc": "135370",
+     "versao": 1
+    },
+    {
+     "num_doc": "135604",
+     "versao": 1
+    },
+    {
+     "num_doc": "135967",
+     "versao": 1
+    },
+    {
+     "num_doc": "136001",
+     "versao": 1
+    }
+   ]
+  }
+ }
 }

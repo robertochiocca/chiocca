@@ -12,7 +12,7 @@ Passos de `rodar`, numa pasta nova fora do repositório:
    com o SHA-256 conferido no manifesto do branch; nenhum arquivo de exercício de 2024 em diante entra na pasta;
 3. monta a base com a função congelada (`montar_base.monta`) e os exercícios de 2010 a 2023;
 4. copia do `dados-brutos` as versões do ENET que a montagem pediu (`pendentes.txt`), com o SHA-256 conferido; se faltar
-   alguma, para antes dos sinais (o código congelado não baixa nada);
+   alguma, para antes dos sinais (o código congelado não baixa nada) e grava a parada, com a lista, no JSON;
 5. monta de novo, confere que nada ficou pendente e roda os sinais, a secundária da emenda 5, a Americanas e o
    relatório;
 6. compara cada folha do JSON regerado com a do registrado (mesmo tipo e mesmo valor, sem tolerância); só ficam fora a
@@ -232,10 +232,20 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
     _roda(codigo, MONTAGEM, log)
     pedidos = pendentes((cache / "pendentes.txt").read_text(encoding="utf-8"))
     guardado = enet_guardado(db)
-    faltam = [n for n, _ in pedidos if n not in guardado]
+    faltam = [{"num_doc": n, "versao": v} for n, v in pedidos if n not in guardado]
     if faltam:
-        raise SystemExit(f"reprodução do estudo 1: {len(faltam)} versões do ENET pedidas não estão no dados-brutos: "
-                         + " ".join(faltam))  # fmt: skip
+        dados["resultado"] = {
+            "inicio_utc": inicio,
+            "fim_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "arquivos_registrados_conferidos": n_registrados,
+            "parou": {"etapa": "enet", "pedidas": len(pedidos), "guardadas": len(pedidos) - len(faltam),
+                      "faltam": sorted(faltam, key=lambda e: int(e["num_doc"]))},
+        }  # fmt: skip
+        grava(dados, raiz)
+        grava_documentos(raiz)
+        print(f"parou antes dos sinais: {len(faltam)} das {len(pedidos)} versões do ENET pedidas não estão no "
+              "dados-brutos (lista no JSON)")  # fmt: skip
+        return 2
     enet = []
     for n, versao in pedidos:
         g = guardado[n]
@@ -574,10 +584,13 @@ def documento(dados: Mapping[str, Any], lang: str) -> str:
 
 def _resultado(r: Mapping[str, Any], lang: str) -> list[str]:
     t = R[lang]
-    c = r["comparacao"]
     out = [t["rodou"].format(data=_d(r["inicio_utc"][:10], lang), inicio=r["inicio_utc"], fim=r["fim_utc"]),
-           t["checkout"].format(n=r["arquivos_registrados_conferidos"]),
-           t["enet"].format(n=len(r["enet"]))]  # fmt: skip
+           t["checkout"].format(n=r["arquivos_registrados_conferidos"])]  # fmt: skip
+    if "parou" in r:
+        p = r["parou"]
+        return out + [t["parou"].format(pedidas=p["pedidas"], guardadas=p["guardadas"], faltam=len(p["faltam"]))]
+    c = r["comparacao"]
+    out.append(t["enet"].format(n=len(r["enet"])))
     if r["bate"]:
         out.append(t["bate"].format(n=_n(c["comparadas"], lang)))
         s = r["saida"]
@@ -625,6 +638,12 @@ R: dict[str, dict[str, str]] = {
             "registrado, e nada foi substituído."
         ),
         "tabela": "| Folha | Registrado | Regerado |",
+        "parou": (
+            "- **Parou antes dos sinais, como a regra manda:** a montagem pediu {pedidas} versões do ENET; {guardadas} "
+            "estavam no `dados-brutos` e {faltam} não estavam. Nenhuma versão foi copiada, nenhum sinal foi calculado "
+            "e nenhum número foi comparado. A lista das {faltam} versões que faltam está no JSON. O estudo 1 continua "
+            "como foi registrado, e nada foi substituído."
+        ),
     },
     "en": {
         "rodou": "- Ran on {data}, from `{inicio}` to `{fim}`.",
@@ -653,6 +672,12 @@ R: dict[str, dict[str, str]] = {
             "registered, and nothing was replaced."
         ),
         "tabela": "| Leaf | Registered | Regenerated |",
+        "parou": (
+            "- **Stopped before the signals, as the rule requires:** the build asked for {pedidas} ENET versions; "
+            "{guardadas} were in `dados-brutos` and {faltam} were not. No version was copied, no signal was computed "
+            "and no number was compared. The list of the {faltam} missing versions is in the JSON. Study 1 stays as "
+            "it was registered, and nothing was replaced."
+        ),
     },
 }
 

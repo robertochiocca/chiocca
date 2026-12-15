@@ -165,12 +165,31 @@ def test_o_resultado_entra_no_documento_com_os_mesmos_numeros_em_pt_e_en(dados: 
     assert ("chiocca-dados-privados" in pt.split("## Resultado")[1]) == bate
 
 
+def _parou() -> dict[str, Any]:
+    faltam = [{"num_doc": "5656", "versao": 1}, {"num_doc": "5914", "versao": 2}]
+    return {"inicio_utc": "2026-12-15T10:00:00+00:00", "fim_utc": "2026-12-15T10:03:00+00:00",
+            "arquivos_registrados_conferidos": 19,
+            "parou": {"etapa": "enet", "pedidas": 364, "guardadas": 362, "faltam": faltam}}  # fmt: skip
+
+
+def test_a_parada_no_enet_entra_no_documento_sem_numero_comparado(dados: dict[str, Any]) -> None:
+    d = dict(dados, resultado=_parou())
+    pt, en = rep.documento(d, "pt"), rep.documento(d, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    rpt, ren = pt.split("## Resultado")[1], en.split("## Result")[1]
+    assert "Parou antes dos sinais" in rpt and "364 versões do ENET; 362" in rpt and "2 não estavam" in rpt
+    assert "Stopped before the signals" in ren and "364 ENET versions; 362" in ren and "2 were not" in ren
+    for texto in (rpt, ren):
+        assert "chiocca-dados-privados" not in texto and "Bateu" not in texto and "matched" not in texto
+
+
 def test_rodar_recusa_pasta_com_arquivos_e_resultado_ja_registrado(tmp_path: Path, dados: dict[str, Any]) -> None:
     raiz = tmp_path / "raiz"
     (raiz / "docs" / "auditoria").mkdir(parents=True)
-    rep.grava(dict(dados, resultado=_resultado(True)), raiz)
-    with pytest.raises(SystemExit, match="roda uma vez"):
-        rep.rodar(tmp_path / "pasta", raiz)
+    for resultado in (_resultado(True), _parou()):
+        rep.grava(dict(dados, resultado=resultado), raiz)
+        with pytest.raises(SystemExit, match="roda uma vez"):
+            rep.rodar(tmp_path / "pasta", raiz)
     rep.grava(dict(dados, resultado=None), raiz)
     (tmp_path / "cheia").mkdir()
     (tmp_path / "cheia" / "x").write_text("x")

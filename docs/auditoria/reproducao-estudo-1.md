@@ -72,4 +72,6 @@ No checkout, pelo comando `python -m chiocca.reproducao_estudo_1 rodar PASTA`:
 
 ## Resultado
 
-Ainda não rodou.
+- Rodou em 15/12/2026, de `2026-12-15T11:49:33+00:00` a `2026-12-15T11:52:13+00:00`.
+- O checkout estava no commit e limpo, o Python importou o código dele, e os 19 arquivos registrados tinham o SHA-256 registrado.
+- **Parou antes dos sinais, como a regra manda:** a montagem pediu 364 versões do ENET; 154 estavam no `dados-brutos` e 210 não estavam. Nenhuma versão foi copiada, nenhum sinal foi calculado e nenhum número foi comparado. A lista das 210 versões que faltam está no JSON. O estudo 1 continua como foi registrado, e nada foi substituído.
