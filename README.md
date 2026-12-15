@@ -11,6 +11,8 @@ Branch órfão com as cópias dos arquivos baixados da CVM e do Banco Central, p
 
 Primeira entrada (15/12/2026): todas as cópias de entradas da CVM e do Banco Central que existiam no ambiente de trabalho em 15/12/2026, copiadas sem abrir, com o SHA-256 conferido depois da cópia. Os arquivos de exercícios lacrados (2024 em diante) foram guardados sem abrir, como no `estudo-2-dados`. As cópias de 07/11/2026 que não estavam mais no ambiente não puderam ser guardadas; quando a cópia de 23/11/2026 tem os mesmos bytes, a nota do manifesto diz.
 
+Recuperação (15/12/2026, decisão de Roberto do mesmo dia): cinco documentos perdidos que não mudam com o tempo foram baixados de novo e saíram com os mesmos bytes das cópias perdidas. O relatório do auditor do documento 112049 do ENET (texto) está em `brutos/2026-12-15/`; os quatro PDFs (três documentos do IPE e as notas explicativas do mesmo documento do ENET) ficam no `chiocca-dados-privados`, e a coluna `onde` diz o caminho. A nota do manifesto diz "recuperado".
+
 Para conferir: `sha256sum` de cada arquivo e comparação com a coluna `sha256` do manifesto.
 
 ---
@@ -25,5 +27,7 @@ Orphan branch with the copies of the files downloaded from the CVM and from the 
 - From 2026-12-14 on, every download is kept here on the same day, before it is used.
 
 First entry (2026-12-15): all the copies of CVM and Central Bank inputs that existed in the working environment on 2026-12-15, copied without opening, with the SHA-256 checked after copying. The files of sealed fiscal years (2024 on) were kept without opening, as in `estudo-2-dados`. The 2026-11-07 copies that were no longer in the environment could not be kept; when the 2026-11-23 copy has the same bytes, the manifest note says so.
+
+Recovery (2026-12-15, Roberto's decision of the same day): five lost documents that do not change over time were downloaded again and came out with the same bytes as the lost copies. The auditor's report of ENET document 112049 (text) is in `brutos/2026-12-15/`; the four PDFs (three IPE documents and the notes of the same ENET document) are in `chiocca-dados-privados`, and the `onde` column gives the path. The manifest note says "recuperado" (recovered).
 
 To check: `sha256sum` of each file, compared with the `sha256` column of the manifest.
