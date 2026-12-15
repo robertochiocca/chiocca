@@ -17,13 +17,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 66 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 75 |
+| no `chiocca-dados-privados` | 76 |
 | versionada no Git (o próprio arquivo) | 207 |
 | só no ambiente de trabalho | 6 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **412** |
+| **Total** | **413** |
 
 ## Os perdidos
 
@@ -168,6 +168,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `lista_estudo_2.csv` | com Roberto (lista lacrada) | `63a066928adcf31249e0147b825275f6c0944555e24b75258662ce2e30490bc6` | Lista lacrada do estudo 2: fica com Roberto, e a cópia do ambiente foi apagada. |
 | `entrada fsds das fichas dos EUA` | só no ambiente de trabalho | `6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c` | SHA-256 das 68 linhas dos trimestres do FSDS no manifesto dos EUA, juntas: o identificador da entrada `fsds` das fichas do laboratório dos EUA. Os trimestres estão só no ambiente de trabalho. |
 | `data/armazem_mudanca5/manifesto.json` | só no ambiente de trabalho | `9db00fb532ee8ff43facf85d32f384bfb045018440c779b10547f7f6e83105c7` | Manifesto do armazém da mudança 5, gerado pelo código; a cópia está só no ambiente de trabalho. |
+| `estudo-1/2026-12-15/sinais_empresa_ano.csv` | no `chiocca-dados-privados` | `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1` | Resultado empresa a empresa do estudo 1, regerado pela conferência de reprodução de 15/12/2026 (a segunda execução, que bateu em tudo) e guardado no `chiocca-dados-privados`; tem alerta por companhia e nunca vai para o repositório público. |
 | `população de textos do assunto da auditoria` | não guardada (gerada pelo código) | `ca2fcbc5d63263a8e4cb643f7e8c836f1784c1a673cf30d1c1e38616533b6181` | SHA-256 da população de textos de `docs/assunto_auditoria.json`, gerada pelo código; não foi guardada como arquivo. |
 | `resultados/laboratorio/US-EXP-006-v2_empresa_anos.csv` | só no ambiente de trabalho | `f62e14372407441f117d82be181633aabbaba1a4a559677305b1b7e0c259604c` | Tabela intermediária do US-EXP-006 v2, gerada pelo laboratório dos EUA; a cópia está só no ambiente de trabalho. |
 

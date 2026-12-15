@@ -91,4 +91,8 @@ A primeira execução parou no ENET, como a regra manda. A emenda foi escrita e 
 
 ## Resultado da segunda execução
 
-Ainda não rodou.
+- Rodou em 15/12/2026, de `2026-12-15T18:28:50+00:00` a `2026-12-15T18:40:50+00:00`.
+- O checkout estava no commit e limpo, o Python importou o código dele, e os 19 arquivos registrados tinham o SHA-256 registrado.
+- A montagem pediu 364 versões do ENET; todas estavam no `dados-brutos` e foram copiadas com o SHA-256 conferido (a lista está no JSON). Depois da segunda montagem, nada ficou pendente.
+- **Bateu em tudo:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, com o mesmo tipo e o mesmo valor, inclusive os acertos com o gabarito do estudo 1.
+- O resultado empresa a empresa regerado (`resultados/sinais_empresa_ano.csv`, 9.474 linhas, 3.771.882 bytes, SHA-256 `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`) está guardado no repositório privado `chiocca-dados-privados`, em `estudo-1/2026-12-15/sinais_empresa_ano.csv`, no commit `f006e91`.
