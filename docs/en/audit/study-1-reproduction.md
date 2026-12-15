@@ -1,0 +1,75 @@
+# Study 1 reproduction check
+
+> Roberto's decision of 2026-12-15. This is not a lab experiment: it is a reproduction check. It runs on its own, before BR-EXP-001, with its own command and commit, using nothing from the BR-EXP-001 module. The rule below was written and sent before running; the result goes in the last section. Generated from `docs/auditoria/reproducao_estudo_1.json` by `python -m chiocca.reproducao_estudo_1 --documentos`.
+
+## Why
+
+Study 1's company-by-company result, of 2026-11-07 (`resultados/sinais_empresa_ano.csv`), was never versioned and never had its SHA-256 registered, and it is not kept anywhere. Of the 68 copies in the study 1 manifest (`data/manifesto_brutos.csv`), 52 are in `dados-brutos` with the same bytes, and the others were lost ([inventory](raw-data-inventory.md)). The check redoes study 1 with what is kept and checks whether the registered numbers come out the same.
+
+## The code
+
+- The code of commit `891d5994a47645ba2f6b1da87db3bcd0bc5aac96`, the one of the run registered in `docs/resultados_numeros.json` (`execucao.commit`), in a separate checkout (`git worktree`), with no line changed. Study 1's code is the same at the `estudo-1` tag, which after that only changed documents.
+- Before running, the command checks that the checkout is at that commit and clean, and that the 19 study 1 files registered in `docs/estudo_2_codigo_congelado.json` (the code outside `chiocca/v2/` and the versioned CDI) have the registered SHA-256.
+- Python 3.13, with the dependencies in `requirements-lock.txt` (pandas and numpy at the study's versions).
+
+## The inputs
+
+- 29 files, the DFP and the FCA from 2010 to 2023 and the company register, copied from `dados-brutos` with the SHA-256 checked:
+  - 24 with the same bytes as the 2026-11-07 copies;
+  - 5 replaced by the 2026-11-23 copies, because the 2026-11-07 ones were lost: the 2022 DFP, the 2023 DFP, the 2022 FCA, the 2023 FCA, and the company register. The 2026-11-23 register has the bytes registered on 2026-11-20 in the study 2 manifest.
+- The other 28 copies equal to the registered ones are not read by study 1's code: the register's data dictionary, the FRE (downloaded on 2026-11-11) and the IPE (downloaded on 2026-11-12), both after the run.
+- No file of a fiscal year from 2024 on goes into the folder, nor the FRE or the IPE. The build runs only from 2010 to 2023.
+- The as-of versions that come from ENET are the ones the build asks for in the code's own pending list, taken from the 2026-11-23 and 2026-11-24 copies in `dados-brutos`, with the SHA-256 checked. The 2026-11-07 ENET copies never had a SHA-256 registered. The frozen code downloads nothing; if a version is missing, the check stops before the signals.
+
+| File | Copy | SHA-256 | Same as 2026-11-07 |
+|---|---|---|---|
+| `dfp_cia_aberta_2010.zip` | `brutos/2026-11-23/dfp_cia_aberta_2010.zip` | `c6a9c95c2510e8a7` | yes |
+| `dfp_cia_aberta_2011.zip` | `brutos/2026-11-23/dfp_cia_aberta_2011.zip` | `858423fba40124d7` | yes |
+| `dfp_cia_aberta_2012.zip` | `brutos/2026-11-23/dfp_cia_aberta_2012.zip` | `3aff7a726d324d29` | yes |
+| `dfp_cia_aberta_2013.zip` | `brutos/2026-11-23/dfp_cia_aberta_2013.zip` | `ef379ac9aab95674` | yes |
+| `dfp_cia_aberta_2014.zip` | `brutos/2026-11-23/dfp_cia_aberta_2014.zip` | `b8795dba13475447` | yes |
+| `dfp_cia_aberta_2015.zip` | `brutos/2026-11-23/dfp_cia_aberta_2015.zip` | `39a7001be9eaa91a` | yes |
+| `dfp_cia_aberta_2016.zip` | `brutos/2026-11-23/dfp_cia_aberta_2016.zip` | `772f06a73c5fe805` | yes |
+| `dfp_cia_aberta_2017.zip` | `brutos/2026-11-23/dfp_cia_aberta_2017.zip` | `1ff8185d61759e49` | yes |
+| `dfp_cia_aberta_2018.zip` | `brutos/2026-11-23/dfp_cia_aberta_2018.zip` | `280dcf5acd7bdb52` | yes |
+| `dfp_cia_aberta_2019.zip` | `brutos/2026-11-23/dfp_cia_aberta_2019.zip` | `bc82a1162b44686e` | yes |
+| `dfp_cia_aberta_2020.zip` | `brutos/2026-11-23/dfp_cia_aberta_2020.zip` | `8fb97d1887aed1e1` | yes |
+| `dfp_cia_aberta_2021.zip` | `brutos/2026-11-23/dfp_cia_aberta_2021.zip` | `64b8693b709538a0` | yes |
+| `dfp_cia_aberta_2022.zip` | `brutos/2026-11-23/dfp_cia_aberta_2022.zip` | `9eb49d92587a031b` | no |
+| `dfp_cia_aberta_2023.zip` | `brutos/2026-11-23/dfp_cia_aberta_2023.zip` | `504b124cb4073ff9` | no |
+| `fca_cia_aberta_2010.zip` | `brutos/2026-11-23/fca_cia_aberta_2010.zip` | `9a9b933fa02c96f7` | yes |
+| `fca_cia_aberta_2011.zip` | `brutos/2026-11-23/fca_cia_aberta_2011.zip` | `f5c7aaa2a4464b42` | yes |
+| `fca_cia_aberta_2012.zip` | `brutos/2026-11-23/fca_cia_aberta_2012.zip` | `ba68b8e8c12b74fc` | yes |
+| `fca_cia_aberta_2013.zip` | `brutos/2026-11-23/fca_cia_aberta_2013.zip` | `d62ef489d8c1208e` | yes |
+| `fca_cia_aberta_2014.zip` | `brutos/2026-11-23/fca_cia_aberta_2014.zip` | `1f70b5e3a544535a` | yes |
+| `fca_cia_aberta_2015.zip` | `brutos/2026-11-23/fca_cia_aberta_2015.zip` | `74326a566c405d70` | yes |
+| `fca_cia_aberta_2016.zip` | `brutos/2026-11-23/fca_cia_aberta_2016.zip` | `229b2cfc8c0ac5e6` | yes |
+| `fca_cia_aberta_2017.zip` | `brutos/2026-11-23/fca_cia_aberta_2017.zip` | `48127cf15d8baf4d` | yes |
+| `fca_cia_aberta_2018.zip` | `brutos/2026-11-23/fca_cia_aberta_2018.zip` | `b20056b00927c526` | yes |
+| `fca_cia_aberta_2019.zip` | `brutos/2026-11-23/fca_cia_aberta_2019.zip` | `09f84e5f5485217c` | yes |
+| `fca_cia_aberta_2020.zip` | `brutos/2026-11-23/fca_cia_aberta_2020.zip` | `ccf2ac081747da9c` | yes |
+| `fca_cia_aberta_2021.zip` | `brutos/2026-11-23/fca_cia_aberta_2021.zip` | `65ba4b0225e9b210` | yes |
+| `fca_cia_aberta_2022.zip` | `brutos/2026-11-23/fca_cia_aberta_2022.zip` | `653e2e4c5dfe58a1` | no |
+| `fca_cia_aberta_2023.zip` | `brutos/2026-11-23/fca_cia_aberta_2023.zip` | `35f134a03febcb16` | no |
+| `cad_cia_aberta.csv` | `brutos/2026-11-23/cad_cia_aberta.csv` | `bfa32041402a430b` | no |
+
+## The steps
+
+In the checkout, through the command `python -m chiocca.reproducao_estudo_1 rodar PASTA`:
+
+1. the base build with the frozen function `montar_base.monta` and the fiscal years from 2010 to 2023 (`range(2010, 2024)`), the same as the `chiocca.montar_base_ate_2023` entry point does today, which did not exist at the commit;
+2. the requested ENET versions, copied from `dados-brutos`;
+3. the same build again, checking that nothing is left pending;
+4. `python -m chiocca.sinais_amostra`, `python -m chiocca.emenda5`, `python -m chiocca.americanas` and `python -m chiocca.relatorio_resultados`, which regenerates `docs/resultados_numeros.json` in the checkout.
+
+## What is compared and the rule
+
+- Every leaf of `docs/resultados_numeros.json`: 3,886 leaves (numbers, yes and no, texts, empty values and empty lists) in 22 sections. This includes the answer-key cases and the hits (`casos`, `acerto`, `alarmes`, `robustez`, `secundaria`, `emenda_1`, `emenda_3`, `observacao` and `previsoes`), the sample, the flags, the rates, the signals, amendment 5, Americanas and the example card.
+- The rule: every leaf must come out exactly the same, with the same type and the same value, with no tolerance at all, and no leaf may be missing or extra. `execucao.commit` must come out as the commit above, and `execucao.codigo_sem_alteracao_local` as true.
+- Only 2 leaves are left out, because they are the time of the run and not a result: `execucao.inicio_utc`, `execucao.fim_utc`.
+- If everything matches: this document says so, and the regenerated company-by-company result (`resultados/sinais_empresa_ano.csv`) goes to the private repository `chiocca-dados-privados`, never to a public place (it has alerts per company), with its SHA-256 registered here and in the inventory.
+- If any number does not match: the check stops; the numbers that did not match are reported to Roberto (which, by how much and why, if it can be known) and registered as a finding. Study 1 stays as it was registered, and nothing is replaced.
+
+## Result
+
+Not run yet.

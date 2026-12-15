@@ -1,0 +1,75 @@
+# Conferência de reprodução do estudo 1
+
+> Decisão de Roberto de 15/12/2026. Não é um experimento do laboratório: é uma conferência de reprodução. Roda sozinha, antes do BR-EXP-001, com comando e commit próprios, sem nada do módulo do BR-EXP-001. A regra abaixo foi escrita e enviada antes de rodar; o resultado entra na última seção. Gerado de `docs/auditoria/reproducao_estudo_1.json` por `python -m chiocca.reproducao_estudo_1 --documentos`.
+
+## Por quê
+
+O resultado empresa a empresa do estudo 1, de 07/11/2026 (`resultados/sinais_empresa_ano.csv`), nunca foi versionado nem teve SHA-256 registrado, e não está guardado em lugar nenhum. Das 68 cópias do manifesto do estudo 1 (`data/manifesto_brutos.csv`), 52 estão no `dados-brutos` com os mesmos bytes, e as outras se perderam ([inventário](inventario-dados-brutos.md)). A conferência refaz o estudo 1 com o que está guardado e confere se os números registrados saem iguais.
+
+## O código
+
+- O do commit `891d5994a47645ba2f6b1da87db3bcd0bc5aac96`, o da execução registrada em `docs/resultados_numeros.json` (`execucao.commit`), num checkout à parte (`git worktree`), sem nenhuma linha mudada. O código do estudo 1 é o mesmo na tag `estudo-1`, que depois disso só mudou documentos.
+- Antes de rodar, o comando confere que o checkout está nesse commit e limpo, e que os 19 arquivos do estudo 1 registrados em `docs/estudo_2_codigo_congelado.json` (o código fora de `chiocca/v2/` e o CDI versionado) têm o SHA-256 registrado.
+- Python 3.13, com as dependências do `requirements-lock.txt` (pandas e numpy nas versões do estudo).
+
+## As entradas
+
+- 29 arquivos, a DFP e o FCA de 2010 a 2023 e o cadastro, copiados do `dados-brutos` com o SHA-256 conferido:
+  - 24 com os mesmos bytes das cópias de 07/11/2026;
+  - 5 trocados pelas cópias de 23/11/2026, porque os de 07/11/2026 se perderam: a DFP de 2022, a DFP de 2023, o FCA de 2022, o FCA de 2023 e o cadastro. O cadastro de 23/11/2026 tem os bytes registrados em 20/11/2026 no manifesto do estudo 2.
+- As outras 28 cópias iguais às registradas não são lidas pelo código do estudo 1: o dicionário do cadastro, o FRE (baixado em 11/11/2026) e o IPE (baixado em 12/11/2026), os dois depois da execução.
+- Nenhum arquivo de exercício de 2024 em diante entra na pasta, nem o FRE e o IPE. A montagem roda só de 2010 a 2023.
+- As versões da época que vêm do ENET são as que a montagem pedir na lista de pendências do próprio código, tiradas das cópias de 23/11/2026 e 24/11/2026 do `dados-brutos`, com o SHA-256 conferido. As cópias do ENET de 07/11/2026 nunca tiveram SHA-256 registrado. O código congelado não baixa nada; se faltar alguma versão, a conferência para antes dos sinais.
+
+| Arquivo | Cópia | SHA-256 | Igual à de 07/11/2026 |
+|---|---|---|---|
+| `dfp_cia_aberta_2010.zip` | `brutos/2026-11-23/dfp_cia_aberta_2010.zip` | `c6a9c95c2510e8a7` | sim |
+| `dfp_cia_aberta_2011.zip` | `brutos/2026-11-23/dfp_cia_aberta_2011.zip` | `858423fba40124d7` | sim |
+| `dfp_cia_aberta_2012.zip` | `brutos/2026-11-23/dfp_cia_aberta_2012.zip` | `3aff7a726d324d29` | sim |
+| `dfp_cia_aberta_2013.zip` | `brutos/2026-11-23/dfp_cia_aberta_2013.zip` | `ef379ac9aab95674` | sim |
+| `dfp_cia_aberta_2014.zip` | `brutos/2026-11-23/dfp_cia_aberta_2014.zip` | `b8795dba13475447` | sim |
+| `dfp_cia_aberta_2015.zip` | `brutos/2026-11-23/dfp_cia_aberta_2015.zip` | `39a7001be9eaa91a` | sim |
+| `dfp_cia_aberta_2016.zip` | `brutos/2026-11-23/dfp_cia_aberta_2016.zip` | `772f06a73c5fe805` | sim |
+| `dfp_cia_aberta_2017.zip` | `brutos/2026-11-23/dfp_cia_aberta_2017.zip` | `1ff8185d61759e49` | sim |
+| `dfp_cia_aberta_2018.zip` | `brutos/2026-11-23/dfp_cia_aberta_2018.zip` | `280dcf5acd7bdb52` | sim |
+| `dfp_cia_aberta_2019.zip` | `brutos/2026-11-23/dfp_cia_aberta_2019.zip` | `bc82a1162b44686e` | sim |
+| `dfp_cia_aberta_2020.zip` | `brutos/2026-11-23/dfp_cia_aberta_2020.zip` | `8fb97d1887aed1e1` | sim |
+| `dfp_cia_aberta_2021.zip` | `brutos/2026-11-23/dfp_cia_aberta_2021.zip` | `64b8693b709538a0` | sim |
+| `dfp_cia_aberta_2022.zip` | `brutos/2026-11-23/dfp_cia_aberta_2022.zip` | `9eb49d92587a031b` | não |
+| `dfp_cia_aberta_2023.zip` | `brutos/2026-11-23/dfp_cia_aberta_2023.zip` | `504b124cb4073ff9` | não |
+| `fca_cia_aberta_2010.zip` | `brutos/2026-11-23/fca_cia_aberta_2010.zip` | `9a9b933fa02c96f7` | sim |
+| `fca_cia_aberta_2011.zip` | `brutos/2026-11-23/fca_cia_aberta_2011.zip` | `f5c7aaa2a4464b42` | sim |
+| `fca_cia_aberta_2012.zip` | `brutos/2026-11-23/fca_cia_aberta_2012.zip` | `ba68b8e8c12b74fc` | sim |
+| `fca_cia_aberta_2013.zip` | `brutos/2026-11-23/fca_cia_aberta_2013.zip` | `d62ef489d8c1208e` | sim |
+| `fca_cia_aberta_2014.zip` | `brutos/2026-11-23/fca_cia_aberta_2014.zip` | `1f70b5e3a544535a` | sim |
+| `fca_cia_aberta_2015.zip` | `brutos/2026-11-23/fca_cia_aberta_2015.zip` | `74326a566c405d70` | sim |
+| `fca_cia_aberta_2016.zip` | `brutos/2026-11-23/fca_cia_aberta_2016.zip` | `229b2cfc8c0ac5e6` | sim |
+| `fca_cia_aberta_2017.zip` | `brutos/2026-11-23/fca_cia_aberta_2017.zip` | `48127cf15d8baf4d` | sim |
+| `fca_cia_aberta_2018.zip` | `brutos/2026-11-23/fca_cia_aberta_2018.zip` | `b20056b00927c526` | sim |
+| `fca_cia_aberta_2019.zip` | `brutos/2026-11-23/fca_cia_aberta_2019.zip` | `09f84e5f5485217c` | sim |
+| `fca_cia_aberta_2020.zip` | `brutos/2026-11-23/fca_cia_aberta_2020.zip` | `ccf2ac081747da9c` | sim |
+| `fca_cia_aberta_2021.zip` | `brutos/2026-11-23/fca_cia_aberta_2021.zip` | `65ba4b0225e9b210` | sim |
+| `fca_cia_aberta_2022.zip` | `brutos/2026-11-23/fca_cia_aberta_2022.zip` | `653e2e4c5dfe58a1` | não |
+| `fca_cia_aberta_2023.zip` | `brutos/2026-11-23/fca_cia_aberta_2023.zip` | `35f134a03febcb16` | não |
+| `cad_cia_aberta.csv` | `brutos/2026-11-23/cad_cia_aberta.csv` | `bfa32041402a430b` | não |
+
+## Os passos
+
+No checkout, pelo comando `python -m chiocca.reproducao_estudo_1 rodar PASTA`:
+
+1. a montagem da base com a função congelada `montar_base.monta` e os exercícios de 2010 a 2023 (`range(2010, 2024)`), o mesmo que faz hoje o ponto de entrada `chiocca.montar_base_ate_2023`, que não existia no commit;
+2. as versões do ENET pedidas, copiadas do `dados-brutos`;
+3. a mesma montagem de novo, conferindo que nada ficou pendente;
+4. `python -m chiocca.sinais_amostra`, `python -m chiocca.emenda5`, `python -m chiocca.americanas` e `python -m chiocca.relatorio_resultados`, que regera `docs/resultados_numeros.json` no checkout.
+
+## O que é comparado e a regra
+
+- Cada folha de `docs/resultados_numeros.json`: 3.886 folhas (números, sim e não, textos, valores vazios e listas vazias) em 22 seções. Entram os casos do gabarito e os acertos (`casos`, `acerto`, `alarmes`, `robustez`, `secundaria`, `emenda_1`, `emenda_3`, `observacao` e `previsoes`), a amostra, as marcas, as taxas, os sinais, a emenda 5, a Americanas e a ficha de exemplo.
+- A regra: cada folha tem de sair exatamente igual, com o mesmo tipo e o mesmo valor, sem tolerância nenhuma, e nenhuma folha pode faltar nem sobrar. `execucao.commit` tem de sair o commit acima, e `execucao.codigo_sem_alteracao_local`, verdadeiro.
+- Só 2 folhas ficam fora, por serem a hora da execução e não um resultado: `execucao.inicio_utc`, `execucao.fim_utc`.
+- Se tudo bater: este documento diz isso, e o resultado empresa a empresa regerado (`resultados/sinais_empresa_ano.csv`) vai para o repositório privado `chiocca-dados-privados`, nunca para um lugar público (ele tem alerta por companhia), com o SHA-256 registrado aqui e no inventário.
+- Se algum número não bater: a conferência para; os números que não bateram são relatados a Roberto (quais, quanto e por quê, se der para saber) e registrados como achado. O estudo 1 continua como foi registrado, e nada é substituído.
+
+## Resultado
+
+Ainda não rodou.

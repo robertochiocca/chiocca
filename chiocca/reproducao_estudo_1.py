@@ -1,0 +1,683 @@
+"""Conferência de reprodução do estudo 1 (decisão de Roberto de 15/12/2026).
+
+Não é um experimento do laboratório: refaz o estudo 1 com o código congelado, sem mudar nenhuma linha, sobre as cópias
+guardadas no branch `dados-brutos`, e confere cada número de `docs/resultados_numeros.json`. Roda sozinha, antes do
+BR-EXP-001, e não usa nada do módulo dele. A regra está em `docs/auditoria/reproducao_estudo_1.json`, escrita antes de
+rodar, e nos documentos gerados dele (PT e EN).
+
+Passos de `rodar`, numa pasta nova fora do repositório:
+1. checkout do commit da execução do estudo 1 (`COMMIT`) com `git worktree`, sem mudança local; confere o SHA-256 dos
+   arquivos do estudo 1 registrados em `docs/estudo_2_codigo_congelado.json` e o do CDI versionado;
+2. copia para `data/brutos/cvm/` do checkout as entradas (DFP e FCA de 2010 a 2023 e o cadastro) do `dados-brutos`,
+   com o SHA-256 conferido no manifesto do branch; nenhum arquivo de exercício de 2024 em diante entra na pasta;
+3. monta a base com a função congelada (`montar_base.monta`) e os exercícios de 2010 a 2023;
+4. copia do `dados-brutos` as versões do ENET que a montagem pediu (`pendentes.txt`), com o SHA-256 conferido; se faltar
+   alguma, para antes dos sinais (o código congelado não baixa nada);
+5. monta de novo, confere que nada ficou pendente e roda os sinais, a secundária da emenda 5, a Americanas e o
+   relatório;
+6. compara cada folha do JSON regerado com a do registrado (mesmo tipo e mesmo valor, sem tolerância); só ficam fora a
+   hora do início e a do fim da execução.
+
+Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos`
+(regera os documentos PT e EN a partir do JSON).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from collections.abc import Iterator, Mapping, Sequence
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+RAIZ = Path(__file__).resolve().parents[1]
+JSON = "docs/auditoria/reproducao_estudo_1.json"
+DOCUMENTOS = {"pt": "docs/auditoria/reproducao-estudo-1.md", "en": "docs/en/audit/study-1-reproduction.md"}
+NUMEROS = "docs/resultados_numeros.json"
+MANIFESTO_07_11 = "data/manifesto_brutos.csv"
+REGISTRO_DO_CODIGO = "docs/estudo_2_codigo_congelado.json"
+COMMIT = "891d5994a47645ba2f6b1da87db3bcd0bc5aac96"  # execucao.commit em docs/resultados_numeros.json
+PRIMEIRO, ULTIMO = 2010, 2023
+DATA_DAS_TROCAS = "2026-11-23"  # as cópias guardadas no lugar das de 07/11/2026 que se perderam
+EXCLUIDAS = (("execucao", "inicio_utc"), ("execucao", "fim_utc"))  # a hora da execução, não um resultado
+SAIDA = "resultados/sinais_empresa_ano.csv"  # o resultado empresa a empresa (alerta por companhia: nunca público)
+# a montagem do ponto de entrada de 2010 a 2023 (chiocca/montar_base_ate_2023.py), que não existia no commit
+MONTAGEM = ["-c", "from chiocca import base, montar_base; from chiocca.cvm import Fontes; "
+            "f = Fontes(base.BRUTOS, base.CACHE_ENET); m = montar_base.monta(f, range(2010, 2024)); "
+            "print(m.groupby(['exercicio', 'status']).size().unstack(fill_value=0).to_string())"]  # fmt: skip
+DEPOIS_DA_MONTAGEM = (["-m", "chiocca.sinais_amostra"], ["-m", "chiocca.emenda5"], ["-m", "chiocca.americanas"],
+                      ["-m", "chiocca.relatorio_resultados"])  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# As entradas
+
+
+def nomes_das_entradas() -> list[str]:
+    anos = range(PRIMEIRO, ULTIMO + 1)
+    dfp, fca = [f"dfp_cia_aberta_{a}.zip" for a in anos], [f"fca_cia_aberta_{a}.zip" for a in anos]
+    return dfp + fca + ["cad_cia_aberta.csv"]
+
+
+def _manifesto_dados_brutos(raiz: Path) -> list[dict[str, str]]:
+    from chiocca.inventario_dados_brutos import manifesto_dados_brutos
+
+    return manifesto_dados_brutos(raiz)
+
+
+def manifesto_07_11(raiz: Path = RAIZ) -> dict[str, str]:
+    with (raiz / MANIFESTO_07_11).open(encoding="utf-8") as f:
+        return {r["arquivo"]: r["sha256"] for r in csv.DictReader(f)}
+
+
+def entradas(dados_brutos: Sequence[Mapping[str, str]], registro: Mapping[str, str]) -> list[dict[str, Any]]:
+    """A cópia de cada entrada no `dados-brutos`: a de bytes iguais aos de 07/11/2026, se houver; senão, a da troca."""
+    out = []
+    for nome in nomes_das_entradas():
+        copias = sorted((r for r in dados_brutos if r["arquivo"] == nome and "/enet/" not in r["caminho"]),
+                        key=lambda r: r["caminho"])  # fmt: skip
+        antigo = registro.get(nome)
+        iguais = [r for r in copias if antigo is not None and r["sha256"] == antigo]
+        trocas = [r for r in copias if r["caminho"] == f"brutos/{DATA_DAS_TROCAS}/{nome}"]
+        escolhida = iguais[0] if iguais else (trocas[0] if trocas else None)
+        if escolhida is None:
+            raise SystemExit(f"reprodução do estudo 1: {nome} não está guardado no dados-brutos")
+        out.append({"arquivo": nome, "caminho": escolhida["caminho"], "sha256": escolhida["sha256"],
+                    "sha256_07_11": antigo, "igual_a_07_11": bool(iguais)})  # fmt: skip
+    return out
+
+
+def enet_guardado(dados_brutos: Sequence[Mapping[str, str]]) -> dict[str, dict[str, str]]:
+    """NumeroSequencialDocumento -> a cópia da tabela do ENET no `dados-brutos` (a mais antiga, se houver duas)."""
+    out: dict[str, dict[str, str]] = {}
+    for r in sorted(dados_brutos, key=lambda r: r["caminho"]):
+        if "/enet/" in r["caminho"] and r["arquivo"].endswith("_con.csv"):
+            out.setdefault(r["arquivo"].removesuffix("_con.csv"), dict(r))
+    return out
+
+
+def pendentes(texto: str) -> list[tuple[str, int]]:
+    return [(p[0], int(p[1])) for p in (linha.split() for linha in texto.splitlines()) if p]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A comparação
+
+
+def folhas(x: Any, caminho: tuple[Any, ...] = ()) -> Iterator[tuple[tuple[Any, ...], Any]]:
+    """Cada valor final do JSON, com o caminho; um dicionário ou uma lista vazios também são folhas."""
+    if isinstance(x, dict) and x:
+        for k, v in x.items():
+            yield from folhas(v, caminho + (k,))
+    elif isinstance(x, list) and x:
+        for i, v in enumerate(x):
+            yield from folhas(v, caminho + (i,))
+    else:
+        yield caminho, x
+
+
+def _igual(a: Any, b: Any) -> bool:
+    return type(a) is type(b) and a == b
+
+
+def compara(registrado: Any, regerado: Any, excluidas: Sequence[tuple[Any, ...]] = EXCLUIDAS) -> dict[str, Any]:
+    """Folha a folha: mesmo tipo e mesmo valor, sem tolerância; folha a mais ou a menos também é diferença."""
+    a, b = dict(folhas(registrado)), dict(folhas(regerado))
+    fora = {tuple(e) for e in excluidas}
+    diferentes = []
+    for c in sorted(set(a) | set(b), key=lambda c: [str(x) for x in c]):
+        if c in fora:
+            continue
+        if c not in a or c not in b or not _igual(a[c], b[c]):
+            diferentes.append({"caminho": [str(x) for x in c], "registrado": a.get(c, "(falta)"),
+                               "regerado": b.get(c, "(falta)")})  # fmt: skip
+    comparadas = len((set(a) | set(b)) - fora)
+    return {"folhas": len(a), "excluidas": len(fora & set(a)), "comparadas": comparadas,
+            "iguais": comparadas - len(diferentes), "diferentes": diferentes}  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A execução
+
+
+def _sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def _git(raiz: Path, *args: str) -> bytes:
+    return subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, check=True).stdout
+
+
+def copia_do_branch(raiz: Path, caminho: str, sha256: str, destino: Path) -> None:
+    """Copia um arquivo do `dados-brutos` sem abrir o conteúdo, só conferindo o SHA-256."""
+    b = None
+    for ref in ("origin/dados-brutos", "dados-brutos"):
+        try:
+            b = _git(raiz, "show", f"{ref}:{caminho}")
+            break
+        except subprocess.CalledProcessError:
+            continue
+    if b is None:
+        raise SystemExit(f"reprodução do estudo 1: {caminho} não está no dados-brutos deste clone")
+    if _sha(b) != sha256:
+        raise SystemExit(f"reprodução do estudo 1: {caminho} tem SHA-256 {_sha(b)}, e o manifesto diz {sha256}")
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(b)
+
+
+def arquivos_do_estudo_1_registrados(raiz: Path = RAIZ) -> dict[str, str]:
+    """Os arquivos do estudo 1 (fora de `chiocca/v2/`) no registro do código congelado, com o SHA-256."""
+    reg = json.loads((raiz / REGISTRO_DO_CODIGO).read_text(encoding="utf-8"))
+    out: dict[str, str] = {}
+    for conjunto in reg["conjuntos"].values():
+        out.update({a: s for a, s in conjunto.items() if not a.startswith("chiocca/v2/")})
+    out.update(reg["entradas_versionadas"])
+    return dict(sorted(out.items()))
+
+
+def confere_checkout(raiz: Path, codigo: Path) -> int:
+    if _git(codigo, "rev-parse", "HEAD").decode().strip() != COMMIT:
+        raise SystemExit("reprodução do estudo 1: o checkout não está no commit da execução")
+    if _git(codigo, "status", "--porcelain", "--untracked-files=no").strip():
+        raise SystemExit("reprodução do estudo 1: o checkout tem mudança local")
+    registrados = arquivos_do_estudo_1_registrados(raiz)
+    for arq, sha in registrados.items():
+        if _sha((codigo / arq).read_bytes()) != sha:
+            raise SystemExit(f"reprodução do estudo 1: {arq} no checkout não tem o SHA-256 registrado")
+    onde = subprocess.run([sys.executable, "-c", "import chiocca.base as b; print(b.__file__)"], cwd=codigo,
+                          env=_ambiente(codigo), capture_output=True, text=True, check=True).stdout.strip()  # fmt: skip
+    if Path(onde).resolve() != (codigo / "chiocca" / "base.py").resolve():
+        raise SystemExit(f"reprodução do estudo 1: o Python importa o código de {onde}, não o do checkout")
+    return len(registrados)
+
+
+def _ambiente(codigo: Path) -> dict[str, str]:
+    return dict(os.environ, PYTHONPATH=str(codigo), PYTHONDONTWRITEBYTECODE="1")
+
+
+def _roda(codigo: Path, argumentos: Sequence[str], log: Path) -> None:
+    env = _ambiente(codigo)
+    with log.open("a", encoding="utf-8") as f:
+        f.write(f"\n$ python {' '.join(argumentos)}\n")
+        f.flush()
+        r = subprocess.run([sys.executable, *argumentos], cwd=codigo, env=env, stdout=f, stderr=subprocess.STDOUT)
+    if r.returncode != 0:
+        raise SystemExit(f"reprodução do estudo 1: python {' '.join(argumentos)} saiu com {r.returncode} (veja {log})")
+
+
+def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
+    dados = le(raiz)
+    if dados.get("resultado") is not None:
+        raise SystemExit("reprodução do estudo 1: o resultado já está registrado; a conferência roda uma vez")
+    if pasta.exists() and any(pasta.iterdir()):
+        raise SystemExit(f"reprodução do estudo 1: {pasta} não está vazia")
+    pasta.mkdir(parents=True, exist_ok=True)
+    codigo, log = pasta / "codigo", pasta / "execucao.log"
+    db = _manifesto_dados_brutos(raiz)
+    esperadas = entradas(db, manifesto_07_11(raiz))
+    if esperadas != dados["entradas"]:
+        raise SystemExit("reprodução do estudo 1: as entradas do dados-brutos não são as escritas antes de rodar")
+    inicio = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    _git(raiz, "worktree", "add", "--detach", str(codigo), COMMIT)
+    n_registrados = confere_checkout(raiz, codigo)
+    brutos, cache = codigo / "data" / "brutos" / "cvm", codigo / "data" / "cache" / "enet"
+    for e in esperadas:
+        copia_do_branch(raiz, e["caminho"], e["sha256"], brutos / e["arquivo"])
+    _roda(codigo, MONTAGEM, log)
+    pedidos = pendentes((cache / "pendentes.txt").read_text(encoding="utf-8"))
+    guardado = enet_guardado(db)
+    faltam = [n for n, _ in pedidos if n not in guardado]
+    if faltam:
+        raise SystemExit(f"reprodução do estudo 1: {len(faltam)} versões do ENET pedidas não estão no dados-brutos: "
+                         + " ".join(faltam))  # fmt: skip
+    enet = []
+    for n, versao in pedidos:
+        g = guardado[n]
+        copia_do_branch(raiz, g["caminho"], g["sha256"], cache / g["arquivo"])
+        enet.append({"num_doc": n, "versao": versao, "caminho": g["caminho"], "sha256": g["sha256"]})
+    _roda(codigo, MONTAGEM, log)
+    if pendentes((cache / "pendentes.txt").read_text(encoding="utf-8")):
+        raise SystemExit("reprodução do estudo 1: ainda há versões pendentes do ENET depois da segunda montagem")
+    for m in DEPOIS_DA_MONTAGEM:
+        _roda(codigo, m, log)
+    registrado = json.loads((raiz / NUMEROS).read_text(encoding="utf-8"))
+    regerado = json.loads((codigo / NUMEROS).read_text(encoding="utf-8"))
+    comp = compara(registrado, regerado)
+    saida = (codigo / SAIDA).read_bytes()
+    dados["resultado"] = {
+        "inicio_utc": inicio,
+        "fim_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "arquivos_registrados_conferidos": n_registrados,
+        "enet": sorted(enet, key=lambda e: int(e["num_doc"])),
+        "comparacao": comp,
+        "bate": not comp["diferentes"],
+        "saida": {"arquivo": SAIDA, "sha256": _sha(saida), "bytes": len(saida),
+                  "linhas": saida.count(b"\n") - 1, "guardada_em": None},  # fmt: skip
+    }
+    grava(dados, raiz)
+    grava_documentos(raiz)
+    print(f"folhas comparadas: {comp['comparadas']}; iguais: {comp['iguais']}; diferentes: {len(comp['diferentes'])}")
+    return 0 if dados["resultado"]["bate"] else 1
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O JSON e os documentos
+
+
+def le(raiz: Path = RAIZ) -> dict[str, Any]:
+    dados: dict[str, Any] = json.loads((raiz / JSON).read_text(encoding="utf-8"))
+    return dados
+
+
+def grava(dados: Mapping[str, Any], raiz: Path = RAIZ) -> None:
+    (raiz / JSON).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def regra(raiz: Path = RAIZ) -> dict[str, Any]:
+    """A parte do JSON escrita antes de rodar: o código, as entradas e o que é comparado."""
+    numeros = json.loads((raiz / NUMEROS).read_text(encoding="utf-8"))
+    todas = dict(folhas(numeros))
+    secoes: dict[str, int] = {}
+    for c in todas:
+        secoes[str(c[0])] = secoes.get(str(c[0]), 0) + 1
+    registro = manifesto_07_11(raiz)
+    db = _manifesto_dados_brutos(raiz)
+    ent = entradas(db, registro)
+    lidos = {e["arquivo"] for e in ent}
+    guardado = {r["sha256"] for r in db}
+    return {
+        "decisao": "2026-12-15",
+        "commit": COMMIT,
+        "numeros": NUMEROS,
+        "folhas": len(todas),
+        "secoes": secoes,
+        "excluidas": [list(e) for e in EXCLUIDAS],
+        "arquivos_registrados": len(arquivos_do_estudo_1_registrados(raiz)),
+        "manifesto_07_11": {
+            "copias": len(registro),
+            "iguais_guardadas": sum(s in guardado for s in registro.values()),
+            "iguais_lidas": sum(e["igual_a_07_11"] for e in ent),
+            "iguais_nao_lidas": sorted(a for a, s in registro.items() if s in guardado and a not in lidos),
+        },
+        "entradas": ent,
+        "resultado": None,
+    }
+
+
+T: dict[str, dict[str, str]] = {
+    "pt": {
+        "titulo": "# Conferência de reprodução do estudo 1",
+        "aviso": (
+            "> Decisão de Roberto de 15/12/2026. Não é um experimento do laboratório: é uma conferência de "
+            "reprodução. Roda sozinha, antes do BR-EXP-001, com comando e commit próprios, sem nada do módulo do "
+            "BR-EXP-001. A regra abaixo foi escrita e enviada antes de rodar; o resultado entra na última seção. "
+            "Gerado de `docs/auditoria/reproducao_estudo_1.json` por `python -m chiocca.reproducao_estudo_1 "
+            "--documentos`."
+        ),
+        "por_que": "## Por quê",
+        "por_que_1": (
+            "O resultado empresa a empresa do estudo 1, de 07/11/2026 (`resultados/sinais_empresa_ano.csv`), nunca "
+            "foi versionado nem teve SHA-256 registrado, e não está guardado em lugar nenhum. Das {copias} cópias do "
+            "manifesto do estudo 1 (`data/manifesto_brutos.csv`), {iguais} estão no `dados-brutos` com os mesmos "
+            "bytes, e as outras se perderam ([inventário](inventario-dados-brutos.md)). A conferência refaz o estudo "
+            "1 com o que está guardado e confere se os números registrados saem iguais."
+        ),
+        "codigo": "## O código",
+        "codigo_1": (
+            "- O do commit `{commit}`, o da execução registrada em `docs/resultados_numeros.json` "
+            "(`execucao.commit`), num checkout à parte (`git worktree`), sem nenhuma linha mudada. O código do "
+            "estudo 1 é o mesmo na tag `estudo-1`, que depois disso só mudou documentos."
+        ),
+        "codigo_2": (
+            "- Antes de rodar, o comando confere que o checkout está nesse commit e limpo, e que os {n} arquivos do "
+            "estudo 1 registrados em `docs/estudo_2_codigo_congelado.json` (o código fora de `chiocca/v2/` e o CDI "
+            "versionado) têm o SHA-256 registrado."
+        ),
+        "codigo_3": (
+            "- Python 3.13, com as dependências do `requirements-lock.txt` (pandas e numpy nas versões do estudo)."
+        ),
+        "entradas": "## As entradas",
+        "entradas_1": (
+            "- {n} arquivos, a DFP e o FCA de {a0} a {a1} e o cadastro, copiados do `dados-brutos` com o SHA-256 "
+            "conferido:"
+        ),
+        "entradas_iguais": "  - {n} com os mesmos bytes das cópias de 07/11/2026;",
+        "entradas_trocas": (
+            "  - {n} trocados pelas cópias de {data}, porque os de 07/11/2026 se perderam: {lista}. O cadastro de "
+            "{data} tem os bytes registrados em 20/11/2026 no manifesto do estudo 2."
+        ),
+        "entradas_2": (
+            "- As outras {n} cópias iguais às registradas não são lidas pelo código do estudo 1: o dicionário do "
+            "cadastro, o FRE (baixado em 11/11/2026) e o IPE (baixado em 12/11/2026), os dois depois da execução."
+        ),
+        "entradas_3": (
+            "- Nenhum arquivo de exercício de 2024 em diante entra na pasta, nem o FRE e o IPE. A montagem roda só "
+            "de {a0} a {a1}."
+        ),
+        "entradas_4": (
+            "- As versões da época que vêm do ENET são as que a montagem pedir na lista de pendências do próprio "
+            "código, tiradas das cópias de 23/11/2026 e 24/11/2026 do `dados-brutos`, com o SHA-256 conferido. As "
+            "cópias do ENET de 07/11/2026 nunca tiveram SHA-256 registrado. O código congelado não baixa nada; se "
+            "faltar alguma versão, a conferência para antes dos sinais."
+        ),
+        "tabela": "| Arquivo | Cópia | SHA-256 | Igual à de 07/11/2026 |",
+        "sim": "sim",
+        "nao": "não",
+        "passos": "## Os passos",
+        "passos_1": "No checkout, pelo comando `python -m chiocca.reproducao_estudo_1 rodar PASTA`:",
+        "passos_2": (
+            "1. a montagem da base com a função congelada `montar_base.monta` e os exercícios de {a0} a {a1} "
+            "(`range(2010, 2024)`), o mesmo que faz hoje o ponto de entrada `chiocca.montar_base_ate_2023`, que não "
+            "existia no commit;"
+        ),
+        "passos_3": "2. as versões do ENET pedidas, copiadas do `dados-brutos`;",
+        "passos_4": "3. a mesma montagem de novo, conferindo que nada ficou pendente;",
+        "passos_5": (
+            "4. `python -m chiocca.sinais_amostra`, `python -m chiocca.emenda5`, `python -m chiocca.americanas` e "
+            "`python -m chiocca.relatorio_resultados`, que regera `docs/resultados_numeros.json` no checkout."
+        ),
+        "regra": "## O que é comparado e a regra",
+        "regra_1": (
+            "- Cada folha de `docs/resultados_numeros.json`: {n} folhas (números, sim e não, textos, valores vazios "
+            "e listas vazias) em {s} seções. Entram os casos do gabarito e os acertos (`casos`, `acerto`, `alarmes`, "
+            "`robustez`, `secundaria`, `emenda_1`, `emenda_3`, `observacao` e `previsoes`), a amostra, as marcas, as "
+            "taxas, os sinais, a emenda 5, a Americanas e a ficha de exemplo."
+        ),
+        "regra_2": (
+            "- A regra: cada folha tem de sair exatamente igual, com o mesmo tipo e o mesmo valor, sem tolerância "
+            "nenhuma, e nenhuma folha pode faltar nem sobrar. `execucao.commit` tem de sair o commit acima, e "
+            "`execucao.codigo_sem_alteracao_local`, verdadeiro."
+        ),
+        "regra_3": "- Só {n} folhas ficam fora, por serem a hora da execução e não um resultado: {lista}.",
+        "regra_4": (
+            "- Se tudo bater: este documento diz isso, e o resultado empresa a empresa regerado "
+            "(`resultados/sinais_empresa_ano.csv`) vai para o repositório privado `chiocca-dados-privados`, nunca "
+            "para um lugar público (ele tem alerta por companhia), com o SHA-256 registrado aqui e no inventário."
+        ),
+        "regra_5": (
+            "- Se algum número não bater: a conferência para; os números que não bateram são relatados a Roberto "
+            "(quais, quanto e por quê, se der para saber) e registrados como achado. O estudo 1 continua como foi "
+            "registrado, e nada é substituído."
+        ),
+        "resultado": "## Resultado",
+        "nao_rodou": "Ainda não rodou.",
+    },
+    "en": {
+        "titulo": "# Study 1 reproduction check",
+        "aviso": (
+            "> Roberto's decision of 2026-12-15. This is not a lab experiment: it is a reproduction check. It runs "
+            "on its own, before BR-EXP-001, with its own command and commit, using nothing from the BR-EXP-001 "
+            "module. The rule below was written and sent before running; the result goes in the last section. "
+            "Generated from `docs/auditoria/reproducao_estudo_1.json` by `python -m chiocca.reproducao_estudo_1 "
+            "--documentos`."
+        ),
+        "por_que": "## Why",
+        "por_que_1": (
+            "Study 1's company-by-company result, of 2026-11-07 (`resultados/sinais_empresa_ano.csv`), was never "
+            "versioned and never had its SHA-256 registered, and it is not kept anywhere. Of the {copias} copies in "
+            "the study 1 manifest (`data/manifesto_brutos.csv`), {iguais} are in `dados-brutos` with the same bytes, "
+            "and the others were lost ([inventory](raw-data-inventory.md)). The check redoes study 1 with what is "
+            "kept and checks whether the registered numbers come out the same."
+        ),
+        "codigo": "## The code",
+        "codigo_1": (
+            "- The code of commit `{commit}`, the one of the run registered in `docs/resultados_numeros.json` "
+            "(`execucao.commit`), in a separate checkout (`git worktree`), with no line changed. Study 1's code is "
+            "the same at the `estudo-1` tag, which after that only changed documents."
+        ),
+        "codigo_2": (
+            "- Before running, the command checks that the checkout is at that commit and clean, and that the {n} "
+            "study 1 files registered in `docs/estudo_2_codigo_congelado.json` (the code outside `chiocca/v2/` and "
+            "the versioned CDI) have the registered SHA-256."
+        ),
+        "codigo_3": (
+            "- Python 3.13, with the dependencies in `requirements-lock.txt` (pandas and numpy at the study's "
+            "versions)."
+        ),
+        "entradas": "## The inputs",
+        "entradas_1": (
+            "- {n} files, the DFP and the FCA from {a0} to {a1} and the company register, copied from `dados-brutos` "
+            "with the SHA-256 checked:"
+        ),
+        "entradas_iguais": "  - {n} with the same bytes as the 2026-11-07 copies;",
+        "entradas_trocas": (
+            "  - {n} replaced by the {data} copies, because the 2026-11-07 ones were lost: {lista}. The {data} "
+            "register has the bytes registered on 2026-11-20 in the study 2 manifest."
+        ),
+        "entradas_2": (
+            "- The other {n} copies equal to the registered ones are not read by study 1's code: the register's data "
+            "dictionary, the FRE (downloaded on 2026-11-11) and the IPE (downloaded on 2026-11-12), both after the "
+            "run."
+        ),
+        "entradas_3": (
+            "- No file of a fiscal year from 2024 on goes into the folder, nor the FRE or the IPE. The build runs "
+            "only from {a0} to {a1}."
+        ),
+        "entradas_4": (
+            "- The as-of versions that come from ENET are the ones the build asks for in the code's own pending "
+            "list, taken from the 2026-11-23 and 2026-11-24 copies in `dados-brutos`, with the SHA-256 checked. The "
+            "2026-11-07 ENET copies never had a SHA-256 registered. The frozen code downloads nothing; if a version "
+            "is missing, the check stops before the signals."
+        ),
+        "tabela": "| File | Copy | SHA-256 | Same as 2026-11-07 |",
+        "sim": "yes",
+        "nao": "no",
+        "passos": "## The steps",
+        "passos_1": "In the checkout, through the command `python -m chiocca.reproducao_estudo_1 rodar PASTA`:",
+        "passos_2": (
+            "1. the base build with the frozen function `montar_base.monta` and the fiscal years from {a0} to {a1} "
+            "(`range(2010, 2024)`), the same as the `chiocca.montar_base_ate_2023` entry point does today, which did "
+            "not exist at the commit;"
+        ),
+        "passos_3": "2. the requested ENET versions, copied from `dados-brutos`;",
+        "passos_4": "3. the same build again, checking that nothing is left pending;",
+        "passos_5": (
+            "4. `python -m chiocca.sinais_amostra`, `python -m chiocca.emenda5`, `python -m chiocca.americanas` and "
+            "`python -m chiocca.relatorio_resultados`, which regenerates `docs/resultados_numeros.json` in the "
+            "checkout."
+        ),
+        "regra": "## What is compared and the rule",
+        "regra_1": (
+            "- Every leaf of `docs/resultados_numeros.json`: {n} leaves (numbers, yes and no, texts, empty values "
+            "and empty lists) in {s} sections. This includes the answer-key cases and the hits (`casos`, `acerto`, "
+            "`alarmes`, `robustez`, `secundaria`, `emenda_1`, `emenda_3`, `observacao` and `previsoes`), the sample, "
+            "the flags, the rates, the signals, amendment 5, Americanas and the example card."
+        ),
+        "regra_2": (
+            "- The rule: every leaf must come out exactly the same, with the same type and the same value, with no "
+            "tolerance at all, and no leaf may be missing or extra. `execucao.commit` must come out as the commit "
+            "above, and `execucao.codigo_sem_alteracao_local` as true."
+        ),
+        "regra_3": "- Only {n} leaves are left out, because they are the time of the run and not a result: {lista}.",
+        "regra_4": (
+            "- If everything matches: this document says so, and the regenerated company-by-company result "
+            "(`resultados/sinais_empresa_ano.csv`) goes to the private repository `chiocca-dados-privados`, never to "
+            "a public place (it has alerts per company), with its SHA-256 registered here and in the inventory."
+        ),
+        "regra_5": (
+            "- If any number does not match: the check stops; the numbers that did not match are reported to Roberto "
+            "(which, by how much and why, if it can be known) and registered as a finding. Study 1 stays as it was "
+            "registered, and nothing is replaced."
+        ),
+        "resultado": "## Result",
+        "nao_rodou": "Not run yet.",
+    },
+}
+
+NOMES = {
+    "pt": {"dfp": "a DFP de {a}", "fca": "o FCA de {a}", "cad": "o cadastro"},
+    "en": {"dfp": "the {a} DFP", "fca": "the {a} FCA", "cad": "the company register"},
+}
+
+
+def _n(x: int, lang: str) -> str:
+    s = f"{x:,}"
+    return s.replace(",", ".") if lang == "pt" else s
+
+
+def _d(iso: str, lang: str) -> str:
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if lang == "pt" else iso
+
+
+def _lista(itens: Sequence[str], lang: str) -> str:
+    if len(itens) <= 1:
+        return "".join(itens)
+    e = " e " if lang == "pt" else " and "
+    return ", ".join(itens[:-1]) + ("," if lang == "en" and len(itens) > 2 else "") + e + itens[-1]
+
+
+def _nome(arquivo: str, lang: str) -> str:
+    if arquivo.startswith("cad_"):
+        return NOMES[lang]["cad"]
+    tipo = "dfp" if arquivo.startswith("dfp_") else "fca"
+    return NOMES[lang][tipo].format(a=arquivo.rsplit("_", 1)[1].split(".")[0])
+
+
+def documento(dados: Mapping[str, Any], lang: str) -> str:
+    t = T[lang]
+    m = dados["manifesto_07_11"]
+    ent = dados["entradas"]
+    trocas = [e for e in ent if not e["igual_a_07_11"]]
+    a0, a1 = str(PRIMEIRO), str(ULTIMO)
+    linhas = [t["titulo"], "", t["aviso"], "", t["por_que"], "",
+              t["por_que_1"].format(copias=m["copias"], iguais=m["iguais_guardadas"]), "",
+              t["codigo"], "", t["codigo_1"].format(commit=dados["commit"]),
+              t["codigo_2"].format(n=dados["arquivos_registrados"]), t["codigo_3"], "",
+              t["entradas"], "", t["entradas_1"].format(n=len(ent), a0=a0, a1=a1),
+              t["entradas_iguais"].format(n=m["iguais_lidas"]),
+              t["entradas_trocas"].format(n=len(trocas), data=_d(DATA_DAS_TROCAS, lang),
+                                          lista=_lista([_nome(e["arquivo"], lang) for e in trocas], lang)),
+              t["entradas_2"].format(n=len(m["iguais_nao_lidas"])), t["entradas_3"].format(a0=a0, a1=a1),
+              t["entradas_4"], "", t["tabela"], "|---|---|---|---|"]  # fmt: skip
+    for e in ent:
+        linhas.append(f"| `{e['arquivo']}` | `{e['caminho']}` | `{e['sha256'][:16]}` | "
+                      f"{t['sim'] if e['igual_a_07_11'] else t['nao']} |")  # fmt: skip
+    fora = ", ".join(f"`{'.'.join(e)}`" for e in dados["excluidas"])
+    linhas += ["", t["passos"], "", t["passos_1"], "", t["passos_2"].format(a0=a0, a1=a1), t["passos_3"],
+               t["passos_4"].format(a0=a0, a1=a1), t["passos_5"], "", t["regra"], "",
+               t["regra_1"].format(n=_n(dados["folhas"], lang), s=len(dados["secoes"])), t["regra_2"],
+               t["regra_3"].format(n=len(dados["excluidas"]), lista=fora), t["regra_4"], t["regra_5"], "",
+               t["resultado"], ""]  # fmt: skip
+    r = dados.get("resultado")
+    if r is None:
+        linhas.append(t["nao_rodou"])
+    else:
+        linhas += _resultado(r, lang)
+    return "\n".join(linhas) + "\n"
+
+
+def _resultado(r: Mapping[str, Any], lang: str) -> list[str]:
+    t = R[lang]
+    c = r["comparacao"]
+    out = [t["rodou"].format(data=_d(r["inicio_utc"][:10], lang), inicio=r["inicio_utc"], fim=r["fim_utc"]),
+           t["checkout"].format(n=r["arquivos_registrados_conferidos"]),
+           t["enet"].format(n=len(r["enet"]))]  # fmt: skip
+    if r["bate"]:
+        out.append(t["bate"].format(n=_n(c["comparadas"], lang)))
+        s = r["saida"]
+        g = s.get("guardada_em")
+        if g:
+            out.append(t["guardada"].format(linhas=_n(s["linhas"], lang), bytes=_n(s["bytes"], lang), sha=s["sha256"],
+                                            caminho=g["caminho"], commit=g["commit"]))  # fmt: skip
+        else:
+            out.append(t["nao_guardada"].format(sha=s["sha256"]))
+    else:
+        out.append(t["nao_bate"].format(d=_n(len(c["diferentes"]), lang), n=_n(c["comparadas"], lang)))
+        out += ["", t["tabela"], "|---|---|---|"]
+        for d in c["diferentes"]:
+            reg, nov = json.dumps(d["registrado"], ensure_ascii=False), json.dumps(d["regerado"], ensure_ascii=False)
+            out.append(f"| `{'.'.join(d['caminho'])}` | `{reg}` | `{nov}` |")
+    return out
+
+
+R: dict[str, dict[str, str]] = {
+    "pt": {
+        "rodou": "- Rodou em {data}, de `{inicio}` a `{fim}`.",
+        "checkout": (
+            "- O checkout estava no commit e limpo, o Python importou o código dele, e os {n} arquivos registrados "
+            "tinham o SHA-256 registrado."
+        ),
+        "enet": (
+            "- A montagem pediu {n} versões do ENET; todas estavam no `dados-brutos` e foram copiadas com o SHA-256 "
+            "conferido (a lista está no JSON). Depois da segunda montagem, nada ficou pendente."
+        ),
+        "bate": (
+            "- **Bateu em tudo:** as {n} folhas comparadas de `docs/resultados_numeros.json` saíram iguais, com o "
+            "mesmo tipo e o mesmo valor, inclusive os acertos com o gabarito do estudo 1."
+        ),
+        "guardada": (
+            "- O resultado empresa a empresa regerado (`resultados/sinais_empresa_ano.csv`, {linhas} linhas, {bytes} "
+            "bytes, SHA-256 `{sha}`) está guardado no repositório privado `chiocca-dados-privados`, em `{caminho}`, "
+            "no commit `{commit}`."
+        ),
+        "nao_guardada": (
+            "- O resultado empresa a empresa regerado (SHA-256 `{sha}`) ainda não está guardado no repositório "
+            "privado."
+        ),
+        "nao_bate": (
+            "- **Não bateu:** {d} das {n} folhas comparadas saíram diferentes. O estudo 1 continua como foi "
+            "registrado, e nada foi substituído."
+        ),
+        "tabela": "| Folha | Registrado | Regerado |",
+    },
+    "en": {
+        "rodou": "- Ran on {data}, from `{inicio}` to `{fim}`.",
+        "checkout": (
+            "- The checkout was at the commit and clean, Python imported its code, and the {n} registered files had "
+            "the registered SHA-256."
+        ),
+        "enet": (
+            "- The build asked for {n} ENET versions; all of them were in `dados-brutos` and were copied with the "
+            "SHA-256 checked (the list is in the JSON). After the second build, nothing was left pending."
+        ),
+        "bate": (
+            "- **Everything matched:** the {n} compared leaves of `docs/resultados_numeros.json` came out the same, "
+            "with the same type and the same value, including the hits against study 1's answer key."
+        ),
+        "guardada": (
+            "- The regenerated company-by-company result (`resultados/sinais_empresa_ano.csv`, {linhas} rows, "
+            "{bytes} bytes, SHA-256 `{sha}`) is kept in the private repository `chiocca-dados-privados`, at "
+            "`{caminho}`, in commit `{commit}`."
+        ),
+        "nao_guardada": (
+            "- The regenerated company-by-company result (SHA-256 `{sha}`) is not yet kept in the private repository."
+        ),
+        "nao_bate": (
+            "- **Did not match:** {d} of the {n} compared leaves came out different. Study 1 stays as it was "
+            "registered, and nothing was replaced."
+        ),
+        "tabela": "| Leaf | Registered | Regenerated |",
+    },
+}
+
+
+def grava_documentos(raiz: Path = RAIZ) -> None:
+    dados = le(raiz)
+    for lang, caminho in DOCUMENTOS.items():
+        (raiz / caminho).write_text(documento(dados, lang), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="python -m chiocca.reproducao_estudo_1")
+    p.add_argument("--documentos", action="store_true", help="regera os documentos PT e EN a partir do JSON")
+    sub = p.add_subparsers(dest="comando")
+    r = sub.add_parser("rodar", help="refaz o estudo 1 numa pasta nova e compara com o registrado")
+    r.add_argument("pasta", type=Path)
+    a = p.parse_args(argv)
+    if a.comando == "rodar":
+        return rodar(a.pasta.resolve())
+    if a.documentos:
+        grava_documentos()
+        return 0
+    p.print_help()
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
