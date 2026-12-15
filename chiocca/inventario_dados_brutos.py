@@ -439,16 +439,17 @@ TEXTO: dict[str, dict[str, Any]] = {
             "diferentes, e a cópia registrada está na lista dos perdidos."
         ),
         "privados": (
-            "- **PDFs**: nenhum PDF entra no Git. Os {arquivos} PDFs ({bytes} bytes), os da Resolução CVM 80 e os "
-            "recuperados (seção abaixo), estão no repositório privado `chiocca-dados-privados` (commit `{commit}`), e "
-            "o manifesto do `dados-brutos` diz onde."
+            "- **Repositório privado**: nenhum PDF entra no Git público, nem os dados da SEC. Os {arquivos} arquivos "
+            "({bytes} bytes) com linha no manifesto do `dados-brutos`, os PDFs da Resolução CVM 80, os recuperados "
+            "(seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit "
+            "`{commit}`), e o manifesto diz onde."
         ),
         "sec": (
-            "- **Dados da SEC**: ficam de fora, por enquanto, por decisão de Roberto. São {arquivos} arquivos, "
-            "{bytes} bytes: os {fsds} trimestres do FSDS ({fsds_bytes} bytes), só no ambiente de trabalho, e o "
-            "histórico de entregas do EDGAR de 29/11/2026 ({sub_bytes} bytes), já guardado no "
-            "`chiocca-dados-privados`. O pacote Python do manifesto dos EUA ({era_bytes} bytes) também está só no "
-            "ambiente."
+            "- **Dados da SEC**: no `chiocca-dados-privados`, pelo Git LFS, por decisão de Roberto. São {arquivos} "
+            "arquivos, {bytes} bytes: os {fsds} trimestres do FSDS ({fsds_bytes} bytes), guardados em {guardado}, e o "
+            "histórico de entregas do EDGAR de 29/11/2026 ({sub_bytes} bytes), guardado antes. O pacote Python do "
+            "manifesto dos EUA ({era_bytes} bytes), que não é dado da SEC, foi guardado junto com os trimestres. "
+            "Nenhum workflow do GitHub Actions lê o repositório privado nem o seu LFS."
         ),
         "regra": (
             "- **Daqui em diante**: todo download é guardado no `dados-brutos` no mesmo dia, antes de ser usado (um "
@@ -477,10 +478,11 @@ TEXTO: dict[str, dict[str, Any]] = {
         ),
         "cab_recuperados": ["Arquivo", "Recuperado em", "SHA-256", "Onde está", "Citado em"],
         "perdidos_outros": "### Outros downloads",
-        "sec_titulo": "## Os dados da SEC, fora por enquanto",
+        "sec_titulo": "## Os dados da SEC, no repositório privado",
         "sec_intro": (
-            "Também estão na lista fixa de exceções: a trava recusa qualquer SHA-256 novo da SEC até a decisão de "
-            "Roberto."
+            "Os trimestres do FSDS e o pacote Python têm uma linha cada no manifesto do `dados-brutos`, que diz onde "
+            "estão, e saíram da lista de exceções. O `submissions.zip` de 29/11/2026 está no mesmo repositório, mas "
+            "sem linha no manifesto do `dados-brutos`, e continua na lista."
         ),
         "gerados": "## Gerados pelo código e listas lacradas",
         "gerados_intro": (
@@ -492,10 +494,11 @@ TEXTO: dict[str, dict[str, Any]] = {
             "O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) "
             "citar um SHA-256 que não esteja no manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser "
             "que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista "
-            "fixa de exceções, os {excecoes} perdidos e dados da SEC de antes de 14/12/2026, que só diminui (o teste "
-            "compara com cada versão anterior do JSON); ou (3) esteja declarado neste inventário como gerado pelo "
-            "código ou como lista lacrada. Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) "
-            "não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha."
+            "fixa de exceções de antes de 14/12/2026, que só diminui (o teste compara com cada versão anterior do "
+            "JSON) e tem hoje {excecoes}: os perdidos e o `submissions.zip` da SEC; ou (3) esteja declarado neste "
+            "inventário como gerado pelo código ou como lista lacrada. Nos manifestos de download "
+            "(`data/*manifesto*.csv`), a declaração (3) não vale. O teste lê os manifestos dos dois branches pelo "
+            "Git; sem eles no clone, falha."
         ),
         "trava_enet": (
             "Desde 15/12/2026 (achado BR-18, decisão de Roberto), a trava cobre também os documentos do ENET, que "
@@ -540,15 +543,17 @@ TEXTO: dict[str, dict[str, Any]] = {
             "bytes, and the registered copy is in the list of lost files."
         ),
         "privados": (
-            "- **PDFs**: no PDF goes into Git. The {arquivos} PDFs ({bytes} bytes), those of CVM Resolution 80 and the "
-            "recovered ones (section below), are in the private repository `chiocca-dados-privados` (commit "
-            "`{commit}`), and the `dados-brutos` manifest says where."
+            "- **Private repository**: no PDF goes into the public Git, nor the SEC data. The {arquivos} files "
+            "({bytes} bytes) with a line in the `dados-brutos` manifest, the CVM Resolution 80 PDFs, the recovered "
+            "ones (section below) and the SEC data (below), are in the private repository `chiocca-dados-privados` "
+            "(commit `{commit}`), and the manifest says where."
         ),
         "sec": (
-            "- **SEC data**: they stay out for now, by Roberto's decision. They are {arquivos} files, {bytes} bytes: "
-            "the {fsds} FSDS quarters ({fsds_bytes} bytes), only in the working environment, and the EDGAR "
-            "submissions history of 2026-11-29 ({sub_bytes} bytes), already kept in `chiocca-dados-privados`. The "
-            "Python package of the US manifest ({era_bytes} bytes) is also only in the environment."
+            "- **SEC data**: in `chiocca-dados-privados`, through Git LFS, by Roberto's decision. They are {arquivos} "
+            "files, {bytes} bytes: the {fsds} FSDS quarters ({fsds_bytes} bytes), kept on {guardado}, and the EDGAR "
+            "submissions history of 2026-11-29 ({sub_bytes} bytes), kept earlier. The Python package of the US "
+            "manifest ({era_bytes} bytes), which is not SEC data, was kept together with the quarters. No GitHub "
+            "Actions workflow reads the private repository or its LFS."
         ),
         "regra": (
             "- **From now on**: every download is kept in `dados-brutos` on the same day, before it is used (a new "
@@ -577,9 +582,11 @@ TEXTO: dict[str, dict[str, Any]] = {
         ),
         "cab_recuperados": ["File", "Recovered on", "SHA-256", "Where it is", "Cited in"],
         "perdidos_outros": "### Other downloads",
-        "sec_titulo": "## The SEC data, out for now",
+        "sec_titulo": "## The SEC data, in the private repository",
         "sec_intro": (
-            "They are also in the fixed list of exceptions: the lock refuses any new SEC SHA-256 until Roberto decides."
+            "The FSDS quarters and the Python package have one line each in the `dados-brutos` manifest, which says "
+            "where they are, and left the list of exceptions. The 2026-11-29 `submissions.zip` is in the same "
+            "repository, but without a line in the `dados-brutos` manifest, and stays on the list."
         ),
         "gerados": "## Generated by the code and sealed lists",
         "gerados_intro": (
@@ -592,11 +599,11 @@ TEXTO: dict[str, dict[str, Any]] = {
             "The test `tests/test_inventario_dados_brutos.py` fails if a versioned file (except the test ones) cites a "
             "SHA-256 that is not in the `dados-brutos` manifest nor in the `estudo-2-dados` ones, unless: (1) it "
             "belongs to a file versioned in Git itself (code, lists, documents); (2) it is in the fixed list of "
-            "exceptions, the {excecoes} lost files and SEC data from before 2026-12-14, which only shrinks (the test "
-            "compares it with each earlier version of the JSON); or (3) it is declared in this inventory as generated "
-            "by the code or as a sealed list. In the download manifests (`data/*manifesto*.csv`), declaration (3) "
-            "does not count. The test reads the manifests of both branches through Git; without them in the clone, it "
-            "fails."
+            "exceptions from before 2026-12-14, which only shrinks (the test compares it with each earlier version of "
+            "the JSON) and today has {excecoes}: the lost files and the SEC `submissions.zip`; or (3) it is declared "
+            "in this inventory as generated by the code or as a sealed list. In the download manifests "
+            "(`data/*manifesto*.csv`), declaration (3) does not count. The test reads the manifests of both branches "
+            "through Git; without them in the clone, it fails."
         ),
         "trava_enet": (
             "Since 2026-12-15 (audit finding BR-18, Roberto's decision), the lock also covers the ENET documents, "
@@ -646,6 +653,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
             fsds_bytes=_n(sec["fsds_bytes"], lang),
             sub_bytes=_n(sec["submissions_bytes"], lang),
             era_bytes=_n(sec["pacote_python_bytes"], lang),
+            guardado=_d(sec["guardado_em"], lang),
         ),
         t["regra"],
         "",
@@ -676,7 +684,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
         linhas.append(f"| `{i['arquivo']}` | {_d(i['recuperado_em'], lang)} | `{i['sha256']}` | {onde} | "
                       f"{_citado(i, lang)} |")  # fmt: skip
     secs = [i for i in itens if i["tipo"] == "download-sec" and i["situacao"] != "perdida"]
-    secs += [i for i in itens if i["tipo"] == "download-outro" and i["situacao"] == "so-no-ambiente"]
+    secs += [i for i in itens if i["tipo"] == "download-outro" and i["arquivo"].startswith("era_py/")]
     linhas += ["", t["sec_titulo"], "", t["sec_intro"], ""]
     linhas += _tabela(secs, lang, afeta=True)
     gerados = [i for i in itens if i["tipo"] in DECLARAVEIS]

@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "a3837c1af3c889a276d895a57dd74bc3ca80a8ce",
+  "commit": "c7eb794cd5b7f74efd99f187dea86af5f27ca038",
   "arquivos": 230,
   "bytes": 363237656,
   "maior": {
@@ -21,9 +21,9 @@
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "11f637f98c95d2e1c458afb3feaa2303ee7a8019",
-  "arquivos": 6,
-  "bytes": 17613313
+  "commit": "8181f996d07961e9b2e8265cf61e3d05d3d8c14d",
+  "arquivos": 75,
+  "bytes": 5519369270
  },
  "sec": {
   "arquivos": 69,
@@ -31,7 +31,8 @@
   "fsds_arquivos": 68,
   "fsds_bytes": 5498729366,
   "submissions_bytes": 1578485771,
-  "pacote_python_bytes": 3026591
+  "pacote_python_bytes": 3026591,
+  "guardado_em": "2026-12-15"
  },
  "recuperacao": {
   "data": "2026-12-15",
@@ -235,14 +236,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2009q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2009q2.zip"
   },
   {
    "sha256": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
@@ -364,14 +366,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2012q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2012q2.zip"
   },
   {
    "sha256": "0f674f68094cc65c83da3c142775dcfd091250e293783c3e8211ee4e97bc083f",
@@ -379,14 +382,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2011q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2011q4.zip"
   },
   {
    "sha256": "0fae2ceb149c0fe7e83b35b19157f910c864dee7e25d5ecf8b93dc42ee261b99",
@@ -394,14 +398,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2021q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2021q3.zip"
   },
   {
    "sha256": "0fc6b78b2d2570f2e4a4c75bf8f68b0cc88cb355adb7e94c918725df9089e733",
@@ -419,14 +424,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2011q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2011q2.zip"
   },
   {
    "sha256": "1133176e9570b1f5aa18ac091027785b38c45e3161370179c8f5d8a02488f1cc",
@@ -558,14 +564,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2015q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2015q4.zip"
   },
   {
    "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
@@ -584,14 +591,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2009q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2009q1.zip"
   },
   {
    "sha256": "183780ee9145529c52cc775a8eed4f571df56009ae92621a38ee6da7bf406971",
@@ -795,14 +803,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2019q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2019q4.zip"
   },
   {
    "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
@@ -908,14 +917,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2010q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2010q2.zip"
   },
   {
    "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
@@ -1029,14 +1039,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2010q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2010q1.zip"
   },
   {
    "sha256": "2a7725190e9c1a60ca3bb44592cb578d5d2008143d8679b7ef792615d081c30e",
@@ -1054,14 +1065,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2025q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2025q4.zip"
   },
   {
    "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
@@ -1134,14 +1146,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2022q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2022q1.zip"
   },
   {
    "sha256": "2ee7b4aaf2f9aff4ecf943449eda02e8a64500a1ee68408780a6410cc9321f52",
@@ -1179,14 +1192,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2018q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2018q3.zip"
   },
   {
    "sha256": "30a8fc10368544a901ca60d94ae37c4b13bf2eed00f2baae0c7ea54078f241c8",
@@ -1204,14 +1218,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2021q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2021q4.zip"
   },
   {
    "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
@@ -1261,14 +1276,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2013q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2013q1.zip"
   },
   {
    "sha256": "33ce0937d98c25c174909901d1b034f95fe3455f966938f4d4bd5811c9800310",
@@ -1465,14 +1481,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2010q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2010q4.zip"
   },
   {
    "sha256": "3dd6a72d748392c46a200a7607945fbf76b9364a97e023b2740ae10f2e44915d",
@@ -1546,14 +1563,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2012q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2012q1.zip"
   },
   {
    "sha256": "4386e7057cc216b6fc729d8f957998acb831d29be7b16f6d8ed0f6b1ab74eba5",
@@ -1561,14 +1579,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2025q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2025q1.zip"
   },
   {
    "sha256": "43b9beb243c6686a29df5cf817ed2cb3a7c86a7398bbc56e2fb4d0cf4784ac28",
@@ -1576,14 +1595,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2011q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2011q3.zip"
   },
   {
    "sha256": "44662a5ba04163cf8d464cd2b8ebdc01820219056eb258bd7f725ac5f22cd2fb",
@@ -1629,14 +1649,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2023q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2023q1.zip"
   },
   {
    "sha256": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
@@ -1691,14 +1712,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2020q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2020q1.zip"
   },
   {
    "sha256": "49f6f0a00b6f1792d22893a3e261f7a329377048eb826079f1a16c7895b76d9d",
@@ -1706,14 +1728,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2019q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2019q1.zip"
   },
   {
    "sha256": "4b7a8e2864fbb6c81089d8714513e0e951944e4d15e59731ab3c6fa9251ac657",
@@ -1732,14 +1755,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2022q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2022q3.zip"
   },
   {
    "sha256": "4bda92ad8b1e609218ef620121c887807ea16829d796a63a90c2e3866e691906",
@@ -1767,14 +1791,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2019q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2019q3.zip"
   },
   {
    "sha256": "4d014b8ee4476887aba067c59bfef967d4b12c905d4b1b3f89e8ff7ff7310156",
@@ -1782,14 +1807,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2016q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2016q3.zip"
   },
   {
    "sha256": "4d10510a2f17a6da8012d83f66bed7fbb434bca2529f7b2a92043c522d2c52b1",
@@ -1797,14 +1823,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2014q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2014q3.zip"
   },
   {
    "sha256": "4e0f7ef48ec8785ba43f35d250dd24f73f240314648fbe8c373ba36e56653e56",
@@ -1865,14 +1892,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2010q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2010q3.zip"
   },
   {
    "sha256": "527b7f2c449028a5d1ba5f6bb4eccd9a595df3f9967010fe4eea42fc14506a1c",
@@ -1891,14 +1919,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2021q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2021q2.zip"
   },
   {
    "sha256": "52fd482c15216b43cee241e33023525947be02da0343b00f56ee4da9e9d75b79",
@@ -2060,14 +2089,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2017q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2017q3.zip"
   },
   {
    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57",
@@ -2101,14 +2131,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2016q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2016q1.zip"
   },
   {
    "sha256": "5f6316bbdbf4a00527ac0c8626bb4a19bfec61cc5bae01b4898a43f44b65818b",
@@ -2130,14 +2161,15 @@
     "docs/eua_fase0_numeros.json",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-outro",
    "arquivo": "era_py/era_py-0.0.37-py3-none-any.whl",
    "baixado_em": "2026-11-23",
    "afeta": {
-    "pt": "Pacote Python listado no manifesto dos EUA (`data/eua_manifesto.csv`); não é dado da SEC. A cópia está só no ambiente de trabalho, que é reciclado.",
-    "en": "Python package listed in the US manifest (`data/eua_manifesto.csv`); it is not SEC data. The copy is only in the working environment, which is recycled."
-   }
+    "pt": "Pacote Python listado no manifesto dos EUA (`data/eua_manifesto.csv`); não é dado da SEC. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "Python package listed in the US manifest (`data/eua_manifesto.csv`); it is not SEC data. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-23/era_py/era_py-0.0.37-py3-none-any.whl"
   },
   {
    "sha256": "5f94c3fd3a23131a417ab5a0c8452de57e70c3cfb9f604d88241f7065ebf9fd9",
@@ -2213,14 +2245,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2017q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2017q2.zip"
   },
   {
    "sha256": "6423bc59b58a1d32bc166397e147bdee452431e3203ab77d9ac9562c5b64a358",
@@ -2389,14 +2422,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2024q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2024q2.zip"
   },
   {
    "sha256": "6a402070d4b1f12db0d2256533b38705735684ecb58bc12ce53a61dd12abe26e",
@@ -2404,14 +2438,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2020q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2020q3.zip"
   },
   {
    "sha256": "6a776a9fa3d974476101efa9a4bfc531b7cdc2763abd45a6f70dd240a223843b",
@@ -2419,14 +2454,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2021q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2021q1.zip"
   },
   {
    "sha256": "6a8e8d207205a8f80a995291eb058d18f92edb75fc5f0cdcef018faabb295385",
@@ -2634,14 +2670,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2019q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2019q2.zip"
   },
   {
    "sha256": "76653a7360b47b8771f980cd4767dac2ec3c88ef5bb02cc5daf6e28e5fcfc989",
@@ -2690,14 +2727,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2013q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2013q4.zip"
   },
   {
    "sha256": "78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329",
@@ -2782,14 +2820,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2020q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2020q4.zip"
   },
   {
    "sha256": "7cc2ed67a931f1056be04856fb20de2fb5184820bbadb05b82dab5dffb879c2f",
@@ -2813,14 +2852,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2013q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2013q2.zip"
   },
   {
    "sha256": "7d9c7c27575046e4742606eee53cc5fb6b3a7bd8bee4484d713cecc61bbfbbc8",
@@ -2921,14 +2961,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2025q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2025q2.zip"
   },
   {
    "sha256": "82a877d99a1ff85cdf6bd1c99bc53bd3e04d6071662eee6dd1a225db8489846c",
@@ -2946,14 +2987,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2022q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2022q4.zip"
   },
   {
    "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
@@ -3082,14 +3124,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2022q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2022q2.zip"
   },
   {
    "sha256": "8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec",
@@ -3214,14 +3257,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2015q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2015q3.zip"
   },
   {
    "sha256": "934d6a2192ebcda9c4683925782727ca6fa6e43e775e54027a92628d1ab65ac6",
@@ -3239,14 +3283,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2024q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2024q1.zip"
   },
   {
    "sha256": "94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25",
@@ -3386,14 +3431,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2018q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2018q2.zip"
   },
   {
    "sha256": "9a2cbbaf39c94aa642b33d512f4def92b198d3bfd12d2267bcd27abe55b9902d",
@@ -3401,14 +3447,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2024q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2024q4.zip"
   },
   {
    "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
@@ -3643,14 +3690,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2012q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2012q3.zip"
   },
   {
    "sha256": "a674b345a4df1777797b042b2cd9257d885c6987886384bdbbff2392264abb8f",
@@ -3723,14 +3771,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2014q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2014q2.zip"
   },
   {
    "sha256": "ac48b8d24ca04417d43ce501542d3f88af949992d2bb55303fa6dd83812a02da",
@@ -3748,14 +3797,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2009q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2009q4.zip"
   },
   {
    "sha256": "ad23c5505e59b7305e16bfebb8bb839476689330b85a3e1ce216f809b18d1521",
@@ -3763,14 +3813,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2023q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2023q4.zip"
   },
   {
    "sha256": "ad276830e3f68d3bc370e99f68ea57cda4be26c9b27ff99abcaff6bcf0e4fcef",
@@ -3844,14 +3895,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2012q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2012q4.zip"
   },
   {
    "sha256": "af89ea256744c9b7e6f2bf6d93812c18a5a731134941d692cf377709542686db",
@@ -3881,14 +3933,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2024q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2024q3.zip"
   },
   {
    "sha256": "b1841a51996a0e911986ec41e6d1097c031880cf7ca31637e1b37a361ff7a472",
@@ -4046,14 +4099,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2016q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2016q4.zip"
   },
   {
    "sha256": "b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877",
@@ -4099,14 +4153,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2015q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2015q1.zip"
   },
   {
    "sha256": "bbdf91ca7cdfe2cfe4903e792e485e479543e011b166b117e2b51e39565be83e",
@@ -4140,14 +4195,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2020q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2020q2.zip"
   },
   {
    "sha256": "be03bfd71f356a7f53d82a40ee907bb51aec4f61d6ce97f059f2df785bc37658",
@@ -4155,14 +4211,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2017q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2017q4.zip"
   },
   {
    "sha256": "bf55481c6e0088fb45e8efeb2d8de6912a9c3533da918376a24ca5f84144680f",
@@ -4170,14 +4227,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2014q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2014q1.zip"
   },
   {
    "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
@@ -4313,14 +4371,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2014q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2014q4.zip"
   },
   {
    "sha256": "c88c335d7e4c7be2d23d15469bc12ff440941e4cbcbdedb90c65711489438cf7",
@@ -4351,14 +4410,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2013q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2013q3.zip"
   },
   {
    "sha256": "c9c5207239c7cd859b2fc08c42c612c8eb32ae9817963423222efc8841c14121",
@@ -4491,14 +4551,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2015q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2015q2.zip"
   },
   {
    "sha256": "d3f2c65dff0b87fbf3ca97e7efd6d8d9270d02a21a0420c62ae1f3333a463669",
@@ -4654,14 +4715,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2009q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2009q3.zip"
   },
   {
    "sha256": "dde81ce4ff14adbff6fa161e0059bdafad19f047810a83d407b3dec72629602f",
@@ -4756,14 +4818,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2011q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2011q1.zip"
   },
   {
    "sha256": "e752375e9a56c2017a9d16363594b1d7e386dd94c8f28a751853dd11f7e3b2a7",
@@ -4812,14 +4875,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2016q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2016q2.zip"
   },
   {
    "sha256": "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
@@ -4863,14 +4927,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2025q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2025q3.zip"
   },
   {
    "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
@@ -4896,14 +4961,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2018q4.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2018q4.zip"
   },
   {
    "sha256": "ed5ae566ffbba1aad5c10eca9934a46a5b895b80eef46f1fa8a8644b8ed7fb80",
@@ -4984,14 +5050,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2023q2.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2023q2.zip"
   },
   {
    "sha256": "f075d721dde4393dabd49c1746578294ada4665ec29c85c2b3184f44f6f09187",
@@ -4999,14 +5066,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2023q3.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2023q3.zip"
   },
   {
    "sha256": "f0f4c35a57b1845548ca187f2de0971b97f5710cc2ca1366438d46f7e43eaae9",
@@ -5087,14 +5155,15 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2018q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2018q1.zip"
   },
   {
    "sha256": "f901c2a88862f6c88173ccf8d56601d1f168fb6c01695e062605557f3b6a555c",
@@ -5267,110 +5336,42 @@
     "data/eua_manifesto.csv",
     "docs/eua_resultado.json"
    ],
-   "situacao": "so-no-ambiente",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-sec",
    "arquivo": "fsds/2017q1.zip",
    "baixado_em": "2026-11-29",
    "afeta": {
-    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. A cópia está só no ambiente de trabalho, que é reciclado; fica fora do `dados-brutos` até a decisão de Roberto.",
-    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. The copy is only in the working environment, which is recycled; it stays out of `dados-brutos` until Roberto decides."
-   }
+    "pt": "Trimestre do FSDS da SEC, entrada do estudo dos EUA e das fichas do laboratório dos EUA. Guardado pelo Git LFS no `chiocca-dados-privados` em 15/12/2026, por decisão de Roberto do mesmo dia.",
+    "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
+   },
+   "guardado_em": "eua/2026-11-29/fsds/2017q1.zip"
   }
  ],
  "excecoes": [
   "0068866ab4488bd6110209d05243006085ee34234eef4d5b4bc0207d750f874c",
-  "09d38a3fdea044be2728488ecb000fef8b5220fda805c601d2337afd1da333a8",
   "0a40fd3cf0f151e0e2f8b608426768958324308e3dfc9c462c35d5a212036c9e",
   "0b4f99dca3b8ad5d460fcf1f324381717f8642eafa65827145b6e7280046a4c5",
-  "0dbb10aa316c674f07849a28e67a25a0a59bd6ef2bc214cd1800c8a2d2a05df6",
-  "0f674f68094cc65c83da3c142775dcfd091250e293783c3e8211ee4e97bc083f",
-  "0fae2ceb149c0fe7e83b35b19157f910c864dee7e25d5ecf8b93dc42ee261b99",
-  "10a6f98f14d2a341e938a379ea32beb4857b01d59facf04e6e7b3c68558a95d1",
   "13da4710a902a1ef0062991312573987d588a386cc28fa2ea89e0c90bbcf9b99",
-  "1723b41ef2a1d3ea6595f6052ef229a80e03cd183391ca9e297a894f9e589d83",
-  "181327faaa37c2a3b47cb6727004960b762954d908697b252d12bea245b9d26e",
   "19e9400d0c8e77f30b1aa927c45147152cbcceffa0a6b936df9cff8e43482b42",
   "1c0066a38257c11c6f602a6676f00b11095bba0ffe3b4d4220fec912a466342e",
   "1cf67f61d3fae38ae09e4bc333c9dada9eb30617abf4128350a23d5b0e4edeea",
   "1f3838c2c2e037c5c819c0eee4bee52fe64f2545160e390a55dcd995de684337",
-  "1f997c123b6d2fe892eeca0a5f12687e718ab5ae031f148b4a5d82f2689daec3",
   "2071e7908c2d1fa945b21b3d6a982eb41b1550360f19e5185cb5eb6fbf9a8fb9",
-  "25f416b020fd3e62a67dbf8c6522c9f239e716099b61cf5d05a59a91ffdef1f1",
   "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
-  "2a4db2340ab1662d5135d7e17be1a58352c5959017350f0ef2174135f9996125",
-  "2b36ac3850c022cf19edd882e31c3c453c7666677b9fdd2e1f7748fdb5768c6e",
-  "2ebeef77727a383f878bc28ff22498fd292a8dbab04216877b4b130ca00c1520",
-  "30030056223c456d5cb7a42722ffa990345fda12deb5cfff723b1ae47dc9bf8d",
-  "30d21449c0488e71dfb88ba8f85644a0e72194864e95111b3c1c120b3514c594",
-  "329f4e3e40c0351001037ad1dea3fd28c07100f6f6d6d64d5998ea01b060a790",
   "399ad6356833045b3687152e80a87055131a65addbb91099a66bec926fb5e044",
-  "3dc43a8559cba9e1a9bb5a283a99e1fdfd2b0eaa7a9460887d5b4c70d69cef63",
-  "42ed1a5ecac978d4338bd51cd4bc15bf60cc821291eea492f8172fc4e803d5f6",
-  "4386e7057cc216b6fc729d8f957998acb831d29be7b16f6d8ed0f6b1ab74eba5",
-  "43b9beb243c6686a29df5cf817ed2cb3a7c86a7398bbc56e2fb4d0cf4784ac28",
-  "479638c1be4088fa2ae42d2947468913eaff5ad0f093c412ba4340af8a8f791e",
-  "48ed9834c66d565c21130d087eae941b25770e2d7cc8351d17652612289fcd67",
-  "49f6f0a00b6f1792d22893a3e261f7a329377048eb826079f1a16c7895b76d9d",
-  "4bbfdc953177acf1a430a9f0a624dd8244bc81292d42872107d0446d06167c26",
-  "4c57e36f04b54a2b9917537e12974cba68353f765affbf168bd506478780e13e",
-  "4d014b8ee4476887aba067c59bfef967d4b12c905d4b1b3f89e8ff7ff7310156",
-  "4d10510a2f17a6da8012d83f66bed7fbb434bca2529f7b2a92043c522d2c52b1",
-  "52014faf614ca0d7b8040e364f5b3e99f28d5e96b711aa922b490056e2c1d7b5",
-  "528b91432896eba74661c20481edb327809f3a0bf00e01d81821fe8e6078bc33",
   "54425da6af99d21d5247ced946a5c36bcd09279d3c173ac921da1def8496afcf",
   "55c3799c1212a2b33834c78ed5bdf7d379a8c3d51b755733c64a82ec19269527",
-  "5aa58d799c4fb3f5f98974eb713696d1aebe747a01a794e7ac58517631b5735d",
-  "5c89a6badede1b47ab540913c7484795c7fc4c2a4672ac601b34b8c0afe5a698",
-  "5f79fc223a17af9147b65a9a24f918355fc8a31f9341cd7fed8c0267b3591c0c",
   "62b09231d90e9140f1fa17b36432c24e50e80eaf684ba8cdbadc74626b8956a7",
-  "63a590d7deaac8f82d22f08cb2ada46f199341ecc7e7a8a0a7d6a181cec1d53b",
   "67b76d50b9fe8dbee5c8f62600e7cab7f7bda61111263e31c39b0e8ec9bc35ee",
-  "698796e9f0946501d3dc74e7696a6c8c71cf32b66026e053722a784236b37761",
-  "6a402070d4b1f12db0d2256533b38705735684ecb58bc12ce53a61dd12abe26e",
-  "6a776a9fa3d974476101efa9a4bfc531b7cdc2763abd45a6f70dd240a223843b",
   "76502c1044a51fa688a748aeca1a0325b47c670da99f2c7044e5accdad2c3cca",
-  "765e42efd43687b4ac4ea59c83213857a52dca0a4bd5c490034bd5bea2b6fac3",
   "76857def1654defbdd398f5898f2d07cebb7d3e33c93db8ee652b23dd8c9ce59",
-  "7781ac25ddbd4f6eb8eb85e838656181fb06e8bc16b1dd5efccb9e21f8f5baa7",
-  "7cabec2c9b90511983623e6db3869b24c7a894466bd409f060a8da32790ae68e",
   "7cc2ed67a931f1056be04856fb20de2fb5184820bbadb05b82dab5dffb879c2f",
-  "7cc764386ea9cb01d62e1a9f4fac38dc9c741e96886a953ddaad2def4eb489c7",
-  "81bf19bdb5606d5ee0164a8de8b7e96d5546170e42e59bcbf95b652ca83ac5d7",
-  "83bdc7a9545479eb64d118688c888ba8e7554ebc774f3ab8a8b0cc1decb87f28",
   "85f53d6aba99557ebb8a5f8b247c0610973230c1a0f97ab267da2216816a8ab6",
-  "8939a4cafeabf7c94bde48be0e8c444f6332e4a9663698a89242eddd1036d27e",
-  "9301fa2e346aa6b3a48a36cafab80d1aab5d7970e60bfd168d53ba852a4deca9",
-  "94c7894b00903f8ff7186c4250ba1c1daa1bde8b3a0b26fae68f72608b2ffc9b",
   "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
-  "99daaf8af1fb1ba94b100613536d9dbee5e9a356f0736190963a3a68af623d54",
-  "9a2cbbaf39c94aa642b33d512f4def92b198d3bfd12d2267bcd27abe55b9902d",
   "a17a86a9a262962f15934f07c75904809809d9628c6dd60e4e15146ff10602bf",
   "a1923e812ae255ea195d91baf30a5771e73cf39b7a03463a139d2883a9be14b9",
-  "a5b705fab7948837fc890d820c2b809d4afdb0ff1836129ad5a16127275f0ebf",
-  "ab03600231a08369a980a31dde8bb78b6cd49f56d39ab7b90ca5bc0cfd52aa7f",
-  "ad23b114ecb430c3a05ee2f2be799e966a67591ef098c44311b2f1f632d3ea82",
-  "ad23c5505e59b7305e16bfebb8bb839476689330b85a3e1ce216f809b18d1521",
-  "af6629de7547f5d75c85abf170550b9466768071fcd419d5fdf1a1d026436e98",
-  "b1823f2d65189f0d5ecbb1968d683c59df762129ae1b23bda0394093a69e0da9",
-  "b8a9550c386ea95eefcc95fc3b3c19f2b1428c0a7f46d5d547a671c3f9284e26",
-  "baa9e434480b8299593b781e8156f855e0c4548677329f166f495cbae287e52e",
-  "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
-  "be03bfd71f356a7f53d82a40ee907bb51aec4f61d6ce97f059f2df785bc37658",
-  "bf55481c6e0088fb45e8efeb2d8de6912a9c3533da918376a24ca5f84144680f",
-  "c82395b7df380a95b30d652784372a5439dea9ed750d89784822bb643cbc4930",
-  "c9134387b650a9194f14b3f832f16aa1a72255c20a0e0b954001a643933cc849",
-  "d3cac325930af6ef145d26fb7e035d7933e900ce174a11adaabb33abd87fbfa1",
-  "dca07de82a7c40d28108cd3ba4fbce4225a9c5bd2bd9deea7167ff4992c8ddfa",
   "e5b7159b0122d8d0ea035519af68adad0ff0329a4b87cd1013978e0b59ec2c7c",
-  "e63b781a5e57e55d68e110a06d3f697e942a60e17f093bbdc1a16ac7152a7df5",
-  "e91daef1f83ab3a6a7a25425f1f09ac6c100be8e42ac7a54e539e1b0c303449c",
   "ea44648ff0614a20e4cafb9d82b1db265a1e609f1c3b06f590e230d3e44db0cd",
-  "ebe25fa74c3655f4738ed9eb144af3953c3981c80f57d74829fb9ad68b114710",
-  "ecc103d0979dacdf6cfcc7f0b2273f7b6046c41a3aa7f2e2aacfb8ccd45bc122",
-  "f028f1e8d24313e7619aa87c7c683a459452e7e81a8e5ba72d7ce39ddf62bda9",
-  "f075d721dde4393dabd49c1746578294ada4665ec29c85c2b3184f44f6f09187",
-  "f7f0083d28779ff373cd097ded88d5408eae9cc178f89014ca3ed8b24dc84185",
-  "fac9d73d0a6bd817aea969db48a71b18471f17d1a283b359f92479c22a2a25d5",
-  "ffb6989983c4c9f87e2f39166b20e4a21f024f0fe1adccc199e08da5fc94a915"
+  "fac9d73d0a6bd817aea969db48a71b18471f17d1a283b359f92479c22a2a25d5"
  ]
 }
