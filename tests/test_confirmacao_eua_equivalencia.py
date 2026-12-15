@@ -130,7 +130,9 @@ def test_os_commits_atuais_da_secao_4_e_o_anexo_refeito_do_git() -> None:
         for arquivo, (resultado, atual, _) in ARQUIVOS.items():
             caminho_do_arquivo = f"{PASTA}/{arquivo}"
             # nada mudou no arquivo depois do commit atual, e a seção 4 cita esse commit com o SHA-256 de hoje
-            assert _git("log", "-1", "--format=%h", "--", caminho_do_arquivo).strip() == atual, arquivo
+            # pelo hash completo: o curto do Git cresce com o número de objetos do clone (7 aqui, 8 no CI)
+            completo = _git("log", "-1", "--format=%H", "--", caminho_do_arquivo).strip()
+            assert len(atual) >= 7 and completo.startswith(atual), arquivo
             sha = hashlib.sha256((RAIZ / caminho_do_arquivo).read_bytes()).hexdigest()
             assert f"| `{caminho_do_arquivo}` | `{atual}` | `{sha}` |" in texto, (lingua, arquivo)
             numstat = _git("diff", "--numstat", resultado, atual, "--", caminho_do_arquivo).split("\t")[:2]
