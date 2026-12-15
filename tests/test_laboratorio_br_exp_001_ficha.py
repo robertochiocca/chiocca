@@ -13,7 +13,7 @@ from typing import Any
 
 import pytest
 
-from chiocca import cdi, sinais_amostra, variaveis
+from chiocca import cdi, inventario_dados_brutos, sinais_amostra, variaveis
 from chiocca.base import RAIZ
 from chiocca.laboratorio import brasil, eua, ficha_br, registro, saida
 from chiocca.sinais import dpo, juro_implicito, mscore
@@ -126,6 +126,71 @@ def test_a_ficha_do_brasil_com_problema(mudanca: dict[str, Any], trecho: str) ->
     assert any(trecho in p for p in ficha_br.problemas_da_ficha(f)), ficha_br.problemas_da_ficha(f)
 
 
+TROCADAS = ("dfp_2022", "dfp_2023", "fca_2022", "fca_2023", "cad_cia_aberta")
+
+
+def test_a_emenda_de_15_12_troca_as_cinco_entradas_por_copias_ja_guardadas() -> None:
+    """Itens 3 e 4 da resposta de Roberto de 15/12/2026: as cópias de 07/11 não foram guardadas; valem as cópias locais
+    de 23/11/2026, já no dados-brutos, mais a conferência empresa-ano a empresa-ano e a margem do DPO."""
+    f = _ficha()
+    (e,) = f["emendas"]
+    assert e["data"] == "2026-12-15"
+    for frase in ("não foram guardadas, e o site da CVM serve só a versão do dia",
+                  "já guardadas no branch `dados-brutos`", "os dois FCA passam a ser registrados nesta emenda",
+                  "empresa-ano por empresa-ano (`resultados/sinais_empresa_ano.csv`), em cada sinal e em cada alerta",
+                  "sem esse arquivo no ambiente, nada roda", "abaixo de 1e-9 dia, o alerta do DPO usa o valor limpo",
+                  '"controle negativo falhou", e tudo para', "31, 41, 51… saltos calculáveis"):  # fmt: skip
+        assert frase in e["mensagem"]["pt"], frase
+    for frase in ("were not kept, and the CVM site serves only the version of the day",
+                  "already kept in the `dados-brutos` branch", "the two FCA are registered in this amendment",
+                  "company-year by company-year (`resultados/sinais_empresa_ano.csv`), in each signal and each alert",
+                  "without that file in the environment, nothing runs", "below 1e-9 day, the DPO alert uses the clean",
+                  '"negative control failed", and everything stops', "31, 41, 51… computable jumps"):  # fmt: skip
+        assert frase in e["mensagem"]["en"], frase
+    assert tuple(e["entradas"]) == TROCADAS
+    assert {k: v["registro"] for k, v in e["entradas"].items()} == {
+        "dfp_2022": ficha_br.CONTAGEM_BR14_BR15, "dfp_2023": ficha_br.CONTAGEM_BR14_BR15,
+        "fca_2022": None, "fca_2023": None, "cad_cia_aberta": ficha_br.MANIFESTO_ESTUDO_2}  # fmt: skip
+    # cada cópia já está no dados-brutos, na pasta da data do download, e não é a de 07/11 (essa está perdida)
+    guardado = {r["sha256"]: r for r in inventario_dados_brutos.manifesto_dados_brutos()}
+    perdidos = {i["sha256"] for i in inventario_dados_brutos.le_inventario()["itens"] if i["situacao"] == "perdida"}
+    for k, v in e["entradas"].items():
+        r = guardado[v["sha256"]]
+        assert r["caminho"] == f"brutos/2026-11-23/{ficha_br.arquivo_da_entrada(k)}" and r["onde"] == "dados-brutos"
+        assert v["sha256"] != f["entradas"][k] and f["entradas"][k] in perdidos
+    vigentes = ficha_br.entradas_vigentes(f)
+    assert vigentes == f["entradas"] | {k: v["sha256"] for k, v in e["entradas"].items()}
+    assert [k for k in ficha_br.ENTRADAS if vigentes[k] != f["entradas"][k]] == list(TROCADAS)
+
+
+def _com_emenda(**entradas: Any) -> dict[str, Any]:
+    f = copy.deepcopy(_ficha())
+    f["emendas"][0]["entradas"] = entradas
+    return f
+
+
+@pytest.mark.parametrize(
+    "f,trecho",
+    [
+        (_com_emenda(cdi_sgs4389={"sha256": "0" * 64, "registro": None}), "da DFP, do FCA ou do cadastro"),
+        (_com_emenda(dfp_2024={"sha256": "0" * 64, "registro": None}), "da DFP, do FCA ou do cadastro"),
+        (_com_emenda(dfp_2022={"sha256": "0" * 64, "registro": "data/outro.csv"}), "com o SHA-256 e o registro"),
+        (_com_emenda(dfp_2022={"sha256": "0" * 64, "registro": ficha_br.CONTAGEM_BR14_BR15}), "não está em"),
+        (_com_emenda(cad_cia_aberta={"sha256": "0" * 64, "registro": ficha_br.MANIFESTO_ESTUDO_2}), "não está em"),
+        (copy.deepcopy(_ficha()) | {"emendas": {}}, "emendas: uma lista"),
+        (copy.deepcopy(_ficha()) | {"aprovacao": None}, "emendas só depois da aprovação"),
+    ],
+)
+def test_a_emenda_com_problema(f: dict[str, Any], trecho: str) -> None:
+    assert any(trecho in p for p in ficha_br.problemas_da_ficha(f)), ficha_br.problemas_da_ficha(f)
+
+
+def test_a_emenda_sem_mensagem_em_ingles() -> None:
+    f = copy.deepcopy(_ficha())
+    del f["emendas"][0]["mensagem"]["en"]
+    assert "emenda 1: data (AAAA-MM-DD), mensagem em PT e EN e entradas" in ficha_br.problemas_das_emendas(f)
+
+
 def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
     f = _ficha()
     caminhos = ficha_br.caminhos_dos_documentos(f)
@@ -141,6 +206,10 @@ def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
         assert "chiocca.laboratorio.registro --documentos" not in texto and "laboratorio-eua.md" not in texto
     assert "Aprovada por Roberto em 14/12/2026: aprovada com dois ajustes" in textos["pt"]
     assert "Approved by Roberto on 2026-12-14: approved with two adjustments" in textos["en"]
+    assert "> **Emenda de 15/12/2026, decidida por Roberto antes de rodar.** As cópias de 07/11/2026" in textos["pt"]
+    assert "> **Amendment of 2026-12-15, decided by Roberto before running.** The 2026-11-07 copies" in textos["en"]
+    assert "### Entradas da emenda de 15/12/2026" in textos["pt"] and "| `fca_2022` |" in textos["pt"]
+    assert "### Inputs of the amendment of 2026-12-15" in textos["en"] and "in this amendment |" in textos["en"]
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
     # a fila dos EUA não vê a ficha do Brasil
     assert "BR-EXP-001" not in {x["id"] for _, x in registro.fichas()}

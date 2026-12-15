@@ -328,5 +328,36 @@
    "pt": "aprovada com dois ajustes, aplicados nesta ficha. (1) A fração das que entram: a leitura da diferença fica como está; ao lado dela, a fração das empresa-anos que não estavam em alerta antes e entram passa a ter o intervalo pelo mesmo bootstrap por companhia, e a frase do livro sobre o poder é comparada com essa fração, e não com a taxa depois: com 49,9% já em alerta antes, a taxa depois abaixo ou acima de 50% não diz nada. (2) O lacre: um teste confere que o módulo só lê a base pelo leitor com o lacre do produto (exercícios até 2023, versões entregues até 31/12/2024) e recusa o resto, como a reserva do laboratório dos EUA. Aprovados como estão: o resto da ficha; a exceção no .gitignore para docs/laboratorio/brasil/resultados/; e os documentos do ENET sem SHA-256, cobertos pela conferência da injeção de 0% contra o resultado registrado do estudo 1. Montar a base pelo caminho do produto e rodar com as conferências antes de medir (se alguma não bater, nada é medido e vai a Roberto) e depois fazer um relatório curto.",
    "en": "approved with two adjustments, applied in this card. (1) The share that enters: the reading of the difference stays as it is; beside it, the share of company-years not in alert before that enter now has its interval from the same bootstrap by company, and the book's sentence on power is compared with that share, not with the rate after: with 49.9% already in alert before, a rate after below or above 50% says nothing. (2) The seal: a test checks that the module reads the base only through the reader with the product seal (fiscal years up to 2023, versions delivered by 2024-12-31) and refuses the rest, like the US laboratory's reserve. Approved as they are: the rest of the card; the .gitignore exception for docs/laboratorio/brasil/resultados/; and the ENET documents without SHA-256, covered by the check of the 0% injection against the registered result of study 1. Build the base through the product path and run with the checks before measuring (if any does not match, nothing is measured and it goes to Roberto), and then write a short report."
   }
- }
+ },
+ "emendas": [
+  {
+   "data": "2026-12-15",
+   "mensagem": {
+    "pt": "As cópias de 07/11/2026 da DFP e do FCA de 2022 e de 2023 e do cadastro não foram guardadas, e o site da CVM serve só a versão do dia; também não estão no repositório chiocca-dados-privados, que só tem dados dos EUA. A conferência das entradas parou a primeira execução, em 15/12/2026 (UTC), antes de ler a base, e nada foi medido. (1) As entradas: valem as cinco cópias locais de 23/11/2026, já guardadas no branch `dados-brutos` (`brutos/2026-11-23/`), com os SHA-256 da tabela das entradas desta emenda, cada um com o lugar onde já está registrado (as duas DFP em `docs/auditoria/contagem_br14_br15.json`; o cadastro em `data/estudo_2_manifesto.csv`); os dois FCA passam a ser registrados nesta emenda. As outras entradas não mudam. (2) Uma conferência a mais antes de medir: além das contagens de `docs/resultados_numeros.json`, a execução limpa tem de ser igual ao estudo 1, empresa-ano por empresa-ano (`resultados/sinais_empresa_ano.csv`), em cada sinal e em cada alerta; sem esse arquivo no ambiente, nada roda, e vai a Roberto. (3) O arredondamento do salto do DPO na margem: quando a variação do salto do DPO depois da injeção ficar abaixo de 1e-9 dia, o alerta do DPO usa o valor limpo; uma mudança maior continua sendo \"controle negativo falhou\", e tudo para. Um teste cobre o caso de 31, 41, 51… saltos calculáveis, com o percentil 90 igual a um dos valores.",
+    "en": "The 2026-11-07 copies of the 2022 and 2023 DFP and FCA and of the register were not kept, and the CVM site serves only the version of the day; they are not in the chiocca-dados-privados repository either, which holds only US data. The input check stopped the first run, on 2026-12-15 (UTC), before reading the base, and nothing was measured. (1) The inputs: the five local copies of 2026-11-23 count, already kept in the `dados-brutos` branch (`brutos/2026-11-23/`), with the SHA-256 values in the table of this amendment's inputs, each with the place where it is already registered (the two DFP in `docs/auditoria/contagem_br14_br15.json`; the register in `data/estudo_2_manifesto.csv`); the two FCA are registered in this amendment. The other inputs do not change. (2) One more check before measuring: besides the counts in `docs/resultados_numeros.json`, the clean run must equal study 1, company-year by company-year (`resultados/sinais_empresa_ano.csv`), in each signal and each alert; without that file in the environment, nothing runs, and it goes to Roberto. (3) The rounding of the DPO jump in the margin: when the change in the DPO jump after the injection is below 1e-9 day, the DPO alert uses the clean value; a larger change is still \"negative control failed\", and everything stops. A test covers the case of 31, 41, 51… computable jumps, with the 90th percentile equal to one of the values."
+   },
+   "entradas": {
+    "dfp_2022": {
+     "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+     "registro": "docs/auditoria/contagem_br14_br15.json"
+    },
+    "dfp_2023": {
+     "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+     "registro": "docs/auditoria/contagem_br14_br15.json"
+    },
+    "fca_2022": {
+     "sha256": "653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd",
+     "registro": null
+    },
+    "fca_2023": {
+     "sha256": "35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57",
+     "registro": null
+    },
+    "cad_cia_aberta": {
+     "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+     "registro": "data/estudo_2_manifesto.csv"
+    }
+   }
+  }
+ ]
 }

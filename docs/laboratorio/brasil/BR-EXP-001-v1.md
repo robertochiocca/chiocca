@@ -2,6 +2,8 @@
 
 > **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-001-v1.json`; ficha 1 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Aprovada por Roberto em 14/12/2026: aprovada com dois ajustes, aplicados nesta ficha. (1) A fração das que entram: a leitura da diferença fica como está; ao lado dela, a fração das empresa-anos que não estavam em alerta antes e entram passa a ter o intervalo pelo mesmo bootstrap por companhia, e a frase do livro sobre o poder é comparada com essa fração, e não com a taxa depois: com 49,9% já em alerta antes, a taxa depois abaixo ou acima de 50% não diz nada. (2) O lacre: um teste confere que o módulo só lê a base pelo leitor com o lacre do produto (exercícios até 2023, versões entregues até 31/12/2024) e recusa o resto, como a reserva do laboratório dos EUA. Aprovados como estão: o resto da ficha; a exceção no .gitignore para docs/laboratorio/brasil/resultados/; e os documentos do ENET sem SHA-256, cobertos pela conferência da injeção de 0% contra o resultado registrado do estudo 1. Montar a base pelo caminho do produto e rodar com as conferências antes de medir (se alguma não bater, nada é medido e vai a Roberto) e depois fazer um relatório curto.
 
+> **Emenda de 15/12/2026, decidida por Roberto antes de rodar.** As cópias de 07/11/2026 da DFP e do FCA de 2022 e de 2023 e do cadastro não foram guardadas, e o site da CVM serve só a versão do dia; também não estão no repositório chiocca-dados-privados, que só tem dados dos EUA. A conferência das entradas parou a primeira execução, em 15/12/2026 (UTC), antes de ler a base, e nada foi medido. (1) As entradas: valem as cinco cópias locais de 23/11/2026, já guardadas no branch `dados-brutos` (`brutos/2026-11-23/`), com os SHA-256 da tabela das entradas desta emenda, cada um com o lugar onde já está registrado (as duas DFP em `docs/auditoria/contagem_br14_br15.json`; o cadastro em `data/estudo_2_manifesto.csv`); os dois FCA passam a ser registrados nesta emenda. As outras entradas não mudam. (2) Uma conferência a mais antes de medir: além das contagens de `docs/resultados_numeros.json`, a execução limpa tem de ser igual ao estudo 1, empresa-ano por empresa-ano (`resultados/sinais_empresa_ano.csv`), em cada sinal e em cada alerta; sem esse arquivo no ambiente, nada roda, e vai a Roberto. (3) O arredondamento do salto do DPO na margem: quando a variação do salto do DPO depois da injeção ficar abaixo de 1e-9 dia, o alerta do DPO usa o valor limpo; uma mudança maior continua sendo "controle negativo falhou", e tudo para. Um teste cobre o caso de 31, 41, 51… saltos calculáveis, com o percentil 90 igual a um dos valores.
+
 - **Classificação:** exploratório
 - **Usa o desfecho:** não
 - **Exercícios:** de 2010 a 2023
@@ -91,6 +93,16 @@ Hipótese do agente (Claude), escrita antes de rodar, para a aprovação de Robe
 | `fca_2023` | `62b09231d90e9140f1fa17b36432c24e50e80eaf684ba8cdbadc74626b8956a7` |
 | `cad_cia_aberta` | `0068866ab4488bd6110209d05243006085ee34234eef4d5b4bc0207d750f874c` |
 | `cdi_sgs4389` | `aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb` |
+
+### Entradas da emenda de 15/12/2026
+
+| Entrada | SHA-256 registrado | Onde o SHA-256 está registrado |
+| --- | --- | --- |
+| `dfp_2022` | `9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d` | `docs/auditoria/contagem_br14_br15.json` |
+| `dfp_2023` | `504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d` | `docs/auditoria/contagem_br14_br15.json` |
+| `fca_2022` | `653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd` | nesta emenda |
+| `fca_2023` | `35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57` | nesta emenda |
+| `cad_cia_aberta` | `bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c` | `data/estudo_2_manifesto.csv` |
 
 ## Ambiente
 

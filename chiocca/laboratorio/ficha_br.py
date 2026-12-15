@@ -48,6 +48,28 @@ GERADA = {
 }
 
 
+# Onde o SHA-256 de uma entrada trocada numa emenda pode estar registrado (emenda de 15/12/2026 à ficha do BR-EXP-001):
+# a contagem do BR-14 e do BR-15 (as cópias de 23/11/2026 da DFP de 2022 e de 2023) e o manifesto do estudo 2 (o
+# cadastro); `None` é uma entrada registrada na própria emenda.
+CONTAGEM_BR14_BR15 = "docs/auditoria/contagem_br14_br15.json"
+MANIFESTO_ESTUDO_2 = "data/estudo_2_manifesto.csv"
+REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
+EMENDA = {
+    "pt": {
+        "cabecalho": "**Emenda de {data}, decidida por Roberto antes de rodar.** {mensagem}",
+        "entradas": "Entradas da emenda de {data}",
+        "onde": "Onde o SHA-256 está registrado",
+        "nesta": "nesta emenda",
+    },
+    "en": {
+        "cabecalho": "**Amendment of {data}, decided by Roberto before running.** {mensagem}",
+        "entradas": "Inputs of the amendment of {data}",
+        "onde": "Where the SHA-256 is registered",
+        "nesta": "in this amendment",
+    },
+}
+
+
 def sha_registrado(entrada: str) -> str:
     """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA e cadastro) ou o do registro congelado do estudo 2
     (CDI)."""
@@ -60,6 +82,67 @@ def sha_registrado(entrada: str) -> str:
         return linhas["cad_cia_aberta.csv"]
     prefixo, ano = entrada.split("_")
     return linhas[f"{prefixo}_cia_aberta_{ano}.zip"]
+
+
+def arquivo_da_entrada(entrada: str) -> str:
+    """O nome do arquivo de uma entrada da DFP, do FCA ou do cadastro, como nos manifestos."""
+    if entrada == "cad_cia_aberta":
+        return "cad_cia_aberta.csv"
+    prefixo, ano = entrada.split("_")
+    return f"{prefixo}_cia_aberta_{ano}.zip"
+
+
+def registrado_em(entrada: str, sha: str, registro: str | None) -> bool:
+    """Se o SHA-256 de uma entrada trocada numa emenda está no registro que a emenda diz (None: na própria emenda)."""
+    if registro is None:
+        return bool(registro_sha(sha))
+    nome = arquivo_da_entrada(entrada)
+    if registro == CONTAGEM_BR14_BR15:
+        contagem = json.loads((RAIZ / registro).read_text(encoding="utf-8"))
+        return any(x.get("arquivo") == nome and x.get("sha256") == sha for x in contagem["linhas"])
+    if registro == MANIFESTO_ESTUDO_2:
+        with open(RAIZ / registro, encoding="utf-8", newline="") as f:
+            return any(r["arquivo"] == nome and r["sha256"] == sha for r in csv.DictReader(f))
+    return False
+
+
+def registro_sha(sha: Any) -> bool:
+    return isinstance(sha, str) and bool(registro.SHA.match(sha))
+
+
+def problemas_das_emendas(f: Mapping[str, Any]) -> list[str]:
+    """As emendas (campo opcional): cada uma com a data, a mensagem em PT e EN e as entradas que troca, cada uma com o
+    SHA-256 e o lugar onde ele está registrado. A série do CDI não é trocada por emenda."""
+    emendas = f.get("emendas", [])
+    if not isinstance(emendas, list):
+        return ["emendas: uma lista"]
+    out = []
+    for i, e in enumerate(emendas, 1):
+        if not (isinstance(e, Mapping) and set(e) == {"data", "mensagem", "entradas"}
+                and registro._aprovacao({"data": e["data"], "mensagem": e["mensagem"]})):  # fmt: skip
+            out.append(f"emenda {i}: data (AAAA-MM-DD), mensagem em PT e EN e entradas")
+            continue
+        ent = e["entradas"]
+        if not isinstance(ent, Mapping) or any(k not in ENTRADAS or k == "cdi_sgs4389" for k in ent):
+            out.append(f"emenda {i}: as entradas trocadas são da DFP, do FCA ou do cadastro")
+            continue
+        for k, v in ent.items():
+            if not (isinstance(v, Mapping) and set(v) == {"sha256", "registro"}
+                    and v["registro"] in REGISTROS_DAS_EMENDAS and registro_sha(v["sha256"])):  # fmt: skip
+                out.append(f"emenda {i}: {k} com o SHA-256 e o registro, entre {REGISTROS_DAS_EMENDAS}")
+            elif not registrado_em(k, v["sha256"], v["registro"]):
+                out.append(f"emenda {i}: o SHA-256 de {k} não está em {v['registro']}")
+    if f.get("aprovacao") is None and emendas:
+        out.append("emendas só depois da aprovação")
+    return out
+
+
+def entradas_vigentes(f: Mapping[str, Any]) -> dict[str, str]:
+    """As entradas da ficha com as trocas das emendas, na ordem delas: os SHA-256 que a execução confere."""
+    out = dict(f["entradas"])
+    for e in f.get("emendas", []):
+        out |= {k: v["sha256"] for k, v in e["entradas"].items()}
+    return out
 
 
 def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None) -> list[str]:
@@ -89,7 +172,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
         out.append(f"entradas: o SHA-256 registrado de cada uma, entre {ENTRADAS}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado")
-    return out
+    return out + problemas_das_emendas(f)
 
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
@@ -203,7 +286,26 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
         arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"], proposta=registro.PROPOSTA[lang]
     )
     assert texto.count(dos_eua) == 1
-    return texto.replace(dos_eua, GERADA[lang].format(arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"]))
+    texto = texto.replace(dos_eua, GERADA[lang].format(arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"]))
+    emendas = f.get("emendas", [])
+    if not emendas:
+        return texto
+    m = EMENDA[lang]
+    cabecalho = "\n".join(
+        f"\n> {m['cabecalho'].format(data=registro._data(e['data'], lang), mensagem=e['mensagem'][lang])}"
+        for e in emendas
+    )
+    tabelas = []
+    for e in emendas:
+        tabelas += [f"### {m['entradas'].format(data=registro._data(e['data'], lang))}", "",
+                    f"| {r['entrada']} | {r['sha']} | {m['onde']} |", "| --- | --- | --- |",
+                    *[f"| `{k}` | `{v['sha256']}` | {m['nesta'] if v['registro'] is None else f'`{v['registro']}`'} |"
+                      for k, v in e["entradas"].items()], ""]  # fmt: skip
+    primeira = texto.index("\n\n", texto.index("\n> **"))
+    ambiente = f"## {r['ambiente']}\n"
+    assert texto.count(ambiente) == 1
+    texto = texto[:primeira] + "\n" + cabecalho + texto[primeira:]
+    return texto.replace(ambiente, "\n".join(tabelas) + "\n" + ambiente)
 
 
 def caminhos_dos_documentos(f: Mapping[str, Any], pasta: Path = PASTA, pasta_en: Path = PASTA_EN) -> dict[str, Path]:
