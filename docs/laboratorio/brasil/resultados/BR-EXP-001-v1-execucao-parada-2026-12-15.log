@@ -1,0 +1,7 @@
+BR-EXP-001: a execução limpa reproduz o estudo 1 (não financeiras, avaliadas e em alerta em cada exercício)
+BR-EXP-001: a execução limpa é igual ao estudo 1 empresa-ano por empresa-ano, em cada sinal e em cada alerta
+BR-EXP-001: despesa injetada
+BR-EXP-001: receita injetada
+BR-EXP-001: margem injetada
+BR-EXP-001: uma conferência não bateu; nada é medido: ['a injeção de 0% ou um controle negativo exato falhou: controle negativo falhou: dpo na margem a 1% (8 valores e 2 alertas mudam); controle negativo falhou: dpo na margem a 2% (12 valores e 3 alertas mudam); controle negativo falhou: dpo na margem a 5% (13 valores e 3 alertas mudam); controle negativo falhou: dpo na margem a 10% (14 valores e 3 alertas mudam)']
+EXIT 1

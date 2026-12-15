@@ -92,7 +92,7 @@ def test_a_ficha_aprovada_com_os_dois_ajustes_e_sem_o_desfecho() -> None:
     assert not any(k.startswith("BR-") for k in eua.EXPERIMENTOS)
     assert brasil.EXPERIMENTOS == {"BR-EXP-001": "br_exp_001"}
     assert sorted(p.name for p in (RAIZ / "chiocca" / "laboratorio").rglob("br_exp_001*.py")) == [
-        "br_exp_001.py", "br_exp_001_textos.py"]  # fmt: skip
+        "br_exp_001.py", "br_exp_001_diagnostico.py", "br_exp_001_textos.py"]  # fmt: skip
 
 
 def test_as_entradas_sao_as_do_manifesto_e_do_registro_do_cdi() -> None:
