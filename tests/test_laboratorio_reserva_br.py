@@ -126,6 +126,25 @@ def test_as_entradas_conferidas_sem_abrir_o_conteudo(tmp_path: Path) -> None:
             reserva_br.arquivo_da_entrada(entrada, brutos, cdi)
 
 
+def test_o_resultado_do_estudo_1_so_de_2010_a_2023_e_recusado_se_falta(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Emenda de 15/12/2026 à ficha do BR-EXP-001: a reserva lê o resultado do estudo 1 para a conferência empresa-ano
+    por empresa-ano; as linhas fora de 2010 a 2023 saem logo depois da leitura, e sem o arquivo nada roda."""
+    assert reserva_br.SINAIS_DO_ESTUDO_1 == RAIZ / "resultados" / "sinais_empresa_ano.csv"
+    caminho = tmp_path / "sinais_empresa_ano.csv"
+    valores = [0.1 + 0.2, 1 / 3, 2.0 / 7.0, 7.1e-5]  # o float volta exatamente como foi gravado
+    pd.DataFrame({"exercicio": [2009, 2010, 2023, 2024], "cd_cvm": ["001", "002", "003", "004"],
+                  "dpo": valores}).to_csv(caminho, index=False)  # fmt: skip
+    abertos = _registra_leituras(monkeypatch)
+    t = reserva_br.le_sinais_do_estudo_1(caminho)
+    assert list(t.exercicio) == [2010, 2023] and list(t.cd_cvm) == ["002", "003"]
+    assert list(t.dpo) == valores[1:3]
+    assert abertos == ["sinais_empresa_ano.csv"]
+    with pytest.raises(SystemExit, match="falta sinais_empresa_ano.csv"):
+        reserva_br.le_sinais_do_estudo_1(tmp_path / "sinais_empresa_ano.csv.nao")
+
+
 def _nomes(caminho: Path) -> tuple[set[str], set[str], set[str]]:
     """Os módulos importados; os nomes usados (com os atributos qualificados, como `sinais_amostra.calcula`); e os
     textos."""
@@ -164,7 +183,7 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
         assert de_fora in ([], ["chiocca.base.RAIZ"]), p.name  # da base do produto, só a raiz do repositório
     _, usados, _ = _nomes(EXPERIMENTO[0])
     assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
-            "reserva_br.sha_da_base"} <= usados  # fmt: skip
+            "reserva_br.sha_da_base", "reserva_br.le_sinais_do_estudo_1"} <= usados  # fmt: skip
 
 
 def test_o_experimento_nao_importa_o_estudo_2_nem_o_motor_v2() -> None:

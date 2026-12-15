@@ -205,27 +205,55 @@ def test_os_controles_exatos_sao_iguais_pelas_funcoes_congeladas(tamanho: float)
         depois = x.valores(x.injeta(mec, t, xx, xx / 0.1 if mec == "margem" else None), t1, taxa)
         for m2, k in x.CONTROLES_EXATOS:
             if m2 == mec:
-                atol = x.TOLERANCIA_DO_DPO_NA_MARGEM if (m2, k) == ("margem", "dpo") else 0.0
-                assert abs(depois[k] - limpo[k]) <= atol, (mec, k)
+                tol = x.TOLERANCIA_DO_DPO_NA_MARGEM if (m2, k) == ("margem", "dpo") else 0.0
+                assert abs(depois[k] - limpo[k]) < tol or depois[k] == limpo[k], (mec, k)
         assert depois["mscore"] > limpo["mscore"]  # o M-score responde nas três
     assert x.valores(x.injeta("despesa", t, 0.0), t1, taxa) == limpo
 
 
-def test_o_controle_do_dpo_na_margem_falha_se_o_arredondamento_troca_um_alerta() -> None:
-    """Com n saltos do DPO calculáveis e n − 1 múltiplo de 10, o percentil 90 limpo é um dos valores: uma diferença de
-    arredondamento na margem (dentro de 1e-9 dia) que o deixa abaixo do limite troca o alerta, e o controle falha,
-    como a ficha pede (alertas iguais em todas as empresa-anos); nada é medido."""
-    dpo = pd.Series(np.arange(31, dtype=float))
+@pytest.mark.parametrize("n", [31, 41, 51])
+def test_o_dpo_na_margem_com_a_emenda_quando_o_percentil_90_e_um_dos_valores(n: int) -> None:
+    """Emenda de 15/12/2026, item 4 da resposta de Roberto: com n saltos do DPO calculáveis e n − 1 múltiplo de 10, o
+    percentil 90 limpo é um dos valores. Uma variação de arredondamento na margem abaixo de 1e-9 dia que o deixaria
+    abaixo do limite não troca o alerta (vale o valor limpo, também nas medidas); uma variação maior continua sendo
+    "controle negativo falhou"; na despesa, o salto do DPO tem de ser igual, exatamente."""
+    dpo = pd.Series(np.arange(n, dtype=float) * 1.5)
+    k90 = (n - 1) * 9 // 10
     alerta, limite = sinais_amostra.decil_superior(dpo)
-    assert limite == 27.0 and bool(alerta[27])
-    ex = np.full(31, 2010)
-    limpos = {k: (dpo.to_numpy() if k == "dpo" else np.zeros(31)) for k in x.VALORES}
+    assert limite is not None and limite == dpo[k90] and bool(alerta[k90]) and not bool(alerta[k90 - 1])
+    ex = np.full(n, 2010)
+    limpos = {k: (dpo.to_numpy() if k == "dpo" else np.zeros(n)) for k in x.VALORES}
     alertas = x.alertas_do_v1(limpos, ex, {2010: limite})
-    novos = copy.deepcopy(limpos)
-    novos["dpo"][27] = np.nextafter(27.0, 0.0)
-    problemas, feitos = x.confere_controle(limpos, alertas, ex, novos, {2010: limite}, "margem", 0.01)
-    assert problemas == ["controle negativo falhou: dpo na margem a 1% (0 valores e 1 alertas mudam)"]
-    assert next(f for f in feitos if f["valor"] == "dpo")["maior_desvio_absoluto"] < 1e-9
+    assert alertas["dpo"].sum() == n - k90
+    arredondado = copy.deepcopy(limpos)
+    arredondado["dpo"][k90] = np.nextafter(limite, 0.0)
+    assert x.alertas_do_v1(arredondado, ex, {2010: limite})["dpo"].sum() == n - k90 - 1  # sem a emenda, trocaria
+    problemas, feitos = x.confere_controle(limpos, alertas, ex, arredondado, {2010: limite}, "margem", 0.01)
+    assert problemas == []
+    dpo_feito = next(f for f in feitos if f["valor"] == "dpo")
+    assert dpo_feito["valores_que_mudam"] == 0 and dpo_feito["alertas_que_mudam"] == 0
+    assert 0 < dpo_feito["maior_desvio_absoluto"] < x.TOLERANCIA_DO_DPO_NA_MARGEM
+    medido = x.com_a_emenda_do_dpo("margem", arredondado, limpos)
+    assert (medido["dpo"] == limpos["dpo"]).all()
+    assert (x.alertas_do_v1(medido, ex, {2010: limite})["dpo"] == alertas["dpo"]).all()
+    # uma variação maior que o arredondamento: o controle falha, e nada é medido
+    maior = copy.deepcopy(limpos)
+    maior["dpo"][k90] = limite - 1e-6
+    problemas, _ = x.confere_controle(limpos, alertas, ex, maior, {2010: limite}, "margem", 0.01)
+    assert problemas == ["controle negativo falhou: dpo na margem a 1% (1 valores e 1 alertas mudam)"]
+    # na despesa e na receita, sem emenda: o arredondamento também falha
+    problemas, _ = x.confere_controle(limpos, alertas, ex, arredondado, {2010: limite}, "despesa", 0.01)
+    assert problemas == ["controle negativo falhou: dpo na despesa a 1% (1 valores e 1 alertas mudam)"]
+    assert x.com_a_emenda_do_dpo("receita", arredondado, limpos)["dpo"][k90] == np.nextafter(limite, 0.0)
+
+
+def test_o_dpo_da_margem_so_troca_abaixo_de_1e_9_dia() -> None:
+    limpo = np.array([10.0, 10.0, 10.0, np.nan, 10.0, np.nan])
+    novo = np.array([10.0 + 5e-10, 10.0 - 1e-9, 10.0 + 2e-9, np.nan, np.nan, 3.0])
+    assert x.TOLERANCIA_DO_DPO_NA_MARGEM == 1e-9
+    feito = x.dpo_da_margem(novo, limpo)
+    assert feito[0] == 10.0 and feito[1] == 10.0 - 1e-9 and feito[2] == 10.0 + 2e-9
+    assert np.isnan(feito[3]) and np.isnan(feito[4]) and feito[5] == 3.0  # o não calculável fica como está
 
 
 def test_alertas_do_v1_com_os_limites_fixos() -> None:
@@ -416,8 +444,11 @@ def sintetico(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
         lidas.append(ano)
         return reserva_br.le_contas(ano, nf, base)
 
-    problemas, res, inter = x.experimento(meta, ler, registrado, 200, 20261214)
+    congelado.to_csv(base / "sinais_empresa_ano.csv", index=False)  # o resultado do estudo 1, como ele grava
+    estudo_1 = reserva_br.le_sinais_do_estudo_1(base / "sinais_empresa_ano.csv")
+    problemas, res, inter = x.experimento(meta, ler, registrado, estudo_1, 200, 20261214)
     return {"base": base, "meta": meta, "congelado": congelado, "registrado": registrado, "lidas": lidas,
+            "estudo_1": estudo_1,
             "problemas": problemas, "res": res, "inter": inter}  # fmt: skip
 
 
@@ -441,6 +472,7 @@ def test_o_experimento_inteiro_confere_tudo_antes_de_medir(sintetico: dict[str, 
     limpa = res["conferencias"]["execucao_limpa_contra_o_estudo_1"]
     assert limpa == {"resultado": "bate", "avaliadas": sum(a["avaliadas"] for a in s["registrado"].values()),
                      "em_alerta": sum(a["em_alerta"] for a in s["registrado"].values())}  # fmt: skip
+    assert res["conferencias"]["execucao_limpa_empresa_a_empresa"] == {"resultado": "bate", "empresa_anos": len(nf)}
     assert res["conferencias"]["sinais_refeitos"] == "bate" and res["usa_desfecho"] is False
     assert res["conferencias"]["injecao_de_zero"] == {m: res["elegibilidade"][m]["empresa_anos"] for m in x.MECANICAS}
     controles = res["conferencias"]["controles_negativos"]
@@ -479,13 +511,25 @@ def test_o_resultado_sintetico_e_publicavel_e_os_documentos_iguais_em_pt_e_en(si
         x.relatorio(res, "pt")
 
 
-@pytest.mark.parametrize("onde", ["estudo_1", "sinais", "zero", "controle"])
+@pytest.mark.parametrize("onde", ["estudo_1", "empresa_a_empresa", "alerta", "falta", "sinais", "zero", "controle"])
 def test_se_uma_conferencia_nao_bate_nada_e_medido(
     sintetico: dict[str, Any], monkeypatch: pytest.MonkeyPatch, onde: str
 ) -> None:
     registrado = copy.deepcopy(sintetico["registrado"])
+    estudo_1 = sintetico["estudo_1"].copy()
+    nf = np.flatnonzero((estudo_1.amostra == sinais_amostra.AMOSTRA_NF) & estudo_1.dpo.notna())
     if onde == "estudo_1":
         registrado["2011"]["em_alerta"] += 1
+    elif onde == "empresa_a_empresa":  # um valor diferente que não muda nenhuma contagem por exercício
+        estudo_1.loc[nf[0], "dpo"] += 1e-12
+    elif onde == "alerta":  # um alerta trocado entre duas empresa-anos do mesmo exercício: as contagens não mudam
+        ano = estudo_1.exercicio[nf[0]]
+        doano = estudo_1.index[(estudo_1.exercicio == ano) & estudo_1.alerta_dpo.notna()]
+        sim = [i for i in doano if bool(estudo_1.alerta_dpo[i])]
+        nao = [i for i in doano if not estudo_1.alerta_dpo[i]]
+        estudo_1.loc[[sim[0], nao[0]], "alerta_dpo"] = [False, True]
+    elif onde == "falta":
+        estudo_1 = estudo_1.drop(index=nf[0])
     elif onde == "sinais":
         valores = x.valores
         monkeypatch.setattr(x, "valores", lambda t, t1, taxa: valores(t, t1, taxa) | {"GMI": 1.0})
@@ -502,14 +546,57 @@ def test_se_uma_conferencia_nao_bate_nada_e_medido(
 
         monkeypatch.setattr(x, "injeta", torta)
     meta, base = sintetico["meta"], sintetico["base"]
-    problemas, res, _ = x.experimento(meta, lambda a, nf: reserva_br.le_contas(a, nf, base), registrado, 20, 1)
+    problemas, res, _ = x.experimento(
+        meta, lambda a, nf: reserva_br.le_contas(a, nf, base), registrado, estudo_1, 20, 1
+    )
     assert res == {} and len(problemas) == 1
+    e_a_e = "a execução limpa não é igual ao estudo 1 empresa-ano por empresa-ano: "
     esperado = {"estudo_1": "a execução limpa não reproduz o resultado registrado do estudo 1: 2011",
+                "empresa_a_empresa": e_a_e + "o dpo difere do estudo 1 em 1 empresa-anos",
+                "alerta": e_a_e + "o alerta_dpo difere do estudo 1 em 2 empresa-anos",
+                "falta": e_a_e + "1 empresa-anos só na execução limpa e 0 só no estudo 1",
                 "sinais": "os sinais refeitos não reproduzem a execução limpa: o GMI refeito difere",
                 "zero": "a injeção de 0% ou um controle negativo exato falhou: receita a 0%: o mscore difere",
                 "controle": "a injeção de 0% ou um controle negativo exato falhou: controle negativo falhou: juro na "
                 "despesa a 1%"}  # fmt: skip
     assert problemas[0].startswith(esperado[onde]), problemas
+
+
+def test_sem_o_resultado_do_estudo_1_nada_roda(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Emenda de 15/12/2026: sem `resultados/sinais_empresa_ano.csv` no ambiente, nada roda, antes de conferir as
+    entradas e de ler a base, e vai a Roberto."""
+    monkeypatch.setattr(reserva_br, "SINAIS_DO_ESTUDO_1", tmp_path / "sinais_empresa_ano.csv")
+
+    def nada(*a: Any, **k: Any) -> Any:
+        raise AssertionError("leu algo antes de conferir o resultado do estudo 1")
+
+    for nome in ("confere_entradas", "le_empresa_ano", "le_contas", "le_sinais_do_estudo_1"):
+        monkeypatch.setattr(reserva_br, nome, nada)
+    assert x.rodar(ficha_br.PASTA / "BR-EXP-001-v1.json") == 1
+    assert "falta resultados/sinais_empresa_ano.csv" in capsys.readouterr().out
+
+
+def test_a_execucao_confere_as_entradas_vigentes_da_emenda(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    caminho = tmp_path / "sinais_empresa_ano.csv"
+    caminho.write_text("exercicio\n")
+    monkeypatch.setattr(reserva_br, "SINAIS_DO_ESTUDO_1", caminho)
+    conferidas: list[dict[str, str]] = []
+
+    def confere(entradas: dict[str, str]) -> list[str]:
+        conferidas.append(dict(entradas))
+        return ["parou aqui"]
+
+    monkeypatch.setattr(reserva_br, "confere_entradas", confere)
+    ficha = registro.le(ficha_br.PASTA / "BR-EXP-001-v1.json")
+    assert x.rodar(ficha_br.PASTA / "BR-EXP-001-v1.json") == 1
+    assert conferidas == [ficha_br.entradas_vigentes(ficha)]
+    assert conferidas[0]["dfp_2022"] == ficha["emendas"][0]["entradas"]["dfp_2022"]["sha256"] != ficha["entradas"][
+        "dfp_2022"]  # fmt: skip
+    assert "nada é lido da base" in capsys.readouterr().out
 
 
 # ---- os comandos e a fila das duas frentes ----

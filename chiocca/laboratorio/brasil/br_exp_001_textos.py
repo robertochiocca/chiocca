@@ -83,18 +83,23 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "conferencias": "Conferências antes de medir",
         "conferencias_lista": [
             "Os SHA-256 dos arquivos que a montagem da base lê (a DFP e o FCA de 2010 a 2023 e o cadastro) e o da "
-            "série do CDI batem com os da ficha.",
+            "série do CDI batem com os da ficha, com as cinco entradas trocadas pela emenda de 15/12/2026 (as cópias "
+            "de 23/11/2026 da DFP e do FCA de 2022 e de 2023 e do cadastro).",
             "A execução limpa, pelas funções congeladas (`sinais_amostra.sinais_nao_financeira` e "
             "`sinais_amostra.alertas`) sobre a base lida pela reserva do Brasil, reproduz o resultado registrado do "
             "estudo 1 em cada exercício (as não financeiras, as avaliadas e as em alerta; "
             "`docs/resultados_numeros.json`, taxa.nf): {av} avaliadas e {al} em alerta de 2010 a 2023.",
+            "Pela emenda de 15/12/2026, a execução limpa é igual ao resultado do estudo 1 "
+            "(`resultados/sinais_empresa_ano.csv`), empresa-ano por empresa-ano, nas {ea} empresa-anos não "
+            "financeiras: cada sinal e componente e cada alerta.",
             "Os sinais refeitos por este experimento, sobre as leituras sem injeção, e os alertas pelos limites limpos "
             "são exatamente os da execução limpa.",
             "A injeção de 0% reproduz exatamente cada sinal e cada alerta: {despesa} empresa-anos na despesa, "
             "{receita} na receita e {margem} na margem.",
         ],
-        "controles": "Os controles negativos exatos: em cada tamanho, nenhum valor muda (o salto do DPO na margem, a "
-        "menos de `1e-9` dia) e nenhum alerta muda; o maior desvio absoluto ao lado.",
+        "controles": "Os controles negativos exatos: em cada tamanho, nenhum valor muda e nenhum alerta muda (na "
+        "margem, pela emenda de 15/12/2026, uma variação do salto do DPO abaixo de `1e-9` dia vale como o valor "
+        "limpo, também no alerta e nas medidas); o maior desvio absoluto, antes da emenda, ao lado.",
         "mecanica": "Mecânica",
         "valor": "Valor",
         "sinal": "Sinal",
@@ -182,18 +187,23 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "conferencias": "Checks before measuring",
         "conferencias_lista": [
             "The SHA-256 of the files the base build reads (the DFP and the FCA from 2010 to 2023 and the company "
-            "register) and that of the CDI series match the card.",
+            "register) and that of the CDI series match the card, with the five inputs replaced by the amendment of "
+            "2026-12-15 (the 2026-11-23 copies of the 2022 and 2023 DFP and FCA and of the register).",
             "The clean run, through the frozen functions (`sinais_amostra.sinais_nao_financeira` and "
             "`sinais_amostra.alertas`) on the base read through the Brazil reserve, reproduces the registered result "
             "of study 1 in each fiscal year (the non-financial companies, the evaluated ones and the ones in alert; "
             "`docs/resultados_numeros.json`, taxa.nf): {av} evaluated and {al} in alert from 2010 to 2023.",
+            "By the amendment of 2026-12-15, the clean run equals the result of study 1 "
+            "(`resultados/sinais_empresa_ano.csv`), company-year by company-year, in the {ea} non-financial "
+            "company-years: each signal and component and each alert.",
             "The signals recomputed by this experiment, on the readings without injection, and the alerts by the clean "
             "thresholds are exactly those of the clean run.",
             "The 0% injection reproduces every signal and every alert exactly: {despesa} company-years in the "
             "expense, {receita} in the revenue and {margem} in the margin.",
         ],
-        "controles": "The exact negative controls: at each size, no value changes (the DPO jump in the margin, "
-        "within `1e-9` day) and no alert changes; the largest absolute deviation beside it.",
+        "controles": "The exact negative controls: at each size, no value changes and no alert changes (in the "
+        "margin, by the amendment of 2026-12-15, a change in the DPO jump below `1e-9` day counts as the clean value, "
+        "also in the alert and in the measures); the largest absolute deviation, before the amendment, beside it.",
         "mecanica": "Mechanics",
         "valor": "Value",
         "sinal": "Signal",
@@ -383,6 +393,7 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     ]
     valores = {k: _i(v, lang) for k, v in conf["injecao_de_zero"].items()}
     valores |= {"av": _i(limpa["avaliadas"], lang), "al": _i(limpa["em_alerta"], lang)}
+    valores |= {"ea": _i(conf["execucao_limpa_empresa_a_empresa"]["empresa_anos"], lang)}
     linhas += [f"- {x.format(**valores)}" for x in r["conferencias_lista"]]
     linhas += ["", r["controles"], ""]
     linhas += _cabecalho([r[k] for k in ("mecanica", "valor", "tamanho", "empresa_anos", "valores_que_mudam",

@@ -10,11 +10,15 @@ total em t−1 (`injeta`). Os sinais são refeitos pelas funções congeladas do
 de `variaveis.le_ordem`), e os alertas, pelos limites da população limpa (`sinais_amostra.alertas`).
 
 A base só é lida pela reserva do Brasil (`reserva_br`, com o lacre do produto: exercícios até 2023, versões entregues
-até 31/12/2024). Antes de medir: os SHA-256 das entradas da ficha; a execução limpa, pelas funções congeladas
-(`sinais_amostra.sinais_nao_financeira` e `sinais_amostra.alertas`), contra o resultado registrado do estudo 1
-(docs/resultados_numeros.json, taxa.nf, por exercício); os sinais refeitos por este módulo contra os da execução limpa;
-a injeção de 0%, que tem de reproduzir cada sinal e cada alerta; e os controles negativos exatos. Se algum não bater,
-nada é medido.
+até 31/12/2024). Antes de medir: os SHA-256 das entradas da ficha, com as trocas da emenda de 15/12/2026
+(`ficha_br.entradas_vigentes`); a execução limpa, pelas funções congeladas (`sinais_amostra.sinais_nao_financeira` e
+`sinais_amostra.alertas`), contra o resultado registrado do estudo 1 (docs/resultados_numeros.json, taxa.nf, por
+exercício) e, pela emenda, contra o resultado do estudo 1 empresa-ano por empresa-ano
+(`resultados/sinais_empresa_ano.csv`, lido pela reserva; sem ele, nada roda), em cada sinal e em cada alerta; os
+sinais refeitos por este módulo contra os da execução limpa; a injeção de 0%, que tem de reproduzir cada sinal e cada
+alerta; e os controles negativos exatos. Se algum não bater, nada é medido. Pela emenda, na margem, quando a variação
+do salto do DPO depois da injeção fica abaixo de 1e-9 dia, vale o valor limpo, também no alerta
+(`com_a_emenda_do_dpo`); uma variação maior faz o controle negativo falhar.
 
 Uso: python -m chiocca.laboratorio.brasil BR-EXP-001 --rodar
      python -m chiocca.laboratorio.brasil.br_exp_001 --documentos
@@ -54,7 +58,7 @@ VALORES = ("mscore", *COMPONENTES, "dpo", "juro")
 MINIMO_DE_EXERCICIOS = 3  # para a margem mediana da companhia
 CORTE_M, SPREAD_PP = sinais_amostra.CORTE_M, sinais_amostra.SPREAD_PP
 Z_95 = NormalDist().inv_cdf(0.975)
-TOLERANCIA_DO_DPO_NA_MARGEM = 1e-9  # dia, no valor (ficha: igual pela proporção, a menos do arredondamento)
+TOLERANCIA_DO_DPO_NA_MARGEM = 1e-9  # dia (ficha: igual pela proporção, a menos do arredondamento; emenda de 15/12/2026)
 # Os controles negativos exatos da ficha: (mecânica, valor). O juro implícito nas três; o salto do DPO na despesa e na
 # receita (e, na margem, pela proporção, com a tolerância acima); na despesa, seis dos oito componentes; o DEPI nas
 # três.
@@ -396,6 +400,47 @@ def confere_estudo_1(s: pd.DataFrame, registrado: Mapping[str, Mapping[str, int]
     return out
 
 
+CHAVE = ["exercicio", "cd_cvm", "dt_refer"]
+ALERTAS_DO_ESTUDO_1 = ("avaliada", "alerta_mscore", "alerta_dpo", "alerta_juro", "em_alerta")
+
+
+def _alerta(x: pd.Series) -> np.ndarray:
+    """Um alerta como texto: verdadeiro, falso ou sem alerta (não calculável)."""
+    b = x.astype("boolean")
+    out: np.ndarray = np.where(b.isna(), "sem", np.where(b.fillna(False), "sim", "nao"))
+    return out
+
+
+def confere_empresa_a_empresa(s: pd.DataFrame, estudo_1: pd.DataFrame) -> list[str]:
+    """Emenda de 15/12/2026: a execução limpa contra o resultado do estudo 1 (`resultados/sinais_empresa_ano.csv`),
+    empresa-ano por empresa-ano entre as não financeiras: as mesmas empresa-anos, cada sinal e componente igual
+    (exatamente; não calculável com não calculável) e cada alerta igual (sim, não ou sem alerta)."""
+    if faltam := sorted(set(CHAVE + ["amostra"] + list(VALORES + ALERTAS_DO_ESTUDO_1)) - set(estudo_1.columns)):
+        return [f"o resultado do estudo 1 não tem as colunas {faltam}"]
+    lados = []
+    for t in (s, estudo_1):
+        t = t[t.amostra == NF]
+        lados.append(
+            t.assign(exercicio=t.exercicio.astype(int), cd_cvm=t.cd_cvm.astype(str), dt_refer=t.dt_refer.astype(str))
+        )
+    limpa, e1 = lados
+    if limpa.duplicated(CHAVE).any() or e1.duplicated(CHAVE).any():
+        return ["empresa-ano repetida na execução limpa ou no estudo 1"]
+    out = []
+    juntos = limpa.merge(e1, on=CHAVE, how="outer", suffixes=("", "_e1"), indicator=True)
+    so_limpa, so_e1 = int((juntos["_merge"] == "left_only").sum()), int((juntos["_merge"] == "right_only").sum())
+    if so_limpa or so_e1:
+        out.append(f"{so_limpa} empresa-anos só na execução limpa e {so_e1} só no estudo 1")
+    j = juntos[juntos["_merge"] == "both"]
+    for k in VALORES:
+        if (dif := ~_iguais(j[k].to_numpy(float), j[f"{k}_e1"].to_numpy(float))).any():
+            out.append(f"o {k} difere do estudo 1 em {int(dif.sum())} empresa-anos")
+    for k in ALERTAS_DO_ESTUDO_1:
+        if (dif := _alerta(j[k]) != _alerta(j[f"{k}_e1"])).any():
+            out.append(f"o {k} difere do estudo 1 em {int(dif.sum())} empresa-anos")
+    return out
+
+
 def limites_do_dpo(limiares: pd.DataFrame) -> dict[int, float | None]:
     """O percentil 90 do salto do DPO de cada exercício entre as não financeiras, da execução limpa
     (`sinais_amostra.alertas`)."""
@@ -449,16 +494,17 @@ def confere_controle(
     limpos: Mapping[str, np.ndarray], alertas_limpos: Mapping[str, np.ndarray], ex: np.ndarray,
     novos: Mapping[str, np.ndarray], limite_dpo: Mapping[int, float | None], mecanica: str, tamanho: float,
 ) -> tuple[list[str], list[dict[str, Any]]]:  # fmt: skip
-    """Os controles negativos exatos da mecânica num tamanho: os valores iguais (exatamente; o salto do DPO na margem a
-    menos de 1e-9 dia) e, no salto do DPO e no juro, os alertas iguais em todas as empresa-anos (diferença zero)."""
-    alertas = alertas_do_v1(novos, ex, limite_dpo)
+    """Os controles negativos exatos da mecânica num tamanho: os valores iguais (exatamente; na margem, o salto do DPO
+    pela emenda de 15/12/2026, `com_a_emenda_do_dpo`) e, no salto do DPO e no juro, os alertas iguais em todas as
+    empresa-anos (diferença zero). O maior desvio absoluto é o dos valores injetados, antes da emenda."""
+    ajustados = com_a_emenda_do_dpo(mecanica, novos, limpos)
+    alertas = alertas_do_v1(ajustados, ex, limite_dpo)
     problemas, feitos = [], []
     for mec, k in CONTROLES_EXATOS:
         if mec != mecanica:
             continue
-        atol = TOLERANCIA_DO_DPO_NA_MARGEM if (mec, k) == ("margem", "dpo") else 0.0
+        diferentes = int((~_iguais(ajustados[k], limpos[k])).sum())
         a, b = np.asarray(novos[k], dtype=float), np.asarray(limpos[k], dtype=float)
-        diferentes = int((~_iguais(a, b, atol)).sum())
         ok = np.isfinite(a) & np.isfinite(b)
         desvio = float(np.max(np.abs(a[ok] - b[ok]))) if ok.any() else 0.0
         mudam = int((alertas[k] != alertas_limpos[k]).sum()) if k in PARTES_DO_V1 else 0
@@ -469,6 +515,26 @@ def confere_controle(
                        "valores_que_mudam": diferentes, "alertas_que_mudam": mudam if k in PARTES_DO_V1 else None,
                        "maior_desvio_absoluto": desvio})  # fmt: skip
     return problemas, feitos
+
+
+def dpo_da_margem(novo: np.ndarray, limpo: np.ndarray) -> np.ndarray:
+    """Emenda de 15/12/2026: quando a variação do salto do DPO depois da injeção fica abaixo de 1e-9 dia (o
+    arredondamento da proporção de fornecedores), vale o valor limpo; uma variação maior fica como está."""
+    a, b = np.asarray(novo, dtype=float), np.asarray(limpo, dtype=float)
+    ambos = np.isfinite(a) & np.isfinite(b)
+    perto = ambos & (np.abs(np.where(ambos, a - b, 0.0)) < TOLERANCIA_DO_DPO_NA_MARGEM)
+    out: np.ndarray = np.where(perto, b, a)
+    return out
+
+
+def com_a_emenda_do_dpo(
+    mecanica: str, novos: Mapping[str, np.ndarray], limpos: Mapping[str, np.ndarray]
+) -> dict[str, np.ndarray]:
+    """Os valores depois da injeção com a emenda do DPO na margem (`dpo_da_margem`); nas outras mecânicas, como estão
+    (lá o salto do DPO tem de ser igual, exatamente)."""
+    if mecanica != "margem":
+        return dict(novos)
+    return {**novos, "dpo": dpo_da_margem(novos["dpo"], limpos["dpo"])}
 
 
 def injetadas(
@@ -654,18 +720,22 @@ def experimento(
     meta: pd.DataFrame,
     ler_contas: LerContas,
     registrado: Mapping[str, Mapping[str, int]],
+    estudo_1: pd.DataFrame,
     reamostragens: int,
     semente: int,
 ) -> tuple[list[str], dict[str, Any], pd.DataFrame]:
     """O experimento inteiro sobre a tabela das empresa-anos e as contas lidas pela reserva: as conferências na ordem da
-    ficha (a execução limpa contra o estudo 1, os sinais refeitos, a injeção de 0% e os controles negativos exatos) e,
-    só se todas baterem, as medidas. Devolve os problemas (vazio: tudo bateu), o resultado agregado e a tabela
-    intermediária por empresa-ano (fora do Git)."""
+    ficha e da emenda de 15/12/2026 (a execução limpa contra o estudo 1, por exercício e empresa-ano por empresa-ano;
+    os sinais refeitos; a injeção de 0%; e os controles negativos exatos) e, só se todas baterem, as medidas. Devolve
+    os problemas (vazio: tudo bateu), o resultado agregado e a tabela intermediária por empresa-ano (fora do Git)."""
     s, eas_todas = execucao_limpa(meta, ler_contas)
     s, limiares = sinais_amostra.alertas(s)
     if problemas := confere_estudo_1(s, registrado):
         return ["a execução limpa não reproduz o resultado registrado do estudo 1: " + "; ".join(problemas)], {}, s
     print(f"{ID}: a execução limpa reproduz o estudo 1 (não financeiras, avaliadas e em alerta em cada exercício)")
+    if problemas := confere_empresa_a_empresa(s, estudo_1):
+        return ["a execução limpa não é igual ao estudo 1 empresa-ano por empresa-ano: " + "; ".join(problemas)], {}, s
+    print(f"{ID}: a execução limpa é igual ao estudo 1 empresa-ano por empresa-ano, em cada sinal e em cada alerta")
     limite_dpo = limites_do_dpo(limiares)
     universo = np.flatnonzero(s.avaliada.to_numpy(bool))
     u = s.iloc[universo].reset_index(drop=True)
@@ -694,8 +764,9 @@ def experimento(
         al_i = {k: alertas_limpos[k][i] for k in SINAIS}
         problemas += confere_zero(lp_i, al_i, ex[i], injetadas(eas, mec, i, ZERO, m), limite_dpo, mec)
         for p in TAMANHOS:
-            depois[mec, p] = injetadas(eas, mec, i, p, m)
-            prob, feitos = confere_controle(lp_i, al_i, ex[i], depois[mec, p], limite_dpo, mec, p)
+            novos = injetadas(eas, mec, i, p, m)
+            prob, feitos = confere_controle(lp_i, al_i, ex[i], novos, limite_dpo, mec, p)
+            depois[mec, p] = com_a_emenda_do_dpo(mec, novos, lp_i)  # as medidas, com a emenda do DPO na margem
             problemas += prob
             controles += feitos
         print(f"{ID}: {mec} injetada")
@@ -727,6 +798,7 @@ def experimento(
                 "avaliadas": sum(x["avaliadas"] for x in taxa.values()),
                 "em_alerta": sum(x["em_alerta"] for x in taxa.values()),
             },
+            "execucao_limpa_empresa_a_empresa": {"resultado": "bate", "empresa_anos": int((s.amostra == NF).sum())},
             "sinais_refeitos": "bate",
             "injecao_de_zero": {mec: int(len(elegiveis[mec])) for mec in MECANICAS},
             "controles_negativos": controles,
@@ -742,17 +814,28 @@ def rodar(caminho_ficha: Path) -> int:
     ficha = registro.le(caminho_ficha)
     r, semente = int(ficha["reamostragens"]), int(ficha["semente"])
     inicio = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-    if problemas := reserva_br.confere_entradas(ficha["entradas"]):
-        print(f"{ID}: as entradas locais não têm os SHA-256 da ficha; nada é lido da base: {problemas}")
+    if not reserva_br.SINAIS_DO_ESTUDO_1.exists():  # emenda de 15/12/2026: sem ele, nada roda, e vai a Roberto
+        falta = f"resultados/{reserva_br.SINAIS_DO_ESTUDO_1.name}"
+        print(f"{ID}: falta {falta} (o resultado do estudo 1, para a conferência empresa-ano por empresa-ano da emenda "
+              "de 15/12/2026); nada roda")  # fmt: skip
+        return 1
+    entradas_vigentes = ficha_br.entradas_vigentes(ficha)
+    if problemas := reserva_br.confere_entradas(entradas_vigentes):
+        print(f"{ID}: as entradas locais não têm os SHA-256 da ficha e das emendas; nada é lido da base: {problemas}")
         return 1
     meta = reserva_br.le_empresa_ano()
     registrado = json.loads(REGISTRADO.read_text(encoding="utf-8"))["taxa"]["nf"]
-    problemas, medidas, intermediaria = experimento(meta, reserva_br.le_contas, registrado, r, semente)
+    estudo_1 = reserva_br.le_sinais_do_estudo_1()
+    problemas, medidas, intermediaria = experimento(meta, reserva_br.le_contas, registrado, estudo_1, r, semente)
     if problemas:
         print(f"{ID}: uma conferência não bateu; nada é medido: {problemas}")
         return 1
     resultado: dict[str, Any] = {"id": ID, "versao_da_ficha": VERSAO, "rotulo": ficha["rotulo"], **medidas}
-    entradas: dict[str, Any] = {k: {"sha256": v, "origem": "local"} for k, v in ficha["entradas"].items()}
+    trocadas = {k: e["data"] for e in ficha.get("emendas", []) for k in e["entradas"]}
+    entradas: dict[str, Any] = {
+        k: {"sha256": v, "origem": "local", **({"emenda": trocadas[k]} if k in trocadas else {})}
+        for k, v in entradas_vigentes.items()
+    }
     entradas["base"] = {"comando": "python -m chiocca.montar_base_ate_2023", "sha256": reserva_br.sha_da_base()}
     resultado["execucao"] = _execucao(inicio, semente, r, entradas)
     saida.grava_intermediario(intermediaria, INTERMEDIARIA)

@@ -5,6 +5,9 @@ laboratório dos EUA (`chiocca.laboratorio.reserva`).
 O laboratório do Brasil só lê:
 - a base remontada pelo caminho do produto (`python -m chiocca.montar_base_ate_2023`, em `data/base/`, fora do Git):
   os exercícios de 2010 a 2023, das versões entregues até 31/12/2024 (`lacre.DATA_REFERENCIA_MAXIMA`);
+- o resultado do estudo 1 (`resultados/sinais_empresa_ano.csv`, saída de `python -m chiocca.sinais_amostra`, fora do
+  Git), para a conferência empresa-ano por empresa-ano da emenda de 15/12/2026 à ficha do BR-EXP-001: só os exercícios
+  de 2010 a 2023;
 - para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro) e a série
   do CDI, sem abrir o conteúdo.
 
@@ -29,6 +32,7 @@ from chiocca.v2 import lacre
 BASE = RAIZ / "data" / "base"
 BRUTOS = RAIZ / "data" / "brutos" / "cvm"
 CDI = RAIZ / "data" / "cdi_sgs4389.csv"
+SINAIS_DO_ESTUDO_1 = RAIZ / "resultados" / "sinais_empresa_ano.csv"
 PRIMEIRO_EXERCICIO = 2010
 EXERCICIOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()  # 2024-12-31
@@ -77,6 +81,18 @@ def le_contas(ano: int, empresa_anos: pd.DataFrame, base: Path = BASE) -> pd.Dat
     chaves = pd.MultiIndex.from_frame(empresa_anos[["cd_cvm", "dt_refer"]].astype(str))
     dentro = pd.MultiIndex.from_frame(contas[["cd_cvm", "dt_refer"]].astype(str)).isin(chaves)
     return contas[dentro].reset_index(drop=True)
+
+
+def le_sinais_do_estudo_1(caminho: Path = SINAIS_DO_ESTUDO_1) -> pd.DataFrame:
+    """O resultado do estudo 1, só dos exercícios de 2010 a 2023 (as outras linhas saem logo depois da leitura); recusa
+    se o arquivo não estiver no ambiente."""
+    if not caminho.exists():
+        raise SystemExit(f"reserva_br: falta {caminho.name} (o resultado do estudo 1); nada roda")
+    # os valores exatamente como o estudo 1 os gravou: o leitor padrão do pandas pode mudar o último bit de um float
+    t = pd.read_csv(caminho, dtype={"cd_cvm": str}, low_memory=False, float_precision="round_trip")
+    t = t[t.exercicio.isin(list(EXERCICIOS))].reset_index(drop=True)
+    confere_exercicios(t.exercicio)
+    return t
 
 
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:

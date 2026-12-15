@@ -92,8 +92,9 @@ def test_so_a_reserva_abre_os_dados_americanos() -> None:
 
 def test_a_reserva_do_brasil_so_le_a_base_brasileira() -> None:
     """A exceção do Brasil (ajuste 2 da aprovação de Roberto de 14/12/2026 na ficha do BR-EXP-001): a reserva do Brasil
-    só lê, com `read_csv`, a tabela das empresa-anos e as contas da base brasileira montada pelo caminho do produto;
-    não abre zip nem nada dos EUA. O lacre dela é testado em tests/test_laboratorio_reserva_br.py."""
+    só lê, com `read_csv`, a tabela das empresa-anos e as contas da base brasileira montada pelo caminho do produto e,
+    pela emenda de 15/12/2026, o resultado do estudo 1; não abre zip nem nada dos EUA. O lacre dela é testado em
+    tests/test_laboratorio_reserva_br.py."""
     leituras = {"read_csv", "read_parquet", "read_table", "read_json", "le_trimestre", "entregas", "datas_dos_8k",
                 "submissoes", "ZipFile"}  # fmt: skip
     importados, usados = _nomes(LAB / "reserva_br.py")
