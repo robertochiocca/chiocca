@@ -17,7 +17,7 @@ import pandas as pd
 import pytest
 
 from chiocca import cdi, grupos, metricas, sinais_amostra, variaveis
-from chiocca.laboratorio import brasil, eua, ficha_br, registro, reserva_br, saida
+from chiocca.laboratorio import brasil, eua, ficha_br, procedencia, registro, reserva_br, saida
 from chiocca.laboratorio.brasil import br_exp_001 as x
 from chiocca.laboratorio.brasil import br_exp_001_textos as textos
 from tests.test_v2_docs import numeros
@@ -578,12 +578,37 @@ def test_sem_o_resultado_do_estudo_1_nada_roda(
     assert "falta resultados/sinais_empresa_ano.csv" in capsys.readouterr().out
 
 
+def test_sem_o_sha_256_do_resultado_regerado_nada_roda(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Emenda 2 de 15/12/2026: o resultado do estudo 1 é o regerado pela conferência de reprodução, pelo SHA-256 da
+    emenda; outro arquivo (o de outra execução, por exemplo) faz nada rodar, antes de conferir as entradas e de ler a
+    base."""
+    caminho = tmp_path / "sinais_empresa_ano.csv"
+    caminho.write_text("exercicio\n")
+    monkeypatch.setattr(reserva_br, "SINAIS_DO_ESTUDO_1", caminho)
+
+    def nada(*a: Any, **k: Any) -> Any:
+        raise AssertionError("leu algo antes de conferir o SHA-256 do resultado do estudo 1")
+
+    for nome in ("confere_entradas", "le_empresa_ano", "le_contas", "le_sinais_do_estudo_1"):
+        monkeypatch.setattr(reserva_br, nome, nada)
+    ficha = registro.le(ficha_br.PASTA / "BR-EXP-001-v1.json")
+    fixado = ficha_br.resultado_do_estudo_1(ficha)
+    assert fixado is not None and fixado["sha256"] != procedencia.sha256(caminho)
+    assert x.rodar(ficha_br.PASTA / "BR-EXP-001-v1.json") == 1
+    saida_ = capsys.readouterr().out
+    assert "não tem o SHA-256 da emenda de 2026-12-15" in saida_ and "nada roda" in saida_
+
+
 def test_a_execucao_confere_as_entradas_vigentes_da_emenda(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     caminho = tmp_path / "sinais_empresa_ano.csv"
     caminho.write_text("exercicio\n")
     monkeypatch.setattr(reserva_br, "SINAIS_DO_ESTUDO_1", caminho)
+    fixado = {"arquivo": "resultados/sinais_empresa_ano.csv", "sha256": procedencia.sha256(caminho), "emenda": "x"}
+    monkeypatch.setattr(ficha_br, "resultado_do_estudo_1", lambda f: fixado)  # o SHA-256 da emenda 2 bate
     conferidas: list[dict[str, str]] = []
 
     def confere(entradas: dict[str, str]) -> list[str]:

@@ -54,18 +54,33 @@ GERADA = {
 CONTAGEM_BR14_BR15 = "docs/auditoria/contagem_br14_br15.json"
 MANIFESTO_ESTUDO_2 = "data/estudo_2_manifesto.csv"
 REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
+# Emenda 2 de 15/12/2026 (item 5 da resposta de Roberto de 15/12/2026): a conferência empresa-ano por empresa-ano
+# compara com o resultado regerado pela conferência de reprodução do estudo 1, pelo SHA-256 registrado nela (campo
+# opcional `resultado_do_estudo_1` de uma emenda); só vale o de uma reprodução que bateu em tudo.
+REPRODUCAO = "docs/auditoria/reproducao_estudo_1.json"
+ARQUIVO_DO_ESTUDO_1 = "resultados/sinais_empresa_ano.csv"
+CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
+RESULTADO_DO_ESTUDO_1 = "resultado_do_estudo_1"
 EMENDA = {
     "pt": {
         "cabecalho": "**Emenda de {data}, decidida por Roberto antes de rodar.** {mensagem}",
+        "cabecalho_n": "**Emenda {n}, de {data}, decidida por Roberto antes de rodar.** {mensagem}",
         "entradas": "Entradas da emenda de {data}",
+        "entradas_n": "Entradas da emenda {n}, de {data}",
         "onde": "Onde o SHA-256 está registrado",
         "nesta": "nesta emenda",
+        "resultado": "O resultado do estudo 1 da emenda {n}, de {data}",
+        "arquivo": "Arquivo",
     },
     "en": {
         "cabecalho": "**Amendment of {data}, decided by Roberto before running.** {mensagem}",
+        "cabecalho_n": "**Amendment {n}, of {data}, decided by Roberto before running.** {mensagem}",
         "entradas": "Inputs of the amendment of {data}",
+        "entradas_n": "Inputs of amendment {n}, of {data}",
         "onde": "Where the SHA-256 is registered",
         "nesta": "in this amendment",
+        "resultado": "The study 1 result of amendment {n}, of {data}",
+        "arquivo": "File",
     },
 }
 
@@ -110,6 +125,26 @@ def registro_sha(sha: Any) -> bool:
     return isinstance(sha, str) and bool(registro.SHA.match(sha))
 
 
+def sha_do_resultado_regerado() -> str | None:
+    """O SHA-256 do resultado empresa a empresa regerado pela conferência de reprodução do estudo 1, se a execução da
+    emenda dela bateu em tudo; senão, None."""
+    r = json.loads((RAIZ / REPRODUCAO).read_text(encoding="utf-8"))
+    res = (r.get("emenda") or {}).get("resultado") or {}
+    saida_ = res.get("saida") or {}
+    if res.get("bate") is not True or saida_.get("arquivo") != ARQUIVO_DO_ESTUDO_1:
+        return None
+    return str(saida_["sha256"])
+
+
+def resultado_do_estudo_1(f: Mapping[str, Any]) -> dict[str, Any] | None:
+    """O resultado do estudo 1 da última emenda que o fixa (com a data dela), ou None: sem emenda que o fixe, a
+    conferência empresa-ano por empresa-ano lê o arquivo sem conferir o SHA-256 (a emenda 1 de 15/12/2026)."""
+    for e in reversed(f.get("emendas", [])):
+        if RESULTADO_DO_ESTUDO_1 in e:
+            return {**e[RESULTADO_DO_ESTUDO_1], "emenda": e["data"]}
+    return None
+
+
 def problemas_das_emendas(f: Mapping[str, Any]) -> list[str]:
     """As emendas (campo opcional): cada uma com a data, a mensagem em PT e EN e as entradas que troca, cada uma com o
     SHA-256 e o lugar onde ele está registrado. A série do CDI não é trocada por emenda."""
@@ -118,10 +153,17 @@ def problemas_das_emendas(f: Mapping[str, Any]) -> list[str]:
         return ["emendas: uma lista"]
     out = []
     for i, e in enumerate(emendas, 1):
-        if not (isinstance(e, Mapping) and set(e) == {"data", "mensagem", "entradas"}
+        if not (isinstance(e, Mapping) and set(e) - {RESULTADO_DO_ESTUDO_1} == CAMPOS_DA_EMENDA
                 and registro._aprovacao({"data": e["data"], "mensagem": e["mensagem"]})):  # fmt: skip
             out.append(f"emenda {i}: data (AAAA-MM-DD), mensagem em PT e EN e entradas")
             continue
+        if RESULTADO_DO_ESTUDO_1 in e:
+            r = e[RESULTADO_DO_ESTUDO_1]
+            if not (isinstance(r, Mapping) and set(r) == {"arquivo", "sha256", "registro"}
+                    and r["arquivo"] == ARQUIVO_DO_ESTUDO_1 and r["registro"] == REPRODUCAO
+                    and registro_sha(r["sha256"]) and r["sha256"] == sha_do_resultado_regerado()):  # fmt: skip
+                out.append(f"emenda {i}: o resultado do estudo 1 é o {ARQUIVO_DO_ESTUDO_1} regerado pela conferência "
+                           f"de reprodução que bateu, com o SHA-256 registrado em {REPRODUCAO}")  # fmt: skip
         ent = e["entradas"]
         if not isinstance(ent, Mapping) or any(k not in ENTRADAS or k == "cdi_sgs4389" for k in ent):
             out.append(f"emenda {i}: as entradas trocadas são da DFP, do FCA ou do cadastro")
@@ -291,16 +333,28 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
     if not emendas:
         return texto
     m = EMENDA[lang]
+    # a primeira emenda sem número, como foi escrita; a partir da segunda, com o número
     cabecalho = "\n".join(
-        f"\n> {m['cabecalho'].format(data=registro._data(e['data'], lang), mensagem=e['mensagem'][lang])}"
-        for e in emendas
+        "\n> "
+        + m["cabecalho" if n == 1 else "cabecalho_n"].format(
+            n=n, data=registro._data(e["data"], lang), mensagem=e["mensagem"][lang]
+        )
+        for n, e in enumerate(emendas, 1)
     )
     tabelas = []
-    for e in emendas:
-        tabelas += [f"### {m['entradas'].format(data=registro._data(e['data'], lang))}", "",
-                    f"| {r['entrada']} | {r['sha']} | {m['onde']} |", "| --- | --- | --- |",
-                    *[f"| `{k}` | `{v['sha256']}` | {m['nesta'] if v['registro'] is None else f'`{v['registro']}`'} |"
-                      for k, v in e["entradas"].items()], ""]  # fmt: skip
+    for n, e in enumerate(emendas, 1):
+        data_ = registro._data(e["data"], lang)
+        if e["entradas"]:
+            onde = {k: m["nesta"] if v["registro"] is None else f"`{v['registro']}`" for k, v in e["entradas"].items()}
+            tabelas += [f"### {m['entradas' if n == 1 else 'entradas_n'].format(n=n, data=data_)}", "",
+                        f"| {r['entrada']} | {r['sha']} | {m['onde']} |", "| --- | --- | --- |",
+                        *[f"| `{k}` | `{v['sha256']}` | {onde[k]} |" for k, v in e["entradas"].items()],
+                        ""]  # fmt: skip
+        if RESULTADO_DO_ESTUDO_1 in e:
+            x = e[RESULTADO_DO_ESTUDO_1]
+            tabelas += [f"### {m['resultado'].format(n=n, data=data_)}", "",
+                        f"| {m['arquivo']} | {r['sha']} | {m['onde']} |", "| --- | --- | --- |",
+                        f"| `{x['arquivo']}` | `{x['sha256']}` | `{x['registro']}` |", ""]  # fmt: skip
     primeira = texto.index("\n\n", texto.index("\n> **"))
     ambiente = f"## {r['ambiente']}\n"
     assert texto.count(ambiente) == 1

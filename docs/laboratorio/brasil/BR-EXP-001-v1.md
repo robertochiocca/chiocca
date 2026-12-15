@@ -4,6 +4,8 @@
 
 > **Emenda de 15/12/2026, decidida por Roberto antes de rodar.** As cópias de 07/11/2026 da DFP e do FCA de 2022 e de 2023 e do cadastro não foram guardadas, e o site da CVM serve só a versão do dia; também não estão no repositório chiocca-dados-privados, que só tem dados dos EUA. A conferência das entradas parou a primeira execução, em 15/12/2026 (UTC), antes de ler a base, e nada foi medido. (1) As entradas: valem as cinco cópias locais de 23/11/2026, já guardadas no branch `dados-brutos` (`brutos/2026-11-23/`), com os SHA-256 da tabela das entradas desta emenda, cada um com o lugar onde já está registrado (as duas DFP em `docs/auditoria/contagem_br14_br15.json`; o cadastro em `data/estudo_2_manifesto.csv`); os dois FCA passam a ser registrados nesta emenda. As outras entradas não mudam. (2) Uma conferência a mais antes de medir: além das contagens de `docs/resultados_numeros.json`, a execução limpa tem de ser igual ao estudo 1, empresa-ano por empresa-ano (`resultados/sinais_empresa_ano.csv`), em cada sinal e em cada alerta; sem esse arquivo no ambiente, nada roda, e vai a Roberto. (3) O arredondamento do salto do DPO na margem: quando a variação do salto do DPO depois da injeção ficar abaixo de 1e-9 dia, o alerta do DPO usa o valor limpo; uma mudança maior continua sendo "controle negativo falhou", e tudo para. Um teste cobre o caso de 31, 41, 51… saltos calculáveis, com o percentil 90 igual a um dos valores.
 
+> **Emenda 2, de 15/12/2026, decidida por Roberto antes de rodar.** Item 5 da resposta de Roberto de 15/12/2026, depois que a conferência de reprodução do estudo 1 bateu em tudo na segunda execução, de 15/12/2026: 3.884 de 3.884 folhas comparadas de `docs/resultados_numeros.json` iguais (`docs/auditoria/reproducao_estudo_1.json`). (1) A conferência empresa-ano por empresa-ano passa a comparar com o resultado regerado no item 1 (a conferência de reprodução do estudo 1), e não com o de 07/11/2026, que se perdeu. É o `resultados/sinais_empresa_ano.csv` com o SHA-256 da tabela desta emenda, o mesmo registrado na conferência e no inventário, guardado no `chiocca-dados-privados` (commit `f006e91`). A execução confere esse SHA-256 antes de conferir as entradas e de ler a base; se não bater, nada roda, e vai a Roberto. (2) A conferência por exercício contra `docs/resultados_numeros.json` (as não financeiras, as avaliadas e as em alerta pelo v1, taxa.nf) continua como a independente: não depende do resultado regerado. (3) As entradas não mudam: as vigentes, com as trocas da emenda 1, são as mesmas que a conferência de reprodução usou. As versões do ENET que a montagem da base pedir vêm das cópias guardadas no `dados-brutos`, pela regra do BR-18 (todo download do ENET é guardado no mesmo dia, antes de ser usado). O resto da ficha e da emenda 1 não muda.
+
 - **Classificação:** exploratório
 - **Usa o desfecho:** não
 - **Exercícios:** de 2010 a 2023
@@ -103,6 +105,12 @@ Hipótese do agente (Claude), escrita antes de rodar, para a aprovação de Robe
 | `fca_2022` | `653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd` | nesta emenda |
 | `fca_2023` | `35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57` | nesta emenda |
 | `cad_cia_aberta` | `bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c` | `data/estudo_2_manifesto.csv` |
+
+### O resultado do estudo 1 da emenda 2, de 15/12/2026
+
+| Arquivo | SHA-256 registrado | Onde o SHA-256 está registrado |
+| --- | --- | --- |
+| `resultados/sinais_empresa_ano.csv` | `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1` | `docs/auditoria/reproducao_estudo_1.json` |
 
 ## Ambiente
 

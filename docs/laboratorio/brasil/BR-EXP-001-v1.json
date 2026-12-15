@@ -358,6 +358,19 @@
      "registro": "data/estudo_2_manifesto.csv"
     }
    }
+  },
+  {
+   "data": "2026-12-15",
+   "mensagem": {
+    "pt": "Item 5 da resposta de Roberto de 15/12/2026, depois que a conferência de reprodução do estudo 1 bateu em tudo na segunda execução, de 15/12/2026: 3.884 de 3.884 folhas comparadas de `docs/resultados_numeros.json` iguais (`docs/auditoria/reproducao_estudo_1.json`). (1) A conferência empresa-ano por empresa-ano passa a comparar com o resultado regerado no item 1 (a conferência de reprodução do estudo 1), e não com o de 07/11/2026, que se perdeu. É o `resultados/sinais_empresa_ano.csv` com o SHA-256 da tabela desta emenda, o mesmo registrado na conferência e no inventário, guardado no `chiocca-dados-privados` (commit `f006e91`). A execução confere esse SHA-256 antes de conferir as entradas e de ler a base; se não bater, nada roda, e vai a Roberto. (2) A conferência por exercício contra `docs/resultados_numeros.json` (as não financeiras, as avaliadas e as em alerta pelo v1, taxa.nf) continua como a independente: não depende do resultado regerado. (3) As entradas não mudam: as vigentes, com as trocas da emenda 1, são as mesmas que a conferência de reprodução usou. As versões do ENET que a montagem da base pedir vêm das cópias guardadas no `dados-brutos`, pela regra do BR-18 (todo download do ENET é guardado no mesmo dia, antes de ser usado). O resto da ficha e da emenda 1 não muda.",
+    "en": "Item 5 of Roberto's reply of 2026-12-15, after the study 1 reproduction check matched everything in its second run, of 2026-12-15: 3,884 of 3,884 compared leaves of `docs/resultados_numeros.json` equal (`docs/auditoria/reproducao_estudo_1.json`). (1) The company-year by company-year check now compares with the result regenerated in item 1 (the study 1 reproduction check), and not with the one of 2026-11-07, which was lost. It is `resultados/sinais_empresa_ano.csv` with the SHA-256 in this amendment's table, the same registered in the check and in the inventory, kept in `chiocca-dados-privados` (commit `f006e91`). The run checks that SHA-256 before checking the inputs and reading the base; if it does not match, nothing runs, and it goes to Roberto. (2) The per-fiscal-year check against `docs/resultados_numeros.json` (the non-financial companies, the evaluated ones and the ones in alert by v1, taxa.nf) stays as the independent one: it does not depend on the regenerated result. (3) The inputs do not change: the current ones, with the replacements of amendment 1, are the same ones the reproduction check used. The ENET versions that the base build asks for come from the copies kept in `dados-brutos`, by the BR-18 rule (every ENET download is kept on the same day, before it is used). The rest of the card and of amendment 1 does not change."
+   },
+   "entradas": {},
+   "resultado_do_estudo_1": {
+    "arquivo": "resultados/sinais_empresa_ano.csv",
+    "sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+    "registro": "docs/auditoria/reproducao_estudo_1.json"
+   }
   }
  ]
 }

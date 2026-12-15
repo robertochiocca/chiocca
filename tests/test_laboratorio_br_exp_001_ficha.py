@@ -9,6 +9,7 @@ import ast
 import copy
 import json
 import re
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -133,7 +134,7 @@ def test_a_emenda_de_15_12_troca_as_cinco_entradas_por_copias_ja_guardadas() -> 
     """Itens 3 e 4 da resposta de Roberto de 15/12/2026: as cópias de 07/11 não foram guardadas; valem as cópias locais
     de 23/11/2026, já no dados-brutos, mais a conferência empresa-ano a empresa-ano e a margem do DPO."""
     f = _ficha()
-    (e,) = f["emendas"]
+    e = f["emendas"][0]
     assert e["data"] == "2026-12-15"
     for frase in ("não foram guardadas, e o site da CVM serve só a versão do dia",
                   "já guardadas no branch `dados-brutos`", "os dois FCA passam a ser registrados nesta emenda",
@@ -161,6 +162,79 @@ def test_a_emenda_de_15_12_troca_as_cinco_entradas_por_copias_ja_guardadas() -> 
     vigentes = ficha_br.entradas_vigentes(f)
     assert vigentes == f["entradas"] | {k: v["sha256"] for k, v in e["entradas"].items()}
     assert [k for k in ficha_br.ENTRADAS if vigentes[k] != f["entradas"][k]] == list(TROCADAS)
+
+
+def test_a_emenda_2_de_15_12_compara_com_o_resultado_regerado_e_nao_troca_entradas() -> None:
+    """Item 5 da resposta de Roberto de 15/12/2026 (e item 6 da resposta da tarde): a conferência empresa-ano por
+    empresa-ano passa a comparar com o resultado regerado pela conferência de reprodução, com essas palavras; a
+    conferência por exercício contra docs/resultados_numeros.json continua como a independente."""
+    f = _ficha()
+    assert len(f["emendas"]) == 2
+    e = f["emendas"][1]
+    assert e["data"] == "2026-12-15" and e["entradas"] == {}
+    for frase in ("A conferência empresa-ano por empresa-ano passa a comparar com o resultado regerado no item 1",
+                  "e não com o de 07/11/2026, que se perdeu", "continua como a independente",
+                  "se não bater, nada roda, e vai a Roberto", "As entradas não mudam",
+                  "3.884 de 3.884 folhas comparadas"):  # fmt: skip
+        assert frase in e["mensagem"]["pt"], frase
+    for frase in ("check now compares with the result regenerated in item 1",
+                  "and not with the one of 2026-11-07, which was lost", "stays as the independent one",
+                  "if it does not match, nothing runs, and it goes to Roberto", "The inputs do not change",
+                  "3,884 of 3,884 compared leaves"):  # fmt: skip
+        assert frase in e["mensagem"]["en"], frase
+    # o SHA-256 é o do resultado regerado pela reprodução que bateu, guardado no repositório privado e no inventário
+    rep = json.loads((RAIZ / ficha_br.REPRODUCAO).read_text(encoding="utf-8"))["emenda"]["resultado"]
+    assert rep["bate"] is True and rep["comparacao"]["diferentes"] == []
+    esperado = {
+        "arquivo": ficha_br.ARQUIVO_DO_ESTUDO_1,
+        "sha256": rep["saida"]["sha256"],
+        "registro": ficha_br.REPRODUCAO,
+    }
+    assert e["resultado_do_estudo_1"] == esperado
+    assert rep["saida"]["guardada_em"]["repositorio"] == "chiocca-dados-privados"
+    item = {i["sha256"]: i for i in inventario_dados_brutos.le_inventario()["itens"]}[rep["saida"]["sha256"]]
+    assert item["situacao"] == "chiocca-dados-privados" and item["tipo"] == "gerado"
+    assert ficha_br.resultado_do_estudo_1(f) == {**e["resultado_do_estudo_1"], "emenda": "2026-12-15"}
+    # as entradas vigentes são as da emenda 1, e são as que a reprodução usou
+    vigentes = ficha_br.entradas_vigentes(f)
+    assert vigentes == f["entradas"] | {k: v["sha256"] for k, v in f["emendas"][0]["entradas"].items()}
+    reproducao = json.loads((RAIZ / ficha_br.REPRODUCAO).read_text(encoding="utf-8"))
+    da_reproducao = {x["sha256"] for x in reproducao["entradas"]}
+    assert {v for k, v in vigentes.items() if k != "cdi_sgs4389"} <= da_reproducao
+
+
+REGERADO = ficha_br.sha_do_resultado_regerado() or ""
+
+
+def _com_resultado(**resultado: Any) -> dict[str, Any]:
+    f = copy.deepcopy(_ficha())
+    f["emendas"][1]["resultado_do_estudo_1"] = resultado
+    return f
+
+
+@pytest.mark.parametrize(
+    "f",
+    [
+        _com_resultado(arquivo="resultados/sinais_empresa_ano.csv", sha256="0" * 64, registro=ficha_br.REPRODUCAO),
+        _com_resultado(arquivo="resultados/outro.csv", sha256=REGERADO, registro=ficha_br.REPRODUCAO),
+        _com_resultado(arquivo="resultados/sinais_empresa_ano.csv", sha256=REGERADO, registro="docs/outro.json"),
+        _com_resultado(arquivo="resultados/sinais_empresa_ano.csv"),
+    ],
+)
+def test_a_emenda_com_o_resultado_do_estudo_1_errado(f: dict[str, Any]) -> None:
+    assert any("emenda 2: o resultado do estudo 1" in p for p in ficha_br.problemas_da_ficha(f))
+
+
+def test_o_resultado_do_estudo_1_so_de_uma_reproducao_que_bateu(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    rep = json.loads((RAIZ / ficha_br.REPRODUCAO).read_text(encoding="utf-8"))
+    rep["emenda"]["resultado"]["bate"] = False
+    falso = tmp_path / "reproducao.json"
+    falso.write_text(json.dumps(rep), encoding="utf-8")
+    monkeypatch.setattr(ficha_br, "REPRODUCAO", str(falso))
+    assert ficha_br.sha_do_resultado_regerado() is None
+    assert any("emenda 2: o resultado do estudo 1" in p for p in ficha_br.problemas_da_ficha(_ficha()))
 
 
 def _com_emenda(**entradas: Any) -> dict[str, Any]:
@@ -210,6 +284,11 @@ def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
     assert "> **Amendment of 2026-12-15, decided by Roberto before running.** The 2026-11-07 copies" in textos["en"]
     assert "### Entradas da emenda de 15/12/2026" in textos["pt"] and "| `fca_2022` |" in textos["pt"]
     assert "### Inputs of the amendment of 2026-12-15" in textos["en"] and "in this amendment |" in textos["en"]
+    assert "> **Emenda 2, de 15/12/2026, decidida por Roberto antes de rodar.** Item 5 da resposta" in textos["pt"]
+    assert "> **Amendment 2, of 2026-12-15, decided by Roberto before running.** Item 5 of Roberto's" in textos["en"]
+    assert "### O resultado do estudo 1 da emenda 2, de 15/12/2026" in textos["pt"]
+    assert "### The study 1 result of amendment 2, of 2026-12-15" in textos["en"]
+    assert "Entradas da emenda 2" not in textos["pt"] and "Inputs of amendment 2" not in textos["en"]
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
     # a fila dos EUA não vê a ficha do Brasil
     assert "BR-EXP-001" not in {x["id"] for _, x in registro.fichas()}

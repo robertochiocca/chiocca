@@ -4,6 +4,8 @@
 
 > **Amendment of 2026-12-15, decided by Roberto before running.** The 2026-11-07 copies of the 2022 and 2023 DFP and FCA and of the register were not kept, and the CVM site serves only the version of the day; they are not in the chiocca-dados-privados repository either, which holds only US data. The input check stopped the first run, on 2026-12-15 (UTC), before reading the base, and nothing was measured. (1) The inputs: the five local copies of 2026-11-23 count, already kept in the `dados-brutos` branch (`brutos/2026-11-23/`), with the SHA-256 values in the table of this amendment's inputs, each with the place where it is already registered (the two DFP in `docs/auditoria/contagem_br14_br15.json`; the register in `data/estudo_2_manifesto.csv`); the two FCA are registered in this amendment. The other inputs do not change. (2) One more check before measuring: besides the counts in `docs/resultados_numeros.json`, the clean run must equal study 1, company-year by company-year (`resultados/sinais_empresa_ano.csv`), in each signal and each alert; without that file in the environment, nothing runs, and it goes to Roberto. (3) The rounding of the DPO jump in the margin: when the change in the DPO jump after the injection is below 1e-9 day, the DPO alert uses the clean value; a larger change is still "negative control failed", and everything stops. A test covers the case of 31, 41, 51… computable jumps, with the 90th percentile equal to one of the values.
 
+> **Amendment 2, of 2026-12-15, decided by Roberto before running.** Item 5 of Roberto's reply of 2026-12-15, after the study 1 reproduction check matched everything in its second run, of 2026-12-15: 3,884 of 3,884 compared leaves of `docs/resultados_numeros.json` equal (`docs/auditoria/reproducao_estudo_1.json`). (1) The company-year by company-year check now compares with the result regenerated in item 1 (the study 1 reproduction check), and not with the one of 2026-11-07, which was lost. It is `resultados/sinais_empresa_ano.csv` with the SHA-256 in this amendment's table, the same registered in the check and in the inventory, kept in `chiocca-dados-privados` (commit `f006e91`). The run checks that SHA-256 before checking the inputs and reading the base; if it does not match, nothing runs, and it goes to Roberto. (2) The per-fiscal-year check against `docs/resultados_numeros.json` (the non-financial companies, the evaluated ones and the ones in alert by v1, taxa.nf) stays as the independent one: it does not depend on the regenerated result. (3) The inputs do not change: the current ones, with the replacements of amendment 1, are the same ones the reproduction check used. The ENET versions that the base build asks for come from the copies kept in `dados-brutos`, by the BR-18 rule (every ENET download is kept on the same day, before it is used). The rest of the card and of amendment 1 does not change.
+
 - **Classification:** exploratory
 - **Uses the outcome:** no
 - **Fiscal years:** from 2010 to 2023
@@ -103,6 +105,12 @@ The agent's hypothesis (Claude), written before running, for Roberto's approval:
 | `fca_2022` | `653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd` | in this amendment |
 | `fca_2023` | `35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57` | in this amendment |
 | `cad_cia_aberta` | `bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c` | `data/estudo_2_manifesto.csv` |
+
+### The study 1 result of amendment 2, of 2026-12-15
+
+| File | Registered SHA-256 | Where the SHA-256 is registered |
+| --- | --- | --- |
+| `resultados/sinais_empresa_ano.csv` | `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1` | `docs/auditoria/reproducao_estudo_1.json` |
 
 ## Environment
 

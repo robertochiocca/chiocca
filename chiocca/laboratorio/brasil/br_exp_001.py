@@ -14,7 +14,9 @@ até 31/12/2024). Antes de medir: os SHA-256 das entradas da ficha, com as troca
 (`ficha_br.entradas_vigentes`); a execução limpa, pelas funções congeladas (`sinais_amostra.sinais_nao_financeira` e
 `sinais_amostra.alertas`), contra o resultado registrado do estudo 1 (docs/resultados_numeros.json, taxa.nf, por
 exercício) e, pela emenda, contra o resultado do estudo 1 empresa-ano por empresa-ano
-(`resultados/sinais_empresa_ano.csv`, lido pela reserva; sem ele, nada roda), em cada sinal e em cada alerta; os
+(`resultados/sinais_empresa_ano.csv`, lido pela reserva; sem ele, nada roda; pela emenda 2 de 15/12/2026, o regerado
+pela conferência de reprodução do estudo 1, com o SHA-256 da emenda, conferido antes de tudo), em cada sinal e em cada
+alerta; os
 sinais refeitos por este módulo contra os da execução limpa; a injeção de 0%, que tem de reproduzir cada sinal e cada
 alerta; e os controles negativos exatos. Se algum não bater, nada é medido. Pela emenda, na margem, quando a variação
 do salto do DPO depois da injeção fica abaixo de 1e-9 dia, vale o valor limpo, também no alerta
@@ -819,6 +821,12 @@ def rodar(caminho_ficha: Path) -> int:
         print(f"{ID}: falta {falta} (o resultado do estudo 1, para a conferência empresa-ano por empresa-ano da emenda "
               "de 15/12/2026); nada roda")  # fmt: skip
         return 1
+    fixado = ficha_br.resultado_do_estudo_1(ficha)  # emenda 2 de 15/12/2026: o resultado regerado, pelo SHA-256
+    if fixado is not None and procedencia.sha256(reserva_br.SINAIS_DO_ESTUDO_1) != fixado["sha256"]:
+        nome = reserva_br.SINAIS_DO_ESTUDO_1.name
+        print(f"{ID}: resultados/{nome} não tem o SHA-256 da emenda de {fixado['emenda']} (o resultado regerado "
+              "pela conferência de reprodução do estudo 1); nada roda")  # fmt: skip
+        return 1
     entradas_vigentes = ficha_br.entradas_vigentes(ficha)
     if problemas := reserva_br.confere_entradas(entradas_vigentes):
         print(f"{ID}: as entradas locais não têm os SHA-256 da ficha e das emendas; nada é lido da base: {problemas}")
@@ -837,6 +845,9 @@ def rodar(caminho_ficha: Path) -> int:
         for k, v in entradas_vigentes.items()
     }
     entradas["base"] = {"comando": "python -m chiocca.montar_base_ate_2023", "sha256": reserva_br.sha_da_base()}
+    if fixado is not None:
+        entradas["resultado_do_estudo_1"] = {"arquivo": fixado["arquivo"], "sha256": fixado["sha256"],
+                                             "emenda": fixado["emenda"]}  # fmt: skip
     resultado["execucao"] = _execucao(inicio, semente, r, entradas)
     saida.grava_intermediario(intermediaria, INTERMEDIARIA)
     destino = saida.grava(resultado, ficha_br.resultado_de(ficha))

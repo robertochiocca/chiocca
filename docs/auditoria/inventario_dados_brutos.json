@@ -4370,7 +4370,10 @@
    "citado_em": [
     "docs/auditoria/reproducao-estudo-1.md",
     "docs/auditoria/reproducao_estudo_1.json",
-    "docs/en/audit/study-1-reproduction.md"
+    "docs/en/audit/study-1-reproduction.md",
+    "docs/en/lab/brazil/BR-EXP-001-v1.md",
+    "docs/laboratorio/brasil/BR-EXP-001-v1.json",
+    "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
    "situacao": "chiocca-dados-privados",
    "tipo": "gerado",
