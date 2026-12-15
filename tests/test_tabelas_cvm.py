@@ -91,13 +91,19 @@ def test_o_achado_br17_esta_nos_dois_registros() -> None:
           "**Gravidade: BAIXA (decisão de Roberto de 14/12/2026).**",
           "nenhum script, nem de rascunho, lê tabela da CVM com versão fora de um leitor versionado que descarte as"
           " linhas entregues depois de 31/12/2024 logo depois de ler, antes de qualquer conta",
-          "toda exploração passa pelos leitores versionados", "`chiocca/v2/tabelas_cvm.py`")),
+          "toda exploração passa pelos leitores versionados", "`chiocca/v2/tabelas_cvm.py`",
+          "Esse ponto foi achado depois da decisão de Roberto de 14/12/2026 sobre a gravidade",
+          "fora do texto do relatório daquele dia; Roberto confirmou a gravidade BAIXA também para ele em 14/12/2026",
+          "também é BAIXA, confirmada por Roberto em 14/12/2026.")),
         ("docs/en/audit/findings-register.md",
          ("### BR-17 ·", "It is a procedural breach of the seal.",
           "**Severity: LOW (Roberto's decision of 2026-12-14).**",
           "no script, not even a scratch one, reads a CVM table with versions outside a versioned reader that drops the"
           " rows delivered after 2024-12-31 right after reading, before any computation",
-          "every exploration goes through the versioned readers", "`chiocca/v2/tabelas_cvm.py`")),
+          "every exploration goes through the versioned readers", "`chiocca/v2/tabelas_cvm.py`",
+          "This point was found after Roberto's decision of 2026-12-14 on the severity",
+          "outside the text of that day's report; Roberto confirmed the LOW severity for it too on 2026-12-14",
+          "is also LOW, confirmed by Roberto on 2026-12-14.")),
     ):  # fmt: skip
         texto = (RAIZ / caminho).read_text(encoding="utf-8")
         for frase in frases:
