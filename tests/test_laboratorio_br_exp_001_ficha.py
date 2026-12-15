@@ -15,7 +15,7 @@ import pytest
 
 from chiocca import cdi, sinais_amostra, variaveis
 from chiocca.base import RAIZ
-from chiocca.laboratorio import eua, ficha_br, registro, saida
+from chiocca.laboratorio import brasil, eua, ficha_br, registro, saida
 from chiocca.sinais import dpo, juro_implicito, mscore
 from chiocca.v2 import lacre
 from tests.test_v2_docs import numeros
@@ -87,9 +87,11 @@ def test_a_ficha_aprovada_com_os_dois_ajustes_e_sem_o_desfecho() -> None:
     assert f["ambiente"] == registro.le(registro.PASTA / "US-EXP-010-v1.json")["ambiente"]
     assert tuple(f["entradas"]) == ficha_br.ENTRADAS
     assert f["entradas"] == {k: ficha_br.sha_registrado(k) for k in ficha_br.ENTRADAS}
-    # sem módulo nem comando: a ficha não roda
+    # depois da aprovação, o módulo e o comando do Brasil; nada do Brasil no comando dos EUA
     assert not any(k.startswith("BR-") for k in eua.EXPERIMENTOS)
-    assert not list((RAIZ / "chiocca" / "laboratorio").rglob("br_exp_001*.py"))
+    assert brasil.EXPERIMENTOS == {"BR-EXP-001": "br_exp_001"}
+    assert sorted(p.name for p in (RAIZ / "chiocca" / "laboratorio").rglob("br_exp_001*.py")) == [
+        "br_exp_001.py", "br_exp_001_textos.py"]  # fmt: skip
 
 
 def test_as_entradas_sao_as_do_manifesto_e_do_registro_do_cdi() -> None:

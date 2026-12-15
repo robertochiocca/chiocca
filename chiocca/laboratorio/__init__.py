@@ -13,5 +13,11 @@ A estrutura comum (portão 4):
 - `registro`: as fichas dos experimentos e a regra de um experimento por vez;
 - `eua`: o comando por experimento, que recusa rodar sem a ficha aprovada e commitada.
 
+A fila do Brasil (docs/laboratorio/brasil/, separada da dos EUA; a regra de um experimento por vez vale para as duas):
+- `ficha_br`: as fichas, a fila e quando uma pode rodar;
+- `reserva_br`: o único caminho de leitura da base brasileira no laboratório, com o lacre do produto (exercícios até
+  2023, versões entregues até 31/12/2024);
+- `brasil`: o comando por experimento, com a mesma recusa.
+
 Alerta, não acusação; nada é chamado de fraude.
 """

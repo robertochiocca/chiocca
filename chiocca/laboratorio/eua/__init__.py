@@ -6,7 +6,9 @@ Uso:
 
 Recusa rodar se a ficha não estiver aprovada e commitada, se a anterior não tiver o resultado e o relatório, se houver
 mudança local, se uma entrada não tiver o SHA-256 da ficha ou se o resultado já existir (`registro.pode_rodar`), e
-também se o experimento ainda não tiver módulo: no portão 4 nenhum tem, e nada do laboratório roda.
+também se o experimento ainda não tiver módulo: no portão 4 nenhum tem, e nada do laboratório roda. Recusa ainda
+enquanto houver um experimento em andamento na fila do Brasil (`ficha_br.em_andamento_no_brasil`): a regra de um
+experimento por vez vale para as duas filas juntas.
 """
 
 from __future__ import annotations
@@ -15,7 +17,7 @@ import argparse
 import importlib
 import sys
 
-from chiocca.laboratorio import registro
+from chiocca.laboratorio import ficha_br, registro
 
 # O módulo de cada experimento, em chiocca/laboratorio/eua/, só depois da aprovação da ficha (vazio no portão 4; o
 # EUA-03, o US-EXP-005, o US-EXP-008 e o US-EXP-006 entraram depois das aprovações de Roberto de 30/11/2026; o
@@ -41,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--rodar", action="store_true")
     a = p.parse_args(sys.argv[1:] if argv is None else argv)
     problemas = registro.pode_rodar(a.id, a.versao)
+    problemas += [f"um experimento em andamento na fila do Brasil: {x}" for x in ficha_br.em_andamento_no_brasil()]
     if a.id not in EXPERIMENTOS:
         problemas.append(f"o experimento {a.id} não tem módulo: nada do laboratório roda antes da aprovação da ficha")
     if problemas:

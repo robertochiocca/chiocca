@@ -1,0 +1,565 @@
+"""O BR-EXP-001 (ficha docs/laboratorio/brasil/BR-EXP-001-v1.json, aprovada por Roberto em 14/12/2026 com dois
+ajustes): a injeção à mão, a elegibilidade, a margem mediana, os sinais refeitos contra os das funções congeladas, os
+controles negativos, o bootstrap por companhia com a fração das que entram (ajuste 1) e o experimento inteiro sobre uma
+base sintética lida pela reserva do Brasil, com a execução limpa conferida contra `sinais_amostra.calcula` congelada,
+rodada na mesma base; e as conferências falhando de propósito, quando nada é medido. Só dados sintéticos: nada da base
+real é lido."""
+
+from __future__ import annotations
+
+import copy
+import math
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from chiocca import cdi, grupos, metricas, sinais_amostra, variaveis
+from chiocca.laboratorio import brasil, eua, ficha_br, registro, reserva_br, saida
+from chiocca.laboratorio.brasil import br_exp_001 as x
+from chiocca.laboratorio.brasil import br_exp_001_textos as textos
+from tests.test_v2_docs import numeros
+
+COLUNAS = ["dt_refer", "cd_cvm", "demonstracao", "ordem", "cd_conta", "ds_conta", "valor"]
+ANOS = range(2010, 2014)
+
+
+def _contas(**mais: float | None) -> dict[str, float | None]:
+    """As leituras de t de uma empresa-ano, como `variaveis.le_ordem(...).valores`; o balanço fecha (1000 = 300 + 200 +
+    500)."""
+    c: dict[str, float | None] = {k: None for k in variaveis.CONTAS}
+    c |= {
+        "ativo_total": 1000.0,
+        "ativo_circulante": 400.0,
+        "caixa_equivalentes": 50.0,
+        "contas_a_receber": 200.0,
+        "imobilizado": 450.0,
+        "passivo_circulante": 300.0,
+        "fornecedores": 120.0,
+        "emprestimos_cp": 60.0,
+        "passivo_nao_circulante": 200.0,
+        "emprestimos_lp": 150.0,
+        "patrimonio_liquido": 500.0,
+        "receita_liquida": 900.0,
+        "custo_vendas": -600.0,
+        "resultado_bruto": 300.0,
+        "despesas_vendas": -100.0,
+        "despesas_gerais_adm": -80.0,
+        "ebit": 120.0,
+        "despesas_financeiras": -30.0,
+        "lucro_operacoes_continuadas": 90.0,
+        "lucro_liquido": 90.0,
+        "caixa_operacional_apresentado": 110.0,
+        "depreciacao": 40.0,
+        "juros_pagos_em_6_01": None,
+        "caixa_operacional": 110.0,
+    }
+    return c | mais
+
+
+def _anterior() -> dict[str, float | None]:
+    return _contas(ativo_total=950.0, ativo_circulante=380.0, contas_a_receber=180.0, imobilizado=430.0,
+                   passivo_circulante=290.0, fornecedores=110.0, emprestimos_cp=55.0, patrimonio_liquido=460.0,
+                   receita_liquida=850.0, custo_vendas=-570.0, resultado_bruto=280.0, depreciacao=38.0,
+                   lucro_liquido=80.0, lucro_operacoes_continuadas=80.0)  # fmt: skip
+
+
+def _tem(d: dict[str, float | None], **esperado: float) -> bool:
+    return {k: d[k] for k in esperado} == esperado
+
+
+def _balanco(c: dict[str, Any]) -> float:
+    return float(c["ativo_total"] - c["passivo_circulante"] - c["passivo_nao_circulante"] - c["patrimonio_liquido"])
+
+
+# ---- a injeção ----
+
+
+def test_cada_mecanica_a_mao_fecha_o_balanco_e_nao_mexe_no_caixa() -> None:
+    c, xx = _contas(), 50.0
+    antes = dict(c)
+    for mec in x.MECANICAS:
+        d = x.injeta(mec, c, xx, 500.0 if mec == "margem" else None)
+        assert c == antes  # uma cópia: as contas lidas não mudam
+        assert _balanco(d) == _balanco(c) == 0.0
+        assert _tem(d, caixa_equivalentes=50.0, caixa_operacional=110.0, caixa_operacional_apresentado=110.0)
+        assert _tem(d, ebit=170.0, lucro_operacoes_continuadas=140.0, lucro_liquido=140.0, patrimonio_liquido=550.0)
+        assert _tem(d, despesas_vendas=-100.0, despesas_gerais_adm=-80.0, despesas_financeiras=-30.0)
+        assert _tem(d, emprestimos_cp=60.0, emprestimos_lp=150.0, imobilizado=450.0, depreciacao=40.0)
+    d = x.injeta("despesa", c, xx)
+    assert _tem(d, passivo_circulante=250.0, ativo_total=1000.0, receita_liquida=900.0, fornecedores=120.0)
+    d = x.injeta("receita", c, xx)
+    assert _tem(d, receita_liquida=950.0, contas_a_receber=250.0, ativo_circulante=450.0, ativo_total=1050.0)
+    assert _tem(d, resultado_bruto=350.0, custo_vendas=-600.0, fornecedores=120.0, passivo_circulante=300.0)
+    # a margem: G = 500 e o custo G − X = 450, que vai para fornecedores pela proporção p = 120 ÷ 600 = 0,2
+    d = x.injeta("margem", c, xx, 500.0)
+    assert _tem(d, receita_liquida=1400.0, contas_a_receber=700.0, ativo_circulante=900.0, ativo_total=1500.0)
+    assert _tem(d, custo_vendas=-1050.0, resultado_bruto=350.0, fornecedores=210.0, passivo_circulante=750.0)
+    assert x.proporcao_de_fornecedores(d) == x.proporcao_de_fornecedores(c) == 0.2
+    # o custo positivo (como entregue por algumas companhias) também sobe G − X em valor absoluto
+    d = x.injeta("margem", _contas(custo_vendas=600.0), xx, 500.0)
+    assert _tem(d, custo_vendas=1050.0, fornecedores=210.0)
+
+
+def test_conta_ausente_continua_ausente_e_a_margem_exige_g_e_p() -> None:
+    c = _contas(patrimonio_liquido=None, ebit=None, contas_a_receber=None)
+    for mec in x.MECANICAS:
+        d = x.injeta(mec, c, 10.0, 100.0 if mec == "margem" else None)
+        assert d["patrimonio_liquido"] is None and d["ebit"] is None and d["contas_a_receber"] is None
+    with pytest.raises(ValueError, match="a margem precisa"):
+        x.injeta("margem", _contas(), 10.0)
+    with pytest.raises(ValueError, match="a margem precisa"):
+        x.injeta("margem", _contas(fornecedores=None), 10.0, 100.0)
+    with pytest.raises(ValueError, match="mecânica desconhecida"):
+        x.injeta("imposto", _contas(), 10.0)
+    assert x.proporcao_de_fornecedores(_contas(custo_vendas=0.0)) is None
+
+
+def test_elegibilidade_pela_ordem_da_ficha_no_maior_tamanho() -> None:
+    c, c1, m = _contas(), _anterior(), 0.1  # X = 10% de 950 = 95
+    for mec in x.MECANICAS:
+        for t1 in (_contas(ativo_total=None), _contas(ativo_total=0.0)):
+            assert x.motivo(mec, c, t1, m) == "ativo_anterior_ausente_ou_nao_positivo"
+        assert x.motivo(mec, c, c1, m) is None
+    assert x.motivo("despesa", _contas(passivo_circulante=None), c1, m) == "passivo_circulante_ausente"
+    # o passivo circulante fora de fornecedores e de empréstimos: 300 − 120 − 60 = 120 ≥ 95; 274 − 180 = 94 < 95
+    assert x.motivo("despesa", _contas(passivo_circulante=274.0), c1, m) == x.MOTIVOS["despesa"][2]
+    assert x.motivo("despesa", _contas(passivo_circulante=275.0), c1, m) is None
+    assert x.motivo("despesa", _contas(passivo_circulante=95.0, fornecedores=None, emprestimos_cp=None), c1, m) is None
+    assert x.motivo("despesa", _contas(receita_liquida=None), c1, m) is None
+    for mec in ("receita", "margem"):
+        assert x.motivo(mec, _contas(receita_liquida=None, contas_a_receber=None), c1, m) == "receita_ausente"
+        assert x.motivo(mec, _contas(contas_a_receber=None, custo_vendas=None), c1, m) == "recebiveis_ausentes"
+    assert x.motivo("receita", _contas(custo_vendas=None, fornecedores=None), c1, math.nan) is None
+    assert x.motivo("margem", _contas(custo_vendas=None), c1, m) == "custo_ausente_ou_zero"
+    assert x.motivo("margem", _contas(custo_vendas=0.0), c1, m) == "custo_ausente_ou_zero"
+    assert x.motivo("margem", _contas(fornecedores=None), c1, m) == "fornecedores_ausentes"
+    assert x.motivo("margem", _contas(fornecedores=601.0), c1, m) == "proporcao_de_fornecedores_fora_de_0_a_1"
+    assert x.motivo("margem", _contas(fornecedores=-1.0), c1, m) == "proporcao_de_fornecedores_fora_de_0_a_1"
+    assert x.motivo("margem", _contas(fornecedores=600.0), c1, m) is None
+    assert x.motivo("margem", c, c1, math.nan) == "sem_margem_mediana"
+    assert x.motivo("margem", c, c1, 0.0) == x.motivo("margem", c, c1, -0.1) == "margem_mediana_nao_positiva"
+    assert all(set(x.MOTIVOS[mec]) >= {"ativo_anterior_ausente_ou_nao_positivo"} for mec in x.MECANICAS)
+
+
+def test_margem_mediana_dos_outros_exercicios_com_pelo_menos_3() -> None:
+    cd = np.array(["a"] * 4 + ["b"] * 3)
+    ex = np.array([2010, 2011, 2012, 2013, 2010, 2011, 2012])
+    lucro = np.array([10.0, 20.0, 30.0, 40.0, 5.0, 5.0, 5.0])
+    receita = np.full(7, 100.0)
+    m = x.margens_medianas(cd, ex, lucro, receita)
+    assert m[:4] == pytest.approx([0.3, 0.3, 0.2, 0.2]) and np.isnan(m[4:]).all()
+    # a receita ≤ 0 ou ausente sai da mediana dos outros exercícios
+    receita[3] = 0.0
+    m = x.margens_medianas(cd, ex, lucro, receita)
+    assert np.isnan(m[:3]).all() and m[3] == pytest.approx(0.2)
+    lucro[0] = np.nan
+    assert np.isnan(x.margens_medianas(cd, ex, lucro, np.full(7, 100.0))[1:4]).all()
+
+
+# ---- os sinais refeitos pelas funções congeladas ----
+
+
+def _linhas(cd: str, dt: str, ordem: str, v: dict[str, float | None]) -> list[tuple[Any, ...]]:
+    """As linhas da base (formato de data/base/contas_{ano}.csv.gz) de uma ordem de uma empresa-ano."""
+    out: list[tuple[Any, ...]] = []
+    for nome, (dem, codigo) in variaveis.CONTAS.items():
+        if (valor := v.get(nome)) is not None:
+            out.append((dt, cd, "DFC_MI" if dem == "DFC" else dem, ordem, codigo, nome, valor))
+    if (dep := v.get("depreciacao")) is not None:
+        out.append((dt, cd, "DFC_MI", ordem, "6.01.01.02", "Depreciação", dep))
+    return out
+
+
+def _empresa_ano(cd: str, dt: str, t: dict[str, float | None], t1: dict[str, float | None]) -> pd.DataFrame:
+    return pd.DataFrame(_linhas(cd, dt, variaveis.ULTIMO, t) + _linhas(cd, dt, variaveis.PENULTIMO, t1),
+                        columns=COLUNAS)  # fmt: skip
+
+
+@pytest.mark.parametrize("falta", [None, "depreciacao", "fornecedores", "emprestimos_cp"])
+def test_os_sinais_refeitos_sao_os_das_funcoes_congeladas(falta: str | None) -> None:
+    t = _contas() if falta is None else _contas(**{falta: None})
+    c = _empresa_ano("100", "2012-12-31", t, _anterior())
+    congelado = sinais_amostra.sinais_nao_financeira(c, "2012-12-31")
+    lt, lt1 = variaveis.le_ordem(c, variaveis.ULTIMO).valores, variaveis.le_ordem(c, variaveis.PENULTIMO).valores
+    assert lt == t  # a leitura sintética é a das contas à mão
+    refeito = x.valores(lt, lt1, cdi.medio("2012-12-31"))
+    for k in x.VALORES:
+        esperado = math.nan if congelado[k] is None else congelado[k]
+        assert x._iguais(np.array([refeito[k]]), np.array([esperado]))[0], k
+    assert math.isnan(refeito["mscore"]) == (falta == "depreciacao")
+    assert math.isnan(refeito["juro"]) == (falta == "emprestimos_cp")
+    assert math.isnan(x.valores(lt, lt1, None)["juro"])
+
+
+@pytest.mark.parametrize("tamanho", [*x.TAMANHOS, 0.5])
+def test_os_controles_exatos_sao_iguais_pelas_funcoes_congeladas(tamanho: float) -> None:
+    t, t1, taxa = _contas(), _anterior(), cdi.medio("2012-12-31")
+    limpo = x.valores(t, t1, taxa)
+    a1 = t1["ativo_total"]
+    assert a1 is not None
+    xx = tamanho * a1
+    for mec in x.MECANICAS:
+        depois = x.valores(x.injeta(mec, t, xx, xx / 0.1 if mec == "margem" else None), t1, taxa)
+        for m2, k in x.CONTROLES_EXATOS:
+            if m2 == mec:
+                atol = x.TOLERANCIA_DO_DPO_NA_MARGEM if (m2, k) == ("margem", "dpo") else 0.0
+                assert abs(depois[k] - limpo[k]) <= atol, (mec, k)
+        assert depois["mscore"] > limpo["mscore"]  # o M-score responde nas três
+    assert x.valores(x.injeta("despesa", t, 0.0), t1, taxa) == limpo
+
+
+def test_o_controle_do_dpo_na_margem_falha_se_o_arredondamento_troca_um_alerta() -> None:
+    """Com n saltos do DPO calculáveis e n − 1 múltiplo de 10, o percentil 90 limpo é um dos valores: uma diferença de
+    arredondamento na margem (dentro de 1e-9 dia) que o deixa abaixo do limite troca o alerta, e o controle falha,
+    como a ficha pede (alertas iguais em todas as empresa-anos); nada é medido."""
+    dpo = pd.Series(np.arange(31, dtype=float))
+    alerta, limite = sinais_amostra.decil_superior(dpo)
+    assert limite == 27.0 and bool(alerta[27])
+    ex = np.full(31, 2010)
+    limpos = {k: (dpo.to_numpy() if k == "dpo" else np.zeros(31)) for k in x.VALORES}
+    alertas = x.alertas_do_v1(limpos, ex, {2010: limite})
+    novos = copy.deepcopy(limpos)
+    novos["dpo"][27] = np.nextafter(27.0, 0.0)
+    problemas, feitos = x.confere_controle(limpos, alertas, ex, novos, {2010: limite}, "margem", 0.01)
+    assert problemas == ["controle negativo falhou: dpo na margem a 1% (0 valores e 1 alertas mudam)"]
+    assert next(f for f in feitos if f["valor"] == "dpo")["maior_desvio_absoluto"] < 1e-9
+
+
+def test_alertas_do_v1_com_os_limites_fixos() -> None:
+    v = {"mscore": np.array([-1.0, -2.0, np.nan, -1.78, -3.0]), "dpo": np.array([5.0, 9.0, 10.0, np.nan, 2.0]),
+         "juro": np.array([np.nan, 1.0, 10.5, 10.0, 3.0])}  # fmt: skip
+    a = x.alertas_do_v1(v, np.array([2010, 2010, 2011, 2011, 2012]), {2010: 9.0, 2011: 10.0, 2012: None})
+    assert a["mscore"].tolist() == [True, False, False, False, False]
+    assert a["dpo"].tolist() == [False, True, True, False, False]  # o limite incluído; sem limite, sem alerta
+    assert a["juro"].tolist() == [False, False, True, False, False]
+    assert a["v1"].tolist() == [True, True, True, False, False]
+
+
+def test_medidas_validas_pela_calculabilidade_antes_e_depois() -> None:
+    nan = np.nan
+    antes = {"mscore": np.array([1.0, nan, 1.0, 1.0]), "dpo": np.array([1.0, 1.0, nan, 1.0]),
+             "juro": np.array([1.0, 1.0, 1.0, nan])}  # fmt: skip
+    depois = {"mscore": np.array([1.0, nan, nan, 1.0]), "dpo": np.array([1.0, 1.0, nan, 1.0]),
+              "juro": np.array([1.0, 1.0, 1.0, 1.0])}  # fmt: skip
+    medida, calculavel = x.medidas_validas(antes, depois)
+    assert medida["v1"].tolist() == [True, True, False, False]
+    assert medida["mscore"].tolist() == [True, False, False, True] and medida["juro"].tolist() == [True] * 3 + [False]
+    assert calculavel["v1"].all() and calculavel["dpo"].tolist() == [True, True, False, True]
+
+
+# ---- as conferências e os controles, falhando de propósito ----
+
+
+def test_confere_zero_e_controle_acusam_qualquer_diferenca() -> None:
+    ex = np.array([2010, 2010, 2011])
+    limpos = {k: np.array([1.0, np.nan, 2.0]) for k in x.VALORES}
+    limite = {2010: 1.0, 2011: 2.0}
+    alertas = x.alertas_do_v1(limpos, ex, limite)
+    novos = copy.deepcopy(limpos)
+    assert x.confere_zero(limpos, alertas, ex, novos, limite, "despesa") == []
+    problemas, feitos = x.confere_controle(limpos, alertas, ex, novos, limite, "despesa", 0.05)
+    assert problemas == [] and len(feitos) == 8 and all(f["valores_que_mudam"] == 0 for f in feitos)
+    assert {f["valor"] for f in feitos} == {k for m, k in x.CONTROLES_EXATOS if m == "despesa"}
+    novos["juro"] = np.array([1.0, np.nan, 2.0 + 1e-12])
+    assert x.confere_zero(limpos, alertas, ex, novos, limite, "receita") == [
+        "receita a 0%: o juro difere do limpo em 1 empresa-anos"]  # fmt: skip
+    problemas, feitos = x.confere_controle(limpos, alertas, ex, novos, limite, "margem", 0.1)
+    assert problemas == ["controle negativo falhou: juro na margem a 10% (1 valores e 0 alertas mudam)"]
+    juro = next(f for f in feitos if f["valor"] == "juro")
+    assert juro["valores_que_mudam"] == 1 and juro["maior_desvio_absoluto"] == pytest.approx(1e-12, abs=1e-15)
+    # o salto do DPO na margem a menos de 1e-9 dia; na despesa, exato; um alerta que muda também falha
+    novos = copy.deepcopy(limpos)
+    novos["dpo"] = np.array([1.0 + 1e-10, np.nan, 2.0])
+    assert x.confere_controle(limpos, alertas, ex, novos, limite, "margem", 0.1)[0] == []
+    assert x.confere_controle(limpos, alertas, ex, novos, limite, "despesa", 0.1)[0] != []
+    novos["dpo"] = np.array([0.5, np.nan, 2.0])
+    assert "1 alertas mudam" in x.confere_controle(limpos, alertas, ex, novos, limite, "receita", 0.1)[0][0]
+    novos = copy.deepcopy(limpos)
+    novos["DSRI"] = np.array([1.0, 0.0, 2.0])  # NaN que vira número também é diferença
+    assert x.confere_zero(limpos, alertas, ex, novos, limite, "despesa") != []
+
+
+# ---- as medidas e o bootstrap por companhia (ajuste 1) ----
+
+
+def test_bootstrap_da_diferenca_e_da_fracao_nas_mesmas_reamostragens() -> None:
+    cd = np.array(["b", "a", "a", "c", "b", "c", "d", "d"])
+    antes = np.array([0, 0, 1, 0, 1, 1, 1, 1], dtype=bool)
+    depois = np.array([1, 0, 1, 1, 0, 1, 1, 1], dtype=bool)
+    d, fora = depois.astype(float) - antes.astype(float), ~antes
+    entram = fora & depois
+    dif, fracao = x.bootstrap(cd, d, entram, fora, 200, 11)
+    rng, codigos = np.random.default_rng(11), sorted(set(cd))
+    for b in range(200):
+        sorteio = rng.integers(0, len(codigos), size=len(codigos))
+        linhas = [i for s in sorteio for i in range(len(cd)) if cd[i] == codigos[s]]
+        assert dif[b] == pytest.approx(d[linhas].mean())
+        base = fora[linhas].sum()
+        assert (math.isnan(fracao[b]) and base == 0) or fracao[b] == pytest.approx(entram[linhas].sum() / base)
+    # uma reamostragem só com companhias sem nenhuma fora do alerta: a fração fica sem base (NaN)
+    _, fracao = x.bootstrap(np.array(list("aadd")), np.zeros(4), np.array([1, 0, 0, 0.0]), np.array([1, 1, 0, 0.0]),
+                            50, 11)  # fmt: skip
+    assert np.isnan(fracao).any() and not np.isnan(fracao).all()
+
+
+def test_mede_com_a_fracao_das_que_entram_e_o_intervalo_do_mesmo_bootstrap() -> None:
+    rng = np.random.default_rng(5)
+    cd = np.repeat([f"c{i}" for i in range(40)], 3)
+    antes = rng.random(120) < 0.3
+    depois = antes | (rng.random(120) < 0.4)
+    depois[np.flatnonzero(antes)[:3]] = False
+    med = x.mede(antes, depois, cd, 300, 20261214)
+    dif, fracao = x.bootstrap(cd, depois.astype(float) - antes.astype(float), ~antes & depois, ~antes, 300, 20261214)
+    erro, erro_f = float(np.std(dif, ddof=1)), float(np.std(fracao[np.isfinite(fracao)], ddof=1))
+    assert (med["empresa_anos"], med["companhias"]) == (120, 40)
+    assert med["diferenca"] == pytest.approx(depois.mean() - antes.mean())
+    assert med["intervalo_95"] == pytest.approx([med["diferenca"] - x.Z_95 * erro, med["diferenca"] + x.Z_95 * erro])
+    assert med["entram"] == pytest.approx((~antes & depois).sum() / (~antes).sum())
+    assert med["erro_de_entram"] == pytest.approx(erro_f)
+    assert med["intervalo_95_de_entram"] == pytest.approx([med["entram"] - x.Z_95 * erro_f,
+                                                           med["entram"] + x.Z_95 * erro_f])  # fmt: skip
+    assert med["largura_do_intervalo_de_entram"] == pytest.approx(2 * x.Z_95 * erro_f)
+    assert med["saem"] == pytest.approx(3 / antes.sum()) and med["reamostragens_sem_base_de_entram"] == 0
+    assert med["leitura"] == x.leitura(med["intervalo_95"]) and "leitura_de_entram" not in med
+    # todas em alerta antes: a fração das que entram não tem base, e nada dela é publicado
+    tudo = x.mede(np.ones(6, bool), np.ones(6, bool), np.array(list("aabbcc")), 50, 1)
+    assert (tudo["entram"], tudo["erro_de_entram"], tudo["intervalo_95_de_entram"]) == (None, None, None)
+    assert tudo["reamostragens_sem_base_de_entram"] == 50 and tudo["saem"] == 0.0
+    assert x.mede(np.zeros(6, bool), np.zeros(6, bool), np.array(list("aabbcc")), 50, 1)["saem"] is None
+
+
+def test_leitura_conta_e_comparacao_com_50() -> None:
+    assert x.leitura([0.01, 0.02]) == "sensivel" and x.leitura([-0.02, -0.01]) == "na_direcao_contraria"
+    assert x.leitura([-0.01, 0.01]) == x.leitura([0.0, 0.01]) == "sem_diferenca_distinguivel"
+    assert [x.conta(n) for n in (0, 1, 4, 5, 17)] == [0, "menos de 5", "menos de 5", 5, 17]
+    assert textos.comparacao_com_50([0.1, 0.4]) == "abaixo" and textos.comparacao_com_50([0.6, 0.7]) == "acima"
+    assert textos.comparacao_com_50([0.4, 0.6]) == "inclui" and textos.comparacao_com_50(None) is None
+
+
+# ---- o experimento inteiro sobre uma base sintética, pela reserva do Brasil ----
+
+
+def _leitura(rng: np.random.Generator) -> dict[str, float | None]:
+    at = float(rng.uniform(800, 1200))
+    receita = at * rng.uniform(0.5, 1.5)
+    custo = receita * rng.uniform(0.5, 0.8)
+    forn = custo * rng.uniform(0.05, 0.4)
+    emp_cp, emp_lp = at * rng.uniform(0.02, 0.1), at * rng.uniform(0.05, 0.2)
+    pc = forn + emp_cp + at * rng.uniform(0.0, 0.25)
+    pnc = emp_lp + at * rng.uniform(0.0, 0.1)
+    ac = at * rng.uniform(0.3, 0.6)
+    dv, dga = receita * rng.uniform(0.03, 0.1), receita * rng.uniform(0.03, 0.08)
+    dfin = (emp_cp + emp_lp) * rng.uniform(0.03, 0.25)
+    bruto = receita - custo
+    lucro = bruto - dv - dga - dfin
+    dep = at * rng.uniform(0.01, 0.05)
+    v = {"ativo_total": at, "ativo_circulante": ac, "caixa_equivalentes": ac * 0.2,
+         "contas_a_receber": ac * rng.uniform(0.2, 0.6), "imobilizado": (at - ac) * rng.uniform(0.4, 0.9),
+         "passivo_circulante": pc, "fornecedores": forn, "emprestimos_cp": emp_cp, "passivo_nao_circulante": pnc,
+         "emprestimos_lp": emp_lp, "patrimonio_liquido": at - pc - pnc, "receita_liquida": receita,
+         "custo_vendas": -custo, "resultado_bruto": bruto, "despesas_vendas": -dv, "despesas_gerais_adm": -dga,
+         "ebit": bruto - dv - dga, "despesas_financeiras": -dfin, "lucro_operacoes_continuadas": lucro,
+         "lucro_liquido": lucro, "caixa_operacional_apresentado": lucro + dep + at * rng.normal(0, 0.05),
+         "depreciacao": dep}  # fmt: skip
+    return {k: float(val) for k, val in v.items()}
+
+
+def _monta_base(pasta: Path) -> None:
+    """30 companhias de 2010 a 2013, mais duas só com dois exercícios (sem margem mediana), contas ausentes em algumas
+    empresa-anos, uma financeira, uma sem receita, uma sem versão da época e uma de outro plano de contas. Nenhum
+    exercício tem 31, 41, ... saltos do DPO calculáveis: aí o percentil 90 é um dos valores, e o arredondamento da
+    margem pode trocar o alerta dele (`test_o_controle_do_dpo_na_margem_falha_se_o_arredondamento_troca_um_alerta`)."""
+    rng = np.random.default_rng(20261215)
+    meta: list[dict[str, Any]] = []
+    contas: dict[int, list[tuple[Any, ...]]] = {ano: [] for ano in ANOS}
+    especiais = {("901", 2011): ("financeira", grupos.FINANCEIRA, "ok", False),
+                 ("902", 2011): ("sem_receita", grupos.NAO_FINANCEIRA, "ok", True),
+                 ("903", 2011): ("sem_versao", grupos.NAO_FINANCEIRA, "pendente_enet", False),
+                 ("904", 2011): ("outro_plano", grupos.NAO_FINANCEIRA, "ok", False)}  # fmt: skip
+    empresas = [(f"{100 + i}", ano) for i in range(30) for ano in ANOS]
+    empresas += [("905", 2010), ("905", 2011), ("906", 2010), ("906", 2011), *especiais]
+    for cd, ano in empresas:
+        dt = f"{ano}-12-31"
+        tipo, grupo, status, sem_receita = especiais.get((cd, ano), ("normal", grupos.NAO_FINANCEIRA, "ok", False))
+        t, t1 = _leitura(rng), _leitura(rng)
+        if (cd, ano) == ("100", 2012):
+            t["depreciacao"] = None
+        if (cd, ano) == ("101", 2013):
+            t["fornecedores"] = None
+        if (cd, ano) == ("102", 2011):
+            t1["ativo_total"] = None
+        meta.append({"exercicio": ano, "cd_cvm": cd, "dt_refer": dt, "dt_receb": f"{ano + 1}-03-30", "status": status,
+                     "grupo": grupo, "plano": "seguradora" if tipo == "outro_plano" else "nao_financeiro",
+                     "sem_receita": sem_receita, "num_doc": f"{cd}{ano}", "tipo": "DFP", "fonte": "dfp",
+                     "data_corte": f"{ano + 1}-03-31"})  # fmt: skip
+        if status == "ok":
+            contas[ano] += _linhas(cd, dt, variaveis.ULTIMO, t) + _linhas(cd, dt, variaveis.PENULTIMO, t1)
+    pd.DataFrame(meta).to_csv(pasta / "empresa_ano.csv", index=False)
+    for ano, linhas in contas.items():
+        pd.DataFrame(linhas, columns=COLUNAS).to_csv(pasta / f"contas_{ano}.csv.gz", index=False)
+    (pasta / "contas_2024.csv.gz").write_bytes(b"lacrado: nunca aberto")
+
+
+@pytest.fixture(scope="module")
+def sintetico(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Any]:
+    base = tmp_path_factory.mktemp("base")
+    _monta_base(base)
+    meta = reserva_br.le_empresa_ano(base)
+    congelado, _ = sinais_amostra.alertas(sinais_amostra.calcula(meta, base, ANOS))
+    registrado = metricas.taxa_por_ano(congelado, sinais_amostra.AMOSTRA_NF, "em_alerta", "avaliada")
+    lidas: list[int] = []
+
+    def ler(ano: int, nf: pd.DataFrame) -> pd.DataFrame:
+        lidas.append(ano)
+        return reserva_br.le_contas(ano, nf, base)
+
+    problemas, res, inter = x.experimento(meta, ler, registrado, 200, 20261214)
+    return {"base": base, "meta": meta, "congelado": congelado, "registrado": registrado, "lidas": lidas,
+            "problemas": problemas, "res": res, "inter": inter}  # fmt: skip
+
+
+def _completo(res: dict[str, Any]) -> dict[str, Any]:
+    base = {"comando": "python -m chiocca.montar_base_ate_2023", "sha256": "2" * 64}
+    execucao = {"commit": "0" * 40, "python": "3.12.0", "lock_sha256": "1" * 64, "inicio": "2026-12-15T10:00:00+00:00",
+                "semente": 20261214, "reamostragens": 200, "fim": "2026-12-15T10:05:00+00:00",
+                "entradas": {"base": base}}  # fmt: skip
+    rotulo = {"pt": "exploratório, não registrado", "en": "exploratory, not registered"}
+    return {"id": x.ID, "versao_da_ficha": x.VERSAO, "rotulo": rotulo, **res, "execucao": execucao}
+
+
+def test_o_experimento_inteiro_confere_tudo_antes_de_medir(sintetico: dict[str, Any]) -> None:
+    s, res, congelado = sintetico, sintetico["res"], sintetico["congelado"]
+    assert s["problemas"] == [] and s["lidas"] == list(ANOS)  # 2024 nunca é aberto
+    nf = congelado[congelado.amostra == sinais_amostra.AMOSTRA_NF]
+    avaliadas = nf[nf.avaliada.astype(bool)]
+    assert res["universo"]["empresa_anos"] == len(avaliadas) == 30 * 4 + 4
+    assert res["universo"]["em_alerta_pelo_v1"] == int(avaliadas.em_alerta.astype(bool).sum())
+    assert res["universo"]["companhias"] == 32 and res["exercicios"] == [2010, 2013]
+    limpa = res["conferencias"]["execucao_limpa_contra_o_estudo_1"]
+    assert limpa == {"resultado": "bate", "avaliadas": sum(a["avaliadas"] for a in s["registrado"].values()),
+                     "em_alerta": sum(a["em_alerta"] for a in s["registrado"].values())}  # fmt: skip
+    assert res["conferencias"]["sinais_refeitos"] == "bate" and res["usa_desfecho"] is False
+    assert res["conferencias"]["injecao_de_zero"] == {m: res["elegibilidade"][m]["empresa_anos"] for m in x.MECANICAS}
+    controles = res["conferencias"]["controles_negativos"]
+    assert len(controles) == len(x.CONTROLES_EXATOS) * len(x.TAMANHOS)
+    assert all(c["valores_que_mudam"] == 0 and c["alertas_que_mudam"] in (0, None) for c in controles)
+    # a elegibilidade: as contas ausentes e a companhia com só dois exercícios saem pelos motivos da ficha
+    el = res["elegibilidade"]
+    assert el["receita"]["nao_elegiveis"]["ativo_anterior_ausente_ou_nao_positivo"] == x.MENOS_DE_5
+    assert el["margem"]["nao_elegiveis"]["fornecedores_ausentes"] == x.MENOS_DE_5
+    assert el["margem"]["nao_elegiveis"]["sem_margem_mediana"] == x.MENOS_DE_5
+    assert el["receita"]["empresa_anos"] == res["universo"]["empresa_anos"] - 1
+    # a tabela intermediária (fora do Git) tem as empresa-anos do universo, com os valores limpos e os motivos
+    inter = s["inter"]
+    assert len(inter) == res["universo"]["empresa_anos"] and set(inter.cd_cvm) == {f"{100 + i}" for i in range(30)} | {
+        "905", "906"}  # fmt: skip
+    assert (inter.motivo_receita != "").sum() == 1
+
+
+def test_o_resultado_sintetico_e_publicavel_e_os_documentos_iguais_em_pt_e_en(sintetico: dict[str, Any]) -> None:
+    res = _completo(sintetico["res"])
+    assert saida.problemas(res) == []
+    principais = res["medidas"]["celulas"]
+    assert {(c["mecanica"], c["sinal"]) for c in principais} == {(m, k) for m in x.MECANICAS for k in x.SINAIS}
+    assert all(0 <= c["taxa_antes"] <= 1 and (c["entram"] is None or 0 <= c["entram"] <= 1) for c in principais)
+    juro = [c for c in principais if c["sinal"] == "juro"]
+    assert all(c["diferenca"] == 0 and c["entram"] in (0.0, None) for c in juro)  # o controle negativo, medido
+    mscore = [c for c in principais if c["sinal"] == "mscore" and c["tamanho"] == 0.1]
+    assert all(c["diferenca"] > 0 for c in mscore)
+    pt, en = x.documento(res, "pt"), x.documento(res, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    assert "Exploratório, não registrado" in pt and "Exploratory, not registered" in en
+    assert textos.FRASE_DO_LIVRO in pt and textos.FRASE_DO_LIVRO in en
+    assert "fraud" not in (pt + en).lower() and "cd_cvm" not in pt + en
+    # sem o relatório curto escrito, nada dele é gerado
+    with pytest.raises(ValueError, match="a leitura do relatório não vale"):
+        x.relatorio(res, "pt")
+
+
+@pytest.mark.parametrize("onde", ["estudo_1", "sinais", "zero", "controle"])
+def test_se_uma_conferencia_nao_bate_nada_e_medido(
+    sintetico: dict[str, Any], monkeypatch: pytest.MonkeyPatch, onde: str
+) -> None:
+    registrado = copy.deepcopy(sintetico["registrado"])
+    if onde == "estudo_1":
+        registrado["2011"]["em_alerta"] += 1
+    elif onde == "sinais":
+        valores = x.valores
+        monkeypatch.setattr(x, "valores", lambda t, t1, taxa: valores(t, t1, taxa) | {"GMI": 1.0})
+    else:
+        injeta = x.injeta
+
+        def torta(mec: str, t: Any, xx: float, g: float | None = None) -> dict[str, float | None]:
+            d = injeta(mec, t, xx, g)
+            if mec == "receita" and onde == "zero":
+                d["despesas_vendas"] = (d["despesas_vendas"] or 0.0) - 1.0
+            if mec == "despesa" and onde == "controle":
+                d["despesas_financeiras"] = (d["despesas_financeiras"] or 0.0) - xx
+            return d
+
+        monkeypatch.setattr(x, "injeta", torta)
+    meta, base = sintetico["meta"], sintetico["base"]
+    problemas, res, _ = x.experimento(meta, lambda a, nf: reserva_br.le_contas(a, nf, base), registrado, 20, 1)
+    assert res == {} and len(problemas) == 1
+    esperado = {"estudo_1": "a execução limpa não reproduz o resultado registrado do estudo 1: 2011",
+                "sinais": "os sinais refeitos não reproduzem a execução limpa: o GMI refeito difere",
+                "zero": "a injeção de 0% ou um controle negativo exato falhou: receita a 0%: o mscore difere",
+                "controle": "a injeção de 0% ou um controle negativo exato falhou: controle negativo falhou: juro na "
+                "despesa a 1%"}  # fmt: skip
+    assert problemas[0].startswith(esperado[onde]), problemas
+
+
+# ---- os comandos e a fila das duas frentes ----
+
+
+def test_o_comando_do_brasil_recusa_ficha_sem_modulo_ou_inexistente(capsys: pytest.CaptureFixture[str]) -> None:
+    assert brasil.EXPERIMENTOS == {"BR-EXP-001": "br_exp_001"}
+    assert brasil.main(["BR-EXP-999"]) == 1
+    saida_ = capsys.readouterr().out
+    assert "não há a ficha BR-EXP-999-v1.json" in saida_ and "não tem módulo" in saida_
+
+
+def test_pode_rodar_no_brasil_e_a_regra_de_um_por_vez_nas_duas_filas(tmp_path: Path) -> None:
+    def limpo(args: list[str]) -> tuple[int, str]:
+        return 0, ""
+
+    def sujo(args: list[str]) -> tuple[int, str]:
+        return 0, " M chiocca/x.py" if args[0] == "status" else ""
+
+    nada: list[str] = []
+    assert ficha_br.pode_rodar("BR-EXP-001", 1, resultados=tmp_path, git=limpo, andamento_eua=lambda: nada) == []
+    em_curso = ficha_br.pode_rodar("BR-EXP-001", 1, resultados=tmp_path, git=sujo,
+                                   andamento_eua=lambda: ["US-EXP-011-v1.json"])  # fmt: skip
+    assert em_curso == ["há mudança local no repositório (código ou ficha)",
+                        "um experimento em andamento na fila dos EUA: US-EXP-011-v1.json"]  # fmt: skip
+    (tmp_path / "BR-EXP-001-v1.json").write_text("{}", encoding="utf-8")
+    assert ficha_br.pode_rodar("BR-EXP-001", 1, resultados=tmp_path, git=limpo, andamento_eua=lambda: nada) == [
+        "o resultado já existe; uma nova versão exige uma ficha nova"]  # fmt: skip
+    assert ficha_br.pode_rodar("BR-EXP-002", 1, git=limpo) == ["não há a ficha BR-EXP-002-v1.json"]
+
+
+def test_o_comando_dos_eua_recusa_com_um_experimento_em_andamento_no_brasil(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(registro, "pode_rodar", lambda id_, versao: [])
+    monkeypatch.setattr(ficha_br, "em_andamento_no_brasil", lambda exceto=None: ["BR-EXP-001-v1.json"])
+    assert eua.main(["US-EXP-010"]) == 1
+    assert "um experimento em andamento na fila do Brasil: BR-EXP-001-v1.json" in capsys.readouterr().out
+    monkeypatch.setattr(ficha_br, "em_andamento_no_brasil", lambda exceto=None: [])
+    assert eua.main(["US-EXP-010"]) == 0
+
+
+def test_em_andamento_so_as_aprovadas_sem_resultado_ou_sem_relatorio(tmp_path: Path) -> None:
+    fichas = ficha_br.fichas()
+    assert [p.name for p, _ in fichas][:1] == ["BR-EXP-001-v1.json"]
+    vazia = tmp_path / "vazia"
+    vazia.mkdir()
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == ["BR-EXP-001-v1.json"]
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia, exceto="BR-EXP-001-v1.json") == []
+    f = fichas[0][1]
+    for caminho in (ficha_br.resultado_de(f, vazia), *ficha_br.relatorios_de(f, vazia, vazia)):
+        caminho.write_text("{}", encoding="utf-8")
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == []

@@ -5,8 +5,10 @@
 A fila dos EUA confere as entradas e os exercícios pela reserva dos EUA (FSDS, 2011 a 2024); aqui, as entradas são os
 arquivos que a montagem da base lê (a DFP e o FCA de 2010 a 2023 e o cadastro, do manifesto versionado
 data/manifesto_brutos.csv) e a série do CDI, e os exercícios ficam dentro do lacre do produto (`chiocca.v2.lacre`, até
-2023). A regra de um experimento por vez vale para as duas filas juntas. Este módulo só valida e gera os documentos: não
-roda nada.
+2023). A regra de um experimento por vez vale para as duas filas juntas: `pode_rodar` recusa rodar uma ficha do Brasil
+enquanto houver uma ficha aprovada sem o resultado e o relatório curto em qualquer das duas filas (`em_andamento`), e o
+comando dos EUA recusa rodar enquanto houver uma do Brasil. Este módulo só valida e gera os documentos das fichas: não
+roda nada (o comando é `python -m chiocca.laboratorio.brasil`).
 
 Uso:
   python -m chiocca.laboratorio.ficha_br --documentos   (gera os documentos das fichas)
@@ -18,17 +20,22 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
 from chiocca.base import RAIZ
-from chiocca.laboratorio import registro, saida
+from chiocca.laboratorio import procedencia, registro, saida
 from chiocca.v2 import lacre
 
 PASTA = RAIZ / "docs" / "laboratorio" / "brasil"
 PASTA_EN = RAIZ / "docs" / "en" / "lab" / "brazil"
+RESULTADOS = PASTA / "resultados"  # exceção no .gitignore aprovada por Roberto em 14/12/2026
+RELATORIOS = PASTA / "relatorios"
+RESULTADOS_EN = PASTA_EN / "results"
+RELATORIOS_EN = PASTA_EN / "reports"
 MANIFESTO = RAIZ / "data" / "manifesto_brutos.csv"
+LOCK = registro.LOCK
 CDI = "data/cdi_sgs4389.csv"
 PRIMEIRO_EXERCICIO = 2010
 ANOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
@@ -87,6 +94,105 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
     return registro.fichas(pasta)
+
+
+def resultado_de(f: Mapping[str, Any], resultados: Path = RESULTADOS) -> Path:
+    return registro.resultado_de(f, resultados)
+
+
+def relatorios_de(f: Mapping[str, Any], pt: Path = RELATORIOS, en: Path = RELATORIOS_EN) -> tuple[Path, Path]:
+    return registro.relatorios_de(f, pt, en)
+
+
+def problemas_da_fila(
+    pasta: Path = PASTA,
+    resultados: Path = RESULTADOS,
+    relatorios: Path = RELATORIOS,
+    relatorios_en: Path = RELATORIOS_EN,
+) -> list[str]:
+    """A fila do Brasil, com as regras da dos EUA (`registro.problemas_da_fila`): as sequências de 1 a n; cada ficha
+    antes da última aprovada, com o resultado e o relatório curto (PT e EN); resultado só de ficha aprovada."""
+    lidas = fichas(pasta)
+    out = [f"{p.name}: {x}" for p, f in lidas for x in problemas_da_ficha(f, p.name)]
+    if out:
+        return out
+    if [f["sequencia"] for _, f in lidas] != list(range(1, len(lidas) + 1)):
+        out.append("as sequências das fichas não são 1, 2, ..., n")
+    for i, (p, f) in enumerate(lidas):
+        if resultado_de(f, resultados).exists() and f["aprovacao"] is None:
+            out.append(f"{p.name}: resultado sem a aprovação de Roberto")
+        if i < len(lidas) - 1:
+            faltam = [
+                x.name
+                for x in (resultado_de(f, resultados), *relatorios_de(f, relatorios, relatorios_en))
+                if not x.exists()
+            ]
+            if faltam or f["aprovacao"] is None:
+                out.append(f"{p.name}: a próxima ficha só depois da aprovação, do resultado e do relatório ({faltam})")
+    return out
+
+
+def em_andamento(
+    pasta: Path,
+    resultados: Path,
+    relatorios: Path,
+    relatorios_en: Path,
+    exceto: str | None = None,
+) -> list[str]:
+    """As fichas aprovadas de uma fila sem o resultado ou sem o relatório curto (PT e EN): um experimento em andamento.
+    `exceto` deixa de fora a própria ficha que vai rodar."""
+    out = []
+    for p, f in fichas(pasta):
+        if f.get("aprovacao") is None or p.name == exceto:
+            continue
+        if not all(x.exists() for x in (resultado_de(f, resultados), *relatorios_de(f, relatorios, relatorios_en))):
+            out.append(p.name)
+    return out
+
+
+def em_andamento_no_brasil(exceto: str | None = None) -> list[str]:
+    return em_andamento(PASTA, RESULTADOS, RELATORIOS, RELATORIOS_EN, exceto)
+
+
+def em_andamento_nos_eua() -> list[str]:
+    return em_andamento(registro.PASTA, registro.RESULTADOS, registro.RELATORIOS, registro.RELATORIOS_EN)
+
+
+def pode_rodar(
+    id_: str,
+    versao: int,
+    pasta: Path = PASTA,
+    resultados: Path = RESULTADOS,
+    git: registro.Git = registro._git,
+    lock: Path = LOCK,
+    andamento_eua: Callable[[], list[str]] = em_andamento_nos_eua,
+) -> list[str]:
+    """Por que a ficha do Brasil ainda não pode rodar (lista vazia: pode), como `registro.pode_rodar`: a ficha
+    aprovada e commitada, a árvore limpa, a fila do Brasil sem problema, nenhum experimento em andamento na fila dos
+    EUA (a regra de um por vez vale para as duas), sem resultado anterior, o lock da ficha e as entradas da ficha
+    iguais às do manifesto versionado e do registro do CDI. Os SHA-256 dos arquivos locais são conferidos na execução
+    (`reserva_br.confere_entradas`), antes de ler a base."""
+    caminho = pasta / f"{id_}-v{versao}.json"
+    if not caminho.exists():
+        return [f"não há a ficha {caminho.name}"]
+    f = registro.le(caminho)
+    out = problemas_da_ficha(f, caminho.name)
+    if out:
+        return out
+    if git(["ls-files", "--error-unmatch", str(caminho)])[0] != 0:
+        out.append("a ficha não está commitada")
+    if git(["status", "--porcelain"])[1].strip():
+        out.append("há mudança local no repositório (código ou ficha)")
+    if f["aprovacao"] is None:
+        out.append("a ficha não tem a aprovação de Roberto registrada")
+    out += [x for x in problemas_da_fila(pasta, resultados) if not x.startswith(caminho.name)]
+    out += [f"um experimento em andamento na fila dos EUA: {x}" for x in andamento_eua()]
+    if resultado_de(f, resultados).exists():
+        out.append("o resultado já existe; uma nova versão exige uma ficha nova")
+    if f["ambiente"]["lock_sha256"] != procedencia.sha256(lock):
+        out.append("o lock não é o da ficha")
+    out += [f"a entrada {k} não tem o SHA-256 registrado" for k, v in f["entradas"].items() if sha_registrado(k) != v]
+    return out
 
 
 def documento(f: Mapping[str, Any], lang: str) -> str:

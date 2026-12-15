@@ -1,0 +1,190 @@
+"""A reserva do laboratório do Brasil (ajuste 2 da aprovação de Roberto de 14/12/2026 na ficha do BR-EXP-001): o
+experimento só lê a base pelo leitor com o lacre do produto (exercícios até 2023, versões entregues até 31/12/2024) e
+o leitor recusa o resto, como a reserva do laboratório dos EUA. Só dados sintéticos."""
+
+from __future__ import annotations
+
+import ast
+import hashlib
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from chiocca.base import RAIZ
+from chiocca.laboratorio import ficha_br, reserva_br
+from chiocca.laboratorio.brasil import br_exp_001
+from chiocca.v2 import lacre
+
+COLUNAS = ["dt_refer", "cd_cvm", "demonstracao", "ordem", "cd_conta", "ds_conta", "valor"]
+
+
+def _meta(linhas: list[tuple[Any, ...]]) -> pd.DataFrame:
+    t = pd.DataFrame(linhas, columns=["exercicio", "cd_cvm", "dt_refer", "dt_receb", "status"])
+    return t.assign(grupo="nao_financeira", plano="nao_financeiro", sem_receita=False, num_doc="")
+
+
+def _base(tmp_path: Path) -> Path:
+    """Uma base sintética com uma empresa-ano de exercício lacrado, uma versão entregue depois de 31/12/2024, uma
+    pendente do ENET (sem versão) e as contas de 2024 num arquivo que não pode ser aberto."""
+    meta = _meta(
+        [
+            (2023, "100", "2023-12-31", "2024-03-28", "ok"),
+            (2023, "200", "2023-12-31", "2025-01-10", "ok"),  # entregue depois do lacre
+            (2024, "100", "2024-12-31", "2025-03-27", "ok"),  # exercício lacrado
+            (2011, "300", "2011-12-31", None, "pendente_enet"),
+        ]
+    )
+    meta.to_csv(tmp_path / "empresa_ano.csv", index=False)
+    contas = pd.DataFrame(
+        [
+            ("2023-12-31", "100", "BPA", "ÚLTIMO", "1", "Ativo Total", 10.0),
+            ("2023-12-31", "200", "BPA", "ÚLTIMO", "1", "Ativo Total", 20.0),
+        ],
+        columns=COLUNAS,
+    )
+    contas.to_csv(tmp_path / "contas_2023.csv.gz", index=False)
+    (tmp_path / "contas_2024.csv.gz").write_bytes(b"lacrado: nunca aberto")
+    return tmp_path
+
+
+def _registra_leituras(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Troca o `read_csv` da reserva por um que anota o nome de cada arquivo aberto antes de abri-lo."""
+    abertos: list[str] = []
+    original = pd.read_csv
+
+    def le(caminho: Any, *a: Any, **k: Any) -> Any:
+        abertos.append(Path(caminho).name)
+        return original(caminho, *a, **k)
+
+    monkeypatch.setattr(reserva_br.pd, "read_csv", le)
+    return abertos
+
+
+def test_o_lacre_da_reserva_do_brasil_e_o_do_produto() -> None:
+    assert reserva_br.EXERCICIOS == range(2010, lacre.ULTIMO_EXERCICIO_LIBERADO + 1) == range(2010, 2024)
+    assert reserva_br.DATA_MAXIMA == lacre.DATA_REFERENCIA_MAXIMA.isoformat() == "2024-12-31"
+    assert reserva_br.EXERCICIOS == ficha_br.ANOS
+    assert reserva_br.BASE == RAIZ / "data" / "base"
+
+
+def test_a_tabela_das_empresa_anos_so_dentro_do_lacre(tmp_path: Path) -> None:
+    t = reserva_br.le_empresa_ano(_base(tmp_path))
+    assert sorted(zip(t.exercicio, t.cd_cvm)) == [(2011, "300"), (2023, "100")]
+    assert all(isinstance(x, str) for x in t.cd_cvm) and t.dt_receb.dropna().max() <= "2024-12-31"
+
+
+@pytest.mark.parametrize("ano", [2009, 2024, 2025])
+def test_exercicio_fora_do_lacre_e_recusado_antes_de_abrir(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, ano: int
+) -> None:
+    base = _base(tmp_path)
+    abertos = _registra_leituras(monkeypatch)
+    with pytest.raises(SystemExit, match="exercício fora de 2010 a 2023"):
+        reserva_br.le_contas(ano, _meta([]), base)
+    assert abertos == []
+
+
+def test_as_contas_so_das_empresa_anos_do_lacre(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    base = _base(tmp_path)
+    meta = reserva_br.le_empresa_ano(base)
+    abertos = _registra_leituras(monkeypatch)
+    contas = reserva_br.le_contas(2023, meta[meta.exercicio == 2023], base)
+    assert list(contas.cd_cvm) == ["100"]  # a versão entregue em 2025 não entra
+    assert abertos == ["contas_2023.csv.gz"]
+    with pytest.raises(SystemExit, match="não são todas do exercício 2023"):
+        reserva_br.le_contas(2023, meta, base)
+    tardia = _meta([(2023, "200", "2023-12-31", "2025-01-10", "ok")])
+    with pytest.raises(SystemExit, match="datas de entrega depois de 2024-12-31"):
+        reserva_br.le_contas(2023, tardia, base)
+    lacrada = _meta([(2024, "100", "2024-12-31", "2025-03-27", "ok")])
+    with pytest.raises(SystemExit, match="exercício fora"):
+        reserva_br.le_contas(2023, lacrada, base)
+    assert abertos == ["contas_2023.csv.gz"]
+
+
+def test_as_entradas_conferidas_sem_abrir_o_conteudo(tmp_path: Path) -> None:
+    brutos = tmp_path / "brutos"
+    brutos.mkdir()
+    (brutos / "dfp_cia_aberta_2010.zip").write_bytes(b"dfp")
+    cdi = tmp_path / "cdi.csv"
+    cdi.write_bytes(b"cdi")
+    sha = {"dfp": hashlib.sha256(b"dfp").hexdigest(), "cdi": hashlib.sha256(b"cdi").hexdigest()}
+    assert reserva_br.arquivo_da_entrada("fca_2023", brutos, cdi) == brutos / "fca_cia_aberta_2023.zip"
+    assert reserva_br.arquivo_da_entrada("cad_cia_aberta", brutos, cdi) == brutos / "cad_cia_aberta.csv"
+    assert reserva_br.confere_entradas({"dfp_2010": sha["dfp"], "cdi_sgs4389": sha["cdi"]}, brutos, cdi) == []
+    assert reserva_br.confere_entradas({"dfp_2010": sha["cdi"]}, brutos, cdi) == [
+        "dfp_cia_aberta_2010.zip não tem o SHA-256 da ficha"
+    ]
+    assert reserva_br.confere_entradas({"fca_2011": sha["dfp"]}, brutos, cdi) == ["falta fca_cia_aberta_2011.zip"]
+    for entrada in ("dfp_2024", "fca_2025", "dfp_2009"):
+        with pytest.raises(SystemExit, match="exercício fora"):
+            reserva_br.arquivo_da_entrada(entrada, brutos, cdi)
+    for entrada in ("fre_2023", "ipe_2020", "dfp_x"):
+        with pytest.raises(SystemExit, match="entrada desconhecida"):
+            reserva_br.arquivo_da_entrada(entrada, brutos, cdi)
+
+
+def _nomes(caminho: Path) -> tuple[set[str], set[str], set[str]]:
+    """Os módulos importados; os nomes usados (com os atributos qualificados, como `sinais_amostra.calcula`); e os
+    textos."""
+    arvore = ast.parse(caminho.read_text(encoding="utf-8"))
+    importados, usados, textos = set(), set(), set()
+    for no in ast.walk(arvore):
+        if isinstance(no, ast.Import):
+            importados |= {a.name for a in no.names}
+        elif isinstance(no, ast.ImportFrom):
+            importados |= {f"{no.module}.{a.name}" for a in no.names} | {no.module or ""}
+        elif isinstance(no, ast.Attribute):
+            usados.add(no.attr)
+            if isinstance(no.value, ast.Name):
+                usados.add(f"{no.value.id}.{no.attr}")
+        elif isinstance(no, ast.Name):
+            usados.add(no.id)
+        elif isinstance(no, ast.Constant) and isinstance(no.value, str):
+            textos.add(no.value)
+    return importados, usados, textos
+
+
+EXPERIMENTO = [RAIZ / "chiocca" / "laboratorio" / "brasil" / n for n in ("br_exp_001.py", "br_exp_001_textos.py")]
+
+
+def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
+    """Ajuste 2: nenhum outro caminho para a base (nem a leitura de `sinais_amostra.calcula`, nem a montagem, o armazém,
+    o leitor das tabelas da CVM ou os zips), e a leitura pela reserva."""
+    proibidos = {"read_csv", "read_parquet", "read_table", "read_json", "ZipFile", "sinais_amostra.calcula",
+                 "sinais_amostra.main", "sinais_amostra.BASE", "monta", "BASE", "BRUTOS", "Fontes", "armazem",
+                 "tabelas_cvm", "montar_base", "montar_base_ate_2023", "como_era"}  # fmt: skip
+    for p in EXPERIMENTO:
+        importados, usados, textos = _nomes(p)
+        assert not usados & proibidos, (p.name, usados & proibidos)
+        assert "zipfile" not in importados and not any("data/base" in x or "brutos" in x for x in textos), p.name
+        de_fora = [m for m in importados if m.startswith(("chiocca.cvm", "chiocca.base.", "chiocca.v2"))]
+        assert de_fora in ([], ["chiocca.base.RAIZ"]), p.name  # da base do produto, só a raiz do repositório
+    _, usados, _ = _nomes(EXPERIMENTO[0])
+    assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
+            "reserva_br.sha_da_base"} <= usados  # fmt: skip
+
+
+def test_o_experimento_nao_importa_o_estudo_2_nem_o_motor_v2() -> None:
+    """Ficha, decisão 1: o módulo do experimento não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2."""
+    for p in [*EXPERIMENTO, RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"]:
+        importados, _, _ = _nomes(p)
+        assert not [m for m in importados if "estudo2" in m or "motor_v2" in m or m.startswith("chiocca.eua")], p.name
+
+
+def test_a_execucao_limpa_le_pela_reserva_e_nunca_abre_o_lacrado(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    base = _base(tmp_path)
+    abertos = _registra_leituras(monkeypatch)
+    meta = reserva_br.le_empresa_ano(base)
+    meta = meta.assign(plano="outro")  # sem as contas do plano não financeiro, os sinais ficam sem valor
+
+    def ler(ano: int, ea: pd.DataFrame) -> pd.DataFrame:
+        return reserva_br.le_contas(ano, ea, base)
+
+    s, leituras = br_exp_001.execucao_limpa(meta, ler)
+    assert list(zip(s.exercicio, s.cd_cvm)) == [(2023, "100")] and leituras == [None]
+    assert abertos == ["empresa_ano.csv", "contas_2023.csv.gz"]
