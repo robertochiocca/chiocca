@@ -1,0 +1,543 @@
+"""O inventário dos SHA-256 citados no repositório e a trava dos dados brutos.
+
+Decisão de Roberto de 14/12/2026: o projeto registrava o SHA-256 de cada arquivo baixado, mas não guardava os bytes, e
+a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do BR-EXP-001 se perderam assim. Desde então:
+
+- todo download é guardado no branch órfão `dados-brutos` no mesmo dia, antes de ser usado, em
+  `brutos/<data do download>/<nome>`, com o manifesto (`manifesto.csv`); os PDFs ficam no repositório privado
+  `chiocca-dados-privados`, e o manifesto diz onde;
+- o inventário (`docs/auditoria/inventario_dados_brutos.json`, com os documentos em PT e EN gerados daqui) diz, para
+  cada SHA-256 citado no repositório, onde está a cópia ou se ela se perdeu, e o que cada perdido afeta;
+- a trava (`problemas_da_trava`, chamada pelo teste) falha se um arquivo versionado citar um SHA-256 que não esteja no
+  manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser que ele seja de um arquivo versionado no próprio
+  Git (código, listas, documentos), esteja na lista fixa de exceções de antes de 14/12/2026, que só diminui, ou esteja
+  declarado no inventário como gerado pelo código ou como lista lacrada. Os manifestos (`data/*manifesto*.csv`) não
+  aceitam declaração: todo SHA-256 deles é de arquivo baixado.
+
+Só lê o Git (os manifestos dos branches e os arquivos versionados); não abre nenhum arquivo de dados.
+
+Uso: `python -m chiocca.inventario_dados_brutos --documentos` (regera os documentos a partir do JSON) e
+`--conferir` (a trava e a conferência do JSON com os branches).
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import re
+import subprocess
+from collections.abc import Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+RAIZ = Path(__file__).resolve().parents[1]
+JSON = "docs/auditoria/inventario_dados_brutos.json"
+DOCUMENTOS = {"pt": "docs/auditoria/inventario-dados-brutos.md", "en": "docs/en/audit/raw-data-inventory.md"}
+RX = re.compile(r"(?<![0-9a-fA-F])[0-9a-f]{64}(?![0-9a-fA-F])")
+FORA_DO_ESCOPO = ("tests/", "web/tests/")  # dados sintéticos dos testes
+BINARIOS = (".pdf", ".png", ".jpg", ".jpeg", ".woff2", ".woff", ".ttf", ".zip", ".gz", ".parquet", ".ots", ".ico",
+            ".webp", ".pyc")  # fmt: skip
+BRANCHES = {"dados-brutos": ("manifesto.csv",),
+            "estudo-2-dados": ("estudo_2_manifesto.csv", "contingencia/enet-2026-11-07/manifesto.csv")}  # fmt: skip
+MANIFESTOS = re.compile(r"^data/[^/]*manifesto[^/]*\.csv$")
+SITUACOES = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git", "so-no-ambiente", "com-roberto",
+             "nao-guardada", "perdida")  # fmt: skip
+TIPOS = ("download-cvm", "download-bcb", "download-sec", "download-outro", "gerado", "lista", "versionado")
+DECLARAVEIS = ("gerado", "lista")  # tipos que a trava aceita por declaração no inventário (nunca nos manifestos)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Git
+
+
+def _git(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
+    r = subprocess.run(["git", "-C", str(raiz), *args], input=entrada, capture_output=True, check=False)
+    return r.stdout if r.returncode == 0 else None
+
+
+def do_branch(raiz: Path, branch: str, caminho: str) -> str:
+    """Um arquivo de um branch de dados (o remoto, se houver; senão o local). Sem o branch, a trava não roda."""
+    for ref in (f"origin/{branch}", branch):
+        b = _git(raiz, "show", f"{ref}:{caminho}")
+        if b is not None:
+            return b.decode("utf-8")
+    raise SystemExit(f"inventário: o branch {branch} não está neste clone (falta {caminho}); clone o histórico todo")
+
+
+def manifesto_dados_brutos(raiz: Path = RAIZ) -> list[dict[str, str]]:
+    return list(csv.DictReader(io.StringIO(do_branch(raiz, "dados-brutos", "manifesto.csv"))))
+
+
+def guardados(raiz: Path = RAIZ) -> dict[str, str]:
+    """SHA-256 -> branch, de todo arquivo nos manifestos do dados-brutos e do estudo-2-dados."""
+    out: dict[str, str] = {}
+    for branch, caminhos in BRANCHES.items():
+        for caminho in caminhos:
+            for linha in csv.DictReader(io.StringIO(do_branch(raiz, branch, caminho))):
+                for chave, valor in linha.items():
+                    if chave and chave.startswith("sha256") and valor and RX.fullmatch(valor):
+                        out.setdefault(valor, branch)
+    return out
+
+
+def historico(raiz: Path = RAIZ) -> set[str]:
+    """O SHA-256 de cada arquivo que já esteve versionado no histórico do HEAD (código, listas, documentos)."""
+    objetos = (_git(raiz, "rev-list", "--objects", "HEAD") or b"").decode().splitlines()
+    nomes = "\n".join(linha.split(" ", 1)[0] for linha in objetos).encode()
+    tipos = (_git(raiz, "cat-file", "--batch-check=%(objecttype) %(objectname)", entrada=nomes) or b"").decode()
+    blobs = [x.split()[1] for x in tipos.splitlines() if x.startswith("blob ")]
+    proc = subprocess.Popen(["git", "-C", str(raiz), "cat-file", "--batch"], stdin=subprocess.PIPE,
+                            stdout=subprocess.PIPE)  # fmt: skip
+    assert proc.stdin is not None and proc.stdout is not None
+    out = set()
+    for blob in blobs:
+        proc.stdin.write(f"{blob}\n".encode())
+        proc.stdin.flush()
+        tamanho = int(proc.stdout.readline().split()[2])
+        out.add(hashlib.sha256(proc.stdout.read(tamanho)).hexdigest())
+        proc.stdout.read(1)
+    proc.stdin.close()
+    proc.wait()
+    return out
+
+
+def arquivos_no_escopo(raiz: Path = RAIZ) -> list[str]:
+    todos = (_git(raiz, "ls-files") or b"").decode().splitlines()
+    return [a for a in todos if not a.startswith(FORA_DO_ESCOPO) and not a.lower().endswith(BINARIOS)]
+
+
+def citados(raiz: Path = RAIZ, arquivos: Iterable[str] | None = None) -> dict[str, list[str]]:
+    """SHA-256 -> arquivos versionados que o citam (o conteúdo da árvore de trabalho)."""
+    out: dict[str, set[str]] = {}
+    for a in arquivos if arquivos is not None else arquivos_no_escopo(raiz):
+        p = raiz / a
+        if not p.is_file():
+            continue
+        for s in set(RX.findall(p.read_bytes().decode("utf-8", "replace"))):
+            out.setdefault(s, set()).add(a)
+    return {s: sorted(v) for s, v in out.items()}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A trava
+
+
+def le_inventario(raiz: Path = RAIZ) -> dict[str, Any]:
+    return dict(json.loads((raiz / JSON).read_text(encoding="utf-8")))
+
+
+def sem_copia(cit: Mapping[str, Iterable[str]], guardado: Iterable[str], versionado: Iterable[str],
+              excecoes: Iterable[str], declarados: Iterable[str]) -> list[str]:  # fmt: skip
+    """Os SHA-256 citados que não estão guardados, nem versionados, nem nas exceções, nem declarados."""
+    ok = set(guardado) | set(versionado) | set(excecoes) | set(declarados)
+    return [f"{s} sem cópia guardada, citado em {', '.join(sorted(a))}" for s, a in sorted(cit.items()) if s not in ok]
+
+
+def manifestos_sem_copia(cit: Mapping[str, Iterable[str]], guardado: Iterable[str], versionado: Iterable[str],
+                         excecoes: Iterable[str]) -> list[str]:  # fmt: skip
+    """Nos manifestos de download, todo SHA-256 é de arquivo baixado: a declaração de gerado não vale."""
+    ok = set(guardado) | set(versionado) | set(excecoes)
+    out = []
+    for s, arqs in sorted(cit.items()):
+        nos_manifestos = sorted(a for a in arqs if MANIFESTOS.match(a))
+        if nos_manifestos and s not in ok:
+            out.append(f"{s} está em {', '.join(nos_manifestos)} sem cópia guardada")
+    return out
+
+
+def excecoes_so_diminuem(versoes: list[set[str]]) -> list[str]:
+    """`versoes` da mais nova para a mais velha; cada uma tem de caber na anterior."""
+    out = []
+    for i in range(len(versoes) - 1):
+        novas = versoes[i] - versoes[i + 1]
+        if novas:
+            out.append(f"a lista de exceções cresceu: {', '.join(sorted(novas))}")
+    return out
+
+
+def versoes_das_excecoes(raiz: Path = RAIZ) -> list[set[str]]:
+    """A lista da árvore de trabalho e a de cada commit que mudou o JSON, da mais nova para a mais velha."""
+    versoes = [set(le_inventario(raiz)["excecoes"])]
+    commits = (_git(raiz, "log", "--format=%H", "--", JSON) or b"").decode().split()
+    for c in commits:
+        b = _git(raiz, "show", f"{c}:{JSON}")
+        if b is not None:
+            versoes.append(set(json.loads(b.decode("utf-8"))["excecoes"]))
+    return versoes
+
+
+def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str], versionado: set[str]) -> list[str]:
+    """O JSON confere com os branches e com o Git: cada situação é a que dá para conferir daqui."""
+    out = []
+    vistos = set()
+    for item in inv["itens"]:
+        s, situacao, tipo = item["sha256"], item["situacao"], item["tipo"]
+        if s in vistos:
+            out.append(f"{s} repetido no inventário")
+        vistos.add(s)
+        if situacao not in SITUACOES or tipo not in TIPOS:
+            out.append(f"{s}: situação {situacao!r} ou tipo {tipo!r} desconhecido")
+        if situacao in ("dados-brutos", "estudo-2-dados") and guardado.get(s) != situacao:
+            out.append(f"{s} marcado como {situacao}, mas não está no manifesto desse branch")
+        if situacao == "git" and s not in versionado:
+            out.append(f"{s} marcado como versionado, mas não está no histórico do Git")
+        if situacao not in ("dados-brutos", "estudo-2-dados") and s in guardado:
+            out.append(f"{s} marcado como {situacao}, mas está no {guardado[s]}")
+        if situacao not in ("dados-brutos", "estudo-2-dados", "git") and s in versionado:
+            out.append(f"{s} marcado como {situacao}, mas está no histórico do Git")
+        if situacao == "perdida" and not item.get("afeta"):
+            out.append(f"{s} perdido sem o que afeta")
+    excecoes = set(inv["excecoes"])
+    if sorted(excecoes) != list(inv["excecoes"]):
+        out.append("a lista de exceções não está em ordem ou tem repetidos")
+    por_sha = {i["sha256"]: i for i in inv["itens"]}
+    for s in sorted(excecoes):
+        item = por_sha.get(s)
+        if item is None or not item["tipo"].startswith("download") or item["situacao"] in ("dados-brutos", "git"):
+            out.append(f"{s} nas exceções sem ser download sem cópia no dados-brutos")
+    return out
+
+
+def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
+    inv = le_inventario(raiz)
+    guardado = guardados(raiz)
+    versionado = historico(raiz)
+    cit = citados(raiz)
+    excecoes = set(inv["excecoes"])
+    declarados = {i["sha256"] for i in inv["itens"] if i["tipo"] in DECLARAVEIS}
+    return (sem_copia(cit, guardado, versionado, excecoes, declarados)
+            + manifestos_sem_copia(cit, guardado, versionado, excecoes)
+            + excecoes_so_diminuem(versoes_das_excecoes(raiz))
+            + problemas_do_inventario(inv, guardado, versionado))  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Os documentos
+
+ROTULOS = {
+    "pt": {
+        "dados-brutos": "guardada no `dados-brutos`",
+        "estudo-2-dados": "guardada no `estudo-2-dados`",
+        "chiocca-dados-privados": "no `chiocca-dados-privados`",
+        "git": "versionada no Git (o próprio arquivo)",
+        "so-no-ambiente": "só no ambiente de trabalho",
+        "com-roberto": "com Roberto (lista lacrada)",
+        "nao-guardada": "não guardada (gerada pelo código)",
+        "perdida": "perdida",
+        "download-cvm": "download da CVM",
+        "download-bcb": "download do Banco Central",
+        "download-sec": "download da SEC",
+        "download-outro": "outro download",
+        "gerado": "gerado pelo código",
+        "lista": "lista lacrada",
+        "versionado": "arquivo versionado",
+    },
+    "en": {
+        "dados-brutos": "kept in `dados-brutos`",
+        "estudo-2-dados": "kept in `estudo-2-dados`",
+        "chiocca-dados-privados": "in `chiocca-dados-privados`",
+        "git": "versioned in Git (the file itself)",
+        "so-no-ambiente": "only in the working environment",
+        "com-roberto": "with Roberto (sealed list)",
+        "nao-guardada": "not kept (generated by the code)",
+        "perdida": "lost",
+        "download-cvm": "CVM download",
+        "download-bcb": "Central Bank download",
+        "download-sec": "SEC download",
+        "download-outro": "other download",
+        "gerado": "generated by the code",
+        "lista": "sealed list",
+        "versionado": "versioned file",
+    },
+}
+
+
+def _n(x: int, lang: str) -> str:
+    s = f"{x:,}"
+    return s.replace(",", ".") if lang == "pt" else s
+
+
+def _d(iso: str, lang: str) -> str:
+    if not iso:
+        return "—"
+    return f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}" if lang == "pt" else iso
+
+
+def _citado(item: Mapping[str, Any], lang: str) -> str:
+    arqs = [a for a in item["citado_em"] if not a.startswith("docs/en/")] or list(item["citado_em"])
+    mais = len(item["citado_em"]) - 1
+    extra = (f" e mais {mais}" if lang == "pt" else f" and {mais} more") if mais > 0 else ""
+    return f"`{arqs[0]}`{extra}"
+
+
+def _tabela(itens: list[Mapping[str, Any]], lang: str, afeta: bool) -> list[str]:
+    if lang == "pt":
+        cab = ["Arquivo", "Baixado em", "SHA-256", "Citado em"] + (["O que afeta"] if afeta else [])
+    else:
+        cab = ["File", "Downloaded on", "SHA-256", "Cited in"] + (["What it affects"] if afeta else [])
+    out = ["| " + " | ".join(cab) + " |", "|" + " --- |" * len(cab)]
+    for i in itens:
+        linha = [f"`{i['arquivo']}`", _d(i.get("baixado_em", ""), lang), f"`{i['sha256']}`", _citado(i, lang)]
+        if afeta:
+            linha.append(i["afeta"][lang] if i.get("afeta") else "—")
+        out.append("| " + " | ".join(linha) + " |")
+    return out
+
+
+TEXTO: dict[str, dict[str, Any]] = {
+    "pt": {
+        "titulo": "# Inventário dos dados brutos ({data})",
+        "intro": (
+            "Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquivo baixado, mas não "
+            "guardava os bytes, e a CVM serve só a versão do dia: as cópias de 07/11/2026 de cinco entradas do "
+            "BR-EXP-001 se perderam assim. Este inventário diz, para cada SHA-256 citado no repositório, onde está a "
+            "cópia ou se ela se perdeu, e o que cada perdido afeta. Gerado de `{json}` por "
+            "`python -m chiocca.inventario_dados_brutos --documentos`; a varredura foi feita no commit `{commit}`, em "
+            "todos os arquivos versionados, menos os dos testes (`tests/` e `web/tests/`, com dados sintéticos) e os "
+            "binários."
+        ),
+        "arquivo": "## O arquivo dos dados brutos",
+        "branch": (
+            "- **Branch órfão `dados-brutos`** (commit `{commit}`): só se acrescenta, nada é substituído nem apagado, "
+            "e o envio é sem force push. Cada arquivo fica em `brutos/<data do download>/<nome>`, com o manifesto "
+            "(`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está "
+            "registrado). Primeira entrada, de {data}: {arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com "
+            "{maior_bytes} bytes. Todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os "
+            "exercícios lacrados foram guardados sem abrir."
+        ),
+        "por_data": "- Por data do download: {lista}.",
+        "iguais": (
+            "- Das {total} cópias de `data/manifesto_brutos.csv` que estavam no ambiente (baixadas de novo em "
+            "23/11/2026), {iguais} têm os mesmos bytes da cópia registrada; as outras {diferentes} têm bytes "
+            "diferentes, e a cópia registrada está na lista dos perdidos."
+        ),
+        "privados": (
+            "- **PDFs**: nenhum PDF entra no Git. Os {arquivos} PDFs da Resolução CVM 80 ({bytes} bytes) estão no "
+            "repositório privado `chiocca-dados-privados` (commit `{commit}`), e o manifesto do `dados-brutos` diz "
+            "onde."
+        ),
+        "sec": (
+            "- **Dados da SEC**: ficam de fora, por enquanto, por decisão de Roberto. São {arquivos} arquivos, "
+            "{bytes} bytes: os {fsds} trimestres do FSDS ({fsds_bytes} bytes), só no ambiente de trabalho, e o "
+            "histórico de entregas do EDGAR de 29/11/2026 ({sub_bytes} bytes), já guardado no "
+            "`chiocca-dados-privados`. O pacote Python do manifesto dos EUA ({era_bytes} bytes) também está só no "
+            "ambiente."
+        ),
+        "regra": (
+            "- **Daqui em diante**: todo download é guardado no `dados-brutos` no mesmo dia, antes de ser usado (um "
+            "download novo do mesmo arquivo entra numa pasta de data nova, ao lado do antigo)."
+        ),
+        "resumo": "## Resumo",
+        "resumo_cab": ["Situação da cópia", "SHA-256 citados"],
+        "total": "Total",
+        "perdidos": "## Os perdidos",
+        "perdidos_intro": (
+            "Arquivos baixados cuja cópia não está em lugar nenhum. Ficam na lista fixa de exceções da trava, que só "
+            "diminui."
+        ),
+        "perdidos_cvm": "### Entradas da CVM",
+        "perdidos_outros": "### Outros downloads",
+        "sec_titulo": "## Os dados da SEC, fora por enquanto",
+        "sec_intro": (
+            "Também estão na lista fixa de exceções: a trava recusa qualquer SHA-256 novo da SEC até a decisão de "
+            "Roberto."
+        ),
+        "gerados": "## Gerados pelo código e listas lacradas",
+        "gerados_intro": (
+            "Não são arquivos baixados: saem do código a partir das entradas, ou são as listas que ficam com Roberto. "
+            "A trava aceita um SHA-256 desses só se ele estiver declarado aqui, e nunca num manifesto de download."
+        ),
+        "trava": "## A trava",
+        "trava_texto": (
+            "O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) "
+            "citar um SHA-256 que não esteja no manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser "
+            "que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista "
+            "fixa de exceções, os {excecoes} perdidos e dados da SEC de antes de 14/12/2026, que só diminui (o teste "
+            "compara com cada versão anterior do JSON); ou (3) esteja declarado neste inventário como gerado pelo "
+            "código ou como lista lacrada. Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) "
+            "não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha."
+        ),
+        "todos": "## Os outros SHA-256 citados",
+        "todos_intro": "Cada SHA-256 citado que tem cópia guardada, por situação.",
+        "detalhes": "{rotulo}: {n}",
+        "cab_git": ["Arquivo no Git", "SHA-256", "Citado em"],
+    },
+    "en": {
+        "titulo": "# Raw data inventory ({data})",
+        "intro": (
+            "Roberto's decision of 2026-12-14. The project recorded the SHA-256 of each downloaded file but did not "
+            "keep the bytes, and the CVM serves only the version of the day: the 2026-11-07 copies of five BR-EXP-001 "
+            "inputs were lost that way. This inventory says, for each SHA-256 cited in the repository, where the copy "
+            "is or whether it was lost, and what each lost one affects. Generated from `{json}` by "
+            "`python -m chiocca.inventario_dados_brutos --documentos`; the scan was made on commit `{commit}`, in all "
+            "versioned files except the test ones (`tests/` and `web/tests/`, with synthetic data) and the binaries."
+        ),
+        "arquivo": "## The raw data archive",
+        "branch": (
+            "- **Orphan branch `dados-brutos`** (commit `{commit}`): append only, nothing is replaced or deleted, and "
+            "it is pushed without force push. Each file is in `brutos/<download date>/<name>`, with the manifest "
+            "(`manifesto.csv`: name, address, download date and time, size, SHA-256, where it is and where it is "
+            "already registered). First entry, of {data}: {arquivos} files, {bytes} bytes; the largest is `{maior}`, "
+            "with {maior_bytes} bytes. All were copied without opening, with the SHA-256 checked after copying; the "
+            "sealed fiscal years were kept without opening."
+        ),
+        "por_data": "- By download date: {lista}.",
+        "iguais": (
+            "- Of the {total} copies of `data/manifesto_brutos.csv` that were in the environment (downloaded again on "
+            "2026-11-23), {iguais} have the same bytes as the registered copy; the other {diferentes} have different "
+            "bytes, and the registered copy is in the list of lost files."
+        ),
+        "privados": (
+            "- **PDFs**: no PDF goes into Git. The {arquivos} PDFs of CVM Resolution 80 ({bytes} bytes) are in the "
+            "private repository `chiocca-dados-privados` (commit `{commit}`), and the `dados-brutos` manifest says "
+            "where."
+        ),
+        "sec": (
+            "- **SEC data**: they stay out for now, by Roberto's decision. They are {arquivos} files, {bytes} bytes: "
+            "the {fsds} FSDS quarters ({fsds_bytes} bytes), only in the working environment, and the EDGAR "
+            "submissions history of 2026-11-29 ({sub_bytes} bytes), already kept in `chiocca-dados-privados`. The "
+            "Python package of the US manifest ({era_bytes} bytes) is also only in the environment."
+        ),
+        "regra": (
+            "- **From now on**: every download is kept in `dados-brutos` on the same day, before it is used (a new "
+            "download of the same file goes into a new date folder, next to the old one)."
+        ),
+        "resumo": "## Summary",
+        "resumo_cab": ["Status of the copy", "SHA-256 cited"],
+        "total": "Total",
+        "perdidos": "## The lost files",
+        "perdidos_intro": (
+            "Downloaded files whose copy is nowhere. They are in the lock's fixed list of exceptions, which only "
+            "shrinks."
+        ),
+        "perdidos_cvm": "### CVM inputs",
+        "perdidos_outros": "### Other downloads",
+        "sec_titulo": "## The SEC data, out for now",
+        "sec_intro": (
+            "They are also in the fixed list of exceptions: the lock refuses any new SEC SHA-256 until Roberto decides."
+        ),
+        "gerados": "## Generated by the code and sealed lists",
+        "gerados_intro": (
+            "They are not downloaded files: they come out of the code from the inputs, or they are the lists that stay "
+            "with Roberto. The lock accepts such a SHA-256 only if it is declared here, and never in a download "
+            "manifest."
+        ),
+        "trava": "## The lock",
+        "trava_texto": (
+            "The test `tests/test_inventario_dados_brutos.py` fails if a versioned file (except the test ones) cites a "
+            "SHA-256 that is not in the `dados-brutos` manifest nor in the `estudo-2-dados` ones, unless: (1) it "
+            "belongs to a file versioned in Git itself (code, lists, documents); (2) it is in the fixed list of "
+            "exceptions, the {excecoes} lost files and SEC data from before 2026-12-14, which only shrinks (the test "
+            "compares it with each earlier version of the JSON); or (3) it is declared in this inventory as generated "
+            "by the code or as a sealed list. In the download manifests (`data/*manifesto*.csv`), declaration (3) "
+            "does not count. The test reads the manifests of both branches through Git; without them in the clone, it "
+            "fails."
+        ),
+        "todos": "## The other cited SHA-256",
+        "todos_intro": "Each cited SHA-256 that has a kept copy, by status.",
+        "detalhes": "{rotulo}: {n}",
+        "cab_git": ["File in Git", "SHA-256", "Cited in"],
+    },
+}
+
+
+def documento(inv: Mapping[str, Any], lang: str) -> str:
+    t, r = TEXTO[lang], ROTULOS[lang]
+    db, pv, sec = inv["dados_brutos"], inv["privados"], inv["sec"]
+    itens = list(inv["itens"])
+    por = {s: [i for i in itens if i["situacao"] == s] for s in SITUACOES}
+    linhas = [t["titulo"].format(data=_d(inv["data"], lang)), "",
+              t["intro"].format(json=JSON, commit=inv["commit_varrido"]), "", t["arquivo"], ""]  # fmt: skip
+    datas = ", ".join(f"{_d(d, lang)}: {_n(n, lang)}" for d, n in sorted(db["por_data"].items()))
+    copias, iguais = db["copias_do_manifesto_de_07_11"], db["iguais_ao_registro"]
+    linhas += [
+        t["branch"].format(
+            commit=db["commit"],
+            data=_d(inv["data"], lang),
+            arquivos=_n(db["arquivos"], lang),
+            bytes=_n(db["bytes"], lang),
+            maior=db["maior"]["caminho"],
+            maior_bytes=_n(db["maior"]["bytes"], lang),
+        ),
+        t["por_data"].format(lista=datas),
+        t["iguais"].format(total=_n(copias, lang), iguais=_n(iguais, lang), diferentes=_n(copias - iguais, lang)),
+        t["privados"].format(arquivos=_n(pv["arquivos"], lang), bytes=_n(pv["bytes"], lang), commit=pv["commit"]),
+        t["sec"].format(
+            arquivos=_n(sec["arquivos"], lang),
+            bytes=_n(sec["bytes"], lang),
+            fsds=_n(sec["fsds_arquivos"], lang),
+            fsds_bytes=_n(sec["fsds_bytes"], lang),
+            sub_bytes=_n(sec["submissions_bytes"], lang),
+            era_bytes=_n(sec["pacote_python_bytes"], lang),
+        ),
+        t["regra"],
+        "",
+        t["resumo"],
+        "",
+        "| " + " | ".join(t["resumo_cab"]) + " |",
+        "| --- | ---: |",
+    ]
+    for s in SITUACOES:
+        if por[s]:
+            linhas.append(f"| {r[s]} | {_n(len(por[s]), lang)} |")
+    linhas += [f"| **{t['total']}** | **{_n(len(itens), lang)}** |", ""]
+    perdidos = por["perdida"]
+    cvm = [i for i in perdidos if i["tipo"] in ("download-cvm", "download-bcb")]
+    outros = [i for i in perdidos if i not in cvm]
+    linhas += [t["perdidos"], "", t["perdidos_intro"], "", t["perdidos_cvm"], ""]
+    linhas += _tabela(cvm, lang, afeta=True)
+    linhas += ["", t["perdidos_outros"], ""]
+    linhas += _tabela(outros, lang, afeta=True)
+    secs = [i for i in itens if i["tipo"] == "download-sec" and i["situacao"] != "perdida"]
+    secs += [i for i in itens if i["tipo"] == "download-outro" and i["situacao"] == "so-no-ambiente"]
+    linhas += ["", t["sec_titulo"], "", t["sec_intro"], ""]
+    linhas += _tabela(secs, lang, afeta=True)
+    gerados = [i for i in itens if i["tipo"] in DECLARAVEIS]
+    linhas += ["", t["gerados"], "", t["gerados_intro"], ""]
+    cab = ["Arquivo", "Situação", "SHA-256", "O que é"] if lang == "pt" else ["File", "Status", "SHA-256", "What it is"]
+    linhas += ["| " + " | ".join(cab) + " |", "|" + " --- |" * len(cab)]
+    for i in gerados:
+        linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]} |")
+    linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), ""]
+    linhas += [t["todos"], "", t["todos_intro"], ""]
+    for s in ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git"):
+        grupo = [i for i in por[s] if i["tipo"] not in DECLARAVEIS and i not in secs]
+        if not grupo:
+            continue
+        linhas += ["<details>", f"<summary>{t['detalhes'].format(rotulo=r[s], n=_n(len(grupo), lang))}</summary>", ""]
+        if s == "git":
+            linhas += ["| " + " | ".join(t["cab_git"]) + " |", "| --- | --- | --- |"]
+            linhas += [f"| `{i['arquivo']}` | `{i['sha256']}` | {_citado(i, lang)} |" for i in grupo]
+        else:
+            linhas += _tabela(grupo, lang, afeta=False)
+        linhas += ["", "</details>", ""]
+    return "\n".join(linhas).rstrip("\n") + "\n"
+
+
+def grava_documentos(raiz: Path = RAIZ) -> None:
+    inv = le_inventario(raiz)
+    for lang, caminho in DOCUMENTOS.items():
+        (raiz / caminho).write_text(documento(inv, lang), encoding="utf-8")
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--documentos", action="store_true", help="regera os documentos PT e EN a partir do JSON")
+    ap.add_argument("--conferir", action="store_true", help="roda a trava e confere o JSON com os branches")
+    a = ap.parse_args(argv)
+    if a.documentos:
+        grava_documentos()
+    if a.conferir:
+        problemas = problemas_da_trava()
+        for p in problemas:
+            print(p)
+        print(f"{len(problemas)} problemas")
+        return 1 if problemas else 0
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
