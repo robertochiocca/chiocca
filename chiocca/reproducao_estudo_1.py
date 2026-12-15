@@ -18,8 +18,14 @@ Passos de `rodar`, numa pasta nova fora do repositório:
 6. compara cada folha do JSON regerado com a do registrado (mesmo tipo e mesmo valor, sem tolerância); só ficam fora a
    hora do início e a do fim da execução.
 
-Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos`
-(regera os documentos PT e EN a partir do JSON).
+A primeira execução parou no passo 4: 210 versões do ENET nunca tinham sido guardadas. A emenda de Roberto de 15/12/2026
+(`emenda` no JSON, escrita por `python -m chiocca.reproducao_estudo_1 emenda` e enviada num commit próprio antes da
+segunda execução) fixa as versões do ENET: as 154 cópias de 23 e 24/11/2026 e as 210 baixadas e guardadas em 15/12/2026
+por `chiocca.enet_guardado`. A segunda execução usa só essa lista, com a mesma regra, e grava o resultado na emenda; o
+da primeira fica como foi gravado.
+
+Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda` e
+`python -m chiocca.reproducao_estudo_1 --documentos` (regera os documentos PT e EN a partir do JSON).
 """
 
 from __future__ import annotations
@@ -47,6 +53,28 @@ PRIMEIRO, ULTIMO = 2010, 2023
 DATA_DAS_TROCAS = "2026-11-23"  # as cópias guardadas no lugar das de 07/11/2026 que se perderam
 EXCLUIDAS = (("execucao", "inicio_utc"), ("execucao", "fim_utc"))  # a hora da execução, não um resultado
 SAIDA = "resultados/sinais_empresa_ano.csv"  # o resultado empresa a empresa (alerta por companhia: nunca público)
+DATA_DA_EMENDA = "2026-12-15"  # a emenda de Roberto depois da parada no ENET
+DATAS_DO_ENET = ("2026-11-23", "2026-11-24")  # as cópias do ENET guardadas antes da primeira execução
+MANIFESTO_DO_ENET = "data/enet_manifesto.csv"  # o SHA-256 de cada download guardado do ENET (chiocca.enet_guardado)
+# As palavras de Roberto na emenda (PT, como ele escreveu; EN, a tradução, com as datas em dia/mês como no original).
+PALAVRAS_DA_EMENDA = {
+    "pt": [
+        "as entradas são as cópias guardadas: as de 07/11 que sobraram ou foram recuperadas; no lugar das outras, as "
+        "de 23/11; as 154 versões do ENET de 23 e 24/11; e as 210 de 15/12",
+        "o que o teste mostra: se as cópias guardadas hoje reproduzem cada número registrado do estudo 1, e não que as "
+        "cópias de 07/11 reproduziriam",
+        "a evidência a favor de os documentos do ENET não mudarem: no item 3, o documento 112049 do ENET e os três do "
+        "IPE voltaram com os mesmos bytes. É evidência, não prova.",
+    ],
+    "en": [
+        "the inputs are the kept copies: the ones of 07/11 that remained or were recovered; in place of the others, "
+        "the ones of 23/11; the 154 ENET versions of 23 and 24/11; and the 210 of 15/12",
+        "what the test shows: whether the copies kept today reproduce every registered number of study 1, and not "
+        "that the copies of 07/11 would",
+        "the evidence in favour of the ENET documents not changing: in item 3, ENET document 112049 and the three IPE "
+        "ones came back with the same bytes. It is evidence, not proof.",
+    ],
+}
 # a montagem do ponto de entrada de 2010 a 2023 (chiocca/montar_base_ate_2023.py), que não existia no commit
 MONTAGEM = ["-c", "from chiocca import base, montar_base; from chiocca.cvm import Fontes; "
             "f = Fontes(base.BRUTOS, base.CACHE_ENET); m = montar_base.monta(f, range(2010, 2024)); "
@@ -104,6 +132,24 @@ def enet_guardado(dados_brutos: Sequence[Mapping[str, str]]) -> dict[str, dict[s
 
 def pendentes(texto: str) -> list[tuple[str, int]]:
     return [(p[0], int(p[1])) for p in (linha.split() for linha in texto.splitlines()) if p]
+
+
+def enet_da_emenda(
+    dados_brutos: Sequence[Mapping[str, str]], faltam: Sequence[Mapping[str, Any]]
+) -> list[dict[str, str]]:
+    """As versões do ENET da emenda: as cópias de 23 e 24/11/2026 e, das que faltaram, as guardadas em 15/12/2026."""
+    pedidas = {str(f["num_doc"]) for f in faltam}
+    out = []
+    for n, r in enet_guardado(dados_brutos).items():
+        data = r["caminho"].split("/")[1]
+        if data in DATAS_DO_ENET or (n in pedidas and data == DATA_DA_EMENDA):
+            out.append({"num_doc": n, "caminho": r["caminho"], "sha256": r["sha256"]})
+    sem = pedidas - {e["num_doc"] for e in out}
+    if sem:
+        raise SystemExit(
+            f"reprodução do estudo 1: {len(sem)} das versões que faltaram não estão guardadas de {DATA_DA_EMENDA}"
+        )
+    return sorted(out, key=lambda e: int(e["num_doc"]))
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -211,10 +257,20 @@ def _roda(codigo: Path, argumentos: Sequence[str], log: Path) -> None:
         raise SystemExit(f"reprodução do estudo 1: python {' '.join(argumentos)} saiu com {r.returncode} (veja {log})")
 
 
+def vaga(dados: Mapping[str, Any]) -> str:
+    """Onde entra o resultado: o da primeira execução, ou o da emenda, se a primeira parou no ENET e a emenda existe."""
+    if dados.get("resultado") is None:
+        return "primeira"
+    emenda = dados.get("emenda")
+    if emenda is not None and emenda.get("resultado") is None and "parou" in dados["resultado"]:
+        return "emenda"
+    raise SystemExit("reprodução do estudo 1: o resultado já está registrado; a conferência roda uma vez por regra")
+
+
 def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
     dados = le(raiz)
-    if dados.get("resultado") is not None:
-        raise SystemExit("reprodução do estudo 1: o resultado já está registrado; a conferência roda uma vez")
+    onde = vaga(dados)
+    alvo = dados if onde == "primeira" else dados["emenda"]
     if pasta.exists() and any(pasta.iterdir()):
         raise SystemExit(f"reprodução do estudo 1: {pasta} não está vazia")
     pasta.mkdir(parents=True, exist_ok=True)
@@ -231,10 +287,12 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
         copia_do_branch(raiz, e["caminho"], e["sha256"], brutos / e["arquivo"])
     _roda(codigo, MONTAGEM, log)
     pedidos = pendentes((cache / "pendentes.txt").read_text(encoding="utf-8"))
-    guardado = enet_guardado(db)
-    faltam = [{"num_doc": n, "versao": v} for n, v in pedidos if n not in guardado]
+    guardado: Mapping[str, Mapping[str, str]] = (
+        enet_guardado(db) if onde == "primeira" else {e["num_doc"]: e for e in dados["emenda"]["enet"]}
+    )
+    faltam: list[dict[str, Any]] = [{"num_doc": n, "versao": v} for n, v in pedidos if n not in guardado]
     if faltam:
-        dados["resultado"] = {
+        alvo["resultado"] = {
             "inicio_utc": inicio,
             "fim_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "arquivos_registrados_conferidos": n_registrados,
@@ -246,10 +304,10 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
         print(f"parou antes dos sinais: {len(faltam)} das {len(pedidos)} versões do ENET pedidas não estão no "
               "dados-brutos (lista no JSON)")  # fmt: skip
         return 2
-    enet = []
+    enet: list[dict[str, Any]] = []
     for n, versao in pedidos:
         g = guardado[n]
-        copia_do_branch(raiz, g["caminho"], g["sha256"], cache / g["arquivo"])
+        copia_do_branch(raiz, g["caminho"], g["sha256"], cache / Path(g["caminho"]).name)
         enet.append({"num_doc": n, "versao": versao, "caminho": g["caminho"], "sha256": g["sha256"]})
     _roda(codigo, MONTAGEM, log)
     if pendentes((cache / "pendentes.txt").read_text(encoding="utf-8")):
@@ -260,7 +318,7 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
     regerado = json.loads((codigo / NUMEROS).read_text(encoding="utf-8"))
     comp = compara(registrado, regerado)
     saida = (codigo / SAIDA).read_bytes()
-    dados["resultado"] = {
+    alvo["resultado"] = {
         "inicio_utc": inicio,
         "fim_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "arquivos_registrados_conferidos": n_registrados,
@@ -273,7 +331,7 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
     grava(dados, raiz)
     grava_documentos(raiz)
     print(f"folhas comparadas: {comp['comparadas']}; iguais: {comp['iguais']}; diferentes: {len(comp['diferentes'])}")
-    return 0 if dados["resultado"]["bate"] else 1
+    return 0 if alvo["resultado"]["bate"] else 1
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -318,6 +376,29 @@ def regra(raiz: Path = RAIZ) -> dict[str, Any]:
         "entradas": ent,
         "resultado": None,
     }
+
+
+def regra_da_emenda(dados: Mapping[str, Any], raiz: Path = RAIZ) -> dict[str, Any]:
+    """A emenda de 15/12/2026, escrita antes da segunda execução: as palavras de Roberto e as versões do ENET."""
+    primeira = dados.get("resultado") or {}
+    if "parou" not in primeira:
+        raise SystemExit("reprodução do estudo 1: a emenda só vale depois da parada da primeira execução no ENET")
+    enet = enet_da_emenda(_manifesto_dados_brutos(raiz), primeira["parou"]["faltam"])
+    por_data: dict[str, int] = {}
+    for e in enet:
+        data = e["caminho"].split("/")[1]
+        por_data[data] = por_data.get(data, 0) + 1
+    return {"decisao": DATA_DA_EMENDA, "palavras": PALAVRAS_DA_EMENDA, "manifesto_do_enet": MANIFESTO_DO_ENET,
+            "enet_por_data": dict(sorted(por_data.items())), "enet": enet, "resultado": None}  # fmt: skip
+
+
+def escreve_emenda(raiz: Path = RAIZ) -> None:
+    dados = le(raiz)
+    if "emenda" in dados:
+        raise SystemExit("reprodução do estudo 1: a emenda já está escrita")
+    dados["emenda"] = regra_da_emenda(dados, raiz)
+    grava(dados, raiz)
+    grava_documentos(raiz)
 
 
 T: dict[str, dict[str, str]] = {
@@ -579,7 +660,86 @@ def documento(dados: Mapping[str, Any], lang: str) -> str:
         linhas.append(t["nao_rodou"])
     else:
         linhas += _resultado(r, lang)
+    if "emenda" in dados:
+        linhas += ["", *_emenda(dados, lang)]
     return "\n".join(linhas) + "\n"
+
+
+def _emenda(dados: Mapping[str, Any], lang: str) -> list[str]:
+    t, em = E[lang], dados["emenda"]
+    por = em["enet_por_data"]
+    antes, novas = sum(n for d, n in por.items() if d in DATAS_DO_ENET), por.get(DATA_DA_EMENDA, 0)
+    data = _d(em["decisao"], lang)
+    out = [t["titulo"].format(data=data), "", t["aviso"], ""]
+    out += [f"> - {frase}" for frase in em["palavras"][lang]]
+    out += ["", t["item_3"].format(data=data), t["entradas"].format(n=len(dados["entradas"]), data=data),
+            t["enet"].format(n=len(em["enet"]), antes=antes, novas=novas, data=data), t["regra"], "",
+            t["resultado"], ""]  # fmt: skip
+    r = em.get("resultado")
+    return out + ([T[lang]["nao_rodou"]] if r is None else _resultado(r, lang))
+
+
+E: dict[str, dict[str, str]] = {
+    "pt": {
+        "titulo": "## Emenda de {data} (decisão de Roberto), antes da segunda execução",
+        "aviso": (
+            "A primeira execução parou no ENET, como a regra manda. A emenda foi escrita e enviada num commit "
+            "próprio, antes da segunda execução. Nas palavras de Roberto:"
+        ),
+        "item_3": (
+            "- O item 3 é o da recuperação dos documentos citados, de {data}, que está no "
+            "[inventário](inventario-dados-brutos.md)."
+        ),
+        "entradas": (
+            "- Nenhuma cópia de 07/11/2026 foi recuperada na busca curta de {data} (o resultado está no "
+            "[BR-18](registro-de-achados.md)): as entradas da DFP, do FCA e do cadastro são as {n} da tabela acima, "
+            "as mesmas da primeira execução."
+        ),
+        "enet": (
+            "- As {n} versões do ENET: as {antes} cópias de 23/11/2026 e 24/11/2026 e as {novas} que faltaram na "
+            "primeira execução, baixadas em {data} por `python -m chiocca.enet_guardado` e guardadas no "
+            "`dados-brutos` antes de rodar, com o SHA-256 em `data/enet_manifesto.csv`. O caminho e o SHA-256 de cada "
+            "uma estão no JSON. A segunda execução só copia versões dessa lista; se a montagem pedir outra, a "
+            "conferência para de novo antes dos sinais."
+        ),
+        "regra": (
+            "- A regra é a mesma da primeira execução: cada folha de `docs/resultados_numeros.json`, inclusive os "
+            "acertos, tem de sair exatamente igual. Se algum número diferir, a conferência para, o que diferiu é "
+            "relatado a Roberto (qual, quanto e por quê), e o estudo 1 continua como foi registrado."
+        ),
+        "resultado": "## Resultado da segunda execução",
+    },
+    "en": {
+        "titulo": "## Amendment of {data} (Roberto's decision), before the second run",
+        "aviso": (
+            "The first run stopped at ENET, as the rule requires. The amendment was written and sent in its own "
+            "commit, before the second run. In Roberto's words (translated; the dates are day/month, as in the "
+            "original):"
+        ),
+        "item_3": (
+            "- Item 3 is the recovery of the cited documents, of {data}, which is in the "
+            "[inventory](raw-data-inventory.md)."
+        ),
+        "entradas": (
+            "- No copy of 2026-11-07 was recovered in the short search of {data} (the result is in "
+            "[BR-18](findings-register.md)): the DFP, FCA and company register inputs are the {n} in the table "
+            "above, the same as in the first run."
+        ),
+        "enet": (
+            "- The {n} ENET versions: the {antes} copies of 2026-11-23 and 2026-11-24 and the {novas} that were "
+            "missing in the first run, downloaded on {data} by `python -m chiocca.enet_guardado` and kept in "
+            "`dados-brutos` before running, with the SHA-256 in `data/enet_manifesto.csv`. The path and SHA-256 of "
+            "each one are in the JSON. The second run only copies versions from this list; if the build asks for "
+            "another, the check stops again before the signals."
+        ),
+        "regra": (
+            "- The rule is the same as in the first run: every leaf of `docs/resultados_numeros.json`, including the "
+            "hits, must come out exactly the same. If any number differs, the check stops, what differed is "
+            "reported to Roberto (which, by how much and why), and study 1 stays as it was registered."
+        ),
+        "resultado": "## Result of the second run",
+    },
+}
 
 
 def _resultado(r: Mapping[str, Any], lang: str) -> list[str]:
@@ -694,9 +854,13 @@ def main(argv: list[str] | None = None) -> int:
     sub = p.add_subparsers(dest="comando")
     r = sub.add_parser("rodar", help="refaz o estudo 1 numa pasta nova e compara com o registrado")
     r.add_argument("pasta", type=Path)
+    sub.add_parser("emenda", help="escreve a emenda de 15/12/2026 no JSON, antes da segunda execução")
     a = p.parse_args(argv)
     if a.comando == "rodar":
         return rodar(a.pasta.resolve())
+    if a.comando == "emenda":
+        escreve_emenda()
+        return 0
     if a.documentos:
         grava_documentos()
         return 0

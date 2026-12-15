@@ -75,3 +75,20 @@ No checkout, pelo comando `python -m chiocca.reproducao_estudo_1 rodar PASTA`:
 - Rodou em 15/12/2026, de `2026-12-15T11:49:33+00:00` a `2026-12-15T11:52:13+00:00`.
 - O checkout estava no commit e limpo, o Python importou o código dele, e os 19 arquivos registrados tinham o SHA-256 registrado.
 - **Parou antes dos sinais, como a regra manda:** a montagem pediu 364 versões do ENET; 154 estavam no `dados-brutos` e 210 não estavam. Nenhuma versão foi copiada, nenhum sinal foi calculado e nenhum número foi comparado. A lista das 210 versões que faltam está no JSON. O estudo 1 continua como foi registrado, e nada foi substituído.
+
+## Emenda de 15/12/2026 (decisão de Roberto), antes da segunda execução
+
+A primeira execução parou no ENET, como a regra manda. A emenda foi escrita e enviada num commit próprio, antes da segunda execução. Nas palavras de Roberto:
+
+> - as entradas são as cópias guardadas: as de 07/11 que sobraram ou foram recuperadas; no lugar das outras, as de 23/11; as 154 versões do ENET de 23 e 24/11; e as 210 de 15/12
+> - o que o teste mostra: se as cópias guardadas hoje reproduzem cada número registrado do estudo 1, e não que as cópias de 07/11 reproduziriam
+> - a evidência a favor de os documentos do ENET não mudarem: no item 3, o documento 112049 do ENET e os três do IPE voltaram com os mesmos bytes. É evidência, não prova.
+
+- O item 3 é o da recuperação dos documentos citados, de 15/12/2026, que está no [inventário](inventario-dados-brutos.md).
+- Nenhuma cópia de 07/11/2026 foi recuperada na busca curta de 15/12/2026 (o resultado está no [BR-18](registro-de-achados.md)): as entradas da DFP, do FCA e do cadastro são as 29 da tabela acima, as mesmas da primeira execução.
+- As 364 versões do ENET: as 154 cópias de 23/11/2026 e 24/11/2026 e as 210 que faltaram na primeira execução, baixadas em 15/12/2026 por `python -m chiocca.enet_guardado` e guardadas no `dados-brutos` antes de rodar, com o SHA-256 em `data/enet_manifesto.csv`. O caminho e o SHA-256 de cada uma estão no JSON. A segunda execução só copia versões dessa lista; se a montagem pedir outra, a conferência para de novo antes dos sinais.
+- A regra é a mesma da primeira execução: cada folha de `docs/resultados_numeros.json`, inclusive os acertos, tem de sair exatamente igual. Se algum número diferir, a conferência para, o que diferiu é relatado a Roberto (qual, quanto e por quê), e o estudo 1 continua como foi registrado.
+
+## Resultado da segunda execução
+
+Ainda não rodou.

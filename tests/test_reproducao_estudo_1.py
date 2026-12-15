@@ -11,6 +11,7 @@ from typing import Any
 import pytest
 
 from chiocca import reproducao_estudo_1 as rep
+from chiocca.enet_guardado import le_csv
 from chiocca.inventario_dados_brutos import manifesto_dados_brutos
 from tests.test_v2_docs import PARES, numeros
 
@@ -20,6 +21,12 @@ RAIZ = Path(__file__).resolve().parents[1]
 @pytest.fixture(scope="module")
 def dados() -> dict[str, Any]:
     return rep.le()
+
+
+@pytest.fixture(scope="module")
+def primeira(dados: dict[str, Any]) -> dict[str, Any]:
+    """O JSON sem a emenda: a regra e o resultado da primeira execução."""
+    return {k: v for k, v in dados.items() if k != "emenda"}
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])
@@ -34,7 +41,7 @@ def test_o_par_esta_na_lista_dos_documentos_em_pt_e_en() -> None:
 def test_a_regra_do_json_e_a_que_o_codigo_calcula(dados: dict[str, Any]) -> None:
     """O que foi escrito antes de rodar confere com o registro, os manifestos e o JSON dos números."""
     esperado = rep.regra()
-    sem = {k: v for k, v in dados.items() if k != "resultado"}
+    sem = {k: v for k, v in dados.items() if k not in ("resultado", "emenda")}
     assert sem == {k: v for k, v in esperado.items() if k != "resultado"}
 
 
@@ -156,8 +163,8 @@ def _resultado(bate: bool) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize("bate", [True, False])
-def test_o_resultado_entra_no_documento_com_os_mesmos_numeros_em_pt_e_en(dados: dict[str, Any], bate: bool) -> None:
-    d = dict(dados, resultado=_resultado(bate))
+def test_o_resultado_entra_no_documento_com_os_mesmos_numeros_em_pt_e_en(primeira: dict[str, Any], bate: bool) -> None:
+    d = dict(primeira, resultado=_resultado(bate))
     pt, en = rep.documento(d, "pt"), rep.documento(d, "en")
     assert numeros(pt, "pt") == numeros(en, "en")
     assert ("Bateu em tudo" in pt) == bate and ("Não bateu" in pt) == (not bate)
@@ -172,8 +179,8 @@ def _parou() -> dict[str, Any]:
             "parou": {"etapa": "enet", "pedidas": 364, "guardadas": 362, "faltam": faltam}}  # fmt: skip
 
 
-def test_a_parada_no_enet_entra_no_documento_sem_numero_comparado(dados: dict[str, Any]) -> None:
-    d = dict(dados, resultado=_parou())
+def test_a_parada_no_enet_entra_no_documento_sem_numero_comparado(primeira: dict[str, Any]) -> None:
+    d = dict(primeira, resultado=_parou())
     pt, en = rep.documento(d, "pt"), rep.documento(d, "en")
     assert numeros(pt, "pt") == numeros(en, "en")
     rpt, ren = pt.split("## Resultado")[1], en.split("## Result")[1]
@@ -183,15 +190,108 @@ def test_a_parada_no_enet_entra_no_documento_sem_numero_comparado(dados: dict[st
         assert "chiocca-dados-privados" not in texto and "Bateu" not in texto and "matched" not in texto
 
 
-def test_rodar_recusa_pasta_com_arquivos_e_resultado_ja_registrado(tmp_path: Path, dados: dict[str, Any]) -> None:
+def test_rodar_recusa_pasta_com_arquivos_e_resultado_ja_registrado(tmp_path: Path, primeira: dict[str, Any]) -> None:
     raiz = tmp_path / "raiz"
     (raiz / "docs" / "auditoria").mkdir(parents=True)
     for resultado in (_resultado(True), _parou()):
-        rep.grava(dict(dados, resultado=resultado), raiz)
+        rep.grava(dict(primeira, resultado=resultado), raiz)
         with pytest.raises(SystemExit, match="roda uma vez"):
             rep.rodar(tmp_path / "pasta", raiz)
-    rep.grava(dict(dados, resultado=None), raiz)
+    rep.grava(dict(primeira, resultado=None), raiz)
     (tmp_path / "cheia").mkdir()
     (tmp_path / "cheia" / "x").write_text("x")
     with pytest.raises(SystemExit, match="não está vazia"):
         rep.rodar(tmp_path / "cheia", raiz)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A emenda de 15/12/2026, depois da parada no ENET
+
+
+def _emenda(resultado: dict[str, Any] | None = None) -> dict[str, Any]:
+    return {"decisao": "2026-12-15", "palavras": rep.PALAVRAS_DA_EMENDA, "manifesto_do_enet": rep.MANIFESTO_DO_ENET,
+            "enet_por_data": {"2026-11-23": 1, "2026-12-15": 1},
+            "enet": [{"num_doc": "1", "caminho": "brutos/2026-11-23/enet/1_con.csv", "sha256": "a" * 64},
+                     {"num_doc": "5656", "caminho": "brutos/2026-12-15/enet/5656_con.csv", "sha256": "b" * 64}],
+            "resultado": resultado}  # fmt: skip
+
+
+def test_a_emenda_e_a_que_o_codigo_calcula(dados: dict[str, Any]) -> None:
+    """A emenda foi escrita antes da segunda execução e confere com o dados-brutos e com a parada da primeira."""
+    sem = {k: v for k, v in dados["emenda"].items() if k != "resultado"}
+    assert sem == {k: v for k, v in rep.regra_da_emenda(dados).items() if k != "resultado"}
+
+
+def test_as_versoes_do_enet_da_emenda_sao_as_154_de_novembro_e_as_210_de_15_12(dados: dict[str, Any]) -> None:
+    em, parou = dados["emenda"], dados["resultado"]["parou"]
+    assert em["enet_por_data"] == {"2026-11-23": 117, "2026-11-24": 37, "2026-12-15": 210}
+    assert len(em["enet"]) == parou["pedidas"] == 364 and parou["guardadas"] == 154
+    caminhos = {r["caminho"]: r["sha256"] for r in manifesto_dados_brutos()}
+    for e in em["enet"]:
+        assert caminhos[e["caminho"]] == e["sha256"] and e["caminho"].endswith(f"/enet/{e['num_doc']}_con.csv")
+    novas = {e["num_doc"]: e for e in em["enet"] if e["caminho"].startswith("brutos/2026-12-15/")}
+    assert set(novas) == {f["num_doc"] for f in parou["faltam"]}
+    # Cada uma das 210 está no manifesto do ENET, com a versão que faltou e o mesmo SHA-256, baixada em 15/12/2026.
+    manifesto = {r["num_doc"]: r for r in le_csv(RAIZ / rep.MANIFESTO_DO_ENET) if r["conteudo"] == "tabela"}
+    for f in parou["faltam"]:
+        r = manifesto[f["num_doc"]]
+        assert int(r["versao"]) == f["versao"] and r["sha256"] == novas[f["num_doc"]]["sha256"]
+        assert r["caminho"] == novas[f["num_doc"]]["caminho"] and r["baixado_em_utc"].startswith("2026-12-15")
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_as_palavras_de_roberto_estao_no_documento(dados: dict[str, Any], lang: str) -> None:
+    texto = (RAIZ / rep.DOCUMENTOS[lang]).read_text(encoding="utf-8")
+    for frase in rep.PALAVRAS_DA_EMENDA[lang]:
+        assert f"> - {frase}\n" in texto
+    assert dados["emenda"]["palavras"] == rep.PALAVRAS_DA_EMENDA
+
+
+def test_enet_da_emenda_pega_novembro_e_as_que_faltaram_de_15_12() -> None:
+    db = [_linha("brutos/2026-11-23/enet/7_con.csv", "a" * 64), _linha("brutos/2026-11-24/enet/8_con.csv", "b" * 64),
+          _linha("brutos/2026-12-15/enet/9_con.csv", "c" * 64), _linha("brutos/2026-12-15/enet/10_con.csv", "d" * 64),
+          _linha("brutos/2026-12-16/enet/11_con.csv", "e" * 64)]  # fmt: skip
+    enet = rep.enet_da_emenda(db, [{"num_doc": "9", "versao": 1}])
+    assert [e["num_doc"] for e in enet] == ["7", "8", "9"]
+    with pytest.raises(SystemExit, match="não estão guardadas"):
+        rep.enet_da_emenda(db, [{"num_doc": "11", "versao": 1}])
+
+
+@pytest.mark.parametrize("bate", [True, False])
+def test_o_resultado_da_emenda_entra_no_documento_depois_do_da_primeira(primeira: dict[str, Any], bate: bool) -> None:
+    d = dict(primeira, resultado=_parou(), emenda=_emenda(_resultado(bate)))
+    pt, en = rep.documento(d, "pt"), rep.documento(d, "en")
+    assert numeros(pt, "pt") == numeros(en, "en")
+    rpt, ept = pt.split("## Resultado da segunda execução")
+    ren, een = en.split("## Result of the second run")
+    assert "Parou antes dos sinais" in rpt and "Bateu" not in rpt and "Não bateu" not in rpt
+    assert "Stopped before the signals" in ren and "matched" not in ren
+    assert ("Bateu em tudo" in ept) == bate and ("Não bateu" in ept) == (not bate)
+    assert ("Everything matched" in een) == bate and ("Did not match" in een) == (not bate)
+    assert "## Emenda de 15/12/2026" in rpt and "## Amendment of 2026-12-15" in ren
+    sem_resultado = rep.documento(dict(primeira, resultado=_parou(), emenda=_emenda()), "pt")
+    assert sem_resultado.endswith("## Resultado da segunda execução\n\nAinda não rodou.\n")
+
+
+def test_rodar_depois_da_parada_so_com_a_emenda_e_uma_vez(tmp_path: Path, primeira: dict[str, Any]) -> None:
+    assert rep.vaga(dict(primeira, resultado=None)) == "primeira"
+    assert rep.vaga(dict(primeira, resultado=_parou(), emenda=_emenda())) == "emenda"
+    raiz = tmp_path / "raiz"
+    (raiz / "docs" / "auditoria").mkdir(parents=True)
+    for d in (dict(primeira, resultado=_parou()), dict(primeira, resultado=_resultado(True), emenda=_emenda()),
+              dict(primeira, resultado=_parou(), emenda=_emenda(_resultado(False))),
+              dict(primeira, resultado=_parou(), emenda=_emenda(_parou()))):  # fmt: skip
+        rep.grava(d, raiz)
+        with pytest.raises(SystemExit, match="roda uma vez por regra"):
+            rep.rodar(tmp_path / "pasta", raiz)
+    assert not (tmp_path / "pasta").exists()
+
+
+def test_a_emenda_so_vale_depois_da_parada_e_e_escrita_uma_vez(tmp_path: Path, primeira: dict[str, Any]) -> None:
+    with pytest.raises(SystemExit, match="só vale depois da parada"):
+        rep.regra_da_emenda(dict(primeira, resultado=_resultado(True)))
+    raiz = tmp_path / "raiz"
+    (raiz / "docs" / "auditoria").mkdir(parents=True)
+    rep.grava(dict(primeira, resultado=_parou(), emenda=_emenda()), raiz)
+    with pytest.raises(SystemExit, match="já está escrita"):
+        rep.escreve_emenda(raiz)

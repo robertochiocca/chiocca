@@ -75,3 +75,20 @@ In the checkout, through the command `python -m chiocca.reproducao_estudo_1 roda
 - Ran on 2026-12-15, from `2026-12-15T11:49:33+00:00` to `2026-12-15T11:52:13+00:00`.
 - The checkout was at the commit and clean, Python imported its code, and the 19 registered files had the registered SHA-256.
 - **Stopped before the signals, as the rule requires:** the build asked for 364 ENET versions; 154 were in `dados-brutos` and 210 were not. No version was copied, no signal was computed and no number was compared. The list of the 210 missing versions is in the JSON. Study 1 stays as it was registered, and nothing was replaced.
+
+## Amendment of 2026-12-15 (Roberto's decision), before the second run
+
+The first run stopped at ENET, as the rule requires. The amendment was written and sent in its own commit, before the second run. In Roberto's words (translated; the dates are day/month, as in the original):
+
+> - the inputs are the kept copies: the ones of 07/11 that remained or were recovered; in place of the others, the ones of 23/11; the 154 ENET versions of 23 and 24/11; and the 210 of 15/12
+> - what the test shows: whether the copies kept today reproduce every registered number of study 1, and not that the copies of 07/11 would
+> - the evidence in favour of the ENET documents not changing: in item 3, ENET document 112049 and the three IPE ones came back with the same bytes. It is evidence, not proof.
+
+- Item 3 is the recovery of the cited documents, of 2026-12-15, which is in the [inventory](raw-data-inventory.md).
+- No copy of 2026-11-07 was recovered in the short search of 2026-12-15 (the result is in [BR-18](findings-register.md)): the DFP, FCA and company register inputs are the 29 in the table above, the same as in the first run.
+- The 364 ENET versions: the 154 copies of 2026-11-23 and 2026-11-24 and the 210 that were missing in the first run, downloaded on 2026-12-15 by `python -m chiocca.enet_guardado` and kept in `dados-brutos` before running, with the SHA-256 in `data/enet_manifesto.csv`. The path and SHA-256 of each one are in the JSON. The second run only copies versions from this list; if the build asks for another, the check stops again before the signals.
+- The rule is the same as in the first run: every leaf of `docs/resultados_numeros.json`, including the hits, must come out exactly the same. If any number differs, the check stops, what differed is reported to Roberto (which, by how much and why), and study 1 stays as it was registered.
+
+## Result of the second run
+
+Not run yet.
