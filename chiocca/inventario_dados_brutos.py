@@ -12,7 +12,9 @@ a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do 
   manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser que ele seja de um arquivo versionado no próprio
   Git (código, listas, documentos), esteja na lista fixa de exceções de antes de 14/12/2026, que só diminui, ou esteja
   declarado no inventário como gerado pelo código ou como lista lacrada. Os manifestos (`data/*manifesto*.csv`) não
-  aceitam declaração: todo SHA-256 deles é de arquivo baixado.
+  aceitam declaração: todo SHA-256 deles é de arquivo baixado;
+- um perdido que não muda com o tempo, baixado de novo com os mesmos bytes (`chiocca.recuperacao`, decisão de Roberto
+  de 15/12/2026), é guardado no mesmo dia, marcado como recuperado (`recuperado_em`) e sai da lista de exceções.
 
 Só lê o Git (os manifestos dos branches e os arquivos versionados); não abre nenhum arquivo de dados.
 
@@ -72,14 +74,17 @@ def manifesto_dados_brutos(raiz: Path = RAIZ) -> list[dict[str, str]]:
 
 
 def guardados(raiz: Path = RAIZ) -> dict[str, str]:
-    """SHA-256 -> branch, de todo arquivo nos manifestos do dados-brutos e do estudo-2-dados."""
+    """SHA-256 -> onde está a cópia, de todo arquivo nos manifestos do dados-brutos e do estudo-2-dados: o branch, ou o
+    `chiocca-dados-privados` quando a linha do manifesto aponta para lá (os PDFs)."""
     out: dict[str, str] = {}
     for branch, caminhos in BRANCHES.items():
         for caminho in caminhos:
             for linha in csv.DictReader(io.StringIO(do_branch(raiz, branch, caminho))):
+                onde = linha.get("onde") or ""
+                lugar = "chiocca-dados-privados" if onde.startswith("chiocca-dados-privados") else branch
                 for chave, valor in linha.items():
                     if chave and chave.startswith("sha256") and valor and RX.fullmatch(valor):
-                        out.setdefault(valor, branch)
+                        out.setdefault(valor, lugar)
     return out
 
 
@@ -180,12 +185,14 @@ def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str],
         vistos.add(s)
         if situacao not in SITUACOES or tipo not in TIPOS:
             out.append(f"{s}: situação {situacao!r} ou tipo {tipo!r} desconhecido")
-        if situacao in ("dados-brutos", "estudo-2-dados") and guardado.get(s) != situacao:
+        if situacao in ("dados-brutos", "estudo-2-dados") and s not in guardado:
             out.append(f"{s} marcado como {situacao}, mas não está no manifesto desse branch")
         if situacao == "git" and s not in versionado:
             out.append(f"{s} marcado como versionado, mas não está no histórico do Git")
-        if situacao not in ("dados-brutos", "estudo-2-dados") and s in guardado:
+        if s in guardado and guardado[s] != situacao:
             out.append(f"{s} marcado como {situacao}, mas está no {guardado[s]}")
+        if item.get("recuperado_em") and guardado.get(s) != situacao:
+            out.append(f"{s} recuperado sem a linha no manifesto do dados-brutos")
         if situacao not in ("dados-brutos", "estudo-2-dados", "git") and s in versionado:
             out.append(f"{s} marcado como {situacao}, mas está no histórico do Git")
         if situacao == "perdida" and not item.get("afeta"):
@@ -196,7 +203,8 @@ def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str],
     por_sha = {i["sha256"]: i for i in inv["itens"]}
     for s in sorted(excecoes):
         item = por_sha.get(s)
-        if item is None or not item["tipo"].startswith("download") or item["situacao"] in ("dados-brutos", "git"):
+        if (item is None or not item["tipo"].startswith("download") or item["situacao"] in ("dados-brutos", "git")
+                or s in guardado):  # fmt: skip
             out.append(f"{s} nas exceções sem ser download sem cópia no dados-brutos")
     return out
 
@@ -304,8 +312,8 @@ TEXTO: dict[str, dict[str, Any]] = {
             "- **Branch órfão `dados-brutos`** (commit `{commit}`): só se acrescenta, nada é substituído nem apagado, "
             "e o envio é sem force push. Cada arquivo fica em `brutos/<data do download>/<nome>`, com o manifesto "
             "(`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está "
-            "registrado). Primeira entrada, de {data}: {arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com "
-            "{maior_bytes} bytes. Todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os "
+            "registrado). Tem {arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com {maior_bytes} bytes. Na "
+            "primeira entrada, de {data}, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os "
             "exercícios lacrados foram guardados sem abrir."
         ),
         "por_data": "- Por data do download: {lista}.",
@@ -315,9 +323,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "diferentes, e a cópia registrada está na lista dos perdidos."
         ),
         "privados": (
-            "- **PDFs**: nenhum PDF entra no Git. Os {arquivos} PDFs da Resolução CVM 80 ({bytes} bytes) estão no "
-            "repositório privado `chiocca-dados-privados` (commit `{commit}`), e o manifesto do `dados-brutos` diz "
-            "onde."
+            "- **PDFs**: nenhum PDF entra no Git. Os {arquivos} PDFs ({bytes} bytes), os da Resolução CVM 80 e os "
+            "recuperados (seção abaixo), estão no repositório privado `chiocca-dados-privados` (commit `{commit}`), e "
+            "o manifesto do `dados-brutos` diz onde."
         ),
         "sec": (
             "- **Dados da SEC**: ficam de fora, por enquanto, por decisão de Roberto. São {arquivos} arquivos, "
@@ -339,6 +347,19 @@ TEXTO: dict[str, dict[str, Any]] = {
             "diminui."
         ),
         "perdidos_cvm": "### Entradas da CVM",
+        "recuperados": "## Os recuperados",
+        "recuperados_intro": (
+            "Perdidos que não mudam com o tempo, baixados de novo em {data} por decisão de Roberto do mesmo dia "
+            "(`python -m chiocca.recuperacao`): {n} de {alvos} saíram com os mesmos bytes, isto é, com o SHA-256 "
+            "registrado, e foram guardados no mesmo dia, o texto no `dados-brutos` e os PDFs no "
+            "`chiocca-dados-privados`; saíram da lista de exceções. Os documentos do IPE foram baixados pelo endereço "
+            "do índice do IPE de 2021 guardado no `dados-brutos`, com os mesmos bytes do de 07/11/2026; os do ENET, "
+            "pelo leitor versionado. O `submissions.zip` do EDGAR da Fase 0 continua perdido: a SEC regera o arquivo "
+            "todo dia, e em {data} o servidor anunciou {anunciados} bytes, não os {registrados} da cópia registrada; "
+            "ele não foi baixado. Uma base que muda com o tempo não conta como recuperação: uma cópia nova dela entra "
+            "com a data do dia, como cópia nova."
+        ),
+        "cab_recuperados": ["Arquivo", "Recuperado em", "SHA-256", "Onde está", "Citado em"],
         "perdidos_outros": "### Outros downloads",
         "sec_titulo": "## Os dados da SEC, fora por enquanto",
         "sec_intro": (
@@ -380,9 +401,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "- **Orphan branch `dados-brutos`** (commit `{commit}`): append only, nothing is replaced or deleted, and "
             "it is pushed without force push. Each file is in `brutos/<download date>/<name>`, with the manifest "
             "(`manifesto.csv`: name, address, download date and time, size, SHA-256, where it is and where it is "
-            "already registered). First entry, of {data}: {arquivos} files, {bytes} bytes; the largest is `{maior}`, "
-            "with {maior_bytes} bytes. All were copied without opening, with the SHA-256 checked after copying; the "
-            "sealed fiscal years were kept without opening."
+            "already registered). It has {arquivos} files, {bytes} bytes; the largest is `{maior}`, with "
+            "{maior_bytes} bytes. In the first entry, of {data}, all were copied without opening, with the SHA-256 "
+            "checked after copying; the sealed fiscal years were kept without opening."
         ),
         "por_data": "- By download date: {lista}.",
         "iguais": (
@@ -391,9 +412,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "bytes, and the registered copy is in the list of lost files."
         ),
         "privados": (
-            "- **PDFs**: no PDF goes into Git. The {arquivos} PDFs of CVM Resolution 80 ({bytes} bytes) are in the "
-            "private repository `chiocca-dados-privados` (commit `{commit}`), and the `dados-brutos` manifest says "
-            "where."
+            "- **PDFs**: no PDF goes into Git. The {arquivos} PDFs ({bytes} bytes), those of CVM Resolution 80 and the "
+            "recovered ones (section below), are in the private repository `chiocca-dados-privados` (commit "
+            "`{commit}`), and the `dados-brutos` manifest says where."
         ),
         "sec": (
             "- **SEC data**: they stay out for now, by Roberto's decision. They are {arquivos} files, {bytes} bytes: "
@@ -414,6 +435,19 @@ TEXTO: dict[str, dict[str, Any]] = {
             "shrinks."
         ),
         "perdidos_cvm": "### CVM inputs",
+        "recuperados": "## The recovered files",
+        "recuperados_intro": (
+            "Lost files that do not change over time, downloaded again on {data} by Roberto's decision of the same day "
+            "(`python -m chiocca.recuperacao`): {n} of {alvos} came out with the same bytes, that is, with the "
+            "registered SHA-256, and were kept on the same day, the text in `dados-brutos` and the PDFs in "
+            "`chiocca-dados-privados`; they left the list of exceptions. The IPE documents were downloaded from the "
+            "address in the 2021 IPE index kept in `dados-brutos`, with the same bytes as the 2026-11-07 one; the "
+            "ENET ones, by the versioned reader. The EDGAR `submissions.zip` of Phase 0 stays lost: the SEC "
+            "regenerates the file every day, and on {data} the server announced {anunciados} bytes, not the "
+            "{registrados} of the registered copy; it was not downloaded. A base that changes over time does not count "
+            "as a recovery: a new copy of it enters with the day's date, as a new copy."
+        ),
+        "cab_recuperados": ["File", "Recovered on", "SHA-256", "Where it is", "Cited in"],
         "perdidos_outros": "### Other downloads",
         "sec_titulo": "## The SEC data, out for now",
         "sec_intro": (
@@ -491,6 +525,16 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     linhas += _tabela(cvm, lang, afeta=True)
     linhas += ["", t["perdidos_outros"], ""]
     linhas += _tabela(outros, lang, afeta=True)
+    rec, recuperados = inv["recuperacao"], [i for i in itens if i.get("recuperado_em")]
+    linhas += ["", t["recuperados"], "", t["recuperados_intro"].format(
+        data=_d(rec["data"], lang), n=_n(len(recuperados), lang), alvos=_n(rec["alvos"], lang),
+        anunciados=_n(rec["edgar"]["bytes_anunciados"], lang), registrados=_n(rec["edgar"]["bytes_registrados"], lang),
+    ), ""]  # fmt: skip
+    linhas += ["| " + " | ".join(t["cab_recuperados"]) + " |", "|" + " --- |" * len(t["cab_recuperados"])]
+    for i in recuperados:
+        onde = f"{r[i['situacao']]}: `{i['guardado_em']}`"
+        linhas.append(f"| `{i['arquivo']}` | {_d(i['recuperado_em'], lang)} | `{i['sha256']}` | {onde} | "
+                      f"{_citado(i, lang)} |")  # fmt: skip
     secs = [i for i in itens if i["tipo"] == "download-sec" and i["situacao"] != "perdida"]
     secs += [i for i in itens if i["tipo"] == "download-outro" and i["situacao"] == "so-no-ambiente"]
     linhas += ["", t["sec_titulo"], "", t["sec_intro"], ""]

@@ -2,9 +2,9 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "939c2fbb68fbe6d626aaf5f5c0db5e81b279347b",
-  "arquivos": 229,
-  "bytes": 363213379,
+  "commit": "a3837c1af3c889a276d895a57dd74bc3ca80a8ce",
+  "arquivos": 230,
+  "bytes": 363237656,
   "maior": {
    "caminho": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
    "bytes": 13563575
@@ -14,15 +14,16 @@
    "2026-11-23": 185,
    "2026-11-24": 37,
    "2026-12-08": 5,
-   "2026-12-14": 1
+   "2026-12-14": 1,
+   "2026-12-15": 1
   },
   "copias_do_manifesto_de_07_11": 68,
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "1fd9495b5e85f3e386d43e0824b3e48eddd7c1e6",
-  "arquivos": 2,
-  "bytes": 8363176
+  "commit": "11f637f98c95d2e1c458afb3feaa2303ee7a8019",
+  "arquivos": 6,
+  "bytes": 17613313
  },
  "sec": {
   "arquivos": 69,
@@ -31,6 +32,17 @@
   "fsds_bytes": 5498729366,
   "submissions_bytes": 1578485771,
   "pacote_python_bytes": 3026591
+ },
+ "recuperacao": {
+  "data": "2026-12-15",
+  "comando": "python -m chiocca.recuperacao PASTA",
+  "alvos": 6,
+  "edgar": {
+   "sha256": "399ad6356833045b3687152e80a87055131a65addbb91099a66bec926fb5e044",
+   "bytes_registrados": 1577451757,
+   "bytes_anunciados": 1585419910,
+   "consultado_em_utc": "2026-12-15T11:43:59Z"
+  }
  },
  "itens": [
   {
@@ -983,14 +995,12 @@
     "docs/en/sources.md",
     "docs/fontes.md"
    ],
-   "situacao": "perdida",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "fato relevante (protocolo 858751, versão 2)",
    "baixado_em": "2026-11-07",
-   "afeta": {
-    "pt": "Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados.",
-    "en": "IPE document read for the explanation after the study 1 result (`docs/fontes.md`); the quoted passages are in the text, but the bytes of the document were not kept."
-   }
+   "recuperado_em": "2026-12-15",
+   "guardado_em": "cvm/2026-12-15/ipe_858751_v2.pdf"
   },
   {
    "sha256": "2a18357545e0a807544e769e9c3385d94bafe6540a559a314eef75fd0de98065",
@@ -3685,14 +3695,12 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/fontes.md"
    ],
-   "situacao": "perdida",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "notas explicativas (ENET)",
    "baixado_em": "",
-   "afeta": {
-    "pt": "Documento do ENET citado nos exemplos à mão (`docs/exemplos/`); os trechos citados estão nos exemplos, mas os bytes do documento não foram guardados.",
-    "en": "ENET document cited in the hand-worked examples (`docs/exemplos/`); the quoted passages are in the examples, but the bytes of the document were not kept."
-   }
+   "recuperado_em": "2026-12-15",
+   "guardado_em": "cvm/2026-12-15/enet_112049_notas.pdf"
   },
   {
    "sha256": "aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787",
@@ -3702,14 +3710,12 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_en.json",
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json"
    ],
-   "situacao": "perdida",
+   "situacao": "dados-brutos",
    "tipo": "download-cvm",
    "arquivo": "relatório do auditor (ENET)",
    "baixado_em": "",
-   "afeta": {
-    "pt": "Documento do ENET citado nos exemplos à mão (`docs/exemplos/`); os trechos citados estão nos exemplos, mas os bytes do documento não foram guardados.",
-    "en": "ENET document cited in the hand-worked examples (`docs/exemplos/`); the quoted passages are in the examples, but the bytes of the document were not kept."
-   }
+   "recuperado_em": "2026-12-15",
+   "guardado_em": "brutos/2026-12-15/enet_112049_relatorio.txt"
   },
   {
    "sha256": "ab03600231a08369a980a31dde8bb78b6cd49f56d39ab7b90ca5bc0cfd52aa7f",
@@ -4055,14 +4061,12 @@
     "docs/en/sources.md",
     "docs/fontes.md"
    ],
-   "situacao": "perdida",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "fato relevante (protocolo 833599)",
    "baixado_em": "2026-11-07",
-   "afeta": {
-    "pt": "Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados.",
-    "en": "IPE document read for the explanation after the study 1 result (`docs/fontes.md`); the quoted passages are in the text, but the bytes of the document were not kept."
-   }
+   "recuperado_em": "2026-12-15",
+   "guardado_em": "cvm/2026-12-15/ipe_833599.pdf"
   },
   {
    "sha256": "ba3a3d9b6c8e95691fade51afd9ac0d41aac0c14a8cbd0011a9d0c41b782b875",
@@ -5188,14 +5192,12 @@
     "docs/en/sources.md",
     "docs/fontes.md"
    ],
-   "situacao": "perdida",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "ata de assembleia (protocolo 875411)",
    "baixado_em": "2026-11-07",
-   "afeta": {
-    "pt": "Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados.",
-    "en": "IPE document read for the explanation after the study 1 result (`docs/fontes.md`); the quoted passages are in the text, but the bytes of the document were not kept."
-   }
+   "recuperado_em": "2026-12-15",
+   "guardado_em": "cvm/2026-12-15/ipe_875411.pdf"
   },
   {
    "sha256": "fd18ef4912be9096e6a6b5b006122124afb5938887a0a3b7ae2ab47c3f306a5d",
@@ -5295,7 +5297,6 @@
   "2071e7908c2d1fa945b21b3d6a982eb41b1550360f19e5185cb5eb6fbf9a8fb9",
   "25f416b020fd3e62a67dbf8c6522c9f239e716099b61cf5d05a59a91ffdef1f1",
   "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031",
-  "298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638",
   "2a4db2340ab1662d5135d7e17be1a58352c5959017350f0ef2174135f9996125",
   "2b36ac3850c022cf19edd882e31c3c453c7666677b9fdd2e1f7748fdb5768c6e",
   "2ebeef77727a383f878bc28ff22498fd292a8dbab04216877b4b130ca00c1520",
@@ -5346,15 +5347,12 @@
   "a17a86a9a262962f15934f07c75904809809d9628c6dd60e4e15146ff10602bf",
   "a1923e812ae255ea195d91baf30a5771e73cf39b7a03463a139d2883a9be14b9",
   "a5b705fab7948837fc890d820c2b809d4afdb0ff1836129ad5a16127275f0ebf",
-  "a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f",
-  "aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787",
   "ab03600231a08369a980a31dde8bb78b6cd49f56d39ab7b90ca5bc0cfd52aa7f",
   "ad23b114ecb430c3a05ee2f2be799e966a67591ef098c44311b2f1f632d3ea82",
   "ad23c5505e59b7305e16bfebb8bb839476689330b85a3e1ce216f809b18d1521",
   "af6629de7547f5d75c85abf170550b9466768071fcd419d5fdf1a1d026436e98",
   "b1823f2d65189f0d5ecbb1968d683c59df762129ae1b23bda0394093a69e0da9",
   "b8a9550c386ea95eefcc95fc3b3c19f2b1428c0a7f46d5d547a671c3f9284e26",
-  "b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877",
   "baa9e434480b8299593b781e8156f855e0c4548677329f166f495cbae287e52e",
   "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
   "be03bfd71f356a7f53d82a40ee907bb51aec4f61d6ce97f059f2df785bc37658",
@@ -5373,7 +5371,6 @@
   "f075d721dde4393dabd49c1746578294ada4665ec29c85c2b3184f44f6f09187",
   "f7f0083d28779ff373cd097ded88d5408eae9cc178f89014ca3ed8b24dc84185",
   "fac9d73d0a6bd817aea969db48a71b18471f17d1a283b359f92479c22a2a25d5",
-  "fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c",
   "ffb6989983c4c9f87e2f39166b20e4a21f024f0fe1adccc199e08da5fc94a915"
  ]
 }

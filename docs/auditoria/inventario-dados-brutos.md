@@ -4,10 +4,10 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 ## O arquivo dos dados brutos
 
-- **Branch órfão `dados-brutos`** (commit `939c2fbb68fbe6d626aaf5f5c0db5e81b279347b`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Cada arquivo fica em `brutos/<data do download>/<nome>`, com o manifesto (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado). Primeira entrada, de 15/12/2026: 229 arquivos, 363.213.379 bytes; o maior é `brutos/2026-12-08/dfp_cia_aberta_2023.zip`, com 13.563.575 bytes. Todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
-- Por data do download: 07/11/2026: 1, 23/11/2026: 185, 24/11/2026: 37, 08/12/2026: 5, 14/12/2026: 1.
+- **Branch órfão `dados-brutos`** (commit `a3837c1af3c889a276d895a57dd74bc3ca80a8ce`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Cada arquivo fica em `brutos/<data do download>/<nome>`, com o manifesto (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado). Tem 230 arquivos, 363.237.656 bytes; o maior é `brutos/2026-12-08/dfp_cia_aberta_2023.zip`, com 13.563.575 bytes. Na primeira entrada, de 15/12/2026, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
+- Por data do download: 07/11/2026: 1, 23/11/2026: 185, 24/11/2026: 37, 08/12/2026: 5, 14/12/2026: 1, 15/12/2026: 1.
 - Das 68 cópias de `data/manifesto_brutos.csv` que estavam no ambiente (baixadas de novo em 23/11/2026), 52 têm os mesmos bytes da cópia registrada; as outras 16 têm bytes diferentes, e a cópia registrada está na lista dos perdidos.
-- **PDFs**: nenhum PDF entra no Git. Os 2 PDFs da Resolução CVM 80 (8.363.176 bytes) estão no repositório privado `chiocca-dados-privados` (commit `1fd9495b5e85f3e386d43e0824b3e48eddd7c1e6`), e o manifesto do `dados-brutos` diz onde.
+- **PDFs**: nenhum PDF entra no Git. Os 6 PDFs (17.613.313 bytes), os da Resolução CVM 80 e os recuperados (seção abaixo), estão no repositório privado `chiocca-dados-privados` (commit `11f637f98c95d2e1c458afb3feaa2303ee7a8019`), e o manifesto do `dados-brutos` diz onde.
 - **Dados da SEC**: ficam de fora, por enquanto, por decisão de Roberto. São 69 arquivos, 7.077.215.137 bytes: os 68 trimestres do FSDS (5.498.729.366 bytes), só no ambiente de trabalho, e o histórico de entregas do EDGAR de 29/11/2026 (1.578.485.771 bytes), já guardado no `chiocca-dados-privados`. O pacote Python do manifesto dos EUA (3.026.591 bytes) também está só no ambiente.
 - **Daqui em diante**: todo download é guardado no `dados-brutos` no mesmo dia, antes de ser usado (um download novo do mesmo arquivo entra numa pasta de data nova, ao lado do antigo).
 
@@ -15,14 +15,14 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 | Situação da cópia | SHA-256 citados |
 | --- | ---: |
-| guardada no `dados-brutos` | 65 |
+| guardada no `dados-brutos` | 66 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 2 |
+| no `chiocca-dados-privados` | 6 |
 | versionada no Git (o próprio arquivo) | 207 |
 | só no ambiente de trabalho | 75 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
-| perdida | 29 |
+| perdida | 24 |
 | **Total** | **412** |
 
 ## Os perdidos
@@ -42,7 +42,6 @@ Arquivos baixados cuja cópia não está em lugar nenhum. Ficam na lista fixa de
 | `fca_cia_aberta_2022.zip` | 07/11/2026 | `1cf67f61d3fae38ae09e4bc333c9dada9eb30617abf4128350a23d5b0e4edeea` | `data/manifesto_brutos.csv` e mais 6 | Entrada do estudo 1 (base e sinais de 07/11/2026) e da ficha do BR-EXP-001 como aprovada; é também o SHA-256 antigo do BR-03 no manifesto da mudança 5. A cópia de 23/11/2026, guardada, tem bytes diferentes: as contas do estudo 1 com este arquivo não podem ser refeitas byte a byte. |
 | `fca_cia_aberta.zip` | 07/11/2026 | `1f3838c2c2e037c5c819c0eee4bee52fe64f2545160e390a55dcd995de684337` | `data/manifesto_brutos.csv` | Dicionário de dados, sem valores: nenhum número registrado depende dele. A cópia de 23/11/2026, guardada, tem bytes diferentes. |
 | `dfp_cia_aberta_2024.zip` | 07/11/2026 | `2071e7908c2d1fa945b21b3d6a982eb41b1550360f19e5185cb5eb6fbf9a8fb9` | `data/manifesto_brutos.csv` e mais 2 | Exercício lacrado: nenhum valor dele entra em número registrado. Os metadados do índice (quem entregou e quando) foram lidos, sem valores, como registra `docs/pre-registro-estudo-2.md`. |
-| `fato relevante (protocolo 858751, versão 2)` | 07/11/2026 | `298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638` | `docs/fontes.md` e mais 1 | Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados. |
 | `fca_cia_aberta_2023.zip` | 07/11/2026 | `62b09231d90e9140f1fa17b36432c24e50e80eaf684ba8cdbadc74626b8956a7` | `data/manifesto_brutos.csv` e mais 6 | Entrada do estudo 1 (base e sinais de 07/11/2026) e da ficha do BR-EXP-001 como aprovada; é também o SHA-256 antigo do BR-03 no manifesto da mudança 5. A cópia de 23/11/2026, guardada, tem bytes diferentes: as contas do estudo 1 com este arquivo não podem ser refeitas byte a byte. |
 | `dfp_cia_aberta_2023.zip` | 07/11/2026 | `76502c1044a51fa688a748aeca1a0325b47c670da99f2c7044e5accdad2c3cca` | `data/manifesto_brutos.csv` e mais 6 | Entrada do estudo 1 (base e sinais de 07/11/2026) e da ficha do BR-EXP-001 como aprovada; é também o SHA-256 antigo do BR-03 no manifesto da mudança 5. A cópia de 23/11/2026, guardada, tem bytes diferentes: as contas do estudo 1 com este arquivo não podem ser refeitas byte a byte. |
 | `cad_cia_aberta.csv (reconhecimento)` | 04/11/2026 | `76857def1654defbdd398f5898f2d07cebb7d3e33c93db8ee652b23dd8c9ce59` | `docs/fontes.md` e mais 1 | Cadastro consultado no reconhecimento da Fase 0 (`docs/fontes.md`); não é entrada de estudo, e o que foi contado com ele no reconhecimento não pode ser refeito byte a byte. |
@@ -50,12 +49,8 @@ Arquivos baixados cuja cópia não está em lugar nenhum. Ficam na lista fixa de
 | `dfp_cia_aberta_2025.zip` | 07/11/2026 | `85f53d6aba99557ebb8a5f8b247c0610973230c1a0f97ab267da2216816a8ab6` | `data/manifesto_brutos.csv` e mais 2 | Exercício lacrado: nenhum valor dele entra em número registrado. Os metadados do índice (quem entregou e quando) foram lidos, sem valores, como registra `docs/pre-registro-estudo-2.md`. |
 | `fre_cia_aberta_2023.zip` | 11/11/2026 | `a17a86a9a262962f15934f07c75904809809d9628c6dd60e4e15146ff10602bf` | `data/manifesto_brutos.csv` | Formulário de Referência baixado em 11/11/2026 para o leitor (Fase F1). A cópia de 23/11/2026, guardada, tem bytes diferentes: as leituras feitas com esta cópia não podem ser refeitas byte a byte. |
 | `fca_cia_aberta_2025.zip` | 07/11/2026 | `a1923e812ae255ea195d91baf30a5771e73cf39b7a03463a139d2883a9be14b9` | `data/manifesto_brutos.csv` e mais 2 | Exercício lacrado: nenhum valor dele entra em número registrado. |
-| `notas explicativas (ENET)` | — | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 5 | Documento do ENET citado nos exemplos à mão (`docs/exemplos/`); os trechos citados estão nos exemplos, mas os bytes do documento não foram guardados. |
-| `relatório do auditor (ENET)` | — | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 | Documento do ENET citado nos exemplos à mão (`docs/exemplos/`); os trechos citados estão nos exemplos, mas os bytes do documento não foram guardados. |
-| `fato relevante (protocolo 833599)` | 07/11/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | `docs/fontes.md` e mais 1 | Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados. |
 | `fre_cia_aberta_2024.zip` | 11/11/2026 | `e5b7159b0122d8d0ea035519af68adad0ff0329a4b87cd1013978e0b59ec2c7c` | `data/manifesto_brutos.csv` | Formulário de Referência baixado em 11/11/2026 para o leitor (Fase F1). A cópia de 23/11/2026, guardada, tem bytes diferentes: as leituras feitas com esta cópia não podem ser refeitas byte a byte. |
 | `fca_cia_aberta_2024.zip` | 07/11/2026 | `fac9d73d0a6bd817aea969db48a71b18471f17d1a283b359f92479c22a2a25d5` | `data/manifesto_brutos.csv` e mais 2 | Exercício lacrado: nenhum valor dele entra em número registrado. |
-| `ata de assembleia (protocolo 875411)` | 07/11/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | `docs/fontes.md` e mais 1 | Documento do IPE lido para a explicação depois do resultado do estudo 1 (`docs/fontes.md`); os trechos citados estão no texto, mas os bytes do documento não foram guardados. |
 
 ### Outros downloads
 
@@ -67,6 +62,18 @@ Arquivos baixados cuja cópia não está em lugar nenhum. Ficam na lista fixa de
 | `zip do repositório DireitoAberto` | — | `55c3799c1212a2b33834c78ed5bdf7d379a8c3d51b755733c64a82ec19269527` | `docs/inventario.md` e mais 1 | Zip de outro repositório inspecionado no inventário de código (`docs/inventario.md`); não é entrada de dados. O código trazido está versionado com o cabeçalho de origem; o zip não foi guardado. |
 | `zip do repositório Carchuna` | — | `67b76d50b9fe8dbee5c8f62600e7cab7f7bda61111263e31c39b0e8ec9bc35ee` | `docs/inventario.md` e mais 1 | Zip de outro repositório inspecionado no inventário de código (`docs/inventario.md`); não é entrada de dados. O código trazido está versionado com o cabeçalho de origem; o zip não foi guardado. |
 | `SourceSerif4[opsz,wght].ttf` | — | `97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b` | `web/fontes/ORIGEM.md` | Fonte tipográfica baixada para o site (`web/fontes/ORIGEM.md`); não é entrada de dados. O recorte usado está versionado; o arquivo baixado não foi guardado. |
+
+## Os recuperados
+
+Perdidos que não mudam com o tempo, baixados de novo em 15/12/2026 por decisão de Roberto do mesmo dia (`python -m chiocca.recuperacao`): 5 de 6 saíram com os mesmos bytes, isto é, com o SHA-256 registrado, e foram guardados no mesmo dia, o texto no `dados-brutos` e os PDFs no `chiocca-dados-privados`; saíram da lista de exceções. Os documentos do IPE foram baixados pelo endereço do índice do IPE de 2021 guardado no `dados-brutos`, com os mesmos bytes do de 07/11/2026; os do ENET, pelo leitor versionado. O `submissions.zip` do EDGAR da Fase 0 continua perdido: a SEC regera o arquivo todo dia, e em 15/12/2026 o servidor anunciou 1.585.419.910 bytes, não os 1.577.451.757 da cópia registrada; ele não foi baixado. Uma base que muda com o tempo não conta como recuperação: uma cópia nova dela entra com a data do dia, como cópia nova.
+
+| Arquivo | Recuperado em | SHA-256 | Onde está | Citado em |
+| --- | --- | --- | --- | --- |
+| `fato relevante (protocolo 858751, versão 2)` | 15/12/2026 | `298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_858751_v2.pdf` | `docs/fontes.md` e mais 1 |
+| `notas explicativas (ENET)` | 15/12/2026 | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | no `chiocca-dados-privados`: `cvm/2026-12-15/enet_112049_notas.pdf` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 5 |
+| `relatório do auditor (ENET)` | 15/12/2026 | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | guardada no `dados-brutos`: `brutos/2026-12-15/enet_112049_relatorio.txt` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
+| `fato relevante (protocolo 833599)` | 15/12/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_833599.pdf` | `docs/fontes.md` e mais 1 |
+| `ata de assembleia (protocolo 875411)` | 15/12/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_875411.pdf` | `docs/fontes.md` e mais 1 |
 
 ## Os dados da SEC, fora por enquanto
 
@@ -166,14 +173,14 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 
 ## A trava
 
-O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) citar um SHA-256 que não esteja no manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista fixa de exceções, os 99 perdidos e dados da SEC de antes de 14/12/2026, que só diminui (o teste compara com cada versão anterior do JSON); ou (3) esteja declarado neste inventário como gerado pelo código ou como lista lacrada. Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha.
+O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) citar um SHA-256 que não esteja no manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista fixa de exceções, os 94 perdidos e dados da SEC de antes de 14/12/2026, que só diminui (o teste compara com cada versão anterior do JSON); ou (3) esteja declarado neste inventário como gerado pelo código ou como lista lacrada. Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha.
 
 ## Os outros SHA-256 citados
 
 Cada SHA-256 citado que tem cópia guardada, por situação.
 
 <details>
-<summary>guardada no `dados-brutos`: 65</summary>
+<summary>guardada no `dados-brutos`: 66</summary>
 
 | Arquivo | Baixado em | SHA-256 | Citado em |
 | --- | --- | --- | --- |
@@ -220,6 +227,7 @@ Cada SHA-256 citado que tem cópia guardada, por situação.
 | `brutos/2026-11-23/fca_cia_aberta_2010.zip` | 23/11/2026 | `9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021` | `data/manifesto_brutos.csv` e mais 5 |
 | `brutos/2026-11-23/dfp_cia_aberta_2022.zip` | 23/11/2026 | `9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d` | `docs/auditoria/contagem_br14_br15.json` |
 | `brutos/2026-11-23/fre_cia_aberta_2010.zip` | 23/11/2026 | `a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b` | `data/manifesto_brutos.csv` e mais 1 |
+| `relatório do auditor (ENET)` | — | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
 | `brutos/2026-11-07/cdi_sgs4389.csv` | 07/11/2026 | `aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb` | `docs/estudo_2_codigo_congelado.json` e mais 6 |
 | `brutos/2026-11-23/fca_cia_aberta_2018.zip` | 23/11/2026 | `b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd` | `data/manifesto_brutos.csv` e mais 5 |
 | `brutos/2026-11-23/ipe_cia_aberta_2016.zip` | 23/11/2026 | `b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7` | `data/manifesto_brutos.csv` e mais 6 |
@@ -279,6 +287,18 @@ Cada SHA-256 citado que tem cópia guardada, por situação.
 | `enet/145462_con.csv` | 20/11/2026 | `f924d0cbdde3e34396a9a88ff09a2b61d00c1ad2d9c2cbef947690a80c9e0dce` | `data/estudo_2_manifesto.csv` e mais 1 |
 | `enet/146064_con.csv` | 20/11/2026 | `f9a33700552f1b4c6d8e8ea10372af944fa9729f11f6f265f80c77ac84f08515` | `data/estudo_2_manifesto.csv` e mais 1 |
 | `enet/145225_con.csv` | 20/11/2026 | `fef782aadd8c8f03eafaed32d28f08d8b85c56bbb7c8565ca44a48dd1549c898` | `data/estudo_2_manifesto.csv` e mais 1 |
+
+</details>
+
+<details>
+<summary>no `chiocca-dados-privados`: 4</summary>
+
+| Arquivo | Baixado em | SHA-256 | Citado em |
+| --- | --- | --- | --- |
+| `fato relevante (protocolo 858751, versão 2)` | 07/11/2026 | `298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638` | `docs/fontes.md` e mais 1 |
+| `notas explicativas (ENET)` | — | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 5 |
+| `fato relevante (protocolo 833599)` | 07/11/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | `docs/fontes.md` e mais 1 |
+| `ata de assembleia (protocolo 875411)` | 07/11/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | `docs/fontes.md` e mais 1 |
 
 </details>
 

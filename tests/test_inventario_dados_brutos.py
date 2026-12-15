@@ -132,3 +132,18 @@ def test_problemas_do_inventario_pega_situacao_errada() -> None:
     assert f"{C} repetido no inventário" in textos
     assert "não está em ordem" in textos
     assert f"{D} nas exceções sem ser download" in textos
+
+
+def test_recuperado_tem_de_estar_no_manifesto_e_fora_das_excecoes() -> None:
+    def item(s: str, situacao: str, recuperado: bool) -> dict:
+        return {"sha256": s, "situacao": situacao, "tipo": "download-cvm", "recuperado_em": "2026-12-15" * recuperado}
+
+    guardado = {A: "dados-brutos", B: "chiocca-dados-privados"}
+    bom = {"itens": [item(A, "dados-brutos", True), item(B, "chiocca-dados-privados", True)], "excecoes": []}
+    assert inv_mod.problemas_do_inventario(bom, guardado, set()) == []
+    ruim = {"itens": [item(A, "chiocca-dados-privados", True), item(B, "chiocca-dados-privados", False),
+                      item(C, "chiocca-dados-privados", True)], "excecoes": [B]}  # fmt: skip
+    textos = "\n".join(inv_mod.problemas_do_inventario(ruim, guardado, set()))
+    assert f"{A} marcado como chiocca-dados-privados, mas está no dados-brutos" in textos
+    assert f"{C} recuperado sem a linha no manifesto do dados-brutos" in textos
+    assert f"{B} nas exceções sem ser download sem cópia" in textos
