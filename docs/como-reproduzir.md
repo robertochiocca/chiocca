@@ -24,6 +24,12 @@ Ficha de alerta: qual sinal disparou, com qual número e de qual conta da DFP
 
 O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, inclusive as transitivas, estão travadas em [`requirements-lock.txt`](../requirements-lock.txt) (gerado por `scripts/gerar_lock.py`), e o CI instala a partir dele. O projeto exige Python 3.12 ou mais, porque o numpy 2.5.3 não tem distribuição para Python 3.11; o CI roda em 3.12 e 3.13. A API (Fase D) usa FastAPI, Pydantic e uvicorn, fixados no `pyproject.toml` como as demais dependências; os testes da API usam o httpx.
 
+## O que vale hoje (15/12/2026)
+
+- Os comandos abaixo baixam a versão do dia, e a CVM regera arquivos: parte dos arquivos baixados em 07/11/2026 (`data/manifesto_brutos.csv`) tem hoje outros bytes, e `python -m chiocca.dados verificar` acusa esses arquivos. As cópias guardadas, as de 07/11/2026 que ainda existiam e as dos downloads seguintes, estão no branch órfão `dados-brutos`, com o manifesto; o [inventário](auditoria/inventario-dados-brutos.md) diz quais são iguais às registradas e quais se perderam.
+- Refazer o estudo 1 só com as cópias guardadas ainda não é possível: a [conferência de reprodução](auditoria/reproducao-estudo-1.md) de 15/12/2026 parou antes dos sinais, porque parte das tabelas do ENET usadas pelo estudo nunca foi guardada (achado BR-18). Por estes comandos, as versões do ENET são baixadas no dia (`python -m chiocca.enet`), como na reprodução manual abaixo.
+- A reprodução manual abaixo refez o estudo 1 pela última vez em 07/12/2026, com os dados baixados naquele dia, e passou inteira (achado BR-03). A cópia de 07/11/2026 do resultado empresa a empresa do estudo 1 (`resultados/sinais_empresa_ano.csv`) não foi guardada; os comandos abaixo a refazem.
+
 ## Comandos
 
 ```
