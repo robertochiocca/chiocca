@@ -27,7 +27,7 @@ Study 1 was generated with pandas 3.0.5 and numpy 2.5.3. Every dependency, inclu
 ## What holds today (2026-12-15)
 
 - The commands below download the version of the day, and the CVM regenerates files: part of the files downloaded on 2026-11-07 (`data/manifesto_brutos.csv`) have other bytes today, and `python -m chiocca.dados verificar` flags those files. The kept copies, those of 2026-11-07 that still existed and those of the later downloads, are in the orphan branch `dados-brutos`, with the manifest; the [inventory](audit/raw-data-inventory.md) says which are equal to the registered ones and which were lost.
-- Redoing study 1 from the kept copies alone is not possible yet: the 2026-12-15 [reproduction check](audit/study-1-reproduction.md) stopped before the signals, because part of the ENET tables used by the study was never kept (audit finding BR-18). With these commands, the ENET versions are downloaded on the day (`python -m chiocca.enet`), as in the manual reproduction below.
+- Redoing study 1 from the kept copies alone is not possible yet: the 2026-12-15 [reproduction check](audit/study-1-reproduction.md) stopped before the signals, because part of the ENET tables used by the study was never kept (audit finding BR-18). With these commands, the ENET versions are downloaded on the day and kept in a working copy of `dados-brutos` before use, with the SHA-256 in the manifest (`python -m chiocca.enet_guardado`, audit finding BR-18).
 - The manual reproduction below last redid study 1 on 2026-12-07, with the data downloaded that day, and passed entirely (audit finding BR-03). The 2026-11-07 copy of study 1's company-by-company result (`resultados/sinais_empresa_ano.csv`) was not kept; the commands below redo it.
 
 ## Commands
@@ -37,7 +37,8 @@ python -m pip install -r requirements-lock.txt && python -m pip install -e . --n
 python -m chiocca.dados baixar        # downloads CVM DFP, FCA and registry files to data/brutos/ and writes the manifest
 python -m chiocca.dados verificar     # checks the files against the manifest hashes
 python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
-python -m chiocca.enet data/cache/enet/pendentes.txt   # downloads those versions (consolidated only)
+git worktree add ../dados-brutos dados-brutos   # working copy of the raw data branch
+python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # downloads those versions (consolidated only), keeps each one in dados-brutos and only then copies it to the cache
 python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
 python -m chiocca.sinais_amostra      # signals and alerts for every company-year, in resultados/ (not in git)

@@ -1,0 +1,205 @@
+"""Download guardado do ENET e a trava que o cobre (achado BR-18, decisão de Roberto de 15/12/2026). Tudo sintético:
+nenhum teste usa a rede."""
+
+from __future__ import annotations
+
+import csv
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from chiocca import enet
+from chiocca import enet_guardado as g
+from chiocca import inventario_dados_brutos as inv_mod
+
+CABECALHO_DB = ",".join(g.COLUNAS_DADOS_BRUTOS) + "\n"
+HORA = datetime(2026, 12, 15, 14, 30, 5, tzinfo=timezone.utc)
+
+
+def _tabela() -> pd.DataFrame:
+    return pd.DataFrame({"demonstracao": ["BPA", "DRE"], "cd_conta": ["1", "3.01"],
+                         "ds_conta": ["Ativo Total", "Receita"], "ordem": ["ÚLTIMO", "ÚLTIMO"],
+                         "valor": [1000.0, 250.5]})  # fmt: skip
+
+
+def _pastas(tmp_path: Path) -> tuple[Path, Path, Path]:
+    db, raiz, priv = tmp_path / "dados-brutos", tmp_path / "repo", tmp_path / "privados"
+    db.mkdir()
+    (db / "manifesto.csv").write_text(CABECALHO_DB, encoding="utf-8")
+    return db, raiz, priv
+
+
+def _csv(p: Path) -> list[dict[str, str]]:
+    with p.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def test_tabela_vai_para_a_pasta_do_dia_com_os_bytes_do_cache_do_estudo_1(tmp_path: Path, monkeypatch: Any) -> None:
+    db, raiz, _ = _pastas(tmp_path)
+    linha = g.guarda_tabela("123456", 2, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
+    caminho = "brutos/2026-12-15/enet/123456_con.csv"
+    assert linha["caminho"] == caminho and linha["conteudo"] == "tabela" and linha["versao"] == "2"
+    # os mesmos bytes que o cache congelado do estudo 1 grava para a mesma tabela
+    monkeypatch.setattr(enet, "baixa_consolidado", lambda n, v: _tabela())
+    enet.baixa_para_cache(tmp_path / "cache", "123456", 2)
+    assert (db / caminho).read_bytes() == (tmp_path / "cache" / "123456_con.csv").read_bytes()
+    [r] = _csv(db / "manifesto.csv")
+    assert r["caminho"] == caminho and r["onde"] == "dados-brutos" and r["baixado_em_utc"] == "2026-12-15T14:30:05Z"
+    assert r["sha256"] == linha["sha256"] and int(r["bytes"]) == len((db / caminho).read_bytes())
+    assert r["registrado_em"] == g.MANIFESTO and "versão 2" in r["nota"]
+    assert r["url"].endswith("NumeroSequencialDocumento=123456&CodigoTipoInstituicao=2")
+    assert _csv(raiz / g.MANIFESTO) == [linha]
+    # o dados-brutos só recebe arquivo novo
+    with pytest.raises(g.JaGuardado):
+        g.guarda_tabela("123456", 2, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
+
+
+def test_tentativas_como_no_cache_e_falha_depois_da_terceira(tmp_path: Path) -> None:
+    db, raiz, _ = _pastas(tmp_path)
+    esperas: list[float] = []
+    falhas = iter([enet.FalhaENET("x"), OSError("y")])
+
+    def baixa(n: str, v: int) -> pd.DataFrame:
+        e = next(falhas, None)
+        if e is not None:
+            raise e
+        return _tabela()
+
+    g.guarda_tabela("1", 1, db, raiz, baixa=baixa, agora=lambda: HORA, espera=esperas.append)
+    assert esperas == [5, 10]
+
+    def sempre_falha(n: str, v: int) -> pd.DataFrame:
+        raise enet.FalhaENET("versão diferente")
+
+    with pytest.raises(enet.FalhaENET):
+        g.guarda_tabela("2", 1, db, raiz, baixa=sempre_falha, agora=lambda: HORA, espera=lambda s: None)
+    assert not (db / "brutos/2026-12-15/enet/2_con.csv").exists()
+    assert [r["num_doc"] for r in _csv(raiz / g.MANIFESTO)] == ["1"]
+
+
+def test_lista_pula_as_ja_guardadas_copia_para_o_cache_e_junta_as_falhas(tmp_path: Path) -> None:
+    db, raiz, _ = _pastas(tmp_path)
+    g.guarda_tabela("10", 1, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
+
+    def baixa(n: str, v: int) -> pd.DataFrame:
+        if n == "30":
+            raise enet.FalhaENET("sem página")
+        return _tabela()
+
+    r = g.guarda_tabelas(g.pedidos("10 1\n20 3\n30 2\n"), db, raiz, cache=tmp_path / "cache", baixa=baixa,
+                         agora=lambda: HORA, espera=lambda s: None)  # fmt: skip
+    assert r["pedidas"] == 3 and r["ja_guardadas"] == 1
+    assert [x["num_doc"] for x in r["novas"]] == ["20"]
+    assert r["falhas"] == [{"num_doc": "30", "versao": 2, "erro": "documento 30: sem página"}]
+    assert (tmp_path / "cache" / "20_con.csv").read_bytes() == (db / "brutos/2026-12-15/enet/20_con.csv").read_bytes()
+    assert set(g.tabelas_guardadas(db)) == {"10", "20"}
+
+
+class _Leitor:
+    def __init__(self, notas: bytes | None, relatorio: str | None) -> None:
+        self._n, self._r = notas, relatorio
+        self.chamadas: list[tuple[str, bool]] = []
+
+    def _meta(self) -> dict[str, Any]:
+        return {"baixado_em_utc": "2026-12-15T09:00:00Z", "url": "https://www.rad.cvm.gov.br/ENET/x"}
+
+    def notas(self, num_doc: str, pasta: Path, rede: bool) -> tuple[bytes | None, dict[str, Any]]:
+        self.chamadas.append(("notas", rede))
+        return self._n, self._meta()
+
+    def relatorio_do_auditor(self, num_doc: str, pasta: Path, rede: bool) -> tuple[str | None, dict[str, Any]]:
+        self.chamadas.append(("relatorio", rede))
+        return self._r, self._meta()
+
+
+def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> None:
+    db, raiz, priv = _pastas(tmp_path)
+    leitor = _Leitor(b"%PDF-1.7 notas %%EOF", "Relatório do auditor")
+    n = g.guarda_documento("777", "notas", db, priv, raiz, leitor=leitor)
+    r = g.guarda_documento("777", "relatorio", db, priv, raiz, leitor=leitor)
+    assert n is not None and r is not None and leitor.chamadas == [("notas", True), ("relatorio", True)]
+    assert (priv / "cvm/2026-12-15/enet_777_notas.pdf").read_bytes() == b"%PDF-1.7 notas %%EOF"
+    assert (db / "brutos/2026-12-15/enet_777_relatorio.txt").read_text(encoding="utf-8") == "Relatório do auditor"
+    linhas = _csv(db / "manifesto.csv")
+    assert [x["caminho"] for x in linhas] == ["", "brutos/2026-12-15/enet_777_relatorio.txt"]
+    assert linhas[0]["onde"] == "chiocca-dados-privados: cvm/2026-12-15/enet_777_notas.pdf"
+    assert "PDF, fora do Git público" in linhas[0]["nota"] and linhas[1]["onde"] == "dados-brutos"
+    assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [("notas", "chiocca-dados-privados"),
+                                                                            ("relatorio", "dados-brutos")]  # fmt: skip
+    assert g.guarda_documento("778", "notas", db, priv, raiz, leitor=_Leitor(None, None)) is None
+
+
+def test_manifesto_com_outras_colunas_e_recusado(tmp_path: Path) -> None:
+    p = tmp_path / "m.csv"
+    p.write_text("a,b\n1,2\n", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        g.acrescenta(p, ("a", "c"), {"a": 1})
+    p.write_text("a,b\n1,2", encoding="utf-8")
+    with pytest.raises(SystemExit):
+        g.acrescenta(p, ("a", "b"), {"a": 1})
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A trava
+
+
+def test_trava_aceita_o_que_o_download_guardado_grava_e_pega_cada_desvio(tmp_path: Path) -> None:
+    db, raiz, priv = _pastas(tmp_path)
+    t = g.guarda_tabela("5", 1, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
+    g.guarda_documento("5", "notas", db, priv, raiz, leitor=_Leitor(b"%PDF-x", None))
+    linhas, branch = _csv(raiz / g.MANIFESTO), _csv(db / "manifesto.csv")
+    entradas = {t["caminho"]: "2026-12-15"}
+    assert inv_mod.problemas_do_enet(linhas, branch, entradas) == []
+    # não guardada
+    assert inv_mod.problemas_do_enet(linhas, branch[1:], entradas)[0].endswith("e não no do dados-brutos")
+    # bytes ou hora diferentes
+    outra = [dict(branch[0], baixado_em_utc="2026-12-15T14:30:06Z")] + branch[1:]
+    assert inv_mod.problemas_do_enet(linhas, outra, entradas) == [f"{t['caminho']}: bytes ou hora diferentes nos dois "
+                                                                  "manifestos"]  # fmt: skip
+    # pasta de outra data
+    errada = [dict(linhas[0], baixado_em_utc="2026-12-14T23:59:59Z")]
+    assert any("a pasta não é a da data do download" in p for p in inv_mod.problemas_do_enet(errada, branch, entradas))
+    # entrou no branch noutro dia
+    assert inv_mod.problemas_do_enet(linhas, branch, {t["caminho"]: "2026-12-16"}) == [
+        f"{t['caminho']}: entrou no dados-brutos em 2026-12-16, não no dia do download"]  # fmt: skip
+
+
+@pytest.mark.parametrize("trecho", ["d = enet.baixa_para_cache(cache, n, v)", "f = enet.baixa_consolidado",
+                                    "from chiocca.v2.leitor import enet_documentos", '["-m", "chiocca.enet", "p.txt"]',
+                                    "# python -m chiocca.enet pendentes.txt", "x = _baixa_notas"])  # fmt: skip
+def test_chamadas_do_enet_sao_achadas(trecho: str) -> None:
+    assert inv_mod.CHAMADAS_DO_ENET.search(trecho)
+
+
+@pytest.mark.parametrize("trecho", ["python -m chiocca.enet_guardado tabelas p.txt", "import chiocca.enetx",
+                                    "from chiocca import enet_guardado"])  # fmt: skip
+def test_o_download_guardado_nao_conta_como_rota_nova(trecho: str) -> None:
+    assert not inv_mod.CHAMADAS_DO_ENET.search(trecho)
+
+
+def test_rotas_do_enet_sao_so_as_da_lista_fixa() -> None:
+    assert inv_mod.rotas_do_enet() == set(inv_mod.ROTAS_DO_ENET)
+    assert inv_mod.problemas_das_rotas(set(inv_mod.ROTAS_DO_ENET) | {"chiocca/novo.py"}) == [
+        "chiocca/novo.py chama o download do ENET fora do download guardado (chiocca.enet_guardado)"]  # fmt: skip
+    assert inv_mod.problemas_das_rotas(set(inv_mod.ROTAS_DO_ENET) - {"chiocca/v2/buscar_enet.py"}) == [
+        "chiocca/v2/buscar_enet.py está nas rotas do ENET, mas não chama mais o download: tire da lista"]  # fmt: skip
+    # a lista de 15/12/2026 só diminui
+    assert set(inv_mod.ROTAS_DO_ENET) <= {"chiocca/enet_guardado.py", "chiocca/recuperacao.py",
+                                          "chiocca/v2/leitura_real.py", "chiocca/v2/leitura_secao.py",
+                                          "chiocca/v2/buscar_enet.py", "chiocca/v2/reproducao_manual.py"}  # fmt: skip
+
+
+def test_codigo_registrado_fica_fora_das_rotas() -> None:
+    reg = inv_mod.registrados()
+    assert {"chiocca/enet.py", "chiocca/base.py", "chiocca/v2/leitor/enet_documentos.py",
+            "chiocca/v2/leitor/baixar.py"} <= reg  # fmt: skip
+    assert not reg & set(inv_mod.ROTAS_DO_ENET)
+
+
+def test_manifesto_versionado_do_enet_tem_as_colunas() -> None:
+    texto = (inv_mod.RAIZ / inv_mod.ENET_MANIFESTO).read_text(encoding="utf-8")
+    assert texto.split("\n", 1)[0] == ",".join(g.COLUNAS)
+    assert inv_mod.MANIFESTOS.match(inv_mod.ENET_MANIFESTO), "a trava não aceita declaração nos manifestos"

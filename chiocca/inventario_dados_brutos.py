@@ -15,6 +15,11 @@ a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do 
   aceitam declaração: todo SHA-256 deles é de arquivo baixado;
 - um perdido que não muda com o tempo, baixado de novo com os mesmos bytes (`chiocca.recuperacao`, decisão de Roberto
   de 15/12/2026), é guardado no mesmo dia, marcado como recuperado (`recuperado_em`) e sai da lista de exceções.
+- o ENET (achado BR-18, decisão de Roberto de 15/12/2026): todo download do ENET passa pelo `chiocca.enet_guardado`,
+  que guarda no `dados-brutos` no mesmo dia, antes do uso, e registra no manifesto versionado `data/enet_manifesto.csv`;
+  a trava confere cada linha dele com o manifesto do branch (mesmo caminho, SHA-256, bytes e hora, a pasta e o commit
+  que trouxe o arquivo no dia do download) e confere que, fora do código registrado, só as rotas de `ROTAS_DO_ENET`
+  chamam o download do ENET.
 
 Só lê o Git (os manifestos dos branches e os arquivos versionados); não abre nenhum arquivo de dados.
 
@@ -32,6 +37,7 @@ import json
 import re
 import subprocess
 from collections.abc import Iterable, Mapping
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +55,37 @@ SITUACOES = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git", 
              "nao-guardada", "perdida")  # fmt: skip
 TIPOS = ("download-cvm", "download-bcb", "download-sec", "download-outro", "gerado", "lista", "versionado")
 DECLARAVEIS = ("gerado", "lista")  # tipos que a trava aceita por declaração no inventário (nunca nos manifestos)
+ENET_MANIFESTO = "data/enet_manifesto.csv"
+# O download do ENET: as funções do leitor congelado (chiocca.enet), o leitor registrado dos documentos
+# (chiocca.v2.leitor.enet_documentos, chamado ou passado adiante) e o comando `python -m chiocca.enet`.
+CHAMADAS_DO_ENET = re.compile(
+    r"\bbaixa_consolidado\b|\bbaixa_para_cache\b|\b_baixa_(?:notas|relatorio)\b|\benet_documentos\b"
+    r"|[\"']chiocca\.enet[\"']|-m chiocca\.enet(?![\w.])"
+)
+# Fora do código registrado (que não muda), as únicas rotas que chamam o download do ENET (achado BR-18, 15/12/2026). A
+# lista só diminui: uma rota nova passa pelo `chiocca.enet_guardado`.
+ROTAS_DO_ENET = {
+    "chiocca/enet_guardado.py": (
+        "o download guardado: guarda no dados-brutos no mesmo dia, antes do uso, e registra no manifesto versionado do "
+        "ENET"
+    ),
+    "chiocca/recuperacao.py": (
+        "a recuperação de 15/12/2026: baixa para comparar com o SHA-256 registrado; o que bateu foi guardado no mesmo "
+        "dia"
+    ),
+    "chiocca/v2/leitura_real.py": "só lê o cache do leitor (rede=False)",
+    "chiocca/v2/leitura_secao.py": (
+        "repassa o parâmetro rede do leitor registrado, falso por padrão; nenhum código passa rede=True"
+    ),
+    "chiocca/v2/buscar_enet.py": (
+        "a busca do armazém (comando local e job manual do BR-03): baixa sem guardar no dados-brutos; ponto aberto "
+        "para Roberto"
+    ),
+    "chiocca/v2/reproducao_manual.py": (
+        "o job manual do BR-03 no Actions: roda os downloads registrados (chiocca.enet e o baixar do leitor) no runner "
+        "e guarda como artefato do Actions, não no dados-brutos; ponto aberto para Roberto"
+    ),
+}
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -209,6 +246,83 @@ def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str],
     return out
 
 
+def registrados(raiz: Path = RAIZ) -> set[str]:
+    """Os arquivos de código registrados (`docs/*congelad*.json`), que não mudam."""
+    out: set[str] = set()
+    for p in sorted((raiz / "docs").glob("*congelad*.json")):
+        out |= set(re.findall(r'"((?:chiocca|scripts)/[^"]+\.py)": "[0-9a-f]{64}"', p.read_text(encoding="utf-8")))
+    return out
+
+
+def rotas_do_enet(raiz: Path = RAIZ) -> set[str]:
+    """Os arquivos de código versionados fora do registro que chamam o download do ENET."""
+    reg = registrados(raiz) | {"chiocca/inventario_dados_brutos.py"}  # esta trava cita os nomes para procurá-los
+    todos = (_git(raiz, "ls-files", "chiocca", "scripts") or b"").decode().splitlines()
+    return {a for a in todos if a.endswith(".py") and a not in reg and (raiz / a).is_file()
+            and CHAMADAS_DO_ENET.search((raiz / a).read_text(encoding="utf-8"))}  # fmt: skip
+
+
+def problemas_das_rotas(achadas: Iterable[str], lista: Mapping[str, str] = ROTAS_DO_ENET) -> list[str]:
+    a = set(achadas)
+    fora = [
+        f"{x} chama o download do ENET fora do download guardado (chiocca.enet_guardado)"
+        for x in sorted(a - set(lista))
+    ]
+    sobra = [
+        f"{x} está nas rotas do ENET, mas não chama mais o download: tire da lista" for x in sorted(set(lista) - a)
+    ]
+    return fora + sobra
+
+
+def le_manifesto_do_enet(raiz: Path = RAIZ) -> list[dict[str, str]]:
+    p = raiz / ENET_MANIFESTO
+    return list(csv.DictReader(io.StringIO(p.read_text(encoding="utf-8")))) if p.exists() else []
+
+
+def entradas_no_branch(raiz: Path = RAIZ, branch: str = "dados-brutos") -> dict[str, str]:
+    """Caminho -> data UTC do commit que trouxe o arquivo para o branch (o remoto, se houver; senão o local)."""
+    for ref in (f"origin/{branch}", branch):
+        b = _git(raiz, "log", "--format=@%ct", "--name-only", "--diff-filter=A", ref)
+        if b is not None:
+            break
+    else:
+        raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+    out: dict[str, str] = {}
+    data = ""
+    for linha in b.decode().splitlines():
+        if linha.startswith("@"):
+            data = datetime.fromtimestamp(int(linha[1:]), timezone.utc).date().isoformat()
+        elif linha.strip():
+            out[linha.strip()] = data  # o log vem do mais novo para o mais velho: fica a entrada mais antiga
+    return out
+
+
+def problemas_do_enet(linhas: Iterable[Mapping[str, str]], dados_brutos: Iterable[Mapping[str, str]],
+                      entradas: Mapping[str, str]) -> list[str]:  # fmt: skip
+    """Cada download do ENET registrado está guardado: a linha do manifesto do `dados-brutos` tem o mesmo caminho,
+    SHA-256, bytes e hora; a pasta é a da data do download; e o arquivo entrou no branch no dia do download (os PDFs,
+    no repositório privado, que o CI não lê, só pela pasta)."""
+    por_sha: dict[str, list[Mapping[str, str]]] = {}
+    for r in dados_brutos:
+        por_sha.setdefault(r["sha256"], []).append(r)
+    out = []
+    for e in linhas:
+        privado = e["onde"] != "dados-brutos"
+        onde = f"chiocca-dados-privados: {e['caminho']}" if privado else e["caminho"]
+        iguais = [r for r in por_sha.get(e["sha256"], []) if (r["onde"] if privado else r["caminho"]) == onde]
+        if not iguais:
+            out.append(f"{e['caminho']} ({e['sha256']}) está no manifesto do ENET e não no do dados-brutos")
+        elif not any(r["bytes"] == e["bytes"] and r["baixado_em_utc"] == e["baixado_em_utc"] for r in iguais):
+            out.append(f"{e['caminho']}: bytes ou hora diferentes nos dois manifestos")
+        dia = e["baixado_em_utc"][:10]
+        if e["caminho"].split("/")[1:2] != [dia]:
+            out.append(f"{e['caminho']}: a pasta não é a da data do download ({dia})")
+        if not privado and entradas.get(e["caminho"]) != dia:
+            quando = entradas.get(e["caminho"])
+            out.append(f"{e['caminho']}: entrou no dados-brutos em {quando}, não no dia do download")
+    return out
+
+
 def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
     inv = le_inventario(raiz)
     guardado = guardados(raiz)
@@ -219,7 +333,9 @@ def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
     return (sem_copia(cit, guardado, versionado, excecoes, declarados)
             + manifestos_sem_copia(cit, guardado, versionado, excecoes)
             + excecoes_so_diminuem(versoes_das_excecoes(raiz))
-            + problemas_do_inventario(inv, guardado, versionado))  # fmt: skip
+            + problemas_do_inventario(inv, guardado, versionado)
+            + problemas_do_enet(le_manifesto_do_enet(raiz), manifesto_dados_brutos(raiz), entradas_no_branch(raiz))
+            + problemas_das_rotas(rotas_do_enet(raiz)))  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -381,6 +497,18 @@ TEXTO: dict[str, dict[str, Any]] = {
             "código ou como lista lacrada. Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) "
             "não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha."
         ),
+        "trava_enet": (
+            "Desde 15/12/2026 (achado BR-18, decisão de Roberto), a trava cobre também os documentos do ENET, que "
+            "antes não tinham SHA-256 citado em lugar nenhum e por isso escapavam dela. Todo download do ENET passa "
+            "pelo `python -m chiocca.enet_guardado`, que guarda cada tabela, relatório ou PDF de notas no mesmo dia, "
+            "antes do uso, e registra o SHA-256 no manifesto versionado `data/enet_manifesto.csv`. O teste falha se "
+            "uma linha desse manifesto não estiver no manifesto do `dados-brutos` com o mesmo caminho, SHA-256, bytes "
+            "e hora, se a pasta não for a da data do download ou se o arquivo não tiver entrado no branch no dia do "
+            "download. E falha se, fora do código registrado, algum arquivo chamar o download do ENET sem estar na "
+            "lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Duas rotas "
+            "da lista baixam sem guardar no `dados-brutos` e ficam como ponto aberto para Roberto: a busca do "
+            "armazém (`chiocca.v2.buscar_enet`) e o job manual do BR-03 no Actions."
+        ),
         "todos": "## Os outros SHA-256 citados",
         "todos_intro": "Cada SHA-256 citado que tem cópia guardada, por situação.",
         "detalhes": "{rotulo}: {n}",
@@ -470,6 +598,18 @@ TEXTO: dict[str, dict[str, Any]] = {
             "does not count. The test reads the manifests of both branches through Git; without them in the clone, it "
             "fails."
         ),
+        "trava_enet": (
+            "Since 2026-12-15 (audit finding BR-18, Roberto's decision), the lock also covers the ENET documents, "
+            "which had no SHA-256 cited anywhere before and so escaped it. Every ENET download goes through "
+            "`python -m chiocca.enet_guardado`, which keeps each table, report or notes PDF on the same day, before "
+            "use, and records the SHA-256 in the versioned manifest `data/enet_manifesto.csv`. The test fails if a "
+            "line of that manifest is not in the `dados-brutos` manifest with the same path, SHA-256, bytes and time, "
+            "if the folder is not the download date's, or if the file did not enter the branch on the download day. "
+            "And it fails if, outside the registered code, any file calls the ENET download without being on the "
+            "fixed list of routes (`ROTAS_DO_ENET` in `chiocca/inventario_dados_brutos.py`), which only shrinks. Two "
+            "routes on the list download without keeping in `dados-brutos` and stay as an open point for Roberto: the "
+            "store fetch (`chiocca.v2.buscar_enet`) and the BR-03 manual job on Actions."
+        ),
         "todos": "## The other cited SHA-256",
         "todos_intro": "Each cited SHA-256 that has a kept copy, by status.",
         "detalhes": "{rotulo}: {n}",
@@ -545,7 +685,8 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     linhas += ["| " + " | ".join(cab) + " |", "|" + " --- |" * len(cab)]
     for i in gerados:
         linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]} |")
-    linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), ""]
+    linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), "",
+               t["trava_enet"], ""]  # fmt: skip
     linhas += [t["todos"], "", t["todos_intro"], ""]
     for s in ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git"):
         grupo = [i for i in por[s] if i["tipo"] not in DECLARAVEIS and i not in secs]

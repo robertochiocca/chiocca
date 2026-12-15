@@ -27,7 +27,7 @@ O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, in
 ## O que vale hoje (15/12/2026)
 
 - Os comandos abaixo baixam a versão do dia, e a CVM regera arquivos: parte dos arquivos baixados em 07/11/2026 (`data/manifesto_brutos.csv`) tem hoje outros bytes, e `python -m chiocca.dados verificar` acusa esses arquivos. As cópias guardadas, as de 07/11/2026 que ainda existiam e as dos downloads seguintes, estão no branch órfão `dados-brutos`, com o manifesto; o [inventário](auditoria/inventario-dados-brutos.md) diz quais são iguais às registradas e quais se perderam.
-- Refazer o estudo 1 só com as cópias guardadas ainda não é possível: a [conferência de reprodução](auditoria/reproducao-estudo-1.md) de 15/12/2026 parou antes dos sinais, porque parte das tabelas do ENET usadas pelo estudo nunca foi guardada (achado BR-18). Por estes comandos, as versões do ENET são baixadas no dia (`python -m chiocca.enet`), como na reprodução manual abaixo.
+- Refazer o estudo 1 só com as cópias guardadas ainda não é possível: a [conferência de reprodução](auditoria/reproducao-estudo-1.md) de 15/12/2026 parou antes dos sinais, porque parte das tabelas do ENET usadas pelo estudo nunca foi guardada (achado BR-18). Por estes comandos, as versões do ENET são baixadas no dia e guardadas numa cópia de trabalho do `dados-brutos` antes do uso, com o SHA-256 no manifesto (`python -m chiocca.enet_guardado`, achado BR-18).
 - A reprodução manual abaixo refez o estudo 1 pela última vez em 07/12/2026, com os dados baixados naquele dia, e passou inteira (achado BR-03). A cópia de 07/11/2026 do resultado empresa a empresa do estudo 1 (`resultados/sinais_empresa_ano.csv`) não foi guardada; os comandos abaixo a refazem.
 
 ## Comandos
@@ -37,7 +37,8 @@ python -m pip install -r requirements-lock.txt && python -m pip install -e . --n
 python -m chiocca.dados baixar        # baixa DFP, FCA e cadastro da CVM para data/brutos/ e grava o manifesto
 python -m chiocca.dados verificar     # confere os arquivos contra os hashes do manifesto
 python -m chiocca.montar_base_ate_2023   # monta a base (2010 a 2023) e lista as versões da época que precisam do ENET
-python -m chiocca.enet data/cache/enet/pendentes.txt   # baixa essas versões (só consolidado)
+git worktree add ../dados-brutos dados-brutos   # cópia de trabalho do branch dos dados brutos
+python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # baixa essas versões (só consolidado), guarda cada uma no dados-brutos e só depois copia para o cache
 python -m chiocca.montar_base_ate_2023   # monta de novo, agora com as versões do ENET
 python -m chiocca.relatorio_base      # gera docs/base.md e docs/en/base.md
 python -m chiocca.sinais_amostra      # sinais e alertas de todas as empresa-anos, em resultados/ (fora do git)
