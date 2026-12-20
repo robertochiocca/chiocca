@@ -179,14 +179,18 @@ def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> No
     n = g.guarda_documento("777", "notas", db, priv, raiz, leitor=leitor)
     r = g.guarda_documento("777", "relatorio", db, priv, raiz, leitor=leitor)
     assert n is not None and r is not None and leitor.chamadas == [("notas", True), ("relatorio", True)]
-    assert (priv / "cvm/2026-12-15/enet_777_notas.pdf").read_bytes() == b"%PDF-1.7 notas %%EOF"
+    pdf = "cvm/enet-documentos/2026-12-15/enet_777_notas.pdf"  # a pasta do conjunto no privado (mudança e)
+    assert (priv / pdf).read_bytes() == b"%PDF-1.7 notas %%EOF"
     texto = "cvm/enet/textos/2026-12-15/enet_777_relatorio.txt"
     assert (db / texto).read_text(encoding="utf-8") == "Relatório do auditor"
     linhas = _csv(db / "manifesto.csv")
     assert [x["caminho"] for x in linhas] == ["", texto]
-    # o manifesto da pasta do conjunto só tem o texto: o PDF vai para o privado
+    # cada pasta de conjunto tem o seu manifesto, no repositório onde o arquivo está
     assert [x["arquivo"] for x in _csv(db / "cvm/enet/textos/manifesto.csv")] == ["enet_777_relatorio.txt"]
-    assert linhas[0]["onde"] == "chiocca-dados-privados: cvm/2026-12-15/enet_777_notas.pdf"
+    [m] = _csv(priv / "cvm/enet-documentos/manifesto.csv")
+    assert (m["arquivo"], m["sha256"], m["bytes"]) == ("enet_777_notas.pdf", linhas[0]["sha256"], linhas[0]["bytes"])
+    assert not (db / "cvm/enet-documentos").exists()
+    assert linhas[0]["onde"] == f"chiocca-dados-privados: {pdf}"
     assert "PDF, fora do Git público" in linhas[0]["nota"] and linhas[1]["onde"] == "dados-brutos"
     assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [("notas", "chiocca-dados-privados"),
                                                                             ("relatorio", "dados-brutos")]  # fmt: skip

@@ -88,12 +88,12 @@
     "en": "CVM, IPE and ENET documents (PDF)"
    },
    "onde": {
-    "pt": "privado, em `cvm/<data>/`; cada um com uma linha no manifesto do `dados-brutos` que diz onde está",
-    "en": "private, in `cvm/<data>/`; each with a row in the `dados-brutos` manifest that says where it is"
+    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; cada um com uma linha no manifesto do `dados-brutos` que diz onde está",
+    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; each with a row in the `dados-brutos` manifest that says where it is"
    },
    "quem_escreve": {
-    "pt": "`chiocca.enet_guardado` e `chiocca.recuperacao`",
-    "en": "`chiocca.enet_guardado` and `chiocca.recuperacao`"
+    "pt": "`chiocca.enet_guardado` (as notas do ENET) e `chiocca.recuperacao` (o que bate, com `--dados-brutos` e `--privados`), direto nas pastas novas desde a mudança e",
+    "en": "`chiocca.enet_guardado` (the ENET notes) and `chiocca.recuperacao` (what matches, with `--dados-brutos` and `--privados`), directly in the new folders since change e"
    },
    "protege": {
     "pt": "SHA-256 na linha do manifesto; o privado sem force push",
@@ -685,8 +685,8 @@
     "en": "`chiocca/enet_guardado.py` (`guarda_documento`), `chiocca/recuperacao.py`, their tests, the private `README.md`, the inventory"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita, com teste: o PDF das notas do ENET vai para `cvm/enet-documentos/<data>/`, e o que a recuperação acha igual vai para `cvm/ipe-documentos/<data>/`, `cvm/enet-documentos/<data>/` ou, o texto, `cvm/enet/textos/<data>/`, no mesmo dia, cada pasta com o seu manifesto; os resultados por companhia vão para `resultados/` pelo comando da mudança d; o índice tem as regras das pastas novas; nenhum arquivo mudou de lugar",
+    "en": "done, with a test: the ENET notes PDF goes to `cvm/enet-documentos/<data>/`, and what the recovery finds equal goes to `cvm/ipe-documentos/<data>/`, `cvm/enet-documentos/<data>/` or, the text, `cvm/enet/textos/<data>/`, on the same day, each folder with its own manifest; the per-company results go to `resultados/` through the change d command; the index has the rules for the new folders; no file changed place"
    }
   },
   {
@@ -1067,6 +1067,18 @@
    "conjunto": "enet-documentos",
    "repositorio": "chiocca-dados-privados",
    "caminho": "cvm/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_notas\\.pdf"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "ipe-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/ipe-documentos/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_[0-9]+(_v[0-9]+)?\\.pdf"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "enet-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/enet-documentos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_notas\\.pdf"
   },
   {
    "funcao": "cvm-legislacao",

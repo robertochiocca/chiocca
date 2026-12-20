@@ -7,8 +7,8 @@ a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do 
   (`manifesto.csv`): os guardados até 15/12/2026 em `brutos/<data do download>/<nome>`; os de agora em diante, na
   estrutura por fonte e conjunto do mapa dos arquivos (`docs/mapa_dos_arquivos.json`), à medida que cada comando passa
   a gravar nela (os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/`, mudança b; o ENET em
-  `cvm/enet/tabelas/` e `cvm/enet/textos/`, mudança a); os PDFs ficam no repositório privado `chiocca-dados-privados`,
-  e o manifesto diz onde;
+  `cvm/enet/tabelas/` e `cvm/enet/textos/`, mudança a); os PDFs ficam no repositório privado `chiocca-dados-privados`
+  (desde a mudança e, em `cvm/ipe-documentos/` e `cvm/enet-documentos/`), e o manifesto diz onde;
 - o inventário (`docs/auditoria/inventario_dados_brutos.json`, com os documentos em PT e EN gerados daqui) diz, para
   cada SHA-256 citado no repositório, onde está a cópia ou se ela se perdeu, e o que cada perdido afeta;
 - a trava (`problemas_da_trava`, chamada pelo teste) falha se um arquivo versionado citar um SHA-256 que não esteja no
@@ -503,8 +503,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "pasta de função do `chiocca-dados-privados` e confere o SHA-256 da cópia: os downloads da SEC em "
             "`sec/<conjunto>/<data do download>/`, pelo Git LFS, com uma linha no manifesto do `dados-brutos` que diz "
             "onde estão; o resultado por companhia em `resultados/<estudo, conferência ou experimento>/<data da "
-            "execução>/`, com o SHA-256 posto nesta tabela pelo próprio comando. Os guardados antes dela continuam nas "
-            "pastas de antes (`eua/` e `estudo-1/`)."
+            "execução>/`, com o SHA-256 posto nesta tabela pelo próprio comando. Desde a mudança e, os PDFs da CVM vão "
+            "para `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, cada pasta com "
+            "o seu manifesto. Os guardados antes continuam nas pastas de antes (`eua/`, `estudo-1/` e `cvm/<data>/`)."
         ),
         "trava": "## A trava",
         "trava_texto": (
@@ -622,8 +623,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "function folder of `chiocca-dados-privados` and checks the SHA-256 of the copy: the SEC downloads in "
             "`sec/<conjunto>/<data do download>/`, through Git LFS, with a line in the `dados-brutos` manifest that "
             "says where they are; the per-company result in `resultados/<estudo, conferência ou experimento>/<data da "
-            "execução>/`, with the SHA-256 put in this table by the command itself. The ones kept before it stay in "
-            "the earlier folders (`eua/` and `estudo-1/`)."
+            "execução>/`, with the SHA-256 put in this table by the command itself. Since change e, the CVM PDFs go "
+            "to `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, each folder "
+            "with its own manifest. The ones kept before stay in the earlier folders (`eua/`, `estudo-1/` and "
+            "`cvm/<data>/`)."
         ),
         "trava": "## The lock",
         "trava_texto": (

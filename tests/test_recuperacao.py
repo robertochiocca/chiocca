@@ -95,3 +95,87 @@ def test_os_recuperados_estao_no_manifesto_do_dados_brutos_com_a_nota() -> None:
         else:
             assert r["caminho"] == "" and r["onde"] == f"chiocca-dados-privados: {i['guardado_em']}"
         assert guardado[i["sha256"]] == i["situacao"]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A guarda do que bate, nas pastas de conjunto (mudança e do mapa dos arquivos)
+
+
+def _recuperados(pasta: Path) -> list[dict]:
+    import hashlib
+
+    arquivos = {"ipe_1.pdf": b"%PDF-ipe", "enet_documentos/9/notas.pdf": b"%PDF-notas",
+                "enet_documentos/9/relatorio.txt": "Relatório".encode()}  # fmt: skip
+    for nome, b in arquivos.items():
+        (pasta / nome).parent.mkdir(parents=True, exist_ok=True)
+        (pasta / nome).write_bytes(b)
+
+    def sha(nome: str) -> str:
+        return hashlib.sha256(arquivos[nome]).hexdigest()
+
+    quando = "2026-12-20T11:43:24Z"
+    return [
+        {"fonte": "ipe", "nome": "ipe_1.pdf", "arquivo": "ipe_1.pdf", "sha256": sha("ipe_1.pdf"), "bate": True,
+         "url": "https://exemplo/ipe", "baixado_em_utc": quando},
+        {"fonte": "enet_notas", "num_doc": "9", "arquivo": "enet_documentos/9/notas.pdf", "bate": True,
+         "sha256": sha("enet_documentos/9/notas.pdf"), "url": "https://exemplo/notas", "baixado_em_utc": quando},
+        {"fonte": "enet_relatorio", "num_doc": "9", "arquivo": "enet_documentos/9/relatorio.txt", "bate": True,
+         "sha256": sha("enet_documentos/9/relatorio.txt"), "url": "https://exemplo/rel", "baixado_em_utc": quando},
+        {"fonte": "ipe", "nome": "ipe_2.pdf", "arquivo": "ipe_2.pdf", "sha256": "0" * 64, "bate": False,
+         "url": "https://exemplo/ipe2", "baixado_em_utc": quando},
+        {"fonte": "edgar", "sha256": "1" * 64, "bate": None},
+    ]  # fmt: skip
+
+
+def _repositorios(tmp_path: Path) -> tuple[Path, Path]:
+    from chiocca.enet_guardado import COLUNAS_DADOS_BRUTOS
+
+    db, priv = tmp_path / "dados-brutos", tmp_path / "privados"
+    db.mkdir()
+    priv.mkdir()
+    (db / "manifesto.csv").write_text(",".join(COLUNAS_DADOS_BRUTOS) + "\n", encoding="utf-8")
+    return db, priv
+
+
+def test_o_que_bate_vai_para_as_pastas_de_conjunto_no_mesmo_dia(tmp_path: Path) -> None:
+    import csv
+
+    from chiocca import mapa_dos_arquivos as mapa
+
+    pasta = tmp_path / "rec"
+    resultados = _recuperados(pasta)
+    db, priv = _repositorios(tmp_path)
+    linhas = rec.guarda_recuperados(resultados, pasta, db, priv, hoje="2026-12-20")
+    ipe = "cvm/ipe-documentos/2026-12-20/ipe_1.pdf"
+    notas = "cvm/enet-documentos/2026-12-20/enet_9_notas.pdf"
+    texto = "cvm/enet/textos/2026-12-20/enet_9_relatorio.txt"
+    assert (priv / ipe).read_bytes() == b"%PDF-ipe" and (priv / notas).read_bytes() == b"%PDF-notas"
+    assert (db / texto).read_text(encoding="utf-8") == "Relatório"
+    assert not (priv / "cvm/ipe-documentos/2026-12-20/ipe_2.pdf").exists()  # o que não bate continua perdido
+    assert [x["onde"] for x in linhas] == [f"chiocca-dados-privados: {ipe}", f"chiocca-dados-privados: {notas}",
+                                           "dados-brutos"]  # fmt: skip
+    assert [x["caminho"] for x in linhas] == ["", "", texto]
+    with (db / "manifesto.csv").open(encoding="utf-8", newline="") as f:
+        assert [r["sha256"] for r in csv.DictReader(f)] == [r["sha256"] for r in resultados[:3]]
+    for repositorio, pasta_do_conjunto, arquivo in ((priv, "cvm/ipe-documentos", "ipe_1.pdf"),
+                                                     (priv, "cvm/enet-documentos", "enet_9_notas.pdf"),
+                                                     (db, "cvm/enet/textos", "enet_9_relatorio.txt")):  # fmt: skip
+        with (repositorio / pasta_do_conjunto / "manifesto.csv").open(encoding="utf-8", newline="") as f:
+            assert [r["arquivo"] for r in csv.DictReader(f)] == [arquivo]
+    regras = mapa.le()["regras"]
+    achados = mapa.classifica([("chiocca-dados-privados", ipe), ("chiocca-dados-privados", notas),
+                               ("dados-brutos", texto)], regras)  # fmt: skip
+    assert [x["conjunto"] for x in achados] == ["ipe-documentos", "enet-documentos", "enet-textos"]
+
+
+def test_a_guarda_dos_recuperados_recusa_outro_dia_e_bytes_trocados_sem_gravar_nada(tmp_path: Path) -> None:
+    pasta = tmp_path / "rec"
+    resultados = _recuperados(pasta)
+    db, priv = _repositorios(tmp_path)
+    with pytest.raises(SystemExit, match="mesmo dia do download"):
+        rec.guarda_recuperados(resultados, pasta, db, priv, hoje="2026-12-21")
+    (pasta / "enet_documentos/9/notas.pdf").write_bytes(b"%PDF-outra")
+    with pytest.raises(SystemExit, match="SHA-256"):
+        rec.guarda_recuperados(resultados, pasta, db, priv, hoje="2026-12-20")
+    assert not (priv / "cvm").exists() and not (db / "cvm").exists()
+    assert (db / "manifesto.csv").read_text(encoding="utf-8").count("\n") == 1

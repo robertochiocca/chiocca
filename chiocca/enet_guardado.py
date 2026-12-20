@@ -13,12 +13,13 @@ antes de ser usado. Este módulo é o caminho para isso:
 - notas explicativas e relatório do auditor (`documentos`): baixados pelo leitor registrado
   (`chiocca.v2.leitor.enet_documentos`) numa pasta temporária; o texto do relatório vai para
   `cvm/enet/textos/<data>/enet_<n>_relatorio.txt` no `dados-brutos` (até 15/12/2026, `brutos/<data>/`) e o PDF das
-  notas para `cvm/<data>/enet_<n>_notas.pdf` numa cópia de trabalho do `chiocca-dados-privados` (sem PDF no Git
-  público), com a linha no manifesto do `dados-brutos` dizendo onde;
+  notas para `cvm/enet-documentos/<data>/enet_<n>_notas.pdf` numa cópia de trabalho do `chiocca-dados-privados` (sem
+  PDF no Git público; mudança e do mapa dos arquivos; até 15/12/2026, `cvm/<data>/`), com a linha no manifesto do
+  `dados-brutos` dizendo onde;
 - cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`, o índice de tudo), a linha no manifesto da
-  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` ou `cvm/enet/textos/manifesto.csv`; os PDFs não) e a linha no
-  manifesto versionado do ENET (`data/enet_manifesto.csv`); só depois, se pedido, o arquivo guardado é copiado para um
-  cache de uso.
+  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` ou `cvm/enet/textos/manifesto.csv` no `dados-brutos`;
+  `cvm/enet-documentos/manifesto.csv` no privado) e a linha no manifesto versionado do ENET (`data/enet_manifesto.csv`);
+  só depois, se pedido, o arquivo guardado é copiado para um cache de uso.
 
 O manifesto versionado cai na trava (`chiocca.inventario_dados_brutos`): todo SHA-256 dele tem de estar no manifesto
 do `dados-brutos`, no mesmo caminho, com a data da pasta igual à do download. A trava também confere que, fora do código
@@ -62,6 +63,8 @@ PAGINA = (
 FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.enet_guardado)"
 TABELAS = "cvm/enet/tabelas"  # no `dados-brutos` (mudança a do mapa dos arquivos)
 TEXTOS = "cvm/enet/textos"
+DOCUMENTOS_DO_ENET = "cvm/enet-documentos"  # no `chiocca-dados-privados`: os PDFs (mudança e do mapa dos arquivos)
+DOCUMENTOS_DO_IPE = "cvm/ipe-documentos"
 COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")  # o manifesto da pasta do conjunto
 # uma tabela guardada: em `cvm/enet/tabelas/<data>/` e, até 15/12/2026, em `brutos/<data>/enet/`
 TABELA = re.compile(
@@ -168,12 +171,14 @@ def registrando_escala() -> Iterator[dict[str, str]]:
 
 
 def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
-              onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str) -> dict[str, str]:  # fmt: skip
+              onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str,
+              privados: Path | None = None) -> dict[str, str]:  # fmt: skip
     sha, quando = _sha(b), _iso(hora)
-    if onde == "dados-brutos":  # a pasta do conjunto: o caminho até a pasta do dia
+    repositorio = dados_brutos if onde == "dados-brutos" else privados
+    if repositorio is not None:  # a pasta do conjunto, no repositório onde o arquivo está: o caminho até a pasta do dia
         pasta = caminho.rsplit("/", 2)[0]
         da_pasta = {"arquivo": arquivo, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha}
-        acrescenta(dados_brutos / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
+        acrescenta(repositorio / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
     acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
         "caminho": caminho if onde == "dados-brutos" else "", "arquivo": arquivo, "url": url, "baixado_em_utc": quando,
         "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
@@ -302,7 +307,7 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     data = hora.date().isoformat()
     if b.startswith(b"%PDF-"):
         arquivo, onde = f"enet_{num_doc}_{nome}.pdf", PRIVADOS
-        caminho, raiz_destino = f"cvm/{data}/{arquivo}", privados
+        caminho, raiz_destino = f"{DOCUMENTOS_DO_ENET}/{data}/{arquivo}", privados
     else:
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
         caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
@@ -312,11 +317,12 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(b)
     o_que = {"notas": "notas explicativas", "relatorio": "relatório do auditor"}[nome]
+    nota = f"{o_que} do documento {num_doc} do ENET, gravado por chiocca.enet_guardado"
+    nota += " (leitor registrado chiocca.v2.leitor.enet_documentos)"
+    nota += "; PDF, fora do Git público" if onde == PRIVADOS else ""
     return _registra(dados_brutos, raiz, num_doc=num_doc, versao="", conteudo=nome, caminho=caminho, onde=onde,
                      arquivo=arquivo, url=str(meta.get("url") or PAGINA.format(num_doc)), b=b, hora=hora,
-                     nota=f"{o_que} do documento {num_doc} do ENET, gravado por chiocca.enet_guardado (leitor "
-                     "registrado chiocca.v2.leitor.enet_documentos)" + ("; PDF, fora do Git público"
-                                                                        if onde == PRIVADOS else ""))  # fmt: skip
+                     privados=privados, nota=nota)  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------

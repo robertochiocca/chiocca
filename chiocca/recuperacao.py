@@ -12,7 +12,13 @@ Baixa de novo, numa pasta nova, os documentos perdidos que são estáticos e com
 O que bater é marcado como "recuperado" no inventário e guardado (PDF no repositório privado, o resto no
 `dados-brutos`); o que não bater continua perdido. Uma base que muda com o tempo não conta como recuperação.
 
-Uso: `python -m chiocca.recuperacao PASTA` (grava `PASTA/recuperacao.json`).
+Com `--dados-brutos` e `--privados` (mudança e do mapa dos arquivos, decisão de Roberto de 15/12/2026), o que bater é
+guardado no mesmo dia, direto nas pastas de conjunto: os PDFs do IPE em `cvm/ipe-documentos/<data do download>/` e os
+do ENET em `cvm/enet-documentos/<data do download>/` do `chiocca-dados-privados`, o texto do relatório do auditor em
+`cvm/enet/textos/<data do download>/` do `dados-brutos`; cada arquivo ganha a linha no manifesto da pasta e a linha no
+manifesto do `dados-brutos`, que diz onde está. A marca de recuperado no inventário continua feita à mão.
+
+Uso: `python -m chiocca.recuperacao PASTA [--dados-brutos CLONE --privados CLONE]` (grava `PASTA/recuperacao.json`).
 """
 
 from __future__ import annotations
@@ -145,13 +151,78 @@ def recupera(pasta: Path, raiz: Path = RAIZ) -> list[dict[str, Any]]:
     return out
 
 
+def destino(r: Mapping[str, Any]) -> tuple[str, str]:
+    """O repositório e o caminho de um recuperado nas pastas de conjunto do mapa dos arquivos (mudança e)."""
+    from chiocca.enet_guardado import DOCUMENTOS_DO_ENET, DOCUMENTOS_DO_IPE, PRIVADOS, TEXTOS
+
+    data = str(r["baixado_em_utc"])[:10]
+    if r["fonte"] == "ipe":
+        return PRIVADOS, f"{DOCUMENTOS_DO_IPE}/{data}/{r['nome']}"
+    if r["fonte"] == "enet_notas":
+        return PRIVADOS, f"{DOCUMENTOS_DO_ENET}/{data}/enet_{r['num_doc']}_notas.pdf"
+    if r["fonte"] == "enet_relatorio":
+        return "dados-brutos", f"{TEXTOS}/{data}/enet_{r['num_doc']}_relatorio.txt"
+    raise ValueError(f"recuperação: {r['fonte']} não tem cópia para guardar")
+
+
+def guarda_recuperados(resultados: Sequence[Mapping[str, Any]], pasta: Path, dados_brutos: Path, privados: Path,
+                       hoje: str | None = None) -> list[dict[str, str]]:  # fmt: skip
+    """Guarda no mesmo dia, nas pastas de conjunto, cada recuperado que bate com o SHA-256 registrado."""
+    from chiocca.enet_guardado import COLUNAS_DA_PASTA, COLUNAS_DADOS_BRUTOS, PRIVADOS, JaGuardado, acrescenta
+
+    if not (dados_brutos / "manifesto.csv").exists():
+        raise SystemExit(f"recuperação: {dados_brutos} não é uma cópia de trabalho do dados-brutos")
+    hoje = hoje or _agora()[:10]
+    guardar = [r for r in resultados if r.get("bate") is True and r["fonte"] != "edgar"]
+    for r in guardar:  # tudo conferido antes de gravar qualquer coisa
+        if str(r["baixado_em_utc"])[:10] != hoje:
+            raise SystemExit(f"recuperação: {r['arquivo']} foi baixado em {str(r['baixado_em_utc'])[:10]}; a guarda "
+                             "roda no mesmo dia do download")  # fmt: skip
+        if _sha((pasta / r["arquivo"]).read_bytes()) != r["sha256"]:
+            raise SystemExit(f"recuperação: {r['arquivo']} não tem mais o SHA-256 baixado; nada foi guardado")
+        repositorio, caminho = destino(r)
+        if ((privados if repositorio == PRIVADOS else dados_brutos) / caminho).exists():
+            raise JaGuardado(caminho)
+    out = []
+    for r in guardar:
+        repositorio, caminho = destino(r)
+        b = (pasta / r["arquivo"]).read_bytes()
+        alvo = (privados if repositorio == PRIVADOS else dados_brutos) / caminho
+        alvo.parent.mkdir(parents=True, exist_ok=True)
+        alvo.write_bytes(b)
+        arquivo = alvo.name
+        da_pasta = {"arquivo": arquivo, "url": r["url"], "baixado_em_utc": r["baixado_em_utc"], "bytes": len(b),
+                    "sha256": r["sha256"]}  # fmt: skip
+        acrescenta(alvo.parent.parent / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
+        linha = {**da_pasta, "caminho": caminho if repositorio == "dados-brutos" else "",
+                 "fonte_da_hora": "baixado_em_utc gravado por chiocca.recuperacao no download",
+                 "onde": "dados-brutos" if repositorio == "dados-brutos" else f"{PRIVADOS}: {caminho}",
+                 "registrado_em": "docs/auditoria/inventario_dados_brutos.json",
+                 "nota": f"recuperado por chiocca.recuperacao: os mesmos bytes da cópia perdida "
+                 f"({r['fonte']})"}  # fmt: skip
+        acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, linha)
+        out.append({k: str(v) for k, v in linha.items()})
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    if len(argv) != 1:
-        raise SystemExit("uso: python -m chiocca.recuperacao PASTA")
-    for r in recupera(Path(argv[0]).resolve()):
+    import argparse
+
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
+    ap.add_argument("pasta", type=Path)
+    ap.add_argument("--dados-brutos", type=Path, help="cópia de trabalho do dados-brutos, para guardar o que bater")
+    ap.add_argument("--privados", type=Path, help="cópia de trabalho do chiocca-dados-privados, para os PDFs")
+    a = ap.parse_args(sys.argv[1:] if argv is None else argv)
+    if (a.dados_brutos is None) != (a.privados is None):
+        ap.error("--dados-brutos e --privados vão juntos")
+    pasta = a.pasta.resolve()
+    resultados = recupera(pasta)
+    for r in resultados:
         estado = "bate" if r.get("bate") else ("não bate" if r.get("bate") is False else "—")
         print(r["sha256"][:12], r["fonte"], estado)
+    if a.dados_brutos is not None:
+        for linha in guarda_recuperados(resultados, pasta, a.dados_brutos, a.privados):
+            print("guardado:", linha["caminho"] or linha["onde"])
     return 0
 
 
