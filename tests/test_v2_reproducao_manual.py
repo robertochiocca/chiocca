@@ -177,6 +177,22 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
               "guarda-arquivos", "diagnostico-exemplos", "motor_v2_br12", "pytest")]  # fmt: skip
     assert ordem == sorted(ordem)
     assert "persist-credentials: false" in texto
+    # as tabelas do ENET vêm das cópias guardadas no dados-brutos, lidas antes dos passos do ENET e apagadas depois
+    # (mudança c do mapa dos arquivos); o job não baixa tabela do ENET
+    blocos = texto.split("\n      - ")
+    [copia] = [b for b in blocos if "ref: dados-brutos" in b]
+    assert "persist-credentials: false" in copia and "path: dados-brutos" in copia
+    padroes = copia.split("sparse-checkout: |", 1)[1].splitlines()
+    assert {x.strip() for x in padroes if x.strip().startswith("/")} == {"/manifesto.csv", "/brutos/*/enet/",
+                                                                        "/cvm/enet/tabelas/"}  # fmt: skip
+    ordem_enet = [next(i for i, b in enumerate(blocos) if chave in b) for chave in
+                  ("ref: dados-brutos", "passo enet", "passo buscar_enet", "rm -rf dados-brutos")]  # fmt: skip
+    assert ordem_enet == sorted(ordem_enet)
+    for nome in ("enet", "buscar_enet"):
+        comando = r.PASSOS[nome]
+        assert comando[comando.index("--dados-brutos") + 1] == r.DADOS_BRUTOS_DO_JOB == "dados-brutos"
+        assert comando[-1] == "--so-guardadas"
+    assert r.PASSOS["enet"][:2] == ["-m", "chiocca.enet_guardado"]
     passos = [linha for linha in texto.splitlines() if "reproducao_manual" in linha and "run:" in linha]
     assert passos[0].strip().endswith('guarda "$ULTIMO_EXERCICIO"')  # o pedido conferido antes de tudo
     assert not re.search(r"run:.*\$\{\{\s*inputs", texto)  # o pedido entra por variável de ambiente, não no comando

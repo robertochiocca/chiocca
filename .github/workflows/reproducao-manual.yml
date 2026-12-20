@@ -8,7 +8,12 @@
 #   cada passo, contagens agregadas, os nomes das seções dos exemplos que diferem (sem valores) e o resultado dos
 #   testes, teste por teste, sem traceback;
 # - monta a base e o armazém de 2010 a 2023, copia a demonstração pública do gh-pages (lista do leitor e testes da
-#   demonstração), baixa os documentos do leitor, roda o diagnóstico dos exemplos, a contagem do BR-12 e os testes.
+#   demonstração), baixa os documentos do leitor, roda o diagnóstico dos exemplos, a contagem do BR-12 e os testes;
+# - as tabelas do ENET não são baixadas pelo job (mudança c do mapa dos arquivos, decisão de Roberto de 15/12/2026):
+#   vêm das cópias guardadas no branch dados-brutos, lido só com permissão de leitura e sem credencial guardada, com o
+#   SHA-256 de cada uma conferido com o manifesto; se faltar alguma versão, o passo falha e conta as que faltam, que
+#   são baixadas e guardadas fora do job (python -m chiocca.enet_guardado) antes de rodar de novo. Os documentos do
+#   leitor continuam baixados sem guarda (ponto aberto para Roberto: os PDFs iriam para o repositório privado).
 # Não usa segredos nem faz deploy.
 name: Reprodução manual (2010 a 2023)
 
@@ -46,7 +51,18 @@ jobs:
         run: python -m chiocca.v2.reproducao_manual conferir
       - name: Base de 2010 a 2023
         run: python -m chiocca.v2.reproducao_manual passo montar
-      - name: Versões da época no ENET (só consolidado)
+      - name: Cópias guardadas do ENET (branch dados-brutos, só leitura; só o manifesto e as tabelas do ENET)
+        uses: actions/checkout@v7
+        with:
+          ref: dados-brutos
+          path: dados-brutos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /manifesto.csv
+            /brutos/*/enet/
+            /cvm/enet/tabelas/
+          persist-credentials: false
+      - name: Versões da época no ENET (só consolidado, das cópias guardadas)
         run: python -m chiocca.v2.reproducao_manual passo enet
       - name: Base de novo, com as versões do ENET
         run: python -m chiocca.v2.reproducao_manual passo montar
@@ -54,8 +70,10 @@ jobs:
         run: python -m chiocca.v2.reproducao_manual passo sinais
       - name: Armazém temporal
         run: python -m chiocca.v2.reproducao_manual passo armazem
-      - name: Versões que a data máxima do produto precisa (exercícios até 2023)
+      - name: Versões que a data máxima do produto precisa (exercícios até 2023, das cópias guardadas)
         run: python -m chiocca.v2.reproducao_manual passo buscar_enet
+      - name: Cópia do dados-brutos apagada (nada dela fica no runner)
+        run: rm -rf dados-brutos
       - name: Demonstração pública (gh-pages), só a pasta demo/
         uses: actions/checkout@v7
         with:

@@ -48,7 +48,7 @@ python -m chiocca.relatorio_resultados  # gera os resultados e o resumo, em PT e
 python -m chiocca.ficha 20990 2021 pt  # ficha de alerta de uma empresa-ano
 python -m chiocca.v2.relatorio_conferencias  # conferências de qualidade na base, até o lacre
 python -m chiocca.v2.armazem          # armazém temporal em data/armazem (fora do git)
-python -m chiocca.v2.buscar_enet 2024-12-31   # busca no ENET as versões que a data precisa (comando separado)
+python -m chiocca.v2.buscar_enet 2024-12-31 --dados-brutos ../dados-brutos   # busca no ENET as versões que a data precisa (comando separado); guarda cada uma (a tabela e a escala da página) no dados-brutos e só depois copia para o cache
 python -m chiocca.v2.invariante       # invariante do estudo 1 e corte na data máxima
 python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos   # índices do IPE de 2010 a 2024 (fatos relevantes e comunicados; só metadados)
 python -m chiocca.v2.monitor verificar   # monitor da CVM: novidades de DFP, ITR e IPE numa fila de revisão (só lista)
@@ -77,6 +77,7 @@ O workflow `.github/workflows/reproducao-manual.yml` monta a base e o armazém d
 - **Como acionar:** em Actions, "Reprodução manual (2010 a 2023)", "Run workflow", escolhendo o branch e o último exercício 2023; ou `gh workflow run reproducao-manual.yml --ref <branch> -f ultimo_exercicio=2023`. O GitHub só oferece o `workflow_dispatch` de um workflow que já está no branch padrão; a execução usa o arquivo do branch escolhido.
 - **O que ele confere:** a consistência entre a base, os sinais do estudo 1, o armazém e a lista do estudo 2, todos dos arquivos baixados no dia. A CVM regera os arquivos: o passo de conferência lista os que diferem do manifesto versionado, e um teste que compara com um número registrado pode refletir essa troca.
 - **A demonstração e o leitor:** a pasta `demo/` da demonstração pública (gh-pages) é copiada para `web/public/demo/`, conferida pelo manifesto do próprio gh-pages; dela sai a lista de documentos do leitor, baixados do ENET. Se o ENET não responder ao runner, o teste do leitor nos documentos reais pula, e o relatório diz qual.
+- **As tabelas do ENET:** o job não baixa tabela do ENET (mudança c do [mapa dos arquivos](mapa-dos-arquivos.md)): ele só tem permissão de leitura e não usa segredo, por isso não poderia guardar o que baixasse. Lê, só para leitura e sem credencial guardada, o manifesto e as tabelas do ENET do branch `dados-brutos`, confere o SHA-256 de cada uma e copia para o cache; se faltar alguma versão, o passo falha e só conta as que faltam, que são baixadas e guardadas fora do job (`python -m chiocca.enet_guardado`) antes de rodar de novo. Os documentos do leitor continuam baixados no runner sem guarda: ponto aberto para Roberto.
 - **O FRE:** os dados abertos só têm a última versão de cada formulário; as versões recebidas depois de 31/12/2024 ficam no arquivo, o produto não as usa, e o log mostra quantas são.
 
 ## Estrutura

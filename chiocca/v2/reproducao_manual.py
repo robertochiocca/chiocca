@@ -67,12 +67,19 @@ EMPRESA_ANO = base.RAIZ / "data" / "base" / "empresa_ano.csv"
 PENDENTES = base.RAIZ / "data" / "cache" / "enet" / "pendentes.txt"
 DEMO = base.RAIZ / "web" / "public" / "demo"
 LOGS = Path(os.environ.get("CHIOCCA_LOGS", Path(tempfile.gettempdir()) / "chiocca-reproducao"))
+# As tabelas do ENET vêm das cópias guardadas no `dados-brutos` (mudança c do mapa dos arquivos): o job não tem
+# permissão de escrita para guardar o que baixasse, e por isso não baixa tabela do ENET; se faltar alguma, o passo falha
+# e conta as que faltam, que são baixadas e guardadas fora do job (python -m chiocca.enet_guardado) antes de rodar de
+# novo.
+DADOS_BRUTOS_DO_JOB = "dados-brutos"  # cópia só de leitura do branch, feita pelo workflow
 PASSOS: dict[str, list[str]] = {
     "montar": ["-m", "chiocca.montar_base_ate_2023"],
-    "enet": ["-m", "chiocca.enet", "data/cache/enet/pendentes.txt"],
+    "enet": ["-m", "chiocca.enet_guardado", "tabelas", "data/cache/enet/pendentes.txt", "--dados-brutos",
+             DADOS_BRUTOS_DO_JOB, "--cache", "data/cache/enet", "--so-guardadas"],  # fmt: skip
     "sinais": ["-m", "chiocca.sinais_amostra"],
     "armazem": ["-m", "chiocca.v2.armazem"],
-    "buscar_enet": ["-m", "chiocca.v2.buscar_enet", DATA_REFERENCIA_MAXIMA.isoformat(), *(str(a) for a in EXERCICIOS)],
+    "buscar_enet": ["-m", "chiocca.v2.buscar_enet", DATA_REFERENCIA_MAXIMA.isoformat(), *(str(a) for a in EXERCICIOS),
+                    "--dados-brutos", DADOS_BRUTOS_DO_JOB, "--so-guardadas"],  # fmt: skip
     "leitor": ["-m", "chiocca.v2.leitor.baixar"],
 }
 
@@ -347,6 +354,9 @@ def passo(nome: str) -> int:
     print(f"passo {nome}: " + ("ok" if codigo == 0 else f"falhou (código {codigo}; o log do passo não é publicado)"))
     if codigo == 0 and (texto := resumo(nome)):
         print(texto)
+    if nome == "enet":  # só as contagens do download guardado (nenhum número de documento)
+        contagem = [x for x in (LOGS / "enet.log").read_text(encoding="utf-8").splitlines() if x.startswith("pedidas ")]
+        print(contagem[-1] if contagem else "o download guardado não informou contagens")
     if nome == "leitor" and codigo == 0:
         ultima = [x for x in (LOGS / "leitor.log").read_text(encoding="utf-8").splitlines() if x.startswith("{")]
         print(ultima[-1] if ultima else "o leitor não informou contagens")  # só contagens: documentos, notas, falhas

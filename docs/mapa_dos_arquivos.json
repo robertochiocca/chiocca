@@ -42,12 +42,12 @@
     "en": "Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register)"
    },
    "onde": {
-    "pt": "branch órfão `dados-brutos` do público, hoje em `brutos/<data>/`, com um `manifesto.csv` (URL, data e hora, bytes, SHA-256); a cópia de trabalho em `data/brutos/cvm/`, no ambiente",
-    "en": "the orphan branch `dados-brutos` of the public repository, today in `brutos/<data>/`, with one `manifesto.csv` (URL, date and time, bytes, SHA-256); the working copy in `data/brutos/cvm/`, in the environment"
+    "pt": "branch órfão `dados-brutos` do público: as cópias de antes da mudança (b) em `brutos/<data>/`; desde ela, em `cvm/dados-abertos/<conjunto>/<data>/`, cada pasta de conjunto com o seu `manifesto.csv`; o `manifesto.csv` da raiz (URL, data e hora, bytes, SHA-256) é o índice de tudo; a cópia de trabalho em `data/brutos/cvm/`, no ambiente",
+    "en": "the orphan branch `dados-brutos` of the public repository: the copies from before change (b) in `brutos/<data>/`; since then, in `cvm/dados-abertos/<conjunto>/<data>/`, each set folder with its own `manifesto.csv`; the root `manifesto.csv` (URL, date and time, bytes, SHA-256) is the index of everything; the working copy in `data/brutos/cvm/`, in the environment"
    },
    "quem_escreve": {
-    "pt": "hoje, `python -m chiocca.dados baixar` grava no ambiente e a cópia para o `dados-brutos` é feita à parte",
-    "en": "today, `python -m chiocca.dados baixar` writes to the environment and the copy to `dados-brutos` is made separately"
+    "pt": "`python -m chiocca.dados baixar --dados-brutos <cópia de trabalho>` (mudança b), que guarda no `dados-brutos` antes do uso e só depois copia para `data/brutos/cvm/`, conferindo o SHA-256; a cópia de trabalho do branch é enviada à parte",
+    "en": "`python -m chiocca.dados baixar --dados-brutos <cópia de trabalho>` (change b), which keeps in `dados-brutos` before use and only then copies to `data/brutos/cvm/`, checking the SHA-256; the branch working copy is pushed separately"
    },
    "protege": {
     "pt": "o branch só se acrescenta, sem force push; o SHA-256 no manifesto; o inventário no `main` (`docs/auditoria/inventario_dados_brutos.json`), com teste contra a ponta do branch",
@@ -65,12 +65,12 @@
     "en": "CVM, ENET (consolidated tables)"
    },
    "onde": {
-    "pt": "`dados-brutos`, em `brutos/<data>/enet/`; o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
-    "en": "`dados-brutos`, in `brutos/<data>/enet/`; the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
+    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
+    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
    },
    "quem_escreve": {
-    "pt": "`python -m chiocca.enet_guardado`, que guarda no mesmo dia e só depois copia para o cache; `python -m chiocca.v2.buscar_enet` e o job manual do BR-03 ainda baixam sem guardar (ponto aberto do BR-18)",
-    "en": "`python -m chiocca.enet_guardado`, which keeps on the same day and only then copies to the cache; `python -m chiocca.v2.buscar_enet` and the BR-03 manual job still download without keeping (open point of BR-18)"
+    "pt": "`python -m chiocca.enet_guardado` e `python -m chiocca.v2.buscar_enet` (que passa por ele desde a mudança c), que guardam no mesmo dia e só depois copiam para o cache; o job manual do BR-03 não baixa tabela do ENET: copia as guardadas, lidas só com permissão de leitura, e falha se faltar alguma",
+    "en": "`python -m chiocca.enet_guardado` and `python -m chiocca.v2.buscar_enet` (which goes through it since change c), which keep on the same day and only then copy to the cache; the BR-03 manual job downloads no ENET table: it copies the kept ones, read with read permission only, and fails if any is missing"
    },
    "protege": {
     "pt": "como acima, e a trava do BR-18",
@@ -655,8 +655,8 @@
     "en": "`chiocca/v2/buscar_enet.py` (not in any frozen record; `chiocca/enet.py`, frozen, does not change), the BR-03 workflow (`.github/workflows/reproducao-manual.yml`), their tests, BR-18 in the findings register (PT and EN)"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita, com teste: `python -m chiocca.v2.buscar_enet` passa pelo `chiocca.enet_guardado`, que guarda a tabela e a escala da página antes do uso. O job manual do BR-03 só tem permissão de leitura e não usa segredo, por isso não baixa tabela do ENET: lê as cópias guardadas do `dados-brutos`, confere o SHA-256 e falha contando as que faltam, que são guardadas fora do job antes de rodar de novo. O passo do leitor do job continua baixando sem guardar (os PDFs iriam para o privado, que o job não alcança): ponto aberto para Roberto",
+    "en": "done, with a test: `python -m chiocca.v2.buscar_enet` goes through `chiocca.enet_guardado`, which keeps the table and the page scale before use. The BR-03 manual job only has read permission and uses no secret, so it downloads no ENET table: it reads the kept copies from `dados-brutos`, checks the SHA-256 and fails counting the missing ones, which are kept outside the job before running again. The job's reader step still downloads without keeping (the PDFs would go to the private repository, which the job cannot reach): open point for Roberto"
    }
   },
   {
@@ -824,8 +824,8 @@
    "conjunto": "enet-tabelas",
    "funcao": "cvm-enet",
    "nome": {
-    "pt": "tabelas consolidadas",
-    "en": "consolidated tables"
+    "pt": "tabelas consolidadas (e a escala da página, desde a mudança c)",
+    "en": "consolidated tables (and the page scale, since change c)"
    }
   },
   {
@@ -1017,6 +1017,12 @@
    "conjunto": "enet-tabelas",
    "repositorio": "dados-brutos",
    "caminho": "cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-tabelas",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]+_escala\\.json"
   },
   {
    "funcao": "cvm-enet",
@@ -1459,7 +1465,6 @@
   "chiocca/v2/analises_pos_estudo_1_dados.py",
   "chiocca/v2/armazem.py",
   "chiocca/v2/auditoria_assunto.py",
-  "chiocca/v2/buscar_enet.py",
   "chiocca/v2/catalogo_web.py",
   "chiocca/v2/demonstracao_estatica.py",
   "chiocca/v2/estudo2/lista.py",

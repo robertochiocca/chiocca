@@ -39,10 +39,12 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import json
 import re
 import tempfile
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -65,6 +67,7 @@ COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")  # o 
 TABELA = re.compile(
     r"(?:cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}|brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet)/([0-9]+)_con\.csv"
 )
+ESCALA = re.compile(r"cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/([0-9]+)_escala\.json")  # a escala da página (c)
 PRIVADOS = "chiocca-dados-privados"
 TENTATIVAS = 3
 
@@ -115,14 +118,53 @@ def acrescenta(p: Path, colunas: Sequence[str], linha: Mapping[str, Any]) -> Non
         w.writerow({c: linha.get(c, "") for c in colunas})
 
 
+def _guardados(dados_brutos: Path, padrao: re.Pattern[str]) -> dict[str, dict[str, str]]:
+    out: dict[str, dict[str, str]] = {}
+    for r in sorted(le_csv(dados_brutos / "manifesto.csv"), key=lambda r: r["caminho"]):
+        m = padrao.fullmatch(r["caminho"])
+        if m:
+            out.setdefault(m.group(1), r)
+    return out
+
+
 def tabelas_guardadas(dados_brutos: Path) -> dict[str, str]:
     """NumeroSequencialDocumento -> caminho da tabela do ENET já guardada (a mais antiga, se houver duas)."""
-    out: dict[str, str] = {}
-    for r in sorted(le_csv(dados_brutos / "manifesto.csv"), key=lambda r: r["caminho"]):
-        m = TABELA.fullmatch(r["caminho"])
-        if m:
-            out.setdefault(m.group(1), r["caminho"])
-    return out
+    return {n: r["caminho"] for n, r in _guardados(dados_brutos, TABELA).items()}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A escala da página (Reais Mil ou Reais), anotada durante a leitura da tabela (09/11/2026; guardada desde a mudança c)
+
+
+def escala_da_pagina(pagina: str) -> str | None:
+    """Escala informada na página do ENET: "Reais Mil" é MIL; "Reais" sem "Mil" é UNIDADE; sem nenhum dos dois, nada."""
+    from chiocca import enet
+
+    texto = enet._limpa(pagina)
+    if "Reais Mil" in texto:
+        return "MIL"
+    return "UNIDADE" if re.search(r"\bReais\b", texto) else None
+
+
+@contextmanager
+def registrando_escala() -> Iterator[dict[str, str]]:
+    """Durante o download, anota a escala de cada página lida pelo leitor congelado, sem mudar o que ele devolve."""
+    from chiocca import enet
+
+    original = enet.parse_tabela
+    escalas: dict[str, str] = {}
+
+    def com_escala(pagina: str, demonstracao: str) -> pd.DataFrame:
+        esc = escala_da_pagina(pagina)
+        if esc is not None:
+            escalas[demonstracao] = esc
+        return original(pagina, demonstracao)
+
+    enet.parse_tabela = com_escala  # type: ignore[assignment]
+    try:
+        yield escalas
+    finally:
+        enet.parse_tabela = original  # type: ignore[assignment]
 
 
 def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
@@ -165,8 +207,15 @@ def baixa_tabela(num_doc: str, versao: int, baixa: Callable[[str, int], pd.DataF
 
 def guarda_tabela(num_doc: str, versao: int, dados_brutos: Path, raiz: Path = RAIZ,
                   baixa: Callable[[str, int], pd.DataFrame] | None = None, agora: Callable[[], datetime] = _agora,
-                  espera: Callable[[float], None] = time.sleep) -> dict[str, str]:  # fmt: skip
-    d = baixa_tabela(num_doc, versao, baixa, espera)
+                  espera: Callable[[float], None] = time.sleep,
+                  com_escala: bool = False) -> dict[str, str]:  # fmt: skip
+    """Baixa e guarda a tabela consolidada; com `com_escala`, também a escala da página (`<n>_escala.json`, ao lado)."""
+    escalas: dict[str, str] = {}
+    if com_escala:
+        with registrando_escala() as escalas:
+            d = baixa_tabela(num_doc, versao, baixa, espera)
+    else:
+        d = baixa_tabela(num_doc, versao, baixa, espera)
     hora = agora()
     caminho = f"{TABELAS}/{hora.date().isoformat()}/{num_doc}_con.csv"
     destino = dados_brutos / caminho
@@ -174,10 +223,21 @@ def guarda_tabela(num_doc: str, versao: int, dados_brutos: Path, raiz: Path = RA
         raise JaGuardado(caminho)
     destino.parent.mkdir(parents=True, exist_ok=True)
     d.to_csv(destino, index=False)  # a mesma chamada de chiocca.enet.baixa_para_cache: os mesmos bytes do cache
-    return _registra(dados_brutos, raiz, num_doc=num_doc, versao=versao, conteudo="tabela", caminho=caminho,
-                     onde="dados-brutos", arquivo=destino.name, url=PAGINA.format(num_doc), b=destino.read_bytes(),
-                     hora=hora, nota=f"tabela consolidada da versão {versao}, gravada por chiocca.enet_guardado "
-                     "(leitor congelado chiocca.enet)")  # fmt: skip
+    linha = _registra(dados_brutos, raiz, num_doc=num_doc, versao=versao, conteudo="tabela", caminho=caminho,
+                      onde="dados-brutos", arquivo=destino.name, url=PAGINA.format(num_doc), b=destino.read_bytes(),
+                      hora=hora, nota=f"tabela consolidada da versão {versao}, gravada por chiocca.enet_guardado "
+                      "(leitor congelado chiocca.enet)")  # fmt: skip
+    if escalas:  # os mesmos bytes que chiocca.v2.buscar_enet gravava no cache (09/11/2026)
+        b = (json.dumps(escalas, sort_keys=True) + "\n").encode("utf-8")
+        cam = caminho.removesuffix("_con.csv") + "_escala.json"
+        if (dados_brutos / cam).exists():
+            raise JaGuardado(cam)
+        (dados_brutos / cam).write_bytes(b)
+        _registra(dados_brutos, raiz, num_doc=num_doc, versao=versao, conteudo="escala", caminho=cam,
+                  onde="dados-brutos", arquivo=Path(cam).name, url=PAGINA.format(num_doc), b=b, hora=hora,
+                  nota=f"escala da página da versão {versao} (Reais Mil ou Reais), anotada por chiocca.enet_guardado "
+                  "durante a leitura da tabela")  # fmt: skip
+    return linha
 
 
 def para_o_cache(dados_brutos: Path, caminho: str, sha256: str, cache: Path) -> Path:
@@ -192,25 +252,35 @@ def para_o_cache(dados_brutos: Path, caminho: str, sha256: str, cache: Path) -> 
 
 
 def guarda_tabelas(lista: Sequence[tuple[str, int]], dados_brutos: Path, raiz: Path = RAIZ,
-                   cache: Path | None = None, **kw: Any) -> dict[str, Any]:  # fmt: skip
+                   cache: Path | None = None, so_guardadas: bool = False, **kw: Any) -> dict[str, Any]:  # fmt: skip
+    """Guarda as versões pedidas que ainda não estão no `dados-brutos` e, com `cache`, copia cada tabela guardada (e a
+    escala, se houver), nova ou antiga, para o cache de uso, conferindo o SHA-256. Com `so_guardadas`, não baixa nada:
+    só copia as guardadas e lista as que faltam (o job manual do BR-03, mudança c do mapa dos arquivos)."""
     from chiocca import enet
 
-    ja = tabelas_guardadas(dados_brutos)
-    novas, falhas = [], []
+    ja = _guardados(dados_brutos, TABELA)
+    antes = set(ja)
+    novas, falhas, faltam, copiadas = [], [], [], 0
     for k, (num, versao) in enumerate(lista, 1):
-        if num in ja:
-            continue
-        try:
-            linha = guarda_tabela(num, versao, dados_brutos, raiz, **kw)
-        except enet.FalhaENET as e:
-            falhas.append({"num_doc": num, "versao": versao, "erro": str(e)})
-            continue
-        novas.append(linha)
+        if num not in ja:
+            if so_guardadas:
+                faltam.append({"num_doc": num, "versao": versao})
+                continue
+            try:
+                novas.append(guarda_tabela(num, versao, dados_brutos, raiz, **kw))
+            except enet.FalhaENET as e:
+                falhas.append({"num_doc": num, "versao": versao, "erro": str(e)})
+                continue
+            ja = _guardados(dados_brutos, TABELA)
+            print(f"{k}/{len(lista)} {num}", flush=True)
         if cache is not None:
-            para_o_cache(dados_brutos, linha["caminho"], linha["sha256"], cache)
-        print(f"{k}/{len(lista)} {num}", flush=True)
-    return {"pedidas": len(lista), "ja_guardadas": sum(1 for n, _ in lista if n in ja), "novas": novas,
-            "falhas": falhas}  # fmt: skip
+            para_o_cache(dados_brutos, ja[num]["caminho"], ja[num]["sha256"], cache)
+            escala = _guardados(dados_brutos, ESCALA).get(num)
+            if escala is not None:
+                para_o_cache(dados_brutos, escala["caminho"], escala["sha256"], cache)
+            copiadas += 1
+    return {"pedidas": len(lista), "ja_guardadas": sum(1 for n, _ in lista if n in antes), "novas": novas,
+            "falhas": falhas, "nao_guardadas": faltam, "copiadas_para_o_cache": copiadas}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -259,6 +329,8 @@ def main(argv: list[str] | None = None) -> int:
     t.add_argument("pedidos", type=Path)
     t.add_argument("--dados-brutos", type=Path, required=True)
     t.add_argument("--cache", type=Path)
+    t.add_argument("--com-escala", action="store_true", help="guarda também a escala da página (Reais Mil ou Reais)")
+    t.add_argument("--so-guardadas", action="store_true", help="não baixa: só copia as guardadas e conta as que faltam")
     d = sub.add_parser("documentos")
     d.add_argument("numeros", type=Path)
     d.add_argument("--dados-brutos", type=Path, required=True)
@@ -267,12 +339,14 @@ def main(argv: list[str] | None = None) -> int:
     if not (a.dados_brutos / "manifesto.csv").exists():
         raise SystemExit(f"download guardado do ENET: {a.dados_brutos} não é uma cópia de trabalho do dados-brutos")
     if a.o_que == "tabelas":
-        r = guarda_tabelas(pedidos(a.pedidos.read_text(encoding="utf-8")), a.dados_brutos, cache=a.cache)
+        r = guarda_tabelas(pedidos(a.pedidos.read_text(encoding="utf-8")), a.dados_brutos, cache=a.cache,
+                           so_guardadas=a.so_guardadas, com_escala=a.com_escala)  # fmt: skip
         print(f"pedidas {r['pedidas']}; já guardadas {r['ja_guardadas']}; guardadas agora {len(r['novas'])}; "
-              f"falhas {len(r['falhas'])}")  # fmt: skip
+              f"falhas {len(r['falhas'])}; não guardadas {len(r['nao_guardadas'])}; "
+              f"copiadas para o cache {r['copiadas_para_o_cache']}")  # fmt: skip
         for f in r["falhas"]:
             print(f"falha {f['num_doc']} {f['versao']}: {f['erro']}")
-        return 1 if r["falhas"] else 0
+        return 1 if r["falhas"] or r["nao_guardadas"] else 0
     n = 0
     for num in (x.strip() for x in a.numeros.read_text(encoding="utf-8").splitlines() if x.strip()):
         for nome in ("notas", "relatorio"):

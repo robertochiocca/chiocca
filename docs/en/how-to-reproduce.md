@@ -48,7 +48,7 @@ python -m chiocca.relatorio_resultados  # generates the results and the summary,
 python -m chiocca.ficha 20990 2021 en  # alert sheet for one company-year
 python -m chiocca.v2.relatorio_conferencias  # data quality checks on the base, up to the seal
 python -m chiocca.v2.armazem          # temporal store in data/armazem (not in git)
-python -m chiocca.v2.buscar_enet 2024-12-31   # fetches from ENET the versions the date needs (separate command)
+python -m chiocca.v2.buscar_enet 2024-12-31 --dados-brutos ../dados-brutos   # fetches from ENET the versions the date needs (separate command); keeps each one (the table and the page scale) in dados-brutos and only then copies it to the cache
 python -m chiocca.v2.invariante       # study 1 invariant and cross-section on the maximum date
 python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos   # IPE indexes from 2010 to 2024 (material facts and notices; metadata only)
 python -m chiocca.v2.monitor verificar   # CVM monitor: DFP, ITR and IPE novelties in a review queue (only lists)
@@ -77,6 +77,7 @@ The workflow `.github/workflows/reproducao-manual.yml` builds the base and the s
 - **How to trigger:** in Actions, "Reprodução manual (2010 a 2023)", "Run workflow", choosing the branch and 2023 as the last fiscal year; or `gh workflow run reproducao-manual.yml --ref <branch> -f ultimo_exercicio=2023`. GitHub only offers `workflow_dispatch` for a workflow that is already on the default branch; the run uses the file from the chosen branch.
 - **What it checks:** consistency between the base, the study 1 signals, the store and the study 2 list, all from the files downloaded on the day. The CVM regenerates its files: the checking step lists those that differ from the versioned manifest, and a test that compares with a registered number may reflect that change.
 - **The demo and the reader:** the `demo/` folder of the public demo (gh-pages) is copied to `web/public/demo/`, checked against the gh-pages manifest itself; the list of reader documents, downloaded from ENET, comes from it. If ENET does not answer the runner, the reader test on the real documents skips, and the report says which.
+- **The ENET tables:** the job downloads no ENET table (change c of the [file map](file-map.md)): it only has read permission and uses no secret, so it could not keep what it downloaded. It reads, read-only and with no stored credential, the manifest and the ENET tables of the `dados-brutos` branch, checks the SHA-256 of each one and copies it to the cache; if any version is missing, the step fails and only counts the missing ones, which are downloaded and kept outside the job (`python -m chiocca.enet_guardado`) before running again. The reader documents are still downloaded on the runner without keeping: open point for Roberto.
 - **The FRE:** the open data only have the latest version of each form; versions received after 2024-12-31 stay in the file, the product does not use them, and the log shows how many there are.
 
 ## Structure

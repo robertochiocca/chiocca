@@ -64,7 +64,7 @@ DATA = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")  # a pasta do dia, em qualquer 
 # (chiocca.v2.leitor.enet_documentos, chamado ou passado adiante) e o comando `python -m chiocca.enet`.
 CHAMADAS_DO_ENET = re.compile(
     r"\bbaixa_consolidado\b|\bbaixa_para_cache\b|\b_baixa_(?:notas|relatorio)\b|\benet_documentos\b"
-    r"|[\"']chiocca\.enet[\"']|-m chiocca\.enet(?![\w.])"
+    r"|[\"']chiocca\.enet[\"']|-m chiocca\.enet(?![\w.])|\bchiocca\.v2\.leitor\.baixar\b"
 )
 # Fora do código registrado (que não muda), as únicas rotas que chamam o download do ENET (achado BR-18, 15/12/2026). A
 # lista só diminui: uma rota nova passa pelo `chiocca.enet_guardado`.
@@ -81,13 +81,10 @@ ROTAS_DO_ENET = {
     "chiocca/v2/leitura_secao.py": (
         "repassa o parâmetro rede do leitor registrado, falso por padrão; nenhum código passa rede=True"
     ),
-    "chiocca/v2/buscar_enet.py": (
-        "a busca do armazém (comando local e job manual do BR-03): baixa sem guardar no dados-brutos; ponto aberto "
-        "para Roberto"
-    ),
     "chiocca/v2/reproducao_manual.py": (
-        "o job manual do BR-03 no Actions: roda os downloads registrados (chiocca.enet e o baixar do leitor) no runner "
-        "e guarda como artefato do Actions, não no dados-brutos; ponto aberto para Roberto"
+        "o passo do leitor do job manual do BR-03 no Actions: baixa os documentos do leitor no runner, sem guardar "
+        "(os PDFs iriam para o privado, que o job não alcança sem segredo); ponto aberto para Roberto. As tabelas do "
+        "ENET do job vêm das cópias guardadas (mudança c)"
     ),
 }
 
@@ -516,9 +513,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "uma linha desse manifesto não estiver no manifesto do `dados-brutos` com o mesmo caminho, SHA-256, bytes "
             "e hora, se a pasta não for a da data do download ou se o arquivo não tiver entrado no branch no dia do "
             "download. E falha se, fora do código registrado, algum arquivo chamar o download do ENET sem estar na "
-            "lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Duas rotas "
-            "da lista baixam sem guardar no `dados-brutos` e ficam como ponto aberto para Roberto: a busca do "
-            "armazém (`chiocca.v2.buscar_enet`) e o job manual do BR-03 no Actions."
+            "lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Desde a "
+            "mudança c do mapa dos arquivos, a busca do armazém (`chiocca.v2.buscar_enet`) passa pelo download "
+            "guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las; o "
+            "passo do leitor do job ainda baixa sem guardar e fica como ponto aberto para Roberto."
         ),
         "todos": "## Os outros SHA-256 citados",
         "todos_intro": "Cada SHA-256 citado que tem cópia guardada, por situação.",
@@ -625,9 +623,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "line of that manifest is not in the `dados-brutos` manifest with the same path, SHA-256, bytes and time, "
             "if the folder is not the download date's, or if the file did not enter the branch on the download day. "
             "And it fails if, outside the registered code, any file calls the ENET download without being on the "
-            "fixed list of routes (`ROTAS_DO_ENET` in `chiocca/inventario_dados_brutos.py`), which only shrinks. Two "
-            "routes on the list download without keeping in `dados-brutos` and stay as an open point for Roberto: the "
-            "store fetch (`chiocca.v2.buscar_enet`) and the BR-03 manual job on Actions."
+            "fixed list of routes (`ROTAS_DO_ENET` in `chiocca/inventario_dados_brutos.py`), which only shrinks. Since "
+            "change c of the file map, the store fetch (`chiocca.v2.buscar_enet`) goes through the guarded download "
+            "and left the list, and the BR-03 manual job copies the kept tables instead of downloading them; the "
+            "job's reader step still downloads without keeping and stays as an open point for Roberto."
         ),
         "todos": "## The other cited SHA-256",
         "todos_intro": "Each cited SHA-256 that has a kept copy, by status.",

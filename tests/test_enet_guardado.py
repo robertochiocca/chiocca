@@ -121,6 +121,58 @@ class _Leitor:
         return self._r, self._meta()
 
 
+PAGINA_EM_MIL = ("<p>Valores (Reais Mil)</p><table><tr><td>Conta</td></tr>"
+                 "<tr><td>1</td><td>Ativo Total</td><td>90</td><td>80</td></tr></table>")  # fmt: skip
+
+
+def test_com_escala_guarda_a_escala_ao_lado_da_tabela(tmp_path: Path) -> None:
+    db, raiz, _ = _pastas(tmp_path)
+    g.guarda_tabela("7", 1, db, raiz, baixa=lambda n, v: enet.parse_tabela(PAGINA_EM_MIL, "BPA"), agora=lambda: HORA,
+                    com_escala=True)  # fmt: skip
+    assert (db / "cvm/enet/tabelas/2026-12-15/7_escala.json").read_text(encoding="utf-8") == '{"BPA": "MIL"}\n'
+    assert enet.parse_tabela.__name__ == "parse_tabela"  # o leitor congelado volta como era
+    assert [r["conteudo"] for r in _csv(raiz / g.MANIFESTO)] == ["tabela", "escala"]
+    assert [r["arquivo"] for r in _csv(db / "manifesto.csv")] == ["7_con.csv", "7_escala.json"]
+    assert [r["arquivo"] for r in _csv(db / "cvm/enet/tabelas/manifesto.csv")] == ["7_con.csv", "7_escala.json"]
+    # sem a opção, só a tabela
+    g.guarda_tabela("8", 1, db, raiz, baixa=lambda n, v: enet.parse_tabela(PAGINA_EM_MIL, "BPA"), agora=lambda: HORA)
+    assert not (db / "cvm/enet/tabelas/2026-12-15/8_escala.json").exists()
+
+
+def test_so_guardadas_nao_baixa_copia_as_guardadas_das_duas_estruturas_e_conta_as_que_faltam(tmp_path: Path) -> None:
+    db, raiz, _ = _pastas(tmp_path)
+    g.guarda_tabela("7", 1, db, raiz, baixa=lambda n, v: enet.parse_tabela(PAGINA_EM_MIL, "BPA"), agora=lambda: HORA,
+                    com_escala=True)  # fmt: skip
+    antiga = db / "brutos/2026-11-23/enet/5_con.csv"  # guardada antes da mudança a (estrutura de 23/11/2026)
+    antiga.parent.mkdir(parents=True)
+    antiga.write_bytes(b"demonstracao,valor\nBPA,1.0\n")
+    g.acrescenta(db / "manifesto.csv", g.COLUNAS_DADOS_BRUTOS, {"caminho": "brutos/2026-11-23/enet/5_con.csv",
+                 "arquivo": "5_con.csv", "sha256": g._sha(antiga.read_bytes()), "onde": "dados-brutos"})  # fmt: skip
+
+    def nunca(n: str, v: int) -> pd.DataFrame:
+        raise AssertionError("com so_guardadas nada é baixado")
+
+    cache = tmp_path / "cache"
+    r = g.guarda_tabelas([("7", 1), ("5", 2), ("9", 1)], db, raiz, cache=cache, so_guardadas=True, baixa=nunca)
+    assert (r["pedidas"], r["ja_guardadas"], r["novas"], r["falhas"]) == (3, 2, [], [])
+    assert r["nao_guardadas"] == [{"num_doc": "9", "versao": 1}] and r["copiadas_para_o_cache"] == 2
+    assert sorted(p.name for p in cache.iterdir()) == ["5_con.csv", "7_con.csv", "7_escala.json"]
+    assert (cache / "5_con.csv").read_bytes() == antiga.read_bytes()
+    assert (cache / "7_escala.json").read_bytes() == (db / "cvm/enet/tabelas/2026-12-15/7_escala.json").read_bytes()
+    # uma cópia guardada com outros bytes não chega ao cache
+    (db / "cvm/enet/tabelas/2026-12-15/7_escala.json").write_text("{}\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="SHA-256"):
+        g.guarda_tabelas([("7", 1)], db, raiz, cache=tmp_path / "cache2", so_guardadas=True)
+
+
+def test_comando_com_so_guardadas_falha_quando_falta_versao(tmp_path: Path, capsys: Any) -> None:
+    db, _, _ = _pastas(tmp_path)
+    (tmp_path / "p.txt").write_text("9 1\n", encoding="utf-8")
+    assert g.main(["tabelas", str(tmp_path / "p.txt"), "--dados-brutos", str(db), "--so-guardadas"]) == 1
+    assert capsys.readouterr().out.splitlines()[-1] == ("pedidas 1; já guardadas 0; guardadas agora 0; falhas 0; não "
+                                                        "guardadas 1; copiadas para o cache 0")  # fmt: skip
+
+
 def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> None:
     db, raiz, priv = _pastas(tmp_path)
     leitor = _Leitor(b"%PDF-1.7 notas %%EOF", "Relatório do auditor")
@@ -203,7 +255,8 @@ def test_trava_aceita_o_que_o_download_guardado_grava_e_pega_cada_desvio(tmp_pat
 
 @pytest.mark.parametrize("trecho", ["d = enet.baixa_para_cache(cache, n, v)", "f = enet.baixa_consolidado",
                                     "from chiocca.v2.leitor import enet_documentos", '["-m", "chiocca.enet", "p.txt"]',
-                                    "# python -m chiocca.enet pendentes.txt", "x = _baixa_notas"])  # fmt: skip
+                                    "# python -m chiocca.enet pendentes.txt", "x = _baixa_notas",
+                                    '["-m", "chiocca.v2.leitor.baixar"]'])  # fmt: skip
 def test_chamadas_do_enet_sao_achadas(trecho: str) -> None:
     assert inv_mod.CHAMADAS_DO_ENET.search(trecho)
 
@@ -218,8 +271,9 @@ def test_rotas_do_enet_sao_so_as_da_lista_fixa() -> None:
     assert inv_mod.rotas_do_enet() == set(inv_mod.ROTAS_DO_ENET)
     assert inv_mod.problemas_das_rotas(set(inv_mod.ROTAS_DO_ENET) | {"chiocca/novo.py"}) == [
         "chiocca/novo.py chama o download do ENET fora do download guardado (chiocca.enet_guardado)"]  # fmt: skip
-    assert inv_mod.problemas_das_rotas(set(inv_mod.ROTAS_DO_ENET) - {"chiocca/v2/buscar_enet.py"}) == [
-        "chiocca/v2/buscar_enet.py está nas rotas do ENET, mas não chama mais o download: tire da lista"]  # fmt: skip
+    assert inv_mod.problemas_das_rotas(set(inv_mod.ROTAS_DO_ENET) - {"chiocca/v2/leitura_secao.py"}) == [
+        "chiocca/v2/leitura_secao.py está nas rotas do ENET, mas não chama mais o download: tire da lista"]  # fmt: skip
+    assert "chiocca/v2/buscar_enet.py" not in inv_mod.ROTAS_DO_ENET  # passa pelo download guardado (mudança c)
     # a lista de 15/12/2026 só diminui
     assert set(inv_mod.ROTAS_DO_ENET) <= {"chiocca/enet_guardado.py", "chiocca/recuperacao.py",
                                           "chiocca/v2/leitura_real.py", "chiocca/v2/leitura_secao.py",
