@@ -169,7 +169,7 @@ def test_a_emenda_2_de_15_12_compara_com_o_resultado_regerado_e_nao_troca_entrad
     empresa-ano passa a comparar com o resultado regerado pela conferência de reprodução, com essas palavras; a
     conferência por exercício contra docs/resultados_numeros.json continua como a independente."""
     f = _ficha()
-    assert len(f["emendas"]) == 2
+    assert len(f["emendas"]) == 3
     e = f["emendas"][1]
     assert e["data"] == "2026-12-15" and e["entradas"] == {}
     for frase in ("A conferência empresa-ano por empresa-ano passa a comparar com o resultado regerado no item 1",
@@ -369,3 +369,51 @@ def test_o_modulo_das_fichas_do_brasil_so_le_e_nao_importa_o_estudo_2() -> None:
     importados = {n.module for n in ast.walk(arvore) if isinstance(n, ast.ImportFrom)}
     importados |= {a.name for n in ast.walk(arvore) if isinstance(n, ast.Import) for a in n.names}
     assert not [m for m in importados if m and ("estudo2" in m or "motor_v2" in m or "eua" in m.split("."))]
+
+
+def test_a_emenda_3_tira_da_margem_as_com_m_de_1_ou_mais_e_diz_o_que_aconteceu() -> None:
+    """Item 2 da resposta de Roberto de 15/12/2026 (a opção 2): uma emenda 3 antes de rodar de novo, com o número das
+    empresa-anos com m acima de 1 e as contagens do diagnóstico, tiradas da saída gravada dele, e sem trocar entradas.
+    """
+    from chiocca.laboratorio.brasil import br_exp_001_diagnostico as diag
+
+    f = _ficha()
+    e = f["emendas"][2]
+    assert e["data"] == "2026-12-15" and e["entradas"] == {} and "resultado_do_estudo_1" not in e
+    assert ficha_br.problemas_das_emendas(f) == []
+    texto = diag.SAIDA.read_text(encoding="utf-8")
+    saida = json.loads(texto[: texto.rindex("}") + 1])
+    pt, en = e["mensagem"]["pt"], e["mensagem"]["en"]
+    assert (
+        f"São {saida['com_m_acima_de_1']} das {saida['elegiveis_da_margem']:,}".replace(",", ".") + " elegíveis" in pt
+    )
+    assert f"They are {saida['com_m_acima_de_1']} of the {saida['elegiveis_da_margem']:,} margin-eligible" in en
+    tamanhos = ("1%", "2%", "5%", "10%")
+    troca = [str(saida[p]["com_o_custo_trocando_de_sinal_no_total"]) for p in tamanhos]
+    muda = [str(saida[p]["valores_que_mudam"]) for p in tamanhos]
+    assert all(saida[p]["valores_que_mudam"] == saida[p]["dos_que_mudam_com_m_acima_de_1"]
+               == saida[p]["dos_que_mudam_com_o_custo_trocando_de_sinal"] for p in tamanhos)  # fmt: skip
+    assert max(saida[p]["maior_mudanca_entre_os_que_nao_trocam_de_sinal"] for p in tamanhos) < 1e-12
+    assert f"trocava de sinal em {', '.join(troca[:3])} e {troca[3]} elegíveis a 1%, 2%, 5% e 10%" in pt
+    assert f"mudou em {', '.join(muda[:3])} e {muda[3]} delas" in pt
+    assert f"changed sign in {', '.join(troca[:3])} and {troca[3]} eligible company-years at 1%, 2%, 5% and 10%" in en
+    assert f"changed in {', '.join(muda[:3])} and {muda[3]} of them" in en
+    for frase in ("ficam de fora as empresa-anos com m ≥ 1",
+                  "uma receita fictícia com o custo dela só faz sentido com o custo positivo",
+                  "o código da elegibilidade da margem não aplicava a regra que a ficha já tinha",
+                  "O controle negativo do DPO pegou isso, e nada foi medido",
+                  "aplicar cada regra de elegibilidade escrita na ficha, nas três mecânicas",
+                  "com um teste para cada regra",
+                  '"margem mediana de 1 ou mais"', '"saldo reduzido ficaria negativo"',
+                  "a execução conta as com m ≥ 1, e o relatório diz se o número sair outro"):  # fmt: skip
+        assert frase in pt, frase
+    for frase in ("the company-years with m ≥ 1 are left out",
+                  "a fictitious revenue with its cost only makes sense with a positive cost",
+                  "the margin eligibility code did not apply the rule the card already had",
+                  "The DPO negative control caught this, and nothing was measured",
+                  "applies each eligibility rule written in the card, in the three mechanics",
+                  "with a test for each rule",
+                  '"median margin of 1 or more"', '"reduced balance would become negative"',
+                  "the run counts those with m ≥ 1",
+                  "the report says if the number comes out different"):  # fmt: skip
+        assert frase in en, frase
