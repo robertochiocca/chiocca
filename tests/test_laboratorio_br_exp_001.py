@@ -142,6 +142,83 @@ def test_elegibilidade_pela_ordem_da_ficha_no_maior_tamanho() -> None:
     assert x.motivo("margem", c, c1, math.nan) == "sem_margem_mediana"
     assert x.motivo("margem", c, c1, 0.0) == x.motivo("margem", c, c1, -0.1) == "margem_mediana_nao_positiva"
     assert all(set(x.MOTIVOS[mec]) >= {"ativo_anterior_ausente_ou_nao_positivo"} for mec in x.MECANICAS)
+    with pytest.raises(ValueError, match="mecânica desconhecida"):
+        x.motivo("imposto", c, c1, m)
+
+
+def test_a_regra_do_universo_nao_financeiras_avaliadas_pelo_v1() -> None:
+    """A regra comum às três mecânicas: só as não financeiras avaliadas pelo v1 entram."""
+    s = pd.DataFrame({"amostra": [x.NF, x.NF, "financeira", x.NF], "avaliada": [True, False, True, True]})
+    assert x.universo_da_ficha(s).tolist() == [0, 3]
+
+
+def test_emenda_3_a_margem_so_com_m_abaixo_de_1() -> None:
+    """Emenda 3 de 15/12/2026: na margem, ficam de fora as empresa-anos com m ≥ 1, depois das outras regras da margem
+    e antes da regra dos saldos; a despesa e a receita não usam m."""
+    c, c1 = _contas(), _anterior()
+    for m in (1.0, 1.5, 40.0):
+        assert x.motivo("margem", c, c1, m) == "margem_mediana_de_1_ou_mais"
+        assert x.motivo("despesa", c, c1, m) is None and x.motivo("receita", c, c1, m) is None
+    for m in (0.999, 0.5, 0.01):
+        assert x.motivo("margem", c, c1, m) is None
+    # a ordem: as regras de antes continuam vindo primeiro
+    assert x.motivo("margem", _contas(fornecedores=None), c1, 1.5) == "fornecedores_ausentes"
+    assert x.MOTIVOS["margem"].index("margem_mediana_de_1_ou_mais") == x.MOTIVOS["margem"].index(
+        "margem_mediana_nao_positiva") + 1  # fmt: skip
+
+
+def test_saldos_que_ficam_negativos_e_o_custo_que_troca_de_sinal() -> None:
+    """A regra do universo da ficha, por conta: um saldo reduzido que fica negativo conta; reduzido sem ficar
+    negativo, ou aumentado, não conta; o custo das vendas conta se troca de sinal; o resultado não entra."""
+    c = _contas(**{k: 10.0 for k in x.SALDOS})
+    assert x.saldos_que_ficam_negativos(c, c) == []
+    for k in x.SALDOS:
+        assert x.saldos_que_ficam_negativos(c, c | {k: -0.01}) == [k]
+        assert x.saldos_que_ficam_negativos(c, c | {k: 0.0}) == []
+        assert x.saldos_que_ficam_negativos(c | {k: -5.0}, c | {k: -1.0}) == []  # aumentou
+        assert x.saldos_que_ficam_negativos(c | {k: None}, c | {k: None}) == []  # ausente continua ausente
+    for antes, depois, troca in ((-600.0, 10.0, True), (600.0, -10.0, True), (-600.0, -1.0, False),
+                                 (-600.0, -900.0, False), (-600.0, 0.0, False)):  # fmt: skip
+        assert (x.saldos_que_ficam_negativos(c | {"custo_vendas": antes}, c | {"custo_vendas": depois})
+                == (["custo_vendas"] if troca else [])), (antes, depois)  # fmt: skip
+    for k in ("lucro_liquido", "ebit", "resultado_bruto", "lucro_operacoes_continuadas"):
+        assert x.saldos_que_ficam_negativos(c | {k: -5.0}, c | {k: 50.0}) == []
+        assert x.saldos_que_ficam_negativos(c | {k: 5.0}, c | {k: -50.0}) == []  # não é saldo do balanço
+
+
+def test_a_regra_dos_saldos_vale_nas_tres_mecanicas(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A regra do universo é julgada por último, depois da injeção no maior tamanho, nas três mecânicas."""
+    c, c1, m = _contas(), _anterior(), 0.1
+    # na despesa, um fornecedor negativo deixa passar a regra dos 10% e o passivo circulante ficaria negativo:
+    # 60 − (−50) = 110 ≥ 95, e 60 − 95 = −35
+    t = _contas(passivo_circulante=60.0, fornecedores=-50.0, emprestimos_cp=None)
+    assert x.motivo("despesa", t, c1, m) == "saldo_reduzido_ficaria_negativo"
+    # na receita e na margem com m < 1, a injeção não reduz saldo nenhum; a regra é conferida assim mesmo
+    injecoes = []
+    original = x.injeta
+
+    def injeta_negativo(mecanica: str, t: x.Contas, xx: float, g: float | None = None) -> dict[str, float | None]:
+        injecoes.append((mecanica, xx, g))
+        return original(mecanica, t, xx, g) | {"passivo_circulante": -1.0}
+
+    monkeypatch.setattr(x, "injeta", injeta_negativo)
+    for mec in x.MECANICAS:
+        assert x.motivo(mec, c, c1, m) == "saldo_reduzido_ficaria_negativo"
+    xx = x.MAIOR * 950.0
+    assert injecoes == [("despesa", xx, None), ("receita", xx, None), ("margem", xx, xx / m)]
+
+
+def test_o_que_aconteceu_na_margem_com_m_acima_de_1() -> None:
+    """O caso que parou a segunda execução: com m > 1, o custo da receita fictícia é negativo, e um custo das vendas
+    pequeno troca de sinal no maior tamanho. A regra dos saldos o pegaria; a emenda 3 o tira antes."""
+    c, c1 = _contas(custo_vendas=-20.0, fornecedores=15.0), _anterior()
+    xx = x.MAIOR * 950.0  # 95; com m = 1,5, G = 63,3 e G − X = −31,7
+    d = x.injeta("margem", c, xx, xx / 1.5)
+    assert set(x.saldos_que_ficam_negativos(c, d)) == {"custo_vendas", "fornecedores"}
+    assert x.motivo("margem", c, c1, 1.5) == "margem_mediana_de_1_ou_mais"
+    # com m < 1, a mesma empresa-ano recebe a margem: nada é reduzido
+    d = x.injeta("margem", c, xx, xx / 0.5)
+    assert x.saldos_que_ficam_negativos(c, d) == [] and x.motivo("margem", c, c1, 0.5) is None
 
 
 def test_margem_mediana_dos_outros_exercicios_com_pelo_menos_3() -> None:

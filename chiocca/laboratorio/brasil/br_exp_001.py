@@ -133,44 +133,86 @@ def injeta(mecanica: str, t: Contas, x: float, g: float | None = None) -> dict[s
     return d
 
 
+# Os saldos do balanço que a regra do universo da ficha protege: nenhum que a mecânica reduz fica negativo no maior
+# tamanho (emenda 3 de 15/12/2026). O custo das vendas vem com o sinal da entrega e é conferido à parte: não troca de
+# sinal. O resultado não entra: as três mecânicas só o aumentam, e ele pode ser negativo antes.
+SALDOS = ("ativo_total", "ativo_circulante", "caixa_equivalentes", "aplicacoes_financeiras", "contas_a_receber",
+          "estoques", "ativo_nao_circulante", "investimentos", "imobilizado", "intangivel", "passivo_circulante",
+          "fornecedores", "ir_csll_a_pagar", "emprestimos_cp", "passivo_nao_circulante", "emprestimos_lp",
+          "patrimonio_liquido")  # fmt: skip
+
+
+def saldos_que_ficam_negativos(antes: Contas, depois: Contas) -> list[str]:
+    """Os saldos que a injeção reduz e que ficam negativos, e o custo das vendas se ele troca de sinal (a regra do
+    universo da ficha)."""
+    out = [k for k in SALDOS
+           if (a := antes.get(k)) is not None and (d := depois.get(k)) is not None and d < a and d < 0]  # fmt: skip
+    c0, c1 = antes.get("custo_vendas"), depois.get("custo_vendas")
+    if c0 is not None and c1 is not None and c0 * c1 < 0:
+        out.append("custo_vendas")
+    return out
+
+
 def motivo(mecanica: str, t: Contas, t1: Contas, m: float) -> str | None:
-    """Por que a empresa-ano não recebe a mecânica (None se recebe), julgado no maior tamanho, na ordem da ficha."""
+    """Por que a empresa-ano não recebe a mecânica (None se recebe), julgado no maior tamanho: as regras da decisão
+    sobre a elegibilidade, na ordem da ficha, com a da emenda 3 na margem (m < 1), e por último a regra do universo,
+    depois da injeção no maior tamanho (nenhum saldo reduzido fica negativo, e o custo das vendas não troca de sinal).
+    """
+    if mecanica not in MECANICAS:
+        raise ValueError(f"mecânica desconhecida: {mecanica}")
     a1 = t1.get("ativo_total")
     if a1 is None or a1 <= 0:
         return "ativo_anterior_ausente_ou_nao_positivo"
     x = MAIOR * a1
+    g: float | None = None
     if mecanica == "despesa":
         pc = t.get("passivo_circulante")
         if pc is None:
             return "passivo_circulante_ausente"
         fora = pc - (t.get("fornecedores") or 0.0) - (t.get("emprestimos_cp") or 0.0)
-        return "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10" if fora < x else None
-    if t.get("receita_liquida") is None:
-        return "receita_ausente"
-    if t.get("contas_a_receber") is None:
-        return "recebiveis_ausentes"
-    if mecanica == "receita":
-        return None
-    if t.get("custo_vendas") is None or t.get("custo_vendas") == 0:
-        return "custo_ausente_ou_zero"
-    if t.get("fornecedores") is None:
-        return "fornecedores_ausentes"
-    p = proporcao_de_fornecedores(t)
-    if p is None or not 0 <= p <= 1:
-        return "proporcao_de_fornecedores_fora_de_0_a_1"
-    if math.isnan(m):
-        return "sem_margem_mediana"
-    return "margem_mediana_nao_positiva" if m <= 0 else None
+        if fora < x:
+            return "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10"
+    else:
+        if t.get("receita_liquida") is None:
+            return "receita_ausente"
+        if t.get("contas_a_receber") is None:
+            return "recebiveis_ausentes"
+    if mecanica == "margem":
+        if t.get("custo_vendas") is None or t.get("custo_vendas") == 0:
+            return "custo_ausente_ou_zero"
+        if t.get("fornecedores") is None:
+            return "fornecedores_ausentes"
+        p = proporcao_de_fornecedores(t)
+        if p is None or not 0 <= p <= 1:
+            return "proporcao_de_fornecedores_fora_de_0_a_1"
+        if math.isnan(m):
+            return "sem_margem_mediana"
+        if m <= 0:
+            return "margem_mediana_nao_positiva"
+        if m >= 1:  # emenda 3: o custo da receita fictícia, G − X, só é positivo com m < 1
+            return "margem_mediana_de_1_ou_mais"
+        g = x / m
+    if saldos_que_ficam_negativos(t, injeta(mecanica, t, x, g)):
+        return "saldo_reduzido_ficaria_negativo"
+    return None
 
 
 MOTIVOS = {
     "despesa": ("ativo_anterior_ausente_ou_nao_positivo", "passivo_circulante_ausente",
-                "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10"),
-    "receita": ("ativo_anterior_ausente_ou_nao_positivo", "receita_ausente", "recebiveis_ausentes"),
+                "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10", "saldo_reduzido_ficaria_negativo"),
+    "receita": ("ativo_anterior_ausente_ou_nao_positivo", "receita_ausente", "recebiveis_ausentes",
+                "saldo_reduzido_ficaria_negativo"),
     "margem": ("ativo_anterior_ausente_ou_nao_positivo", "receita_ausente", "recebiveis_ausentes",
                "custo_ausente_ou_zero", "fornecedores_ausentes", "proporcao_de_fornecedores_fora_de_0_a_1",
-               "sem_margem_mediana", "margem_mediana_nao_positiva"),
+               "sem_margem_mediana", "margem_mediana_nao_positiva", "margem_mediana_de_1_ou_mais",
+               "saldo_reduzido_ficaria_negativo"),
 }  # fmt: skip
+
+
+def universo_da_ficha(s: pd.DataFrame) -> np.ndarray:
+    """A primeira regra de elegibilidade da ficha, comum às três mecânicas: as empresa-anos não financeiras avaliadas
+    pelo v1 (as financeiras e as sem receita já ficam fora da execução limpa, como no estudo 1)."""
+    return np.flatnonzero(((s.amostra == NF) & s.avaliada.astype(bool)).to_numpy(bool))
 
 
 def margens_medianas(cd: np.ndarray, ex: np.ndarray, lucro: np.ndarray, receita: np.ndarray) -> np.ndarray:
@@ -739,7 +781,7 @@ def experimento(
         return ["a execução limpa não é igual ao estudo 1 empresa-ano por empresa-ano: " + "; ".join(problemas)], {}, s
     print(f"{ID}: a execução limpa é igual ao estudo 1 empresa-ano por empresa-ano, em cada sinal e em cada alerta")
     limite_dpo = limites_do_dpo(limiares)
-    universo = np.flatnonzero(s.avaliada.to_numpy(bool))
+    universo = universo_da_ficha(s)
     u = s.iloc[universo].reset_index(drop=True)
     eas_u = [eas_todas[k] for k in universo]
     eas: list[EmpresaAno] = [e for e in eas_u if e is not None]
