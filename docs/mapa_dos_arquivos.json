@@ -640,8 +640,8 @@
     "en": "`chiocca/dados.py` (not in any frozen record), its tests, `docs/como-reproduzir.md` and the EN, the inventory and its test. The frozen reader keeps reading `data/brutos/cvm/`"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita, em `chiocca/dados.py`, com teste; o índice tem as regras das pastas novas",
+    "en": "done, in `chiocca/dados.py`, with a test; the index has the rules for the new folders"
    }
   },
   {
@@ -741,8 +741,8 @@
  },
  "problemas": [
   {
-   "pt": "O comando que baixa os dados abertos da CVM (`python -m chiocca.dados baixar`) reescreve o `data/manifesto_brutos.csv`, o registro das cópias de 07/11/2026 citado pelo pré-registro do estudo 2 e pela ficha do BR-EXP-001. Rodá-lo hoje mudaria esse arquivo na cópia de trabalho do Git (o commit mostraria a mudança, e nada foi enviado assim). A mudança (b) corrige isso.",
-   "en": "The command that downloads the CVM open data (`python -m chiocca.dados baixar`) rewrites `data/manifesto_brutos.csv`, the record of the 2026-11-07 copies cited by the study 2 pre-registration and the BR-EXP-001 card. Running it today would change that file in the Git working copy (the commit would show the change, and nothing was pushed that way). Change (b) fixes this."
+   "pt": "O comando que baixa os dados abertos da CVM (`python -m chiocca.dados baixar`) reescrevia o `data/manifesto_brutos.csv`, o registro das cópias de 07/11/2026 citado pelo pré-registro do estudo 2 e pela ficha do BR-EXP-001 (nada foi enviado assim). A mudança (b) corrigiu isso: o comando guarda no `dados-brutos` antes do uso e não grava mais nesse arquivo, e um teste falha se algum módulo gravar nele.",
+   "en": "The command that downloads the CVM open data (`python -m chiocca.dados baixar`) used to rewrite `data/manifesto_brutos.csv`, the record of the 2026-11-07 copies cited by the study 2 pre-registration and the BR-EXP-001 card (nothing was pushed that way). Change (b) fixed this: the command keeps the files in `dados-brutos` before use and no longer writes to that file, and a test fails if any module writes to it."
   },
   {
    "pt": "Os comandos congelados gravam onde o pré-registro diz, no ambiente; por isso a guarda é feita por um comando separado, e a verificação de fim de sessão é o que garante que ela aconteceu.",
@@ -969,6 +969,42 @@
    "conjunto": "metadados",
    "repositorio": "dados-brutos",
    "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/meta_[a-z_]+\\.(zip|txt)"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fre",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/fre/[0-9]{4}-[0-9]{2}-[0-9]{2}/fre_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "ipe",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/ipe/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "metadados",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/metadados/[0-9]{4}-[0-9]{2}-[0-9]{2}/(meta_[a-z_]+\\.(zip|txt)|fca_cia_aberta\\.zip)"
   },
   {
    "funcao": "cvm-enet",

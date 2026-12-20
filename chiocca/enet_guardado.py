@@ -92,10 +92,10 @@ def acrescenta(p: Path, colunas: Sequence[str], linha: Mapping[str, Any]) -> Non
     if not novo:
         texto = p.read_bytes()
         if not texto.endswith(b"\n"):
-            raise SystemExit(f"download guardado do ENET: {p} não termina em quebra de linha")
+            raise SystemExit(f"manifesto: {p} não termina em quebra de linha")
         cabecalho = next(csv.reader([texto.split(b"\n", 1)[0].decode("utf-8")]))
         if tuple(cabecalho) != tuple(colunas):
-            raise SystemExit(f"download guardado do ENET: as colunas de {p} não são {', '.join(colunas)}")
+            raise SystemExit(f"manifesto: as colunas de {p} não são {', '.join(colunas)}")
     p.parent.mkdir(parents=True, exist_ok=True)
     with p.open("a", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(colunas), lineterminator="\n")

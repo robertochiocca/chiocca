@@ -34,10 +34,10 @@ O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, in
 
 ```
 python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
-python -m chiocca.dados baixar        # baixa DFP, FCA e cadastro da CVM para data/brutos/ e grava o manifesto
-python -m chiocca.dados verificar     # confere os arquivos contra os hashes do manifesto
-python -m chiocca.montar_base_ate_2023   # monta a base (2010 a 2023) e lista as versões da época que precisam do ENET
 git worktree add ../dados-brutos dados-brutos   # cópia de trabalho do branch dos dados brutos
+python -m chiocca.dados baixar --dados-brutos ../dados-brutos   # baixa DFP, FCA e cadastro da CVM, guarda cada arquivo no dados-brutos (cvm/dados-abertos/<conjunto>/<data>/) e só depois copia para data/brutos/cvm/
+python -m chiocca.dados verificar     # confere os arquivos contra o registro de 07/11/2026 (data/manifesto_brutos.csv), que nenhum comando reescreve
+python -m chiocca.montar_base_ate_2023   # monta a base (2010 a 2023) e lista as versões da época que precisam do ENET
 python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # baixa essas versões (só consolidado), guarda cada uma no dados-brutos e só depois copia para o cache
 python -m chiocca.montar_base_ate_2023   # monta de novo, agora com as versões do ENET
 python -m chiocca.relatorio_base      # gera docs/base.md e docs/en/base.md
@@ -50,7 +50,7 @@ python -m chiocca.v2.relatorio_conferencias  # conferências de qualidade na bas
 python -m chiocca.v2.armazem          # armazém temporal em data/armazem (fora do git)
 python -m chiocca.v2.buscar_enet 2024-12-31   # busca no ENET as versões que a data precisa (comando separado)
 python -m chiocca.v2.invariante       # invariante do estudo 1 e corte na data máxima
-python -m chiocca.dados baixar-ipe    # índices do IPE de 2010 a 2024 (fatos relevantes e comunicados; só metadados)
+python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos   # índices do IPE de 2010 a 2024 (fatos relevantes e comunicados; só metadados)
 python -m chiocca.v2.monitor verificar   # monitor da CVM: novidades de DFP, ITR e IPE numa fila de revisão (só lista)
 python -m chiocca.v2.investigacao 20990 2021 2022-04-30 pt   # investigação em JSON (com --pdf, em PDF)
 python -m chiocca.v2.exemplos         # exemplos de referência em docs/exemplos/
@@ -86,7 +86,7 @@ catalogo_sinais.yaml      sinais: fórmula, contas da DFP, referências, fase (P
 glossario_pt_en.yaml      termos contábeis e do estudo, PT ↔ EN
 data/gabarito_casos.csv   casos reais com datas, fontes, notas (PT e EN) e se são acertáveis
 data/casos_em_observacao.csv  casos sem decisão final ou de fronteira (emenda 8)
-data/manifesto_brutos.csv  URL, tamanho e SHA256 de cada arquivo baixado da CVM
+data/manifesto_brutos.csv  URL, tamanho e SHA256 das cópias de 07/11/2026 dos dados abertos da CVM; nenhum comando o reescreve
 chiocca/                  código: download, base "como era na época", sinais e avaliação
 tests/                    testes sem rede, inclusive o teste de referência
 docs/reconhecimento.md    reconhecimento dos dados da CVM (Fase 0) e revisão do gabarito

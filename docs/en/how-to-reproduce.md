@@ -34,10 +34,10 @@ Study 1 was generated with pandas 3.0.5 and numpy 2.5.3. Every dependency, inclu
 
 ```
 python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
-python -m chiocca.dados baixar        # downloads CVM DFP, FCA and registry files to data/brutos/ and writes the manifest
-python -m chiocca.dados verificar     # checks the files against the manifest hashes
-python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
 git worktree add ../dados-brutos dados-brutos   # working copy of the raw data branch
+python -m chiocca.dados baixar --dados-brutos ../dados-brutos   # downloads CVM DFP, FCA and registry files, keeps each file in dados-brutos (cvm/dados-abertos/<conjunto>/<data>/) and only then copies it to data/brutos/cvm/
+python -m chiocca.dados verificar     # checks the files against the 2026-11-07 record (data/manifesto_brutos.csv), which no command rewrites
+python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
 python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # downloads those versions (consolidated only), keeps each one in dados-brutos and only then copies it to the cache
 python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
@@ -50,7 +50,7 @@ python -m chiocca.v2.relatorio_conferencias  # data quality checks on the base, 
 python -m chiocca.v2.armazem          # temporal store in data/armazem (not in git)
 python -m chiocca.v2.buscar_enet 2024-12-31   # fetches from ENET the versions the date needs (separate command)
 python -m chiocca.v2.invariante       # study 1 invariant and cross-section on the maximum date
-python -m chiocca.dados baixar-ipe    # IPE indexes from 2010 to 2024 (material facts and notices; metadata only)
+python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos   # IPE indexes from 2010 to 2024 (material facts and notices; metadata only)
 python -m chiocca.v2.monitor verificar   # CVM monitor: DFP, ITR and IPE novelties in a review queue (only lists)
 python -m chiocca.v2.investigacao 20990 2021 2022-04-30 en   # investigation as JSON (with --pdf, as PDF)
 python -m chiocca.v2.exemplos         # reference examples in docs/exemplos/
@@ -86,7 +86,7 @@ catalogo_sinais.yaml      signals: formula, DFP accounts, references, phase (PT 
 glossario_pt_en.yaml      accounting and study terms, PT ↔ EN
 data/gabarito_casos.csv   real cases with dates, sources, notes (PT and EN) and detectability
 data/casos_em_observacao.csv  cases without a final decision or borderline (amendment 8)
-data/manifesto_brutos.csv  URL, size and SHA256 of each file downloaded from the CVM
+data/manifesto_brutos.csv  URL, size and SHA256 of the 2026-11-07 copies of the CVM open data; no command rewrites it
 chiocca/                  code: download, point-in-time base, signals and evaluation
 tests/                    offline tests, including the reference test
 docs/en/reconnaissance.md  reconnaissance of the CVM data (Phase 0) and ground-truth review

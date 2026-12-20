@@ -3,9 +3,11 @@
 Decisão de Roberto de 14/12/2026: o projeto registrava o SHA-256 de cada arquivo baixado, mas não guardava os bytes, e
 a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do BR-EXP-001 se perderam assim. Desde então:
 
-- todo download é guardado no branch órfão `dados-brutos` no mesmo dia, antes de ser usado, em
-  `brutos/<data do download>/<nome>`, com o manifesto (`manifesto.csv`); os PDFs ficam no repositório privado
-  `chiocca-dados-privados`, e o manifesto diz onde;
+- todo download é guardado no branch órfão `dados-brutos` no mesmo dia, antes de ser usado, com o manifesto
+  (`manifesto.csv`): os guardados até 15/12/2026 em `brutos/<data do download>/<nome>`; os de agora em diante, na
+  estrutura por fonte e conjunto do mapa dos arquivos (`docs/mapa_dos_arquivos.json`), à medida que cada comando passa
+  a gravar nela (os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/`, mudança b); os PDFs
+  ficam no repositório privado `chiocca-dados-privados`, e o manifesto diz onde;
 - o inventário (`docs/auditoria/inventario_dados_brutos.json`, com os documentos em PT e EN gerados daqui) diz, para
   cada SHA-256 citado no repositório, onde está a cópia ou se ela se perdeu, e o que cada perdido afeta;
 - a trava (`problemas_da_trava`, chamada pelo teste) falha se um arquivo versionado citar um SHA-256 que não esteja no
@@ -426,9 +428,13 @@ TEXTO: dict[str, dict[str, Any]] = {
         "arquivo": "## O arquivo dos dados brutos",
         "branch": (
             "- **Branch órfão `dados-brutos`** (commit `{commit}`): só se acrescenta, nada é substituído nem apagado, "
-            "e o envio é sem force push. Cada arquivo fica em `brutos/<data do download>/<nome>`, com o manifesto "
-            "(`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está "
-            "registrado). Tem {arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com {maior_bytes} bytes. Na "
+            "e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do "
+            "download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos "
+            "arquivos](../mapa-dos-arquivos.md) (os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do "
+            "download>/`, com o manifesto da pasta do conjunto). O manifesto da raiz (`manifesto.csv`: nome, "
+            "endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado) é o índice de "
+            "tudo. Tem "
+            "{arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com {maior_bytes} bytes. Na "
             "primeira entrada, de {data}, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os "
             "exercícios lacrados foram guardados sem abrir."
         ),
@@ -530,9 +536,12 @@ TEXTO: dict[str, dict[str, Any]] = {
         "arquivo": "## The raw data archive",
         "branch": (
             "- **Orphan branch `dados-brutos`** (commit `{commit}`): append only, nothing is replaced or deleted, and "
-            "it is pushed without force push. Each file is in `brutos/<download date>/<name>`, with the manifest "
-            "(`manifesto.csv`: name, address, download date and time, size, SHA-256, where it is and where it is "
-            "already registered). It has {arquivos} files, {bytes} bytes; the largest is `{maior}`, with "
+            "it is pushed without force push. The files kept up to 2026-12-15 are in `brutos/<download "
+            "date>/<name>`; those from now on, in the structure by source and set of the [file "
+            "map](../file-map.md) (the CVM open data in `cvm/dados-abertos/<conjunto>/<download date>/`, with the "
+            "set folder manifest). The root manifest (`manifesto.csv`: name, address, download date and time, size, "
+            "SHA-256, where it is and where it is already registered) is the index of everything. It has "
+            "{arquivos} files, {bytes} bytes; the largest is `{maior}`, with "
             "{maior_bytes} bytes. In the first entry, of {data}, all were copied without opening, with the SHA-256 "
             "checked after copying; the sealed fiscal years were kept without opening."
         ),

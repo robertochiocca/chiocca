@@ -8,6 +8,7 @@ import io
 import pytest
 
 from chiocca import inventario_dados_brutos as inv_mod
+from chiocca import mapa_dos_arquivos
 from tests.test_v2_docs import PARES
 
 A = "a" * 64
@@ -65,10 +66,14 @@ def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
     colunas = next(csv.reader(io.StringIO(texto)))
     for c in ("arquivo", "url", "baixado_em_utc", "bytes", "sha256", "onde"):
         assert c in colunas
+    # até 15/12/2026, brutos/<data do download>/<nome>, com o ENET numa subpasta da data; de agora em diante, as pastas
+    # da estrutura do mapa dos arquivos, com a data do download
+    pastas = [x["pasta"]["pt"] for x in mapa_dos_arquivos.le()["estrutura_pastas"]["dados-brutos"]]
     for r in csv.DictReader(io.StringIO(texto)):
         if r["onde"] == "dados-brutos":
-            # brutos/<data do download>/<nome>, com o ENET numa subpasta da data
-            assert r["caminho"].startswith(f"brutos/{r['baixado_em_utc'][:10]}/"), r["caminho"]
+            dia = r["baixado_em_utc"][:10]
+            inicios = [x.replace("<data do download>", dia) for x in [f"brutos/{dia}/", *pastas]]
+            assert any(r["caminho"].startswith(x) for x in inicios), r["caminho"]
             assert r["caminho"].endswith(f"/{r['arquivo']}"), r["caminho"]
 
 
