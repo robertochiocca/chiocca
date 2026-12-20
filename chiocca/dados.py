@@ -46,7 +46,7 @@ from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 
-from chiocca.enet_guardado import COLUNAS_DADOS_BRUTOS, acrescenta
+from chiocca.enet_guardado import COLUNAS_DA_PASTA, COLUNAS_DADOS_BRUTOS, acrescenta
 
 RAIZ = Path(__file__).resolve().parents[1]
 BRUTOS = Path(os.environ.get("CHIOCCA_CVM_RAW", RAIZ / "data" / "brutos" / "cvm"))
@@ -56,7 +56,6 @@ ANOS = range(2010, 2027)
 AGENTE = "Mozilla/5.0 (compatible; chiocca-system/0.1)"
 DADOS_ABERTOS = "cvm/dados-abertos"  # no `dados-brutos` (mudança b do mapa dos arquivos)
 CONJUNTOS = ("dfp", "fca", "fre", "ipe", "cadastro", "metadados")
-COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")
 FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.dados)"
 NOTA = "dados abertos da CVM, gravados por chiocca.dados antes do uso (mudança b do mapa dos arquivos)"
 

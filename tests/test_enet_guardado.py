@@ -14,6 +14,7 @@ import pytest
 from chiocca import enet
 from chiocca import enet_guardado as g
 from chiocca import inventario_dados_brutos as inv_mod
+from chiocca import mapa_dos_arquivos as mapa
 
 CABECALHO_DB = ",".join(g.COLUNAS_DADOS_BRUTOS) + "\n"
 HORA = datetime(2026, 12, 15, 14, 30, 5, tzinfo=timezone.utc)
@@ -40,7 +41,7 @@ def _csv(p: Path) -> list[dict[str, str]]:
 def test_tabela_vai_para_a_pasta_do_dia_com_os_bytes_do_cache_do_estudo_1(tmp_path: Path, monkeypatch: Any) -> None:
     db, raiz, _ = _pastas(tmp_path)
     linha = g.guarda_tabela("123456", 2, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
-    caminho = "brutos/2026-12-15/enet/123456_con.csv"
+    caminho = "cvm/enet/tabelas/2026-12-15/123456_con.csv"
     assert linha["caminho"] == caminho and linha["conteudo"] == "tabela" and linha["versao"] == "2"
     # os mesmos bytes que o cache congelado do estudo 1 grava para a mesma tabela
     monkeypatch.setattr(enet, "baixa_consolidado", lambda n, v: _tabela())
@@ -52,6 +53,10 @@ def test_tabela_vai_para_a_pasta_do_dia_com_os_bytes_do_cache_do_estudo_1(tmp_pa
     assert r["registrado_em"] == g.MANIFESTO and "versão 2" in r["nota"]
     assert r["url"].endswith("NumeroSequencialDocumento=123456&CodigoTipoInstituicao=2")
     assert _csv(raiz / g.MANIFESTO) == [linha]
+    # o manifesto da pasta do conjunto (mudança a do mapa dos arquivos)
+    assert _csv(db / "cvm/enet/tabelas/manifesto.csv") == [
+        {"arquivo": "123456_con.csv", "url": r["url"], "baixado_em_utc": r["baixado_em_utc"], "bytes": r["bytes"],
+         "sha256": r["sha256"]}]  # fmt: skip
     # o dados-brutos só recebe arquivo novo
     with pytest.raises(g.JaGuardado):
         g.guarda_tabela("123456", 2, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
@@ -76,7 +81,7 @@ def test_tentativas_como_no_cache_e_falha_depois_da_terceira(tmp_path: Path) -> 
 
     with pytest.raises(enet.FalhaENET):
         g.guarda_tabela("2", 1, db, raiz, baixa=sempre_falha, agora=lambda: HORA, espera=lambda s: None)
-    assert not (db / "brutos/2026-12-15/enet/2_con.csv").exists()
+    assert not (db / "cvm/enet/tabelas/2026-12-15/2_con.csv").exists()
     assert [r["num_doc"] for r in _csv(raiz / g.MANIFESTO)] == ["1"]
 
 
@@ -94,7 +99,8 @@ def test_lista_pula_as_ja_guardadas_copia_para_o_cache_e_junta_as_falhas(tmp_pat
     assert r["pedidas"] == 3 and r["ja_guardadas"] == 1
     assert [x["num_doc"] for x in r["novas"]] == ["20"]
     assert r["falhas"] == [{"num_doc": "30", "versao": 2, "erro": "documento 30: sem página"}]
-    assert (tmp_path / "cache" / "20_con.csv").read_bytes() == (db / "brutos/2026-12-15/enet/20_con.csv").read_bytes()
+    guardada = (db / "cvm/enet/tabelas/2026-12-15/20_con.csv").read_bytes()
+    assert (tmp_path / "cache" / "20_con.csv").read_bytes() == guardada
     assert set(g.tabelas_guardadas(db)) == {"10", "20"}
 
 
@@ -122,14 +128,42 @@ def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> No
     r = g.guarda_documento("777", "relatorio", db, priv, raiz, leitor=leitor)
     assert n is not None and r is not None and leitor.chamadas == [("notas", True), ("relatorio", True)]
     assert (priv / "cvm/2026-12-15/enet_777_notas.pdf").read_bytes() == b"%PDF-1.7 notas %%EOF"
-    assert (db / "brutos/2026-12-15/enet_777_relatorio.txt").read_text(encoding="utf-8") == "Relatório do auditor"
+    texto = "cvm/enet/textos/2026-12-15/enet_777_relatorio.txt"
+    assert (db / texto).read_text(encoding="utf-8") == "Relatório do auditor"
     linhas = _csv(db / "manifesto.csv")
-    assert [x["caminho"] for x in linhas] == ["", "brutos/2026-12-15/enet_777_relatorio.txt"]
+    assert [x["caminho"] for x in linhas] == ["", texto]
+    # o manifesto da pasta do conjunto só tem o texto: o PDF vai para o privado
+    assert [x["arquivo"] for x in _csv(db / "cvm/enet/textos/manifesto.csv")] == ["enet_777_relatorio.txt"]
     assert linhas[0]["onde"] == "chiocca-dados-privados: cvm/2026-12-15/enet_777_notas.pdf"
     assert "PDF, fora do Git público" in linhas[0]["nota"] and linhas[1]["onde"] == "dados-brutos"
     assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [("notas", "chiocca-dados-privados"),
                                                                             ("relatorio", "dados-brutos")]  # fmt: skip
     assert g.guarda_documento("778", "notas", db, priv, raiz, leitor=_Leitor(None, None)) is None
+
+
+def test_tabelas_guardadas_nas_duas_estruturas(tmp_path: Path) -> None:
+    db = tmp_path / "dados-brutos"
+    db.mkdir()
+    linhas = [("brutos/2026-11-23/enet/1_con.csv", "1_con.csv"), ("cvm/enet/tabelas/2026-12-20/1_con.csv", "1_con.csv"),
+              ("cvm/enet/tabelas/2026-12-20/2_con.csv", "2_con.csv"), ("brutos/2026-11-23/dfp_cia_aberta_2010.zip",
+              "dfp_cia_aberta_2010.zip"), ("cvm/enet/textos/2026-12-20/enet_3_relatorio.txt", "enet_3_relatorio.txt"),
+              ("cvm/enet/tabelas/2026-12-20/x/4_con.csv", "4_con.csv")]  # fmt: skip
+    with (db / "manifesto.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(g.COLUNAS_DADOS_BRUTOS), lineterminator="\n")
+        w.writeheader()
+        w.writerows({"caminho": c, "arquivo": a, "onde": "dados-brutos"} for c, a in linhas)
+    # a mais antiga fica (as de antes de 15/12/2026, em brutos/); textos e outras pastas não contam
+    assert g.tabelas_guardadas(db) == {"1": "brutos/2026-11-23/enet/1_con.csv",
+                                       "2": "cvm/enet/tabelas/2026-12-20/2_con.csv"}  # fmt: skip
+
+
+def test_os_caminhos_novos_caem_numa_regra_so_do_indice_do_mapa(tmp_path: Path) -> None:
+    db, raiz, priv = _pastas(tmp_path)
+    t = g.guarda_tabela("9", 1, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
+    r = g.guarda_documento("9", "relatorio", db, priv, raiz, leitor=_Leitor(None, "texto"))
+    assert r is not None
+    linhas = mapa.classifica([("dados-brutos", t["caminho"]), ("dados-brutos", r["caminho"])], mapa.le()["regras"])
+    assert [x["conjunto"] for x in linhas] == ["enet-tabelas", "enet-textos"]
 
 
 def test_manifesto_com_outras_colunas_e_recusado(tmp_path: Path) -> None:

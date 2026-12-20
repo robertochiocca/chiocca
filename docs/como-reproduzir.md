@@ -38,7 +38,7 @@ git worktree add ../dados-brutos dados-brutos   # cópia de trabalho do branch d
 python -m chiocca.dados baixar --dados-brutos ../dados-brutos   # baixa DFP, FCA e cadastro da CVM, guarda cada arquivo no dados-brutos (cvm/dados-abertos/<conjunto>/<data>/) e só depois copia para data/brutos/cvm/
 python -m chiocca.dados verificar     # confere os arquivos contra o registro de 07/11/2026 (data/manifesto_brutos.csv), que nenhum comando reescreve
 python -m chiocca.montar_base_ate_2023   # monta a base (2010 a 2023) e lista as versões da época que precisam do ENET
-python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # baixa essas versões (só consolidado), guarda cada uma no dados-brutos e só depois copia para o cache
+python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # baixa essas versões (só consolidado), guarda cada uma no dados-brutos (cvm/enet/tabelas/<data>/) e só depois copia para o cache
 python -m chiocca.montar_base_ate_2023   # monta de novo, agora com as versões do ENET
 python -m chiocca.relatorio_base      # gera docs/base.md e docs/en/base.md
 python -m chiocca.sinais_amostra      # sinais e alertas de todas as empresa-anos, em resultados/ (fora do git)

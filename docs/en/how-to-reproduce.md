@@ -38,7 +38,7 @@ git worktree add ../dados-brutos dados-brutos   # working copy of the raw data b
 python -m chiocca.dados baixar --dados-brutos ../dados-brutos   # downloads CVM DFP, FCA and registry files, keeps each file in dados-brutos (cvm/dados-abertos/<conjunto>/<data>/) and only then copies it to data/brutos/cvm/
 python -m chiocca.dados verificar     # checks the files against the 2026-11-07 record (data/manifesto_brutos.csv), which no command rewrites
 python -m chiocca.montar_base_ate_2023   # builds the base (2010 to 2023) and lists the point-in-time versions that need ENET
-python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # downloads those versions (consolidated only), keeps each one in dados-brutos and only then copies it to the cache
+python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-brutos ../dados-brutos --cache data/cache/enet   # downloads those versions (consolidated only), keeps each one in dados-brutos (cvm/enet/tabelas/<data>/) and only then copies it to the cache
 python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
 python -m chiocca.sinais_amostra      # signals and alerts for every company-year, in resultados/ (not in git)

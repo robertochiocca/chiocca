@@ -8,14 +8,17 @@ antes de ser usado. Este módulo é o caminho para isso:
 - tabelas consolidadas de uma versão (`tabelas`): baixadas pelo leitor congelado (`chiocca.enet.baixa_consolidado`, sem
   mudar nada nele), com as mesmas tentativas do cache do estudo 1, e gravadas com a mesma chamada do cache
   (`DataFrame.to_csv(..., index=False)`), direto na pasta do dia de uma cópia de trabalho do `dados-brutos`:
-  `brutos/<data do download>/enet/<NumeroSequencialDocumento>_con.csv`;
+  `cvm/enet/tabelas/<data do download>/<NumeroSequencialDocumento>_con.csv` (mudança a do mapa dos arquivos; até
+  15/12/2026, `brutos/<data do download>/enet/`);
 - notas explicativas e relatório do auditor (`documentos`): baixados pelo leitor registrado
   (`chiocca.v2.leitor.enet_documentos`) numa pasta temporária; o texto do relatório vai para
-  `brutos/<data>/enet_<n>_relatorio.txt` no `dados-brutos` e o PDF das notas para `cvm/<data>/enet_<n>_notas.pdf` numa
-  cópia de trabalho do `chiocca-dados-privados` (sem PDF no Git público), com a linha no manifesto do `dados-brutos`
-  dizendo onde;
-- cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`) e a linha no manifesto versionado do
-  ENET (`data/enet_manifesto.csv`); só depois, se pedido, o arquivo guardado é copiado para um cache de uso.
+  `cvm/enet/textos/<data>/enet_<n>_relatorio.txt` no `dados-brutos` (até 15/12/2026, `brutos/<data>/`) e o PDF das
+  notas para `cvm/<data>/enet_<n>_notas.pdf` numa cópia de trabalho do `chiocca-dados-privados` (sem PDF no Git
+  público), com a linha no manifesto do `dados-brutos` dizendo onde;
+- cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`, o índice de tudo), a linha no manifesto da
+  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` ou `cvm/enet/textos/manifesto.csv`; os PDFs não) e a linha no
+  manifesto versionado do ENET (`data/enet_manifesto.csv`); só depois, se pedido, o arquivo guardado é copiado para um
+  cache de uso.
 
 O manifesto versionado cai na trava (`chiocca.inventario_dados_brutos`): todo SHA-256 dele tem de estar no manifesto
 do `dados-brutos`, no mesmo caminho, com a data da pasta igual à do download. A trava também confere que, fora do código
@@ -36,6 +39,7 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import re
 import tempfile
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -54,6 +58,13 @@ PAGINA = (
     "https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento={}&CodigoTipoInstituicao=2"
 )
 FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.enet_guardado)"
+TABELAS = "cvm/enet/tabelas"  # no `dados-brutos` (mudança a do mapa dos arquivos)
+TEXTOS = "cvm/enet/textos"
+COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")  # o manifesto da pasta do conjunto
+# uma tabela guardada: em `cvm/enet/tabelas/<data>/` e, até 15/12/2026, em `brutos/<data>/enet/`
+TABELA = re.compile(
+    r"(?:cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}|brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet)/([0-9]+)_con\.csv"
+)
 PRIVADOS = "chiocca-dados-privados"
 TENTATIVAS = 3
 
@@ -108,14 +119,19 @@ def tabelas_guardadas(dados_brutos: Path) -> dict[str, str]:
     """NumeroSequencialDocumento -> caminho da tabela do ENET já guardada (a mais antiga, se houver duas)."""
     out: dict[str, str] = {}
     for r in sorted(le_csv(dados_brutos / "manifesto.csv"), key=lambda r: r["caminho"]):
-        if "/enet/" in r["caminho"] and r["arquivo"].endswith("_con.csv"):
-            out.setdefault(r["arquivo"].removesuffix("_con.csv"), r["caminho"])
+        m = TABELA.fullmatch(r["caminho"])
+        if m:
+            out.setdefault(m.group(1), r["caminho"])
     return out
 
 
 def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
               onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str) -> dict[str, str]:  # fmt: skip
     sha, quando = _sha(b), _iso(hora)
+    if onde == "dados-brutos":  # a pasta do conjunto: o caminho até a pasta do dia
+        pasta = caminho.rsplit("/", 2)[0]
+        da_pasta = {"arquivo": arquivo, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha}
+        acrescenta(dados_brutos / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
     acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
         "caminho": caminho if onde == "dados-brutos" else "", "arquivo": arquivo, "url": url, "baixado_em_utc": quando,
         "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
@@ -152,7 +168,7 @@ def guarda_tabela(num_doc: str, versao: int, dados_brutos: Path, raiz: Path = RA
                   espera: Callable[[float], None] = time.sleep) -> dict[str, str]:  # fmt: skip
     d = baixa_tabela(num_doc, versao, baixa, espera)
     hora = agora()
-    caminho = f"brutos/{hora.date().isoformat()}/enet/{num_doc}_con.csv"
+    caminho = f"{TABELAS}/{hora.date().isoformat()}/{num_doc}_con.csv"
     destino = dados_brutos / caminho
     if destino.exists():
         raise JaGuardado(caminho)
@@ -219,7 +235,7 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
         caminho, raiz_destino = f"cvm/{data}/{arquivo}", privados
     else:
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
-        caminho, raiz_destino = f"brutos/{data}/{arquivo}", dados_brutos
+        caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
     destino = raiz_destino / caminho
     if destino.exists():
         raise JaGuardado(caminho)
