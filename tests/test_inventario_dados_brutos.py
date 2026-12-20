@@ -152,3 +152,18 @@ def test_recuperado_tem_de_estar_no_manifesto_e_fora_das_excecoes() -> None:
     assert f"{A} marcado como chiocca-dados-privados, mas está no dados-brutos" in textos
     assert f"{C} recuperado sem a linha no manifesto do dados-brutos" in textos
     assert f"{B} nas exceções sem ser download sem cópia" in textos
+
+
+def test_o_inventario_diz_como_o_privado_e_guardado_desde_a_mudanca_d() -> None:
+    """O texto do inventário e as pastas do privado no mapa dos arquivos dizem o mesmo que `chiocca.guarda_privado`."""
+    from chiocca import guarda_privado
+
+    pastas = [x["pasta"]["pt"] for x in mapa_dos_arquivos.le()["estrutura_pastas"]["chiocca-dados-privados"]]
+    for conjunto in guarda_privado.CONJUNTOS_DA_SEC.values():
+        assert f"sec/{conjunto}/<data do download>/" in pastas
+    assert "resultados/<estudo, conferência ou experimento>/<data da execução>/" in pastas
+    for doc in inv_mod.DOCUMENTOS.values():
+        texto = (inv_mod.RAIZ / doc).read_text(encoding="utf-8")
+        assert "`python -m chiocca.guarda_privado`" in texto
+        assert "`sec/<conjunto>/<data do download>/`" in texto
+        assert "`resultados/<estudo, conferência ou experimento>/<data da execução>/`" in texto

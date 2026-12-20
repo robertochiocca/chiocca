@@ -42,6 +42,7 @@ python -m chiocca.enet_guardado tabelas data/cache/enet/pendentes.txt --dados-br
 python -m chiocca.montar_base_ate_2023   # builds again, now with the ENET versions
 python -m chiocca.relatorio_base      # generates docs/base.md and docs/en/base.md
 python -m chiocca.sinais_amostra      # signals and alerts for every company-year, in resultados/ (not in git)
+python -m chiocca.guarda_privado resultado resultados/sinais_empresa_ano.csv --pasta estudo-1 --privados ../chiocca-dados-privados --o-que "..." --what "..."   # on the same day: keeps the per-company result in the private repository and puts the SHA-256 in the inventory (change d of the file map)
 python -m chiocca.emenda5             # amendment 5 secondary analysis, in resultados/
 python -m chiocca.americanas          # two readings of Americanas, in resultados/
 python -m chiocca.relatorio_resultados  # generates the results and the summary, in PT and EN

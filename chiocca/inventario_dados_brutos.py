@@ -23,6 +23,9 @@ a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do 
   a trava confere cada linha dele com o manifesto do branch (mesmo caminho, SHA-256, bytes e hora, a pasta e o commit
   que trouxe o arquivo no dia do download) e confere que, fora do código registrado, só as rotas de `ROTAS_DO_ENET`
   chamam o download do ENET.
+- o privado (mudança d do mapa dos arquivos, decisão de Roberto de 15/12/2026): o que os comandos congelados gravam no
+  ambiente (os downloads da SEC e o resultado por companhia) é guardado no mesmo dia por `chiocca.guarda_privado`, que
+  põe os downloads da SEC no manifesto do `dados-brutos` e o resultado por companhia neste inventário.
 
 Só lê o Git (os manifestos dos branches e os arquivos versionados); não abre nenhum arquivo de dados.
 
@@ -494,6 +497,15 @@ TEXTO: dict[str, dict[str, Any]] = {
             "Não são arquivos baixados: saem do código a partir das entradas, ou são as listas que ficam com Roberto. "
             "A trava aceita um SHA-256 desses só se ele estiver declarado aqui, e nunca num manifesto de download."
         ),
+        "guarda_privado": (
+            "Desde a mudança d do mapa dos arquivos (decisão de Roberto de 15/12/2026), o que os comandos congelados "
+            "gravam no ambiente é guardado no mesmo dia pelo `python -m chiocca.guarda_privado`, que copia para a "
+            "pasta de função do `chiocca-dados-privados` e confere o SHA-256 da cópia: os downloads da SEC em "
+            "`sec/<conjunto>/<data do download>/`, pelo Git LFS, com uma linha no manifesto do `dados-brutos` que diz "
+            "onde estão; o resultado por companhia em `resultados/<estudo, conferência ou experimento>/<data da "
+            "execução>/`, com o SHA-256 posto nesta tabela pelo próprio comando. Os guardados antes dela continuam nas "
+            "pastas de antes (`eua/` e `estudo-1/`)."
+        ),
         "trava": "## A trava",
         "trava_texto": (
             "O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) "
@@ -604,6 +616,15 @@ TEXTO: dict[str, dict[str, Any]] = {
             "with Roberto. The lock accepts such a SHA-256 only if it is declared here, and never in a download "
             "manifest."
         ),
+        "guarda_privado": (
+            "Since change d of the file map (Roberto's decision of 2026-12-15), what the frozen commands write to the "
+            "environment is kept on the same day by `python -m chiocca.guarda_privado`, which copies it to the "
+            "function folder of `chiocca-dados-privados` and checks the SHA-256 of the copy: the SEC downloads in "
+            "`sec/<conjunto>/<data do download>/`, through Git LFS, with a line in the `dados-brutos` manifest that "
+            "says where they are; the per-company result in `resultados/<estudo, conferência ou experimento>/<data da "
+            "execução>/`, with the SHA-256 put in this table by the command itself. The ones kept before it stay in "
+            "the earlier folders (`eua/` and `estudo-1/`)."
+        ),
         "trava": "## The lock",
         "trava_texto": (
             "The test `tests/test_inventario_dados_brutos.py` fails if a versioned file (except the test ones) cites a "
@@ -704,6 +725,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     linhas += ["| " + " | ".join(cab) + " |", "|" + " --- |" * len(cab)]
     for i in gerados:
         linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]} |")
+    linhas += ["", t["guarda_privado"]]
     linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), "",
                t["trava_enet"], ""]  # fmt: skip
     linhas += [t["todos"], "", t["todos_intro"], ""]

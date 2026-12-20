@@ -157,12 +157,12 @@
     "en": "SEC (FSDS and `submissions.zip`)"
    },
    "onde": {
-    "pt": "privado, em `eua/2026-11-29/`, pelo Git LFS; uma linha por arquivo no manifesto do `dados-brutos`; o manifesto da frente dos EUA no público (`data/eua_manifesto.csv`); a cópia de trabalho em `data/eua/`",
-    "en": "private, in `eua/2026-11-29/`, through Git LFS; one row per file in the `dados-brutos` manifest; the US front's manifest in the public repository (`data/eua_manifesto.csv`); the working copy in `data/eua/`"
+    "pt": "privado, pelo Git LFS: os de 29/11/2026 em `eua/2026-11-29/`; desde a mudança d, em `sec/<conjunto>/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; o manifesto da frente dos EUA no público (`data/eua_manifesto.csv`); a cópia de trabalho em `data/eua/`",
+    "en": "private, through Git LFS: the 2026-11-29 ones in `eua/2026-11-29/`; since change d, in `sec/<conjunto>/<data do download>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the US front's manifest in the public repository (`data/eua_manifesto.csv`); the working copy in `data/eua/`"
    },
    "quem_escreve": {
-    "pt": "os comandos congelados da frente dos EUA gravam em `data/eua/`; a cópia para o privado foi feita à parte",
-    "en": "the frozen US-front commands write to `data/eua/`; the copy to the private repository was made separately"
+    "pt": "os comandos congelados da frente dos EUA gravam em `data/eua/`; no mesmo dia, `python -m chiocca.guarda_privado sec` copia para o privado, conferindo o SHA-256 com o manifesto dos EUA (mudança d)",
+    "en": "the frozen US-front commands write to `data/eua/`; on the same day, `python -m chiocca.guarda_privado sec` copies to the private repository, checking the SHA-256 against the US manifest (change d)"
    },
    "protege": {
     "pt": "SHA-256 nos manifestos; o carimbo do resultado dos EUA",
@@ -249,12 +249,12 @@
     "en": "Generated results, per company"
    },
    "onde": {
-    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA), com o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente",
-    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one), with the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment"
+    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta; o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente",
+    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest; the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment"
    },
    "quem_escreve": {
-    "pt": "os comandos congelados gravam em `resultados/`; a cópia para o privado é feita à parte",
-    "en": "the frozen commands write to `resultados/`; the copy to the private repository is made separately"
+    "pt": "os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d)",
+    "en": "the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d)"
    },
    "protege": {
     "pt": "SHA-256 no inventário e no documento que o usa",
@@ -670,8 +670,8 @@
     "en": "a new module, with a test; the private `README.md`; the inventory and its test"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita, em `chiocca/guarda_privado.py`, com teste: `sec` para os downloads da SEC, só no dia do download e só para um destino que o `.gitattributes` do privado manda para o Git LFS; `resultado` para o resultado por companhia, só no dia da execução, que também põe o SHA-256 no inventário; o índice tem as regras das pastas novas",
+    "en": "done, in `chiocca/guarda_privado.py`, with a test: `sec` for the SEC downloads, only on the download day and only to a destination that the private repository's `.gitattributes` sends to Git LFS; `resultado` for the per-company result, only on the run day, which also puts the SHA-256 in the inventory; the index has the rules for the new folders"
    }
   },
   {
@@ -931,6 +931,14 @@
     "pt": "o resultado dos EUA por empresa-ano",
     "en": "the US result by company-year"
    }
+  },
+  {
+   "conjunto": "resultados-guardados",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "resultados por companhia guardados no dia da execução (mudança d)",
+    "en": "per-company results kept on the run day (change d)"
+   }
   }
  ],
  "regras": [
@@ -1095,6 +1103,24 @@
    "conjunto": "resultado-eua",
    "repositorio": "chiocca-dados-privados",
    "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/empresa_anos\\.csv\\.gz"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "fsds",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "sec/fsds/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{4}q[1-4]\\.zip"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "submissions",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "sec/submissions/[0-9]{4}-[0-9]{2}-[0-9]{2}/submissions\\.zip"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "resultados-guardados",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "resultados/[a-z0-9][a-z0-9-]*(/[A-Za-z0-9][A-Za-z0-9-]*)?/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
    "funcao": "estudo-2",
@@ -1452,6 +1478,7 @@
   "chiocca/eua/rotulos.py",
   "chiocca/eua/sec.py",
   "chiocca/eua/taxa.py",
+  "chiocca/guarda_privado.py",
   "chiocca/inventario_dados_brutos.py",
   "chiocca/laboratorio/saida.py",
   "chiocca/mapa_dos_arquivos.py",
