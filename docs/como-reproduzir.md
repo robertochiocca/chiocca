@@ -64,8 +64,11 @@ cd web && npm run build:estatico && npm run test:tela   # site estático em web/
 cd web && npm run varrer:demo   # antes de publicar: todas as investigações da demonstração no navegador, PT e EN
 make demo                       # na raiz: a demonstração no computador, com os exemplos de docs/exemplos/ e sem baixar nada (porta 3000; outra: make demo PORTA=8080)
 python -m chiocca.v2.gh_pages PASTA_DO_GH_PAGES --varredura varredura.json   # monta o branch gh-pages (veja o módulo)
+python -m chiocca.mapa_dos_arquivos --fim-de-sessao --repositorio ../dados-brutos   # no fim da sessão: o que só existe no ambiente
 python -m pytest                      # testes sem rede
 ```
+
+No fim de cada sessão de trabalho, `python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado, diz se algum arquivo de dados ou de resultados só existe no ambiente, sem cópia numa pasta de função, e se algum clone tem arquivo fora do Git, alteração sem commit ou commit não enviado; a resposta esperada é "Nada só no ambiente" (mudança g do [mapa dos arquivos](mapa-dos-arquivos.md), seção 8).
 
 ## Reprodução manual de 2010 a 2023 (achado BR-03)
 

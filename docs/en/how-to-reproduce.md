@@ -64,8 +64,11 @@ cd web && npm run build:estatico && npm run test:tela   # static site in web/out
 cd web && npm run varrer:demo   # before publishing: every demo investigation in the browser, PT and EN
 make demo                       # at the root: the demo on your computer, with the examples in docs/exemplos/ and no download (port 3000; another: make demo PORTA=8080)
 python -m chiocca.v2.gh_pages GH_PAGES_FOLDER --varredura varredura.json   # assembles the gh-pages branch (see the module)
+python -m chiocca.mapa_dos_arquivos --fim-de-sessao --repositorio ../dados-brutos   # at the end of the session: what exists only in the environment
 python -m pytest                      # offline tests
 ```
+
+At the end of each work session, `python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used, says whether any data or result file exists only in the environment, with no copy in a function folder, and whether any clone has a file outside Git, a change without a commit or a commit not pushed; the expected answer is "Nada só no ambiente", nothing only in the environment (change g of the [file map](file-map.md), section 8).
 
 ## Manual reproduction from 2010 to 2023 (audit finding BR-03)
 

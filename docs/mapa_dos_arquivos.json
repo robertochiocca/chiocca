@@ -715,8 +715,8 @@
     "en": "a new module, with a synthetic test; `docs/como-reproduzir.md` and the EN"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita (seção 8), no módulo do mapa (`chiocca/mapa_dos_arquivos.py`), com teste sintético",
+    "en": "done (section 8), in the map module (`chiocca/mapa_dos_arquivos.py`), with a synthetic test"
    }
   },
   {
@@ -1447,5 +1447,63 @@
   "scripts/fase0/baixar.py",
   "scripts/fase0/varredura_pas.py",
   "scripts/gerar_lock.py"
+ ],
+ "fim_de_sessao_intro": {
+  "pt": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; \"Nada só no ambiente\" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista.",
+  "en": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; \"Nada só no ambiente\" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list."
+ },
+ "regeraveis": [
+  {
+   "padrao": "data/base/**",
+   "comando": "python -m chiocca.montar_base_ate_2023",
+   "descricao": {
+    "pt": "dos dados abertos da CVM em `data/brutos/cvm/` e das tabelas do ENET em `data/cache/enet/`",
+    "en": "from the CVM open data in `data/brutos/cvm/` and the ENET tables in `data/cache/enet/`"
+   }
+  },
+  {
+   "padrao": "data/cache/enet/pendentes.txt",
+   "comando": "python -m chiocca.montar_base_ate_2023",
+   "descricao": {
+    "pt": "a lista das versões do ENET que faltam no cache, gravada pela montagem da base",
+    "en": "the list of ENET versions missing from the cache, written by the base build"
+   }
+  },
+  {
+   "padrao": "data/armazem/**",
+   "comando": "python -m chiocca.v2.armazem",
+   "descricao": {
+    "pt": "de `data/brutos/cvm/` e `data/cache/enet/`",
+    "en": "from `data/brutos/cvm/` and `data/cache/enet/`"
+   }
+  },
+  {
+   "padrao": "data/armazem_mudanca5/**",
+   "comando": "python -m chiocca.v2.mapa_do_dinheiro armazem",
+   "descricao": {
+    "pt": "das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`",
+    "en": "from the sources checked by `data/mudanca5_manifesto.csv`, in `data/brutos/mudanca5/`"
+   }
+  }
+ ],
+ "fora_intro": {
+  "pt": "Ficam fora da verificação:",
+  "en": "Left out of the check:"
+ },
+ "fora_da_verificacao": [
+  {
+   "padrao": "data/privado/**",
+   "por_que": {
+    "pt": "é um clone do repositório privado, que é ele mesmo a pasta de função; o clone entra pelo `--repositorio`",
+    "en": "it is a clone of the private repository, which is itself the function folder; the clone comes in through `--repositorio`"
+   }
+  },
+  {
+   "padrao": "referencias/**",
+   "por_que": {
+    "pt": "livros e PDFs de estudo, com direitos autorais, só para leitura local; nenhum número é calculado deles",
+    "en": "study books and PDFs, copyrighted, for local reading only; no number is computed from them"
+   }
+  }
  ]
 }

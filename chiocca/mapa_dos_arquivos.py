@@ -13,10 +13,17 @@ manifestos, e um teste confere que estão em dia.
 - As pastas (mudança h, `problemas_das_pastas`, chamada pelo teste): todo caminho escrito no código (`chiocca/` e
   `scripts/`), lido ou gravado, cai numa pasta do mapa, e todo módulo que grava está na lista dos que gravam; um comando
   que passe a gravar fora do mapa, ou um módulo novo que grave, faz o teste falhar até o mapa ser atualizado.
+- A verificação de fim de sessão (mudança g, `fim_de_sessao`): lista os arquivos das pastas do ambiente que o Git não
+  versiona e que não estão guardados numa pasta de função (o SHA-256 de cada um contra os manifestos do `dados-brutos` e
+  do `estudo-2-dados` e o inventário dos dados brutos), fora os regeráveis declarados no mapa; e, no repositório e nos
+  clones passados com `--repositorio`, os arquivos fora do Git, os alterados sem commit e os commits não enviados.
+  Roda antes de cada relatório a Roberto, e o relatório diz o resultado; "Nada só no ambiente" é a resposta esperada.
 
-Só lê o Git (os manifestos dos branches, o inventário e o código); não abre nenhum arquivo de dados.
+O índice e o teste só leem o Git (os manifestos dos branches, o inventário e o código). A verificação de fim de sessão
+calcula o SHA-256 dos arquivos do ambiente sem abrir o conteúdo deles (guardar sem abrir não é ler).
 
-Uso: `python -m chiocca.mapa_dos_arquivos --documentos` (regera os documentos do JSON e dos manifestos).
+Uso: `python -m chiocca.mapa_dos_arquivos --documentos` (regera os documentos do JSON e dos manifestos) e
+`python -m chiocca.mapa_dos_arquivos --fim-de-sessao [--repositorio CLONE ...]` (a verificação de fim de sessão).
 """
 
 from __future__ import annotations
@@ -24,9 +31,11 @@ from __future__ import annotations
 import argparse
 import ast
 import csv
+import hashlib
 import io
 import json
 import re
+import subprocess
 from collections.abc import Iterable, Mapping, Sequence
 from fnmatch import fnmatchcase
 from pathlib import Path
@@ -225,6 +234,103 @@ def problemas_das_pastas(mapa: Mapping[str, Any], raiz: Path = RAIZ) -> list[str
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# A verificação de fim de sessão (mudança g)
+
+GUARDADO = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados")  # as situações do inventário que são guarda
+NADA = "Nada só no ambiente"
+
+
+def _sha256(p: Path) -> str:
+    h = hashlib.sha256()
+    with p.open("rb") as f:
+        for bloco in iter(lambda: f.read(1 << 20), b""):
+            h.update(bloco)
+    return h.hexdigest()
+
+
+def _git_linhas(raiz: Path, *args: str) -> list[str]:
+    r = subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        raise SystemExit(f"fim de sessão: git {' '.join(args)} falhou em {raiz}: {r.stderr.strip()}")
+    return [x for x in r.stdout.splitlines() if x]
+
+
+def guardados(raiz: Path = RAIZ) -> set[str]:
+    """Os SHA-256 de tudo o que está guardado numa pasta de função: os manifestos do `dados-brutos` e do
+    `estudo-2-dados` (inclusive as linhas que apontam para o privado) e os arquivos do privado no inventário."""
+    out = set(inventario.guardados(raiz))
+    out |= {i["sha256"] for i in inventario.le_inventario(raiz).get("itens", []) if i.get("situacao") in GUARDADO}
+    return out
+
+
+def arquivos_do_ambiente(mapa: Mapping[str, Any], raiz: Path = RAIZ) -> list[str]:
+    """Os arquivos das pastas do ambiente que o Git não versiona, fora das pastas que a verificação deixa de fora."""
+    versionados = set(_git_linhas(raiz, "ls-files"))
+    fora = {x["padrao"] for x in mapa["fora_da_verificacao"]}
+    out: set[str] = set()
+    for p in mapa["pastas"]:
+        if p["onde"] != "ambiente" or p["padrao"] in fora or not p["padrao"].endswith("/**"):
+            continue
+        base = raiz / p["padrao"][:-3]
+        if base.is_dir():
+            out |= {a.relative_to(raiz).as_posix() for a in base.rglob("*") if a.is_file() and not a.is_symlink()}
+    return sorted(a for a in out if a not in versionados)
+
+
+def classifica_o_ambiente(
+    shas: Mapping[str, str], guardado: Iterable[str], regeraveis: Iterable[str]
+) -> dict[str, list[str]]:
+    """Cada arquivo do ambiente (caminho -> SHA-256): guardado (o SHA-256 está numa pasta de função), regerável (um
+    padrão do mapa, e não guardado) ou só no ambiente."""
+    guardado, regeraveis = set(guardado), list(regeraveis)
+    out: dict[str, list[str]] = {"guardados": [], "regeraveis": [], "so_no_ambiente": []}
+    for caminho, sha in sorted(shas.items()):
+        if sha in guardado:
+            out["guardados"].append(caminho)
+        elif any(_cobre(r, caminho) for r in regeraveis):
+            out["regeraveis"].append(caminho)
+        else:
+            out["so_no_ambiente"].append(caminho)
+    return out
+
+
+def pendencias_do_git(raiz: Path) -> list[str]:
+    """No clone `raiz`: os arquivos fora do Git (e fora do .gitignore), os alterados sem commit e os commits que não
+    estão em nenhum branch remoto."""
+    nome = raiz.name
+    out = [f"{nome}: {x[3:]} (fora do Git)" for x in _git_linhas(raiz, "status", "--porcelain", "-uall")
+           if x.startswith("??")]  # fmt: skip
+    out += [f"{nome}: {x[3:]} (alterado sem commit)" for x in _git_linhas(raiz, "status", "--porcelain")
+            if not x.startswith("??")]  # fmt: skip
+    out += [f"{nome}: commit {c[:7]} não enviado" for c in _git_linhas(raiz, "rev-list", "HEAD", "--not", "--remotes")]
+    return out
+
+
+def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = ()) -> tuple[str, bool]:
+    """O texto da verificação e se não há nada só no ambiente."""
+    mapa = le(raiz)
+    arquivos = arquivos_do_ambiente(mapa, raiz)
+    shas = {a: _sha256(raiz / a) for a in arquivos}
+    c = classifica_o_ambiente(shas, guardados(raiz), [r["padrao"] for r in mapa["regeraveis"]])
+    pendencias = [x for r in (raiz, *repositorios) for x in pendencias_do_git(r)]
+    bytes_ = sum((raiz / a).stat().st_size for a in arquivos)
+    linhas = [
+        "Verificação de fim de sessão (mudança g do mapa dos arquivos)",
+        f"arquivos nas pastas do ambiente, fora do Git: {len(arquivos)} ({bytes_} bytes)",
+        f"guardados numa pasta de função (o mesmo SHA-256): {len(c['guardados'])}",
+        f"regeráveis a partir de arquivos guardados: {len(c['regeraveis'])}",
+        f"só no ambiente: {len(c['so_no_ambiente'])}",
+    ]
+    linhas += [f"  {a} ({(raiz / a).stat().st_size} bytes, SHA-256 {shas[a][:12]}…)" for a in c["so_no_ambiente"]]
+    linhas.append(f"pendências do Git: {len(pendencias)}")
+    linhas += [f"  {x}" for x in pendencias]
+    nada = not c["so_no_ambiente"] and not pendencias
+    total = len(c["so_no_ambiente"]) + len(pendencias)
+    linhas.append(NADA if nada else f"{total} itens só no ambiente")
+    return "\n".join(linhas), nada
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # Os documentos
 
 TEXTOS: dict[str, dict[str, str]] = {
@@ -240,6 +346,8 @@ TEXTOS: dict[str, dict[str, str]] = {
         "cab6": "| Conjunto | Onde | Pasta | Arquivos |",
         "s7": "## 7. As pastas onde os comandos gravam (mudança h)",
         "cab7": "| Pasta | Onde | O que é |",
+        "s8": "## 8. A verificação de fim de sessão (mudança g)",
+        "cab8": "| Pasta ou arquivo regerável | Comando | De quê |",
         "arquivos": "{n} arquivo",
         "arquivos_pl": "{n} arquivos",
     },
@@ -255,6 +363,8 @@ TEXTOS: dict[str, dict[str, str]] = {
         "cab6": "| Set | Where | Folder | Files |",
         "s7": "## 7. The folders where the commands write (change h)",
         "cab7": "| Folder | Where | What it is |",
+        "s8": "## 8. The end-of-session check (change g)",
+        "cab8": "| Regenerable folder or file | Command | From what |",
         "arquivos": "{n} file",
         "arquivos_pl": "{n} files",
     },
@@ -312,6 +422,11 @@ def documento(mapa: Mapping[str, Any], linhas: Sequence[Mapping[str, Any]], lang
         out.append(f"| `{p['padrao']}` | {mapa['lugares'][p['onde']][lang]} | {p['descricao'][lang]} |")
     out += ["", mapa["escritores_intro"][lang].format(n=_n(len(mapa["escritores"]), lang)), ""]
     out.append(", ".join(f"`{m}`" for m in mapa["escritores"]))
+    out += ["", t["s8"], "", mapa["fim_de_sessao_intro"][lang], "", t["cab8"], "| --- | --- | --- |"]
+    for r in mapa["regeraveis"]:
+        out.append(f"| `{r['padrao']}` | `{r['comando']}` | {r['descricao'][lang]} |")
+    out += ["", mapa["fora_intro"][lang], ""]
+    out += [f"- `{x['padrao']}`: {x['por_que'][lang]}" for x in mapa["fora_da_verificacao"]]
     return "\n".join(out) + "\n"
 
 
@@ -329,10 +444,16 @@ def grava_documentos(raiz: Path = RAIZ) -> None:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--documentos", action="store_true", help="regera os documentos do JSON e dos manifestos")
+    ap.add_argument("--fim-de-sessao", action="store_true", help="a verificação de fim de sessão (mudança g)")
+    ap.add_argument("--repositorio", action="append", type=Path, default=[], help="outro clone a conferir no Git")
     args = ap.parse_args(argv)
     if args.documentos:
         grava_documentos()
         return 0
+    if args.fim_de_sessao:
+        texto, nada = fim_de_sessao(RAIZ, args.repositorio)
+        print(texto)
+        return 0 if nada else 1
     ap.print_help()
     return 0
 

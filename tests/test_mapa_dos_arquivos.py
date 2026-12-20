@@ -4,6 +4,7 @@ por função e o teste da mudança h (nenhum comando grava fora das pastas do ma
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -129,3 +130,75 @@ def test_caminhos_no_codigo() -> None:
     assert {"data/brutos/cvm", "docs/a.json", "resultados/*"} <= achados
     # `raiz` pode ser outra pasta; `RAIZ / nome` só existe na execução; um endereço e um texto não são caminhos
     assert not {x for x in achados if "cad.csv" in x or "nome" in x or "://" in x or " " in x}
+
+
+# A verificação de fim de sessão (mudança g)
+
+
+def _git(raiz: Path, *args: str) -> None:
+    subprocess.run(["git", "-C", str(raiz), *args], check=True, capture_output=True)
+
+
+@pytest.fixture()
+def identidade(monkeypatch: pytest.MonkeyPatch) -> None:
+    for k in ("GIT_AUTHOR_NAME", "GIT_COMMITTER_NAME"):
+        monkeypatch.setenv(k, "teste")
+    for k in ("GIT_AUTHOR_EMAIL", "GIT_COMMITTER_EMAIL"):
+        monkeypatch.setenv(k, "teste@exemplo.invalid")
+
+
+def test_o_json_da_verificacao_de_fim_de_sessao() -> None:
+    mapa = m.le()
+    ambiente = [p["padrao"] for p in mapa["pastas"] if p["onde"] == "ambiente"]
+    # os regeráveis e o que fica de fora estão em pastas do ambiente; o que fica de fora é uma pasta inteira
+    assert all(any(m._cobre(a, r["padrao"].removesuffix("/**")) for a in ambiente) for r in mapa["regeraveis"])
+    assert all(x["padrao"] in ambiente and x["padrao"].endswith("/**") for x in mapa["fora_da_verificacao"])
+    assert all(r["comando"].startswith("python -m chiocca.") for r in mapa["regeraveis"])
+
+
+def test_classifica_o_ambiente() -> None:
+    shas = {"data/brutos/a.csv": "1", "data/base/b.parquet": "2", "data/base/c.parquet": "3", "resultados/d.csv": "4"}
+    c = m.classifica_o_ambiente(shas, {"1", "3"}, ["data/base/**"])
+    # guardado vale mais que regerável; o que não é nem um nem outro fica só no ambiente
+    assert c == {"guardados": ["data/base/c.parquet", "data/brutos/a.csv"], "regeraveis": ["data/base/b.parquet"],
+                 "so_no_ambiente": ["resultados/d.csv"]}  # fmt: skip
+
+
+def test_arquivos_do_ambiente(tmp_path: Path) -> None:
+    _git(tmp_path, "init", "-q")
+    for a in ("data/brutos/x/a.csv", "data/brutos/b.csv", "data/privado/c.csv", "resultados/d.csv", "docs/e.md"):
+        (tmp_path / a).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / a).write_text(a, encoding="utf-8")
+    _git(tmp_path, "add", "data/brutos/b.csv")
+    mapa = {
+        "pastas": [{"padrao": p, "onde": o} for p, o in
+                   (("data/brutos/**", "ambiente"), ("data/privado/**", "ambiente"), ("resultados/**", "ambiente"),
+                    ("docs/**", "git"))],
+        "fora_da_verificacao": [{"padrao": "data/privado/**"}],
+    }  # fmt: skip
+    # o versionado, o que fica de fora e o que mora no Git não entram
+    assert m.arquivos_do_ambiente(mapa, tmp_path) == ["data/brutos/x/a.csv", "resultados/d.csv"]
+
+
+def test_pendencias_do_git(tmp_path: Path, identidade: None) -> None:
+    remoto, clone = tmp_path / "remoto.git", tmp_path / "clone"
+    _git(tmp_path, "init", "-q", "--bare", str(remoto))
+    _git(tmp_path, "clone", "-q", str(remoto), str(clone))
+    (clone / "a.txt").write_text("1", encoding="utf-8")
+    (clone / ".gitignore").write_text("ignorado/\n", encoding="utf-8")
+    _git(clone, "add", "a.txt", ".gitignore")
+    _git(clone, "commit", "-q", "-m", "primeiro")
+    _git(clone, "push", "-q", "origin", "HEAD")
+    assert m.pendencias_do_git(clone) == []
+    (clone / "a.txt").write_text("2", encoding="utf-8")
+    (clone / "novo").mkdir()
+    (clone / "novo" / "b.txt").write_text("b", encoding="utf-8")
+    (clone / "ignorado").mkdir()
+    (clone / "ignorado" / "c.txt").write_text("c", encoding="utf-8")
+    assert m.pendencias_do_git(clone) == ["clone: novo/b.txt (fora do Git)", "clone: a.txt (alterado sem commit)"]
+    _git(clone, "add", "a.txt", "novo/b.txt")
+    _git(clone, "commit", "-q", "-m", "segundo")
+    p = m.pendencias_do_git(clone)
+    assert len(p) == 1 and re.fullmatch(r"clone: commit [0-9a-f]{7} não enviado", p[0])
+    _git(clone, "push", "-q", "origin", "HEAD")
+    assert m.pendencias_do_git(clone) == []
