@@ -249,12 +249,12 @@
     "en": "Generated results, per company"
    },
    "onde": {
-    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta; o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente",
-    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest; the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment"
+    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente",
+    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment"
    },
    "quem_escreve": {
-    "pt": "os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d)",
-    "en": "the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d)"
+    "pt": "os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f)",
+    "en": "the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d); the US lab tables, `python -m chiocca.guarda_privado laboratorio`, only if the file was written inside the run registered in the experiment's JSON (change f)"
    },
    "protege": {
     "pt": "SHA-256 no inventário e no documento que o usa",
@@ -601,8 +601,8 @@
  },
  "guardar": [
   {
-   "pt": "os resultados por empresa-ano dos experimentos dos EUA (`resultados/laboratorio/*_empresa_anos.csv`), por companhia, para `resultados/laboratorio/<experimento>/<data>/` no privado, com o SHA-256 no inventário. Os números registrados desses experimentos estão nos JSONs agregados; estes arquivos são o detalhe de onde eles saíram. Aprovado por Roberto em 15/12/2026 (mudança f).",
-   "en": "the company-year results of the US experiments (`resultados/laboratorio/*_empresa_anos.csv`), per company, to `resultados/laboratorio/<experiment>/<data>/` in the private repository, with the SHA-256 in the inventory. The registered numbers of those experiments are in the aggregate JSONs; these files are the detail they came from. Approved by Roberto on 2026-12-15 (change f)."
+   "pt": "os resultados por empresa-ano dos experimentos dos EUA (`resultados/laboratorio/*_empresa_anos.csv`), por companhia, para `resultados/laboratorio/<experimento>/<data>/` no privado, com o SHA-256 no inventário. Os números registrados desses experimentos estão nos JSONs agregados; estes arquivos são o detalhe de onde eles saíram. Aprovado por Roberto em 15/12/2026; feito em 20/12/2026 (mudança f).",
+   "en": "the company-year results of the US experiments (`resultados/laboratorio/*_empresa_anos.csv`), per company, to `resultados/laboratorio/<experiment>/<data>/` in the private repository, with the SHA-256 in the inventory. The registered numbers of those experiments are in the aggregate JSONs; these files are the detail they came from. Approved by Roberto on 2026-12-15; done on 2026-12-20 (change f)."
   },
   {
    "pt": "o script do diagnóstico do BR-EXP-001 de 15/12/2026, que virou código versionado (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), e os logs das duas execuções paradas e a saída do diagnóstico, que só têm contagens, em `docs/laboratorio/brasil/resultados/`. Feito, por decisão de Roberto de 15/12/2026.",
@@ -700,8 +700,8 @@
     "en": "the inventory (JSON, PT and EN documents), the private `README.md`"
    },
    "situacao": {
-    "pt": "a fazer",
-    "en": "to do"
+    "pt": "feita, com teste: `python -m chiocca.guarda_privado laboratorio` guardou as 8 tabelas (EUA-03 v1, US-EXP-005 v1, US-EXP-006 v1 e v2, US-EXP-007 v1, US-EXP-008 v1, US-EXP-009 v1, US-EXP-010 v1) em `resultados/laboratorio/<experimento>/<data da execução>/`, com o manifesto da pasta e o SHA-256 no inventário; é a única guarda de arquivo de outro dia, e só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (do início até 60 segundos depois do fim); as 3 que estavam no inventário como só no ambiente passaram a guardadas",
+    "en": "done, with a test: `python -m chiocca.guarda_privado laboratorio` kept the 8 tables (EUA-03 v1, US-EXP-005 v1, US-EXP-006 v1 and v2, US-EXP-007 v1, US-EXP-008 v1, US-EXP-009 v1, US-EXP-010 v1) in `resultados/laboratorio/<experimento>/<data da execução>/`, with the folder manifest and the SHA-256 in the inventory; it is the only guard of a file from another day, and only if the file was written inside the run registered in the experiment's JSON (from the start to 60 seconds after the end); the 3 that were in the inventory as only in the environment became kept"
    }
   },
   {

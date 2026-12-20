@@ -16,12 +16,20 @@ e confere o SHA-256 da cópia. A cópia de trabalho é enviada à parte, sem for
   brutos (`docs/auditoria/inventario_dados_brutos.json`, com os documentos PT e EN regerados) como gerado e guardado no
   `chiocca-dados-privados`, com o que o arquivo é, em PT e EN. Só no dia em que o arquivo foi gravado. Tem alerta por
   companhia: nunca vai para repositório público.
+- `laboratorio` (mudança f, aprovada por Roberto em 15/12/2026): a tabela por empresa-ano de um experimento dos EUA já
+  rodado (`resultados/laboratorio/<experimento>_empresa_anos.csv`) vai para
+  `resultados/laboratorio/<experimento>/<data da execução>/`. É a única guarda de arquivo de outro dia, e só para
+  estes: o arquivo tem de ter sido gravado dentro da execução registrada no JSON do experimento
+  (`docs/laboratorio/resultados/<experimento>.json`, do início até 60 segundos depois do fim, porque a tabela é gravada
+  logo depois do fim). Se o SHA-256 já está no inventário como só no ambiente, com o mesmo arquivo, a linha passa a
+  dizer guardado no privado; qualquer outra linha com o mesmo SHA-256 faz a guarda recusar.
 
 O destino já existente é recusado: o privado só recebe arquivo novo. Não abre nenhum arquivo: lê os bytes só para o
 SHA-256 e a cópia. Nada é baixado.
 
 Uso: python -m chiocca.guarda_privado sec ARQUIVO... --privados CLONE --dados-brutos CLONE
      python -m chiocca.guarda_privado resultado ARQUIVO --pasta NOME --privados CLONE --o-que TEXTO --what TEXT
+     python -m chiocca.guarda_privado laboratorio ARQUIVO... --privados CLONE
      ARQUIVO do `sec` é o caminho do manifesto dos EUA, relativo a `data/eua/` (por exemplo, fsds/2024q4.zip).
 """
 
@@ -34,7 +42,7 @@ import re
 import shutil
 import subprocess
 from collections.abc import Callable, Mapping
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -49,6 +57,10 @@ CONJUNTOS_DA_SEC = {"fsds": "fsds", "edgar": "submissions"}  # a pasta em data/e
 PASTA = re.compile(r"[a-z0-9][a-z0-9-]*(?:/[A-Za-z0-9][A-Za-z0-9-]*)?")  # estudo-1, laboratorio/BR-EXP-001-v1, ...
 COLUNAS_DO_RESULTADO = ("arquivo", "origem", "gravado_em_utc", "bytes", "sha256")
 FONTE_DA_HORA = f"baixado_em_utc do {MANIFESTO_DOS_EUA}, gravado pelo código congelado da frente dos EUA"
+LABORATORIO = "resultados/laboratorio"  # onde a saída do laboratório grava as tabelas intermediárias
+RESULTADOS_DO_LABORATORIO = "docs/laboratorio/resultados"  # o JSON de cada experimento, com o início e o fim
+TABELA_DO_LABORATORIO = re.compile(r"(?P<id>(?:EUA|US-EXP)-[0-9]+)-v(?P<versao>[0-9]+)_empresa_anos\.csv")
+SEGUNDOS_DEPOIS_DO_FIM = 60
 
 
 def _hoje() -> date:
@@ -170,6 +182,65 @@ def guarda_resultado(arquivo: Path, pasta: str, privados: Path, o_que: Mapping[s
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# Tabelas por empresa-ano do laboratório dos EUA já rodadas (mudança f)
+
+
+def guarda_do_laboratorio(arquivo: Path, privados: Path, raiz: Path = RAIZ,
+                          hoje: Callable[[], date] = _hoje) -> dict[str, Any]:  # fmt: skip
+    """Copia a tabela por empresa-ano de um experimento dos EUA para `resultados/laboratorio/<experimento>/<data da
+    execução>/` do privado, se ela foi gravada dentro da execução registrada, e põe o SHA-256 no inventário."""
+    _exige_copia_de_trabalho(privados)
+    m = TABELA_DO_LABORATORIO.fullmatch(arquivo.name)
+    if m is None or arquivo.resolve().parent != (raiz / LABORATORIO).resolve():
+        raise SystemExit(f"guarda no privado: {arquivo} não é tabela por empresa-ano do laboratório dos EUA em "
+                         f"{LABORATORIO}/")  # fmt: skip
+    if not arquivo.is_file():
+        raise SystemExit(f"guarda no privado: {arquivo} não existe")
+    experimento = f"{m['id']}-v{m['versao']}"
+    registro = raiz / RESULTADOS_DO_LABORATORIO / f"{experimento}.json"
+    if not registro.is_file():
+        raise SystemExit(
+            f"guarda no privado: {experimento} não tem resultado registrado em {RESULTADOS_DO_LABORATORIO}/"
+        )
+    execucao = json.loads(registro.read_text(encoding="utf-8"))["execucao"]
+    inicio, fim = datetime.fromisoformat(execucao["inicio"]), datetime.fromisoformat(execucao["fim"])
+    gravado = datetime.fromtimestamp(arquivo.stat().st_mtime, timezone.utc)
+    if not inicio <= gravado <= fim + timedelta(seconds=SEGUNDOS_DEPOIS_DO_FIM):
+        raise SystemExit(f"guarda no privado: {arquivo} foi gravado em {_iso(gravado)}, fora da execução registrada do "
+                         f"{experimento} ({_iso(inicio)} a {_iso(fim)}); nada foi guardado")  # fmt: skip
+    sha = sha256(arquivo)
+    origem = f"{LABORATORIO}/{arquivo.name}"
+    inv = inventario.le_inventario(raiz)
+    iguais = [i for i in inv["itens"] if i["sha256"] == sha]
+    if any(i["situacao"] != "so-no-ambiente" or i["arquivo"] != origem for i in iguais):
+        raise SystemExit(f"guarda no privado: o SHA-256 de {arquivo} já está no inventário com outra situação ou outro "
+                         "arquivo; mude a linha à mão")  # fmt: skip
+    dia, commit = gravado.date().isoformat(), str(execucao["commit"])[:7]
+    caminho = f"{LABORATORIO}/{experimento}/{dia}/{arquivo.name}"
+    _copia(arquivo, privados, caminho, sha)
+    acrescenta(privados / f"{LABORATORIO}/{experimento}/manifesto.csv", COLUNAS_DO_RESULTADO,
+               {"arquivo": arquivo.name,
+                "origem": f"{origem}, da execução registrada em {RESULTADOS_DO_LABORATORIO}/{experimento}.json "
+                f"(commit {commit}, {_iso(inicio)} a {_iso(fim)})",
+                "gravado_em_utc": _iso(gravado), "bytes": arquivo.stat().st_size, "sha256": sha})  # fmt: skip
+    nome = f"{m['id']} v{m['versao']}"
+    guardado = hoje().isoformat()
+    item = {"sha256": sha, "citado_em": inventario.citados(raiz).get(sha, []), "situacao": PRIVADOS, "tipo": "gerado",
+            "arquivo": caminho, "baixado_em": "",
+            "afeta": {"pt": f"Tabela por empresa-ano do {nome}, gerada pelo laboratório dos EUA na execução de {dia} "
+                      f"(commit {commit}); guardada no {PRIVADOS} em {guardado} (mudança f do mapa dos arquivos), "
+                      "com a data de gravação dentro da execução registrada.",
+                      "en": f"Company-year table of {nome}, generated by the US lab in the run of {dia} (commit "
+                      f"{commit}); kept in {PRIVADOS} on {guardado} (change f of the file map), with the write date "
+                      "inside the registered run."}}  # fmt: skip
+    outros = [i for i in inv["itens"] if i["sha256"] != sha]
+    inv["itens"] = sorted([*outros, item], key=lambda i: str(i["sha256"]))
+    (raiz / inventario.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    inventario.grava_documentos(raiz)
+    return item
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -185,11 +256,19 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--privados", type=Path, required=True)
     r.add_argument("--o-que", required=True, help="o que o arquivo é, em PT (vai para o inventário)")
     r.add_argument("--what", required=True, help="what the file is, in EN (goes to the inventory)")
+    lab = sub.add_parser("laboratorio", help="as tabelas por empresa-ano dos experimentos dos EUA já rodados (f)")
+    lab.add_argument("arquivos", nargs="+", type=Path)
+    lab.add_argument("--privados", type=Path, required=True)
     a = ap.parse_args(argv)
     if a.o_que_guardar == "sec":
         for arquivo in a.arquivos:
             linha = guarda_sec(arquivo, a.privados, a.dados_brutos)
             print(f"guardado: {linha['onde']} ({linha['bytes']} bytes)")
+        return 0
+    if a.o_que_guardar == "laboratorio":
+        for arquivo in a.arquivos:
+            item = guarda_do_laboratorio(arquivo, a.privados)
+            print(f"guardado: {PRIVADOS}: {item['arquivo']}; SHA-256 no inventário")
         return 0
     item = guarda_resultado(a.arquivo, a.pasta, a.privados, {"pt": a.o_que, "en": a.what})
     print(f"guardado: {PRIVADOS}: {item['arquivo']}; SHA-256 no inventário")

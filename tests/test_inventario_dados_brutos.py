@@ -170,5 +170,8 @@ def test_o_inventario_diz_como_o_privado_e_guardado_desde_a_mudanca_d() -> None:
         # e os PDFs da CVM desde a mudança e
         assert "`cvm/ipe-documentos/<data do download>/`" in texto
         assert "`cvm/enet-documentos/<data do download>/`" in texto
+        # e as tabelas do laboratório dos EUA desde a mudança f
+        assert "`resultados/laboratorio/<experimento>/<data da execução>/`" in texto
+        assert "`python -m chiocca.guarda_privado laboratorio`" in texto
     for pasta in ("cvm/ipe-documentos/<data do download>/", "cvm/enet-documentos/<data do download>/"):
         assert pasta in pastas

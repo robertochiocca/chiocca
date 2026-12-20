@@ -505,7 +505,11 @@ TEXTO: dict[str, dict[str, Any]] = {
             "onde estão; o resultado por companhia em `resultados/<estudo, conferência ou experimento>/<data da "
             "execução>/`, com o SHA-256 posto nesta tabela pelo próprio comando. Desde a mudança e, os PDFs da CVM vão "
             "para `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, cada pasta com "
-            "o seu manifesto. Os guardados antes continuam nas pastas de antes (`eua/`, `estudo-1/` e `cvm/<data>/`)."
+            "o seu manifesto. Na mudança f, as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até "
+            "14/12/2026 foram guardadas em `resultados/laboratorio/<experimento>/<data da execução>/` pelo "
+            "`python -m chiocca.guarda_privado laboratorio`, que só aceita arquivo gravado dentro da execução "
+            "registrada no JSON do experimento. Os guardados antes continuam nas pastas de antes (`eua/`, `estudo-1/` "
+            "e `cvm/<data>/`)."
         ),
         "trava": "## A trava",
         "trava_texto": (
@@ -625,8 +629,11 @@ TEXTO: dict[str, dict[str, Any]] = {
             "says where they are; the per-company result in `resultados/<estudo, conferência ou experimento>/<data da "
             "execução>/`, with the SHA-256 put in this table by the command itself. Since change e, the CVM PDFs go "
             "to `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, each folder "
-            "with its own manifest. The ones kept before stay in the earlier folders (`eua/`, `estudo-1/` and "
-            "`cvm/<data>/`)."
+            "with its own manifest. In change f, the 8 company-year tables of the US lab run up to 2026-12-14 were "
+            "kept in `resultados/laboratorio/<experimento>/<data da execução>/` by "
+            "`python -m chiocca.guarda_privado laboratorio`, which only accepts a file written inside the run "
+            "registered in the experiment's JSON. The ones kept before stay in the earlier folders (`eua/`, "
+            "`estudo-1/` and `cvm/<data>/`)."
         ),
         "trava": "## The lock",
         "trava_texto": (

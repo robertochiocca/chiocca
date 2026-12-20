@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import os
 import shutil
 import subprocess
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -177,3 +178,109 @@ def test_resultado_recusa_outro_dia_pasta_fora_do_formato_e_sem_o_que_e(tmp_path
 def test_a_guarda_nao_baixa_nada() -> None:
     texto = Path(gp.__file__).read_text(encoding="utf-8")
     assert not any(x in texto for x in ("urlopen", "requests", "http.client", "SEC_USER_AGENT", "agente("))
+
+
+INICIO, FIM = datetime(2026, 12, 14, 15, 16, 58, tzinfo=timezone.utc), datetime(
+    2026, 12, 14, 15, 37, 13, tzinfo=timezone.utc
+)
+
+
+def _experimento(raiz: Path, b: bytes, quando: datetime, nome: str = "US-EXP-010-v1") -> Path:
+    """Uma tabela do laboratório já rodada e o JSON do experimento com o início e o fim da execução."""
+    registro = raiz / gp.RESULTADOS_DO_LABORATORIO / f"{nome}.json"
+    registro.parent.mkdir(parents=True, exist_ok=True)
+    registro.write_text(json.dumps({"execucao": {"commit": "e60f1e523e3a586bc3f65652459a4fdf2fb93709",
+                                                 "inicio": INICIO.isoformat(), "fim": FIM.isoformat()}}),
+                        encoding="utf-8")  # fmt: skip
+    p = raiz / gp.LABORATORIO / f"{nome}_empresa_anos.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(b)
+    os.utime(p, (quando.timestamp(), quando.timestamp()))
+    return p
+
+
+def test_a_tabela_do_laboratorio_ja_rodada_vai_para_a_pasta_do_experimento(tmp_path: Path) -> None:
+    raiz, priv = _raiz_com_inventario(tmp_path), _privados(tmp_path)
+    b = b"cik,ano,alerta\n1,2020,0\n"
+    arquivo = _experimento(raiz, b, FIM + timedelta(seconds=1))  # a tabela é gravada logo depois do fim
+    antes = inv_mod.le_inventario(raiz)["itens"]
+    item = gp.guarda_do_laboratorio(arquivo, priv, raiz, hoje=lambda: DIA)
+    caminho = "resultados/laboratorio/US-EXP-010-v1/2026-12-14/US-EXP-010-v1_empresa_anos.csv"
+    assert (priv / caminho).read_bytes() == b
+    [linha] = _csv(priv / "resultados/laboratorio/US-EXP-010-v1/manifesto.csv")
+    assert linha["arquivo"] == "US-EXP-010-v1_empresa_anos.csv" and linha["sha256"] == _sha(b)
+    assert linha["gravado_em_utc"] == "2026-12-14T15:37:14Z" and linha["bytes"] == str(len(b))
+    assert linha["origem"].startswith("resultados/laboratorio/US-EXP-010-v1_empresa_anos.csv, da execução registrada")
+    assert "commit e60f1e5" in linha["origem"]
+    depois = inv_mod.le_inventario(raiz)["itens"]
+    assert [i for i in depois if i != item] == antes
+    assert item["situacao"] == gp.PRIVADOS and item["arquivo"] == caminho and item["tipo"] == "gerado"
+    assert "US-EXP-010 v1" in item["afeta"]["pt"] and "2026-12-20" in item["afeta"]["en"]
+    assert [x["conjunto"] for x in mapa.classifica([(gp.PRIVADOS, caminho)], mapa.le()["regras"])] == [
+        "resultados-guardados"]  # fmt: skip
+    # de novo: o SHA-256 já está no inventário como guardado, e a guarda recusa antes de copiar
+    with pytest.raises(SystemExit, match="já está no inventário"):
+        gp.guarda_do_laboratorio(arquivo, priv, raiz, hoje=lambda: DIA)
+
+
+def test_a_linha_so_no_ambiente_do_inventario_passa_a_guardada_no_privado(tmp_path: Path) -> None:
+    raiz, priv = _raiz_com_inventario(tmp_path), _privados(tmp_path)
+    b = b"cik,ano,c1\n1,2020,0.5\n"
+    arquivo = _experimento(raiz, b, INICIO + timedelta(minutes=5), nome="US-EXP-008-v1")
+    inv = inv_mod.le_inventario(raiz)
+    velho = {"sha256": _sha(b), "citado_em": [], "situacao": "so-no-ambiente", "tipo": "gerado",
+             "arquivo": "resultados/laboratorio/US-EXP-008-v1_empresa_anos.csv", "baixado_em": "",
+             "afeta": {"pt": "Só no ambiente.", "en": "Only in the environment."}}  # fmt: skip
+    inv["itens"] = sorted([*inv["itens"], velho], key=lambda i: str(i["sha256"]))
+    (raiz / inv_mod.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    item = gp.guarda_do_laboratorio(arquivo, priv, raiz, hoje=lambda: DIA)
+    depois = inv_mod.le_inventario(raiz)["itens"]
+    assert [i for i in depois if i["sha256"] == _sha(b)] == [item] and item["situacao"] == gp.PRIVADOS
+    assert len(depois) == len(inv["itens"])
+
+
+def test_a_guarda_do_laboratorio_recusa_fora_da_execucao_sem_registro_e_sha_de_outra_linha(tmp_path: Path) -> None:
+    raiz, priv = _raiz_com_inventario(tmp_path), _privados(tmp_path)
+    fora = _experimento(raiz, b"a\n", FIM + timedelta(seconds=gp.SEGUNDOS_DEPOIS_DO_FIM + 1))
+    with pytest.raises(SystemExit, match="fora da execução registrada"):
+        gp.guarda_do_laboratorio(fora, priv, raiz, hoje=lambda: DIA)
+    antes = _experimento(raiz, b"a\n", INICIO - timedelta(seconds=1))
+    with pytest.raises(SystemExit, match="fora da execução registrada"):
+        gp.guarda_do_laboratorio(antes, priv, raiz, hoje=lambda: DIA)
+    (raiz / gp.RESULTADOS_DO_LABORATORIO / "US-EXP-010-v1.json").unlink()
+    os.utime(antes, (FIM.timestamp(), FIM.timestamp()))
+    with pytest.raises(SystemExit, match="não tem resultado registrado"):
+        gp.guarda_do_laboratorio(antes, priv, raiz, hoje=lambda: DIA)
+    for nome in ("BR-EXP-001-v1_empresa_anos.csv", "US-EXP-010-v1_outra.csv"):
+        (raiz / gp.LABORATORIO / nome).write_bytes(b"a\n")
+        with pytest.raises(SystemExit, match="não é tabela por empresa-ano"):
+            gp.guarda_do_laboratorio(raiz / gp.LABORATORIO / nome, priv, raiz, hoje=lambda: DIA)
+    outra_pasta = raiz / "resultados" / "US-EXP-010-v1_empresa_anos.csv"
+    outra_pasta.write_bytes(b"a\n")
+    with pytest.raises(SystemExit, match="não é tabela por empresa-ano"):
+        gp.guarda_do_laboratorio(outra_pasta, priv, raiz, hoje=lambda: DIA)
+    # o SHA-256 já no inventário guardado em outro lugar
+    ja = inv_mod.le_inventario(raiz)["itens"][0]
+    b = b"guardado\n"
+    arquivo = _experimento(raiz, b, FIM)
+    inv = inv_mod.le_inventario(raiz)
+    inv["itens"] = sorted([*inv["itens"], {**ja, "sha256": _sha(b)}], key=lambda i: str(i["sha256"]))
+    (raiz / inv_mod.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="outra situação ou outro arquivo"):
+        gp.guarda_do_laboratorio(arquivo, priv, raiz, hoje=lambda: DIA)
+    assert not (priv / "resultados").exists()
+
+
+def test_as_tabelas_do_laboratorio_dos_eua_estao_guardadas_no_privado_desde_a_mudanca_f() -> None:
+    """As 8 tabelas por empresa-ano dos experimentos dos EUA rodados até 14/12/2026 estão no inventário como guardadas
+    no privado, na pasta do experimento e da data da execução registrada."""
+    itens = inv_mod.le_inventario(inv_mod.RAIZ)["itens"]
+    guardadas = {i["arquivo"] for i in itens if i["arquivo"].startswith(f"{gp.LABORATORIO}/")}
+    feitos = sorted(p.stem for p in (inv_mod.RAIZ / gp.RESULTADOS_DO_LABORATORIO).glob("*.json")
+                    if gp.TABELA_DO_LABORATORIO.fullmatch(f"{p.stem}_empresa_anos.csv"))  # fmt: skip
+    assert len(feitos) == 8
+    for exp in feitos:
+        execucao = json.loads((inv_mod.RAIZ / gp.RESULTADOS_DO_LABORATORIO / f"{exp}.json").read_text("utf-8"))
+        dia = execucao["execucao"]["fim"][:10]
+        assert f"{gp.LABORATORIO}/{exp}/{dia}/{exp}_empresa_anos.csv" in guardadas, exp
+    assert not [i for i in itens if i["situacao"] == "so-no-ambiente" and i["arquivo"].startswith(gp.LABORATORIO)]
