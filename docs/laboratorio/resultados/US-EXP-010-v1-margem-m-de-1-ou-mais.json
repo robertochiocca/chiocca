@@ -1,0 +1,25 @@
+{
+ "id": "US-EXP-010",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "pedido": {
+  "pt": "Roberto, 15/12/2026, item 3: nas elegíveis da margem, quantas empresa-anos tinham m ≥ 1 em cada tamanho, sem rodar o experimento de novo",
+  "en": "Roberto, 2026-12-15, item 3: among the company-years eligible for margin, how many had m ≥ 1 at each size, without running the experiment again"
+ },
+ "contado_em": "2026-12-21",
+ "tabela": {
+  "arquivo": "resultados/laboratorio/US-EXP-010-v1_empresa_anos.csv",
+  "sha256": "ef6dd2ff58470b50dae921b687bb7387bbe93f0f8dca52e61c997a52e79d41ba",
+  "guardada": "chiocca-dados-privados: resultados/laboratorio/US-EXP-010-v1/2026-12-14/US-EXP-010-v1_empresa_anos.csv"
+ },
+ "elegiveis_da_margem": 14221,
+ "m_de_1_ou_mais": {
+  "0.01": "menos de 5",
+  "0.02": "menos de 5",
+  "0.05": "menos de 5",
+  "0.10": "menos de 5"
+ }
+}
