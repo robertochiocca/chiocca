@@ -15,15 +15,21 @@ manifestos, e um teste confere que estão em dia.
   que passe a gravar fora do mapa, ou um módulo novo que grave, faz o teste falhar até o mapa ser atualizado.
 - A verificação de fim de sessão (mudança g, `fim_de_sessao`): lista os arquivos das pastas do ambiente que o Git não
   versiona e que não estão guardados numa pasta de função (o SHA-256 de cada um contra os manifestos do `dados-brutos` e
-  do `estudo-2-dados` e o inventário dos dados brutos), fora os regeráveis declarados no mapa; e, no repositório e nos
-  clones passados com `--repositorio`, os arquivos fora do Git, os alterados sem commit e os commits não enviados.
-  Roda antes de cada relatório a Roberto, e o relatório diz o resultado; "Nada só no ambiente" é a resposta esperada.
+  do `estudo-2-dados` e o inventário dos dados brutos), fora os regeráveis; e, no repositório e nos clones passados com
+  `--repositorio`, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Roda antes de cada
+  relatório a Roberto, e o relatório diz o resultado; "Nada só no ambiente" é a resposta esperada.
+- O regerável (regra de Roberto de 21/12/2026): um arquivo numa pasta regerável do mapa só conta como regerável se o
+  SHA-256 dele já saiu igual numa vez em que foi refeito, com a conferência registrada no inventário (`regeravel`, com
+  `conferencia`); senão, fica só no ambiente. A conferência é registrada por `--conferir-regeracao CLONE`, depois de
+  rodar o comando do regerável num outro clone, com as mesmas entradas: o que sai igual ganha a conferência no
+  inventário; o que não sai igual é listado, e o comando sai com erro (é guardado no mesmo dia em que é gerado).
 
 O índice e o teste só leem o Git (os manifestos dos branches, o inventário e o código). A verificação de fim de sessão
 calcula o SHA-256 dos arquivos do ambiente sem abrir o conteúdo deles (guardar sem abrir não é ler).
 
-Uso: `python -m chiocca.mapa_dos_arquivos --documentos` (regera os documentos do JSON e dos manifestos) e
-`python -m chiocca.mapa_dos_arquivos --fim-de-sessao [--repositorio CLONE ...]` (a verificação de fim de sessão).
+Uso: `python -m chiocca.mapa_dos_arquivos --documentos` (regera os documentos do JSON e dos manifestos),
+`python -m chiocca.mapa_dos_arquivos --fim-de-sessao [--repositorio CLONE ...]` (a verificação de fim de sessão) e
+`python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` (a conferência dos regeráveis refeitos em CLONE).
 """
 
 from __future__ import annotations
@@ -37,6 +43,7 @@ import json
 import re
 import subprocess
 from collections.abc import Iterable, Mapping, Sequence
+from datetime import datetime, timezone
 from fnmatch import fnmatchcase
 from pathlib import Path
 from typing import Any
@@ -237,6 +244,7 @@ def problemas_das_pastas(mapa: Mapping[str, Any], raiz: Path = RAIZ) -> list[str
 # A verificação de fim de sessão (mudança g)
 
 GUARDADO = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados")  # as situações do inventário que são guarda
+VERSIONADO = "git"  # os mesmos bytes versionados no Git (um arquivo vazio, por exemplo): também estão guardados
 NADA = "Nada só no ambiente"
 
 
@@ -257,10 +265,17 @@ def _git_linhas(raiz: Path, *args: str) -> list[str]:
 
 def guardados(raiz: Path = RAIZ) -> set[str]:
     """Os SHA-256 de tudo o que está guardado numa pasta de função: os manifestos do `dados-brutos` e do
-    `estudo-2-dados` (inclusive as linhas que apontam para o privado) e os arquivos do privado no inventário."""
+    `estudo-2-dados` (inclusive as linhas que apontam para o privado), os arquivos do privado no inventário e os
+    bytes que o inventário acha versionados no Git."""
     out = set(inventario.guardados(raiz))
-    out |= {i["sha256"] for i in inventario.le_inventario(raiz).get("itens", []) if i.get("situacao") in GUARDADO}
+    itens = inventario.le_inventario(raiz).get("itens", [])
+    out |= {i["sha256"] for i in itens if i.get("situacao") in (*GUARDADO, VERSIONADO)}
     return out
+
+
+def conferidos(raiz: Path = RAIZ) -> set[str]:
+    """Os SHA-256 dos regeráveis com a conferência registrada no inventário (regra de 21/12/2026)."""
+    return {i["sha256"] for i in inventario.le_inventario(raiz).get("itens", []) if inventario.conferido(i)}
 
 
 def arquivos_do_ambiente(mapa: Mapping[str, Any], raiz: Path = RAIZ) -> list[str]:
@@ -278,16 +293,17 @@ def arquivos_do_ambiente(mapa: Mapping[str, Any], raiz: Path = RAIZ) -> list[str
 
 
 def classifica_o_ambiente(
-    shas: Mapping[str, str], guardado: Iterable[str], regeraveis: Iterable[str]
+    shas: Mapping[str, str], guardado: Iterable[str], regeraveis: Iterable[str], conferido: Iterable[str]
 ) -> dict[str, list[str]]:
-    """Cada arquivo do ambiente (caminho -> SHA-256): guardado (o SHA-256 está numa pasta de função), regerável (um
-    padrão do mapa, e não guardado) ou só no ambiente."""
-    guardado, regeraveis = set(guardado), list(regeraveis)
+    """Cada arquivo do ambiente (caminho -> SHA-256): guardado (o SHA-256 está numa pasta de função), regerável (numa
+    pasta regerável do mapa, não guardado, e com o SHA-256 já refeito igual, com a conferência registrada) ou só no
+    ambiente. Um arquivo numa pasta regerável sem a conferência do seu SHA-256 fica só no ambiente (21/12/2026)."""
+    guardado, regeraveis, conferido = set(guardado), list(regeraveis), set(conferido)
     out: dict[str, list[str]] = {"guardados": [], "regeraveis": [], "so_no_ambiente": []}
     for caminho, sha in sorted(shas.items()):
         if sha in guardado:
             out["guardados"].append(caminho)
-        elif any(_cobre(r, caminho) for r in regeraveis):
+        elif sha in conferido and any(_cobre(r, caminho) for r in regeraveis):
             out["regeraveis"].append(caminho)
         else:
             out["so_no_ambiente"].append(caminho)
@@ -311,14 +327,14 @@ def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = ()) -> tuple
     mapa = le(raiz)
     arquivos = arquivos_do_ambiente(mapa, raiz)
     shas = {a: _sha256(raiz / a) for a in arquivos}
-    c = classifica_o_ambiente(shas, guardados(raiz), [r["padrao"] for r in mapa["regeraveis"]])
+    c = classifica_o_ambiente(shas, guardados(raiz), [r["padrao"] for r in mapa["regeraveis"]], conferidos(raiz))
     pendencias = [x for r in (raiz, *repositorios) for x in pendencias_do_git(r)]
     bytes_ = sum((raiz / a).stat().st_size for a in arquivos)
     linhas = [
         "Verificação de fim de sessão (mudança g do mapa dos arquivos)",
         f"arquivos nas pastas do ambiente, fora do Git: {len(arquivos)} ({bytes_} bytes)",
         f"guardados numa pasta de função (o mesmo SHA-256): {len(c['guardados'])}",
-        f"regeráveis a partir de arquivos guardados: {len(c['regeraveis'])}",
+        f"regeráveis, já refeitos com o mesmo SHA-256 (conferência no inventário): {len(c['regeraveis'])}",
         f"só no ambiente: {len(c['so_no_ambiente'])}",
     ]
     linhas += [f"  {a} ({(raiz / a).stat().st_size} bytes, SHA-256 {shas[a][:12]}…)" for a in c["so_no_ambiente"]]
@@ -328,6 +344,62 @@ def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = ()) -> tuple
     total = len(c["so_no_ambiente"]) + len(pendencias)
     linhas.append(NADA if nada else f"{total} itens só no ambiente")
     return "\n".join(linhas), nada
+
+
+def _regeravel_de(caminho: str, mapa: Mapping[str, Any]) -> Mapping[str, Any] | None:
+    daqui = [r for r in mapa["regeraveis"] if _cobre(r["padrao"], caminho)]
+    return daqui[0] if len(daqui) == 1 else None
+
+
+def conferencia_da_regeracao(
+    raiz: Path, refeito: Path, hoje: str | None = None
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Compara cada arquivo das pastas regeráveis do ambiente, ainda não guardado nem conferido, com o mesmo caminho em
+    `refeito`, um outro clone em que o comando do regerável rodou com as mesmas entradas. Devolve os itens novos do
+    inventário (os que saíram iguais, com a conferência) e os problemas (os que não saíram iguais ou faltam)."""
+    mapa = le(raiz)
+    dia = hoje or datetime.now(timezone.utc).date().isoformat()
+    commit = _git_linhas(refeito, "rev-parse", "HEAD")[0]
+    ja = guardados(raiz) | conferidos(raiz)
+    no_inventario = {i["sha256"] for i in inventario.le_inventario(raiz).get("itens", [])}
+    novos: list[dict[str, Any]] = []
+    problemas: list[str] = []
+    for caminho in arquivos_do_ambiente(mapa, raiz):
+        r = _regeravel_de(caminho, mapa)
+        if r is None:
+            continue
+        sha = _sha256(raiz / caminho)
+        if sha in ja:
+            continue
+        outro = refeito / caminho
+        if not outro.is_file():
+            problemas.append(f"{caminho}: não foi refeito em {refeito}")
+            continue
+        if _sha256(outro) != sha:
+            problemas.append(f"{caminho}: refeito com outro SHA-256; guardar no mesmo dia em que é gerado")
+            continue
+        if sha in no_inventario or any(n["sha256"] == sha for n in novos):
+            problemas.append(f"{caminho}: o SHA-256 já está no inventário com outra situação; mude a linha à mão")
+            continue
+        novos.append({
+            "sha256": sha, "citado_em": [], "situacao": "regeravel", "tipo": "gerado", "arquivo": caminho,
+            "baixado_em": "",
+            "afeta": {"pt": f"Arquivo regerável de `{r['padrao']}`, gerado {r['descricao']['pt']}.",
+                      "en": f"Regenerable file of `{r['padrao']}`, generated {r['descricao']['en']}."},
+            "conferencia": {"arquivo": caminho, "comando": r["comando"], "refeito_em": dia, "commit": commit,
+                            "mesmo_sha256": True},
+        })  # fmt: skip
+    return novos, problemas
+
+
+def registra_conferencia(raiz: Path, novos: Sequence[Mapping[str, Any]]) -> None:
+    """Põe os regeráveis conferidos no inventário e regera os documentos dele e do mapa."""
+    inv = inventario.le_inventario(raiz)
+    citados = inventario.citados(raiz)
+    itens = [*inv["itens"], *({**n, "citado_em": citados.get(n["sha256"], [])} for n in novos)]
+    inv["itens"] = sorted(itens, key=lambda i: str(i["sha256"]))
+    (raiz / inventario.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    inventario.grava_documentos(raiz)
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -347,7 +419,7 @@ TEXTOS: dict[str, dict[str, str]] = {
         "s7": "## 7. As pastas onde os comandos gravam (mudança h)",
         "cab7": "| Pasta | Onde | O que é |",
         "s8": "## 8. A verificação de fim de sessão (mudança g)",
-        "cab8": "| Pasta ou arquivo regerável | Comando | De quê |",
+        "cab8": "| Pasta ou arquivo regerável | Comando | De quê | Conferência de 21/12/2026 |",
         "arquivos": "{n} arquivo",
         "arquivos_pl": "{n} arquivos",
     },
@@ -364,7 +436,7 @@ TEXTOS: dict[str, dict[str, str]] = {
         "s7": "## 7. The folders where the commands write (change h)",
         "cab7": "| Folder | Where | What it is |",
         "s8": "## 8. The end-of-session check (change g)",
-        "cab8": "| Regenerable folder or file | Command | From what |",
+        "cab8": "| Regenerable folder or file | Command | From what | Check of 2026-12-21 |",
         "arquivos": "{n} file",
         "arquivos_pl": "{n} files",
     },
@@ -422,9 +494,9 @@ def documento(mapa: Mapping[str, Any], linhas: Sequence[Mapping[str, Any]], lang
         out.append(f"| `{p['padrao']}` | {mapa['lugares'][p['onde']][lang]} | {p['descricao'][lang]} |")
     out += ["", mapa["escritores_intro"][lang].format(n=_n(len(mapa["escritores"]), lang)), ""]
     out.append(", ".join(f"`{m}`" for m in mapa["escritores"]))
-    out += ["", t["s8"], "", mapa["fim_de_sessao_intro"][lang], "", t["cab8"], "| --- | --- | --- |"]
+    out += ["", t["s8"], "", mapa["fim_de_sessao_intro"][lang], "", t["cab8"], "| --- | --- | --- | --- |"]
     for r in mapa["regeraveis"]:
-        out.append(f"| `{r['padrao']}` | `{r['comando']}` | {r['descricao'][lang]} |")
+        out.append(f"| `{r['padrao']}` | `{r['comando']}` | {r['descricao'][lang]} | {r['conferencia'][lang]} |")
     out += ["", mapa["fora_intro"][lang], ""]
     out += [f"- `{x['padrao']}`: {x['por_que'][lang]}" for x in mapa["fora_da_verificacao"]]
     return "\n".join(out) + "\n"
@@ -446,7 +518,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--documentos", action="store_true", help="regera os documentos do JSON e dos manifestos")
     ap.add_argument("--fim-de-sessao", action="store_true", help="a verificação de fim de sessão (mudança g)")
     ap.add_argument("--repositorio", action="append", type=Path, default=[], help="outro clone a conferir no Git")
+    ap.add_argument("--conferir-regeracao", type=Path, metavar="CLONE",
+                    help="compara os regeráveis do ambiente com os refeitos em CLONE e registra os iguais")  # fmt: skip
     args = ap.parse_args(argv)
+    if args.conferir_regeracao:
+        novos, problemas = conferencia_da_regeracao(RAIZ, args.conferir_regeracao)
+        if novos:
+            registra_conferencia(RAIZ, novos)
+        for n in novos:
+            print(f"igual: {n['arquivo']} (SHA-256 {n['sha256'][:12]}…); conferência registrada no inventário")
+        for x in problemas:
+            print(f"não igual: {x}")
+        return 1 if problemas else 0
     if args.documentos:
         grava_documentos()
         return 0

@@ -17,15 +17,15 @@
 | SEC (FSDS e `submissions.zip`) | privado, pelo Git LFS: os de 29/11/2026 em `eua/2026-11-29/`; desde a mudança d, em `sec/<conjunto>/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; o manifesto da frente dos EUA no público (`data/eua_manifesto.csv`); a cópia de trabalho em `data/eua/` | os comandos congelados da frente dos EUA gravam em `data/eua/`; no mesmo dia, `python -m chiocca.guarda_privado sec` copia para o privado, conferindo o SHA-256 com o manifesto dos EUA (mudança d) | SHA-256 nos manifestos; o carimbo do resultado dos EUA | Roberto e quem ele autorizar; a frente dos EUA fica fora do README, do site e da API |
 | Ferramentas de terceiros guardadas (pacotes Python) | privado, em `eua/2026-11-23/era_py/`, pelo Git LFS; uma linha no manifesto do `dados-brutos` | a cópia para o privado foi feita à parte | SHA-256 no manifesto do `dados-brutos` e no manifesto dos EUA (`data/eua_manifesto.csv`) | Roberto e quem ele autorizar |
 | Insumos do estudo 2 | branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/` e `estudo_2_manifesto.csv`) | ninguém: não muda | o manifesto do estudo 2 citado pelas listas lacradas e pelos carimbos | qualquer pessoa; os exercícios lacrados guardados sem abrir |
-| Resultados gerados, agregados | JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles | os comandos de cada estudo, conferência e experimento | Git; os números dos documentos saem do JSON, com teste | qualquer pessoa |
-| Resultados gerados, por companhia | privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente | os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f) | SHA-256 no inventário e no documento que o usa | Roberto e quem ele autorizar; nunca no público (tem alerta por companhia) |
+| Resultados gerados, agregados | JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles; os gerados sem valor por companhia que não saem iguais quando refeitos, no `dados-brutos`, em `gerados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026) | os comandos de cada estudo, conferência e experimento | Git; os números dos documentos saem do JSON, com teste | qualquer pessoa |
+| Resultados gerados, por companhia | privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente; os gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém), em `resultados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026) | os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f) | SHA-256 no inventário e no documento que o usa | Roberto e quem ele autorizar; nunca no público (tem alerta por companhia) |
 | Registros congelados | no público: os pré-registros e as emendas registradas, os registros de congelamento (`docs/*_congelado.json`), os carimbos (`docs/carimbos/`), os branches `estudo-1-final` e `congelamento-v2` a `congelamento-v8`, e os arquivos que os registros listam | ninguém: não mudam | SHA-256 nos registros, OpenTimestamps, testes que acusam qualquer mudança | qualquer pessoa |
 | Documentos do produto, da auditoria e do laboratório (PT e EN) | `docs/` e `docs/en/`; a auditoria em `docs/auditoria/` e `docs/en/audit/`; o laboratório em `docs/laboratorio/`, `docs/en/lab/` e `docs/laboratorio-*.md` | o agente, sob a direção de Roberto, PT e EN no mesmo commit | testes de paridade PT e EN e dos números | qualquer pessoa |
 | Listas lacradas | com Roberto; no público, só o SHA-256 (`docs/estudo_2_lista_lacrada.json`, `docs/motor_v2_lista_lacrada.json`) e os carimbos | Roberto | o SHA-256 carimbado no Bitcoin | só Roberto |
 | PDFs | só no privado; as exceções são os exemplos gerados (`docs/exemplos/`) e o `gh-pages` | quem baixa ou gera | SHA-256 no manifesto | Roberto e quem ele autorizar |
 | Cópias de trabalho (ambiente) | `data/brutos/`, `data/cache/`, `data/base/`, `data/armazem*/`, `data/eua/`, `data/monitor/` e `resultados/` | os comandos | nada: somem com o ambiente | só a sessão |
 
-As cópias de trabalho continuam existindo: o código congelado lê daí (o pré-registro do estudo 2 e as listas lacradas citam `data/brutos`, `data/cache` e `data/base`), e nada nele pode mudar. A regra proposta é que nenhuma cópia de trabalho seja o único lugar de um arquivo: cada uma tem de ter o mesmo SHA-256 de um arquivo guardado numa pasta de função, ou ser regerável só a partir de arquivos guardados.
+As cópias de trabalho continuam existindo: o código congelado lê daí (o pré-registro do estudo 2 e as listas lacradas citam `data/brutos`, `data/cache` e `data/base`), e nada nele pode mudar. A regra proposta é que nenhuma cópia de trabalho seja o único lugar de um arquivo: cada uma tem de ter o mesmo SHA-256 de um arquivo guardado numa pasta de função, ou ser regerável só a partir de arquivos guardados. Desde 21/12/2026 (decisão de Roberto), regerável quer dizer já refeito pelo menos uma vez com o mesmo SHA-256, com a conferência registrada no inventário (seção 8).
 
 ## 2. A estrutura, por fonte e conjunto
 
@@ -44,6 +44,7 @@ cvm/enet/tabelas/<data do download>/             (as tabelas consolidadas)
 cvm/enet/textos/<data do download>/              (o texto dos relatórios dos auditores)
 cvm/legislacao/<data do download>/
 bcb/sgs-4389/<data do download>/
+gerados/<conjunto>/<data em que foi gerado>/     (gerados sem valor por companhia que não saem iguais quando refeitos, desde 21/12/2026)
 ```
 
 **`chiocca-dados-privados`**
@@ -55,6 +56,7 @@ cvm/legislacao/<data do download>/               (PDF)
 sec/fsds/<data do download>/                     (Git LFS)
 sec/submissions/<data do download>/              (Git LFS)
 resultados/<estudo, conferência ou experimento>/<data da execução>/ (por companhia)
+resultados/<conjunto>/<data em que foi gerado>/  (gerados por companhia que não saem iguais quando refeitos, desde 21/12/2026)
 ferramentas/<data do download>/                  (pacotes de terceiros guardados, como o era_py)
 ```
 
@@ -73,8 +75,9 @@ ferramentas/<data do download>/                  (pacotes de terceiros guardados
 
 - os resultados por empresa-ano dos experimentos dos EUA (`resultados/laboratorio/*_empresa_anos.csv`), por companhia, para `resultados/laboratorio/<experimento>/<data>/` no privado, com o SHA-256 no inventário. Os números registrados desses experimentos estão nos JSONs agregados; estes arquivos são o detalhe de onde eles saíram. Aprovado por Roberto em 15/12/2026; feito em 20/12/2026 (mudança f).
 - o script do diagnóstico do BR-EXP-001 de 15/12/2026, que virou código versionado (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), e os logs das duas execuções paradas e a saída do diagnóstico, que só têm contagens, em `docs/laboratorio/brasil/resultados/`. Feito, por decisão de Roberto de 15/12/2026.
+- a base do Brasil de 15/12/2026 (os 15 arquivos de `data/base/` que o BR-EXP-001 leu, com o SHA-256 citado pelo resultado dele conferido antes, 15 de 15) e a tabela de contas do armazém da mudança 5 de 09/12/2026, por companhia, para `resultados/base/2026-12-15/` e `resultados/armazem-mudanca5/2026-12-09/` no privado; o manifesto do armazém, sem valor por companhia, para `gerados/armazem-mudanca5/2026-12-09/` no `dados-brutos`. Feito em 21/12/2026 por `python -m chiocca.guarda_privado excecao`, com a data em que cada arquivo foi gerado (a pasta) e a data em que foi guardado (o manifesto da pasta). É uma exceção única à regra do mesmo dia, aprovada por Roberto em 21/12/2026: o SHA-256 citado garante que os bytes são os mesmos. O comando só aceita o arquivo declarado no inventário como gerado e só no ambiente, e o da base só com o SHA-256 citado pelo BR-EXP-001; se algum não bater, nada é guardado.
 
-O resto do ambiente é cópia de trabalho de arquivos já guardados (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` e `resultados/eua/empresa_anos.csv.gz`, iguais pelo SHA-256 aos guardados) ou é regerável a partir deles (`data/base/` e `data/armazem_mudanca5/`). A verificação de fim de sessão (mudança g) confere isso arquivo por arquivo.
+O resto do ambiente é cópia de trabalho de arquivos já guardados (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` e `resultados/eua/empresa_anos.csv.gz`, iguais pelo SHA-256 aos guardados) ou é regerável a partir deles, com a conferência de 21/12/2026 registrada (as 8 tabelas de `data/armazem_mudanca5/` que refeitas saíram iguais). Os 15 arquivos de `data/base/`, a tabela de contas e o manifesto do armazém, que refeitos não saíram iguais (ou, no caso do `empresa_ano.csv`, foram guardados com a base), estão guardados pela exceção de 21/12/2026. A verificação de fim de sessão (mudança g) confere isso arquivo por arquivo.
 
 ## 4. As mudanças aprovadas, e o que atualizar junto
 
@@ -99,7 +102,7 @@ A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b),
 
 ## 6. Índice por função
 
-Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 584 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
+Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 601 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
 
 ### Downloads brutos da CVM, dados abertos (DFP, FCA, FRE, IPE, cadastro) (73 arquivos)
 
@@ -165,7 +168,13 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | tabelas do ENET | `estudo-2-dados` | `enet/` | 26 arquivos: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 | contingência do ENET de 07/11/2026 | `estudo-2-dados` | `contingencia/enet-2026-11-07/` | 26 arquivos: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 
-### Resultados gerados, por companhia (11 arquivos)
+### Resultados gerados, agregados (1 arquivo)
+
+| Conjunto | Onde | Pasta | Arquivos |
+| --- | --- | --- | --- |
+| gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 arquivo: `manifesto.json` |
+
+### Resultados gerados, por companhia (27 arquivos)
 
 | Conjunto | Onde | Pasta | Arquivos |
 | --- | --- | --- | --- |
@@ -180,6 +189,8 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-008-v1/2026-11-30/` | 1 arquivo: `US-EXP-008-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-009-v1/2026-12-14/` | 1 arquivo: `US-EXP-009-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-010-v1/2026-12-14/` | 1 arquivo: `US-EXP-010-v1_empresa_anos.csv` |
+| gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém da mudança 5), pela regra do regerável de 21/12/2026 | privado | `resultados/armazem-mudanca5/2026-12-09/` | 1 arquivo: `contas.parquet` |
+| gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém da mudança 5), pela regra do regerável de 21/12/2026 | privado | `resultados/base/2026-12-15/` | 15 arquivos: `contas_2010.csv.gz`, `contas_2011.csv.gz`, `contas_2012.csv.gz`, `contas_2013.csv.gz`, `contas_2014.csv.gz`, `contas_2015.csv.gz`, `contas_2016.csv.gz`, `contas_2017.csv.gz`, `contas_2018.csv.gz`, `contas_2019.csv.gz`, `contas_2020.csv.gz`, `contas_2021.csv.gz`, `contas_2022.csv.gz`, `contas_2023.csv.gz`, `empresa_ano.csv` |
 
 ## 7. As pastas onde os comandos gravam (mudança h)
 
@@ -202,9 +213,9 @@ O teste `tests/test_mapa_dos_arquivos.py` falha se um comando gravar fora destas
 | `requirements-lock.txt` | Git (público) | o lock das dependências |
 | `data/brutos/**` | ambiente | a cópia de trabalho dos dados abertos da CVM |
 | `data/cache/**` | ambiente | a cópia de trabalho do ENET e os caches do leitor |
-| `data/base/**` | ambiente | a base como era na época (regerável) |
-| `data/armazem/**` | ambiente | o armazém temporal da v2 (regerável) |
-| `data/armazem_mudanca5/**` | ambiente | o armazém do mapa do dinheiro (regerável) |
+| `data/base/**` | ambiente | a base como era na época (regerável só com a conferência, seção 8) |
+| `data/armazem/**` | ambiente | o armazém temporal da v2 (regerável só com a conferência, seção 8) |
+| `data/armazem_mudanca5/**` | ambiente | o armazém do mapa do dinheiro (regerável só com a conferência, seção 8) |
 | `data/eua/**` | ambiente | a cópia de trabalho da SEC |
 | `data/monitor/**` | ambiente | o estado do monitor da CVM |
 | `data/privado/**` | ambiente | o clone do repositório privado |
@@ -229,14 +240,14 @@ Os 73 módulos que gravam arquivo:
 
 ## 8. A verificação de fim de sessão (mudança g)
 
-`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; "Nada só no ambiente" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista.
+`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo que já foram refeitos com o mesmo SHA-256, com a conferência registrada no inventário; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; "Nada só no ambiente" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista. Pela regra de Roberto de 21/12/2026, um arquivo gerado só pode ser declarado regerável se já tiver sido refeito pelo menos uma vez com o mesmo SHA-256, e essa conferência ficar registrada: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compara cada arquivo das pastas regeráveis do ambiente com o mesmo arquivo refeito num outro clone (num commit conhecido, com as mesmas entradas) e registra no inventário os que saem iguais (o arquivo, o comando, o dia, o commit e `mesmo_sha256`). O que não sai igual, como os `.gz` da base (a hora no cabeçalho do gzip), tem de ser guardado no mesmo dia em que é gerado: no privado se tiver valor por companhia, no `dados-brutos` se não tiver. A verificação e a trava do inventário aplicam a regra, com teste: um arquivo de pasta regerável sem a conferência aparece como só no ambiente, e um item gerado só no ambiente ou regerável sem a conferência faz a trava falhar. A última coluna da tabela diz o que a conferência de 21/12/2026 achou, refeita no commit `7437a23`.
 
-| Pasta ou arquivo regerável | Comando | De quê |
-| --- | --- | --- |
-| `data/base/**` | `python -m chiocca.montar_base_ate_2023` | dos dados abertos da CVM em `data/brutos/cvm/` e das tabelas do ENET em `data/cache/enet/` |
-| `data/cache/enet/pendentes.txt` | `python -m chiocca.montar_base_ate_2023` | a lista das versões do ENET que faltam no cache, gravada pela montagem da base |
-| `data/armazem/**` | `python -m chiocca.v2.armazem` | de `data/brutos/cvm/` e `data/cache/enet/` |
-| `data/armazem_mudanca5/**` | `python -m chiocca.v2.mapa_do_dinheiro armazem` | das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/` |
+| Pasta ou arquivo regerável | Comando | De quê | Conferência de 21/12/2026 |
+| --- | --- | --- | --- |
+| `data/base/**` | `python -m chiocca.montar_base_ate_2023` | dos dados abertos da CVM em `data/brutos/cvm/` e das tabelas do ENET em `data/cache/enet/` | o `empresa_ano.csv` saiu igual; os 14 `contas_<ano>.csv.gz` saíram com o mesmo conteúdo descomprimido e outro SHA-256 (a hora no cabeçalho do gzip). Os 15 foram guardados no privado pela exceção de 21/12/2026; uma base nova é guardada no dia em que é gerada |
+| `data/cache/enet/pendentes.txt` | `python -m chiocca.montar_base_ate_2023` | a lista das versões do ENET que faltam no cache, gravada pela montagem da base | saiu igual (vazio); os bytes vazios estão versionados no Git |
+| `data/armazem/**` | `python -m chiocca.v2.armazem` | de `data/brutos/cvm/` e `data/cache/enet/` | nenhum arquivo no ambiente nem no inventário: nada a conferir; remontado, só vale como regerável depois de refeito com o mesmo SHA-256 |
+| `data/armazem_mudanca5/**` | `python -m chiocca.v2.mapa_do_dinheiro armazem` | das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/` | 8 dos 10 arquivos saíram iguais (as tabelas que não são a de contas; conferência no inventário); a tabela de contas e o `manifesto.json` saíram com outro SHA-256, porque as tabelas do ENET no ambiente passaram de 139 para 341 documentos depois de 09/12/2026, e foram guardados pela exceção (contas no privado, o manifesto no `dados-brutos`) |
 
 Ficam fora da verificação:
 

@@ -3,12 +3,15 @@ por função e o teste da mudança h (nenhum comando grava fora das pastas do ma
 
 from __future__ import annotations
 
+import hashlib
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
 
+from chiocca import inventario_dados_brutos as inventario
 from chiocca import mapa_dos_arquivos as m
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -157,11 +160,72 @@ def test_o_json_da_verificacao_de_fim_de_sessao() -> None:
 
 
 def test_classifica_o_ambiente() -> None:
-    shas = {"data/brutos/a.csv": "1", "data/base/b.parquet": "2", "data/base/c.parquet": "3", "resultados/d.csv": "4"}
-    c = m.classifica_o_ambiente(shas, {"1", "3"}, ["data/base/**"])
-    # guardado vale mais que regerável; o que não é nem um nem outro fica só no ambiente
+    shas = {"data/brutos/a.csv": "1", "data/base/b.parquet": "2", "data/base/c.parquet": "3", "resultados/d.csv": "4",
+            "data/base/e.csv.gz": "5", "resultados/f.csv": "2"}  # fmt: skip
+    c = m.classifica_o_ambiente(shas, {"1", "3"}, ["data/base/**"], {"2"})
+    # guardado vale mais que regerável; regerável só numa pasta regerável e com o SHA-256 já refeito igual (regra de
+    # 21/12/2026): numa pasta regerável sem a conferência, ou conferido fora da pasta, fica só no ambiente
     assert c == {"guardados": ["data/base/c.parquet", "data/brutos/a.csv"], "regeraveis": ["data/base/b.parquet"],
-                 "so_no_ambiente": ["resultados/d.csv"]}  # fmt: skip
+                 "so_no_ambiente": ["data/base/e.csv.gz", "resultados/d.csv", "resultados/f.csv"]}  # fmt: skip
+
+
+def test_conferencia_da_regeracao(tmp_path: Path, identidade: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A regra de 21/12/2026: só sai regerável o arquivo que, refeito noutro clone, deu o mesmo SHA-256; o resto vira
+    problema, para ser guardado no mesmo dia."""
+    raiz, refeito = tmp_path / "raiz", tmp_path / "refeito"
+    for r in (raiz, refeito):
+        _git(tmp_path, "init", "-q", str(r))
+    (raiz / m.JSON).parent.mkdir(parents=True)
+    shutil.copyfile(RAIZ / m.JSON, raiz / m.JSON)
+    (raiz / inventario.JSON).parent.mkdir(parents=True, exist_ok=True)
+    (raiz / inventario.JSON).write_text('{"itens": []}\n', encoding="utf-8")
+    arquivos = {"data/armazem_mudanca5/a.parquet": (b"a", b"a"), "data/armazem_mudanca5/b.parquet": (b"b", b"b2"),
+                "data/armazem_mudanca5/c.parquet": (b"c", None), "data/base/d.csv.gz": (b"d", b"d"),
+                "data/brutos/e.csv": (b"e", b"e")}  # fmt: skip
+    for caminho, (aqui, la) in arquivos.items():
+        for r, b in ((raiz, aqui), (refeito, la)):
+            if b is not None:
+                (r / caminho).parent.mkdir(parents=True, exist_ok=True)
+                (r / caminho).write_bytes(b)
+    _git(refeito, "commit", "-q", "--allow-empty", "-m", "refeito")
+    commit = subprocess.run(["git", "-C", str(refeito), "rev-parse", "HEAD"], check=True, capture_output=True,
+                            text=True).stdout.strip()  # fmt: skip
+    # o d já está guardado; o e não está numa pasta regerável
+    monkeypatch.setattr(m, "guardados", lambda raiz: {hashlib.sha256(b"d").hexdigest()})
+    novos, problemas = m.conferencia_da_regeracao(raiz, refeito, hoje="2026-12-21")
+    assert [n["arquivo"] for n in novos] == ["data/armazem_mudanca5/a.parquet"]
+    assert novos[0]["sha256"] == hashlib.sha256(b"a").hexdigest() and novos[0]["situacao"] == "regeravel"
+    assert novos[0]["conferencia"] == {"arquivo": "data/armazem_mudanca5/a.parquet",
+                                       "comando": "python -m chiocca.v2.mapa_do_dinheiro armazem",
+                                       "refeito_em": "2026-12-21", "commit": commit, "mesmo_sha256": True}  # fmt: skip
+    assert inventario.conferido(novos[0]) and inventario.declarado(novos[0])
+    assert problemas == [
+        "data/armazem_mudanca5/b.parquet: refeito com outro SHA-256; guardar no mesmo dia em que é gerado",
+        f"data/armazem_mudanca5/c.parquet: não foi refeito em {refeito}",
+    ]
+    # registrado, o a passa a regerável na verificação; o b e o c continuam só no ambiente
+    monkeypatch.setattr(inventario, "citados", lambda raiz: {})
+    monkeypatch.setattr(inventario, "grava_documentos", lambda raiz: None)
+    m.registra_conferencia(raiz, novos)
+    assert m.conferidos(raiz) == {novos[0]["sha256"]}
+    assert m.conferencia_da_regeracao(raiz, refeito, hoje="2026-12-21")[0] == []
+    shas = {a: hashlib.sha256(b).hexdigest() for a, (b, _) in arquivos.items()}
+    c = m.classifica_o_ambiente(shas, m.guardados(raiz), [r["padrao"] for r in m.le(raiz)["regeraveis"]],
+                                m.conferidos(raiz))  # fmt: skip
+    assert c["regeraveis"] == ["data/armazem_mudanca5/a.parquet"]
+    assert c["so_no_ambiente"] == ["data/armazem_mudanca5/b.parquet", "data/armazem_mudanca5/c.parquet",
+                                   "data/brutos/e.csv"]  # fmt: skip
+
+
+def test_os_regeraveis_do_mapa_tem_a_conferencia_de_21_12() -> None:
+    """Cada pasta regerável diz o que a conferência de 21/12/2026 achou, em PT e EN; os itens conferidos do inventário
+    estão numa pasta regerável do mapa, com o comando dela."""
+    mapa = m.le()
+    assert all(r["conferencia"]["pt"] and r["conferencia"]["en"] for r in mapa["regeraveis"])
+    for i in inventario.le_inventario()["itens"]:
+        if inventario.conferido(i) and i["arquivo"].startswith("data/"):
+            r = m._regeravel_de(i["arquivo"], mapa)
+            assert r is not None and r["comando"] == i["conferencia"]["comando"], i["arquivo"]
 
 
 def test_arquivos_do_ambiente(tmp_path: Path) -> None:

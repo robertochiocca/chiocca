@@ -26,6 +26,12 @@ a CVM serve só a versão do dia; as cópias de 07/11/2026 de cinco entradas do 
 - o privado (mudança d do mapa dos arquivos, decisão de Roberto de 15/12/2026): o que os comandos congelados gravam no
   ambiente (os downloads da SEC e o resultado por companhia) é guardado no mesmo dia por `chiocca.guarda_privado`, que
   põe os downloads da SEC no manifesto do `dados-brutos` e o resultado por companhia neste inventário.
+- o regerável (decisão de Roberto de 21/12/2026): um arquivo gerado só é declarado regerável (`regeravel`) se já foi
+  refeito pelo menos uma vez com o mesmo SHA-256 e a conferência está registrada no item (`conferencia`: o arquivo, o
+  comando, o dia, o commit e `mesmo_sha256`). O que não sai igual é guardado no mesmo dia em que é gerado: no privado
+  se tiver valor por companhia, no `dados-brutos` se não tiver. A trava não aceita mais um gerado só no ambiente
+  (`so-no-ambiente`), nem um regerável sem a conferência; os que eram assim em 21/12/2026 foram refeitos uma vez, e os
+  que não saíram iguais foram guardados pela exceção única daquele dia (`chiocca.guarda_privado excecao`).
 
 Só lê o Git (os manifestos dos branches e os arquivos versionados); não abre nenhum arquivo de dados.
 
@@ -57,8 +63,8 @@ BINARIOS = (".pdf", ".png", ".jpg", ".jpeg", ".woff2", ".woff", ".ttf", ".zip", 
 BRANCHES = {"dados-brutos": ("manifesto.csv",),
             "estudo-2-dados": ("estudo_2_manifesto.csv", "contingencia/enet-2026-11-07/manifesto.csv")}  # fmt: skip
 MANIFESTOS = re.compile(r"^data/[^/]*manifesto[^/]*\.csv$")
-SITUACOES = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git", "so-no-ambiente", "com-roberto",
-             "nao-guardada", "perdida")  # fmt: skip
+SITUACOES = ("dados-brutos", "estudo-2-dados", "chiocca-dados-privados", "git", "regeravel", "so-no-ambiente",
+             "com-roberto", "nao-guardada", "perdida")  # fmt: skip
 TIPOS = ("download-cvm", "download-bcb", "download-sec", "download-outro", "gerado", "lista", "versionado")
 DECLARAVEIS = ("gerado", "lista")  # tipos que a trava aceita por declaração no inventário (nunca nos manifestos)
 ENET_MANIFESTO = "data/enet_manifesto.csv"
@@ -215,6 +221,31 @@ def versoes_das_excecoes(raiz: Path = RAIZ) -> list[set[str]]:
     return versoes
 
 
+def conferido(item: Mapping[str, Any]) -> bool:
+    """Regerável com a conferência registrada: refeito pelo menos uma vez com o mesmo SHA-256 (regra de 21/12/2026)."""
+    c = item.get("conferencia")
+    return (
+        item.get("tipo") == "gerado"
+        and item.get("situacao") == "regeravel"
+        and isinstance(c, Mapping)
+        and c.get("mesmo_sha256") is True
+        and bool(DATA.fullmatch(str(c.get("refeito_em", ""))))
+        and bool(c.get("comando"))
+        and bool(c.get("arquivo"))
+        and bool(re.fullmatch(r"[0-9a-f]{40}", str(c.get("commit", ""))))
+    )
+
+
+def declarado(item: Mapping[str, Any]) -> bool:
+    """O que a trava aceita por declaração: uma lista lacrada, ou um gerado guardado, regerável com a conferência
+    registrada ou que nunca foi arquivo (`nao-guardada`); um gerado só no ambiente não vale desde 21/12/2026."""
+    if item["tipo"] == "lista":
+        return True
+    if item["tipo"] != "gerado" or item["situacao"] == "so-no-ambiente":
+        return False
+    return item["situacao"] != "regeravel" or conferido(item)
+
+
 def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str], versionado: set[str]) -> list[str]:
     """O JSON confere com os branches e com o Git: cada situação é a que dá para conferir daqui."""
     out = []
@@ -238,6 +269,13 @@ def problemas_do_inventario(inv: Mapping[str, Any], guardado: Mapping[str, str],
             out.append(f"{s} marcado como {situacao}, mas está no histórico do Git")
         if situacao == "perdida" and not item.get("afeta"):
             out.append(f"{s} perdido sem o que afeta")
+        if tipo == "gerado" and situacao == "so-no-ambiente":
+            out.append(
+                f"{s} gerado e só no ambiente: desde 21/12/2026, ou é regerável com a conferência registrada, ou "
+                "é guardado no mesmo dia (no privado, se tiver valor por companhia; no dados-brutos, se não)"
+            )
+        if situacao == "regeravel" and not conferido(item):
+            out.append(f"{s} regerável sem a conferência registrada (refeito com o mesmo SHA-256)")
     excecoes = set(inv["excecoes"])
     if sorted(excecoes) != list(inv["excecoes"]):
         out.append("a lista de exceções não está em ordem ou tem repetidos")
@@ -333,7 +371,7 @@ def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
     versionado = historico(raiz)
     cit = citados(raiz)
     excecoes = set(inv["excecoes"])
-    declarados = {i["sha256"] for i in inv["itens"] if i["tipo"] in DECLARAVEIS}
+    declarados = {i["sha256"] for i in inv["itens"] if declarado(i)}
     return (sem_copia(cit, guardado, versionado, excecoes, declarados)
             + manifestos_sem_copia(cit, guardado, versionado, excecoes)
             + excecoes_so_diminuem(versoes_das_excecoes(raiz))
@@ -351,6 +389,7 @@ ROTULOS = {
         "estudo-2-dados": "guardada no `estudo-2-dados`",
         "chiocca-dados-privados": "no `chiocca-dados-privados`",
         "git": "versionada no Git (o próprio arquivo)",
+        "regeravel": "regerável, refeito com o mesmo SHA-256",
         "so-no-ambiente": "só no ambiente de trabalho",
         "com-roberto": "com Roberto (lista lacrada)",
         "nao-guardada": "não guardada (gerada pelo código)",
@@ -368,6 +407,7 @@ ROTULOS = {
         "estudo-2-dados": "kept in `estudo-2-dados`",
         "chiocca-dados-privados": "in `chiocca-dados-privados`",
         "git": "versioned in Git (the file itself)",
+        "regeravel": "regenerable, rebuilt with the same SHA-256",
         "so-no-ambiente": "only in the working environment",
         "com-roberto": "with Roberto (sealed list)",
         "nao-guardada": "not kept (generated by the code)",
@@ -441,6 +481,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "conferido depois da cópia; os exercícios lacrados foram guardados sem abrir."
         ),
         "por_data": "- Por data do download: {lista}.",
+        "gerados_db": (
+            "- Gerados pelo código, sem valor por companhia, em `gerados/<conjunto>/<data em que foi gerado>/` "
+            "(desde 21/12/2026, regra do regerável): {n}."
+        ),
         "iguais": (
             "- Das {total} cópias de `data/manifesto_brutos.csv` que estavam no ambiente (baixadas de novo em "
             "23/11/2026), {iguais} têm os mesmos bytes da cópia registrada; as outras {diferentes} têm bytes "
@@ -495,7 +539,13 @@ TEXTO: dict[str, dict[str, Any]] = {
         "gerados": "## Gerados pelo código e listas lacradas",
         "gerados_intro": (
             "Não são arquivos baixados: saem do código a partir das entradas, ou são as listas que ficam com Roberto. "
-            "A trava aceita um SHA-256 desses só se ele estiver declarado aqui, e nunca num manifesto de download."
+            "A trava aceita um SHA-256 desses só se ele estiver declarado aqui, e nunca num manifesto de download. "
+            "Pela regra de Roberto de 21/12/2026, um arquivo gerado só é regerável se já foi refeito pelo menos uma "
+            "vez com o mesmo SHA-256, com a conferência registrada aqui (o dia, o comando e o commit vêm na última "
+            "coluna); o que não sai igual é guardado no mesmo dia em que é gerado, no privado se tiver valor por "
+            "companhia e no `dados-brutos` se não tiver. Os que eram só do ambiente em 21/12/2026 foram refeitos uma "
+            "vez: os iguais ficaram regeráveis; os outros foram guardados pela exceção única daquele dia, aprovada por "
+            "Roberto, com o SHA-256 do inventário garantindo que os bytes são os mesmos."
         ),
         "guarda_privado": (
             "Desde a mudança d do mapa dos arquivos (decisão de Roberto de 15/12/2026), o que os comandos congelados "
@@ -518,7 +568,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista "
             "fixa de exceções de antes de 14/12/2026, que só diminui (o teste compara com cada versão anterior do "
             "JSON) e tem hoje {excecoes}: os perdidos e o `submissions.zip` da SEC; ou (3) esteja declarado neste "
-            "inventário como gerado pelo código ou como lista lacrada. Nos manifestos de download "
+            "inventário como lista lacrada ou como gerado pelo código, guardado, regerável com a conferência "
+            "registrada ou nunca gravado como arquivo (desde 21/12/2026, um gerado só no ambiente ou um regerável "
+            "sem a conferência faz a trava falhar). Nos manifestos de download "
             "(`data/*manifesto*.csv`), a declaração (3) não vale. O teste lê os manifestos dos dois branches pelo "
             "Git; sem eles no clone, falha."
         ),
@@ -564,6 +616,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "without opening."
         ),
         "por_data": "- By download date: {lista}.",
+        "gerados_db": (
+            "- Generated by the code, with no per-company value, in `gerados/<conjunto>/<date it was generated>/` "
+            "(since 2026-12-21, regenerable rule): {n}."
+        ),
         "iguais": (
             "- Of the {total} copies of `data/manifesto_brutos.csv` that were in the environment (downloaded again on "
             "2026-11-23), {iguais} have the same bytes as the registered copy; the other {diferentes} have different "
@@ -619,7 +675,13 @@ TEXTO: dict[str, dict[str, Any]] = {
         "gerados_intro": (
             "They are not downloaded files: they come out of the code from the inputs, or they are the lists that stay "
             "with Roberto. The lock accepts such a SHA-256 only if it is declared here, and never in a download "
-            "manifest."
+            "manifest. Under Roberto's rule of 2026-12-21, a generated file is regenerable only if it has already been "
+            "rebuilt at least once with the same SHA-256, with the check recorded here (the day, the command and the "
+            "commit are in the last column); what does not come out the same is kept on the day it is generated, in "
+            "the private repository if it has per-company values and in `dados-brutos` if it does not. The ones that "
+            "were only in the environment on 2026-12-21 were rebuilt once: the equal ones stayed regenerable; the "
+            "others were kept under that day's one-off exception, approved by Roberto, with the inventory's SHA-256 "
+            "guaranteeing that the bytes are the same."
         ),
         "guarda_privado": (
             "Since change d of the file map (Roberto's decision of 2026-12-15), what the frozen commands write to the "
@@ -642,7 +704,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "belongs to a file versioned in Git itself (code, lists, documents); (2) it is in the fixed list of "
             "exceptions from before 2026-12-14, which only shrinks (the test compares it with each earlier version of "
             "the JSON) and today has {excecoes}: the lost files and the SEC `submissions.zip`; or (3) it is declared "
-            "in this inventory as generated by the code or as a sealed list. In the download manifests "
+            "in this inventory as a sealed list or as generated by the code, kept, regenerable with the check recorded "
+            "or never written as a file (since 2026-12-21, a generated file only in the environment, or a regenerable "
+            "one without the check, makes the lock fail). In the download manifests "
             "(`data/*manifesto*.csv`), declaration (3) does not count. The test reads the manifests of both branches "
             "through Git; without them in the clone, it fails."
         ),
@@ -667,6 +731,18 @@ TEXTO: dict[str, dict[str, Any]] = {
 }
 
 
+def _conferencia(item: Mapping[str, Any], lang: str) -> str:
+    """A conferência do regerável, do próprio item: o dia, o comando e o commit em que saiu o mesmo SHA-256."""
+    c = item.get("conferencia")
+    if not c:
+        return ""
+    if lang == "pt":
+        return (f" Conferência: refeito em {_d(c['refeito_em'], lang)} por `{c['comando']}`, no commit "
+                f"`{c['commit'][:7]}`, com o mesmo SHA-256.")  # fmt: skip
+    return (f" Check: rebuilt on {_d(c['refeito_em'], lang)} by `{c['comando']}`, at commit `{c['commit'][:7]}`, "
+            "with the same SHA-256.")  # fmt: skip
+
+
 def documento(inv: Mapping[str, Any], lang: str) -> str:
     t, r = TEXTO[lang], ROTULOS[lang]
     db, pv, sec = inv["dados_brutos"], inv["privados"], inv["sec"]
@@ -686,6 +762,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
             maior_bytes=_n(db["maior"]["bytes"], lang),
         ),
         t["por_data"].format(lista=datas),
+        t["gerados_db"].format(n=_n(db["gerados"], lang)),
         t["iguais"].format(total=_n(copias, lang), iguais=_n(iguais, lang), diferentes=_n(copias - iguais, lang)),
         t["privados"].format(arquivos=_n(pv["arquivos"], lang), bytes=_n(pv["bytes"], lang), commit=pv["commit"]),
         t["sec"].format(
@@ -734,7 +811,8 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     cab = ["Arquivo", "Situação", "SHA-256", "O que é"] if lang == "pt" else ["File", "Status", "SHA-256", "What it is"]
     linhas += ["| " + " | ".join(cab) + " |", "|" + " --- |" * len(cab)]
     for i in gerados:
-        linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]} |")
+        linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]}"
+                      f"{_conferencia(i, lang)} |")  # fmt: skip
     linhas += ["", t["guarda_privado"]]
     linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), "",
                t["trava_enet"], ""]  # fmt: skip

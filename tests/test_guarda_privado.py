@@ -284,3 +284,103 @@ def test_as_tabelas_do_laboratorio_dos_eua_estao_guardadas_no_privado_desde_a_mu
         dia = execucao["execucao"]["fim"][:10]
         assert f"{gp.LABORATORIO}/{exp}/{dia}/{exp}_empresa_anos.csv" in guardadas, exp
     assert not [i for i in itens if i["situacao"] == "so-no-ambiente" and i["arquivo"].startswith(gp.LABORATORIO)]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A exceção única de 21/12/2026
+
+
+EXCECAO = date(2026, 12, 21)
+
+
+def _gerado(raiz: Path, caminho: str, b: bytes, quando: datetime) -> Path:
+    p = raiz / caminho
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(b)
+    os.utime(p, (quando.timestamp(), quando.timestamp()))
+    return p
+
+
+def _raiz_da_excecao(tmp_path: Path, gerados: dict[str, bytes], citados: dict[str, str]) -> Path:
+    """O inventário com os gerados declarados só no ambiente, como estavam antes de 21/12/2026, e o resultado do
+    BR-EXP-001 com o SHA-256 que ele cita de cada arquivo da base."""
+    raiz = _raiz_com_inventario(tmp_path)
+    inv = inv_mod.le_inventario(raiz)
+    afeta = {"pt": "Gerado.", "en": "Generated."}
+    novos = [{"sha256": _sha(b), "citado_em": [], "situacao": "so-no-ambiente", "tipo": "gerado", "arquivo": c,
+              "baixado_em": "", "afeta": afeta} for c, b in gerados.items()]  # fmt: skip
+    inv["itens"] = sorted([*inv["itens"], *novos], key=lambda i: str(i["sha256"]))
+    (raiz / inv_mod.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    (raiz / gp.RESULTADO_DO_BR_EXP_001).parent.mkdir(parents=True, exist_ok=True)
+    (raiz / gp.RESULTADO_DO_BR_EXP_001).write_text(
+        json.dumps({"execucao": {"entradas": {"base": {"sha256": citados}}}}), encoding="utf-8"
+    )
+    return raiz
+
+
+def test_a_excecao_guarda_a_base_no_privado_e_o_manifesto_sem_valor_no_dados_brutos(tmp_path: Path) -> None:
+    base, manifesto = b"cd_cvm,conta,valor\n1,3.01,10\n", b'{"linhas": {"contas": 1}}'
+    raiz = _raiz_da_excecao(tmp_path, {"data/base/contas_2010.csv.gz": base,
+                                       "data/armazem_mudanca5/manifesto.json": manifesto},
+                            {"contas_2010.csv.gz": _sha(base)})  # fmt: skip
+    priv, db = _privados(tmp_path), _dados_brutos(tmp_path)
+    a = _gerado(raiz, "data/base/contas_2010.csv.gz", base, datetime(2026, 12, 15, 18, 56, 40, tzinfo=timezone.utc))
+    b = _gerado(raiz, "data/armazem_mudanca5/manifesto.json", manifesto,
+                datetime(2026, 12, 9, 0, 3, 40, tzinfo=timezone.utc))  # fmt: skip
+    [item] = gp.guarda_pela_excecao([a], "base", priv, True, raiz, hoje=lambda: EXCECAO)
+    caminho = "resultados/base/2026-12-15/contas_2010.csv.gz"
+    assert (priv / caminho).read_bytes() == base
+    [linha] = _csv(priv / "resultados/base/manifesto.csv")
+    assert {k: linha[k] for k in ("arquivo", "origem", "gerado_em_utc", "guardado_em", "bytes", "sha256")} == {
+        "arquivo": "contas_2010.csv.gz", "origem": "data/base/contas_2010.csv.gz",
+        "gerado_em_utc": "2026-12-15T18:56:40Z", "guardado_em": "2026-12-21", "bytes": str(len(base)),
+        "sha256": _sha(base)}  # fmt: skip
+    assert item["situacao"] == gp.PRIVADOS and item["arquivo"] == caminho
+    assert item["excecao"] == {"gerado_em": "2026-12-15", "guardado_em": "2026-12-21"}
+    assert "exceção única" in item["afeta"]["pt"] and "one-off exception" in item["afeta"]["en"]
+    # sem valor por companhia: no dados-brutos, com a linha no manifesto da raiz
+    [outro] = gp.guarda_pela_excecao([b], "armazem-mudanca5", db, False, raiz, hoje=lambda: EXCECAO)
+    caminho_db = "gerados/armazem-mudanca5/2026-12-09/manifesto.json"
+    assert (db / caminho_db).read_bytes() == manifesto and outro["situacao"] == "dados-brutos"
+    [raiz_db] = _csv(db / "manifesto.csv")
+    assert (raiz_db["caminho"], raiz_db["url"], raiz_db["baixado_em_utc"], raiz_db["onde"], raiz_db["sha256"]) == (
+        caminho_db,
+        "",
+        "2026-12-09T00:03:40Z",
+        "dados-brutos",
+        _sha(manifesto),
+    )
+    assert "não é download" in raiz_db["fonte_da_hora"]
+    # o inventário não tem mais gerado só no ambiente, e o mapa põe cada um na função dele
+    itens = inv_mod.le_inventario(raiz)["itens"]
+    assert not [i for i in itens if i["situacao"] == "so-no-ambiente"]
+    regras = mapa.le()["regras"]
+    assert [x["conjunto"] for x in mapa.classifica([(gp.PRIVADOS, caminho)], regras)] == ["gerados-por-companhia"]
+    assert [x["conjunto"] for x in mapa.classifica([("dados-brutos", caminho_db)], regras)] == [
+        "gerados-sem-valor-por-companhia"]  # fmt: skip
+
+
+def test_a_excecao_recusa_tudo_se_um_nao_bate(tmp_path: Path) -> None:
+    certo, errado, fora = b"certo\n", b"outros bytes\n", b"fora do inventario\n"
+    raiz = _raiz_da_excecao(tmp_path, {"data/base/contas_2010.csv.gz": certo, "data/base/contas_2011.csv.gz": errado},
+                            {"contas_2010.csv.gz": _sha(certo), "contas_2011.csv.gz": _sha(b"o citado")})  # fmt: skip
+    priv = _privados(tmp_path)
+    quando = datetime(2026, 12, 15, 18, 0, tzinfo=timezone.utc)
+    a = _gerado(raiz, "data/base/contas_2010.csv.gz", certo, quando)
+    b = _gerado(raiz, "data/base/contas_2011.csv.gz", errado, quando)
+    c = _gerado(raiz, "data/armazem_mudanca5/x.parquet", fora, quando)
+    antes = inv_mod.le_inventario(raiz)
+    # o SHA-256 da base que não é o citado pelo BR-EXP-001: nada é guardado, nem o arquivo certo
+    with pytest.raises(SystemExit, match="não é o citado pelo resultado do BR-EXP-001"):
+        gp.guarda_pela_excecao([a, b], "base", priv, True, raiz, hoje=lambda: EXCECAO)
+    # o que o inventário não declara gerado e só no ambiente
+    with pytest.raises(SystemExit, match="não está no inventário como gerado e só no ambiente"):
+        gp.guarda_pela_excecao([a, c], "base", priv, True, raiz, hoje=lambda: EXCECAO)
+    with pytest.raises(SystemExit, match="fora do formato"):
+        gp.guarda_pela_excecao([a], "Base", priv, True, raiz, hoje=lambda: EXCECAO)
+    assert not (priv / "resultados").exists()
+    assert inv_mod.le_inventario(raiz) == antes
+    # guardado uma vez, a segunda é recusada: o inventário já não o declara só no ambiente, e o destino existe
+    gp.guarda_pela_excecao([a], "base", priv, True, raiz, hoje=lambda: EXCECAO)
+    with pytest.raises(SystemExit, match="nada foi guardado"):
+        gp.guarda_pela_excecao([a], "base", priv, True, raiz, hoje=lambda: EXCECAO)

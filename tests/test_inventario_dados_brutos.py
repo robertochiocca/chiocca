@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 
 import pytest
 
@@ -46,8 +47,14 @@ def test_totais_do_dados_brutos_conferem_com_o_manifesto_do_branch(inv: dict) ->
     assert db["bytes"] == sum(int(r["bytes"]) for r in no_branch)
     maior = max(no_branch, key=lambda r: int(r["bytes"]))
     assert db["maior"] == {"caminho": maior["caminho"], "bytes": int(maior["bytes"])}
+    # por data do download; os gerados sem valor por companhia (regra do regerável de 21/12/2026) contam à parte
+    gerados = [r for r in no_branch if r["caminho"].startswith("gerados/")]
+    assert db["gerados"] == len(gerados)
+    assert all(r["url"] == "" and r["registrado_em"] == inv_mod.JSON for r in gerados)
     por_data: dict[str, int] = {}
     for r in no_branch:
+        if r["caminho"].startswith("gerados/"):
+            continue
         data = r["caminho"].split("/")[1]
         por_data[data] = por_data.get(data, 0) + 1
     assert db["por_data"] == dict(sorted(por_data.items()))
@@ -72,8 +79,15 @@ def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
     for r in csv.DictReader(io.StringIO(texto)):
         if r["onde"] == "dados-brutos":
             dia = r["baixado_em_utc"][:10]
-            inicios = [x.replace("<data do download>", dia) for x in [f"brutos/{dia}/", *pastas]]
-            assert any(r["caminho"].startswith(x) for x in inicios), r["caminho"]
+            # os gerados sem valor por companhia (21/12/2026): gerados/<conjunto>/<data em que foi gerado>/
+            inicios = [
+                re.escape(x)
+                .replace(re.escape("<data do download>"), dia)
+                .replace(re.escape("<data em que foi gerado>"), dia)
+                .replace(re.escape("<conjunto>"), "[a-z0-9][a-z0-9-]*")
+                for x in [f"brutos/{dia}/", *pastas]
+            ]
+            assert any(re.match(x, r["caminho"]) for x in inicios), r["caminho"]
             assert r["caminho"].endswith(f"/{r['arquivo']}"), r["caminho"]
 
 
@@ -175,3 +189,87 @@ def test_o_inventario_diz_como_o_privado_e_guardado_desde_a_mudanca_d() -> None:
         assert "`python -m chiocca.guarda_privado laboratorio`" in texto
     for pasta in ("cvm/ipe-documentos/<data do download>/", "cvm/enet-documentos/<data do download>/"):
         assert pasta in pastas
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A regra do regerável (decisão de Roberto de 21/12/2026)
+
+CONFERENCIA = {"arquivo": "data/x.parquet", "comando": "python -m chiocca.x", "refeito_em": "2026-12-21",
+               "commit": "7437a23b96800d113c436eee0211fd92e33b6899", "mesmo_sha256": True}  # fmt: skip
+
+
+def _item(sha: str, tipo: str, situacao: str, **extra: object) -> dict[str, object]:
+    return {"sha256": sha, "citado_em": [], "situacao": situacao, "tipo": tipo, "arquivo": "data/x.parquet",
+            "baixado_em": "", "afeta": {"pt": "x", "en": "x"}, **extra}  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    "conferencia",
+    [{**CONFERENCIA, "mesmo_sha256": False}, {**CONFERENCIA, "refeito_em": "21/12/2026"},
+     {**CONFERENCIA, "commit": "7437a23"}, {k: v for k, v in CONFERENCIA.items() if k != "comando"}, None],
+)  # fmt: skip
+def test_regeravel_so_com_a_conferencia_inteira(conferencia: dict[str, object] | None) -> None:
+    assert inv_mod.conferido(_item(A, "gerado", "regeravel", conferencia=CONFERENCIA))
+    item = _item(A, "gerado", "regeravel", **({"conferencia": conferencia} if conferencia else {}))
+    assert not inv_mod.conferido(item) and not inv_mod.declarado(item)
+    # a conferência só vale num gerado declarado regerável
+    assert not inv_mod.conferido(_item(A, "download-cvm", "regeravel", conferencia=CONFERENCIA))
+    assert not inv_mod.conferido(_item(A, "gerado", "so-no-ambiente", conferencia=CONFERENCIA))
+
+
+def test_o_que_a_trava_aceita_por_declaracao_desde_21_12() -> None:
+    assert inv_mod.declarado(_item(A, "lista", "com-roberto"))
+    assert inv_mod.declarado(_item(A, "gerado", "chiocca-dados-privados"))
+    assert inv_mod.declarado(_item(A, "gerado", "nao-guardada"))
+    assert inv_mod.declarado(_item(A, "gerado", "regeravel", conferencia=CONFERENCIA))
+    assert not inv_mod.declarado(_item(A, "gerado", "so-no-ambiente"))
+    assert not inv_mod.declarado(_item(A, "download-cvm", "perdida"))
+
+
+def test_o_inventario_acusa_gerado_so_no_ambiente_e_regeravel_sem_conferencia() -> None:
+    inv = {"itens": [_item(A, "gerado", "so-no-ambiente"), _item(B, "gerado", "regeravel"),
+                     _item(C, "gerado", "regeravel", conferencia=CONFERENCIA),
+                     _item(D, "gerado", "chiocca-dados-privados")], "excecoes": []}  # fmt: skip
+    problemas = inv_mod.problemas_do_inventario(inv, {}, set())
+    assert [p[:64] for p in problemas] == [A, B]
+    assert "só no ambiente" in problemas[0] and "sem a conferência registrada" in problemas[1]
+
+
+def test_nenhum_gerado_so_no_ambiente_e_todo_regeravel_conferido(inv: dict) -> None:
+    """Depois de 21/12/2026: os gerados que eram só do ambiente foram refeitos uma vez; os iguais têm a conferência
+    registrada, os outros foram guardados pela exceção daquele dia."""
+    assert not [i["sha256"] for i in inv["itens"] if i["situacao"] == "so-no-ambiente"]
+    regeraveis = [i for i in inv["itens"] if i["situacao"] == "regeravel"]
+    assert len(regeraveis) == 9 and all(inv_mod.conferido(i) for i in regeraveis)
+    assert {i["conferencia"]["refeito_em"] for i in regeraveis} == {"2026-12-21"}
+    assert inv_mod.problemas_do_inventario(inv, inv_mod.guardados(), inv_mod.historico()) == []
+
+
+def test_o_identificador_fsds_refeito_da_o_mesmo_sha256(inv: dict) -> None:
+    from chiocca.laboratorio import procedencia
+
+    item = next(i for i in inv["itens"] if i["arquivo"] == "entrada fsds das fichas dos EUA")
+    assert inv_mod.conferido(item) and item["conferencia"]["arquivo"] == "data/eua_manifesto.csv"
+    assert procedencia.sha_registrado("fsds") == item["sha256"]
+
+
+def test_a_base_e_o_armazem_guardados_pela_excecao_de_21_12(inv: dict) -> None:
+    """Os 15 arquivos da base que o BR-EXP-001 leu, com o SHA-256 citado pelo resultado dele, estão no privado com a
+    data em que foram gerados e a data em que foram guardados; a tabela de contas e o manifesto do armazém, também."""
+    from chiocca import guarda_privado
+
+    excecao = {i["arquivo"]: i for i in inv["itens"] if "excecao" in i}
+    base = {a: i for a, i in excecao.items() if a.startswith("resultados/base/")}
+    citados = guarda_privado.citados_pelo_br_exp_001()
+    assert len(citados) == 15
+    assert {a.rsplit("/", 1)[1]: i["sha256"] for a, i in base.items()} == citados
+    assert all(a.startswith("resultados/base/2026-12-15/") for a in base)
+    assert {i["excecao"]["gerado_em"] for i in base.values()} == {"2026-12-15"}
+    assert {i["excecao"]["guardado_em"] for i in excecao.values()} == {guarda_privado.EXCECAO}
+    assert {i["situacao"] for i in base.values()} == {guarda_privado.PRIVADOS}
+    outros = {a: i["situacao"] for a, i in excecao.items() if a not in base}
+    assert outros == {"resultados/armazem-mudanca5/2026-12-09/contas.parquet": guarda_privado.PRIVADOS,
+                      "gerados/armazem-mudanca5/2026-12-09/manifesto.json": "dados-brutos"}  # fmt: skip
+    for i in excecao.values():
+        assert "exceção única" in i["afeta"]["pt"] and "one-off exception" in i["afeta"]["en"]
+        assert "só no ambiente" not in i["afeta"]["pt"]

@@ -226,8 +226,8 @@
     "en": "Generated results, aggregate"
    },
    "onde": {
-    "pt": "JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles",
-    "en": "versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them"
+    "pt": "JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles; os gerados sem valor por companhia que não saem iguais quando refeitos, no `dados-brutos`, em `gerados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026)",
+    "en": "versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them; the generated files with no per-company value that do not come out the same when rebuilt, in `dados-brutos`, in `gerados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21)"
    },
    "quem_escreve": {
     "pt": "os comandos de cada estudo, conferência e experimento",
@@ -249,8 +249,8 @@
     "en": "Generated results, per company"
    },
    "onde": {
-    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente",
-    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment"
+    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente; os gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém), em `resultados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026)",
+    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment; the generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the store), in `resultados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21)"
    },
    "quem_escreve": {
     "pt": "os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f)",
@@ -382,8 +382,8 @@
   }
  ],
  "copias": {
-  "pt": "As cópias de trabalho continuam existindo: o código congelado lê daí (o pré-registro do estudo 2 e as listas lacradas citam `data/brutos`, `data/cache` e `data/base`), e nada nele pode mudar. A regra proposta é que nenhuma cópia de trabalho seja o único lugar de um arquivo: cada uma tem de ter o mesmo SHA-256 de um arquivo guardado numa pasta de função, ou ser regerável só a partir de arquivos guardados.",
-  "en": "The working copies keep existing: the frozen code reads from them (the study 2 pre-registration and the sealed lists cite `data/brutos`, `data/cache` and `data/base`), and nothing in it can change. The proposed rule is that no working copy is the only place of a file: each one must have the same SHA-256 as a file kept in a function folder, or be regenerable only from kept files."
+  "pt": "As cópias de trabalho continuam existindo: o código congelado lê daí (o pré-registro do estudo 2 e as listas lacradas citam `data/brutos`, `data/cache` e `data/base`), e nada nele pode mudar. A regra proposta é que nenhuma cópia de trabalho seja o único lugar de um arquivo: cada uma tem de ter o mesmo SHA-256 de um arquivo guardado numa pasta de função, ou ser regerável só a partir de arquivos guardados. Desde 21/12/2026 (decisão de Roberto), regerável quer dizer já refeito pelo menos uma vez com o mesmo SHA-256, com a conferência registrada no inventário (seção 8).",
+  "en": "The working copies keep existing: the frozen code reads from them (the study 2 pre-registration and the sealed lists cite `data/brutos`, `data/cache` and `data/base`), and nothing in it can change. The proposed rule is that no working copy is the only place of a file: each one must have the same SHA-256 as a file kept in a function folder, or be regenerable only from kept files. Since 2026-12-21 (Roberto's decision), regenerable means already rebuilt at least once with the same SHA-256, with the check recorded in the inventory (section 8)."
  },
  "estrutura": {
   "pt": "No lugar de `brutos/<data>/`, para os downloads de agora em diante; o que já existe fica onde está (seção 3) e é achado pela função no índice (seção 6). Cada pasta de conjunto tem o seu `manifesto.csv` (nome, URL, data e hora do download, bytes e SHA-256), e o `manifesto.csv` da raiz continua como o índice de tudo, só com acréscimos.",
@@ -490,6 +490,16 @@
      "pt": "",
      "en": ""
     }
+   },
+   {
+    "pasta": {
+     "pt": "gerados/<conjunto>/<data em que foi gerado>/",
+     "en": "gerados/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "gerados sem valor por companhia que não saem iguais quando refeitos, desde 21/12/2026",
+     "en": "generated files with no per-company value that do not come out the same when rebuilt, since 2026-12-21"
+    }
    }
   ],
   "chiocca-dados-privados": [
@@ -555,6 +565,16 @@
    },
    {
     "pasta": {
+     "pt": "resultados/<conjunto>/<data em que foi gerado>/",
+     "en": "resultados/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "gerados por companhia que não saem iguais quando refeitos, desde 21/12/2026",
+     "en": "per-company generated files that do not come out the same when rebuilt, since 2026-12-21"
+    }
+   },
+   {
+    "pasta": {
      "pt": "ferramentas/<data do download>/",
      "en": "ferramentas/<download date>/"
     },
@@ -607,11 +627,15 @@
   {
    "pt": "o script do diagnóstico do BR-EXP-001 de 15/12/2026, que virou código versionado (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), e os logs das duas execuções paradas e a saída do diagnóstico, que só têm contagens, em `docs/laboratorio/brasil/resultados/`. Feito, por decisão de Roberto de 15/12/2026.",
    "en": "the BR-EXP-001 diagnostic script of 2026-12-15, which became versioned code (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), and the logs of the two stopped runs and the diagnostic output, which only have counts, in `docs/laboratorio/brasil/resultados/`. Done, by Roberto's decision of 2026-12-15."
+  },
+  {
+   "pt": "a base do Brasil de 15/12/2026 (os 15 arquivos de `data/base/` que o BR-EXP-001 leu, com o SHA-256 citado pelo resultado dele conferido antes, 15 de 15) e a tabela de contas do armazém da mudança 5 de 09/12/2026, por companhia, para `resultados/base/2026-12-15/` e `resultados/armazem-mudanca5/2026-12-09/` no privado; o manifesto do armazém, sem valor por companhia, para `gerados/armazem-mudanca5/2026-12-09/` no `dados-brutos`. Feito em 21/12/2026 por `python -m chiocca.guarda_privado excecao`, com a data em que cada arquivo foi gerado (a pasta) e a data em que foi guardado (o manifesto da pasta). É uma exceção única à regra do mesmo dia, aprovada por Roberto em 21/12/2026: o SHA-256 citado garante que os bytes são os mesmos. O comando só aceita o arquivo declarado no inventário como gerado e só no ambiente, e o da base só com o SHA-256 citado pelo BR-EXP-001; se algum não bater, nada é guardado.",
+   "en": "the Brazil base of 2026-12-15 (the 15 files of `data/base/` read by BR-EXP-001, with the SHA-256 cited by its result checked first, 15 of 15) and the accounts table of the change 5 store of 2026-12-09, per company, to `resultados/base/2026-12-15/` and `resultados/armazem-mudanca5/2026-12-09/` in the private repository; the store manifest, with no per-company value, to `gerados/armazem-mudanca5/2026-12-09/` in `dados-brutos`. Done on 2026-12-21 by `python -m chiocca.guarda_privado excecao`, with the date each file was generated (the folder) and the date it was kept (the folder manifest). It is a one-off exception to the same-day rule, approved by Roberto on 2026-12-21: the cited SHA-256 guarantees that the bytes are the same. The command only accepts a file declared in the inventory as generated and only in the environment, and a base file only with the SHA-256 cited by BR-EXP-001; if any does not match, nothing is kept."
   }
  ],
  "resto": {
-  "pt": "O resto do ambiente é cópia de trabalho de arquivos já guardados (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` e `resultados/eua/empresa_anos.csv.gz`, iguais pelo SHA-256 aos guardados) ou é regerável a partir deles (`data/base/` e `data/armazem_mudanca5/`). A verificação de fim de sessão (mudança g) confere isso arquivo por arquivo.",
-  "en": "The rest of the environment is a working copy of files already kept (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` and `resultados/eua/empresa_anos.csv.gz`, equal by SHA-256 to the kept ones) or is regenerable from them (`data/base/` and `data/armazem_mudanca5/`). The end-of-session check (change g) checks this file by file."
+  "pt": "O resto do ambiente é cópia de trabalho de arquivos já guardados (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` e `resultados/eua/empresa_anos.csv.gz`, iguais pelo SHA-256 aos guardados) ou é regerável a partir deles, com a conferência de 21/12/2026 registrada (as 8 tabelas de `data/armazem_mudanca5/` que refeitas saíram iguais). Os 15 arquivos de `data/base/`, a tabela de contas e o manifesto do armazém, que refeitos não saíram iguais (ou, no caso do `empresa_ano.csv`, foram guardados com a base), estão guardados pela exceção de 21/12/2026. A verificação de fim de sessão (mudança g) confere isso arquivo por arquivo.",
+  "en": "The rest of the environment is a working copy of files already kept (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` and `resultados/eua/empresa_anos.csv.gz`, equal by SHA-256 to the kept ones) or is regenerable from them, with the 2026-12-21 check recorded (the 8 tables of `data/armazem_mudanca5/` that came out the same when rebuilt). The 15 files of `data/base/`, the accounts table and the store manifest, which did not come out the same when rebuilt (or, for `empresa_ano.csv`, were kept with the base), are kept under the 2026-12-21 exception. The end-of-session check (change g) checks this file by file."
  },
  "mudancas": [
   {
@@ -939,6 +963,22 @@
     "pt": "resultados por companhia guardados no dia da execução (mudança d)",
     "en": "per-company results kept on the run day (change d)"
    }
+  },
+  {
+   "conjunto": "gerados-por-companhia",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém da mudança 5), pela regra do regerável de 21/12/2026",
+    "en": "generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the change 5 store), under the regenerable rule of 2026-12-21"
+   }
+  },
+  {
+   "conjunto": "gerados-sem-valor-por-companhia",
+   "funcao": "resultados-agregados",
+   "nome": {
+    "pt": "gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026",
+    "en": "generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21"
+   }
   }
  ],
  "regras": [
@@ -1057,6 +1097,12 @@
    "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/cdi_sgs4389\\.csv"
   },
   {
+   "funcao": "resultados-agregados",
+   "conjunto": "gerados-sem-valor-por-companhia",
+   "repositorio": "dados-brutos",
+   "caminho": "gerados/[a-z0-9][a-z0-9-]*/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
    "funcao": "cvm-documentos",
    "conjunto": "ipe-documentos",
    "repositorio": "chiocca-dados-privados",
@@ -1132,7 +1178,13 @@
    "funcao": "resultados-por-companhia",
    "conjunto": "resultados-guardados",
    "repositorio": "chiocca-dados-privados",
-   "caminho": "resultados/[a-z0-9][a-z0-9-]*(/[A-Za-z0-9][A-Za-z0-9-]*)?/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+   "caminho": "resultados/(?!base/|armazem-mudanca5/)[a-z0-9][a-z0-9-]*(/[A-Za-z0-9][A-Za-z0-9-]*)?/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "gerados-por-companhia",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "resultados/(base|armazem-mudanca5)/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
    "funcao": "estudo-2",
@@ -1308,24 +1360,24 @@
    "padrao": "data/base/**",
    "onde": "ambiente",
    "descricao": {
-    "pt": "a base como era na época (regerável)",
-    "en": "the base as it was at the time (regenerable)"
+    "pt": "a base como era na época (regerável só com a conferência, seção 8)",
+    "en": "the base as it was at the time (regenerable only with the check, section 8)"
    }
   },
   {
    "padrao": "data/armazem/**",
    "onde": "ambiente",
    "descricao": {
-    "pt": "o armazém temporal da v2 (regerável)",
-    "en": "the v2 temporal store (regenerable)"
+    "pt": "o armazém temporal da v2 (regerável só com a conferência, seção 8)",
+    "en": "the v2 temporal store (regenerable only with the check, section 8)"
    }
   },
   {
    "padrao": "data/armazem_mudanca5/**",
    "onde": "ambiente",
    "descricao": {
-    "pt": "o armazém do mapa do dinheiro (regerável)",
-    "en": "the money map store (regenerable)"
+    "pt": "o armazém do mapa do dinheiro (regerável só com a conferência, seção 8)",
+    "en": "the money map store (regenerable only with the check, section 8)"
    }
   },
   {
@@ -1541,8 +1593,8 @@
   "scripts/gerar_lock.py"
  ],
  "fim_de_sessao_intro": {
-  "pt": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; \"Nada só no ambiente\" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista.",
-  "en": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; \"Nada só no ambiente\" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list."
+  "pt": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo que já foram refeitos com o mesmo SHA-256, com a conferência registrada no inventário; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; \"Nada só no ambiente\" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista. Pela regra de Roberto de 21/12/2026, um arquivo gerado só pode ser declarado regerável se já tiver sido refeito pelo menos uma vez com o mesmo SHA-256, e essa conferência ficar registrada: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compara cada arquivo das pastas regeráveis do ambiente com o mesmo arquivo refeito num outro clone (num commit conhecido, com as mesmas entradas) e registra no inventário os que saem iguais (o arquivo, o comando, o dia, o commit e `mesmo_sha256`). O que não sai igual, como os `.gz` da base (a hora no cabeçalho do gzip), tem de ser guardado no mesmo dia em que é gerado: no privado se tiver valor por companhia, no `dados-brutos` se não tiver. A verificação e a trava do inventário aplicam a regra, com teste: um arquivo de pasta regerável sem a conferência aparece como só no ambiente, e um item gerado só no ambiente ou regerável sem a conferência faz a trava falhar. A última coluna da tabela diz o que a conferência de 21/12/2026 achou, refeita no commit `7437a23`.",
+  "en": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below that have already been rebuilt with the same SHA-256, with the check recorded in the inventory; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; \"Nada só no ambiente\" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list. Under Roberto's rule of 2026-12-21, a generated file can only be declared regenerable if it has already been rebuilt at least once with the same SHA-256, and that check is recorded: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compares each file in the environment's regenerable folders with the same file rebuilt in another clone (at a known commit, with the same inputs) and records in the inventory the ones that come out the same (the file, the command, the day, the commit and `mesmo_sha256`). What does not come out the same, like the base `.gz` files (the time in the gzip header), has to be kept on the day it is generated: in the private repository if it has per-company values, in `dados-brutos` if it does not. The check and the inventory lock apply the rule, with tests: a file in a regenerable folder without the check shows up as only in the environment, and a generated item only in the environment, or regenerable without the check, makes the lock fail. The last column of the table says what the 2026-12-21 check found, rebuilt at commit `7437a23`."
  },
  "regeraveis": [
   {
@@ -1551,6 +1603,10 @@
    "descricao": {
     "pt": "dos dados abertos da CVM em `data/brutos/cvm/` e das tabelas do ENET em `data/cache/enet/`",
     "en": "from the CVM open data in `data/brutos/cvm/` and the ENET tables in `data/cache/enet/`"
+   },
+   "conferencia": {
+    "pt": "o `empresa_ano.csv` saiu igual; os 14 `contas_<ano>.csv.gz` saíram com o mesmo conteúdo descomprimido e outro SHA-256 (a hora no cabeçalho do gzip). Os 15 foram guardados no privado pela exceção de 21/12/2026; uma base nova é guardada no dia em que é gerada",
+    "en": "`empresa_ano.csv` came out the same; the 14 `contas_<ano>.csv.gz` came out with the same decompressed content and another SHA-256 (the time in the gzip header). The 15 were kept in the private repository under the 2026-12-21 exception; a new base is kept on the day it is generated"
    }
   },
   {
@@ -1559,6 +1615,10 @@
    "descricao": {
     "pt": "a lista das versões do ENET que faltam no cache, gravada pela montagem da base",
     "en": "the list of ENET versions missing from the cache, written by the base build"
+   },
+   "conferencia": {
+    "pt": "saiu igual (vazio); os bytes vazios estão versionados no Git",
+    "en": "came out the same (empty); the empty bytes are versioned in Git"
    }
   },
   {
@@ -1567,6 +1627,10 @@
    "descricao": {
     "pt": "de `data/brutos/cvm/` e `data/cache/enet/`",
     "en": "from `data/brutos/cvm/` and `data/cache/enet/`"
+   },
+   "conferencia": {
+    "pt": "nenhum arquivo no ambiente nem no inventário: nada a conferir; remontado, só vale como regerável depois de refeito com o mesmo SHA-256",
+    "en": "no file in the environment or in the inventory: nothing to check; if rebuilt, it only counts as regenerable after being rebuilt with the same SHA-256"
    }
   },
   {
@@ -1575,6 +1639,10 @@
    "descricao": {
     "pt": "das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`",
     "en": "from the sources checked by `data/mudanca5_manifesto.csv`, in `data/brutos/mudanca5/`"
+   },
+   "conferencia": {
+    "pt": "8 dos 10 arquivos saíram iguais (as tabelas que não são a de contas; conferência no inventário); a tabela de contas e o `manifesto.json` saíram com outro SHA-256, porque as tabelas do ENET no ambiente passaram de 139 para 341 documentos depois de 09/12/2026, e foram guardados pela exceção (contas no privado, o manifesto no `dados-brutos`)",
+    "en": "8 of the 10 files came out the same (the tables other than the accounts one; check in the inventory); the accounts table and `manifesto.json` came out with another SHA-256, because the ENET tables in the environment went from 139 to 341 documents after 2026-12-09, and they were kept under the exception (accounts in the private repository, the manifest in `dados-brutos`)"
    }
   }
  ],

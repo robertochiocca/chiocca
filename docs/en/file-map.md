@@ -17,15 +17,15 @@
 | SEC (FSDS and `submissions.zip`) | private, through Git LFS: the 2026-11-29 ones in `eua/2026-11-29/`; since change d, in `sec/<conjunto>/<data do download>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the US front's manifest in the public repository (`data/eua_manifesto.csv`); the working copy in `data/eua/` | the frozen US-front commands write to `data/eua/`; on the same day, `python -m chiocca.guarda_privado sec` copies to the private repository, checking the SHA-256 against the US manifest (change d) | SHA-256 in the manifests; the timestamp of the US result | Roberto and whoever he authorizes; the US front stays out of the README, the site and the API |
 | Kept third-party tools (Python packages) | private, in `eua/2026-11-23/era_py/`, through Git LFS; a row in the `dados-brutos` manifest | the copy to the private repository was made separately | SHA-256 in the `dados-brutos` manifest and in the US manifest (`data/eua_manifesto.csv`) | Roberto and whoever he authorizes |
 | Study 2 inputs | the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/` and `estudo_2_manifesto.csv`) | nobody: it does not change | the study 2 manifest cited by the sealed lists and the timestamps | anyone; the sealed fiscal years kept without opening |
-| Generated results, aggregate | versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them | the commands of each study, check and experiment | Git; the documents' numbers come from the JSON, with a test | anyone |
-| Generated results, per company | private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment | the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d); the US lab tables, `python -m chiocca.guarda_privado laboratorio`, only if the file was written inside the run registered in the experiment's JSON (change f) | SHA-256 in the inventory and in the document that uses it | Roberto and whoever he authorizes; never in the public repository (it has alerts by company) |
+| Generated results, aggregate | versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them; the generated files with no per-company value that do not come out the same when rebuilt, in `dados-brutos`, in `gerados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21) | the commands of each study, check and experiment | Git; the documents' numbers come from the JSON, with a test | anyone |
+| Generated results, per company | private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment; the generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the store), in `resultados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21) | the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d); the US lab tables, `python -m chiocca.guarda_privado laboratorio`, only if the file was written inside the run registered in the experiment's JSON (change f) | SHA-256 in the inventory and in the document that uses it | Roberto and whoever he authorizes; never in the public repository (it has alerts by company) |
 | Frozen records | in the public repository: the pre-registrations and the registered amendments, the freeze records (`docs/*_congelado.json`), the timestamps (`docs/carimbos/`), the branches `estudo-1-final` and `congelamento-v2` to `congelamento-v8`, and the files the records list | nobody: they do not change | SHA-256 in the records, OpenTimestamps, tests that flag any change | anyone |
 | Product, audit and laboratory documents (PT and EN) | `docs/` and `docs/en/`; the audit in `docs/auditoria/` and `docs/en/audit/`; the laboratory in `docs/laboratorio/`, `docs/en/lab/` and `docs/laboratorio-*.md` | the agent, under Roberto's direction, PT and EN in the same commit | PT and EN parity tests and number tests | anyone |
 | Sealed lists | with Roberto; in the public repository, only the SHA-256 (`docs/estudo_2_lista_lacrada.json`, `docs/motor_v2_lista_lacrada.json`) and the timestamps | Roberto | the SHA-256 timestamped on Bitcoin | only Roberto |
 | PDFs | only in the private repository; the exceptions are the generated examples (`docs/exemplos/`) and `gh-pages` | whoever downloads or generates them | SHA-256 in the manifest | Roberto and whoever he authorizes |
 | Working copies (environment) | `data/brutos/`, `data/cache/`, `data/base/`, `data/armazem*/`, `data/eua/`, `data/monitor/` and `resultados/` | the commands | nothing: they disappear with the environment | only the session |
 
-The working copies keep existing: the frozen code reads from them (the study 2 pre-registration and the sealed lists cite `data/brutos`, `data/cache` and `data/base`), and nothing in it can change. The proposed rule is that no working copy is the only place of a file: each one must have the same SHA-256 as a file kept in a function folder, or be regenerable only from kept files.
+The working copies keep existing: the frozen code reads from them (the study 2 pre-registration and the sealed lists cite `data/brutos`, `data/cache` and `data/base`), and nothing in it can change. The proposed rule is that no working copy is the only place of a file: each one must have the same SHA-256 as a file kept in a function folder, or be regenerable only from kept files. Since 2026-12-21 (Roberto's decision), regenerable means already rebuilt at least once with the same SHA-256, with the check recorded in the inventory (section 8).
 
 ## 2. The structure, by source and set
 
@@ -44,6 +44,7 @@ cvm/enet/tabelas/<download date>/                (the consolidated tables)
 cvm/enet/textos/<download date>/                 (the text of the auditors' reports)
 cvm/legislacao/<download date>/
 bcb/sgs-4389/<download date>/
+gerados/<conjunto>/<date it was generated>/      (generated files with no per-company value that do not come out the same when rebuilt, since 2026-12-21)
 ```
 
 **`chiocca-dados-privados`**
@@ -55,6 +56,7 @@ cvm/legislacao/<download date>/                  (PDF)
 sec/fsds/<download date>/                        (Git LFS)
 sec/submissions/<download date>/                 (Git LFS)
 resultados/<study, check or experiment>/<run date>/ (per company)
+resultados/<conjunto>/<date it was generated>/   (per-company generated files that do not come out the same when rebuilt, since 2026-12-21)
 ferramentas/<download date>/                     (third-party packages kept, like era_py)
 ```
 
@@ -73,8 +75,9 @@ ferramentas/<download date>/                     (third-party packages kept, lik
 
 - the company-year results of the US experiments (`resultados/laboratorio/*_empresa_anos.csv`), per company, to `resultados/laboratorio/<experiment>/<data>/` in the private repository, with the SHA-256 in the inventory. The registered numbers of those experiments are in the aggregate JSONs; these files are the detail they came from. Approved by Roberto on 2026-12-15; done on 2026-12-20 (change f).
 - the BR-EXP-001 diagnostic script of 2026-12-15, which became versioned code (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), and the logs of the two stopped runs and the diagnostic output, which only have counts, in `docs/laboratorio/brasil/resultados/`. Done, by Roberto's decision of 2026-12-15.
+- the Brazil base of 2026-12-15 (the 15 files of `data/base/` read by BR-EXP-001, with the SHA-256 cited by its result checked first, 15 of 15) and the accounts table of the change 5 store of 2026-12-09, per company, to `resultados/base/2026-12-15/` and `resultados/armazem-mudanca5/2026-12-09/` in the private repository; the store manifest, with no per-company value, to `gerados/armazem-mudanca5/2026-12-09/` in `dados-brutos`. Done on 2026-12-21 by `python -m chiocca.guarda_privado excecao`, with the date each file was generated (the folder) and the date it was kept (the folder manifest). It is a one-off exception to the same-day rule, approved by Roberto on 2026-12-21: the cited SHA-256 guarantees that the bytes are the same. The command only accepts a file declared in the inventory as generated and only in the environment, and a base file only with the SHA-256 cited by BR-EXP-001; if any does not match, nothing is kept.
 
-The rest of the environment is a working copy of files already kept (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` and `resultados/eua/empresa_anos.csv.gz`, equal by SHA-256 to the kept ones) or is regenerable from them (`data/base/` and `data/armazem_mudanca5/`). The end-of-session check (change g) checks this file by file.
+The rest of the environment is a working copy of files already kept (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` and `resultados/eua/empresa_anos.csv.gz`, equal by SHA-256 to the kept ones) or is regenerable from them, with the 2026-12-21 check recorded (the 8 tables of `data/armazem_mudanca5/` that came out the same when rebuilt). The 15 files of `data/base/`, the accounts table and the store manifest, which did not come out the same when rebuilt (or, for `empresa_ano.csv`, were kept with the base), are kept under the 2026-12-21 exception. The end-of-session check (change g) checks this file by file.
 
 ## 4. The approved changes, and what to update with them
 
@@ -99,7 +102,7 @@ The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b),
 
 ## 6. Index by function
 
-Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 584 files. A new file in a manifest without a rule in the map stops the generation and the test.
+Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 601 files. A new file in a manifest without a rule in the map stops the generation and the test.
 
 ### Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register) (73 files)
 
@@ -165,7 +168,13 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | ENET tables | `estudo-2-dados` | `enet/` | 26 files: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 | ENET contingency of 2026-11-07 | `estudo-2-dados` | `contingencia/enet-2026-11-07/` | 26 files: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 
-### Generated results, per company (11 files)
+### Generated results, aggregate (1 file)
+
+| Set | Where | Folder | Files |
+| --- | --- | --- | --- |
+| generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 file: `manifesto.json` |
+
+### Generated results, per company (27 files)
 
 | Set | Where | Folder | Files |
 | --- | --- | --- | --- |
@@ -180,6 +189,8 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-008-v1/2026-11-30/` | 1 file: `US-EXP-008-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-009-v1/2026-12-14/` | 1 file: `US-EXP-009-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-010-v1/2026-12-14/` | 1 file: `US-EXP-010-v1_empresa_anos.csv` |
+| generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the change 5 store), under the regenerable rule of 2026-12-21 | private | `resultados/armazem-mudanca5/2026-12-09/` | 1 file: `contas.parquet` |
+| generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the change 5 store), under the regenerable rule of 2026-12-21 | private | `resultados/base/2026-12-15/` | 15 files: `contas_2010.csv.gz`, `contas_2011.csv.gz`, `contas_2012.csv.gz`, `contas_2013.csv.gz`, `contas_2014.csv.gz`, `contas_2015.csv.gz`, `contas_2016.csv.gz`, `contas_2017.csv.gz`, `contas_2018.csv.gz`, `contas_2019.csv.gz`, `contas_2020.csv.gz`, `contas_2021.csv.gz`, `contas_2022.csv.gz`, `contas_2023.csv.gz`, `empresa_ano.csv` |
 
 ## 7. The folders where the commands write (change h)
 
@@ -202,9 +213,9 @@ The test `tests/test_mapa_dos_arquivos.py` fails if a command writes outside the
 | `requirements-lock.txt` | Git (public) | the dependency lock |
 | `data/brutos/**` | environment | the working copy of the CVM open data |
 | `data/cache/**` | environment | the working copy of ENET and the reader's caches |
-| `data/base/**` | environment | the base as it was at the time (regenerable) |
-| `data/armazem/**` | environment | the v2 temporal store (regenerable) |
-| `data/armazem_mudanca5/**` | environment | the money map store (regenerable) |
+| `data/base/**` | environment | the base as it was at the time (regenerable only with the check, section 8) |
+| `data/armazem/**` | environment | the v2 temporal store (regenerable only with the check, section 8) |
+| `data/armazem_mudanca5/**` | environment | the money map store (regenerable only with the check, section 8) |
 | `data/eua/**` | environment | the working copy of the SEC data |
 | `data/monitor/**` | environment | the state of the CVM monitor |
 | `data/privado/**` | environment | the clone of the private repository |
@@ -229,14 +240,14 @@ The 73 modules that write files:
 
 ## 8. The end-of-session check (change g)
 
-`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; "Nada só no ambiente" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list.
+`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below that have already been rebuilt with the same SHA-256, with the check recorded in the inventory; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; "Nada só no ambiente" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list. Under Roberto's rule of 2026-12-21, a generated file can only be declared regenerable if it has already been rebuilt at least once with the same SHA-256, and that check is recorded: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compares each file in the environment's regenerable folders with the same file rebuilt in another clone (at a known commit, with the same inputs) and records in the inventory the ones that come out the same (the file, the command, the day, the commit and `mesmo_sha256`). What does not come out the same, like the base `.gz` files (the time in the gzip header), has to be kept on the day it is generated: in the private repository if it has per-company values, in `dados-brutos` if it does not. The check and the inventory lock apply the rule, with tests: a file in a regenerable folder without the check shows up as only in the environment, and a generated item only in the environment, or regenerable without the check, makes the lock fail. The last column of the table says what the 2026-12-21 check found, rebuilt at commit `7437a23`.
 
-| Regenerable folder or file | Command | From what |
-| --- | --- | --- |
-| `data/base/**` | `python -m chiocca.montar_base_ate_2023` | from the CVM open data in `data/brutos/cvm/` and the ENET tables in `data/cache/enet/` |
-| `data/cache/enet/pendentes.txt` | `python -m chiocca.montar_base_ate_2023` | the list of ENET versions missing from the cache, written by the base build |
-| `data/armazem/**` | `python -m chiocca.v2.armazem` | from `data/brutos/cvm/` and `data/cache/enet/` |
-| `data/armazem_mudanca5/**` | `python -m chiocca.v2.mapa_do_dinheiro armazem` | from the sources checked by `data/mudanca5_manifesto.csv`, in `data/brutos/mudanca5/` |
+| Regenerable folder or file | Command | From what | Check of 2026-12-21 |
+| --- | --- | --- | --- |
+| `data/base/**` | `python -m chiocca.montar_base_ate_2023` | from the CVM open data in `data/brutos/cvm/` and the ENET tables in `data/cache/enet/` | `empresa_ano.csv` came out the same; the 14 `contas_<ano>.csv.gz` came out with the same decompressed content and another SHA-256 (the time in the gzip header). The 15 were kept in the private repository under the 2026-12-21 exception; a new base is kept on the day it is generated |
+| `data/cache/enet/pendentes.txt` | `python -m chiocca.montar_base_ate_2023` | the list of ENET versions missing from the cache, written by the base build | came out the same (empty); the empty bytes are versioned in Git |
+| `data/armazem/**` | `python -m chiocca.v2.armazem` | from `data/brutos/cvm/` and `data/cache/enet/` | no file in the environment or in the inventory: nothing to check; if rebuilt, it only counts as regenerable after being rebuilt with the same SHA-256 |
+| `data/armazem_mudanca5/**` | `python -m chiocca.v2.mapa_do_dinheiro armazem` | from the sources checked by `data/mudanca5_manifesto.csv`, in `data/brutos/mudanca5/` | 8 of the 10 files came out the same (the tables other than the accounts one; check in the inventory); the accounts table and `manifesto.json` came out with another SHA-256, because the ENET tables in the environment went from 139 to 341 documents after 2026-12-09, and they were kept under the exception (accounts in the private repository, the manifest in `dados-brutos`) |
 
 Left out of the check:
 

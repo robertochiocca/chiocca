@@ -24,12 +24,22 @@ e confere o SHA-256 da cópia. A cópia de trabalho é enviada à parte, sem for
   logo depois do fim). Se o SHA-256 já está no inventário como só no ambiente, com o mesmo arquivo, a linha passa a
   dizer guardado no privado; qualquer outra linha com o mesmo SHA-256 faz a guarda recusar.
 
+- `excecao` (a exceção única de 21/12/2026, aprovada por Roberto): um arquivo gerado que o inventário declarava só no
+  ambiente (`so-no-ambiente`, com o mesmo caminho), guardado depois do dia em que foi gerado. O SHA-256 do inventário
+  garante que os bytes são os mesmos; os da base (`data/base/`) têm também de ter o SHA-256 citado pelo resultado do
+  BR-EXP-001. Com valor por companhia, vai para `resultados/<conjunto>/<data em que foi gerado>/` do privado; sem,
+  para `gerados/<conjunto>/<data em que foi gerado>/` do `dados-brutos`, com a linha no manifesto da raiz. Cada pasta de
+  conjunto tem o seu manifesto, com a data em que foi gerado e a data em que foi guardado. Tudo é conferido antes de
+  copiar qualquer um: se um não bater, nada é guardado. Depois dela, a trava não aceita outro gerado só no ambiente,
+  e a exceção não tem mais a que se aplicar.
+
 O destino já existente é recusado: o privado só recebe arquivo novo. Não abre nenhum arquivo: lê os bytes só para o
 SHA-256 e a cópia. Nada é baixado.
 
 Uso: python -m chiocca.guarda_privado sec ARQUIVO... --privados CLONE --dados-brutos CLONE
      python -m chiocca.guarda_privado resultado ARQUIVO --pasta NOME --privados CLONE --o-que TEXTO --what TEXT
      python -m chiocca.guarda_privado laboratorio ARQUIVO... --privados CLONE
+     python -m chiocca.guarda_privado excecao ARQUIVO... --conjunto NOME (--privados CLONE | --dados-brutos CLONE)
      ARQUIVO do `sec` é o caminho do manifesto dos EUA, relativo a `data/eua/` (por exemplo, fsds/2024q4.zip).
 """
 
@@ -41,7 +51,7 @@ import json
 import re
 import shutil
 import subprocess
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -61,6 +71,13 @@ LABORATORIO = "resultados/laboratorio"  # onde a saída do laboratório grava as
 RESULTADOS_DO_LABORATORIO = "docs/laboratorio/resultados"  # o JSON de cada experimento, com o início e o fim
 TABELA_DO_LABORATORIO = re.compile(r"(?P<id>(?:EUA|US-EXP)-[0-9]+)-v(?P<versao>[0-9]+)_empresa_anos\.csv")
 SEGUNDOS_DEPOIS_DO_FIM = 60
+# A exceção única de 21/12/2026 (decisão de Roberto): os gerados que o inventário declarava só no ambiente.
+EXCECAO = "2026-12-21"
+RESULTADO_DO_BR_EXP_001 = "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"  # cita o SHA-256 de cada arquivo
+BASE = "data/base/"  # a base que o BR-EXP-001 leu
+GERADOS = "gerados"  # no dados-brutos: os gerados sem valor por companhia
+CONJUNTO = re.compile(r"[a-z0-9][a-z0-9-]*")
+COLUNAS_DA_EXCECAO = ("arquivo", "origem", "gerado_em_utc", "guardado_em", "bytes", "sha256", "nota")
 
 
 def _hoje() -> date:
@@ -241,6 +258,88 @@ def guarda_do_laboratorio(arquivo: Path, privados: Path, raiz: Path = RAIZ,
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# A exceção única de 21/12/2026
+
+
+def citados_pelo_br_exp_001(raiz: Path = RAIZ) -> dict[str, str]:
+    """O SHA-256 de cada arquivo da base, como o resultado do BR-EXP-001 cita (nome do arquivo -> SHA-256)."""
+    res = json.loads((raiz / RESULTADO_DO_BR_EXP_001).read_text(encoding="utf-8"))
+    return {str(k): str(v) for k, v in res["execucao"]["entradas"]["base"]["sha256"].items()}
+
+
+def guarda_pela_excecao(arquivos: Sequence[Path], conjunto: str, destino: Path, por_companhia: bool,
+                        raiz: Path = RAIZ, hoje: Callable[[], date] = _hoje) -> list[dict[str, Any]]:  # fmt: skip
+    """Guarda, pela exceção única de 21/12/2026, os gerados que o inventário declarava só no ambiente: no privado
+    (`destino`, com valor por companhia) ou no `dados-brutos` (`destino`, sem). Confere tudo antes de copiar."""
+    if por_companhia:
+        _exige_copia_de_trabalho(destino)
+    elif not (destino / "manifesto.csv").exists():
+        raise SystemExit(f"guarda pela exceção: {destino} não é uma cópia de trabalho do dados-brutos")
+    if not CONJUNTO.fullmatch(conjunto):
+        raise SystemExit(f"guarda pela exceção: conjunto {conjunto!r} fora do formato")
+    inv = inventario.le_inventario(raiz)
+    por_sha = {i["sha256"]: i for i in inv["itens"]}
+    base = citados_pelo_br_exp_001(raiz)
+    pasta = f"resultados/{conjunto}" if por_companhia else f"{GERADOS}/{conjunto}"
+    planos: list[tuple[Path, str, str, datetime, str]] = []
+    problemas: list[str] = []
+    for arquivo in arquivos:
+        try:
+            origem = arquivo.resolve().relative_to(raiz.resolve()).as_posix()
+        except ValueError:
+            problemas.append(f"{arquivo}: fora do repositório")
+            continue
+        if not arquivo.is_file() or arquivo.is_symlink():
+            problemas.append(f"{origem}: não existe ou não é arquivo")
+            continue
+        sha = sha256(arquivo)
+        item = por_sha.get(sha)
+        if item is None or (item["tipo"], item["situacao"], item["arquivo"]) != ("gerado", "so-no-ambiente", origem):
+            problemas.append(
+                f"{origem}: o SHA-256 não está no inventário como gerado e só no ambiente, com este arquivo"
+            )
+        if origem.startswith(BASE) and base.get(arquivo.name) != sha:
+            problemas.append(f"{origem}: o SHA-256 não é o citado pelo resultado do BR-EXP-001")
+        gerado = datetime.fromtimestamp(arquivo.stat().st_mtime, timezone.utc)
+        caminho = f"{pasta}/{gerado.date().isoformat()}/{arquivo.name}"
+        if (destino / caminho).exists() or any(x[4] == caminho for x in planos):
+            problemas.append(f"{caminho}: já existe no destino")
+        planos.append((arquivo, origem, sha, gerado, caminho))
+    if problemas:
+        raise SystemExit("guarda pela exceção de 21/12/2026: nada foi guardado.\n" + "\n".join(problemas))
+    guardado, onde = hoje().isoformat(), (PRIVADOS if por_companhia else "dados-brutos")
+    nota = (f"gerado no ambiente e guardado depois do dia em que foi gerado, pela exceção única aprovada por Roberto "
+            f"em {EXCECAO} (o SHA-256 do inventário garante que os bytes são os mesmos)")  # fmt: skip
+    novos = {}
+    for arquivo, origem, sha, gerado, caminho in planos:
+        _copia(arquivo, destino, caminho, sha)
+        linha = {"arquivo": arquivo.name, "origem": origem, "gerado_em_utc": _iso(gerado), "guardado_em": guardado,
+                 "bytes": arquivo.stat().st_size, "sha256": sha, "nota": nota}  # fmt: skip
+        acrescenta(destino / f"{pasta}/manifesto.csv", COLUNAS_DA_EXCECAO, linha)
+        if not por_companhia:
+            acrescenta(destino / "manifesto.csv", COLUNAS_DADOS_BRUTOS,
+                       {"caminho": caminho, "arquivo": arquivo.name, "url": "", "baixado_em_utc": _iso(gerado),
+                        "fonte_da_hora": "a hora de gravação do arquivo gerado no ambiente (não é download)",
+                        "bytes": arquivo.stat().st_size, "sha256": sha, "onde": "dados-brutos",
+                        "registrado_em": inventario.JSON, "nota": f"{origem}, {nota}"})  # fmt: skip
+        dia = gerado.date().isoformat()
+        item = dict(por_sha[sha])
+        afeta = item["afeta"]
+        item.update({
+            "situacao": onde, "arquivo": caminho, "excecao": {"gerado_em": dia, "guardado_em": guardado},
+            "afeta": {"pt": f"{afeta['pt']} Guardado em {guardado} no `{onde}` (`{caminho}`), pela exceção única à "
+                      f"regra do mesmo dia aprovada por Roberto em {EXCECAO}; gerado em {dia}.",
+                      "en": f"{afeta['en']} Kept on {guardado} in `{onde}` (`{caminho}`), under the one-off exception "
+                      f"to the same-day rule approved by Roberto on {EXCECAO}; generated on {dia}."},
+        })  # fmt: skip
+        novos[sha] = item
+    inv["itens"] = [novos.get(i["sha256"], i) for i in inv["itens"]]
+    (raiz / inventario.JSON).write_text(json.dumps(inv, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    inventario.grava_documentos(raiz)
+    return list(novos.values())
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -259,7 +358,19 @@ def main(argv: list[str] | None = None) -> int:
     lab = sub.add_parser("laboratorio", help="as tabelas por empresa-ano dos experimentos dos EUA já rodados (f)")
     lab.add_argument("arquivos", nargs="+", type=Path)
     lab.add_argument("--privados", type=Path, required=True)
+    ex = sub.add_parser("excecao", help="a exceção única de 21/12/2026: os gerados declarados só no ambiente")
+    ex.add_argument("arquivos", nargs="+", type=Path)
+    ex.add_argument("--conjunto", required=True, help="a pasta do conjunto (por exemplo, base)")
+    para = ex.add_mutually_exclusive_group(required=True)
+    para.add_argument("--privados", type=Path, help="com valor por companhia: o clone do privado")
+    para.add_argument("--dados-brutos", type=Path, help="sem valor por companhia: o clone do dados-brutos")
     a = ap.parse_args(argv)
+    if a.o_que_guardar == "excecao":
+        por_companhia = a.privados is not None
+        itens = guarda_pela_excecao(a.arquivos, a.conjunto, a.privados or a.dados_brutos, por_companhia)
+        for item in itens:
+            print(f"guardado pela exceção: {item['situacao']}: {item['arquivo']}")
+        return 0
     if a.o_que_guardar == "sec":
         for arquivo in a.arquivos:
             linha = guarda_sec(arquivo, a.privados, a.dados_brutos)
