@@ -1588,6 +1588,7 @@
   "chiocca/v2/na_data.py",
   "chiocca/v2/relatorio_conferencias.py",
   "chiocca/v2/reproducao_manual.py",
+  "chiocca/varredura_de_nomes.py",
   "scripts/fase0/baixar.py",
   "scripts/fase0/varredura_pas.py",
   "scripts/gerar_lock.py"
