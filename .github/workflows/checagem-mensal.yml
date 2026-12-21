@@ -1,0 +1,79 @@
+# Checagem mensal (decisão de Roberto de 21/12/2026). Uma vez por mês, no repositório público, só com permissão de
+# leitura:
+# - refaz o estudo 1 a partir das cópias guardadas no branch dados-brutos, como o job do BR-03
+#   (python -m chiocca.reproducao_estudo_1 conferir: o código congelado do commit da execução, as entradas e as versões
+#   do ENET registradas na emenda de 15/12/2026), e falha se algum número registrado (docs/resultados_numeros.json) ou
+#   o SHA-256 registrado da saída empresa a empresa não bater;
+# - roda o modo "dados do dia" (python -m chiocca.v2.reproducao_manual dados-do-dia) e lista os arquivos da CVM, pelo
+#   lacre, que mudaram em relação às cópias guardadas, sem gravar os arquivos e sem calcular nada com eles.
+# O resultado sai no resumo da execução, só com contagens e nomes (nenhum valor e nenhum resultado por companhia). Não
+# lê o repositório privado, não grava em nenhum branch, não usa segredos e não publica nada (nenhum artefato).
+# O agendamento só vale no ramo padrão do repositório; o workflow_dispatch deixa Roberto rodar à mão.
+name: Checagem mensal
+
+on:
+  schedule:
+    - cron: "41 6 2 * *"  # dia 2 de cada mês, 06:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  estudo-1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # o histórico inteiro: o commit da execução do estudo 1 e o branch dados-brutos
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
+      - name: Estudo 1 refeito das cópias guardadas e conferido com cada número registrado
+        shell: bash
+        run: |
+          set -o pipefail
+          echo "### Estudo 1 refeito das cópias guardadas" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python -m chiocca.reproducao_estudo_1 conferir "$RUNNER_TEMP/estudo-1" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+
+  dados-do-dia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
+      - name: Manifesto das cópias guardadas (branch dados-brutos, só leitura; só o manifesto)
+        uses: actions/checkout@v7
+        with:
+          ref: dados-brutos
+          path: dados-brutos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /manifesto.csv
+          persist-credentials: false
+      - name: Arquivos do dia da CVM que mudaram em relação às cópias guardadas (só o SHA-256, nada gravado nem calculado)
+        shell: bash
+        run: |
+          set -o pipefail
+          echo "### Dados do dia da CVM em relação às cópias guardadas" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python -m chiocca.v2.reproducao_manual dados-do-dia dados-brutos 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"

@@ -24,8 +24,14 @@ segunda execução) fixa as versões do ENET: as 154 cópias de 23 e 24/11/2026 
 por `chiocca.enet_guardado`. A segunda execução usa só essa lista, com a mesma regra, e grava o resultado na emenda; o
 da primeira fica como foi gravado.
 
-Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda` e
-`python -m chiocca.reproducao_estudo_1 --documentos` (regera os documentos PT e EN a partir do JSON).
+A checagem mensal (decisão de Roberto de 21/12/2026): `conferir PASTA` refaz os mesmos passos, com as entradas e as
+versões do ENET registradas na emenda, e compara cada número de `docs/resultados_numeros.json` e o SHA-256 registrado da
+saída empresa a empresa, sem gravar nada no JSON e sem mostrar nenhum valor; sai com 1 se algum não bater. Roda no
+workflow agendado `.github/workflows/checagem-mensal.yml`.
+
+Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda`,
+`python -m chiocca.reproducao_estudo_1 conferir PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos` (regera os
+documentos PT e EN a partir do JSON).
 """
 
 from __future__ import annotations
@@ -332,6 +338,74 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
     grava_documentos(raiz)
     print(f"folhas comparadas: {comp['comparadas']}; iguais: {comp['iguais']}; diferentes: {len(comp['diferentes'])}")
     return 0 if alvo["resultado"]["bate"] else 1
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A checagem mensal (decisão de Roberto de 21/12/2026)
+
+
+def resumo_da_checagem(
+    n_registrados: int, n_entradas: int, n_enet: int, comp: Mapping[str, Any], saida_igual: bool
+) -> tuple[str, bool]:
+    """O texto da checagem mensal, sem nenhum valor (só contagens e os nomes das folhas que diferem), e se bateu."""
+    linhas = [
+        "Checagem mensal do estudo 1 (python -m chiocca.reproducao_estudo_1 conferir)",
+        f"arquivos do estudo 1 conferidos pelo SHA-256 registrado: {n_registrados}",
+        f"entradas copiadas do dados-brutos, com o SHA-256 conferido: {n_entradas}",
+        f"versões do ENET da emenda de 15/12/2026, com o SHA-256 conferido: {n_enet}",
+        f"folhas de {NUMEROS} comparadas: {comp['comparadas']}; iguais: {comp['iguais']}; "
+        f"diferentes: {len(comp['diferentes'])}",
+    ]
+    linhas += [f"  difere: {'.'.join(d['caminho'])}" for d in comp["diferentes"]]
+    linhas.append(f"saída empresa a empresa com o SHA-256 registrado: {'sim' if saida_igual else 'não'}")
+    ok = not comp["diferentes"] and saida_igual
+    linhas.append("bate: todos os números registrados" if ok else "NÃO BATE")
+    return "\n".join(linhas), ok
+
+
+def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """Refaz o estudo 1 como `rodar`, com as entradas e as versões do ENET registradas na emenda de 15/12/2026, e
+    compara com `docs/resultados_numeros.json` e com o SHA-256 registrado da saída empresa a empresa. Não grava nada no
+    JSON nem nos documentos, e não mostra nenhum valor: é a checagem mensal do GitHub."""
+    dados = le(raiz)
+    registrado_da_emenda = (dados.get("emenda") or {}).get("resultado") or {}
+    if not registrado_da_emenda.get("bate"):
+        raise SystemExit("checagem mensal: a reprodução registrada (a da emenda de 15/12/2026) não está gravada")
+    if pasta.exists() and any(pasta.iterdir()):
+        raise SystemExit(f"checagem mensal: {pasta} não está vazia")
+    pasta.mkdir(parents=True, exist_ok=True)
+    codigo, log = pasta / "codigo", pasta / "execucao.log"
+    esperadas = entradas(_manifesto_dados_brutos(raiz), manifesto_07_11(raiz))
+    if esperadas != dados["entradas"]:
+        raise SystemExit("checagem mensal: as entradas do dados-brutos não são as registradas")
+    _git(raiz, "worktree", "add", "--detach", str(codigo), COMMIT)
+    try:
+        n_registrados = confere_checkout(raiz, codigo)
+        brutos, cache = codigo / "data" / "brutos" / "cvm", codigo / "data" / "cache" / "enet"
+        for e in esperadas:
+            copia_do_branch(raiz, e["caminho"], e["sha256"], brutos / e["arquivo"])
+        _roda(codigo, MONTAGEM, log)
+        guardado = {e["num_doc"]: e for e in dados["emenda"]["enet"]}
+        pedidos = pendentes((cache / "pendentes.txt").read_text(encoding="utf-8"))
+        faltam = [n for n, _ in pedidos if n not in guardado]
+        if faltam:
+            raise SystemExit(f"checagem mensal: {len(faltam)} versões do ENET pedidas não estão na lista da emenda")
+        for n, _ in pedidos:
+            copia_do_branch(raiz, guardado[n]["caminho"], guardado[n]["sha256"],
+                            cache / Path(guardado[n]["caminho"]).name)  # fmt: skip
+        _roda(codigo, MONTAGEM, log)
+        if pendentes((cache / "pendentes.txt").read_text(encoding="utf-8")):
+            raise SystemExit("checagem mensal: ainda há versões pendentes do ENET depois da segunda montagem")
+        for m in DEPOIS_DA_MONTAGEM:
+            _roda(codigo, m, log)
+        registrado = json.loads((raiz / NUMEROS).read_text(encoding="utf-8"))
+        regerado = json.loads((codigo / NUMEROS).read_text(encoding="utf-8"))
+        saida_igual = _sha((codigo / SAIDA).read_bytes()) == registrado_da_emenda["saida"]["sha256"]
+        return resumo_da_checagem(n_registrados, len(esperadas), len(pedidos), compara(registrado, regerado),
+                                  saida_igual)  # fmt: skip
+    finally:
+        subprocess.run(["git", "-C", str(raiz), "worktree", "remove", "--force", str(codigo)], capture_output=True,
+                       check=False)  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -855,9 +929,15 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("rodar", help="refaz o estudo 1 numa pasta nova e compara com o registrado")
     r.add_argument("pasta", type=Path)
     sub.add_parser("emenda", help="escreve a emenda de 15/12/2026 no JSON, antes da segunda execução")
+    c = sub.add_parser("conferir", help="a checagem mensal: refaz numa pasta nova e compara, sem gravar nada")
+    c.add_argument("pasta", type=Path)
     a = p.parse_args(argv)
     if a.comando == "rodar":
         return rodar(a.pasta.resolve())
+    if a.comando == "conferir":
+        texto, ok = conferir(a.pasta.resolve())
+        print(texto)
+        return 0 if ok else 1
     if a.comando == "emenda":
         escreve_emenda()
         return 0

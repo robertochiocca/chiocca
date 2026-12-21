@@ -85,6 +85,10 @@ The workflow `.github/workflows/reproducao-manual.yml` builds the base and the s
 - **The ENET tables:** the job downloads no ENET table (change c of the [file map](file-map.md)): it only has read permission and uses no secret, so it could not keep what it downloaded. It reads, read-only and with no stored credential, the manifest and the ENET tables of the `dados-brutos` branch, checks the SHA-256 of each one and copies it to the cache; if any version is missing, the step fails and only counts the missing ones, which are downloaded and kept outside the job (`python -m chiocca.enet_guardado`) before running again.
 - **The FRE:** the open data only have the latest version of each form; versions received after 2024-12-31 stay in the file, the product does not use them, and the log shows how many there are.
 
+### Monthly check
+
+The workflow `.github/workflows/checagem-mensal.yml` (Roberto's decision of 2026-12-21) runs on the 2nd of each month, with read permission only, and can be triggered by hand in Actions. It has two jobs. The first rebuilds study 1 from the copies kept in `dados-brutos`, like the BR-03 job (`python -m chiocca.reproducao_estudo_1 conferir FOLDER`: the frozen code of the run's commit, the inputs and the ENET versions of the 2026-12-15 amendment), and fails if any number in `docs/resultados_numeros.json` or the registered SHA-256 of the company-by-company output does not match. The second runs the day's data (`python -m chiocca.v2.reproducao_manual dados-do-dia`) and lists the CVM files that changed from the kept copies, writing nothing and computing nothing with them. The result goes to the run summary, with counts and file names only. The workflow does not read the private repository, writes to no branch, uses no secret and publishes nothing. GitHub only runs the schedule of the workflow on the default branch.
+
 ## Structure
 
 ```

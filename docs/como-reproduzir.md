@@ -85,6 +85,10 @@ O workflow `.github/workflows/reproducao-manual.yml` monta a base e o armazém d
 - **As tabelas do ENET:** o job não baixa tabela do ENET (mudança c do [mapa dos arquivos](mapa-dos-arquivos.md)): ele só tem permissão de leitura e não usa segredo, por isso não poderia guardar o que baixasse. Lê, só para leitura e sem credencial guardada, o manifesto e as tabelas do ENET do branch `dados-brutos`, confere o SHA-256 de cada uma e copia para o cache; se faltar alguma versão, o passo falha e só conta as que faltam, que são baixadas e guardadas fora do job (`python -m chiocca.enet_guardado`) antes de rodar de novo.
 - **O FRE:** os dados abertos só têm a última versão de cada formulário; as versões recebidas depois de 31/12/2024 ficam no arquivo, o produto não as usa, e o log mostra quantas são.
 
+### Checagem mensal
+
+O workflow `.github/workflows/checagem-mensal.yml` (decisão de Roberto de 21/12/2026) roda no dia 2 de cada mês, só com permissão de leitura, e pode ser acionado à mão em Actions. São dois jobs. O primeiro refaz o estudo 1 a partir das cópias guardadas no `dados-brutos`, como o job do BR-03 (`python -m chiocca.reproducao_estudo_1 conferir PASTA`: o código congelado do commit da execução, as entradas e as versões do ENET da emenda de 15/12/2026), e falha se algum número de `docs/resultados_numeros.json` ou o SHA-256 registrado da saída empresa a empresa não bater. O segundo roda os dados do dia (`python -m chiocca.v2.reproducao_manual dados-do-dia`) e lista os arquivos da CVM que mudaram em relação às cópias guardadas, sem gravar nada e sem calcular nada com eles. O resultado sai no resumo da execução, só com contagens e nomes de arquivo. O workflow não lê o repositório privado, não grava em nenhum branch, não usa segredo e não publica nada. O GitHub só roda o agendamento do workflow que está no branch padrão.
+
 ## Estrutura
 
 ```
