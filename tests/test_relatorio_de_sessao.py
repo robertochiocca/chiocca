@@ -229,3 +229,10 @@ def test_repositorio_do_github_pelo_remoto(tmp_path: Path) -> None:
 def test_o_claude_md_diz_o_comando_do_relatorio() -> None:
     texto = (rs.RAIZ / "CLAUDE.md").read_text(encoding="utf-8")
     assert "python -m chiocca.relatorio_de_sessao <commit inicial>" in texto
+
+
+def test_a_data_do_commit_sai_em_utc_com_mais_zero_em_qualquer_versao_do_git(repo: Path) -> None:
+    # o %cI muda com a versão do git (o 2.56 do runner do GitHub escreve o UTC como Z); a data vem do %ct, em UTC
+    sha = _commit(repo, BOA, {"chiocca/b.py": "b = 4\n"}, "2026-12-21T09:15:00-03:00")
+    assert rs.data_do_commit(repo, sha) == "2026-12-21T12:15:00+00:00"
+    assert rs.data_do_commit(repo, "HEAD~1") == "2026-12-21T10:00:00+00:00"

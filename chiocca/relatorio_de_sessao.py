@@ -34,6 +34,7 @@ import sys
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -204,12 +205,19 @@ def copia_do_dados_brutos(raiz: Path) -> Path | None:
     return None
 
 
+def data_do_commit(raiz: Path, sha: str) -> str:
+    """A data do commit em UTC, em ISO 8601 com +00:00, lida do `%ct`: o `%cI` muda de formato com a versão do git (o
+    2.56 do runner do GitHub escreve o UTC como Z, o 2.43 escreve +00:00)."""
+    segundos = int(_git(raiz, "log", "-1", "--format=%ct", sha).strip())
+    return datetime.fromtimestamp(segundos, tz=UTC).isoformat()
+
+
 def enviados(raiz: Path, ref: str, desde: str) -> list[tuple[str, str, str, list[str]]]:
     """(SHA, data, assunto, problemas da mensagem) dos commits de `ref` desde a data, do mais antigo ao mais novo."""
     out = []
     for sha in _git(raiz, "rev-list", "--reverse", f"--since={desde}", ref).split():
         mensagem = _git(raiz, "log", "-1", "--format=%B", sha)
-        data = _git(raiz, "log", "-1", "--format=%cI", sha).strip()
+        data = data_do_commit(raiz, sha)
         out.append((sha, data, mensagem.split("\n", 1)[0], problemas_da_mensagem(mensagem)))
     return out
 
@@ -252,7 +260,7 @@ def relatorio(raiz: Path, inicial: str, ramo: str, le_ci: LeCI, privados: Path |
         c = analisa(raiz, s)
         c.ci = ci.get(s, [])
         commits.append(c)
-    desde = _git(raiz, "log", "-1", "--format=%cI", inicial).strip()
+    desde = data_do_commit(raiz, inicial)
     linhas = [f"Relatório automático de sessão (python -m chiocca.relatorio_de_sessao {inicial[:7]})",
               f"ramo {ramo} no remoto, commits depois de {inicial[:7]}: {len(commits)}"]  # fmt: skip
     ok = True
