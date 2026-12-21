@@ -92,9 +92,9 @@ ROTAS_DO_ENET = {
     ),
     "chiocca/v2/reproducao_manual.py": (
         "o passo do leitor do job manual do BR-03 no Actions: baixa os documentos do leitor no runner, sem guardar "
-        "(não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da demonstração "
-        "publicada no gh-pages, parando se algum não bater (decisão de Roberto de 21/12/2026). As tabelas do ENET e "
-        "os dados abertos da CVM do job vêm das cópias guardadas"
+        "(não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da lista do "
+        "inventário (os bytes de 11/11/2026, guardados), parando se algum não bater (decisões de Roberto de "
+        "21/12/2026). As tabelas do ENET e os dados abertos da CVM do job vêm das cópias guardadas"
     ),
 }
 
@@ -535,6 +535,25 @@ TEXTO: dict[str, dict[str, Any]] = {
             "com a data do dia, como cópia nova."
         ),
         "cab_recuperados": ["Arquivo", "Recuperado em", "SHA-256", "Onde está", "Citado em"],
+        "leitor": "## Os documentos do leitor",
+        "leitor_intro": (
+            "Decisão de Roberto de 21/12/2026: os {docs} documentos do leitor da demonstração publicada no gh-pages "
+            "(commit `{gh}`), {arquivos} arquivos (as notas explicativas em PDF e o texto do relatório do auditor), "
+            "foram baixados uma vez em {data}, pelas funções versionadas do leitor "
+            "(`python -I -m chiocca.recuperacao PASTA --leitor DEMO`), e o SHA-256 de cada um foi conferido com o da "
+            "leitura documental da demonstração, que tem os bytes baixados em 11/11/2026. {bateram} arquivos bateram "
+            "({distintos} SHA-256 distintos: três pares de documentos têm os mesmos bytes). São os bytes de "
+            "11/11/2026, guardados no mesmo dia como recuperados, nas pastas de conjunto do mapa dos arquivos: as "
+            "notas no `chiocca-dados-privados`, em `cvm/enet-documentos/<data>/enet_<documento>_notas.pdf`, e o texto "
+            "do relatório no `dados-brutos`, em `cvm/enet/textos/<data>/enet_<documento>_relatorio.txt`, cada um com "
+            "a linha no manifesto do `dados-brutos`; os dois do documento 112049 já estavam guardados desde "
+            "15/12/2026 (seção acima). É por esta lista que o job manual do BR-03 confere os documentos que baixa "
+            "(`conferir-leitor`): um documento fora dela, ou com outro SHA-256, faz o passo falhar."
+        ),
+        "leitor_todos": "Todos os {arquivos} arquivos bateram: a lista tem os {docs} documentos.",
+        "leitor_nao": "{n} não bateram e ficam fora da lista (número do documento, tipo e motivo): {lista}.",
+        "leitor_detalhes": "A lista: {n} documentos",
+        "cab_leitor": ["Documento", "Notas explicativas (SHA-256)", "Relatório do auditor (SHA-256)"],
         "perdidos_outros": "### Outros downloads",
         "sec_titulo": "## Os dados da SEC, no repositório privado",
         "sec_intro": (
@@ -591,9 +610,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Desde a "
             "mudança c do mapa dos arquivos, a busca do armazém (`chiocca.v2.buscar_enet`) passa pelo download "
             "guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las. O "
-            "passo do leitor do job baixa sem guardar e, desde 21/12/2026, confere cada documento com o SHA-256 da "
-            "demonstração publicada no gh-pages e para se algum não bater; essa lista não está neste inventário "
-            "(ponto aberto para Roberto, no BR-18)."
+            "passo do leitor do job baixa sem guardar e confere cada documento com o SHA-256 da lista deste "
+            "inventário (seção dos documentos do leitor, abaixo), e para se algum não bater (decisões de Roberto de "
+            "21/12/2026)."
         ),
         "todos": "## Os outros SHA-256 citados",
         "todos_intro": "Cada SHA-256 citado que tem cópia guardada, por situação.",
@@ -672,6 +691,25 @@ TEXTO: dict[str, dict[str, Any]] = {
             "as a recovery: a new copy of it enters with the day's date, as a new copy."
         ),
         "cab_recuperados": ["File", "Recovered on", "SHA-256", "Where it is", "Cited in"],
+        "leitor": "## The reader documents",
+        "leitor_intro": (
+            "Roberto's decision of 2026-12-21: the {docs} reader documents of the demonstration published on gh-pages "
+            "(commit `{gh}`), {arquivos} files (the notes as PDF and the auditor report text), were downloaded once "
+            "on {data}, by the reader's versioned functions (`python -I -m chiocca.recuperacao PASTA --leitor DEMO`), "
+            "and the SHA-256 of each one was checked against the one in the demonstration's document reading, which "
+            "has the bytes downloaded on 2026-11-11. {bateram} files matched ({distintos} distinct SHA-256: three "
+            "pairs of documents have the same bytes). They are the bytes of 2026-11-11, kept on the same day as "
+            "recovered, in the set folders of the file map: the notes in `chiocca-dados-privados`, in "
+            "`cvm/enet-documentos/<date>/enet_<document>_notas.pdf`, and the report text in `dados-brutos`, in "
+            "`cvm/enet/textos/<date>/enet_<document>_relatorio.txt`, each with its row in the `dados-brutos` "
+            "manifest; the two of document 112049 had been kept since 2026-12-15 (section above). This is the list "
+            "the BR-03 manual job uses to check the documents it downloads (`conferir-leitor`): a document outside it, "
+            "or with another SHA-256, makes the step fail."
+        ),
+        "leitor_todos": "All {arquivos} files matched: the list has the {docs} documents.",
+        "leitor_nao": "{n} did not match and stay out of the list (document number, kind and reason): {lista}.",
+        "leitor_detalhes": "The list: {n} documents",
+        "cab_leitor": ["Document", "Notes (SHA-256)", "Auditor report (SHA-256)"],
         "perdidos_outros": "### Other downloads",
         "sec_titulo": "## The SEC data, in the private repository",
         "sec_intro": (
@@ -729,9 +767,9 @@ TEXTO: dict[str, dict[str, Any]] = {
             "fixed list of routes (`ROTAS_DO_ENET` in `chiocca/inventario_dados_brutos.py`), which only shrinks. Since "
             "change c of the file map, the store fetch (`chiocca.v2.buscar_enet`) goes through the guarded download "
             "and left the list, and the BR-03 manual job copies the kept tables instead of downloading them. The "
-            "job's reader step downloads without keeping and, since 2026-12-21, checks each document against the "
-            "SHA-256 of the demonstration published on gh-pages and stops if one does not match; that list is not in "
-            "this inventory (open point for Roberto, in BR-18)."
+            "job's reader step downloads without keeping and checks each document against the SHA-256 of the list "
+            "in this inventory (reader documents section, below), and stops if one does not match (Roberto's "
+            "decisions of 2026-12-21)."
         ),
         "todos": "## The other cited SHA-256",
         "todos_intro": "Each cited SHA-256 that has a kept copy, by status.",
@@ -802,7 +840,8 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     linhas += _tabela(cvm, lang, afeta=True)
     linhas += ["", t["perdidos_outros"], ""]
     linhas += _tabela(outros, lang, afeta=True)
-    rec, recuperados = inv["recuperacao"], [i for i in itens if i.get("recuperado_em")]
+    rec = inv["recuperacao"]
+    recuperados = [i for i in itens if i.get("recuperado_em") == rec["data"]]
     linhas += ["", t["recuperados"], "", t["recuperados_intro"].format(
         data=_d(rec["data"], lang), n=_n(len(recuperados), lang), alvos=_n(rec["alvos"], lang),
         anunciados=_n(rec["edgar"]["bytes_anunciados"], lang), registrados=_n(rec["edgar"]["bytes_registrados"], lang),
@@ -812,6 +851,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
         onde = f"{r[i['situacao']]}: `{i['guardado_em']}`"
         linhas.append(f"| `{i['arquivo']}` | {_d(i['recuperado_em'], lang)} | `{i['sha256']}` | {onde} | "
                       f"{_citado(i, lang)} |")  # fmt: skip
+    linhas += _leitor(inv, lang)
     secs = [i for i in itens if i["tipo"] == "download-sec" and i["situacao"] != "perdida"]
     secs += [i for i in itens if i["tipo"] == "download-outro" and i["arquivo"].startswith("era_py/")]
     linhas += ["", t["sec_titulo"], "", t["sec_intro"], ""]
@@ -839,6 +879,33 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
             linhas += _tabela(grupo, lang, afeta=False)
         linhas += ["", "</details>", ""]
     return "\n".join(linhas).rstrip("\n") + "\n"
+
+
+def _leitor(inv: Mapping[str, Any], lang: str) -> list[str]:
+    """A seção dos documentos do leitor (decisão de Roberto de 21/12/2026), se a lista estiver no inventário."""
+    dl = inv.get("documentos_do_leitor")
+    if not dl:
+        return []
+    t = TEXTO[lang]
+    docs = dl["documentos"]
+    shas = [d[k] for d in docs for k in ("notas", "relatorio") if d.get(k)]
+    linhas = ["", t["leitor"], "", t["leitor_intro"].format(
+        docs=_n(dl["documentos_na_demonstracao"], lang), gh=dl["gh_pages"],
+        arquivos=_n(dl["arquivos_na_demonstracao"], lang),
+        data=_d(dl["data"], lang), bateram=_n(len(shas), lang), distintos=_n(len(set(shas)), lang),
+    ), ""]  # fmt: skip
+    if dl["nao_bateram"]:
+        lista = "; ".join(f"{x['num_doc']} ({x['tipo']}, {x['motivo']})" for x in dl["nao_bateram"])
+        linhas += [t["leitor_nao"].format(n=_n(len(dl["nao_bateram"]), lang), lista=lista), ""]
+    else:
+        linhas += [t["leitor_todos"].format(arquivos=_n(dl["arquivos_na_demonstracao"], lang),
+                                            docs=_n(len(docs), lang)), ""]  # fmt: skip
+    linhas += ["<details>", f"<summary>{t['leitor_detalhes'].format(n=_n(len(docs), lang))}</summary>", ""]
+    linhas += ["| " + " | ".join(t["cab_leitor"]) + " |", "| ---: | --- | --- |"]
+    for d in docs:
+        celulas = [f"`{d[k]}`" if d.get(k) else "—" for k in ("notas", "relatorio")]
+        linhas.append(f"| {d['num_doc']} | " + " | ".join(celulas) + " |")
+    return [*linhas, "", "</details>"]
 
 
 def grava_documentos(raiz: Path = RAIZ) -> None:

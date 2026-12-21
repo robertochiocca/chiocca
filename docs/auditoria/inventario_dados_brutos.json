@@ -2,9 +2,9 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "c03ff57d1b3f2907a679ebf60c63171df0661c69",
-  "arquivos": 441,
-  "bytes": 369887176,
+  "commit": "af7578bdef941ba2d0ad7e7390d4a13d6e3575f1",
+  "arquivos": 537,
+  "bytes": 370902597,
   "maior": {
    "caminho": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
    "bytes": 13563575
@@ -15,16 +15,17 @@
    "2026-11-24": 37,
    "2026-12-08": 5,
    "2026-12-14": 1,
-   "2026-12-15": 211
+   "2026-12-15": 211,
+   "2026-12-21": 95
   },
-  "gerados": 1,
+  "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "8181f996d07961e9b2e8265cf61e3d05d3d8c14d",
-  "arquivos": 75,
-  "bytes": 5519369270
+  "commit": "dde0c53c49c43ab8ce304cd9efb65418def6527d",
+  "arquivos": 170,
+  "bytes": 5574553457
  },
  "sec": {
   "arquivos": 69,
@@ -45,6 +46,501 @@
    "bytes_anunciados": 1585419910,
    "consultado_em_utc": "2026-12-15T11:43:59Z"
   }
+ },
+ "documentos_do_leitor": {
+  "data": "2026-12-21",
+  "decisao": "Roberto, 21/12/2026",
+  "gh_pages": "3bc7daa",
+  "comando": "python -I -m chiocca.recuperacao PASTA --leitor DEMO --dados-brutos DADOS_BRUTOS --privados PRIVADOS",
+  "resultado": {
+   "arquivo": "gerados/recuperacao-leitor/2026-12-21/recuperacao.json",
+   "sha256": "0a5fbd601f00148b835c690c9cc7e033153eee4b22a7432c3d99159026513ae0"
+  },
+  "documentos_na_demonstracao": 96,
+  "arquivos_na_demonstracao": 192,
+  "documentos": [
+   {
+    "num_doc": "5157",
+    "notas": "2e55b4b8dd7c1c4b2bbf54732e3c1fe8d5e36677cacbf3e90c7cdde787ef7627",
+    "relatorio": "e3e433ad9cd6f134abd68c1d34377e73fc3259760a2bafe1a1d002d391ec04c6"
+   },
+   {
+    "num_doc": "5169",
+    "notas": "1527e3c44994ca4d0505718933acd4bd42033eae490af4cf954e4b95dfd18983",
+    "relatorio": "82edf46ad424d8c3281d17780acb61745fe359ba993599f629dc394cf5740d2a"
+   },
+   {
+    "num_doc": "5416",
+    "notas": "7b160b8d6f1df7a3a4136ce80c666644fe366ede0a9e87b1a64b1f8c72d73f12",
+    "relatorio": "c32301d27b13fd980b7459adae75b529ec0b0ace69d7bf98d5e1c57418b07e8d"
+   },
+   {
+    "num_doc": "5600",
+    "notas": "02fbde97ad467e7225db79e3046c26278d8d7cadf575a9a849a57d608452bf36",
+    "relatorio": "fd3fa9eb018cd4d66ed9f27ca046a2a7425af08b399b3f4c58397cc72b18f508"
+   },
+   {
+    "num_doc": "5808",
+    "notas": "47f47fbcafa2291c4ef4f3d33cae5626f8775d4c4591f78bca46dfc62c3f8092",
+    "relatorio": "f6b410ddbed491caa8be88155c72ea8bdbc11073cb10bf96ebbe5f58dfa080b7"
+   },
+   {
+    "num_doc": "6085",
+    "notas": "f6e5f1855e3d5fa786e1a616b6be5f402d8b0c275949fbe7fc03c0db289e33a6",
+    "relatorio": "c645e25c6119d0051f64c3562e2333ddc51dc411135c1ac7ddb3c62cfcbc01bc"
+   },
+   {
+    "num_doc": "6160",
+    "notas": "93d9f1adf540bf84880e5147045e969354253f2b4b1bda7dc3f9c1cb9261def6",
+    "relatorio": "37377258aee0f67aef5efadcc5edb0ec01297ed60ad4af3154757efda07fef9b"
+   },
+   {
+    "num_doc": "6315",
+    "notas": "191ff087b8dd3003b8fce2b492c4e46a611e14c87880004b320a6486e3f5b6a0",
+    "relatorio": "a774a2ae8bfdef47e4cba7a5e2efaf2ffdd5f81c33a61e9028d6218652731d0a"
+   },
+   {
+    "num_doc": "6725",
+    "notas": "b7b0235c917cad85cfff16ceae2be1516209732d4c322978c39f94a854150214",
+    "relatorio": "e4453901e4d9e7222bd604e9c284e81b969221f7901f00f045c83b8ca51263d2"
+   },
+   {
+    "num_doc": "10177",
+    "notas": "0075c0efa3717b3128e7747d854f3899f27c6433dc68ad28a8286b840ab9e94a",
+    "relatorio": "10496c7d411164f2b53c8da2967ef3a525b38a3a0a284c9c5673f09a58f36dfa"
+   },
+   {
+    "num_doc": "14307",
+    "notas": "cbd532e46b2ff8f38aa7013e5e7c3c3d5931251ce001598269c6f7ae0b7b5c36",
+    "relatorio": "1b0969884ed7b6c994f343e09bc692749abed639b278ec4a742dc65413c6823e"
+   },
+   {
+    "num_doc": "15069",
+    "notas": "844161b62769e38566cc6dace489b4bd4422a08ed4d8b79378f7a8689f441bc7",
+    "relatorio": "0010ec3e3fb6cff559b2dbaacea22e6347a001264982c896443520cc0a0816e3"
+   },
+   {
+    "num_doc": "15174",
+    "notas": "a756c288f90512b601364b0b3da389181a22b59c52d21a0f5557894c6dcf8953",
+    "relatorio": "fb6ad0f8d189a9d6d69fc1cb763f401172511cdb59216706cc1cc31998d33863"
+   },
+   {
+    "num_doc": "15279",
+    "notas": "cd52dd2055b10c9a87083b7305d6f9d1a1210e4df5a979fab3eec856d7954d42",
+    "relatorio": "14c63b318d8dd4ac2ff49c5eeac9ee4cfe577461c187b78acf268fd750e9a116"
+   },
+   {
+    "num_doc": "15473",
+    "notas": "cf4ac4300937b2fe1e0b75323d424b926b9f6cda5d6ab94520aa24104faebe5d",
+    "relatorio": "63d38a0d36269a1e72115666dc5fe30962d83da7c12fc5cf9a576555dd5258be"
+   },
+   {
+    "num_doc": "15697",
+    "notas": "c7cc3e92e93b0a66557ce3ed16187685bf246443b767a9878ff3666aa32dd8a9",
+    "relatorio": "04c96a20c1cc658d2c1bf075c133fee67b75ff924ea6d1a478d1e95c71360f73"
+   },
+   {
+    "num_doc": "15727",
+    "notas": "d0e1d5994d4b55afaac26cefea40201b0f635a3d14456f586346e8577f6cfe87",
+    "relatorio": "6752080cc653a2783a83732ee724adfb4e398086a92836766a792b6b79c88502"
+   },
+   {
+    "num_doc": "15754",
+    "notas": "85640ec5d385b67faa584b75f078414c142ab8177487fcf989b373513e331902",
+    "relatorio": "367956182ab9921813b6bfcb0fc0dcf8304feda6e3e09585497c4c950d559534"
+   },
+   {
+    "num_doc": "15808",
+    "notas": "24c221639dc67fcbd706856b7dd69f95bd0629dade2e1261d3197444efc842a3",
+    "relatorio": "108e52a2acc43400ddc83a0e04b5c9d3c51e7362a4f34410fc0ab53af15498ad"
+   },
+   {
+    "num_doc": "15814",
+    "notas": "e3eb70c8dc4885b0576c08a406ac996270fc723a69e21de7e0383660bda4743f",
+    "relatorio": "b19a8336b4cfc4418698577dcbdaf21ffe28a38d0b61e69f695467d23ad0b9c4"
+   },
+   {
+    "num_doc": "15877",
+    "notas": "95a01b765447472d4b4c36c398123923d4e404dcbb096eb748ced42a0c3fd616",
+    "relatorio": "f8a7fc7e03bd2505b2b8d150fd48cc484eb53d04073ec2386a0fbd6f159afc26"
+   },
+   {
+    "num_doc": "16053",
+    "notas": "86b792ae337feb1d47025ac691f5728fc2489b403e459f69a0ec4e34ad1f1c72",
+    "relatorio": "45f5f0d79ee6290775a438347c1f744772b849539053941b1ff5665a40b628fe"
+   },
+   {
+    "num_doc": "16056",
+    "notas": "8efe5475abcf1ddc8b101077ddb0ffff5e28be4ac4cab01ca7cb56e7aafe81e7",
+    "relatorio": "eaa1b1d35adc70af6d3829d8b1f3424dea8e8a75575137ead29906e9adcab9b0"
+   },
+   {
+    "num_doc": "16196",
+    "notas": "e12297986b4fe1c91298ff76e0565f89f529790599b70867c59e7796c0c0a944",
+    "relatorio": "162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b"
+   },
+   {
+    "num_doc": "16513",
+    "notas": "29d2a65de4f49931d62eb138cbfd2d446bf753ae786ebc936458238c52ff4a60",
+    "relatorio": "4d945b8fe94b4d77b244300945d4c4228daa9e58f11c570d7e136a4dbc817827"
+   },
+   {
+    "num_doc": "16538",
+    "notas": "9356c1239c236ab0545fe04bbdc33b73f94c01aec98a6ae75170c75a6454e579",
+    "relatorio": "dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72"
+   },
+   {
+    "num_doc": "21889",
+    "notas": "9356c1239c236ab0545fe04bbdc33b73f94c01aec98a6ae75170c75a6454e579",
+    "relatorio": "dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72"
+   },
+   {
+    "num_doc": "22372",
+    "notas": "2f5b00520b4d74c9087b9aa725df61b97b37f26350dd8d44ae56379122b7b220",
+    "relatorio": "952c4f42a8a118f942da26893fa27aa7554bf101829d1eecc0fd8982a9b9e2b8"
+   },
+   {
+    "num_doc": "24066",
+    "notas": "e05cf87b50f08184b0349c867906d3156fea1aafc02e2f6f1271155162788871",
+    "relatorio": "6521dcd81ab049365724df62e74cadeeb61143e6df17daa2beefebd3bfa26190"
+   },
+   {
+    "num_doc": "24409",
+    "notas": "4baec1e4edecc1ef38539e47b835154d136ecaa954036ae1fb8cdd9e5f2ecec4",
+    "relatorio": "423221afd4f80274234c767804cf43c9cf0262293e5bb1d7277d68448039a298"
+   },
+   {
+    "num_doc": "25284",
+    "notas": "04660916710f96fffe02e71802f805c1db9ad239c0d8f080e58aca2379b5250d",
+    "relatorio": "8f6541dd5c82598a6977740b4d6d6f5bca06d42bc820c02668c7a0a93c5f8f7d"
+   },
+   {
+    "num_doc": "25645",
+    "notas": "8ff36512f8405d849c414e016f2fca8655bf9d330d1de2ed994215b433f89b1e",
+    "relatorio": "52bb59e1783153b033629cbe8e6400bfb7ef11dda2d88d477025a97046c45511"
+   },
+   {
+    "num_doc": "25650",
+    "notas": "bf6bbcc312ffb84e6d92f41c074a8f0604db3f51f6d60d8a142a1e9984055123",
+    "relatorio": "29f25587ac79f57db1e725188fdbc5fd48d2c1f8f87cce58dc8195d56963ec0a"
+   },
+   {
+    "num_doc": "25665",
+    "notas": "8177c9915b1007a8d547d06a4a7921d12b42bc78469a8c1e1a63aa08796908ad",
+    "relatorio": "cf874219a251ae3f711107db74bf1ca9ad5a10c9a601827be4eb535bd7ff09f1"
+   },
+   {
+    "num_doc": "25668",
+    "notas": "416a8f86013857e812c97e3adbc416ada3439b0fcf237f85b1fe61295554c98f",
+    "relatorio": "559725a42f460b56515da0aea4147dd54503fef7c2649901b367d461090e77f7"
+   },
+   {
+    "num_doc": "25807",
+    "notas": "6d282793c793226cb8e49089301a5708775f5aca4b6834ce8d9c7eb9253b2c0a",
+    "relatorio": "3e286cb9328177ca8e748e793d4e5a11ef4963a33ebe583033e01fa449cda9a8"
+   },
+   {
+    "num_doc": "25920",
+    "notas": "c67df06433be1b5036c32cbc23ff9648e8f67ba6dce22f273fdc79ad09692f8f",
+    "relatorio": "62c790c76bbe5e5d8759d5016688e62c38fdfecf547dcb329bd2ca701f608f23"
+   },
+   {
+    "num_doc": "25967",
+    "notas": "0231e29568bb2b6ba874d31ea5b4f226d21e72db31a5205177f1fdbb0284e791",
+    "relatorio": "b13ea53fa23fb6fbb24995e6f49ee2fc6a991760e81d74276954f75a22040572"
+   },
+   {
+    "num_doc": "25981",
+    "notas": "131cea1bcbf66116609fd94a1b51fdcba5036e35fd92456a53f469787bde773b",
+    "relatorio": "f278c24b2f8b7eab953785a861c561be8f20ee2177fa744175a2b055210940ad"
+   },
+   {
+    "num_doc": "26020",
+    "notas": "3f5597d56114fb90ebf0f5c7f15b92791648b134426033fa19a8618bd3420e93",
+    "relatorio": "b2a9c90e90e5db330289c28da00be6f2edb126ceec4241f4cfd0d2f5ecb2cb44"
+   },
+   {
+    "num_doc": "26028",
+    "notas": "13adeb5a4f53c99f0702073b1f5ba97dc1436b373bfaa8273ae09eadf6c8f452",
+    "relatorio": "9205fb1c32c3c0adbcbf71e34cc24cd3b0f51f1c59160d85416d574e5a1ca277"
+   },
+   {
+    "num_doc": "26082",
+    "notas": "9104d1989a48a9aa06623544b9a3b32241d65604c4f1e01843c11facbcdfbe3b",
+    "relatorio": "6299fb3bc55bb8c2fe094ca9c6bfdca500fabd098a44e77adef6825f05e43057"
+   },
+   {
+    "num_doc": "26274",
+    "notas": "f19a23fe90df310182334f4cb2fa630841993340da2b537632d2b49cae7be5df",
+    "relatorio": "112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc"
+   },
+   {
+    "num_doc": "26284",
+    "notas": "3cf3598e0d381db6b9039f1653ec49433d8a0060e888c9f69266d22383886882",
+    "relatorio": "d5d4620df88d0a91d90b963c9d5bfe61a1cb1c169a0d5324cc0a054b29736f75"
+   },
+   {
+    "num_doc": "27153",
+    "notas": "1075dd6a7f0bc8ee886ed94a3ce9c0f85a7961976b74facae4a5a516f733f4fa",
+    "relatorio": "dd83bb899dc254cc49b086cb02a06e6a520b2fdb6e7c7b46dafb25c22ece3a1d"
+   },
+   {
+    "num_doc": "29213",
+    "notas": "11e0e33d79aa6eeed02cbd2a75ec952455c7dc3f0a3e16ff507b4d7566ca97a0",
+    "relatorio": "d1985a57281f86829bbb0b10b8ec6ea13f0530e136269ddcb429cbd8838e6d03"
+   },
+   {
+    "num_doc": "33260",
+    "notas": "e12297986b4fe1c91298ff76e0565f89f529790599b70867c59e7796c0c0a944",
+    "relatorio": "162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b"
+   },
+   {
+    "num_doc": "33276",
+    "notas": "f19a23fe90df310182334f4cb2fa630841993340da2b537632d2b49cae7be5df",
+    "relatorio": "112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc"
+   },
+   {
+    "num_doc": "35534",
+    "notas": "4defc5895c4ad386b7b12b44f477d951f6035062b08233d2a5f5e19ebd8f4555",
+    "relatorio": "b7105ccf05b8d6b4f0483c4bd09891ac54e7defeae49c437a5c2f20c4d4417aa"
+   },
+   {
+    "num_doc": "35706",
+    "notas": "82b68e46601609c0f5159df7ec7488a9fbae5d2429630ecd0a7779fc074fabd6",
+    "relatorio": "5ed35f4f0ef6f3d7aeab60f4b10377046cf013f589bf1e67f7a7113fc745c7e1"
+   },
+   {
+    "num_doc": "35813",
+    "notas": "515ddbbe2b955b0e25f6eaaab4f003d1d0ad1cd3c18d484dceca407ffe406362",
+    "relatorio": "e0eee2aa140ec98594c0512bd87333398cce65226f1fe4b0031333680861b944"
+   },
+   {
+    "num_doc": "35841",
+    "notas": "cf8e1cf4f4a07959fe93e28af0fa79c4b4208a64eed86da2ede1f637d6fb6523",
+    "relatorio": "45a20c35a536a82cddeb6de31d212202ee4aa0145ad8a1d96df69f3374c1ea05"
+   },
+   {
+    "num_doc": "35859",
+    "notas": "fa5cd7703ab74b6db1edb22ee1d2723e0ae9066d66ea87c6300e106905508128",
+    "relatorio": "20dd766151b37bf6975f4b17f1a8fb87069b5f5617fa62d6e12b1043e21acf83"
+   },
+   {
+    "num_doc": "35913",
+    "notas": "fd34e2dc0b3b2543c0db5fe9d1420d6f241135c727887a4d3035506c50348bb3",
+    "relatorio": "69ffd333d812fb6d38682334398ae1904e50070cb95f17a97543a29b300e87bb"
+   },
+   {
+    "num_doc": "35930",
+    "notas": "f07fdae376caa86bea561cf6d3f38f9a5ddecc3c31844d7047ed2e965607a98e",
+    "relatorio": "cef636c77d0379d0ca35484a8339965ccbc519b797eacc70fb2b43957e073c26"
+   },
+   {
+    "num_doc": "35966",
+    "notas": "fe39a0ab8a40d3205d1616ee5384ae12b49f3f6ec60cd7243942025f5b25c3b1",
+    "relatorio": "2f08bf0bc3f7533f496ee90adf3d8f48a87846f7d7f0f5b45f785da04e9a10a7"
+   },
+   {
+    "num_doc": "35994",
+    "notas": "eac571a33cfd196d429939da64e88cc294aa59d43d987e132db6c6700eb0e640",
+    "relatorio": "83d022d28131e6225a666ed1a49d7c8b0b6611d63350a76b61335eecc48f7dad"
+   },
+   {
+    "num_doc": "36011",
+    "notas": "78b9b4cf3374cd4b6e7a4f0049219cc0fc51eaf096d3a889d89ee9fd3bd64279",
+    "relatorio": "a951f3748f999b0721dcde7f86dc15d046c5c6989e333b127fd67b815db8585b"
+   },
+   {
+    "num_doc": "36045",
+    "notas": "01f68f707c1335e9d68366cb49ff40c7887faba62e792d24c87a8e67ac199f76",
+    "relatorio": "78d94dfeea443addc1c2fe545884a1f62be0f9a1cbaf03bb71e4540f6210894e"
+   },
+   {
+    "num_doc": "36134",
+    "notas": "4d8f9770fc7f34ffbef6b8a8f16340435516ddf27a0254d12e043c540de30d6f",
+    "relatorio": "e8ae2feb6ea09c465510fa8b32c7195286224660235ddb55cb02b130e3456389"
+   },
+   {
+    "num_doc": "36136",
+    "notas": "eb689889a48cdca59f7ece76ec6149f996798f81112a14198c22e25a455e0613",
+    "relatorio": "94e0c14d503f6ecb318e068a64b7749ff6a0c808d19c2ca33be98d0842106d22"
+   },
+   {
+    "num_doc": "36323",
+    "notas": "24ec1eecae16f05e6d0e64bb9c25fdeb3e4239dba00f9b38582db855f31da20b",
+    "relatorio": "582f1da2a3c3df7ea7b6a09732616e8f9acf99484744b98c91a0a9cd6ca7fb59"
+   },
+   {
+    "num_doc": "38385",
+    "notas": "deb9b2513cddba16194b42d3d116e5e9aaf253f75f5917b9ff9fe04782c734ae",
+    "relatorio": "432d190516bb73a2d19ef3aa3c7d0b727ed1cd828dd2f3a63a50894ec99d0830"
+   },
+   {
+    "num_doc": "41332",
+    "notas": "ffe03a68ef379674e2ea847eba5c93e82c340cf33297c5e367d3062f1bd99a7f",
+    "relatorio": "b6b17eda54da0d291a26e1d254aea83dc8c4b584322a4ee9bd37474aa0f1eb93"
+   },
+   {
+    "num_doc": "43791",
+    "notas": "ef38ac01393fa4535ca89d76dd1f853617f0dc4f300c0dcf2746a6dec45fabaa",
+    "relatorio": "a9fe2cb860a7ad736265684a9d7bdf0f44fe2a7b1a35945545095901c1197622"
+   },
+   {
+    "num_doc": "45480",
+    "notas": "04388ef39b8f6eea02b048290038f86254e958abd1ccea2d8faa46e77c73a995",
+    "relatorio": "ed8ab321e994a057c0b794b3de8327f3bbfbae0ddfb3cc30faedf7beb6a62e7a"
+   },
+   {
+    "num_doc": "45481",
+    "notas": "d6520ee2e076151220c2effc830d26bc322e13b0d7f932602d8191c22bda3cc8",
+    "relatorio": "c0c3fc2b96d6bc404532eb923da24bc7071b485e7b01ea5961e9dd767fa7019b"
+   },
+   {
+    "num_doc": "45553",
+    "notas": "e84c8662d6f2a28d751dc60b9ebc5b7a85e94f2015d246e8d2af6734f872ac47",
+    "relatorio": "8781c472e40500aaae1bb07a3e6b511b9e98b7977d3b026a43b431977ea34514"
+   },
+   {
+    "num_doc": "45555",
+    "notas": "1994d7164d2ff2621c8a734f662b2eaf20b88e420b90ed59ad9861e6b202e516",
+    "relatorio": "6d02c34ee786314b0793945edb232ee20705f4c892f0828984677d4b3e245971"
+   },
+   {
+    "num_doc": "45632",
+    "notas": "54842c161faeaf65f9adc4c073eb3010ec095de62894751c145d5c28d623e280",
+    "relatorio": "b312792dfaedcd711f827a420fa6a49cfea8b5b9fef680e97b8c4782f94bb94d"
+   },
+   {
+    "num_doc": "45728",
+    "notas": "d44efeaac12f2727e47ed39203ea4a1623a4542aa9f22d1224eefc2523fbaa6a",
+    "relatorio": "b3c2af9c8ebbc1271a377c800c46c21e7c1e48e6725d1d2811f02999e99a520c"
+   },
+   {
+    "num_doc": "46142",
+    "notas": "4f730f6d7e0b310271cc63d39bc27f893609bb27bbab411925d2990bb917a663",
+    "relatorio": "4c1dc7f33d04dd68668f03606e21d01dee49962266417b13b59a70e5af046cdb"
+   },
+   {
+    "num_doc": "46281",
+    "notas": "f31f580465e5c825d6fb3e99f93156d38d4a73ee32c556d081094d7d02cbfb39",
+    "relatorio": "a927fd79058c61ee67bcd0cbac5280a317ac91d941b892b3a1abd127ff65f9fc"
+   },
+   {
+    "num_doc": "46282",
+    "notas": "b2a95e16e30b1302fe4a06852440351833b87cd23f29118e8e1fe73de8e71dc7",
+    "relatorio": "a409d988d64fe42e221ded0a16da5f4236a30eccc16345f4e4b2c60362267a7c"
+   },
+   {
+    "num_doc": "48877",
+    "notas": "675889630340087595c8cffc836182675227001e7fb1441f4a7cad1ae8a114a7",
+    "relatorio": "e10af9d01d35a9bb54ccb2e7fd448686bd38e1e006b694bde7f5f7e3b0dfb887"
+   },
+   {
+    "num_doc": "54269",
+    "notas": "874985c731243c22819e950facb461ff2d3b174a77a60c901579cd7a694e86a2",
+    "relatorio": "68b63c45e53ea16679febfea404cece197890842421a0bb0ef74de9b5e767c70"
+   },
+   {
+    "num_doc": "54553",
+    "notas": "c08f28031a0705754fd4dd3cb58be42b7b008c0a704be66387884b54d122a558",
+    "relatorio": "9e9be8928e3b4e60edb3611e162e32c6aee6ccf0cc0f695b1aef73e550bba972"
+   },
+   {
+    "num_doc": "54871",
+    "notas": "30ceacd0c1355a89943afc19825ee89ab012c03a22ef799080ecbcea8ac9eb01",
+    "relatorio": "b5ede6650179e9018be3f0e4b9c5d9c7108f483cf1429b1885b39d5349f514f8"
+   },
+   {
+    "num_doc": "55204",
+    "notas": "cf1101248e5d447d9490ee760f72e8bcd5bf871d280fb165f0f12f957e322e1a",
+    "relatorio": "85b3d6eb147232f783d5aa2fbb2e5a07c20fa568fbf798f971a903f4deb7b2c4"
+   },
+   {
+    "num_doc": "55604",
+    "notas": "95fcc6f62d156c86f2aba0cc8c580da212492ab92cfc8611d4c84f3d2f4e53f2",
+    "relatorio": "68e95be75be1de9516e50182a9e422c8bf14d5e9a3cfc16311c1ccbe4fa8b372"
+   },
+   {
+    "num_doc": "59130",
+    "notas": "20cac7b42f21c98184ffe29468b001b57ae49b11f491033135729e3b059bcfcd",
+    "relatorio": "4aeadfa92831f1a3784bc25d1e1e158a09d613f5c52507c8b1af9830ec40d773"
+   },
+   {
+    "num_doc": "59479",
+    "notas": "df8e7c71d43ba5bbbd3c828a4ddc7a5bf21fdb08bec0c26e64084eba62c5828d",
+    "relatorio": "0c5766f1089990ededc846db32758c3b51c493ed42931ea66b72ebb4c4b259ab"
+   },
+   {
+    "num_doc": "59480",
+    "notas": "b87c7193d42a463e69e7fcc83ac3dc07361dada79d778640186ceb81e44e7300",
+    "relatorio": "e8a69949efb9b1080f817981f813d5e3f2395029003d660c16426cd66d5eddb9"
+   },
+   {
+    "num_doc": "59482",
+    "notas": "123d3d7a20e10f8430ed0c2f1ead114629893bca865e5a4d2e793cb1b1bf48c5",
+    "relatorio": "86c3e57883363b518ac906398b758baa107f5d3b48c73f9b09057e301c072945"
+   },
+   {
+    "num_doc": "63592",
+    "notas": "aa04a20579626a377606b027e3e8aa39787abffc00ddf31ee696b88e71350c78",
+    "relatorio": "a41aa7f942fc969f458f38bdb7ced0bb8c6c6a7fc30b65e82a7ee093af9f0ed5"
+   },
+   {
+    "num_doc": "64391",
+    "notas": "51e11d51d89014c9531efc20ee94b89e9ae3c310992f0261f72f09695926d4e9",
+    "relatorio": "90e21f0c56055c0dd22070aab13fd8ac9fce680dce7cb68417115b9b009b01f1"
+   },
+   {
+    "num_doc": "72876",
+    "notas": "acd009877e46979b35311da0a39eb7979eb126025f5bf6fd21ad359ae8713f2c",
+    "relatorio": "1769bbe07c34f153093787b602699fc6cf281413592c3ecb0617c4b657f30776"
+   },
+   {
+    "num_doc": "73094",
+    "notas": "697ef0f40ae1ab8b1bd595aa632c7ce766fd8ca7c25a9c5f92d6bbc15d76264d",
+    "relatorio": "90ce062fcdb682ff68d3931f43b91cfa14e9a9caffa5c61d9ddb0549a89f4e8c"
+   },
+   {
+    "num_doc": "81090",
+    "notas": "cf672bd2dfe39a35df4ff9901cbefa9e20416a967e2e09e3a03884775f44b1c7",
+    "relatorio": "c1f5f6d1a1a9d5f6ee199cfeeb5bb1f572ac6aa539fe8a1bacd30cef8d1ad1a6"
+   },
+   {
+    "num_doc": "81559",
+    "notas": "a62c3e4e55a096af17941a520be991b69904a9df914344e0fa35b140fc8d16f8",
+    "relatorio": "cb8f364237860ff0a76ac75c85e4a3afd679cbb76d0bfccd8d36f5f3118c0a3e"
+   },
+   {
+    "num_doc": "91057",
+    "notas": "fc569088653aed44c747f0f40c4c58f13495b65bf83452acc3e354f29118b47d",
+    "relatorio": "0b0cecf8be207d04c313a17422e4f725592fa750f52f2ac26d7cd340a2eba40a"
+   },
+   {
+    "num_doc": "100271",
+    "notas": "b10d67b9ab5099984f2184271283da568a50b084b38ae9427f657fdca1aa87ac",
+    "relatorio": "132c8b379b8af80af8209ceaca751f794f98c4a8cae4cd6ac5516b7f414b67f1"
+   },
+   {
+    "num_doc": "100690",
+    "notas": "7526871996bba89374fe4336ddb1e60c6bfd0ef28030759ea69c027167b7d68f",
+    "relatorio": "75c5721c2c69e00ac00e95cf7a510ac746a6d61e507026b02637c744b867b9f2"
+   },
+   {
+    "num_doc": "112049",
+    "notas": "a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f",
+    "relatorio": "aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787"
+   },
+   {
+    "num_doc": "133795",
+    "notas": "aa81add2d5da56d5700786111c332c9e2b6954c8dc69e613df335920f1436047",
+    "relatorio": "3f5b84994c22929bb4be94cc2440184331bcf91cf1643205698b6a1040e02951"
+   },
+   {
+    "num_doc": "135112",
+    "notas": "8453b89e31a0373af5a9b4ab748149f05a57e2f37ffcd444929e01ce9c4fe6fb",
+    "relatorio": "fbc1f94354ac01927321a82495d489989742c05a33e404c31ff3a3b9fa10b863"
+   }
+  ],
+  "nao_bateram": []
  },
  "itens": [
   {
@@ -290,6 +786,20 @@
    "afeta": {
     "pt": "Entrada do estudo 1 (base e sinais de 07/11/2026) e da ficha do BR-EXP-001 como aprovada; é também o SHA-256 antigo do BR-03 no manifesto da mudança 5. A cópia de 23/11/2026, guardada, tem bytes diferentes: as contas do estudo 1 com este arquivo não podem ser refeitas byte a byte.",
     "en": "Input of study 1 (base and signals of 2026-11-07) and of the BR-EXP-001 card as approved; it is also the old BR-03 SHA-256 in the change 5 manifest. The 2026-11-23 copy, kept, has different bytes: the study 1 computations with this file cannot be redone byte for byte."
+   }
+  },
+  {
+   "sha256": "0a5fbd601f00148b835c690c9cc7e033153eee4b22a7432c3d99159026513ae0",
+   "citado_em": [
+    "docs/auditoria/inventario_dados_brutos.json"
+   ],
+   "situacao": "dados-brutos",
+   "tipo": "gerado",
+   "arquivo": "gerados/recuperacao-leitor/2026-12-21/recuperacao.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Resultado da conferência dos documentos do leitor (para cada um dos 192 arquivos, o SHA-256 baixado e se bateu com o da demonstração; sem valor por companhia), gravado em 21/12/2026 por `python -m chiocca.recuperacao PASTA --leitor DEMO`. A lista dos documentos do leitor deste inventário sai dele. Guardado no mesmo dia no `dados-brutos` (`gerados/recuperacao-leitor/2026-12-21/recuperacao.json`).",
+    "en": "Result of the reader documents check (for each of the 192 files, the downloaded SHA-256 and whether it matched the demonstration's; no per-company value), written on 2026-12-21 by `python -m chiocca.recuperacao PASTA --leitor DEMO`. This inventory's list of reader documents comes from it. Kept on the same day in `dados-brutos` (`gerados/recuperacao-leitor/2026-12-21/recuperacao.json`)."
    }
   },
   {

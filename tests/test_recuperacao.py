@@ -77,18 +77,21 @@ def test_alvos_e_inventario_contam_a_mesma_recuperacao() -> None:
         assert a["sha256"] not in inv["excecoes"]
         pdf = item["guardado_em"].endswith(".pdf")
         assert item["situacao"] == ("chiocca-dados-privados" if pdf else "dados-brutos")
-    recuperados = {i["sha256"] for i in inv["itens"] if i.get("recuperado_em")}
+    recuperados = {i["sha256"] for i in inv["itens"] if i.get("recuperado_em") == inv["recuperacao"]["data"]}
     assert recuperados == {a["sha256"] for a in rec.ALVOS if a["fonte"] != "edgar"}
 
 
 def test_os_recuperados_estao_no_manifesto_do_dados_brutos_com_a_nota() -> None:
     inv = inv_mod.le_inventario()
-    linhas = {r["sha256"]: r for r in inv_mod.manifesto_dados_brutos()}
+    linhas: dict[str, list[dict[str, str]]] = {}
+    for x in inv_mod.manifesto_dados_brutos():
+        linhas.setdefault(x["sha256"], []).append(x)
     guardado = inv_mod.guardados()
     for i in inv["itens"]:
         if not i.get("recuperado_em"):
             continue
-        r = linhas[i["sha256"]]
+        # o mesmo SHA-256 pode estar guardado para dois documentos; a linha do item é a do caminho dele
+        [r] = [x for x in linhas[i["sha256"]] if i["guardado_em"] in (x["caminho"], x["onde"].split(": ")[-1])]
         assert r["nota"].startswith("recuperado") and r["baixado_em_utc"].startswith(i["recuperado_em"])
         if i["situacao"] == "dados-brutos":
             assert r["caminho"] == i["guardado_em"] and r["onde"] == "dados-brutos"
@@ -179,3 +182,107 @@ def test_a_guarda_dos_recuperados_recusa_outro_dia_e_bytes_trocados_sem_gravar_n
         rec.guarda_recuperados(resultados, pasta, db, priv, hoje="2026-12-20")
     assert not (priv / "cvm").exists() and not (db / "cvm").exists()
     assert (db / "manifesto.csv").read_text(encoding="utf-8").count("\n") == 1
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Os documentos do leitor (decisão de Roberto de 21/12/2026): a lista da demonstração do gh-pages e um download só
+
+
+def _demo(pasta: Path, docs: dict[str, tuple[str, str]]) -> Path:
+    """Uma demonstração sintética: cada investigação (PT e EN) com a leitura documental de um documento."""
+    import json
+
+    demo = pasta / "demo"
+    for i, (num, (notas, relatorio)) in enumerate(docs.items()):
+        doc = {"num_doc": num, "notas": {"sha256": notas}, "relatorio": {"sha256": relatorio}}
+        for lingua in ("pt", "en"):
+            arq = demo / "investigacoes" / f"cia{i}" / "2022" / "v1" / f"{lingua}.json"
+            arq.parent.mkdir(parents=True, exist_ok=True)
+            arq.write_text(json.dumps({"leitura_documental": {"documento": doc}}), encoding="utf-8")
+    sem = demo / "investigacoes" / "sem" / "2022" / "v1" / "pt.json"
+    sem.parent.mkdir(parents=True)
+    sem.write_text(json.dumps({"leitura_documental": None}), encoding="utf-8")
+    return demo
+
+
+def test_a_lista_da_demonstracao_tem_cada_documento_uma_vez_por_tipo(tmp_path: Path) -> None:
+    demo = _demo(tmp_path, {"10": ("a" * 64, "b" * 64), "9": ("c" * 64, "d" * 64)})
+    assert rec.lista_da_demonstracao(demo) == [
+        {"num_doc": "9", "tipo": "notas", "sha256": "c" * 64},
+        {"num_doc": "9", "tipo": "relatorio", "sha256": "d" * 64},
+        {"num_doc": "10", "tipo": "notas", "sha256": "a" * 64},
+        {"num_doc": "10", "tipo": "relatorio", "sha256": "b" * 64},
+    ]
+
+
+def test_a_lista_da_demonstracao_recusa_dois_sha256_para_o_mesmo_documento(tmp_path: Path) -> None:
+    import json
+
+    demo = _demo(tmp_path, {"9": ("c" * 64, "d" * 64)})
+    outro = demo / "investigacoes" / "cia0" / "2022" / "v1" / "en.json"
+    doc = {"num_doc": "9", "notas": {"sha256": "e" * 64}, "relatorio": {"sha256": "d" * 64}}
+    outro.write_text(json.dumps({"leitura_documental": {"documento": doc}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="dois SHA-256 para o documento 9"):
+        rec.lista_da_demonstracao(demo)
+
+
+def test_recupera_leitor_baixa_pelas_funcoes_do_leitor_e_compara_cada_sha256(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import hashlib
+    import json
+
+    from chiocca.v2.leitor import enet_documentos
+
+    pdf, texto = b"%PDF-notas do 9", "Relatório do auditor do 9"
+    demo = _demo(tmp_path, {"9": (hashlib.sha256(pdf).hexdigest(), "0" * 64), "10": ("a" * 64, "b" * 64),
+                            "11": ("c" * 64, "d" * 64)})  # fmt: skip
+    chamadas: list[tuple[str, str]] = []
+    quando = "2026-12-21T12:00:00Z"
+
+    def grava(pasta: Path, num: str, nome: str, dados: bytes) -> dict:
+        (pasta / num).mkdir(parents=True, exist_ok=True)
+        (pasta / num / nome).write_bytes(dados)
+        return {"arquivo": nome, "url": f"https://exemplo/{num}/{nome}", "baixado_em_utc": quando}
+
+    def notas(num: str, pasta: Path) -> tuple[bytes | None, dict]:
+        chamadas.append((num, "notas"))
+        if num == "10":
+            raise enet_documentos.FalhaDocumento("PDF sem páginas")
+        return (None, {"sem_conteudo": True}) if num == "11" else (pdf, grava(pasta, num, "notas.pdf", pdf))
+
+    def relatorio(num: str, pasta: Path) -> tuple[str | None, dict]:
+        chamadas.append((num, "relatorio"))
+        return texto, grava(pasta, num, "relatorio.txt", texto.encode())
+
+    monkeypatch.setattr(enet_documentos, "notas", notas)
+    monkeypatch.setattr(enet_documentos, "relatorio_do_auditor", relatorio)
+    pasta = tmp_path / "rec"
+    out = rec.recupera_leitor(pasta, demo)
+    assert chamadas == [(n, t) for n in ("9", "10", "11") for t in ("notas", "relatorio")]  # um download de cada
+    por = {(r["num_doc"], r["tipo"]): r for r in out}
+    assert por[("9", "notas")]["bate"] is True and por[("9", "notas")]["fonte"] == "enet_notas"
+    assert por[("9", "notas")]["arquivo"] == "enet_documentos/9/notas.pdf"
+    assert por[("9", "relatorio")]["bate"] is False  # o texto baixado não tem o SHA-256 da lista
+    assert por[("10", "notas")]["bate"] is False
+    assert "falha no download" in por[("10", "notas")]["motivo"]
+    assert por[("11", "notas")]["motivo"] == "o ENET não tem o grupo"
+    assert json.loads((pasta / "recuperacao.json").read_text(encoding="utf-8")) == out
+    with pytest.raises(SystemExit, match="não está vazia"):
+        rec.recupera_leitor(pasta, demo)
+    # uma execução interrompida: só o cache do leitor na pasta; retoma, e as funções do leitor reaproveitam o cache
+    (pasta / "recuperacao.json").unlink()
+    chamadas.clear()
+    assert rec.recupera_leitor(pasta, demo) == out
+    assert len(chamadas) == 6
+
+
+def test_o_que_ja_esta_no_manifesto_do_dados_brutos_nao_e_guardado_de_novo(tmp_path: Path) -> None:
+    import csv
+
+    from chiocca.enet_guardado import COLUNAS_DADOS_BRUTOS
+
+    db, _ = _repositorios(tmp_path)
+    with (db / "manifesto.csv").open("a", encoding="utf-8", newline="") as f:
+        csv.DictWriter(f, COLUNAS_DADOS_BRUTOS).writerow({c: "" for c in COLUNAS_DADOS_BRUTOS} | {"sha256": "a" * 64})
+    assert rec.ja_guardados(db) == {"a" * 64}

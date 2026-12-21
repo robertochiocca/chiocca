@@ -199,7 +199,7 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
                    "passo enet", "passo buscar_enet", "rm -rf dados-brutos")]  # fmt: skip
     assert ordem_enet == sorted(ordem_enet)
     assert "reproducao_manual baixar" not in texto and not hasattr(r, "baixar")  # o job não baixa os dados do dia
-    # os documentos do leitor: baixados e conferidos pelo SHA-256 da lista pública; se algum não bater, o passo para
+    # os documentos do leitor: conferidos pelo SHA-256 da lista do inventário; se algum não bater, o passo para
     [leitor] = [i for i, b in enumerate(blocos) if "passo leitor" in b]
     assert "conferir-leitor" in blocos[leitor + 1] and "continue-on-error" not in blocos[leitor + 1]
     # o modo à parte: só o manifesto do dados-brutos, e o comando que só diz quais arquivos do dia mudaram
@@ -331,13 +331,23 @@ def _no_cache(cache: Path, num: str, tipo: str, conteudo: bytes | None) -> None:
     (cache / num / f"{tipo}.json").write_text(json.dumps(meta), encoding="utf-8")
 
 
-def test_documentos_do_leitor_conferidos_pela_lista_publica(tmp_path: Path) -> None:
+def _inventario(raiz: Path, documentos: list[dict]) -> None:
+    arq = raiz / "docs" / "auditoria" / "inventario_dados_brutos.json"
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps({"documentos_do_leitor": {"documentos": documentos}}), encoding="utf-8")
+
+
+def test_documentos_do_leitor_conferidos_pela_lista_do_inventario(tmp_path: Path) -> None:
+    """Decisão de Roberto de 21/12/2026: a lista é a do inventário (os bytes de 11/11/2026, guardados), não a do
+    gh-pages; o que o passo do leitor baixa sai da demonstração, mas o SHA-256 esperado sai do inventário."""
     h = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
-    demo, cache = tmp_path / "demo", tmp_path / "cache"
-    _investigacao(demo, "1", "10", h(b"n10"), h(b"r10"))
-    _investigacao(demo, "2", "20", h(b"n20"), h(b"r20"))
-    _investigacao(demo, "3", "30", h(b"n30"), None)
-    assert r.documentos_esperados(demo) == {"10": {"notas": h(b"n10"), "relatorio": h(b"r10")},
+    demo, cache, raiz = tmp_path / "demo", tmp_path / "cache", tmp_path / "raiz"
+    for i, num in enumerate(("10", "20", "30", "40"), start=1):
+        _investigacao(demo, str(i), num, h(b"outro"), h(b"outro"))  # o SHA-256 da demonstração não conta
+    _inventario(raiz, [{"num_doc": "10", "notas": h(b"n10"), "relatorio": h(b"r10")},
+                       {"num_doc": "20", "notas": h(b"n20"), "relatorio": h(b"r20")},
+                       {"num_doc": "30", "notas": h(b"n30")}])  # fmt: skip
+    assert r.documentos_esperados(raiz) == {"10": {"notas": h(b"n10"), "relatorio": h(b"r10")},
                                             "20": {"notas": h(b"n20"), "relatorio": h(b"r20")},
                                             "30": {"notas": h(b"n30")}}  # fmt: skip
     _no_cache(cache, "10", "notas", b"n10")
@@ -345,16 +355,25 @@ def test_documentos_do_leitor_conferidos_pela_lista_publica(tmp_path: Path) -> N
     _no_cache(cache, "20", "notas", b"outro PDF")
     _no_cache(cache, "20", "relatorio", None)
     _no_cache(cache, "30", "notas", b"n30")
-    assert r.conferir_leitor(demo, cache) == (3, [
-        "documento 20 (notas): SHA-256 diferente do da lista pública",
+    _no_cache(cache, "40", "notas", b"n40")
+    assert r.conferir_leitor(demo, cache, raiz) == (3, [
+        "documento 20 (notas): SHA-256 diferente do do inventário",
         "documento 20 (relatorio): o ENET não tem o grupo",
-        "documento 30 (relatorio): sem SHA-256 na lista pública"])  # fmt: skip
+        "documento 30 (relatorio): sem SHA-256 no inventário",
+        "documento 40 (notas): sem SHA-256 no inventário",
+        "documento 40 (relatorio): sem SHA-256 no inventário"])  # fmt: skip
     (cache / "10" / "notas.json").unlink()
-    assert "documento 10 (notas): não baixado" in r.conferir_leitor(demo, cache)[1]
-    # dois SHA-256 para o mesmo documento na demonstração: a lista não serve
-    _investigacao(demo, "4", "10", h(b"n10 de novo"), h(b"r10"))
-    with pytest.raises(SystemExit, match="dois SHA-256 para o documento 10"):
-        r.documentos_esperados(demo)
+    assert "documento 10 (notas): não baixado" in r.conferir_leitor(demo, cache, raiz)[1]
+
+
+def test_a_lista_do_inventario_tem_os_documentos_guardados() -> None:
+    """Cada documento da lista do inventário tem o SHA-256 guardado (no dados-brutos ou no privado, pelo manifesto)."""
+    from chiocca import inventario_dados_brutos as inv_mod
+
+    guardado = inv_mod.guardados()
+    esperados = r.documentos_esperados()
+    assert esperados and all(s in guardado for tipos in esperados.values() for s in tipos.values())
+    assert all(guardado[t["notas"]] == "chiocca-dados-privados" for t in esperados.values() if "notas" in t)
 
 
 def test_todo_arquivo_do_job_tem_copia_guardada_dentro_dos_padroes_do_workflow() -> None:

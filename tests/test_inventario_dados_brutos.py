@@ -56,7 +56,8 @@ def test_totais_do_dados_brutos_conferem_com_o_manifesto_do_branch(inv: dict) ->
     for r in no_branch:
         if r["caminho"].startswith("gerados/"):
             continue
-        data = r["caminho"].split("/")[1]
+        # a data do download é a pasta com a data: `brutos/<data>/` até 15/12/2026, a pasta de conjunto do mapa depois
+        [data] = [x for x in r["caminho"].split("/")[:-1] if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x)]
         por_data[data] = por_data.get(data, 0) + 1
     assert db["por_data"] == dict(sorted(por_data.items()))
     assert inv["privados"]["arquivos"] == len(privados)

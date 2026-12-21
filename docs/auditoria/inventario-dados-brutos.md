@@ -4,11 +4,11 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 ## O arquivo dos dados brutos
 
-- **Branch órfão `dados-brutos`** (commit `c03ff57d1b3f2907a679ebf60c63171df0661c69`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/` e as tabelas e os textos do ENET em `cvm/enet/tabelas/<data do download>/` e `cvm/enet/textos/<data do download>/`, cada pasta de conjunto com o seu manifesto. O manifesto da raiz (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado) é o índice de tudo. Tem 441 arquivos, 369.887.176 bytes; o maior é `brutos/2026-12-08/dfp_cia_aberta_2023.zip`, com 13.563.575 bytes. Na primeira entrada, de 15/12/2026, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
-- Por data do download: 07/11/2026: 1, 23/11/2026: 185, 24/11/2026: 37, 08/12/2026: 5, 14/12/2026: 1, 15/12/2026: 211.
-- Gerados pelo código, sem valor por companhia, em `gerados/<conjunto>/<data em que foi gerado>/` (desde 21/12/2026, regra do regerável): 1.
+- **Branch órfão `dados-brutos`** (commit `af7578bdef941ba2d0ad7e7390d4a13d6e3575f1`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/` e as tabelas e os textos do ENET em `cvm/enet/tabelas/<data do download>/` e `cvm/enet/textos/<data do download>/`, cada pasta de conjunto com o seu manifesto. O manifesto da raiz (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado) é o índice de tudo. Tem 537 arquivos, 370.902.597 bytes; o maior é `brutos/2026-12-08/dfp_cia_aberta_2023.zip`, com 13.563.575 bytes. Na primeira entrada, de 15/12/2026, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
+- Por data do download: 07/11/2026: 1, 23/11/2026: 185, 24/11/2026: 37, 08/12/2026: 5, 14/12/2026: 1, 15/12/2026: 211, 21/12/2026: 95.
+- Gerados pelo código, sem valor por companhia, em `gerados/<conjunto>/<data em que foi gerado>/` (desde 21/12/2026, regra do regerável): 2.
 - Das 68 cópias de `data/manifesto_brutos.csv` que estavam no ambiente (baixadas de novo em 23/11/2026), 52 têm os mesmos bytes da cópia registrada; as outras 16 têm bytes diferentes, e a cópia registrada está na lista dos perdidos.
-- **Repositório privado**: nenhum PDF entra no Git público, nem os dados da SEC. Os 75 arquivos (5.519.369.270 bytes) com linha no manifesto do `dados-brutos`, os PDFs da Resolução CVM 80, os recuperados (seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit `8181f996d07961e9b2e8265cf61e3d05d3d8c14d`), e o manifesto diz onde.
+- **Repositório privado**: nenhum PDF entra no Git público, nem os dados da SEC. Os 170 arquivos (5.574.553.457 bytes) com linha no manifesto do `dados-brutos`, os PDFs da Resolução CVM 80, os recuperados (seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit `dde0c53c49c43ab8ce304cd9efb65418def6527d`), e o manifesto diz onde.
 - **Dados da SEC**: no `chiocca-dados-privados`, pelo Git LFS, por decisão de Roberto. São 69 arquivos, 7.077.215.137 bytes: os 68 trimestres do FSDS (5.498.729.366 bytes), guardados em 15/12/2026, e o histórico de entregas do EDGAR de 29/11/2026 (1.578.485.771 bytes), guardado antes. O pacote Python do manifesto dos EUA (3.026.591 bytes), que não é dado da SEC, foi guardado junto com os trimestres. Nenhum workflow do GitHub Actions lê o repositório privado nem o seu LFS.
 - **Daqui em diante**: todo download é guardado no `dados-brutos` no mesmo dia, antes de ser usado (um download novo do mesmo arquivo entra numa pasta de data nova, ao lado do antigo).
 
@@ -16,7 +16,7 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 | Situação da cópia | SHA-256 citados |
 | --- | ---: |
-| guardada no `dados-brutos` | 67 |
+| guardada no `dados-brutos` | 68 |
 | guardada no `estudo-2-dados` | 29 |
 | no `chiocca-dados-privados` | 101 |
 | versionada no Git (o próprio arquivo) | 207 |
@@ -24,7 +24,7 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **442** |
+| **Total** | **443** |
 
 ## Os perdidos
 
@@ -75,6 +75,116 @@ Perdidos que não mudam com o tempo, baixados de novo em 15/12/2026 por decisão
 | `relatório do auditor (ENET)` | 15/12/2026 | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | guardada no `dados-brutos`: `brutos/2026-12-15/enet_112049_relatorio.txt` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
 | `fato relevante (protocolo 833599)` | 15/12/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_833599.pdf` | `docs/fontes.md` e mais 1 |
 | `ata de assembleia (protocolo 875411)` | 15/12/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_875411.pdf` | `docs/fontes.md` e mais 1 |
+
+## Os documentos do leitor
+
+Decisão de Roberto de 21/12/2026: os 96 documentos do leitor da demonstração publicada no gh-pages (commit `3bc7daa`), 192 arquivos (as notas explicativas em PDF e o texto do relatório do auditor), foram baixados uma vez em 21/12/2026, pelas funções versionadas do leitor (`python -I -m chiocca.recuperacao PASTA --leitor DEMO`), e o SHA-256 de cada um foi conferido com o da leitura documental da demonstração, que tem os bytes baixados em 11/11/2026. 192 arquivos bateram (186 SHA-256 distintos: três pares de documentos têm os mesmos bytes). São os bytes de 11/11/2026, guardados no mesmo dia como recuperados, nas pastas de conjunto do mapa dos arquivos: as notas no `chiocca-dados-privados`, em `cvm/enet-documentos/<data>/enet_<documento>_notas.pdf`, e o texto do relatório no `dados-brutos`, em `cvm/enet/textos/<data>/enet_<documento>_relatorio.txt`, cada um com a linha no manifesto do `dados-brutos`; os dois do documento 112049 já estavam guardados desde 15/12/2026 (seção acima). É por esta lista que o job manual do BR-03 confere os documentos que baixa (`conferir-leitor`): um documento fora dela, ou com outro SHA-256, faz o passo falhar.
+
+Todos os 192 arquivos bateram: a lista tem os 96 documentos.
+
+<details>
+<summary>A lista: 96 documentos</summary>
+
+| Documento | Notas explicativas (SHA-256) | Relatório do auditor (SHA-256) |
+| ---: | --- | --- |
+| 5157 | `2e55b4b8dd7c1c4b2bbf54732e3c1fe8d5e36677cacbf3e90c7cdde787ef7627` | `e3e433ad9cd6f134abd68c1d34377e73fc3259760a2bafe1a1d002d391ec04c6` |
+| 5169 | `1527e3c44994ca4d0505718933acd4bd42033eae490af4cf954e4b95dfd18983` | `82edf46ad424d8c3281d17780acb61745fe359ba993599f629dc394cf5740d2a` |
+| 5416 | `7b160b8d6f1df7a3a4136ce80c666644fe366ede0a9e87b1a64b1f8c72d73f12` | `c32301d27b13fd980b7459adae75b529ec0b0ace69d7bf98d5e1c57418b07e8d` |
+| 5600 | `02fbde97ad467e7225db79e3046c26278d8d7cadf575a9a849a57d608452bf36` | `fd3fa9eb018cd4d66ed9f27ca046a2a7425af08b399b3f4c58397cc72b18f508` |
+| 5808 | `47f47fbcafa2291c4ef4f3d33cae5626f8775d4c4591f78bca46dfc62c3f8092` | `f6b410ddbed491caa8be88155c72ea8bdbc11073cb10bf96ebbe5f58dfa080b7` |
+| 6085 | `f6e5f1855e3d5fa786e1a616b6be5f402d8b0c275949fbe7fc03c0db289e33a6` | `c645e25c6119d0051f64c3562e2333ddc51dc411135c1ac7ddb3c62cfcbc01bc` |
+| 6160 | `93d9f1adf540bf84880e5147045e969354253f2b4b1bda7dc3f9c1cb9261def6` | `37377258aee0f67aef5efadcc5edb0ec01297ed60ad4af3154757efda07fef9b` |
+| 6315 | `191ff087b8dd3003b8fce2b492c4e46a611e14c87880004b320a6486e3f5b6a0` | `a774a2ae8bfdef47e4cba7a5e2efaf2ffdd5f81c33a61e9028d6218652731d0a` |
+| 6725 | `b7b0235c917cad85cfff16ceae2be1516209732d4c322978c39f94a854150214` | `e4453901e4d9e7222bd604e9c284e81b969221f7901f00f045c83b8ca51263d2` |
+| 10177 | `0075c0efa3717b3128e7747d854f3899f27c6433dc68ad28a8286b840ab9e94a` | `10496c7d411164f2b53c8da2967ef3a525b38a3a0a284c9c5673f09a58f36dfa` |
+| 14307 | `cbd532e46b2ff8f38aa7013e5e7c3c3d5931251ce001598269c6f7ae0b7b5c36` | `1b0969884ed7b6c994f343e09bc692749abed639b278ec4a742dc65413c6823e` |
+| 15069 | `844161b62769e38566cc6dace489b4bd4422a08ed4d8b79378f7a8689f441bc7` | `0010ec3e3fb6cff559b2dbaacea22e6347a001264982c896443520cc0a0816e3` |
+| 15174 | `a756c288f90512b601364b0b3da389181a22b59c52d21a0f5557894c6dcf8953` | `fb6ad0f8d189a9d6d69fc1cb763f401172511cdb59216706cc1cc31998d33863` |
+| 15279 | `cd52dd2055b10c9a87083b7305d6f9d1a1210e4df5a979fab3eec856d7954d42` | `14c63b318d8dd4ac2ff49c5eeac9ee4cfe577461c187b78acf268fd750e9a116` |
+| 15473 | `cf4ac4300937b2fe1e0b75323d424b926b9f6cda5d6ab94520aa24104faebe5d` | `63d38a0d36269a1e72115666dc5fe30962d83da7c12fc5cf9a576555dd5258be` |
+| 15697 | `c7cc3e92e93b0a66557ce3ed16187685bf246443b767a9878ff3666aa32dd8a9` | `04c96a20c1cc658d2c1bf075c133fee67b75ff924ea6d1a478d1e95c71360f73` |
+| 15727 | `d0e1d5994d4b55afaac26cefea40201b0f635a3d14456f586346e8577f6cfe87` | `6752080cc653a2783a83732ee724adfb4e398086a92836766a792b6b79c88502` |
+| 15754 | `85640ec5d385b67faa584b75f078414c142ab8177487fcf989b373513e331902` | `367956182ab9921813b6bfcb0fc0dcf8304feda6e3e09585497c4c950d559534` |
+| 15808 | `24c221639dc67fcbd706856b7dd69f95bd0629dade2e1261d3197444efc842a3` | `108e52a2acc43400ddc83a0e04b5c9d3c51e7362a4f34410fc0ab53af15498ad` |
+| 15814 | `e3eb70c8dc4885b0576c08a406ac996270fc723a69e21de7e0383660bda4743f` | `b19a8336b4cfc4418698577dcbdaf21ffe28a38d0b61e69f695467d23ad0b9c4` |
+| 15877 | `95a01b765447472d4b4c36c398123923d4e404dcbb096eb748ced42a0c3fd616` | `f8a7fc7e03bd2505b2b8d150fd48cc484eb53d04073ec2386a0fbd6f159afc26` |
+| 16053 | `86b792ae337feb1d47025ac691f5728fc2489b403e459f69a0ec4e34ad1f1c72` | `45f5f0d79ee6290775a438347c1f744772b849539053941b1ff5665a40b628fe` |
+| 16056 | `8efe5475abcf1ddc8b101077ddb0ffff5e28be4ac4cab01ca7cb56e7aafe81e7` | `eaa1b1d35adc70af6d3829d8b1f3424dea8e8a75575137ead29906e9adcab9b0` |
+| 16196 | `e12297986b4fe1c91298ff76e0565f89f529790599b70867c59e7796c0c0a944` | `162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b` |
+| 16513 | `29d2a65de4f49931d62eb138cbfd2d446bf753ae786ebc936458238c52ff4a60` | `4d945b8fe94b4d77b244300945d4c4228daa9e58f11c570d7e136a4dbc817827` |
+| 16538 | `9356c1239c236ab0545fe04bbdc33b73f94c01aec98a6ae75170c75a6454e579` | `dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72` |
+| 21889 | `9356c1239c236ab0545fe04bbdc33b73f94c01aec98a6ae75170c75a6454e579` | `dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72` |
+| 22372 | `2f5b00520b4d74c9087b9aa725df61b97b37f26350dd8d44ae56379122b7b220` | `952c4f42a8a118f942da26893fa27aa7554bf101829d1eecc0fd8982a9b9e2b8` |
+| 24066 | `e05cf87b50f08184b0349c867906d3156fea1aafc02e2f6f1271155162788871` | `6521dcd81ab049365724df62e74cadeeb61143e6df17daa2beefebd3bfa26190` |
+| 24409 | `4baec1e4edecc1ef38539e47b835154d136ecaa954036ae1fb8cdd9e5f2ecec4` | `423221afd4f80274234c767804cf43c9cf0262293e5bb1d7277d68448039a298` |
+| 25284 | `04660916710f96fffe02e71802f805c1db9ad239c0d8f080e58aca2379b5250d` | `8f6541dd5c82598a6977740b4d6d6f5bca06d42bc820c02668c7a0a93c5f8f7d` |
+| 25645 | `8ff36512f8405d849c414e016f2fca8655bf9d330d1de2ed994215b433f89b1e` | `52bb59e1783153b033629cbe8e6400bfb7ef11dda2d88d477025a97046c45511` |
+| 25650 | `bf6bbcc312ffb84e6d92f41c074a8f0604db3f51f6d60d8a142a1e9984055123` | `29f25587ac79f57db1e725188fdbc5fd48d2c1f8f87cce58dc8195d56963ec0a` |
+| 25665 | `8177c9915b1007a8d547d06a4a7921d12b42bc78469a8c1e1a63aa08796908ad` | `cf874219a251ae3f711107db74bf1ca9ad5a10c9a601827be4eb535bd7ff09f1` |
+| 25668 | `416a8f86013857e812c97e3adbc416ada3439b0fcf237f85b1fe61295554c98f` | `559725a42f460b56515da0aea4147dd54503fef7c2649901b367d461090e77f7` |
+| 25807 | `6d282793c793226cb8e49089301a5708775f5aca4b6834ce8d9c7eb9253b2c0a` | `3e286cb9328177ca8e748e793d4e5a11ef4963a33ebe583033e01fa449cda9a8` |
+| 25920 | `c67df06433be1b5036c32cbc23ff9648e8f67ba6dce22f273fdc79ad09692f8f` | `62c790c76bbe5e5d8759d5016688e62c38fdfecf547dcb329bd2ca701f608f23` |
+| 25967 | `0231e29568bb2b6ba874d31ea5b4f226d21e72db31a5205177f1fdbb0284e791` | `b13ea53fa23fb6fbb24995e6f49ee2fc6a991760e81d74276954f75a22040572` |
+| 25981 | `131cea1bcbf66116609fd94a1b51fdcba5036e35fd92456a53f469787bde773b` | `f278c24b2f8b7eab953785a861c561be8f20ee2177fa744175a2b055210940ad` |
+| 26020 | `3f5597d56114fb90ebf0f5c7f15b92791648b134426033fa19a8618bd3420e93` | `b2a9c90e90e5db330289c28da00be6f2edb126ceec4241f4cfd0d2f5ecb2cb44` |
+| 26028 | `13adeb5a4f53c99f0702073b1f5ba97dc1436b373bfaa8273ae09eadf6c8f452` | `9205fb1c32c3c0adbcbf71e34cc24cd3b0f51f1c59160d85416d574e5a1ca277` |
+| 26082 | `9104d1989a48a9aa06623544b9a3b32241d65604c4f1e01843c11facbcdfbe3b` | `6299fb3bc55bb8c2fe094ca9c6bfdca500fabd098a44e77adef6825f05e43057` |
+| 26274 | `f19a23fe90df310182334f4cb2fa630841993340da2b537632d2b49cae7be5df` | `112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc` |
+| 26284 | `3cf3598e0d381db6b9039f1653ec49433d8a0060e888c9f69266d22383886882` | `d5d4620df88d0a91d90b963c9d5bfe61a1cb1c169a0d5324cc0a054b29736f75` |
+| 27153 | `1075dd6a7f0bc8ee886ed94a3ce9c0f85a7961976b74facae4a5a516f733f4fa` | `dd83bb899dc254cc49b086cb02a06e6a520b2fdb6e7c7b46dafb25c22ece3a1d` |
+| 29213 | `11e0e33d79aa6eeed02cbd2a75ec952455c7dc3f0a3e16ff507b4d7566ca97a0` | `d1985a57281f86829bbb0b10b8ec6ea13f0530e136269ddcb429cbd8838e6d03` |
+| 33260 | `e12297986b4fe1c91298ff76e0565f89f529790599b70867c59e7796c0c0a944` | `162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b` |
+| 33276 | `f19a23fe90df310182334f4cb2fa630841993340da2b537632d2b49cae7be5df` | `112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc` |
+| 35534 | `4defc5895c4ad386b7b12b44f477d951f6035062b08233d2a5f5e19ebd8f4555` | `b7105ccf05b8d6b4f0483c4bd09891ac54e7defeae49c437a5c2f20c4d4417aa` |
+| 35706 | `82b68e46601609c0f5159df7ec7488a9fbae5d2429630ecd0a7779fc074fabd6` | `5ed35f4f0ef6f3d7aeab60f4b10377046cf013f589bf1e67f7a7113fc745c7e1` |
+| 35813 | `515ddbbe2b955b0e25f6eaaab4f003d1d0ad1cd3c18d484dceca407ffe406362` | `e0eee2aa140ec98594c0512bd87333398cce65226f1fe4b0031333680861b944` |
+| 35841 | `cf8e1cf4f4a07959fe93e28af0fa79c4b4208a64eed86da2ede1f637d6fb6523` | `45a20c35a536a82cddeb6de31d212202ee4aa0145ad8a1d96df69f3374c1ea05` |
+| 35859 | `fa5cd7703ab74b6db1edb22ee1d2723e0ae9066d66ea87c6300e106905508128` | `20dd766151b37bf6975f4b17f1a8fb87069b5f5617fa62d6e12b1043e21acf83` |
+| 35913 | `fd34e2dc0b3b2543c0db5fe9d1420d6f241135c727887a4d3035506c50348bb3` | `69ffd333d812fb6d38682334398ae1904e50070cb95f17a97543a29b300e87bb` |
+| 35930 | `f07fdae376caa86bea561cf6d3f38f9a5ddecc3c31844d7047ed2e965607a98e` | `cef636c77d0379d0ca35484a8339965ccbc519b797eacc70fb2b43957e073c26` |
+| 35966 | `fe39a0ab8a40d3205d1616ee5384ae12b49f3f6ec60cd7243942025f5b25c3b1` | `2f08bf0bc3f7533f496ee90adf3d8f48a87846f7d7f0f5b45f785da04e9a10a7` |
+| 35994 | `eac571a33cfd196d429939da64e88cc294aa59d43d987e132db6c6700eb0e640` | `83d022d28131e6225a666ed1a49d7c8b0b6611d63350a76b61335eecc48f7dad` |
+| 36011 | `78b9b4cf3374cd4b6e7a4f0049219cc0fc51eaf096d3a889d89ee9fd3bd64279` | `a951f3748f999b0721dcde7f86dc15d046c5c6989e333b127fd67b815db8585b` |
+| 36045 | `01f68f707c1335e9d68366cb49ff40c7887faba62e792d24c87a8e67ac199f76` | `78d94dfeea443addc1c2fe545884a1f62be0f9a1cbaf03bb71e4540f6210894e` |
+| 36134 | `4d8f9770fc7f34ffbef6b8a8f16340435516ddf27a0254d12e043c540de30d6f` | `e8ae2feb6ea09c465510fa8b32c7195286224660235ddb55cb02b130e3456389` |
+| 36136 | `eb689889a48cdca59f7ece76ec6149f996798f81112a14198c22e25a455e0613` | `94e0c14d503f6ecb318e068a64b7749ff6a0c808d19c2ca33be98d0842106d22` |
+| 36323 | `24ec1eecae16f05e6d0e64bb9c25fdeb3e4239dba00f9b38582db855f31da20b` | `582f1da2a3c3df7ea7b6a09732616e8f9acf99484744b98c91a0a9cd6ca7fb59` |
+| 38385 | `deb9b2513cddba16194b42d3d116e5e9aaf253f75f5917b9ff9fe04782c734ae` | `432d190516bb73a2d19ef3aa3c7d0b727ed1cd828dd2f3a63a50894ec99d0830` |
+| 41332 | `ffe03a68ef379674e2ea847eba5c93e82c340cf33297c5e367d3062f1bd99a7f` | `b6b17eda54da0d291a26e1d254aea83dc8c4b584322a4ee9bd37474aa0f1eb93` |
+| 43791 | `ef38ac01393fa4535ca89d76dd1f853617f0dc4f300c0dcf2746a6dec45fabaa` | `a9fe2cb860a7ad736265684a9d7bdf0f44fe2a7b1a35945545095901c1197622` |
+| 45480 | `04388ef39b8f6eea02b048290038f86254e958abd1ccea2d8faa46e77c73a995` | `ed8ab321e994a057c0b794b3de8327f3bbfbae0ddfb3cc30faedf7beb6a62e7a` |
+| 45481 | `d6520ee2e076151220c2effc830d26bc322e13b0d7f932602d8191c22bda3cc8` | `c0c3fc2b96d6bc404532eb923da24bc7071b485e7b01ea5961e9dd767fa7019b` |
+| 45553 | `e84c8662d6f2a28d751dc60b9ebc5b7a85e94f2015d246e8d2af6734f872ac47` | `8781c472e40500aaae1bb07a3e6b511b9e98b7977d3b026a43b431977ea34514` |
+| 45555 | `1994d7164d2ff2621c8a734f662b2eaf20b88e420b90ed59ad9861e6b202e516` | `6d02c34ee786314b0793945edb232ee20705f4c892f0828984677d4b3e245971` |
+| 45632 | `54842c161faeaf65f9adc4c073eb3010ec095de62894751c145d5c28d623e280` | `b312792dfaedcd711f827a420fa6a49cfea8b5b9fef680e97b8c4782f94bb94d` |
+| 45728 | `d44efeaac12f2727e47ed39203ea4a1623a4542aa9f22d1224eefc2523fbaa6a` | `b3c2af9c8ebbc1271a377c800c46c21e7c1e48e6725d1d2811f02999e99a520c` |
+| 46142 | `4f730f6d7e0b310271cc63d39bc27f893609bb27bbab411925d2990bb917a663` | `4c1dc7f33d04dd68668f03606e21d01dee49962266417b13b59a70e5af046cdb` |
+| 46281 | `f31f580465e5c825d6fb3e99f93156d38d4a73ee32c556d081094d7d02cbfb39` | `a927fd79058c61ee67bcd0cbac5280a317ac91d941b892b3a1abd127ff65f9fc` |
+| 46282 | `b2a95e16e30b1302fe4a06852440351833b87cd23f29118e8e1fe73de8e71dc7` | `a409d988d64fe42e221ded0a16da5f4236a30eccc16345f4e4b2c60362267a7c` |
+| 48877 | `675889630340087595c8cffc836182675227001e7fb1441f4a7cad1ae8a114a7` | `e10af9d01d35a9bb54ccb2e7fd448686bd38e1e006b694bde7f5f7e3b0dfb887` |
+| 54269 | `874985c731243c22819e950facb461ff2d3b174a77a60c901579cd7a694e86a2` | `68b63c45e53ea16679febfea404cece197890842421a0bb0ef74de9b5e767c70` |
+| 54553 | `c08f28031a0705754fd4dd3cb58be42b7b008c0a704be66387884b54d122a558` | `9e9be8928e3b4e60edb3611e162e32c6aee6ccf0cc0f695b1aef73e550bba972` |
+| 54871 | `30ceacd0c1355a89943afc19825ee89ab012c03a22ef799080ecbcea8ac9eb01` | `b5ede6650179e9018be3f0e4b9c5d9c7108f483cf1429b1885b39d5349f514f8` |
+| 55204 | `cf1101248e5d447d9490ee760f72e8bcd5bf871d280fb165f0f12f957e322e1a` | `85b3d6eb147232f783d5aa2fbb2e5a07c20fa568fbf798f971a903f4deb7b2c4` |
+| 55604 | `95fcc6f62d156c86f2aba0cc8c580da212492ab92cfc8611d4c84f3d2f4e53f2` | `68e95be75be1de9516e50182a9e422c8bf14d5e9a3cfc16311c1ccbe4fa8b372` |
+| 59130 | `20cac7b42f21c98184ffe29468b001b57ae49b11f491033135729e3b059bcfcd` | `4aeadfa92831f1a3784bc25d1e1e158a09d613f5c52507c8b1af9830ec40d773` |
+| 59479 | `df8e7c71d43ba5bbbd3c828a4ddc7a5bf21fdb08bec0c26e64084eba62c5828d` | `0c5766f1089990ededc846db32758c3b51c493ed42931ea66b72ebb4c4b259ab` |
+| 59480 | `b87c7193d42a463e69e7fcc83ac3dc07361dada79d778640186ceb81e44e7300` | `e8a69949efb9b1080f817981f813d5e3f2395029003d660c16426cd66d5eddb9` |
+| 59482 | `123d3d7a20e10f8430ed0c2f1ead114629893bca865e5a4d2e793cb1b1bf48c5` | `86c3e57883363b518ac906398b758baa107f5d3b48c73f9b09057e301c072945` |
+| 63592 | `aa04a20579626a377606b027e3e8aa39787abffc00ddf31ee696b88e71350c78` | `a41aa7f942fc969f458f38bdb7ced0bb8c6c6a7fc30b65e82a7ee093af9f0ed5` |
+| 64391 | `51e11d51d89014c9531efc20ee94b89e9ae3c310992f0261f72f09695926d4e9` | `90e21f0c56055c0dd22070aab13fd8ac9fce680dce7cb68417115b9b009b01f1` |
+| 72876 | `acd009877e46979b35311da0a39eb7979eb126025f5bf6fd21ad359ae8713f2c` | `1769bbe07c34f153093787b602699fc6cf281413592c3ecb0617c4b657f30776` |
+| 73094 | `697ef0f40ae1ab8b1bd595aa632c7ce766fd8ca7c25a9c5f92d6bbc15d76264d` | `90ce062fcdb682ff68d3931f43b91cfa14e9a9caffa5c61d9ddb0549a89f4e8c` |
+| 81090 | `cf672bd2dfe39a35df4ff9901cbefa9e20416a967e2e09e3a03884775f44b1c7` | `c1f5f6d1a1a9d5f6ee199cfeeb5bb1f572ac6aa539fe8a1bacd30cef8d1ad1a6` |
+| 81559 | `a62c3e4e55a096af17941a520be991b69904a9df914344e0fa35b140fc8d16f8` | `cb8f364237860ff0a76ac75c85e4a3afd679cbb76d0bfccd8d36f5f3118c0a3e` |
+| 91057 | `fc569088653aed44c747f0f40c4c58f13495b65bf83452acc3e354f29118b47d` | `0b0cecf8be207d04c313a17422e4f725592fa750f52f2ac26d7cd340a2eba40a` |
+| 100271 | `b10d67b9ab5099984f2184271283da568a50b084b38ae9427f657fdca1aa87ac` | `132c8b379b8af80af8209ceaca751f794f98c4a8cae4cd6ac5516b7f414b67f1` |
+| 100690 | `7526871996bba89374fe4336ddb1e60c6bfd0ef28030759ea69c027167b7d68f` | `75c5721c2c69e00ac00e95cf7a510ac746a6d61e507026b02637c744b867b9f2` |
+| 112049 | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` |
+| 133795 | `aa81add2d5da56d5700786111c332c9e2b6954c8dc69e613df335920f1436047` | `3f5b84994c22929bb4be94cc2440184331bcf91cf1643205698b6a1040e02951` |
+| 135112 | `8453b89e31a0373af5a9b4ab748149f05a57e2f37ffcd444929e01ce9c4fe6fb` | `fbc1f94354ac01927321a82495d489989742c05a33e404c31ff3a3b9fa10b863` |
+
+</details>
 
 ## Os dados da SEC, no repositório privado
 
@@ -160,6 +270,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | Arquivo | Situação | SHA-256 | O que é |
 | --- | --- | --- | --- |
 | `eua/2026-11-29/empresa_anos.csv.gz` | no `chiocca-dados-privados` | `01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64` | Tabela por empresa-ano do cálculo único dos EUA, guardada no `chiocca-dados-privados`; tem alerta por companhia e nunca vai para o repositório público. |
+| `gerados/recuperacao-leitor/2026-12-21/recuperacao.json` | guardada no `dados-brutos` | `0a5fbd601f00148b835c690c9cc7e033153eee4b22a7432c3d99159026513ae0` | Resultado da conferência dos documentos do leitor (para cada um dos 192 arquivos, o SHA-256 baixado e se bateu com o da demonstração; sem valor por companhia), gravado em 21/12/2026 por `python -m chiocca.recuperacao PASTA --leitor DEMO`. A lista dos documentos do leitor deste inventário sai dele. Guardado no mesmo dia no `dados-brutos` (`gerados/recuperacao-leitor/2026-12-21/recuperacao.json`). |
 | `lista_motor_v2.csv` | com Roberto (lista lacrada) | `0af834468287c89b5187f400b616baf2fab60cfbaa20a089c3a7b6bacc8eca7e` | Lista lacrada do motor v2: fica com Roberto, e a cópia do ambiente foi apagada. |
 | `data/armazem_mudanca5/auditores.parquet` | regerável, refeito com o mesmo SHA-256 | `0d0a80fa5e95098cb3916c4a2a05eb56e71c9d054cee8b3e5929b810a2395602` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/US-EXP-005-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `0d6d77a407eaebb0ed1f1e540e29c936c055a43f663d8a4c4e05cb05eb5a0ab1` | Tabela por empresa-ano do US-EXP-005 v1, gerada pelo laboratório dos EUA na execução de 2026-11-30 (commit e664e85); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
@@ -208,7 +319,7 @@ Desde a mudança d do mapa dos arquivos (decisão de Roberto de 15/12/2026), o q
 
 O teste `tests/test_inventario_dados_brutos.py` falha se um arquivo versionado (menos os dos testes) citar um SHA-256 que não esteja no manifesto do `dados-brutos` nem nos do `estudo-2-dados`, a não ser que: (1) seja de um arquivo versionado no próprio Git (código, listas, documentos); (2) esteja na lista fixa de exceções de antes de 14/12/2026, que só diminui (o teste compara com cada versão anterior do JSON) e tem hoje 25: os perdidos e o `submissions.zip` da SEC; ou (3) esteja declarado neste inventário como lista lacrada ou como gerado pelo código, guardado, regerável com a conferência registrada ou nunca gravado como arquivo (desde 21/12/2026, um gerado só no ambiente ou um regerável sem a conferência faz a trava falhar). Nos manifestos de download (`data/*manifesto*.csv`), a declaração (3) não vale. O teste lê os manifestos dos dois branches pelo Git; sem eles no clone, falha.
 
-Desde 15/12/2026 (achado BR-18, decisão de Roberto), a trava cobre também os documentos do ENET, que antes não tinham SHA-256 citado em lugar nenhum e por isso escapavam dela. Todo download do ENET passa pelo `python -m chiocca.enet_guardado`, que guarda cada tabela, relatório ou PDF de notas no mesmo dia, antes do uso, e registra o SHA-256 no manifesto versionado `data/enet_manifesto.csv`. O teste falha se uma linha desse manifesto não estiver no manifesto do `dados-brutos` com o mesmo caminho, SHA-256, bytes e hora, se a pasta não for a da data do download ou se o arquivo não tiver entrado no branch no dia do download. E falha se, fora do código registrado, algum arquivo chamar o download do ENET sem estar na lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Desde a mudança c do mapa dos arquivos, a busca do armazém (`chiocca.v2.buscar_enet`) passa pelo download guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las. O passo do leitor do job baixa sem guardar e, desde 21/12/2026, confere cada documento com o SHA-256 da demonstração publicada no gh-pages e para se algum não bater; essa lista não está neste inventário (ponto aberto para Roberto, no BR-18).
+Desde 15/12/2026 (achado BR-18, decisão de Roberto), a trava cobre também os documentos do ENET, que antes não tinham SHA-256 citado em lugar nenhum e por isso escapavam dela. Todo download do ENET passa pelo `python -m chiocca.enet_guardado`, que guarda cada tabela, relatório ou PDF de notas no mesmo dia, antes do uso, e registra o SHA-256 no manifesto versionado `data/enet_manifesto.csv`. O teste falha se uma linha desse manifesto não estiver no manifesto do `dados-brutos` com o mesmo caminho, SHA-256, bytes e hora, se a pasta não for a da data do download ou se o arquivo não tiver entrado no branch no dia do download. E falha se, fora do código registrado, algum arquivo chamar o download do ENET sem estar na lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Desde a mudança c do mapa dos arquivos, a busca do armazém (`chiocca.v2.buscar_enet`) passa pelo download guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las. O passo do leitor do job baixa sem guardar e confere cada documento com o SHA-256 da lista deste inventário (seção dos documentos do leitor, abaixo), e para se algum não bater (decisões de Roberto de 21/12/2026).
 
 ## Os outros SHA-256 citados
 

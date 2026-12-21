@@ -17,8 +17,9 @@
 #   ENET: se faltar alguma versão, o passo falha e conta as que faltam, que são baixadas e guardadas fora do job
 #   (python -m chiocca.enet_guardado) antes de rodar de novo;
 # - os documentos do leitor não podem ir para o Git público e nenhum workflow lê o repositório privado: o job os baixa
-#   do ENET e confere o SHA-256 de cada um com a lista pública (a leitura documental das investigações da demonstração
-#   do gh-pages, conferida pelo manifesto dele); se algum não bater, o passo para e diz qual (número e tipo);
+#   do ENET e confere o SHA-256 de cada um com a lista do inventário (documentos_do_leitor em
+#   docs/auditoria/inventario_dados_brutos.json, decisão de Roberto de 21/12/2026: os bytes de 11/11/2026, guardados);
+#   se algum não bater ou não estiver na lista, o passo para e diz qual (número e tipo);
 # - modo à parte "dados-do-dia": só baixa os arquivos do dia da CVM (os mesmos, pelo lacre), calcula o SHA-256 em
 #   memória e diz quais mudaram em relação às cópias guardadas, sem gravar os arquivos e sem calcular nada com eles.
 # Não usa segredos nem faz deploy.
@@ -116,7 +117,7 @@ jobs:
       - name: Documentos do leitor usados pela demonstração
         run: python -m chiocca.v2.reproducao_manual passo leitor
         continue-on-error: true  # a conferência seguinte diz quais documentos faltam ou não batem
-      - name: Documentos do leitor conferidos pelo SHA-256 da lista pública (a demonstração do gh-pages)
+      - name: Documentos do leitor conferidos pelo SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados)
         run: python -m chiocca.v2.reproducao_manual conferir-leitor
       - name: Guarda do lacre (nada fora dele)
         run: python -m chiocca.v2.reproducao_manual guarda-arquivos

@@ -24,9 +24,10 @@ automático. Os limites, conferidos por `tests/test_v2_reproducao_manual.py`:
   cada uma conferido com o manifesto do branch; se faltar alguma ou alguma não bater, nada é copiado e o passo diz
   quais. As tabelas do ENET também vêm do `dados-brutos` (mudança c do mapa dos arquivos). Os documentos do leitor
   (PDF das notas e texto do relatório do auditor) não podem ir para o Git público e nenhum workflow lê o repositório
-  privado: o job os baixa do ENET e confere cada um (`conferir-leitor`) com o SHA-256 da lista pública, a
-  `leitura_documental` das investigações da demonstração do gh-pages, conferida pelo manifesto dele; se algum não
-  bater, o passo falha e diz qual (número do documento e tipo).
+  privado: o job os baixa do ENET e confere cada um (`conferir-leitor`) com o SHA-256 da lista do inventário
+  (`documentos_do_leitor` em `docs/auditoria/inventario_dados_brutos.json`, decisão de Roberto de 21/12/2026: os
+  documentos baixados de novo em 21/12/2026 com os bytes de 11/11/2026, guardados no `chiocca-dados-privados` e no
+  `dados-brutos`); se algum não bater ou não estiver na lista, o passo falha e diz qual (número do documento e tipo).
 - **Dados do dia (modo à parte).** `dados-do-dia` só baixa os arquivos do dia da CVM (os mesmos de `urls()`, pelo
   lacre), calcula o SHA-256 em memória e diz quais mudaram em relação às cópias guardadas; não grava os arquivos nem
   calcula nada com eles.
@@ -286,39 +287,38 @@ def demonstracao(origem: Path, destino: Path = DEMO) -> dict[str, int]:
     return {"arquivos": len(arquivos), "investigacoes": investigacoes}
 
 
-def documentos_esperados(demo: Path = DEMO) -> dict[str, dict[str, str]]:
-    """A lista pública do SHA-256 dos documentos do leitor: o `leitura_documental.documento` das investigações da
-    demonstração do gh-pages (conferida pelo manifesto dele em `demonstracao`). Número -> {tipo: SHA-256}."""
+INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
+
+
+def documentos_esperados(raiz: Path = base.RAIZ) -> dict[str, dict[str, str]]:
+    """A lista do SHA-256 dos documentos do leitor no inventário (`documentos_do_leitor`, decisão de Roberto de
+    21/12/2026): os bytes de 11/11/2026, guardados. Número -> {tipo: SHA-256}."""
+    inv = json.loads((raiz / INVENTARIO).read_text(encoding="utf-8"))
     out: dict[str, dict[str, str]] = {}
-    for arq in sorted(demo.glob("investigacoes/*/*/*/*.json")):
-        doc = (json.loads(arq.read_text(encoding="utf-8")).get("leitura_documental") or {}).get("documento") or {}
-        num = str(doc.get("num_doc") or "")
-        for tipo in TIPOS_DO_LEITOR:
-            s = (doc.get(tipo) or {}).get("sha256")
-            if num and s and out.setdefault(num, {}).setdefault(tipo, s) != s:
-                raise SystemExit(f"a demonstração tem dois SHA-256 para o documento {num} ({tipo})")
+    for d in inv["documentos_do_leitor"]["documentos"]:
+        out[str(d["num_doc"])] = {tipo: d[tipo] for tipo in TIPOS_DO_LEITOR if d.get(tipo)}
     return out
 
 
-def conferir_leitor(demo: Path = DEMO, cache: Path | None = None) -> tuple[int, list[str]]:
-    """Cada documento que o passo do leitor baixou, conferido com o SHA-256 da lista pública (`documentos_esperados`):
-    (quantos conferem, os que não conferem, com o número do documento e o tipo)."""
+def conferir_leitor(demo: Path = DEMO, cache: Path | None = None, raiz: Path = base.RAIZ) -> tuple[int, list[str]]:
+    """Cada documento que o passo do leitor baixou, conferido com o SHA-256 da lista do inventário
+    (`documentos_esperados`): (quantos conferem, os que não conferem, com o número do documento e o tipo)."""
     from chiocca.v2.leitor import baixar, enet_documentos
 
     cache = enet_documentos.CACHE if cache is None else cache
-    esperados = documentos_esperados(demo)
+    esperados = documentos_esperados(raiz)
     conferem, problemas = 0, []
     for num in baixar.documentos_da_demonstracao(demo):
         for tipo in TIPOS_DO_LEITOR:
             esperado, meta_arq = esperados.get(num, {}).get(tipo), cache / num / f"{tipo}.json"
             meta = json.loads(meta_arq.read_text(encoding="utf-8")) if meta_arq.exists() else None
             if esperado is None:
-                problemas.append(f"documento {num} ({tipo}): sem SHA-256 na lista pública")
+                problemas.append(f"documento {num} ({tipo}): sem SHA-256 no inventário")
             elif meta is None or not (cache / num / str(meta.get("arquivo", ""))).is_file():
                 motivo = "o ENET não tem o grupo" if meta and meta.get("sem_conteudo") else "não baixado"
                 problemas.append(f"documento {num} ({tipo}): {motivo}")
             elif dados.sha256(cache / num / meta["arquivo"]) != esperado:
-                problemas.append(f"documento {num} ({tipo}): SHA-256 diferente do da lista pública")
+                problemas.append(f"documento {num} ({tipo}): SHA-256 diferente do do inventário")
             else:
                 conferem += 1
     return conferem, problemas
@@ -492,7 +492,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if comando == "conferir-leitor" and not resto:
         conferem, problemas = conferir_leitor()
-        print(f"documentos do leitor com o SHA-256 da lista pública: {conferem}")
+        print(f"documentos do leitor com o SHA-256 do inventário: {conferem}")
         if problemas:
             print("não conferem (o passo para):\n" + "\n".join(problemas))
         return 1 if problemas else 0

@@ -18,7 +18,14 @@ do ENET em `cvm/enet-documentos/<data do download>/` do `chiocca-dados-privados`
 `cvm/enet/textos/<data do download>/` do `dados-brutos`; cada arquivo ganha a linha no manifesto da pasta e a linha no
 manifesto do `dados-brutos`, que diz onde está. A marca de recuperado no inventário continua feita à mão.
 
-Uso: `python -m chiocca.recuperacao PASTA [--dados-brutos CLONE --privados CLONE]` (grava `PASTA/recuperacao.json`).
+Os documentos do leitor (decisão de Roberto de 21/12/2026): com `--leitor`, baixa uma vez, pelas funções versionadas
+do leitor, as notas explicativas e o relatório do auditor dos 96 documentos da demonstração publicada no gh-pages e
+compara cada SHA-256 com o da leitura documental dela, a lista dos bytes de 11/11/2026. O que bater é guardado como
+recuperado, nas mesmas pastas de conjunto; o que já está guardado (o documento 112049, de 15/12/2026) não é guardado
+de novo. A lista vai para o inventário, de onde o job manual do BR-03 confere os documentos.
+
+Uso: `python -m chiocca.recuperacao PASTA [--leitor DEMO] [--dados-brutos CLONE --privados CLONE]` (grava
+`PASTA/recuperacao.json`; DEMO é a pasta `demo/` do gh-pages).
 """
 
 from __future__ import annotations
@@ -151,6 +158,67 @@ def recupera(pasta: Path, raiz: Path = RAIZ) -> list[dict[str, Any]]:
     return out
 
 
+TIPOS_DO_LEITOR = {"notas": "enet_notas", "relatorio": "enet_relatorio"}
+
+
+def lista_da_demonstracao(demo: Path) -> list[dict[str, str]]:
+    """(número do documento, tipo, SHA-256) de cada documento do leitor, da leitura documental das investigações da
+    demonstração publicada no gh-pages (`leitura_documental.documento`): os bytes baixados em 11/11/2026."""
+    por: dict[tuple[str, str], str] = {}
+    for arq in sorted(demo.glob("investigacoes/*/*/*/*.json")):
+        doc = (json.loads(arq.read_text(encoding="utf-8")).get("leitura_documental") or {}).get("documento") or {}
+        num = str(doc.get("num_doc") or "")
+        for tipo in TIPOS_DO_LEITOR:
+            s = (doc.get(tipo) or {}).get("sha256")
+            if num and s and por.setdefault((num, tipo), s) != s:
+                raise SystemExit(f"recuperação: a demonstração tem dois SHA-256 para o documento {num} ({tipo})")
+    return [
+        {"num_doc": n, "tipo": t, "sha256": s}
+        for (n, t), s in sorted(por.items(), key=lambda x: (int(x[0][0]), x[0][1]))
+    ]
+
+
+def recupera_leitor(pasta: Path, demo: Path) -> list[dict[str, Any]]:
+    """Baixa uma vez cada documento da lista, pelas funções versionadas do leitor, e compara com o SHA-256 da lista.
+
+    Uma execução interrompida é retomada na mesma pasta: o cache do leitor que ficou nela (`enet_documentos/`) é
+    reaproveitado pelas próprias funções do leitor, que conferem cada arquivo pelo SHA-256 do meta; o que já veio não é
+    baixado de novo. Qualquer outro arquivo na pasta (como o `recuperacao.json` de uma execução que terminou) recusa."""
+    from chiocca.v2.leitor import enet_documentos
+
+    if pasta.exists() and any(x.name != "enet_documentos" for x in pasta.iterdir()):
+        raise SystemExit(f"recuperação: {pasta} não está vazia")
+    pasta.mkdir(parents=True, exist_ok=True)
+    cache = pasta / "enet_documentos"
+    out = []
+    for d in lista_da_demonstracao(demo):
+        alvo = {"sha256": d["sha256"], "fonte": TIPOS_DO_LEITOR[d["tipo"]], "num_doc": d["num_doc"], "tipo": d["tipo"]}
+        conteudo: bytes | None
+        try:
+            if d["tipo"] == "notas":
+                conteudo, meta = enet_documentos.notas(d["num_doc"], pasta=cache)
+            else:
+                texto, meta = enet_documentos.relatorio_do_auditor(d["num_doc"], pasta=cache)
+                conteudo = None if texto is None else texto.encode("utf-8")
+        except enet_documentos.FalhaDocumento as e:
+            out.append(compara(alvo, None, bate=False, motivo=f"falha no download ({type(e).__name__})"))
+            continue
+        if conteudo is None:
+            out.append(compara(alvo, None, bate=False, motivo="o ENET não tem o grupo"))
+            continue
+        arquivo = f"enet_documentos/{d['num_doc']}/{meta.get('arquivo', '')}"
+        out.append(compara(alvo, conteudo, url=meta.get("url"), baixado_em_utc=meta.get("baixado_em_utc"),
+                           arquivo=arquivo))  # fmt: skip
+    (pasta / "recuperacao.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
+def ja_guardados(dados_brutos: Path) -> set[str]:
+    """Os SHA-256 que o manifesto do `dados-brutos` já tem (no branch ou no privado): não são guardados de novo."""
+    with (dados_brutos / "manifesto.csv").open(encoding="utf-8", newline="") as f:
+        return {r["sha256"] for r in csv.DictReader(f)}
+
+
 def destino(r: Mapping[str, Any]) -> tuple[str, str]:
     """O repositório e o caminho de um recuperado nas pastas de conjunto do mapa dos arquivos (mudança e)."""
     from chiocca.enet_guardado import DOCUMENTOS_DO_ENET, DOCUMENTOS_DO_IPE, PRIVADOS, TEXTOS
@@ -212,16 +280,21 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("pasta", type=Path)
     ap.add_argument("--dados-brutos", type=Path, help="cópia de trabalho do dados-brutos, para guardar o que bater")
     ap.add_argument("--privados", type=Path, help="cópia de trabalho do chiocca-dados-privados, para os PDFs")
+    ap.add_argument("--leitor", type=Path, help="a pasta demo/ do gh-pages: os documentos do leitor da lista dela")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
     if (a.dados_brutos is None) != (a.privados is None):
         ap.error("--dados-brutos e --privados vão juntos")
     pasta = a.pasta.resolve()
-    resultados = recupera(pasta)
+    resultados = recupera(pasta) if a.leitor is None else recupera_leitor(pasta, a.leitor.resolve())
     for r in resultados:
         estado = "bate" if r.get("bate") else ("não bate" if r.get("bate") is False else "—")
-        print(r["sha256"][:12], r["fonte"], estado)
+        print(r["sha256"][:12], r["fonte"], r.get("num_doc", ""), estado)
     if a.dados_brutos is not None:
-        for linha in guarda_recuperados(resultados, pasta, a.dados_brutos, a.privados):
+        guardar = resultados
+        if a.leitor is not None:  # o que já está guardado não é guardado de novo
+            ja = ja_guardados(a.dados_brutos)
+            guardar = [r for r in resultados if r["sha256"] not in ja]
+        for linha in guarda_recuperados(guardar, pasta, a.dados_brutos, a.privados):
             print("guardado:", linha["caminho"] or linha["onde"])
     return 0
 
