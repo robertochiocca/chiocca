@@ -1,0 +1,2 @@
+arquivo,origem,gerado_em_utc,guardado_em,bytes,sha256,nota
+recuperacao.json,a pasta da recuperação (PASTA/recuperacao.json),2026-12-21T17:25:00Z,2026-12-21,120832,0a5fbd601f00148b835c690c9cc7e033153eee4b22a7432c3d99159026513ae0,"gerado por python -m chiocca.recuperacao --leitor em 21/12/2026 (para cada arquivo dos documentos do leitor, o SHA-256 baixado e se bateu com o da demonstração; sem valor por companhia) e guardado no mesmo dia"
