@@ -1,41 +1,95 @@
 #!/usr/bin/env bash
-# Envio de um commit (regras de Roberto de 08/12/2026). Todo envio passa por aqui.
+# Envio num comando só (regras de Roberto de 08/12/2026; decisão de Roberto de 21/12/2026). Todo envio passa por aqui.
 #
-# Só envia o commit se:
-# 1. a suíte Python inteira rodou nele: o arquivo da suíte começa com "commit <hash completo>", a última linha é
-#    "EXIT 0" e não há nenhum FAILED; e, no mesmo arquivo, rodados no mesmo commit, ruff check chiocca tests,
-#    black --check chiocca tests e mypy chiocca tests, cada um com a linha do código de saída ("RUFF 0", "BLACK 0" e
-#    "MYPY 0"), uma vez só e em 0, como o CI confere (decisão de Roberto de 14/12/2026);
-# 2. a mensagem termina com a linha da direção, sozinha, depois de uma linha em branco, sem Co-Authored-By, sem link
-#    de sessão do claude.ai e sem "Generated with";
-# 3. é um commit só por cima do ramo remoto (um commit por envio), sem reescrever nada já enviado;
-# 4. com PASTA, o commit só muda arquivos dentro dela.
+# Nesta ordem, parando no primeiro erro sem enviar nada:
+# 1. as conferências:
+#    a. a mensagem termina com a linha da direção, sozinha, depois de uma linha em branco, sem Co-Authored-By, sem link
+#       de sessão do claude.ai e sem "Generated with";
+#    b. é um commit só por cima do ramo remoto (um commit por envio), sem reescrever nada já enviado; com PASTA, o
+#       commit só muda arquivos dentro dela;
+#    c. o que estiver pendente nas cópias de trabalho do dados-brutos e do chiocca-dados-privados ganha um commit local,
+#       ainda sem envio, para que a trava e a verificação vejam o que vai ser enviado; no privado, cada arquivo novo ou
+#       mudado de mais de 50 MB (52.428.800 bytes) vai pelo Git LFS;
+#    d. numa cópia de trabalho temporária do commit: ruff check, black --check e mypy em 0, a suíte Python inteira com
+#       EXIT 0 e nenhum FAILED e a trava do inventário (python -m chiocca.inventario_dados_brutos --conferir), tudo
+#       gravado no arquivo da suíte, que fica (o caminho sai no fim);
+#    e. a verificação de fim de sessão (python -m chiocca.mapa_dos_arquivos --fim-de-sessao --envio SHA), com as duas
+#       cópias de dados: nada só no ambiente, fora o que este envio leva;
+#    f. o ensaio de cada envio (git push --dry-run): cada remoto aceita sem force push;
+# 2. o envio, sem force push, dos commits pendentes do dados-brutos e do chiocca-dados-privados;
+# 3. o envio do commit.
+# No fim, o SHA de cada envio.
 #
 # No gh-pages (publicação, decisão de Roberto de 09/12/2026), a suíte é a do commit de onde o site foi montado: a
 # primeira linha da mensagem diz "site do commit <hash>", e esse commit já tem de estar num ramo remoto.
 #
-# Uso: scripts/envia.sh SHA ARQUIVO_DA_SUITE [RAMO [PASTA]]
+# Uso: scripts/envia.sh SHA [RAMO [PASTA]]
 #   O ramo padrão é o ramo atual; o remoto é o origin do repositório da pasta atual.
-#   Para gerar o arquivo da suíte, veja scripts/README.md.
+#   As cópias de trabalho dos dados: CHIOCCA_DADOS_BRUTOS (padrão: a do branch dados-brutos neste clone, pelo git
+#   worktree list) e CHIOCCA_PRIVADOS (padrão: ../chiocca-dados-privados); sem a cópia, nada a enviar dela.
+#   O arquivo da suíte vai para CHIOCCA_SUITES (padrão: a pasta temporária do sistema).
 set -euo pipefail
 
 LINHA="Desenvolvido com um agente de IA sob a direção de Roberto Chiocca · Built with an AI agent under Roberto Chiocca's direction"
+LFS_ACIMA=52428800
 
 recusa() {
     echo "RECUSADO: $1" >&2
     exit 1
 }
 
-[ $# -ge 2 ] && [ $# -le 4 ] || recusa "uso: scripts/envia.sh SHA ARQUIVO_DA_SUITE [RAMO [PASTA]]"
+empurra() {  # empurra PASTA REF RAMO: envia sem force push, com até 4 tentativas se a rede falhar
+    local i saida
+    for i in 1 2 3 4; do
+        if saida=$(git -C "$1" push -u origin "$2:refs/heads/$3" 2>&1); then
+            printf '%s\n' "$saida"
+            return 0
+        fi
+        printf '%s\n' "$saida" >&2
+        if printf '%s\n' "$saida" | grep -q "rejected\]"; then
+            echo "FALHOU: o remoto de $(basename "$1") recusou o envio a $3; nada é reescrito (sem force push)" >&2
+            exit 1
+        fi
+        sleep $((2 ** i))
+    done
+    echo "FALHOU: o envio de $(basename "$1") a $3 não passou depois de 4 tentativas" >&2
+    exit 1
+}
+
+ensaia() {  # ensaia PASTA REF RAMO: o envio sem enviar (--dry-run), para recusar antes de enviar qualquer coisa
+    git -C "$1" push --dry-run --no-verify -q origin "$2:refs/heads/$3" >/dev/null 2>&1 \
+        || recusa "o remoto de $(basename "$1") não aceitaria o envio a $3 sem force push (ensaio)"
+}
+
+[ $# -ge 1 ] && [ $# -le 3 ] || recusa "uso: scripts/envia.sh SHA [RAMO [PASTA]]"
 cd "$(git rev-parse --show-toplevel)"
+raiz=$(pwd)
 sha=$(git rev-parse --verify --quiet "$1^{commit}") || recusa "commit $1 não existe"
 curto=$(git rev-parse --short=7 "$sha")
-suite=$2
-ramo=${3:-$(git rev-parse --abbrev-ref HEAD)}
-pasta=${4:-}
+ramo=${2:-$(git rev-parse --abbrev-ref HEAD)}
+pasta=${3:-}
 [ "$ramo" != "HEAD" ] || recusa "sem ramo atual: diga o ramo"
 
-# 1. A suíte: a do próprio commit; no gh-pages, a do commit de onde o site foi montado.
+# 1a. A mensagem.
+msg=$(git log -1 --format=%B "$sha" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')
+[ "$(printf '%s\n' "$msg" | tail -n 1)" = "$LINHA" ] || recusa "a mensagem não termina com a linha da direção"
+[ "$(printf '%s\n' "$msg" | tail -n 2 | head -n 1)" = "" ] || recusa "falta a linha em branco antes da linha da direção"
+if printf '%s\n' "$msg" | grep -qiE "co-authored-by|claude\.ai/code|generated with"; then
+    recusa "linha proibida na mensagem (Co-Authored-By, link de sessão ou Generated with)"
+fi
+
+# 1b. Um commit só por cima do ramo remoto; com PASTA, nada fora dela muda.
+git fetch -q origin "$ramo" || recusa "o ramo remoto $ramo não foi lido"
+remoto=$(git rev-parse FETCH_HEAD)
+pai=$(git rev-parse "$sha^" 2>/dev/null) || recusa "$curto não tem pai"
+[ "$pai" = "$remoto" ] || recusa "$curto não é um commit só por cima de origin/$ramo ($remoto)"
+if [ -n "$pasta" ]; then
+    pasta=${pasta%/}/
+    fora=$(git diff --name-only --no-renames "$pai" "$sha" | grep -vc "^$pasta" || true)
+    [ "$fora" = "0" ] || recusa "$curto muda $fora arquivo(s) fora de $pasta"
+fi
+
+# A suíte: a do próprio commit; no gh-pages, a do commit de onde o site foi montado.
 alvo=$sha
 if [ "$ramo" = "gh-pages" ]; then
     ref=$(git log -1 --format=%s "$sha" | sed -nE 's/.*site do commit ([0-9a-f]{7,40}).*/\1/p')
@@ -46,44 +100,123 @@ if [ "$ramo" = "gh-pages" ]; then
     [ "$n" != "0" ] || recusa "o commit do site $ref não está em nenhum ramo remoto"
 fi
 alvo_curto=$(git rev-parse --short=7 "$alvo")
-[ -f "$suite" ] || recusa "a suíte não rodou em $alvo_curto ($suite não existe)"
-[ "$(head -n 1 "$suite")" = "commit $alvo" ] || recusa "$suite não é a suíte de $alvo_curto (primeira linha)"
-[ "$(tail -n 1 "$suite")" = "EXIT 0" ] || recusa "a suíte de $alvo_curto não terminou com EXIT 0"
-[ "$(grep -c FAILED "$suite" || true)" = "0" ] || recusa "há FAILED na suíte de $alvo_curto"
-for ferramenta in RUFF BLACK MYPY; do
-    nome=$(printf '%s' "$ferramenta" | tr '[:upper:]' '[:lower:]')
-    saidas=$(grep -E "^$ferramenta -?[0-9]+\$" "$suite" || true)
-    [ -n "$saidas" ] || recusa "falta a saída do $nome na suíte de $alvo_curto"
-    [ "$(printf '%s\n' "$saidas" | wc -l | tr -d ' ')" = "1" ] || recusa "a saída do $nome aparece mais de uma vez"
-    [ "$saidas" = "$ferramenta 0" ] || recusa "o $nome de $alvo_curto não terminou em 0 ($saidas)"
-done
 
-# 2. A mensagem.
-msg=$(git log -1 --format=%B "$sha" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')
-[ "$(printf '%s\n' "$msg" | tail -n 1)" = "$LINHA" ] || recusa "a mensagem não termina com a linha da direção"
-[ "$(printf '%s\n' "$msg" | tail -n 2 | head -n 1)" = "" ] || recusa "falta a linha em branco antes da linha da direção"
-if printf '%s\n' "$msg" | grep -qiE "co-authored-by|claude\.ai/code|generated with"; then
-    recusa "linha proibida na mensagem (Co-Authored-By, link de sessão ou Generated with)"
-fi
-
-# 3. Um commit só por cima do ramo remoto.
-git fetch -q origin "$ramo" || recusa "o ramo remoto $ramo não foi lido"
-remoto=$(git rev-parse FETCH_HEAD)
-pai=$(git rev-parse "$sha^" 2>/dev/null) || recusa "$curto não tem pai"
-[ "$pai" = "$remoto" ] || recusa "$curto não é um commit só por cima de origin/$ramo ($remoto)"
-
-# 4. Com PASTA, nada fora dela muda.
-if [ -n "$pasta" ]; then
-    pasta=${pasta%/}/
-    fora=$(git diff --name-only --no-renames "$pai" "$sha" | grep -vc "^$pasta" || true)
-    [ "$fora" = "0" ] || recusa "$curto muda $fora arquivo(s) fora de $pasta"
-fi
-
-for i in 1 2 3 4; do
-    if git push -u origin "$sha:refs/heads/$ramo"; then
-        exit 0
+# 1c. O pendente das cópias de dados ganha um commit local, ainda sem envio.
+dados_brutos=${CHIOCCA_DADOS_BRUTOS:-$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/dados-brutos"{print w}')}
+privados=${CHIOCCA_PRIVADOS:-$(dirname "$raiz")/chiocca-dados-privados}
+copias=()
+for copia in "$dados_brutos" "$privados"; do
+    if [ -n "$copia" ] && [ -e "$copia/.git" ]; then
+        copias+=("$copia")
     fi
-    sleep $((2 ** i))
 done
-echo "FALHOU: o envio não passou depois de 4 tentativas" >&2
-exit 1
+for copia in "${copias[@]}"; do
+    nome=$(basename "$copia")
+    [ -z "$(git -C "$copia" status --porcelain)" ] && continue
+    if [ "$copia" = "$privados" ]; then
+        grandes=()
+        while IFS= read -r -d '' linha; do
+            caminho=${linha:3}
+            if [ -f "$copia/$caminho" ] && [ "$(stat -c %s "$copia/$caminho")" -gt "$LFS_ACIMA" ]; then
+                filtro=$(git -C "$copia" check-attr filter -- "$caminho" | sed 's/.*: filter: //')
+                [ "$filtro" = "lfs" ] || grandes+=("$caminho")
+            fi
+        done < <(git -C "$copia" status --porcelain -uall -z --no-renames)
+        if [ ${#grandes[@]} -gt 0 ]; then
+            git lfs version >/dev/null 2>&1 || recusa "há arquivo de mais de 50 MB no privado e o Git LFS não está instalado"
+            git -C "$copia" lfs install --local >/dev/null || recusa "o Git LFS não foi ligado em $nome"
+            for g in "${grandes[@]}"; do
+                git -C "$copia" lfs track --filename "$g" >/dev/null || recusa "o Git LFS não passou a seguir $g"
+            done
+        fi
+    fi
+    git -C "$copia" add -A || recusa "o pendente de $nome não entrou no commit"
+    if [ "$copia" = "$privados" ]; then
+        for g in "${grandes[@]}"; do
+            [ "$(git -C "$copia" check-attr filter -- "$g" | sed 's/.*: filter: //')" = "lfs" ] \
+                || recusa "$g tem mais de 50 MB e não vai pelo Git LFS"
+        done
+    fi
+    lista=$(git -C "$copia" diff --cached --name-status | sed 's/^/- /')
+    git -C "$copia" commit -q -F - <<EOF || recusa "o commit do pendente de $nome não foi feito"
+Arquivos pendentes, enviados com o commit $curto do $ramo
+
+O que estava pendente na cópia de trabalho (scripts/envia.sh):
+
+$lista
+
+$LINHA
+EOF
+    echo "commit local do pendente de $nome: $(git -C "$copia" rev-parse HEAD)"
+done
+
+# 1d. A suíte, ruff, black, mypy e a trava, numa cópia de trabalho temporária do commit.
+temporaria=$(mktemp -d)
+trap 'git -C "$raiz" worktree remove --force "$temporaria/codigo" >/dev/null 2>&1 || true; rm -rf "$temporaria"' EXIT
+git worktree add -q --detach "$temporaria/codigo" "$alvo" || recusa "a cópia de trabalho temporária não foi criada"
+pasta_das_suites=${CHIOCCA_SUITES:-${TMPDIR:-/tmp}}
+mkdir -p "$pasta_das_suites"
+suite="$pasta_das_suites/suite_$alvo_curto.txt"
+echo "suíte de $alvo_curto rodando (o arquivo: $suite)"
+(cd "$temporaria/codigo" && {
+    echo "commit $alvo"
+    ruff check chiocca tests; echo "RUFF $?"
+    black --check chiocca tests; echo "BLACK $?"
+    mypy chiocca tests; echo "MYPY $?"
+    python -m chiocca.inventario_dados_brutos --conferir; echo "TRAVA $?"
+    python -m pytest -q -p no:cacheprovider; echo "EXIT $?"
+} > "$suite" 2>&1) || true
+[ "$(head -n 1 "$suite")" = "commit $alvo" ] || recusa "$suite não é a suíte de $alvo_curto (primeira linha)"
+[ "$(tail -n 1 "$suite")" = "EXIT 0" ] || recusa "a suíte de $alvo_curto não terminou com EXIT 0 ($suite)"
+[ "$(grep -c FAILED "$suite" || true)" = "0" ] || recusa "há FAILED na suíte de $alvo_curto ($suite)"
+for ferramenta in RUFF BLACK MYPY TRAVA; do
+    case $ferramenta in
+        TRAVA) nome="a trava do inventário" ;;
+        *) nome="o $(printf '%s' "$ferramenta" | tr '[:upper:]' '[:lower:]')" ;;
+    esac
+    saidas=$(grep -E "^$ferramenta -?[0-9]+\$" "$suite" || true)
+    [ -n "$saidas" ] || recusa "falta a linha $ferramenta na suíte de $alvo_curto ($suite)"
+    [ "$(printf '%s\n' "$saidas" | wc -l | tr -d ' ')" = "1" ] || recusa "a linha $ferramenta aparece mais de uma vez"
+    [ "$saidas" = "$ferramenta 0" ] || recusa "$nome de $alvo_curto não terminou em 0 ($saidas; $suite)"
+done
+
+# 1e. A verificação de fim de sessão, sem contar o que este envio leva.
+repositorios=()
+for copia in "${copias[@]}"; do
+    repositorios+=(--repositorio "$copia")
+done
+python -m chiocca.mapa_dos_arquivos --fim-de-sessao --envio "$sha" "${repositorios[@]}" \
+    || recusa "a verificação de fim de sessão achou algo só no ambiente"
+
+# 1f. O ensaio de cada envio (--dry-run): o remoto aceita sem force push?
+for copia in "${copias[@]}"; do
+    if [ -n "$(git -C "$copia" rev-list HEAD --not --remotes)" ]; then
+        ramo_da_copia=$(git -C "$copia" rev-parse --abbrev-ref HEAD)
+        [ "$ramo_da_copia" != "HEAD" ] || recusa "$(basename "$copia") está sem ramo atual"
+        ensaia "$copia" HEAD "$ramo_da_copia"
+    fi
+done
+ensaia "$raiz" "$sha" "$ramo"
+
+# 2. O envio dos commits pendentes das cópias de dados, sem force push.
+enviados=()
+for copia in "${copias[@]}"; do
+    nome=$(basename "$copia")
+    if [ -z "$(git -C "$copia" rev-list HEAD --not --remotes)" ]; then
+        enviados+=("$nome: nada pendente")
+        continue
+    fi
+    ramo_da_copia=$(git -C "$copia" rev-parse --abbrev-ref HEAD)
+    empurra "$copia" HEAD "$ramo_da_copia"
+    enviados+=("$nome ($ramo_da_copia): $(git -C "$copia" rev-parse HEAD)")
+done
+
+# 3. O envio do commit.
+empurra "$raiz" "$sha" "$ramo"
+enviados+=("$(basename "$raiz") ($ramo): $sha")
+
+echo "Enviado:"
+for e in "${enviados[@]}"; do
+    echo "  $e"
+done
+echo "Suíte: $suite"

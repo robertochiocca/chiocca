@@ -264,5 +264,6 @@ def test_pendencias_do_git(tmp_path: Path, identidade: None) -> None:
     _git(clone, "commit", "-q", "-m", "segundo")
     p = m.pendencias_do_git(clone)
     assert len(p) == 1 and re.fullmatch(r"clone: commit [0-9a-f]{7} não enviado", p[0])
+    assert m.pendencias_do_git(clone, m.nao_enviados(clone)) == []  # levado pelo envio em curso (scripts/envia.sh)
     _git(clone, "push", "-q", "origin", "HEAD")
     assert m.pendencias_do_git(clone) == []

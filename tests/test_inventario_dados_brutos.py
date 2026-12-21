@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+from pathlib import Path
 
 import pytest
 
@@ -273,3 +274,38 @@ def test_a_base_e_o_armazem_guardados_pela_excecao_de_21_12(inv: dict) -> None:
     for i in excecao.values():
         assert "exceção única" in i["afeta"]["pt"] and "one-off exception" in i["afeta"]["en"]
         assert "só no ambiente" not in i["afeta"]["pt"]
+
+
+def test_do_branch_le_o_local_so_quando_ele_tem_o_remoto_inteiro(tmp_path: Path) -> None:
+    """O envio (scripts/envia.sh, decisão de Roberto de 21/12/2026) faz o commit do pendente do dados-brutos antes das
+    conferências e o envia antes do commit do main: a trava lê o que vai ser enviado. Um local atrasado não conta."""
+    import os
+    import subprocess
+
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_AUTHOR_NAME="t", GIT_COMMITTER_NAME="t",
+               GIT_AUTHOR_EMAIL="t@exemplo.invalid", GIT_COMMITTER_EMAIL="t@exemplo.invalid")  # fmt: skip
+
+    def git(pasta: Path, *args: str) -> None:
+        subprocess.run(["git", *args], cwd=pasta, check=True, capture_output=True, env=env)
+
+    remoto, clone = tmp_path / "remoto.git", tmp_path / "clone"
+    git(tmp_path, "init", "-q", "--bare", "-b", "dados-brutos", str(remoto))
+    git(tmp_path, "init", "-q", "-b", "dados-brutos", str(clone))
+    git(clone, "remote", "add", "origin", str(remoto))
+
+    def commit(texto: str) -> None:
+        (clone / "manifesto.csv").write_text(texto, encoding="utf-8")
+        git(clone, "add", "manifesto.csv")
+        git(clone, "commit", "-q", "-m", texto)
+
+    commit("um\n")
+    git(clone, "push", "-q", "origin", "dados-brutos")
+    assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "um\n"
+    commit("dois\n")  # à frente do remoto: vai no mesmo envio
+    assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "dois\n"
+    git(clone, "push", "-q", "origin", "dados-brutos")
+    git(clone, "reset", "-q", "--hard", "HEAD~1")  # atrasado em relação ao remoto
+    assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "dois\n"
+    git(clone, "commit", "-q", "--allow-empty", "-m", "outro")  # divergente: vale o remoto
+    assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "dois\n"

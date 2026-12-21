@@ -310,25 +310,36 @@ def classifica_o_ambiente(
     return out
 
 
-def pendencias_do_git(raiz: Path) -> list[str]:
+def nao_enviados(raiz: Path, ref: str = "HEAD") -> list[str]:
+    """Os commits de `ref` que não estão em nenhum branch remoto."""
+    return _git_linhas(raiz, "rev-list", ref, "--not", "--remotes")
+
+
+def pendencias_do_git(raiz: Path, levados: Iterable[str] = ()) -> list[str]:
     """No clone `raiz`: os arquivos fora do Git (e fora do .gitignore), os alterados sem commit e os commits que não
-    estão em nenhum branch remoto."""
+    estão em nenhum branch remoto, fora os `levados` pelo envio em curso (scripts/envia.sh)."""
+    levados = set(levados)
     nome = raiz.name
     out = [f"{nome}: {x[3:]} (fora do Git)" for x in _git_linhas(raiz, "status", "--porcelain", "-uall")
            if x.startswith("??")]  # fmt: skip
     out += [f"{nome}: {x[3:]} (alterado sem commit)" for x in _git_linhas(raiz, "status", "--porcelain")
             if not x.startswith("??")]  # fmt: skip
-    out += [f"{nome}: commit {c[:7]} não enviado" for c in _git_linhas(raiz, "rev-list", "HEAD", "--not", "--remotes")]
+    out += [f"{nome}: commit {c[:7]} não enviado" for c in nao_enviados(raiz) if c not in levados]
     return out
 
 
-def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = ()) -> tuple[str, bool]:
-    """O texto da verificação e se não há nada só no ambiente."""
+def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = (), envio: str | None = None) -> tuple[str, bool]:
+    """O texto da verificação e se não há nada só no ambiente. Com `envio` (scripts/envia.sh, decisão de Roberto de
+    21/12/2026), não contam como pendência o commit enviado (e o que ele tem por baixo, ainda não enviado) nem os
+    commits ainda não enviados dos `repositorios`, que o mesmo envio leva antes dele."""
     mapa = le(raiz)
     arquivos = arquivos_do_ambiente(mapa, raiz)
     shas = {a: _sha256(raiz / a) for a in arquivos}
     c = classifica_o_ambiente(shas, guardados(raiz), [r["padrao"] for r in mapa["regeraveis"]], conferidos(raiz))
-    pendencias = [x for r in (raiz, *repositorios) for x in pendencias_do_git(r)]
+    levados = {r: nao_enviados(r) for r in repositorios} if envio else {}
+    if envio:
+        levados[raiz] = nao_enviados(raiz, envio)
+    pendencias = [x for r in (raiz, *repositorios) for x in pendencias_do_git(r, levados.get(r, ()))]
     bytes_ = sum((raiz / a).stat().st_size for a in arquivos)
     linhas = [
         "Verificação de fim de sessão (mudança g do mapa dos arquivos)",
@@ -340,6 +351,10 @@ def fim_de_sessao(raiz: Path = RAIZ, repositorios: Sequence[Path] = ()) -> tuple
     linhas += [f"  {a} ({(raiz / a).stat().st_size} bytes, SHA-256 {shas[a][:12]}…)" for a in c["so_no_ambiente"]]
     linhas.append(f"pendências do Git: {len(pendencias)}")
     linhas += [f"  {x}" for x in pendencias]
+    if envio:
+        no_envio = [f"{r.name}: commit {s[:7]}" for r, lista in levados.items() for s in lista]
+        linhas.append(f"no mesmo envio (scripts/envia.sh), ainda não enviados: {len(no_envio)}")
+        linhas += [f"  {x}" for x in no_envio]
     nada = not c["so_no_ambiente"] and not pendencias
     total = len(c["so_no_ambiente"]) + len(pendencias)
     linhas.append(NADA if nada else f"{total} itens só no ambiente")
@@ -518,6 +533,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--documentos", action="store_true", help="regera os documentos do JSON e dos manifestos")
     ap.add_argument("--fim-de-sessao", action="store_true", help="a verificação de fim de sessão (mudança g)")
     ap.add_argument("--repositorio", action="append", type=Path, default=[], help="outro clone a conferir no Git")
+    ap.add_argument("--envio", metavar="SHA", help="no envio (scripts/envia.sh): o que ele leva não é pendência")
     ap.add_argument("--conferir-regeracao", type=Path, metavar="CLONE",
                     help="compara os regeráveis do ambiente com os refeitos em CLONE e registra os iguais")  # fmt: skip
     args = ap.parse_args(argv)
@@ -534,7 +550,7 @@ def main(argv: list[str] | None = None) -> int:
         grava_documentos()
         return 0
     if args.fim_de_sessao:
-        texto, nada = fim_de_sessao(RAIZ, args.repositorio)
+        texto, nada = fim_de_sessao(RAIZ, args.repositorio, args.envio)
         print(texto)
         return 0 if nada else 1
     ap.print_help()

@@ -109,8 +109,13 @@ def _git(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
 
 
 def do_branch(raiz: Path, branch: str, caminho: str) -> str:
-    """Um arquivo de um branch de dados (o remoto, se houver; senão o local). Sem o branch, a trava não roda."""
-    for ref in (f"origin/{branch}", branch):
+    """Um arquivo de um branch de dados: o do remoto; o do local quando o local tem o remoto inteiro e está à frente
+    (os commits que o scripts/envia.sh envia antes do commit do main, decisão de Roberto de 21/12/2026); sem remoto, o
+    do local. Sem o branch, a trava não roda."""
+    refs = [f"origin/{branch}", branch]
+    if _git(raiz, "merge-base", "--is-ancestor", f"origin/{branch}", branch) is not None:
+        refs.reverse()  # o local contém o remoto (igual ou à frente)
+    for ref in refs:
         b = _git(raiz, "show", f"{ref}:{caminho}")
         if b is not None:
             return b.decode("utf-8")
