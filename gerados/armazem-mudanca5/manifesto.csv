@@ -1,0 +1,2 @@
+arquivo,origem,gerado_em_utc,guardado_em,bytes,sha256,nota
+manifesto.json,data/armazem_mudanca5/manifesto.json,2026-12-09T00:03:40Z,2026-12-21,17437,9db00fb532ee8ff43facf85d32f384bfb045018440c779b10547f7f6e83105c7,"gerado no ambiente e guardado depois do dia em que foi gerado, pela exceção única aprovada por Roberto em 2026-12-21 (o SHA-256 do inventário garante que os bytes são os mesmos)"
