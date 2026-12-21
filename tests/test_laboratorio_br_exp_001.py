@@ -21,6 +21,7 @@ from chiocca import cdi, grupos, metricas, sinais_amostra, variaveis
 from chiocca.laboratorio import brasil, eua, ficha_br, procedencia, registro, reserva_br, saida
 from chiocca.laboratorio.brasil import br_exp_001 as x
 from chiocca.laboratorio.brasil import br_exp_001_textos as textos
+from chiocca.laboratorio.eua import us_exp_010_textos as eua_textos
 from tests.test_v2_docs import numeros
 
 COLUNAS = ["dt_refer", "cd_cvm", "demonstracao", "ordem", "cd_conta", "ds_conta", "valor"]
@@ -620,6 +621,61 @@ def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
     ]
     with pytest.raises(ValueError, match="o DPO e o juro não mudam"):
         x.relatorio(outro, "pt")
+
+
+DECISAO_DE_21_12 = {"pt": x.RAIZ / "docs" / "laboratorio-brasil.md", "en": x.RAIZ / "docs" / "en" / "brazil-lab.md"}
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_decisao_de_roberto_de_21_12_com_os_numeros_dos_dois_resultados(lang: str) -> None:
+    """A decisão de Roberto de 21/12/2026 na fila do Brasil: cada número sai do JSON do BR-EXP-001 ou do US-EXP-010."""
+    br = json.loads((ficha_br.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json").read_text(encoding="utf-8"))
+    us = json.loads((registro.RESULTADOS / "US-EXP-010-v1.json").read_text(encoding="utf-8"))
+    med, g, uni = textos._partes(br)["med"], textos._partes(br)["g"], br["universo"]
+    avaliadas = br["conferencias"]["execucao_limpa_contra_o_estudo_1"]["avaliadas"]
+    med_us = eua_textos._partes(us)["med"]
+    i, pct, pp = (lambda v: textos._i(v, lang)), (lambda v: textos._pct(v, lang)), (lambda v: textos._pp(v, lang))
+    ms_us, el_us = med_us[("despesa", "mscore", 0.01)]["empresa_anos"], us["elegibilidade"]["despesa"]["empresa_anos"]
+    assert 0.2 < ms_us / el_us < 0.3  # "cerca de um quarto"
+    d_us = [pp(med_us[("despesa", "v1", t)]["diferenca"]) for t in (0.01, 0.02, 0.05, 0.10)]
+    assert all(abs(med_us[("despesa", "v1", t)]["diferenca"]) < 0.002 for t in (0.01, 0.02, 0.05))  # "quase não"
+    antes = [pct(med[(m, "v1", 0.01)]["taxa_antes"]) for m in x.MECANICAS]
+    assert all(abs(med[(m, "v1", 0.01)]["taxa_antes"] - 0.5) < 0.1 for m in x.MECANICAS)  # "perto de 50%"
+    gx = textos._num(g[0.01]["g_sobre_ativo_mediana"] / 0.01, lang, 1)
+    doc = DECISAO_DE_21_12[lang].read_text(encoding="utf-8")
+    if lang == "pt":
+        esperado = [
+            "Roberto aceitou o resultado como está em 21/12/2026.",
+            "não muda o estudo 2, a política de sinais nem o produto",
+            f"o M-score é calculável em {i(med[('despesa', 'mscore', 0.01)]['empresa_anos'])} das "
+            f"{i(br['elegibilidade']['despesa']['empresa_anos'])} empresa-anos da despesa",
+            f"cerca de um quarto das elegíveis da despesa ({i(ms_us)} de {i(el_us)})",
+            f"({d_us[0]}, {d_us[1]} e {d_us[2]} em 1%, 2% e 5%, e {d_us[3]} em 10%)",
+            "A comparação entre os dois países é só descrição",
+            f"({pct(uni['taxa_de_alerta_do_v1'])} no universo; {antes[0]}, {antes[1]} e {antes[2]} nas elegíveis",
+            "reage à manipulação, mas não que ele seja seletivo",
+            f"a receita fictícia é {gx} vezes o lucro injetado na mediana",
+            f"as {i(uni['empresa_anos'])} linhas, contra as {i(avaliadas)} empresa-anos do estudo 1 "
+            f"({i(uni['empresa_anos'] - avaliadas)} pares de companhia e exercício com duas datas de referência)",
+        ]
+    else:
+        esperado = [
+            "Roberto accepted the result as it is on 2026-12-21.",
+            "it does not change study 2, the signal policy or the product",
+            f"the M-score is computable in {i(med[('despesa', 'mscore', 0.01)]['empresa_anos'])} of the "
+            f"{i(br['elegibilidade']['despesa']['empresa_anos'])} company-years of the expense mechanic",
+            f"about a quarter of the expense eligibles ({i(ms_us)} of {i(el_us)})",
+            f"({d_us[0]}, {d_us[1]} and {d_us[2]} at 1%, 2% and 5%, and {d_us[3]} at 10%)",
+            "The comparison between the two countries is description only",
+            f"({pct(uni['taxa_de_alerta_do_v1'])} in the universe; {antes[0]}, {antes[1]} and {antes[2]} among",
+            "reacts to manipulation, but not that it is selective",
+            f"the fictitious revenue is {gx} times the injected profit at the median",
+            f"the {i(uni['empresa_anos'])} rows, against study 1's {i(avaliadas)} company-years "
+            f"({i(uni['empresa_anos'] - avaliadas)} pairs of company and fiscal year with two reference dates)",
+        ]
+    for frase in esperado:
+        assert frase in doc, frase
+    assert "fraud" not in doc.lower()
 
 
 @pytest.mark.parametrize("onde", ["estudo_1", "empresa_a_empresa", "alerta", "falta", "sinais", "zero", "controle"])
