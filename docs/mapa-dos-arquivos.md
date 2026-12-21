@@ -99,7 +99,7 @@ A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b),
 
 ## 6. Índice por função
 
-Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 583 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
+Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 584 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
 
 ### Downloads brutos da CVM, dados abertos (DFP, FCA, FRE, IPE, cadastro) (73 arquivos)
 
@@ -165,12 +165,13 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | tabelas do ENET | `estudo-2-dados` | `enet/` | 26 arquivos: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 | contingência do ENET de 07/11/2026 | `estudo-2-dados` | `contingencia/enet-2026-11-07/` | 26 arquivos: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 
-### Resultados gerados, por companhia (10 arquivos)
+### Resultados gerados, por companhia (11 arquivos)
 
 | Conjunto | Onde | Pasta | Arquivos |
 | --- | --- | --- | --- |
 | o resultado do estudo 1 regerado | privado | `estudo-1/2026-12-15/` | 1 arquivo: `sinais_empresa_ano.csv` |
 | o resultado dos EUA por empresa-ano | privado | `eua/2026-11-29/` | 1 arquivo: `empresa_anos.csv.gz` |
+| resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/BR-EXP-001-v1/2026-12-20/` | 1 arquivo: `BR-EXP-001-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/EUA-03-v1/2026-11-30/` | 1 arquivo: `EUA-03-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/` | 1 arquivo: `US-EXP-005-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-006-v1/2026-12-01/` | 1 arquivo: `US-EXP-006-v1_empresa_anos.csv` |

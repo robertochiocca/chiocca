@@ -1103,6 +1103,20 @@
    "baixado_em": ""
   },
   {
+   "sha256": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2010.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "2d69a9a1ceac3a81ffd2420c5fa21f92c11d39c5edd1b354348b6cbfd648f5da",
    "citado_em": [
     "docs/leitor_desenvolvimento.json"
@@ -1471,6 +1485,20 @@
    "baixado_em": "2026-11-23"
   },
   {
+   "sha256": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2020.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626",
    "citado_em": [
     "data/mudanca5_manifesto.csv",
@@ -1637,6 +1665,20 @@
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2022.zip",
    "baixado_em": "2026-11-23"
+  },
+  {
+   "sha256": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2012.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "474ccf9ee6399fd7debf7623a62b0b9469ba75405fd898d541a111b962608959",
@@ -1948,6 +1990,20 @@
    "guardado_em": "eua/2026-11-29/fsds/2021q2.zip"
   },
   {
+   "sha256": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2018.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "52fd482c15216b43cee241e33023525947be02da0343b00f56ee4da9e9d75b79",
    "citado_em": [
     "docs/eua_protecao_registro.json"
@@ -2062,6 +2118,20 @@
    "tipo": "versionado",
    "arquivo": "chiocca/sinais/mscore.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2017.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "58ef75bf14ef109c2ee219b6b0a8e008932c4c5f9e83615712ac7b0bb5189263",
@@ -2513,6 +2583,20 @@
    "tipo": "download-cvm",
    "arquivo": "dfp_cia_aberta_2025.zip",
    "baixado_em": "2026-11-20"
+  },
+  {
+   "sha256": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2021.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "6d0037e0fb16277ecaf71bbbbc1b3d1112bd2e570b82377b8b27dbfdcb268775",
@@ -3447,6 +3531,20 @@
    "baixado_em": ""
   },
   {
+   "sha256": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2014.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "99ba8e476ddf7d14f216b936753f07f4f2d716bb4bb21bae6430c1a863d5d8a2",
    "citado_em": [
     "docs/leitor_desenvolvimento.json"
@@ -3498,6 +3596,20 @@
     "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
    },
    "guardado_em": "eua/2026-11-29/fsds/2024q4.zip"
+  },
+  {
+   "sha256": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2023.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
@@ -3824,6 +3936,20 @@
    "guardado_em": "eua/2026-11-29/fsds/2014q2.zip"
   },
   {
+   "sha256": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2013.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "ac48b8d24ca04417d43ce501542d3f88af949992d2bb55303fa6dd83812a02da",
    "citado_em": [
     "docs/carimbos/motor-v2-registro.txt"
@@ -3874,6 +4000,20 @@
    "tipo": "versionado",
    "arquivo": "tests/leitor/casos/desenvolvimento/f1_2/e01_tabela_controladora_consolidado_dois_anos.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2022.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "ae139ddeb361dc1302d0c3a608ede021379c33a53931ae0f448f3333953f27af",
@@ -3957,6 +4097,20 @@
    "tipo": "versionado",
    "arquivo": "chiocca/v2/leitor/trechos.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2011.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "b01bae881640686bcc7ff97c74b9a18c1ed4baf4dc30b22b00173432f86a6f97",
@@ -4070,6 +4224,20 @@
    "baixado_em": "2026-11-20"
   },
   {
+   "sha256": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2015.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
+  },
+  {
    "sha256": "b4a26fffd69c933eb1c30348e9b1c72141d1661c2a7ce520837b484865e17513",
    "citado_em": [
     "docs/funcionarios_fre_numeros.json"
@@ -4096,6 +4264,20 @@
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2021.zip",
    "baixado_em": "2026-11-23"
+  },
+  {
+   "sha256": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2016.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "b7b8174d5466ac14d362776fa3effb75ef93fa5aa0d472940ed56e674029f58b",
@@ -4340,6 +4522,34 @@
    "tipo": "versionado",
    "arquivo": "tests/leitor/casos/desenvolvimento/d18_parecer_abstencao_sem_tipo_no_titulo.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/empresa_ano.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu este mesmo arquivo, byte a byte.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave this same file, byte for byte."
+   }
+  },
+  {
+   "sha256": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+   "citado_em": [
+    "docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json"
+   ],
+   "situacao": "so-no-ambiente",
+   "tipo": "gerado",
+   "arquivo": "data/base/contas_2019.csv.gz",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; a cópia está só no ambiente de trabalho. Regerável pelo mesmo comando, como diz o mapa dos arquivos: montada de novo na conferência de reprodução do estudo 1, a base deu o mesmo conteúdo descomprimido, com outro SHA-256, porque o gzip grava a hora no cabeçalho.",
+    "en": "File of the Brazil base from 2010 to 2023, generated on 2026-12-15 by `python -m chiocca.montar_base_ate_2023` from the kept copies and read by BR-EXP-001 v1 in the run of 2026-12-20; the copy is only in the working environment. Regenerable by the same command, as the file map says: rebuilt in the study 1 reproduction check, the base gave the same decompressed content, with another SHA-256, because gzip writes the time in the header."
+   }
   },
   {
    "sha256": "c383d277c0002e7dfccff5c1c5879f6e157f954c5946abe838187a767d46fa89",
@@ -4870,6 +5080,18 @@
    "tipo": "versionado",
    "arquivo": "chiocca/sinais/__init__.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "e58fbbcc8006ddcadda0b9699e09b7e413bff5bf43a8065128b4a021da02c220",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-001-v1/2026-12-20/BR-EXP-001-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Tabela por empresa-ano do BR-EXP-001 v1 (os valores limpos dos sinais, m, a proporção de fornecedores e o motivo de cada mecânica), gerada pelo laboratório do Brasil na execução de 2026-12-20 (commit 038caf1); guardada no mesmo dia.",
+    "en": "Company-year table of BR-EXP-001 v1 (the clean signal values, m, the payables ratio and the reason of each mechanic), generated by the Brazil lab in the run of 2026-12-20 (commit 038caf1); kept on the same day."
+   }
   },
   {
    "sha256": "e5b7159b0122d8d0ea035519af68adad0ff0329a4b87cd1013978e0b59ec2c7c",

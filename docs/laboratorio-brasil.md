@@ -11,7 +11,7 @@
 
 ## Na fila
 
-- **BR-EXP-001 · Injeção sintética de manipulação conhecida no Brasil** ([ficha v1](laboratorio/brasil/BR-EXP-001-v1.md)): escrita em 14/12/2026; a aprovação, os ajustes e a emenda de 15/12/2026 (as cinco entradas trocadas pelas cópias de 23/11/2026, já guardadas no branch `dados-brutos`) ficam registrados na própria ficha.
+- **BR-EXP-001 · Injeção sintética de manipulação conhecida no Brasil** ([ficha v1](laboratorio/brasil/BR-EXP-001-v1.md)): escrita em 14/12/2026; a aprovação, os ajustes e a emenda de 15/12/2026 (as cinco entradas trocadas pelas cópias de 23/11/2026, já guardadas no branch `dados-brutos`) ficam registrados na própria ficha. Rodou em 20/12/2026, na terceira execução, depois da emenda 3: o [resultado](laboratorio/brasil/resultados/BR-EXP-001-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-001-v1.md); a decisão sobre ele é de Roberto.
 
 ## Parado, sem ficha
 

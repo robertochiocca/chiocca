@@ -8,6 +8,7 @@ real é lido."""
 from __future__ import annotations
 
 import copy
+import json
 import math
 from pathlib import Path
 from typing import Any
@@ -583,9 +584,42 @@ def test_o_resultado_sintetico_e_publicavel_e_os_documentos_iguais_em_pt_e_en(si
     assert "Exploratório, não registrado" in pt and "Exploratory, not registered" in en
     assert textos.FRASE_DO_LIVRO in pt and textos.FRASE_DO_LIVRO in en
     assert "fraud" not in (pt + en).lower() and "cd_cvm" not in pt + en
-    # sem o relatório curto escrito, nada dele é gerado
+    # o relatório curto foi escrito para o resultado de 20/12/2026: no sintético, as premissas falham e nada é gerado
+    assert textos.premissas_da_leitura(res) != []
     with pytest.raises(ValueError, match="a leitura do relatório não vale"):
         x.relatorio(res, "pt")
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    caminho = ficha_br.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json"
+    res = json.loads(caminho.read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and not res["usa_desfecho"]
+    assert res["execucao"]["commit"] == "038caf10ec50a8e2c01665d42e1a42b29f4bdfa1"  # o código da emenda 3
+    for lang, destino in x.DOCUMENTOS.items():
+        assert destino.read_text(encoding="utf-8") == x.documento(res, lang)
+    assert textos.premissas_da_leitura(res) == []
+    for lang, destino in x.RELATORIOS.items():
+        assert destino.read_text(encoding="utf-8") == x.relatorio(res, lang)
+    assert numeros(x.documento(res, "pt"), "pt") == numeros(x.documento(res, "en"), "en")
+    assert numeros(x.relatorio(res, "pt"), "pt") == numeros(x.relatorio(res, "en"), "en")
+    for texto in (x.relatorio(res, "pt"), x.relatorio(res, "en")):
+        assert "fraud" not in texto.lower() and "Roberto" in texto and "cd_cvm" not in texto
+    # a emenda 3: as 69 de 4.326 com m de 1 ou mais, e a regra dos saldos sem tirar nenhuma outra
+    el = res["elegibilidade"]
+    m_um = el["margem"]["nao_elegiveis"]["margem_mediana_de_1_ou_mais"]
+    assert (m_um, el["margem"]["empresa_anos"] + m_um) == textos.NA_EMENDA_3 == (69, 4326)
+    assert all(el[m]["nao_elegiveis"]["saldo_reduzido_ficaria_negativo"] == 0 for m in x.MECANICAS)
+    # O relatório foi escrito para este resultado: uma afirmação que deixa de valer impede que ele seja gerado.
+    outro = copy.deepcopy(res)
+    juro = next(
+        c for c in outro["medidas"]["celulas"] if (c["mecanica"], c["sinal"], c["tamanho"]) == ("receita", "juro", 0.1)
+    )
+    juro["diferenca"] = 0.01
+    assert textos.premissas_da_leitura(outro) == [
+        "o DPO e o juro não mudam em nenhuma mecânica nem tamanho, também no recorte e na interseção"
+    ]
+    with pytest.raises(ValueError, match="o DPO e o juro não mudam"):
+        x.relatorio(outro, "pt")
 
 
 @pytest.mark.parametrize("onde", ["estudo_1", "empresa_a_empresa", "alerta", "falta", "sinais", "zero", "controle"])

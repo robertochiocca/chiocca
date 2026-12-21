@@ -99,7 +99,7 @@ The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b),
 
 ## 6. Index by function
 
-Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 583 files. A new file in a manifest without a rule in the map stops the generation and the test.
+Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 584 files. A new file in a manifest without a rule in the map stops the generation and the test.
 
 ### Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register) (73 files)
 
@@ -165,12 +165,13 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | ENET tables | `estudo-2-dados` | `enet/` | 26 files: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 | ENET contingency of 2026-11-07 | `estudo-2-dados` | `contingencia/enet-2026-11-07/` | 26 files: `138015_con.csv`, `141578_con.csv`, `144598_con.csv`, `145225_con.csv`, `145462_con.csv`, `145588_con.csv`, `145626_con.csv`, `145711_con.csv`, `145801_con.csv`, `145888_con.csv`, `145889_con.csv`, `145896_con.csv`, `145948_con.csv`, `145968_con.csv`, `146029_con.csv`, `146064_con.csv`, `146070_con.csv`, `146154_con.csv`, `146245_con.csv`, `146306_con.csv`, `146383_con.csv`, `154846_con.csv`, `155446_con.csv`, `155516_con.csv`, `155969_con.csv`, `156095_con.csv` |
 
-### Generated results, per company (10 files)
+### Generated results, per company (11 files)
 
 | Set | Where | Folder | Files |
 | --- | --- | --- | --- |
 | the regenerated study 1 result | private | `estudo-1/2026-12-15/` | 1 file: `sinais_empresa_ano.csv` |
 | the US result by company-year | private | `eua/2026-11-29/` | 1 file: `empresa_anos.csv.gz` |
+| per-company results kept on the run day (change d) | private | `resultados/laboratorio/BR-EXP-001-v1/2026-12-20/` | 1 file: `BR-EXP-001-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/EUA-03-v1/2026-11-30/` | 1 file: `EUA-03-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/` | 1 file: `US-EXP-005-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-006-v1/2026-12-01/` | 1 file: `US-EXP-006-v1_empresa_anos.csv` |

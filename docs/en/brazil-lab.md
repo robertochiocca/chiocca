@@ -11,7 +11,7 @@
 
 ## In the queue
 
-- **BR-EXP-001 · Synthetic injection of known manipulation in Brazil** ([card v1](lab/brazil/BR-EXP-001-v1.md)): written on 2026-12-14; the approval, the adjustments and the amendment of 2026-12-15 (the five inputs replaced by the copies of 2026-11-23, already kept in the `dados-brutos` branch) are recorded in the card itself.
+- **BR-EXP-001 · Synthetic injection of known manipulation in Brazil** ([card v1](lab/brazil/BR-EXP-001-v1.md)): written on 2026-12-14; the approval, the adjustments and the amendment of 2026-12-15 (the five inputs replaced by the copies of 2026-11-23, already kept in the `dados-brutos` branch) are recorded in the card itself. It ran on 2026-12-20, in the third run, after amendment 3: the [result](lab/brazil/results/BR-EXP-001-v1.md) and the [short report](lab/brazil/reports/BR-EXP-001-v1.md); the decision on it is Roberto's.
 
 ## Parked, without a card
 
