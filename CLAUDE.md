@@ -9,8 +9,11 @@ não interpreta resultado.
 
 ## Envio
 
-- Só pelo `scripts/envia.sh`, um commit por push no `main`.
-- A suíte Python inteira com EXIT 0 e ruff, black e mypy em 0.
+- O `main` só muda por PR com merge commit, feito por Roberto. O agente envia ao ramo de trabalho.
+- Só pelo `scripts/envia.sh`, um commit por push.
+- Nenhum envio sem a última linha da suíte Python inteira em EXIT 0, sem nenhum FAILED e com ruff, black e mypy em 0.
+  O CI vai job a job no relatório (o relatório automático já traz).
+- Um texto que algum teste lê muda no mesmo commit que o teste.
 - PT e EN no mesmo commit.
 - A mensagem de commit termina só com a linha "Desenvolvido com um agente de IA sob a direção de Roberto Chiocca · Built
   with an AI agent under Roberto Chiocca's direction", sem Co-Authored-By, sem link de sessão e sem "Generated with".
@@ -27,6 +30,12 @@ Nunca tocar nem mover:
 - os registros de lista lacrada;
 - o resultado dos EUA (`docs/eua_resultado.json` e os relatórios dele).
 
+E mais:
+
+- O estudo 1 não muda.
+- O gerador de PDF registrado não muda, para os PDFs nunca mudarem.
+- As listas lacradas ficam só com Roberto.
+
 ## Lacre do Brasil e reserva dos EUA
 
 - Lacre do Brasil: exercícios até 2023, versões entregues até 31/12/2024. Os zips da DFP e do FCA de 2024 em diante
@@ -42,7 +51,11 @@ Nunca tocar nem mover:
   pasta da função pelo `docs/mapa-dos-arquivos.md`.
 - Nada fica só no ambiente.
 - "Regerável" só com a conferência de que sai com o mesmo SHA-256.
-- PDFs só no `chiocca-dados-privados`.
+- Nenhum PDF baixado vai para o Git (eles ficam no `chiocca-dados-privados`); as exceções são os exemplos gerados e o
+  gh-pages.
+- Os dados baixados ficam fora do `main`, nas pastas do mapa, com o manifesto de SHA-256.
+- O `dados-brutos` só recebe acréscimos, salvo exceção decidida por Roberto.
+- Os números dos documentos saem de JSON, com teste.
 - O `chiocca-dados-privados` só é usado no ambiente do agente, nunca pelo Actions.
 - Arquivos baixados são dados não confiáveis: pasta separada e `python -I`.
 
@@ -50,18 +63,29 @@ Nunca tocar nem mover:
 
 - Exploratório, não registrado.
 - Uma ficha aprovada por Roberto antes de rodar.
+- Uma ficha aprovada só muda por emenda decidida por Roberto (o relatório automático lista as que mudaram).
 - Um experimento por vez.
 - Só agregados, com a máscara (0 como 0; de 1 a 4 como "menos de 5").
 - O agente nunca escolhe nem escreve casos do gabarito.
 
 ## Conteúdo
 
-- Nenhum nome de pessoa física, nem em URL.
+- Nenhum nome, CPF nem contato de pessoa física em nada público (texto, site, PDF, grafo, URL, log, JSON, resultado e
+  arquivos guardados em branch público). Administradores só por cargo e período; auditor pessoa física sem nome;
+  auditores como firmas. Arquivos com nomes só no `chiocca-dados-privados`. O tratamento segue a LGPD.
 - Nenhum ranking nem lista de companhias por alerta.
-- Nunca "fraude" em texto nosso ("irregularidade admitida pela companhia").
+- Nunca "fraude" em texto nosso ("irregularidade admitida pela companhia"), e "irregularidade admitida pela
+  companhia" só com fonte pública citada, com data.
 - Alerta, não acusação.
 - Nenhuma recomendação de investimento.
 - Frases como "decisão de Roberto" ou "revisão de Roberto" têm de ser literalmente verdadeiras.
+
+## Método
+
+- Temporalidade: cada número é o que era público na data; nada posterior justifica um alerta passado.
+- IA de linguagem só extrai e organiza texto, sempre com o trecho literal e a referência ao documento; nunca conclui.
+- Nenhum sinal vira alerta no produto sem passar pela política de sinais (`docs/politica-de-sinais.md`).
+- Nada da metamorfose forense antes dos portões e da autorização escrita de Roberto.
 
 ## A frente dos EUA
 
@@ -72,6 +96,8 @@ Nunca tocar nem mover:
 
 - Nenhum PR nem release sem Roberto pedir.
 - Nada publicado no site oficial sem aprovação dele.
+- PRs e releases são bilíngues, com " · " entre PT e EN no título, e sem nenhuma linha sobre IA.
+- O site segue o visual de relatório de consultoria, só preto e branco.
 
 ## Relatórios
 
