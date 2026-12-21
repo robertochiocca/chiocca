@@ -92,8 +92,9 @@ ROTAS_DO_ENET = {
     ),
     "chiocca/v2/reproducao_manual.py": (
         "o passo do leitor do job manual do BR-03 no Actions: baixa os documentos do leitor no runner, sem guardar "
-        "(os PDFs iriam para o privado, que o job não alcança sem segredo); ponto aberto para Roberto. As tabelas do "
-        "ENET do job vêm das cópias guardadas (mudança c)"
+        "(não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da demonstração "
+        "publicada no gh-pages, parando se algum não bater (decisão de Roberto de 21/12/2026). As tabelas do ENET e "
+        "os dados abertos da CVM do job vêm das cópias guardadas"
     ),
 }
 
@@ -584,8 +585,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "download. E falha se, fora do código registrado, algum arquivo chamar o download do ENET sem estar na "
             "lista fixa de rotas (`ROTAS_DO_ENET` em `chiocca/inventario_dados_brutos.py`), que só diminui. Desde a "
             "mudança c do mapa dos arquivos, a busca do armazém (`chiocca.v2.buscar_enet`) passa pelo download "
-            "guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las; o "
-            "passo do leitor do job ainda baixa sem guardar e fica como ponto aberto para Roberto."
+            "guardado e saiu da lista, e o job manual do BR-03 copia as tabelas guardadas em vez de baixá-las. O "
+            "passo do leitor do job baixa sem guardar e, desde 21/12/2026, confere cada documento com o SHA-256 da "
+            "demonstração publicada no gh-pages e para se algum não bater; essa lista não está neste inventário "
+            "(ponto aberto para Roberto, no BR-18)."
         ),
         "todos": "## Os outros SHA-256 citados",
         "todos_intro": "Cada SHA-256 citado que tem cópia guardada, por situação.",
@@ -720,8 +723,10 @@ TEXTO: dict[str, dict[str, Any]] = {
             "And it fails if, outside the registered code, any file calls the ENET download without being on the "
             "fixed list of routes (`ROTAS_DO_ENET` in `chiocca/inventario_dados_brutos.py`), which only shrinks. Since "
             "change c of the file map, the store fetch (`chiocca.v2.buscar_enet`) goes through the guarded download "
-            "and left the list, and the BR-03 manual job copies the kept tables instead of downloading them; the "
-            "job's reader step still downloads without keeping and stays as an open point for Roberto."
+            "and left the list, and the BR-03 manual job copies the kept tables instead of downloading them. The "
+            "job's reader step downloads without keeping and, since 2026-12-21, checks each document against the "
+            "SHA-256 of the demonstration published on gh-pages and stops if one does not match; that list is not in "
+            "this inventory (open point for Roberto, in BR-18)."
         ),
         "todos": "## The other cited SHA-256",
         "todos_intro": "Each cited SHA-256 that has a kept copy, by status.",

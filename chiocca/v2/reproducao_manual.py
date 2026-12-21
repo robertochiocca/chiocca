@@ -18,13 +18,27 @@ automático. Os limites, conferidos por `tests/test_v2_reproducao_manual.py`:
 - **O que roda:** a base pelo ponto de entrada de 2010 a 2023, as versões da época do ENET (só consolidado), os sinais
   do estudo 1, o armazém, a busca do que a data máxima do produto precisa, a demonstração pública do gh-pages (para a
   lista do leitor e os testes da demonstração), os documentos do leitor, o diagnóstico dos exemplos e os testes.
+- **Sempre os mesmos bytes (decisão de Roberto de 21/12/2026, BR-03 e BR-18).** O job não baixa os dados abertos da
+  CVM do dia: copia as cópias guardadas no branch `dados-brutos` (`copiar`), escolhidas pela regra da conferência de
+  reprodução do estudo 1 (a cópia com os bytes de 07/11/2026, se houver; senão, a de 23/11/2026), com o SHA-256 de
+  cada uma conferido com o manifesto do branch; se faltar alguma ou alguma não bater, nada é copiado e o passo diz
+  quais. As tabelas do ENET também vêm do `dados-brutos` (mudança c do mapa dos arquivos). Os documentos do leitor
+  (PDF das notas e texto do relatório do auditor) não podem ir para o Git público e nenhum workflow lê o repositório
+  privado: o job os baixa do ENET e confere cada um (`conferir-leitor`) com o SHA-256 da lista pública, a
+  `leitura_documental` das investigações da demonstração do gh-pages, conferida pelo manifesto dele; se algum não
+  bater, o passo falha e diz qual (número do documento e tipo).
+- **Dados do dia (modo à parte).** `dados-do-dia` só baixa os arquivos do dia da CVM (os mesmos de `urls()`, pelo
+  lacre), calcula o SHA-256 em memória e diz quais mudaram em relação às cópias guardadas; não grava os arquivos nem
+  calcula nada com eles.
 - **BR-12:** a contagem fica em `chiocca/v2/motor_v2_br12.py`; na primeira execução (30/11/2026) deu zero.
 
 Uso (no workflow):
   python -m chiocca.v2.reproducao_manual guarda 2023
-  python -m chiocca.v2.reproducao_manual baixar
+  python -m chiocca.v2.reproducao_manual copiar <cópia do branch dados-brutos>
   python -m chiocca.v2.reproducao_manual conferir
   python -m chiocca.v2.reproducao_manual passo montar|enet|sinais|armazem|buscar_enet|leitor
+  python -m chiocca.v2.reproducao_manual conferir-leitor
+  python -m chiocca.v2.reproducao_manual dados-do-dia <cópia do branch dados-brutos>   (o modo à parte)
   python -m chiocca.v2.reproducao_manual demonstracao <pasta demo/ do gh-pages>
   python -m chiocca.v2.reproducao_manual diagnostico-exemplos   (os exemplos e a amostra da demonstração)
   python -m chiocca.v2.reproducao_manual guarda-arquivos
@@ -43,13 +57,14 @@ import subprocess
 import sys
 import tempfile
 import zipfile
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from chiocca import base, dados
+from chiocca.reproducao_estudo_1 import DATA_DAS_TROCAS
 from chiocca.v2.lacre import DATA_REFERENCIA_MAXIMA, ULTIMO_EXERCICIO_LIBERADO
 
 PRIMEIRO, ULTIMO = 2010, ULTIMO_EXERCICIO_LIBERADO
@@ -72,6 +87,7 @@ LOGS = Path(os.environ.get("CHIOCCA_LOGS", Path(tempfile.gettempdir()) / "chiocc
 # e conta as que faltam, que são baixadas e guardadas fora do job (python -m chiocca.enet_guardado) antes de rodar de
 # novo.
 DADOS_BRUTOS_DO_JOB = "dados-brutos"  # cópia só de leitura do branch, feita pelo workflow
+TIPOS_DO_LEITOR = ("notas", "relatorio")  # o PDF das notas explicativas e o texto do relatório do auditor
 PASSOS: dict[str, list[str]] = {
     "montar": ["-m", "chiocca.montar_base_ate_2023"],
     "enet": ["-m", "chiocca.enet_guardado", "tabelas", "data/cache/enet/pendentes.txt", "--dados-brutos",
@@ -106,16 +122,78 @@ def urls() -> list[str]:
     return lista
 
 
-def baixar(pasta: Path = dados.BRUTOS) -> None:
-    """Baixa os arquivos de `urls()` para os brutos, sem mexer no manifesto versionado."""
+def nomes() -> list[str]:
+    """Os nomes dos arquivos de `urls()`, na mesma ordem."""
+    return [u.rsplit("/", 1)[1] for u in urls()]
+
+
+def _linhas(caminho: Path) -> list[dict[str, str]]:
+    with caminho.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def copias_escolhidas(
+    linhas: Sequence[Mapping[str, str]], registro: Mapping[str, str]
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """A cópia guardada de cada arquivo de `urls()` no `dados-brutos`, pela regra da conferência de reprodução do estudo
+    1 (`chiocca.reproducao_estudo_1.entradas`): a de bytes iguais aos de 07/11/2026 (`registro`), se houver; senão, a
+    de 23/11/2026. Devolve (escolhidas, nomes sem cópia guardada)."""
+    escolhidas, faltam = [], []
+    for nome in nomes():
+        copias = sorted((r for r in linhas if r["arquivo"] == nome and r["caminho"] and "/enet/" not in r["caminho"]),
+                        key=lambda r: r["caminho"])  # fmt: skip
+        antigo = registro.get(nome)
+        iguais = [r for r in copias if antigo is not None and r["sha256"] == antigo]
+        trocas = [r for r in copias if r["caminho"] == f"brutos/{DATA_DAS_TROCAS}/{nome}"]
+        e = iguais[0] if iguais else (trocas[0] if trocas else None)
+        if e is None:
+            faltam.append(nome)
+            continue
+        escolhidas.append({"arquivo": nome, "caminho": e["caminho"], "sha256": e["sha256"],
+                           "igual_a_07_11": bool(iguais)})  # fmt: skip
+    return escolhidas, faltam
+
+
+def copiar(dados_brutos: Path, pasta: Path = dados.BRUTOS, registro: Path = dados.MANIFESTO) -> dict[str, int]:
+    """Copia para os brutos as cópias guardadas no `dados-brutos` (a cópia do branch feita pelo workflow), sem baixar
+    nada, depois de conferir o SHA-256 de todas com o manifesto do branch; se faltar alguma ou alguma não bater, nada é
+    copiado e o passo diz quais."""
+    escolhidas, faltam = copias_escolhidas(_linhas(dados_brutos / "manifesto.csv"),
+                                           {x["arquivo"]: x["sha256"] for x in _linhas(registro)})  # fmt: skip
+    problemas = [f"{n}: sem cópia guardada no dados-brutos" for n in faltam]
+    for e in escolhidas:
+        origem = dados_brutos / e["caminho"]
+        if not origem.is_file():
+            problemas.append(f"{e['arquivo']}: {e['caminho']} não está na cópia do dados-brutos")
+        elif dados.sha256(origem) != e["sha256"]:
+            problemas.append(f"{e['arquivo']}: {e['caminho']} não confere com o SHA-256 do manifesto do dados-brutos")
+    if problemas:
+        raise SystemExit("cópias guardadas: nada foi copiado\n" + "\n".join(problemas))
     pasta.mkdir(parents=True, exist_ok=True)
     total = 0
-    lista = urls()
-    for url in lista:
-        conteudo = dados._baixa(url)
-        (pasta / url.rsplit("/", 1)[1]).write_bytes(conteudo)
-        total += len(conteudo)
-    print(f"baixados {len(lista)} arquivos da CVM ({total:,} bytes)")
+    for e in escolhidas:
+        shutil.copyfile(dados_brutos / e["caminho"], pasta / e["arquivo"])
+        total += (pasta / e["arquivo"]).stat().st_size
+    iguais = sum(e["igual_a_07_11"] for e in escolhidas)
+    return {"arquivos": len(escolhidas), "bytes": total, "com_os_bytes_de_07_11": iguais,
+            f"de_{DATA_DAS_TROCAS.replace('-', '_')}": len(escolhidas) - iguais}  # fmt: skip
+
+
+def dados_do_dia(
+    dados_brutos: Path, registro: Path = dados.MANIFESTO, baixa: Callable[[str], bytes] = dados._baixa
+) -> dict[str, list[str]]:
+    """O modo à parte: baixa os arquivos do dia da CVM (os de `urls()`, pelo lacre) só para o SHA-256, em memória, e diz
+    quais mudaram em relação à cópia guardada que o job usa; não grava os arquivos nem calcula nada com eles."""
+    escolhidas, faltam = copias_escolhidas(_linhas(dados_brutos / "manifesto.csv"),
+                                           {x["arquivo"]: x["sha256"] for x in _linhas(registro)})  # fmt: skip
+    guardada = {e["arquivo"]: e["sha256"] for e in escolhidas}
+    out: dict[str, list[str]] = {"iguais": [], "mudaram": [], "sem_copia_guardada": list(faltam)}
+    for url in urls():
+        nome = url.rsplit("/", 1)[1]
+        if nome in guardada:
+            s = hashlib.sha256(baixa(url)).hexdigest()
+            out["iguais" if s == guardada[nome] else "mudaram"].append(nome)
+    return out
 
 
 def conferir(pasta: Path = dados.BRUTOS, manifesto: Path = dados.MANIFESTO) -> dict[str, Any]:
@@ -206,6 +284,44 @@ def demonstracao(origem: Path, destino: Path = DEMO) -> dict[str, int]:
         raise SystemExit(problemas[0])
     investigacoes = len(list(destino.glob("investigacoes/*/*/*/pt.json")))
     return {"arquivos": len(arquivos), "investigacoes": investigacoes}
+
+
+def documentos_esperados(demo: Path = DEMO) -> dict[str, dict[str, str]]:
+    """A lista pública do SHA-256 dos documentos do leitor: o `leitura_documental.documento` das investigações da
+    demonstração do gh-pages (conferida pelo manifesto dele em `demonstracao`). Número -> {tipo: SHA-256}."""
+    out: dict[str, dict[str, str]] = {}
+    for arq in sorted(demo.glob("investigacoes/*/*/*/*.json")):
+        doc = (json.loads(arq.read_text(encoding="utf-8")).get("leitura_documental") or {}).get("documento") or {}
+        num = str(doc.get("num_doc") or "")
+        for tipo in TIPOS_DO_LEITOR:
+            s = (doc.get(tipo) or {}).get("sha256")
+            if num and s and out.setdefault(num, {}).setdefault(tipo, s) != s:
+                raise SystemExit(f"a demonstração tem dois SHA-256 para o documento {num} ({tipo})")
+    return out
+
+
+def conferir_leitor(demo: Path = DEMO, cache: Path | None = None) -> tuple[int, list[str]]:
+    """Cada documento que o passo do leitor baixou, conferido com o SHA-256 da lista pública (`documentos_esperados`):
+    (quantos conferem, os que não conferem, com o número do documento e o tipo)."""
+    from chiocca.v2.leitor import baixar, enet_documentos
+
+    cache = enet_documentos.CACHE if cache is None else cache
+    esperados = documentos_esperados(demo)
+    conferem, problemas = 0, []
+    for num in baixar.documentos_da_demonstracao(demo):
+        for tipo in TIPOS_DO_LEITOR:
+            esperado, meta_arq = esperados.get(num, {}).get(tipo), cache / num / f"{tipo}.json"
+            meta = json.loads(meta_arq.read_text(encoding="utf-8")) if meta_arq.exists() else None
+            if esperado is None:
+                problemas.append(f"documento {num} ({tipo}): sem SHA-256 na lista pública")
+            elif meta is None or not (cache / num / str(meta.get("arquivo", ""))).is_file():
+                motivo = "o ENET não tem o grupo" if meta and meta.get("sem_conteudo") else "não baixado"
+                problemas.append(f"documento {num} ({tipo}): {motivo}")
+            elif dados.sha256(cache / num / meta["arquivo"]) != esperado:
+                problemas.append(f"documento {num} ({tipo}): SHA-256 diferente do da lista pública")
+            else:
+                conferem += 1
+    return conferem, problemas
 
 
 def diferencas(a: Any, b: Any, prefixo: str = "", profundidade: int = 4) -> list[str]:
@@ -371,8 +487,20 @@ def main(argv: list[str] | None = None) -> int:
         maxima = DATA_REFERENCIA_MAXIMA.isoformat()
         print(f"pedido conferido: exercícios de {PRIMEIRO} a {ULTIMO}; entregas até {maxima}")
         return 0
-    if comando == "baixar" and not resto:
-        baixar()
+    if comando == "copiar" and len(resto) == 1:
+        print("cópias guardadas do dados-brutos, conferidas e copiadas:", json.dumps(copiar(Path(resto[0]))))
+        return 0
+    if comando == "conferir-leitor" and not resto:
+        conferem, problemas = conferir_leitor()
+        print(f"documentos do leitor com o SHA-256 da lista pública: {conferem}")
+        if problemas:
+            print("não conferem (o passo para):\n" + "\n".join(problemas))
+        return 1 if problemas else 0
+    if comando == "dados-do-dia" and len(resto) == 1:
+        r = dados_do_dia(Path(resto[0]))
+        for chave in ("mudaram", "sem_copia_guardada"):
+            print(f"{chave}: " + (", ".join(r[chave]) if r[chave] else "nenhum"))
+        print(json.dumps({k: len(v) for k, v in r.items()}))
         return 0
     if comando == "conferir" and not resto:
         print(json.dumps(conferir(), ensure_ascii=False, indent=1))
