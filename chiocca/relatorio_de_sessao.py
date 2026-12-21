@@ -9,15 +9,19 @@ trabalho no remoto depois do commit inicial:
 - se algum arquivo registrado mudou ou mudou de lugar: os registros de congelamento (`docs/*_congelado*.json`) e os
   arquivos que eles registram, os pré-registros (com as emendas registradas neles), os carimbos (`docs/carimbos/`), os
   registros de lista lacrada e o resultado dos EUA e os relatórios dele;
-- se mudaram dependências (`pyproject.toml`, `requirements*`), workflows (`.github/`) ou o `CLAUDE.md`.
+- se mudaram dependências (`pyproject.toml`, `requirements*`), workflows (`.github/`) ou o `CLAUDE.md`;
+- se mudou alguma ficha do laboratório já aprovada, do Brasil ou dos EUA (o JSON ou os documentos PT e EN da ficha, com
+  `aprovacao` preenchida no JSON antes do commit): uma ficha aprovada só muda por emenda decidida por Roberto (decisão
+  de Roberto de 21/12/2026). O relatório diz quantas emendas o JSON tinha antes e depois, mas não sabe se houve a
+  decisão.
 
 Em seguida, os commits enviados ao `dados-brutos` e ao `chiocca-dados-privados` desde a data do commit inicial e a
 saída da verificação de fim de sessão (`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`), com as cópias de
 trabalho dos dois repositórios de dados. Cada relatório a Roberto começa com esta saída, sem editar.
 
 O relatório não decide nem interpreta: só lista. O código de saída é 1 quando algum job do CI não terminou em success,
-alguma mensagem está fora da regra, algum arquivo registrado mudou ou mudou de lugar, ou a verificação de fim de sessão
-achou algo só no ambiente; senão, 0.
+alguma mensagem está fora da regra, algum arquivo registrado mudou ou mudou de lugar, alguma ficha aprovada mudou, ou a
+verificação de fim de sessão achou algo só no ambiente; senão, 0.
 
 Uso: `python -m chiocca.relatorio_de_sessao COMMIT_INICIAL [--ramo RAMO] [--privados CLONE] [--dados-brutos COPIA]`
 (o ramo padrão é o atual; o privado, `../chiocca-dados-privados`; o dados-brutos, a cópia de trabalho do branch
@@ -28,6 +32,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import json
 import re
 import subprocess
 import sys
@@ -35,7 +40,7 @@ import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 RAIZ = Path(__file__).resolve().parents[1]
 LINHA = (
@@ -60,6 +65,10 @@ CONGELAMENTOS = "docs/*_congelado*.json"
 CAMINHO_NO_REGISTRO = re.compile(r'"((?:chiocca|tests|data|docs|scripts|web)/[^"]+)"')
 VIGIADOS = {"dependências": ("pyproject.toml", "requirements*", "*/requirements*"), "workflows": (".github/*",),
             "CLAUDE.md": ("CLAUDE.md",)}  # fmt: skip
+# As pastas das fichas do laboratório (só os arquivos direto nelas) e a pasta do JSON de cada uma.
+FICHAS = {"docs/laboratorio/brasil": "docs/laboratorio/brasil", "docs/en/lab/brazil": "docs/laboratorio/brasil",
+          "docs/laboratorio/experimentos": "docs/laboratorio/experimentos",
+          "docs/en/lab/experiments": "docs/laboratorio/experimentos"}  # fmt: skip
 ESPERA_MAXIMA = 3600.0  # segundos
 INTERVALO = 30.0
 
@@ -128,6 +137,63 @@ def mudancas(raiz: Path, commit: str) -> list[Mudanca]:
     return out
 
 
+def json_da_ficha(caminho: str) -> str | None:
+    """O JSON da ficha a que o arquivo pertence (o próprio JSON ou os documentos PT e EN), ou None se não é ficha."""
+    p = PurePosixPath(caminho)
+    pasta = FICHAS.get(str(p.parent))
+    if pasta is None or p.suffix not in (".json", ".md"):
+        return None
+    return f"{pasta}/{p.stem}.json"
+
+
+def _le_json(raiz: Path, commit: str, caminho: str) -> dict[str, object] | None:
+    texto = _git(raiz, "show", f"{commit}:{caminho}", check=False)
+    try:
+        d = json.loads(texto) if texto else None
+    except ValueError:
+        return None
+    return d if isinstance(d, dict) else None
+
+
+def _emendas(d: dict[str, object]) -> int:
+    e = d.get("emendas")
+    return len(e) if isinstance(e, list) else 0
+
+
+@dataclass
+class FichaMudada:
+    ficha: str
+    mudancas: list[Mudanca]
+    emendas_antes: int
+    emendas_depois: int | None
+
+    def texto(self) -> str:
+        depois = "apagada" if self.emendas_depois is None else str(self.emendas_depois)
+        arquivos = ", ".join(m.texto() for m in self.mudancas)
+        return f"{self.ficha}: {arquivos}; emendas no JSON: {self.emendas_antes} antes, {depois} depois"
+
+
+def fichas_aprovadas_que_mudaram(raiz: Path, pai: str, sha: str, ms: Sequence[Mudanca]) -> list[FichaMudada]:
+    """As fichas com `aprovacao` preenchida no JSON antes do commit cujo JSON ou documentos mudaram no commit."""
+    por_ficha: dict[str, list[Mudanca]] = {}
+    for m in ms:
+        for caminho in {m.caminho, m.antes} - {""}:
+            ficha = json_da_ficha(caminho)
+            if ficha and m.status[:1] != "A":
+                por_ficha.setdefault(ficha, [])
+                if m not in por_ficha[ficha]:
+                    por_ficha[ficha].append(m)
+    out = []
+    for ficha, lista in sorted(por_ficha.items()):
+        antes = _le_json(raiz, pai, ficha) if pai else None
+        if not antes or not antes.get("aprovacao"):
+            continue
+        depois = _le_json(raiz, sha, ficha)
+        n_depois = None if depois is None else _emendas(depois)
+        out.append(FichaMudada(PurePosixPath(ficha).stem, lista, _emendas(antes), n_depois))
+    return out
+
+
 @dataclass
 class Commit:
     sha: str
@@ -136,6 +202,7 @@ class Commit:
     ci: list[dict[str, str]] = field(default_factory=list)
     registrados: list[Mudanca] = field(default_factory=list)
     vigiados: dict[str, list[Mudanca]] = field(default_factory=dict)
+    fichas: list[FichaMudada] = field(default_factory=list)
 
     @property
     def problemas_da_mensagem(self) -> list[str]:
@@ -151,7 +218,9 @@ def analisa(raiz: Path, sha: str) -> Commit:
     c = Commit(sha, mensagem.split("\n", 1)[0], mensagem)
     pai = _git(raiz, "rev-parse", "--verify", "--quiet", f"{sha}^", check=False).strip()
     antes = registrados(raiz, pai) if pai else set()
-    for m in mudancas(raiz, sha):
+    ms = mudancas(raiz, sha)
+    c.fichas = fichas_aprovadas_que_mudaram(raiz, pai, sha, ms)
+    for m in ms:
         if m.status[:1] != "A" and (m.antes or m.caminho) in antes:
             c.registrados.append(m)
         for nome, padroes in VIGIADOS.items():
@@ -277,7 +346,12 @@ def relatorio(raiz: Path, inicial: str, ramo: str, le_ci: LeCI, privados: Path |
         for nome in VIGIADOS:
             ms = c.vigiados.get(nome, [])
             linhas.append(f"  {nome}: {', '.join(m.texto() for m in ms) if ms else 'sem mudança'}")
-        ok = ok and c.ci_ok and not p and not c.registrados
+        if c.fichas:
+            linhas.append("  fichas aprovadas que mudaram (só por emenda decidida por Roberto):")
+            linhas += [f"    {f.texto()}" for f in c.fichas]
+        else:
+            linhas.append("  fichas aprovadas: nenhuma mudou")
+        ok = ok and c.ci_ok and not p and not c.registrados and not c.fichas
     linhas.append("")
     _git(raiz, "fetch", "-q", "origin", "+refs/heads/dados-brutos:refs/remotes/origin/dados-brutos", check=False)
     tem_db = bool(_git(raiz, "rev-parse", "--verify", "--quiet", "origin/dados-brutos", check=False).strip())

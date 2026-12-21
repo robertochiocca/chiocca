@@ -157,6 +157,47 @@ def test_relatorio_sem_nada_fora_da_regra_sai_ok_e_ci_vermelho_nao(repo: Path) -
     assert not ok
 
 
+def _ficha(aprovada: bool, emendas: int = 0) -> str:
+    aprovacao = '{"data": "2026-12-14"}' if aprovada else "null"
+    lista = ", ".join(f'{{"data": "2026-12-1{i}"}}' for i in range(emendas))
+    return f'{{"id": "X", "aprovacao": {aprovacao}, "emendas": [{lista}]}}\n'
+
+
+def test_relatorio_lista_as_fichas_aprovadas_que_mudaram_do_brasil_e_dos_eua(repo: Path) -> None:
+    br, eua = "docs/laboratorio/brasil/BR-EXP-009-v1", "docs/laboratorio/experimentos/US-EXP-099-v1"
+    _commit(repo, BOA, {f"{br}.json": _ficha(True), f"{br}.md": "ficha\n",
+                        "docs/en/lab/brazil/BR-EXP-009-v1.md": "card\n", f"{eua}.json": _ficha(True),
+                        "docs/en/lab/experiments/US-EXP-099-v1.md": "card\n",
+                        "docs/laboratorio/experimentos/US-EXP-100-v1.json": _ficha(False),
+                        "docs/laboratorio/brasil/resultados/BR-EXP-009-v1.json": "{}\n"},
+            "2026-12-21T10:30:00+00:00")  # fmt: skip
+    _git(repo, "push", "-q", "origin", "ramo")
+    inicial = _git(repo, "rev-parse", "HEAD").strip()
+    c1 = _commit(repo, BOA, {f"{br}.json": _ficha(True, 1), "docs/en/lab/brazil/BR-EXP-009-v1.md": "card 2\n"},
+                 "2026-12-21T11:00:00+00:00")  # fmt: skip
+    c2 = _commit(repo, BOA, {"docs/en/lab/experiments/US-EXP-099-v1.md": "card 2\n"}, "2026-12-21T11:10:00+00:00")
+    c3 = _commit(repo, BOA, {"docs/laboratorio/experimentos/US-EXP-100-v1.json": _ficha(True),  # a aprovação
+                             "docs/laboratorio/experimentos/US-EXP-101-v1.json": _ficha(True),  # ficha nova
+                             "docs/laboratorio/brasil/resultados/BR-EXP-009-v1.json": "{\"a\": 1}\n"},  # resultado
+                 "2026-12-21T11:20:00+00:00")  # fmt: skip
+    c4 = _commit(repo, BOA, {f"{eua}.json": None}, "2026-12-21T11:30:00+00:00")
+    _git(repo, "push", "-q", "origin", "ramo")
+    texto, ok = _relatorio(repo, inicial)
+    assert not ok
+    blocos = {b.split()[1]: b for b in texto.split("\n\n") if b.startswith("commit ")}
+    b1, b2, b3, b4 = (blocos[c[:7]] for c in (c1, c2, c3, c4))
+    assert (
+        "  fichas aprovadas que mudaram (só por emenda decidida por Roberto):\n"
+        f"    BR-EXP-009-v1: docs/en/lab/brazil/BR-EXP-009-v1.md (mudou), {br}.json (mudou); "
+        "emendas no JSON: 0 antes, 1 depois"
+    ) in b1
+    assert (
+        "    US-EXP-099-v1: docs/en/lab/experiments/US-EXP-099-v1.md (mudou); emendas no JSON: 0 antes, 0 depois" in b2
+    )
+    assert "  fichas aprovadas: nenhuma mudou" in b3  # a aprovação, a ficha nova e o resultado não contam
+    assert f"    US-EXP-099-v1: {eua}.json (apagado); emendas no JSON: 0 antes, apagada depois" in b4
+
+
 def test_relatorio_so_conta_o_que_esta_no_remoto(repo: Path) -> None:
     inicial = _git(repo, "rev-parse", "HEAD").strip()
     _commit(repo, BOA, {"chiocca/b.py": "b = 3\n"}, "2026-12-21T11:00:00+00:00")  # não enviado
