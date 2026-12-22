@@ -1,9 +1,10 @@
 """Endereços sem nome de pessoa no ramo de trabalho (resposta de Roberto ao relatório de 22/12/2026, item 2).
 
 Os anexos da CVM com o nome de quem assina (voto, relatório ou manifestação de diretor, diretora, presidente ou relator)
-passam a ser citados pelo número do processo e pela data; o endereço fica só no README do repositório privado. A única
-exceção é o gabarito do estudo 1, que tem SHA-256 registrado e não é escrito pelo agente: os mesmos endereços continuam
-lá e estão listados aqui, para não sumirem da vista.
+passam a ser citados pelo número do processo e pela data; o endereço fica só no README do repositório privado. O
+gabarito do estudo 1 ficou de fora no item 2 e entrou na resposta ao relatório de 22/12/2026, à tarde (item 1, exceção
+decidida por Roberto pela mesma regra de 21/12/2026): nenhum registro de congelamento, pré-registro ou carimbo traz o
+SHA-256 dele. Agora não há exceção.
 """
 
 from __future__ import annotations
@@ -20,7 +21,6 @@ URL = re.compile(r"https?://[^\s)>\]|,\"'`]+")
 # O nome do arquivo com o cargo de quem assina seguido de mais palavras (o nome): "voto_diretor_x_y",
 # "relatorio-presidente-x-y", "diretor-x-y-voto", "manifestacao_de_voto_diretora_x_y".
 ASSINATURA = re.compile(r"(?:^|[-_/])(?:diretor|diretora|presidente|relator|relatora)[-_][a-z]+[-_][a-z]+", re.I)
-GABARITO = {"data/gabarito_casos.csv": 5, "data/gabarito_candidatos.csv": 5}
 CITACAO = {
     "docs/fontes.md": ("endereço só no README do repositório privado, porque traz nome de pessoa", 8),
     "docs/en/sources.md": ("address only in the private repository's README, because it carries a person's name", 8),
@@ -30,6 +30,8 @@ CITACAO = {
         2,
     ),
     "data/casos_em_observacao.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 1),
+    "data/gabarito_casos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 5),
+    "data/gabarito_candidatos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 5),
 }
 
 
@@ -42,7 +44,7 @@ def _com_assinatura(texto: str) -> list[str]:
     return [u for u in URL.findall(texto) if ASSINATURA.search(u.rsplit("/", 1)[-1])]
 
 
-def test_nenhum_endereco_com_quem_assina_fora_do_gabarito() -> None:
+def test_nenhum_endereco_com_quem_assina_no_ramo_de_trabalho() -> None:
     achados: dict[str, int] = {}
     for a in _versionados():
         if a == "tests/test_enderecos_sem_nome.py":  # os endereços sintéticos do teste da regra, abaixo
@@ -57,11 +59,14 @@ def test_nenhum_endereco_com_quem_assina_fora_do_gabarito() -> None:
         n = len(_com_assinatura(texto))
         if n:
             achados[a] = n
-    assert achados == GABARITO
+    assert achados == {}
 
 
-def test_as_citacoes_com_virgula_nao_mudam_as_colunas_dos_casos_em_observacao() -> None:
-    with (RAIZ / "data" / "casos_em_observacao.csv").open(encoding="utf-8", newline="") as f:
+@pytest.mark.parametrize(
+    "arquivo", ["data/casos_em_observacao.csv", "data/gabarito_casos.csv", "data/gabarito_candidatos.csv"]
+)
+def test_as_citacoes_com_virgula_nao_mudam_as_colunas(arquivo: str) -> None:
+    with (RAIZ / arquivo).open(encoding="utf-8", newline="") as f:
         linhas = list(csv.reader(f))
     assert {len(x) for x in linhas} == {len(linhas[0])}
 

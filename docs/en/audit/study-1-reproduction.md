@@ -111,3 +111,14 @@ As an exception decided by Roberto (item 5 of the reply to the report of 2026-12
 - SHA-256 of the ground truth: before `86660becabec078ac21c88e921f2a1bfc16b04b034db5eb01a37ef12c57b44f3` (the run commit's), after `9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20`.
 - Ran on 2026-12-22, from `2026-12-22T03:46:15+00:00` to `2026-12-22T03:59:40+00:00`; the ground truth read in the copy was the corrected one: yes.
 - **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, and the company-by-company output came out with the same SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
+
+## The second privacy correction of the ground truth (BR-19)
+
+As an exception decided by Roberto (item 1 of the reply to the report of 2026-12-22, afternoon), under the same rule of 2026-12-21, the only changes in `data/gabarito_casos.csv` and `data/gabarito_candidatos.csv` were the addresses carrying the signer's name, which now cite the proceeding by number and date (the address is only in the README of `chiocca-dados-privados`), and a commissioner's name in the notes (PT and EN), which gave way to the role the note itself cites. No other field or case changed. It is a privacy correction, with no effect on any number. No freeze record, pre-registration or timestamp carries the SHA-256 of the ground truth.
+
+Who reads the changed columns: `fonte_principal_url` is read only by `chiocca/v2/demonstracao.py` (the case source in the demonstration route and in the site's `demo/indice.json`) and by the screen-test server (`web/tests/tela/servidor.mjs`, only the `americanas` row, which did not change); `fonte_secundaria_url`, `notas` and `notas_en` are read by no code. The study 1 code reads none of them and reads only `data/gabarito_casos.csv`, from the copy of the run commit; the check ran once with the branch's ground truth placed in that copy before any step (`python -m chiocca.reproducao_estudo_1 conferir-trocas-do-gabarito PASTA`), with the inputs through the name-free versions.
+
+- `data/gabarito_casos.csv`: SHA-256 before `9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20` (PR 25's merge), after `8842e2b42ba8edf4aa9ecc64932705231cc7402f7e6da261cc26ea887be0d03c`; 7 fields changed, on lines 5, 16, 22, 26, 34.
+- `data/gabarito_candidatos.csv`: SHA-256 before `5e6401099fd89b31a8d83c8bd8f8db6547d5092e6a5f40f91abfc3d3351009df` (PR 25's merge), after `0332ee32734b52840898ef2ad90b0c400014999cd15d03e85fdabfb61a2d06fa`; 7 fields changed, on lines 3, 14, 20, 24, 32.
+- Ran on 2026-12-22, from `2026-12-22T21:22:57+00:00` to `2026-12-22T21:36:28+00:00`; the ground truth read in the copy was the corrected one: yes.
+- **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, and the company-by-company output came out with the same SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
