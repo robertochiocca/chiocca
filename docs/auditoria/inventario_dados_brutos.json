@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+  "commit": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
   "arquivos": 399,
   "bytes": 138136534,
   "maior": {
@@ -21,9 +21,9 @@
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "5444c68749e134a300cd7dac94cf653b52fe6517",
-  "arquivos": 337,
-  "bytes": 5934197793
+  "commit": "30f2d4513016d6bdee4e83134a9cbbac32267085",
+  "arquivos": 338,
+  "bytes": 5935021264
  },
  "sec": {
   "arquivos": 69,

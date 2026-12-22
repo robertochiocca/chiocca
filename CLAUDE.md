@@ -80,6 +80,8 @@ E mais:
 - Alerta, não acusação.
 - Nenhuma recomendação de investimento.
 - Frases como "decisão de Roberto" ou "revisão de Roberto" têm de ser literalmente verdadeiras.
+- O e-mail: a regra vale para os arquivos e os logs do projeto; os metadados dos merges feitos por Roberto são
+  assunto dele e não precisam ser levantados de novo (decisão de Roberto de 22/12/2026).
 
 ## Método
 
