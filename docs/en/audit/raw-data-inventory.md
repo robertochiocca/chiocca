@@ -319,6 +319,8 @@ Roberto's decision in reply to the report of 2026-12-21, evening (option A of fi
 
 On 2026-12-22, after the SHA-256 of each private copy was checked, the 167 originals left `dados-brutos` in a new commit (`35cf354`), without rewriting history and without force push; the manifest keeps the old rows (append only), and the branch history still has the files. The 63 items whose kept copy was the `dados-brutos` one moved to "in `chiocca-dados-privados`".
 
+On 2026-12-22, under amendment 6 to the study 2 pre-registration (Roberto's decision of 2026-12-22, option (b)), the name-free version of the register went into `estudo-2-dados` (`sem-nomes/cad_cia_aberta.csv`, `sem-nomes/cadeia.csv`) and the original (`brutos/cad_cia_aberta.csv`) left the view in a new commit (`aaf1cfa`), without rewriting history and without force push, after the SHA-256 of the private copy was checked; `estudo_2_manifesto.csv` does not change and still cites the original.
+
 <details>
 <summary>The chain: 29 files</summary>
 

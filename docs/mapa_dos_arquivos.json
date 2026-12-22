@@ -203,12 +203,12 @@
     "en": "Study 2 inputs"
    },
    "onde": {
-    "pt": "branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/` e `estudo_2_manifesto.csv`)",
-    "en": "the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/` and `estudo_2_manifesto.csv`)"
+    "pt": "branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` e, desde a emenda 6, `sem-nomes/`)",
+    "en": "the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` and, since amendment 6, `sem-nomes/`)"
    },
    "quem_escreve": {
-    "pt": "ninguém: não muda",
-    "en": "nobody: it does not change"
+    "pt": "ninguém: só muda por emenda ao pré-registro do estudo 2 (a emenda 6, em 22/12/2026)",
+    "en": "nobody: it changes only by an amendment to the study 2 pre-registration (amendment 6, on 2026-12-22)"
    },
    "protege": {
     "pt": "o manifesto do estudo 2 citado pelas listas lacradas e pelos carimbos",
@@ -971,6 +971,14 @@
    }
   },
   {
+   "conjunto": "estudo-2-sem-nomes",
+   "funcao": "estudo-2",
+   "nome": {
+    "pt": "cadastro sem nomes (emenda 6)",
+    "en": "name-free register (amendment 6)"
+   }
+  },
+  {
    "conjunto": "resultado-estudo-1",
    "funcao": "resultados-por-companhia",
    "nome": {
@@ -1293,6 +1301,12 @@
    "conjunto": "estudo-2-contingencia",
    "repositorio": "estudo-2-dados",
    "caminho": "contingencia/enet-2026-11-07/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "estudo-2",
+   "conjunto": "estudo-2-sem-nomes",
+   "repositorio": "estudo-2-dados",
+   "caminho": "sem-nomes/(cad_cia_aberta|cadeia)\\.csv"
   }
  ],
  "pastas_intro": {

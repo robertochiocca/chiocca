@@ -319,6 +319,8 @@ Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite (opção A
 
 Em 22/12/2026, depois de conferido o SHA-256 de cada cópia no privado, os 167 originais saíram do `dados-brutos` num commit novo (`35cf354`), sem reescrever o histórico e sem force push; o manifesto continua com as linhas antigas (só acréscimos), e o histórico do branch continua com os arquivos. Os 63 itens cuja cópia guardada era a do `dados-brutos` passaram a "no `chiocca-dados-privados`".
 
+Em 22/12/2026, pela emenda 6 ao pré-registro do estudo 2 (decisão de Roberto de 22/12/2026, opção (b)), a versão sem nomes do cadastro entrou no `estudo-2-dados` (`sem-nomes/cad_cia_aberta.csv`, `sem-nomes/cadeia.csv`) e o original (`brutos/cad_cia_aberta.csv`) saiu da vista num commit novo (`aaf1cfa`), sem reescrever o histórico e sem force push, depois de conferido o SHA-256 da cópia no privado; o `estudo_2_manifesto.csv` não muda e continua citando o original.
+
 <details>
 <summary>A cadeia: 29 arquivos</summary>
 

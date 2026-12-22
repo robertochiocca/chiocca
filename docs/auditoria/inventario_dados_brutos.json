@@ -2773,6 +2773,27 @@
    "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
    "arquivos": 167,
    "itens_no_privado": 63
+  },
+  "estudo_2_dados": {
+   "data": "2026-12-22",
+   "commit": "aaf1cfa7b997050c9f9e719cc737a640d5b52b7e",
+   "emenda": "emenda 6 ao pré-registro do estudo 2",
+   "fora_da_vista": [
+    {
+     "caminho": "brutos/cad_cia_aberta.csv",
+     "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+     "privado": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"
+    }
+   ],
+   "entraram": [
+    {
+     "caminho": "sem-nomes/cad_cia_aberta.csv",
+     "sha256": "3e04eabf16b9cc117b22df748d5a65536869e6863c2a96a72dd9097cc3b13c03"
+    },
+    {
+     "caminho": "sem-nomes/cadeia.csv"
+    }
+   ]
   }
  },
  "itens": [

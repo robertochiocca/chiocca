@@ -92,9 +92,12 @@ def arquivos_guardados(
     estudo_2: Mapping[str, Iterable[Mapping[str, str]]],
     inventario_: Mapping[str, Any],
 ) -> list[tuple[str, str]]:
-    """(repositório, caminho) de cada arquivo guardado, dos manifestos e do inventário, sem repetir."""
+    """(repositório, caminho) de cada arquivo guardado, dos manifestos e do inventário, sem repetir. O cadastro
+    original que saiu da vista do `estudo-2-dados` (emenda 6 do estudo 2) não conta lá; contam a cópia do privado e o
+    que entrou no lugar."""
     out: list[tuple[str, str]] = []
     fora = inventario.movidos(inventario_)  # os originais com dado de pessoa que saíram do branch (BR-19)
+    fora_e2 = inventario.fora_da_vista_do_estudo_2(inventario_)
     for linha in dados_brutos:
         privado = _privado(linha.get("onde") or "")
         if not privado and linha["caminho"] in fora:
@@ -105,8 +108,9 @@ def arquivos_guardados(
             nome = linha["arquivo"]
             if pasta:
                 out.append(("estudo-2-dados", f"{pasta}/{nome}"))
-            else:  # o manifesto do estudo 2 lista os brutos pelo nome e as tabelas do ENET com a pasta
-                out.append(("estudo-2-dados", nome if "/" in nome else f"brutos/{nome}"))
+            elif inventario.caminho_no_estudo_2(nome) not in fora_e2:
+                out.append(("estudo-2-dados", inventario.caminho_no_estudo_2(nome)))
+    out += [("estudo-2-dados", c) for c in inventario.entraram_no_estudo_2(inventario_)]
     for item in inventario_.get("itens", []):
         if item.get("situacao") == "chiocca-dados-privados":
             caminho = item.get("guardado_em") or item.get("arquivo")

@@ -147,6 +147,26 @@ def movidos(inv: Mapping[str, Any]) -> set[str]:
     return {c["caminho"] for c in sem.get("copiados", [])} if sem.get("apagados") else set()
 
 
+def fora_da_vista_do_estudo_2(inv: Mapping[str, Any]) -> set[str]:
+    """Os caminhos do `estudo-2-dados` que saíram da vista (emenda 6 do estudo 2, BR-19): o `estudo_2_manifesto.csv`
+    não muda e continua com a linha, e a cópia que vale é a do privado."""
+    e2 = (inv.get("sem_nomes") or {}).get("estudo_2_dados") or {}
+    return {x["caminho"] for x in e2.get("fora_da_vista", [])}
+
+
+def entraram_no_estudo_2(inv: Mapping[str, Any]) -> list[str]:
+    """Os caminhos que entraram no `estudo-2-dados` pela emenda 6 (a versão sem nomes do cadastro e a cadeia), fora
+    dos manifestos do estudo, que não mudam."""
+    e2 = (inv.get("sem_nomes") or {}).get("estudo_2_dados") or {}
+    return [x["caminho"] for x in e2.get("entraram", [])]
+
+
+def caminho_no_estudo_2(arquivo: str) -> str:
+    """O caminho no `estudo-2-dados` de uma linha do `estudo_2_manifesto.csv`: os brutos vêm só pelo nome, as tabelas
+    do ENET com a pasta."""
+    return arquivo if "/" in arquivo else f"brutos/{arquivo}"
+
+
 def no_branch(linhas: Iterable[Mapping[str, str]], fora: set[str]) -> list[Mapping[str, str]]:
     """As linhas do manifesto do `dados-brutos` cujo arquivo está no branch (nem no privado, nem movido)."""
     return [r for r in linhas if r["onde"] == "dados-brutos" and r["caminho"] not in fora]
@@ -155,13 +175,17 @@ def no_branch(linhas: Iterable[Mapping[str, str]], fora: set[str]) -> list[Mappi
 def guardados(raiz: Path = RAIZ) -> dict[str, str]:
     """SHA-256 -> onde está a cópia, de todo arquivo nos manifestos do dados-brutos e do estudo-2-dados: o branch, ou o
     `chiocca-dados-privados` quando a linha do manifesto aponta para lá (os PDFs e, desde 22/12/2026, os originais com
-    dado de pessoa, cujas linhas antigas no `dados-brutos` não contam: `movidos`)."""
+    dado de pessoa, cujas linhas antigas no `dados-brutos` não contam: `movidos`; nem a do cadastro original no
+    `estudo-2-dados`, que saiu da vista pela emenda 6 do estudo 2: `fora_da_vista_do_estudo_2`)."""
     out: dict[str, str] = {}
-    fora = movidos(le_inventario(raiz))
+    inv = le_inventario(raiz)
+    fora, fora_e2 = movidos(inv), fora_da_vista_do_estudo_2(inv)
     for branch, caminhos in BRANCHES.items():
         for caminho in caminhos:
             for linha in csv.DictReader(io.StringIO(do_branch(raiz, branch, caminho))):
                 if branch == "dados-brutos" and linha.get("caminho") in fora:
+                    continue
+                if caminho == "estudo_2_manifesto.csv" and caminho_no_estudo_2(linha.get("arquivo") or "") in fora_e2:
                     continue
                 onde = linha.get("onde") or ""
                 lugar = "chiocca-dados-privados" if onde.startswith("chiocca-dados-privados") else branch
@@ -638,6 +662,12 @@ TEXTO: dict[str, dict[str, Any]] = {
             "continua com as linhas antigas (só acréscimos), e o histórico do branch continua com os arquivos. Os "
             '{itens} itens cuja cópia guardada era a do `dados-brutos` passaram a "no `chiocca-dados-privados`".'
         ),
+        "sem_nomes_estudo_2": (
+            "Em {data_br}, pela {emenda} (decisão de Roberto de 22/12/2026, opção (b)), a versão sem nomes do "
+            "cadastro entrou no `estudo-2-dados` ({entraram}) e o original ({fora}) saiu da vista num commit novo "
+            "(`{commit}`), sem reescrever o histórico e sem force push, depois de conferido o SHA-256 da cópia no "
+            "privado; o `estudo_2_manifesto.csv` não muda e continua citando o original."
+        ),
         "sem_nomes_detalhes": "A cadeia: {n} arquivos",
         "cab_sem_nomes": ["Arquivo", "Original (SHA-256)", "Sem nomes (SHA-256)", "Colunas esvaziadas"],
         "guarda_privado": (
@@ -817,6 +847,12 @@ TEXTO: dict[str, dict[str, Any]] = {
             "old rows (append only), and the branch history still has the files. The {itens} items whose kept copy "
             'was the `dados-brutos` one moved to "in `chiocca-dados-privados`".'
         ),
+        "sem_nomes_estudo_2": (
+            "On {data_br}, under {emenda} (Roberto's decision of 2026-12-22, option (b)), the name-free version of "
+            "the register went into `estudo-2-dados` ({entraram}) and the original ({fora}) left the view in a new "
+            "commit (`{commit}`), without rewriting history and without force push, after the SHA-256 of the private "
+            "copy was checked; `estudo_2_manifesto.csv` does not change and still cites the original."
+        ),
         "sem_nomes_detalhes": "The chain: {n} files",
         "cab_sem_nomes": ["File", "Original (SHA-256)", "Name-free (SHA-256)", "Emptied columns"],
         "guarda_privado": (
@@ -989,6 +1025,13 @@ def _sem_nomes(inv: Mapping[str, Any], lang: str) -> list[str]:
         linhas += [t["sem_nomes_apagados"].format(
             data_br=_d(ap["data"], lang), n=_n(ap["arquivos"], lang), commit=ap["commit"][:7],
             itens=_n(ap["itens_no_privado"], lang),
+        ), ""]  # fmt: skip
+    if e2 := sn.get("estudo_2_dados"):
+        emenda = {"pt": "emenda 6 ao pré-registro do estudo 2", "en": "amendment 6 to the study 2 pre-registration"}
+        linhas += [t["sem_nomes_estudo_2"].format(
+            data_br=_d(e2["data"], lang), emenda=emenda[lang], commit=e2["commit"][:7],
+            entraram=", ".join(f"`{x['caminho']}`" for x in e2["entraram"]),
+            fora=", ".join(f"`{x['caminho']}`" for x in e2["fora_da_vista"]),
         ), ""]  # fmt: skip
     linhas += ["<details>", f"<summary>{t['sem_nomes_detalhes'].format(n=_n(len(sn['cadeia']), lang))}</summary>", ""]
     linhas += ["| " + " | ".join(t["cab_sem_nomes"]) + " |", "| --- | --- | --- | --- |"]
