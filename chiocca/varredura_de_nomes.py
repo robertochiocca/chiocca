@@ -12,9 +12,10 @@ Onde ela olha, sempre pelo Git e só para leitura, sem gravar nenhum arquivo lid
 - nos zips da CVM (DFP, FCA, FRE e IPE), cada tabela pelo leitor versionado com o lacre (`chiocca.v2.tabelas_cvm`): o
   zip de exercício lacrado não é aberto e entra como não varrido, e as linhas entregues depois de 31/12/2024 são
   descartadas logo depois de ler, antes de qualquer conta. No índice do IPE, que não passa pelo `tabelas_cvm` (não tem
-  DT_RECEB), o descarte é pela Data_Entrega, logo depois de ler. O cadastro não tem versões e é lido inteiro. Os zips
-  da DFP e do FCA de 2024 em diante também não são abertos (`NUNCA_ABERTOS`, a regra do lacre no CLAUDE.md): o leitor
-  versionado libera o FCA até o ano da data máxima, e a varredura não.
+  DT_RECEB), o descarte é pela Data_Entrega, logo depois de ler. O cadastro não tem versões e é lido inteiro. A regra do
+  lacre no CLAUDE.md (corrigida em 21/12/2026) está também em `NUNCA_ABERTOS`, conferida antes do leitor: os zips da DFP
+  e do ITR de 2024 em diante e os do FCA, do FRE e do IPE de 2025 em diante nunca são abertos; o FCA, o FRE e o IPE de
+  2024 são lidos só com as linhas entregues até 31/12/2024, como o leitor já faz.
 
 Como ela conta:
 
@@ -67,9 +68,10 @@ LOCAIS = {"main": "HEAD", "gh-pages": "origin/gh-pages", "dados-brutos": "origin
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()
 AUTOR = ("ROBERTO", "CHIOCCA")
 SINAIS = ("nome_conhecido", "nome_possivel", "cpf", "email", "telefone", "crc")
-# A regra do lacre no CLAUDE.md: os zips da DFP e do FCA de 2024 em diante nunca são abertos (salvo pelo script do
-# estudo 2 nas datas de avaliação). O leitor versionado libera o FCA até o ano da data máxima (2024); a varredura não.
-NUNCA_ABERTOS = {"dfp": 2024, "itr": 2024, "fca": 2024}
+# A regra do lacre no CLAUDE.md (corrigida em 21/12/2026): os zips da DFP e do ITR de 2024 em diante nunca são abertos
+# (salvo pelo script do estudo 2 nas datas de avaliação); os do FCA, do FRE e do IPE de 2025 em diante, nunca; os de
+# 2024 só com as linhas entregues até 31/12/2024. É o que o leitor versionado já faz; aqui fica explícito, antes dele.
+NUNCA_ABERTOS = {"dfp": 2024, "itr": 2024, "fca": 2025, "fre": 2025, "ipe": 2025}
 MAIOR_NOME = 8  # palavras: os nomes mais longos não entram no detector
 CATEGORIA_MAXIMA = 300  # valores distintos: a coluna com até tantos, numa tabela com mil linhas ou mais, é de categoria
 
@@ -395,7 +397,7 @@ def tabelas_da_cvm(nome: str, bruto: bytes) -> Iterator[tuple[str, pd.DataFrame]
         return
     prefixo, ano = m.group(1), int(m.group(2))
     if prefixo in NUNCA_ABERTOS and ano >= NUNCA_ABERTOS[prefixo]:
-        raise tabelas_cvm.ArquivoLacrado(f"{nome}: os zips da DFP e do FCA de 2024 em diante nunca são abertos")
+        raise tabelas_cvm.ArquivoLacrado(f"{nome}: pela regra do lacre, este zip nunca é aberto")
     tabelas_cvm.garantir_ano(prefixo, ano)  # antes de abrir
     with zipfile.ZipFile(io.BytesIO(bruto)) as z:
         for membro in z.namelist():
@@ -650,16 +652,18 @@ TEXTO: dict[str, dict[str, Any]] = {
         "metodo_itens": [
             "Tudo pelo Git e só para leitura: nenhum arquivo lido foi gravado.",
             "Nos zips da CVM, cada tabela pelo leitor versionado com o lacre (`chiocca.v2.tabelas_cvm`): os zips de "
-            "exercício lacrado e os da DFP e do FCA de 2024 em diante (a regra do CLAUDE.md, mais estrita que o "
-            "leitor, que libera o FCA de 2024) não foram abertos e estão na seção dos não varridos; as linhas "
-            "entregues depois de 31/12/2024 foram descartadas logo depois de ler, antes de qualquer conta (no índice "
-            "do IPE, pela data de entrega). As contagens são das linhas entregues até 31/12/2024; o arquivo tem mais "
-            "linhas, não lidas. O cadastro não tem versões e foi lido inteiro.",
-            "**Uma primeira execução, no mesmo dia, abriu o FCA de 2024.** Ela usou só o leitor versionado, que libera "
-            "o FCA até o ano da data máxima, e abriu as duas cópias do `fca_cia_aberta_2024.zip` (no `dados-brutos` e "
-            "no `estudo-2-dados`), lendo só as linhas entregues até 31/12/2024 e contando só os campos de pessoa. O "
-            "CLAUDE.md diz que os zips da DFP e do FCA de 2024 em diante nunca são abertos. Os números daquela "
-            "execução foram descartados e não estão aqui; esta execução não abre esses zips.",
+            "exercício lacrado não foram abertos e estão na seção dos não varridos: pela regra do lacre, os da DFP e "
+            "do ITR de 2024 em diante e os do FCA, do FRE e do IPE de 2025 em diante nunca são abertos. No FCA, no FRE "
+            "e no IPE de 2024 e antes, as linhas entregues depois de 31/12/2024 foram descartadas logo depois de ler, "
+            "antes de qualquer conta (no índice do IPE, pela data de entrega). As contagens são das linhas entregues "
+            "até 31/12/2024; o arquivo tem mais linhas, não lidas. O cadastro não tem versões e foi lido inteiro.",
+            "**O FCA de 2024.** A primeira execução, de 21/12/2026, abriu as duas cópias do `fca_cia_aberta_2024.zip` "
+            "(no `dados-brutos` e no `estudo-2-dados`) pelo leitor versionado, lendo só as linhas entregues até "
+            "31/12/2024 e contando só os campos de pessoa. Ela ficou dentro do lacre verdadeiro: a regra do CLAUDE.md, "
+            "que dizia que os zips da DFP e do FCA de 2024 em diante nunca são abertos, estava errada e foi corrigida "
+            "em 21/12/2026 (só os da DFP e do ITR). A segunda execução, do mesmo dia, seguiu a regra errada e não "
+            "abriu o FCA de 2024; os números da primeira foram descartados, e a contagem do FCA de 2024, com as linhas "
+            "até 31/12/2024, é refeita na atualização seguinte desta varredura.",
             "**Colunas de pessoa:** as colunas de nome, CPF, e-mail e telefone de pessoa física de cada tabela "
             "(lista fixa no código, `REGRAS`); a linha conta se o campo está preenchido. Nas colunas que trazem pessoa "
             "física ou jurídica (acionista, parte relacionada, pessoa relacionada, auditor), só as linhas de pessoa "
@@ -733,16 +737,18 @@ TEXTO: dict[str, dict[str, Any]] = {
         "metodo_itens": [
             "Everything through Git and read-only: no file that was read was written.",
             "In the CVM zips, each table through the versioned reader with the seal (`chiocca.v2.tabelas_cvm`): the "
-            "zips of sealed fiscal years and those of the DFP and FCA from 2024 on (the CLAUDE.md rule, stricter than "
-            "the reader, which releases the 2024 FCA) were not opened and are in the section on what was not scanned; "
-            "rows filed after 2024-12-31 were dropped right after reading, before any count (in the IPE index, by the "
-            "filing date). The counts are of rows filed up to 2024-12-31; the file has more rows, not read. The "
-            "company register has no versions and was read in full.",
-            "**A first run, on the same day, opened the 2024 FCA.** It used only the versioned reader, which releases "
-            "the FCA up to the year of the maximum date, and opened both copies of `fca_cia_aberta_2024.zip` (in "
-            "`dados-brutos` and in `estudo-2-dados`), reading only the rows filed up to 2024-12-31 and counting only "
-            "the person fields. CLAUDE.md says the DFP and FCA zips from 2024 on are never opened. The numbers of that "
-            "run were discarded and are not here; this run does not open those zips.",
+            "zips of sealed fiscal years were not opened and are in the section on what was not scanned: under the "
+            "seal rule, the DFP and ITR zips from 2024 on and the FCA, FRE and IPE zips from 2025 on are never opened. "
+            "In the FCA, FRE and IPE of 2024 and earlier, rows filed after 2024-12-31 were dropped right after "
+            "reading, before any count (in the IPE index, by the filing date). The counts are of rows filed up to "
+            "2024-12-31; the file has more rows, not read. The company register has no versions and was read in full.",
+            "**The 2024 FCA.** The first run, of 2026-12-21, opened both copies of `fca_cia_aberta_2024.zip` (in "
+            "`dados-brutos` and in `estudo-2-dados`) through the versioned reader, reading only the rows filed up to "
+            "2024-12-31 and counting only the person fields. It stayed within the true seal: the CLAUDE.md rule, which "
+            "said the DFP and FCA zips from 2024 on are never opened, was wrong and was corrected on 2026-12-21 (only "
+            "the DFP and ITR ones). The second run, of the same day, followed the wrong rule and did not open the 2024 "
+            "FCA; the numbers of the first were discarded, and the count of the 2024 FCA, with the rows up to "
+            "2024-12-31, is redone in the next update of this scan.",
             "**Person columns:** the name, CPF, e-mail and phone columns of natural persons in each table (a fixed "
             "list in the code, `REGRAS`); a row counts if the field is filled. In columns that hold a natural or legal "
             'person (shareholder, related party, related person, auditor), only the natural-person rows: type "PF" '

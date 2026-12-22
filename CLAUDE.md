@@ -38,9 +38,10 @@ E mais:
 
 ## Lacre do Brasil e reserva dos EUA
 
-- Lacre do Brasil: exercícios até 2023, versões entregues até 31/12/2024. Os zips da DFP e do FCA de 2024 em diante
-  nunca são abertos, salvo pelo script do estudo 2 nas datas de avaliação. Toda leitura passa pelos leitores
-  versionados, também nas explorações.
+- Lacre do Brasil: exercícios até 2023, versões entregues até 31/12/2024. Os zips da DFP (e do ITR) de 2024 em diante
+  nunca são abertos, salvo pelo script do estudo 2 nas datas de avaliação. O FCA, o FRE e o IPE de 2024 só podem ser
+  lidos com as linhas entregues até 31/12/2024; os de 2025 em diante, nunca. Toda leitura passa pelos leitores
+  versionados, também nas explorações. (Regra corrigida em 21/12/2026: antes, por erro, dizia "da DFP e do FCA".)
 - Reserva dos EUA: exercícios de 2025 em diante, 8-Ks depois de 30/04/2026 e 10-Qs de 2025 em diante ficam intocados.
 - Guardar sem abrir não é ler.
 - Qualquer problema com o lacre vai no texto do relatório.

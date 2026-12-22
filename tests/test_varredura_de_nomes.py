@@ -1,8 +1,8 @@
 """A varredura de nomes e contatos de pessoas físicas (decisão de Roberto de 21/12/2026, item 2a), com dados sintéticos:
 as colunas de pessoa (só as linhas de pessoa física nas colunas mistas), os detectores de texto livre, o lacre (o zip
-de exercício lacrado e os da DFP e do FCA de 2024 em diante não são abertos), o nome de pessoa que também está num nome
-de companhia (fora do detector) e, sobretudo, que nenhum nome, CPF, e-mail ou telefone sai no JSON ou nos
-documentos. Todos os nomes daqui são inventados."""
+de exercício lacrado e os da DFP e do ITR de 2024 em diante não são abertos; o FCA de 2024, só até 31/12/2024), o nome
+de pessoa que também está num nome de companhia (fora do detector) e, sobretudo, que nenhum nome, CPF, e-mail ou
+telefone sai no JSON ou nos documentos. Todos os nomes daqui são inventados."""
 
 from __future__ import annotations
 
@@ -73,12 +73,16 @@ def test_nome_dentro_de_nome_de_companhia_ou_de_cargo_fica_fora() -> None:
     assert vn.chave_de_nome("Diretor de Relações com Investidores") is None  # cargo não é nome
 
 
-def test_dfp_e_fca_de_2024_em_diante_nunca_sao_abertos() -> None:
-    for nome in ("fca_cia_aberta_2024.zip", "dfp_cia_aberta_2024.zip", "itr_cia_aberta_2025.zip"):
+def test_a_regra_do_lacre_corrigida_em_21_12_2026() -> None:
+    """DFP e ITR de 2024 em diante e FCA, FRE e IPE de 2025 em diante nunca são abertos; FCA, FRE e IPE de 2024, sim
+    (só com as linhas entregues até 31/12/2024)."""
+    for nome in ("dfp_cia_aberta_2024.zip", "itr_cia_aberta_2024.zip", "itr_cia_aberta_2025.zip",
+                 "fca_cia_aberta_2025.zip", "fre_cia_aberta_2025.zip", "ipe_cia_aberta_2026.zip"):  # fmt: skip
         with pytest.raises(vn.tabelas_cvm.ArquivoLacrado):
             list(vn.tabelas_da_cvm(nome, b"nao abrir"))  # recusado antes de abrir: não chega a ler os bytes
-    with pytest.raises(zipfile.BadZipFile):
-        list(vn.tabelas_da_cvm("fre_cia_aberta_2024.zip", b"nao abrir"))  # o FRE de 2024 o leitor libera
+    for nome in ("fca_cia_aberta_2024.zip", "fre_cia_aberta_2024.zip", "ipe_cia_aberta_2024.zip"):
+        with pytest.raises(zipfile.BadZipFile):
+            list(vn.tabelas_da_cvm(nome, b"nao abrir"))  # o de 2024 é aberto (aqui, bytes que não são zip)
 
 
 def test_sinais_do_texto_livre() -> None:
@@ -145,7 +149,7 @@ def test_varredura_num_repositorio_sintetico_so_devolve_contagens(tmp_path: Path
     assert d["nomes_fora"] == 1  # o nome que também está no nome de uma companhia
     por_arquivo = {x["arquivo"]: x for x in d["dados_cvm"]}
     assert por_arquivo["fca_cia_aberta_2025.zip"]["situacao"] == "lacrado"
-    assert por_arquivo["fca_cia_aberta_2024.zip"]["situacao"] == "lacrado"
+    assert por_arquivo["fca_cia_aberta_2024.zip"]["situacao"] == "varrido"
     dri_tab = next(t for t in por_arquivo["fca_cia_aberta_2015.zip"]["tabelas"] if t["tabela"] == "fca_cia_aberta_dri")
     assert dri_tab["linhas_lidas"] == 1
     assert {c["coluna"]: c["linhas"] for c in dri_tab["colunas_de_pessoa"]} == {"Responsavel": 1, "CPF_Responsavel": 1}
@@ -155,7 +159,7 @@ def test_varredura_num_repositorio_sintetico_so_devolve_contagens(tmp_path: Path
     assert textos["notas.md"]["nome_conhecido"] == 1 and textos["notas.md"]["email"] == 1
     assert textos["dados.json"]["unidade"] == "campos de texto" and textos["dados.json"]["nome_conhecido"] == 1
     assert (
-        d["resumo"]["main"]["arquivos_da_cvm_com_pessoa"] == 2 and d["resumo"]["main"]["arquivos_da_cvm_lacrados"] == 2
+        d["resumo"]["main"]["arquivos_da_cvm_com_pessoa"] == 3 and d["resumo"]["main"]["arquivos_da_cvm_lacrados"] == 1
     )
 
 
