@@ -103,3 +103,11 @@ Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite: os origin
 
 - Rodou em 22/12/2026, de `2026-12-22T00:52:56+00:00` a `2026-12-22T01:03:07+00:00`, com as 29 entradas pela versão sem nomes.
 - **Tudo bateu:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída empresa a empresa saiu com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`). Nenhum número depende das colunas esvaziadas.
+
+## A correção de privacidade do gabarito (BR-19)
+
+Por exceção decidida por Roberto (item 5 da resposta ao relatório de 21/12/2026, à noite), só as colunas `notas` e `notas_en` da linha 3 de `data/gabarito_casos.csv` mudaram: os nomes de dois ex-diretores deram lugar ao cargo que a própria nota cita. Nenhum outro campo nem caso mudou, e nenhum código lê as colunas de notas. É uma correção de privacidade, sem efeito em nenhum número. O código do estudo 1 lê o gabarito da cópia do commit da execução; a checagem rodou uma vez com o gabarito corrigido posto nessa cópia antes de qualquer passo (`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA`), com as entradas pela versão sem nomes.
+
+- SHA-256 do gabarito: antes `86660becabec078ac21c88e921f2a1bfc16b04b034db5eb01a37ef12c57b44f3` (o do commit da execução), depois `9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20`.
+- Rodou em 22/12/2026, de `2026-12-22T03:46:15+00:00` a `2026-12-22T03:59:40+00:00`; o gabarito lido na cópia era o corrigido: sim.
+- **Tudo bateu:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída empresa a empresa saiu com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).

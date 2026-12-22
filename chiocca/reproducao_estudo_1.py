@@ -37,9 +37,16 @@ sem nomes): para cada entrada registrada cujo original está na cadeia, copia a 
 conferido. Antes de qualquer envio, o estudo 1 com as versões sem nomes saiu com as 3.884 folhas iguais e o mesmo
 SHA-256 da saída empresa a empresa (`sem_nomes` em `docs/auditoria/reproducao_estudo_1.json`).
 
+A correção de privacidade do gabarito (BR-19, exceção decidida por Roberto no item 5 da mesma resposta): só as colunas
+`notas` e `notas_en` da linha 3 de `data/gabarito_casos.csv` mudaram, com os nomes trocados pelo cargo que a própria
+nota cita. O código do estudo 1 lê o gabarito da cópia do commit da execução; `conferir-gabarito` roda a checagem uma
+vez com o gabarito do `main` posto nessa cópia e grava o resultado em `gabarito` no JSON (só contagens e SHA-256).
+
 Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda`,
-`python -m chiocca.reproducao_estudo_1 conferir PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos` (regera os
-documentos PT e EN a partir do JSON).
+`python -m chiocca.reproducao_estudo_1 conferir PASTA`,
+`python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`,
+`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos`
+(regera os documentos PT e EN a partir do JSON).
 """
 
 from __future__ import annotations
@@ -71,6 +78,8 @@ DATA_DA_EMENDA = "2026-12-15"  # a emenda de Roberto depois da parada no ENET
 DATAS_DO_ENET = ("2026-11-23", "2026-11-24")  # as cópias do ENET guardadas antes da primeira execução
 MANIFESTO_DO_ENET = "data/enet_manifesto.csv"  # o SHA-256 de cada download guardado do ENET (chiocca.enet_guardado)
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"  # a cadeia das versões sem nomes (`sem_nomes`)
+GABARITO = "data/gabarito_casos.csv"  # lido pelo código do estudo 1 na cópia do commit da execução
+NOTAS_DO_GABARITO = [(3, "notas"), (3, "notas_en")]  # a correção de privacidade (BR-19): linha do arquivo e coluna
 PASTA_SEM_NOMES = "cvm/sem-nomes"  # as versões sem nomes no `dados-brutos` (chiocca/sem_nomes.py)
 # As palavras de Roberto na emenda (PT, como ele escreveu; EN, a tradução, com as datas em dia/mês como no original).
 PALAVRAS_DA_EMENDA = {
@@ -405,11 +414,12 @@ def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
                               r["sem_nomes"])  # fmt: skip
 
 
-def _confere(pasta: Path, raiz: Path = RAIZ) -> dict[str, Any]:
+def _confere(pasta: Path, raiz: Path = RAIZ, gabarito: bytes | None = None) -> dict[str, Any]:
     """Refaz o estudo 1 como `rodar`, com as entradas e as versões do ENET registradas na emenda de 15/12/2026, e
     compara com `docs/resultados_numeros.json` e com o SHA-256 registrado da saída empresa a empresa. Não grava nada no
     JSON nem nos documentos, e não mostra nenhum valor: é a checagem mensal do GitHub. Cada entrada cujo original está
-    na cadeia das versões sem nomes entra pela versão sem nomes (BR-19), com o SHA-256 dela conferido."""
+    na cadeia das versões sem nomes entra pela versão sem nomes (BR-19), com o SHA-256 dela conferido. Com `gabarito`,
+    esses bytes substituem o gabarito na cópia do commit antes de qualquer passo (`conferir_gabarito`)."""
     dados = le(raiz)
     registrado_da_emenda = (dados.get("emenda") or {}).get("resultado") or {}
     if not registrado_da_emenda.get("bate"):
@@ -424,6 +434,8 @@ def _confere(pasta: Path, raiz: Path = RAIZ) -> dict[str, Any]:
     _git(raiz, "worktree", "add", "--detach", str(codigo), COMMIT)
     try:
         n_registrados = confere_checkout(raiz, codigo)
+        if gabarito is not None:  # a correção de privacidade do gabarito (BR-19): o arquivo do main na cópia do commit
+            (codigo / GABARITO).write_bytes(gabarito)
         brutos, cache = codigo / "data" / "brutos" / "cvm", codigo / "data" / "cache" / "enet"
         cadeia = cadeia_sem_nomes(raiz)
         n_sem_nomes = sum(copia_da_entrada(raiz, e, cadeia, brutos / e["arquivo"]) for e in esperadas)
@@ -446,7 +458,8 @@ def _confere(pasta: Path, raiz: Path = RAIZ) -> dict[str, Any]:
         saida = _sha((codigo / SAIDA).read_bytes())
         return {"arquivos_registrados": n_registrados, "entradas": len(esperadas), "sem_nomes": n_sem_nomes,
                 "enet": len(pedidos), "comparacao": compara(registrado, regerado), "saida_sha256": saida,
-                "saida_igual": saida == registrado_da_emenda["saida"]["sha256"]}  # fmt: skip
+                "saida_igual": saida == registrado_da_emenda["saida"]["sha256"],
+                "gabarito_sha256": _sha((codigo / GABARITO).read_bytes())}  # fmt: skip
     finally:
         subprocess.run(["git", "-C", str(raiz), "worktree", "remove", "--force", str(codigo)], capture_output=True,
                        check=False)  # fmt: skip
@@ -484,6 +497,52 @@ def conferir_sem_nomes(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
                        "diferentes": [".".join(map(str, d["caminho"])) for d in comp["diferentes"]]},
         "saida_sha256": r["saida_sha256"], "saida_igual": r["saida_igual"],
         "bate": not comp["diferentes"] and r["saida_igual"],
+    }  # fmt: skip
+    grava(dados, raiz)
+    grava_documentos(raiz)
+    return resumo_da_checagem(r["arquivos_registrados"], r["entradas"], r["enet"], comp, r["saida_igual"],
+                              r["sem_nomes"])  # fmt: skip
+
+
+def gabarito_do_commit(raiz: Path = RAIZ) -> bytes:
+    """O gabarito que o código do estudo 1 lê na cópia do commit da execução."""
+    return _git(raiz, "show", f"{COMMIT}:{GABARITO}")
+
+
+def colunas_mudadas(antes: bytes, depois: bytes) -> list[tuple[int, str]]:
+    """(linha do arquivo, coluna) de cada campo que mudou entre dois gabaritos com o mesmo cabeçalho e as mesmas
+    linhas; a linha 1 é o cabeçalho."""
+    a = list(csv.reader(antes.decode("utf-8").splitlines()))
+    d = list(csv.reader(depois.decode("utf-8").splitlines()))
+    if a[0] != d[0] or len(a) != len(d):
+        raise SystemExit("gabarito: o cabeçalho ou o número de linhas mudou")
+    return [(i + 1, a[0][j]) for i in range(1, len(a)) for j in range(len(a[0])) if a[i][j] != d[i][j]]
+
+
+def conferir_gabarito(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """Uma vez, depois da correção de privacidade do gabarito (BR-19, exceção decidida por Roberto no item 5 da resposta
+    ao relatório de 21/12/2026, à noite): a checagem mensal com o gabarito do `main` posto na cópia do commit da
+    execução, gravada em `gabarito` no JSON (só contagens e SHA-256, nenhum valor)."""
+    dados = le(raiz)
+    if "gabarito" in dados:
+        raise SystemExit("gabarito: o resultado com o gabarito corrigido já está gravado")
+    antes, depois = gabarito_do_commit(raiz), (raiz / GABARITO).read_bytes()
+    mudou = colunas_mudadas(antes, depois)
+    if mudou != NOTAS_DO_GABARITO:
+        raise SystemExit(f"gabarito: a exceção só cobre as notas da linha 3, e mudou {mudou}")
+    inicio = _agora()
+    r = _confere(pasta, raiz, gabarito=depois)
+    comp = r["comparacao"]
+    dados = dict(dados)
+    dados["gabarito"] = {
+        "decisao": "exceção decidida por Roberto, item 5 da resposta ao relatório de 21/12/2026, à noite (BR-19)",
+        "arquivo": GABARITO, "linha": NOTAS_DO_GABARITO[0][0], "colunas": [c for _, c in NOTAS_DO_GABARITO],
+        "sha256_antes": _sha(antes), "sha256_depois": _sha(depois), "sha256_lido": r["gabarito_sha256"],
+        "inicio": inicio, "fim": _agora(), "entradas_sem_nomes": r["sem_nomes"],
+        "comparacao": {"comparadas": comp["comparadas"], "iguais": comp["iguais"],
+                       "diferentes": [".".join(map(str, d["caminho"])) for d in comp["diferentes"]]},
+        "saida_sha256": r["saida_sha256"], "saida_igual": r["saida_igual"],
+        "bate": not comp["diferentes"] and r["saida_igual"] and r["gabarito_sha256"] == _sha(depois),
     }  # fmt: skip
     grava(dados, raiz)
     grava_documentos(raiz)
@@ -812,6 +871,8 @@ def documento(dados: Mapping[str, Any], lang: str) -> str:
         linhas += ["", *_emenda(dados, lang)]
     if "sem_nomes" in dados:
         linhas += ["", *_sem_nomes(dados["sem_nomes"], lang)]
+    if "gabarito" in dados:
+        linhas += ["", *_gabarito(dados["gabarito"], lang)]
     return "\n".join(linhas) + "\n"
 
 
@@ -826,6 +887,74 @@ def _sem_nomes(sn: Mapping[str, Any], lang: str) -> list[str]:
         out.append(t["nao_bate"].format(d=len(comp["diferentes"]), n=_n(comp["comparadas"], lang),
                                         saida=t["sim"] if sn["saida_igual"] else t["nao"]))  # fmt: skip
     return out
+
+
+def _gabarito(g: Mapping[str, Any], lang: str) -> list[str]:
+    t, comp = GAB[lang], g["comparacao"]
+    out = [t["titulo"], "", t["texto"].format(arquivo=g["arquivo"], linha=g["linha"]), "",
+           t["sha"].format(antes=g["sha256_antes"], depois=g["sha256_depois"]),
+           t["rodou"].format(data=_d(g["inicio"][:10], lang), inicio=g["inicio"], fim=g["fim"],
+                             lido=t["sim"] if g["sha256_lido"] == g["sha256_depois"] else t["nao"])]  # fmt: skip
+    if g["bate"]:
+        out.append(t["bate"].format(n=_n(comp["comparadas"], lang), sha=g["saida_sha256"]))
+    else:
+        out.append(t["nao_bate"].format(d=len(comp["diferentes"]), n=_n(comp["comparadas"], lang),
+                                        saida=t["sim"] if g["saida_igual"] else t["nao"]))  # fmt: skip
+    return out
+
+
+GAB: dict[str, dict[str, str]] = {
+    "pt": {
+        "titulo": "## A correção de privacidade do gabarito (BR-19)",
+        "texto": (
+            "Por exceção decidida por Roberto (item 5 da resposta ao relatório de 21/12/2026, à noite), só as colunas "
+            "`notas` e `notas_en` da linha {linha} de `{arquivo}` mudaram: os nomes de dois ex-diretores deram lugar "
+            "ao cargo que a própria nota cita. Nenhum outro campo nem caso mudou, e nenhum código lê as colunas de "
+            "notas. É uma correção de privacidade, sem efeito em nenhum número. O código do estudo 1 lê o gabarito da "
+            "cópia do commit da execução; a checagem rodou uma vez com o gabarito corrigido posto nessa cópia antes de "
+            "qualquer passo (`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA`), com as entradas pela "
+            "versão sem nomes."
+        ),
+        "sha": "- SHA-256 do gabarito: antes `{antes}` (o do commit da execução), depois `{depois}`.",
+        "rodou": "- Rodou em {data}, de `{inicio}` a `{fim}`; o gabarito lido na cópia era o corrigido: {lido}.",
+        "bate": (
+            "- **Tudo bateu:** as {n} folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída "
+            "empresa a empresa saiu com o mesmo SHA-256 (`{sha}`)."
+        ),
+        "nao_bate": (
+            "- **Não bateu:** {d} das {n} folhas comparadas saíram diferentes; saída com o mesmo SHA-256: {saida}."
+        ),
+        "sim": "sim",
+        "nao": "não",
+    },
+    "en": {
+        "titulo": "## The privacy correction of the ground truth (BR-19)",
+        "texto": (
+            "As an exception decided by Roberto (item 5 of the reply to the report of 2026-12-21, evening), only the "
+            "`notas` and `notas_en` columns of line {linha} of `{arquivo}` changed: the names of two former officers "
+            "gave way to the role the note itself cites. No other field or case changed, and no code reads the note "
+            "columns. It is a privacy correction, with no effect on any number. The study 1 code reads the ground "
+            "truth from the copy of the run commit; the check ran once with the corrected ground truth placed in that "
+            "copy before any step (`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA`), with the inputs "
+            "through the name-free versions."
+        ),
+        "sha": "- SHA-256 of the ground truth: before `{antes}` (the run commit's), after `{depois}`.",
+        "rodou": (
+            "- Ran on {data}, from `{inicio}` to `{fim}`; the ground truth read in the copy was the corrected one: "
+            "{lido}."
+        ),
+        "bate": (
+            "- **Everything matched:** the {n} compared leaves of `docs/resultados_numeros.json` came out the same, "
+            "and the company-by-company output came out with the same SHA-256 (`{sha}`)."
+        ),
+        "nao_bate": (
+            "- **Did not match:** {d} of the {n} compared leaves came out different; output with the same SHA-256: "
+            "{saida}."
+        ),
+        "sim": "yes",
+        "nao": "no",
+    },
+}
 
 
 SN: dict[str, dict[str, str]] = {
@@ -1073,7 +1202,13 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("pasta", type=Path)
     s = sub.add_parser("conferir-sem-nomes", help="a checagem com as versões sem nomes, gravada uma vez no JSON")
     s.add_argument("pasta", type=Path)
+    g = sub.add_parser("conferir-gabarito", help="a checagem com o gabarito corrigido (BR-19), gravada uma vez no JSON")
+    g.add_argument("pasta", type=Path)
     a = p.parse_args(argv)
+    if a.comando == "conferir-gabarito":
+        texto, ok = conferir_gabarito(a.pasta.resolve())
+        print(texto)
+        return 0 if ok else 1
     if a.comando == "conferir-sem-nomes":
         texto, ok = conferir_sem_nomes(a.pasta.resolve())
         print(texto)

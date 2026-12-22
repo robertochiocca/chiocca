@@ -4,7 +4,11 @@ entradas tiradas do `dados-brutos`, a comparação folha a folha e os documentos
 from __future__ import annotations
 
 import ast
+import csv
+import hashlib
+import io
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -25,8 +29,9 @@ def dados() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def primeira(dados: dict[str, Any]) -> dict[str, Any]:
-    """O JSON sem a emenda nem as versões sem nomes (BR-19): a regra e o resultado da primeira execução."""
-    return {k: v for k, v in dados.items() if k not in ("emenda", "sem_nomes")}
+    """O JSON sem a emenda, as versões sem nomes nem a correção do gabarito (BR-19): a regra e o resultado da primeira
+    execução."""
+    return {k: v for k, v in dados.items() if k not in ("emenda", "sem_nomes", "gabarito")}
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])
@@ -41,7 +46,7 @@ def test_o_par_esta_na_lista_dos_documentos_em_pt_e_en() -> None:
 def test_a_regra_do_json_e_a_que_o_codigo_calcula(dados: dict[str, Any]) -> None:
     """O que foi escrito antes de rodar confere com o registro, os manifestos e o JSON dos números."""
     esperado = rep.regra()
-    sem = {k: v for k, v in dados.items() if k not in ("resultado", "emenda", "sem_nomes")}
+    sem = {k: v for k, v in dados.items() if k not in ("resultado", "emenda", "sem_nomes", "gabarito")}
     assert sem == {k: v for k, v in esperado.items() if k != "resultado"}
 
 
@@ -295,3 +300,58 @@ def test_a_emenda_so_vale_depois_da_parada_e_e_escrita_uma_vez(tmp_path: Path, p
     rep.grava(dict(primeira, resultado=_parou(), emenda=_emenda()), raiz)
     with pytest.raises(SystemExit, match="já está escrita"):
         rep.escreve_emenda(raiz)
+
+
+def test_a_correcao_do_gabarito_so_mudou_as_notas_da_linha_3(dados: dict[str, Any]) -> None:
+    """A exceção decidida por Roberto (item 5 da resposta ao relatório de 21/12/2026, à noite; BR-19): só `notas` e
+    `notas_en` da linha 3, com o SHA-256 antes e depois no JSON e a checagem com o gabarito corrigido gravada."""
+    antes, depois = rep.gabarito_do_commit(), (RAIZ / rep.GABARITO).read_bytes()
+    assert rep.colunas_mudadas(antes, depois) == rep.NOTAS_DO_GABARITO
+    g = dados["gabarito"]
+    assert g["sha256_antes"] == hashlib.sha256(antes).hexdigest()
+    assert g["sha256_depois"] == hashlib.sha256(depois).hexdigest() == g["sha256_lido"]
+    assert g["bate"] and g["saida_igual"] and not g["comparacao"]["diferentes"]
+    assert g["comparacao"]["comparadas"] == g["comparacao"]["iguais"] == dados["sem_nomes"]["comparacao"]["comparadas"]
+    assert g["saida_sha256"] == dados["emenda"]["resultado"]["saida"]["sha256"]
+    assert g["entradas_sem_nomes"] == len(dados["entradas"])
+    linha = list(csv.DictReader(io.StringIO(depois.decode("utf-8"))))[1]  # a linha 3 do arquivo
+    assert linha["caso_id"] == "irb"
+    assert "dois ex-diretores foram absolvidos" in linha["notas"]
+    assert "two former officers were acquitted" in linha["notas_en"]
+
+
+def test_nenhum_codigo_le_as_notas_do_gabarito() -> None:
+    """A exceção do item 5 vale porque nenhum código lê as colunas de notas do gabarito (o site e a API também não)."""
+    leitores = [p for p in (RAIZ / "chiocca").rglob("*.py") if "gabarito_casos" in p.read_text(encoding="utf-8")]
+    assert len(leitores) >= 5
+    padrao = re.compile(
+        r"""\[["']notas(_en)?["']\]|\.get\(["']notas(_en)?["']|\b(caso|linha|row|r|g|x|c)\.notas(_en)?\b"""
+    )
+    assert [p.name for p in leitores if padrao.search(p.read_text(encoding="utf-8"))] == []
+    codigo = [p for p in (RAIZ / "chiocca").rglob("*.py") if p.name != "reproducao_estudo_1.py"]
+    codigo += [p for d in ("web/app", "web/lib", "web/components") for p in (RAIZ / d).rglob("*") if p.is_file()]
+    assert [p.name for p in codigo if "notas_en" in p.read_text(encoding="utf-8", errors="ignore")] == []
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_br19_e_os_documentos_registram_a_correcao_do_gabarito(dados: dict[str, Any], lang: str) -> None:
+    g = dados["gabarito"]
+    registro = {"pt": "docs/auditoria/registro-de-achados.md", "en": "docs/en/audit/findings-register.md"}[lang]
+    texto = (RAIZ / registro).read_text(encoding="utf-8")
+    i = texto.index("### BR-19 ·")
+    bloco = texto[i : texto.index("\n## ", i)]
+    doc = (RAIZ / rep.DOCUMENTOS[lang]).read_text(encoding="utf-8")
+    for f in (g["sha256_antes"], g["sha256_depois"]):
+        assert f in bloco and f in doc, f
+    assert rep.GAB[lang]["titulo"] in doc
+    reconhecimento = {"pt": "docs/reconhecimento.md", "en": "docs/en/reconnaissance.md"}[lang]
+    cargo = {
+        "pt": "O então vice-presidente executivo, financeiro e de relações com investidores é absolvido",
+        "en": "The then executive vice president for finance and investor relations is acquitted",
+    }[lang]
+    assert cargo in (RAIZ / reconhecimento).read_text(encoding="utf-8")
+    papel = {
+        "pt": "vice-presidente executivo, financeiro e de relações com investidores",
+        "en": "executive vice president for finance and investor relations",
+    }[lang]
+    assert papel in cargo and papel in bloco

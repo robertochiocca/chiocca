@@ -5197,5 +5197,28 @@
   "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
   "saida_igual": true,
   "bate": true
+ },
+ "gabarito": {
+  "decisao": "exceção decidida por Roberto, item 5 da resposta ao relatório de 21/12/2026, à noite (BR-19)",
+  "arquivo": "data/gabarito_casos.csv",
+  "linha": 3,
+  "colunas": [
+   "notas",
+   "notas_en"
+  ],
+  "sha256_antes": "86660becabec078ac21c88e921f2a1bfc16b04b034db5eb01a37ef12c57b44f3",
+  "sha256_depois": "9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20",
+  "sha256_lido": "9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20",
+  "inicio": "2026-12-22T03:46:15+00:00",
+  "fim": "2026-12-22T03:59:40+00:00",
+  "entradas_sem_nomes": 29,
+  "comparacao": {
+   "comparadas": 3884,
+   "iguais": 3884,
+   "diferentes": []
+  },
+  "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "saida_igual": true,
+  "bate": true
  }
 }

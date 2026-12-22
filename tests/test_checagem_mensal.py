@@ -3,6 +3,7 @@ repositório privado, sem gravar em branch e sem publicar nada; e o resumo da ch
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -181,3 +182,46 @@ def test_o_resultado_sem_nomes_so_e_gravado_uma_vez(tmp_path: Path, monkeypatch:
     for lang, doc in r1.DOCUMENTOS.items():
         texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
         assert r1.SN[lang]["titulo"] in texto_doc and "c" * 64 in texto_doc
+
+
+def test_o_resultado_com_o_gabarito_corrigido_so_e_gravado_uma_vez(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`conferir_gabarito` (BR-19, item 5): recusa o que já foi gravado e qualquer mudança fora das notas da linha 3, e
+    grava o SHA-256 antes e depois com a checagem feita com o gabarito corrigido."""
+    dados = json.loads((RAIZ / r1.JSON).read_text(encoding="utf-8"))
+    dados.pop("gabarito", None)
+    (tmp_path / r1.JSON).parent.mkdir(parents=True)
+    for doc in r1.DOCUMENTOS.values():
+        (tmp_path / doc).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / r1.JSON).write_text(json.dumps({**dados, "gabarito": {}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="já está gravado"):
+        r1.conferir_gabarito(tmp_path / "pasta", tmp_path)
+    (tmp_path / r1.JSON).write_text(json.dumps(dados), encoding="utf-8")
+    cab = "caso_id,notas,notas_en,data_publica\n"
+    antes = (cab + "a,x,y,2020\nb,n1,n2,2021\n").encode()
+    monkeypatch.setattr(r1, "gabarito_do_commit", lambda raiz: antes)
+    (tmp_path / "data").mkdir()
+    (tmp_path / r1.GABARITO).write_bytes((cab + "a,x,y,2020\nb,c1,c2,2022\n").encode())
+    with pytest.raises(SystemExit, match="só cobre as notas da linha 3"):
+        r1.conferir_gabarito(tmp_path / "pasta", tmp_path)
+    depois = (cab + "a,x,y,2020\nb,c1,c2,2021\n").encode()
+    (tmp_path / r1.GABARITO).write_bytes(depois)
+    sha = hashlib.sha256(depois).hexdigest()
+    n = len(dados["entradas"])
+    volta = {"arquivos_registrados": 19, "entradas": n, "sem_nomes": n, "enet": 364, "comparacao": _comparacao([]),
+             "saida_sha256": "c" * 64, "saida_igual": True, "gabarito_sha256": sha}  # fmt: skip
+    recebido: list[bytes | None] = []
+
+    def confere(pasta: Path, raiz: Path, gabarito: bytes | None = None) -> dict[str, Any]:
+        recebido.append(gabarito)
+        return volta
+
+    monkeypatch.setattr(r1, "_confere", confere)
+    texto, ok = r1.conferir_gabarito(tmp_path / "pasta", tmp_path)
+    gravado = json.loads((tmp_path / r1.JSON).read_text(encoding="utf-8"))["gabarito"]
+    assert ok and recebido == [depois] and gravado["bate"] and gravado["sha256_depois"] == sha
+    assert gravado["sha256_antes"] == hashlib.sha256(antes).hexdigest() and gravado["colunas"] == ["notas", "notas_en"]
+    for lang, doc in r1.DOCUMENTOS.items():
+        texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
+        assert r1.GAB[lang]["titulo"] in texto_doc and sha in texto_doc

@@ -103,3 +103,11 @@ Roberto's decision in reply to the report of 2026-12-21, evening: the originals 
 
 - Ran on 2026-12-22, from `2026-12-22T00:52:56+00:00` to `2026-12-22T01:03:07+00:00`, with the 29 inputs through the name-free version.
 - **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, and the company-by-company output came out with the same SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`). No number depends on the emptied columns.
+
+## The privacy correction of the ground truth (BR-19)
+
+As an exception decided by Roberto (item 5 of the reply to the report of 2026-12-21, evening), only the `notas` and `notas_en` columns of line 3 of `data/gabarito_casos.csv` changed: the names of two former officers gave way to the role the note itself cites. No other field or case changed, and no code reads the note columns. It is a privacy correction, with no effect on any number. The study 1 code reads the ground truth from the copy of the run commit; the check ran once with the corrected ground truth placed in that copy before any step (`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA`), with the inputs through the name-free versions.
+
+- SHA-256 of the ground truth: before `86660becabec078ac21c88e921f2a1bfc16b04b034db5eb01a37ef12c57b44f3` (the run commit's), after `9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20`.
+- Ran on 2026-12-22, from `2026-12-22T03:46:15+00:00` to `2026-12-22T03:59:40+00:00`; the ground truth read in the copy was the corrected one: yes.
+- **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, and the company-by-company output came out with the same SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
