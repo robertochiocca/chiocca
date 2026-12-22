@@ -1,30 +1,69 @@
 # Scan for names and contacts of natural persons
 
-Roberto's decision of 2026-12-21 (item 2a): before changing anything, scan main, the site (`gh-pages`, including the text of the generated PDFs), `dados-brutos` and `estudo-2-dados` for names and contacts of natural persons (name, CPF, personal e-mail or phone). This document only says where and how much: file, table, column and number of rows. No name, CPF, e-mail or phone appears here, in the JSON or in the log. Generated from `docs/auditoria/varredura_de_nomes.json` by `python -m chiocca.varredura_de_nomes --documentos`; the scan (`python -I -m chiocca.varredura_de_nomes varrer`) ran on 2026-12-21, at commits main `9a6e04e`, gh-pages `3bc7daa`, dados-brutos `af7578b`, estudo-2-dados `6d79c1b`.
+Roberto's decisions of 2026-12-21: before changing anything, scan what is public for names and contacts of natural persons (name, CPF, personal e-mail or phone). First the working branch, the site (`gh-pages`, including the text of the generated PDFs), `dados-brutos` and `estudo-2-dados` (item 2a); then everything the remote repository has: 14 branches and 32 tags, in the list that comes from the remote itself (reply to the evening report, item 2). This document only says where and how much: file, table, column and number of rows. No name, CPF, e-mail or phone appears here, in the JSON or in the log, and nothing changed in the scanned places. Generated from `docs/auditoria/varredura_de_nomes.json` by `python -m chiocca.varredura_de_nomes --documentos`; the scan (`python -I -m chiocca.varredura_de_nomes varrer`) ran on 2026-12-21 and 2026-12-22.
 
 ## How it was done
 
 - Everything through Git and read-only: no file that was read was written.
+- **The places:** all branches and all tags of the remote, in the list from the remote itself (`git ls-remote`). In each tag, the content of the commit, which is what goes into the release's automatic zip. Each file (blob) was read only once, even if it is in many places. The four places scanned on 2026-12-21 were not scanned again and stay at the commit of that day; what that day's report called `main` is the working branch (`claude/zen-ride-miwbut`, at commit `9a6e04e`), and here it takes that name; GitHub's `main` was scanned separately, on 2026-12-22. The release attachments were checked by the SHA-256 GitHub gives, against the scanned files.
 - In the CVM zips, each table through the versioned reader with the seal (`chiocca.v2.tabelas_cvm`): the zips of sealed fiscal years were not opened and are in the section on what was not scanned: under the seal rule, the DFP and ITR zips from 2024 on and the FCA, FRE and IPE zips from 2025 on are never opened. In the FCA, FRE and IPE of 2024 and earlier, rows filed after 2024-12-31 were dropped right after reading, before any count (in the IPE index, by the filing date). The counts are of rows filed up to 2024-12-31; the file has more rows, not read. The company register has no versions and was read in full.
-- **The 2024 FCA.** The first run, of 2026-12-21, opened both copies of `fca_cia_aberta_2024.zip` (in `dados-brutos` and in `estudo-2-dados`) through the versioned reader, reading only the rows filed up to 2024-12-31 and counting only the person fields. It stayed within the true seal: the CLAUDE.md rule, which said the DFP and FCA zips from 2024 on are never opened, was wrong and was corrected on 2026-12-21 (only the DFP and ITR ones). The second run, of the same day, followed the wrong rule and did not open the 2024 FCA; the numbers of the first were discarded, and the count of the 2024 FCA, with the rows up to 2024-12-31, is redone in the next update of this scan.
+- **The 2024 FCA.** The first run, of 2026-12-21, opened both copies of `fca_cia_aberta_2024.zip` (in `dados-brutos` and in `estudo-2-dados`) through the versioned reader, reading only the rows filed up to 2024-12-31 and counting only the person fields. It stayed within the true seal: the CLAUDE.md rule, which said the DFP and FCA zips from 2024 on are never opened, was wrong and was corrected on 2026-12-21 (only the DFP and ITR ones). The second run, of the same day, followed the wrong rule and did not open the 2024 FCA; the numbers of the first were discarded, and the count of the 2024 FCA, with the rows up to 2024-12-31, was redone on 2026-12-22 and is the one here (the names of the 2024 FCA have been in the known-name detector since then).
 - **Person columns:** the name, CPF, e-mail and phone columns of natural persons in each table (a fixed list in the code, `REGRAS`); a row counts if the field is filled. In columns that hold a natural or legal person (shareholder, related party, related person, auditor), only the natural-person rows: type "PF" or, with no type, an 11-digit document (CPF). Rows with no type and no document count separately, as undetermined. Address, date of birth and professional experience are not person columns (the rule speaks of name, CPF, e-mail and phone).
-- **Free text:** in the other columns with letters (except company-name columns) and in text, JSON, PDF and docx files. Six signals: known name (a word sequence equal to the full name, with two words or more, of one of the 31,256 natural persons in the name columns above, except 767 that also appear inside a company name or in a value of a category column, such as job titles: a floor, because a name written another way, of a person not in the data or that is also a company name is not found), possible name (the reader's name detector, which errs on the side of flagging and also counts names of places, institutions and cited authors: a ceiling), CPF, e-mail (personal or the company's, not distinguished), phone (likewise) and CRC registration (the signature of an accountant or an audit firm). In files, the unit is the line (in JSON, the text field; in PDF, the line of the extracted text); in tables, the table row.
+- **Free text:** in the other columns with letters (except company-name columns) and in text, JSON, PDF and docx files. Six signals: known name (a word sequence equal to the full name, with two words or more, of one of the 31,256 (2026-12-21) and 31,319 (2026-12-22) natural persons in the name columns above, except 767 and 767 that also appear inside a company name or in a value of a category column, such as job titles: a floor, because a name written another way, of a person not in the data or that is also a company name is not found), possible name (the reader's name detector, which errs on the side of flagging and also counts names of places, institutions and cited authors: a ceiling), CPF, e-mail (personal or the company's, not distinguished), phone (likewise) and CRC registration (the signature of an accountant or an audit firm). In files, the unit is the line (in JSON, the text field; in PDF, the line of the extracted text); in tables, the table row.
 - The name of the project's author (Roberto Chiocca), who signs the project's direction by his own decision, does not count as a finding; the files where it appears count separately.
 
-## Summary by place
+## Places
 
-| | main | gh-pages | dados-brutos | estudo-2-dados |
-| --- | ---: | ---: | ---: | ---: |
-| CVM files scanned (zips and company register) | 0 | 0 | 64 | 1 |
-| … with a filled person column, a known name or a CPF | 0 | 0 | 64 | 1 |
-| CVM files not opened (seal) | 0 | 0 | 6 | 4 |
-| Other files with a known name | 3 | 0 | 87 | 0 |
-| Other files with a possible name | 534 | 1,304 | 441 | 50 |
-| Other files with a CPF | 3 | 0 | 0 | 0 |
-| Other files with an e-mail | 7 | 0 | 0 | 0 |
-| Other files with a phone | 0 | 0 | 0 | 0 |
-| Other files with a CRC registration | 12 | 0 | 94 | 0 |
-| Files with the author's name (not a finding) | 27 | 0 | 0 | 0 |
+One place per row: CVM files scanned, with person data and not opened (seal); then the other files with each signal and with the author's name (not a finding). The last column says whether the place has person data: a CVM file with a filled person column, a known name or a CPF, or another file with a known name. CPF, e-mail, phone and CRC outside the CVM data need a diagnosis by hand (in the working branch, on 2026-12-21, they were example numbers and synthetic test addresses).
+
+| Place | Type | Commit | Scanned on | CVM scanned | CVM with person | CVM not opened | Known name | Possible name | CPF | E-mail | Phone | CRC | Author | Person data |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| claude/zen-ride-miwbut | branch | `9a6e04e` | 2026-12-21 | 0 | 0 | 0 | 3 | 534 | 3 | 7 | 0 | 12 | 27 | **yes** |
+| dados-brutos | branch | `af7578b` | 2026-12-21 | 65 | 65 | 5 | 87 | 441 | 0 | 0 | 0 | 94 | 0 | **yes** |
+| estudo-2-dados | branch | `6d79c1b` | 2026-12-21 | 2 | 2 | 3 | 0 | 50 | 0 | 0 | 0 | 0 | 0 | **yes** |
+| gh-pages | branch | `3bc7daa` | 2026-12-21 | 0 | 0 | 0 | 0 | 1,304 | 0 | 0 | 0 | 0 | 0 | no |
+| claude/new-session-jviosu | branch | `6133996` | 2026-12-22 | 0 | 0 | 0 | 3 | 294 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| congelamento-v2 | branch | `6cc1d5f` | 2026-12-22 | 0 | 0 | 0 | 1 | 9 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| congelamento-v3 | branch | `99237fc` | 2026-12-22 | 0 | 0 | 0 | 1 | 11 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| congelamento-v4 | branch | `76d72e9` | 2026-12-22 | 0 | 0 | 0 | 3 | 23 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| congelamento-v5 | branch | `bdcfac3` | 2026-12-22 | 0 | 0 | 0 | 3 | 26 | 0 | 0 | 0 | 0 | 6 | **yes** |
+| congelamento-v6 | branch | `0371868` | 2026-12-22 | 0 | 0 | 0 | 3 | 26 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| congelamento-v7 | branch | `69b0921` | 2026-12-22 | 0 | 0 | 0 | 3 | 45 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| congelamento-v8 | branch | `0a2828c` | 2026-12-22 | 0 | 0 | 0 | 3 | 55 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| estudo-1-final | branch | `8c9a823` | 2026-12-22 | 0 | 0 | 0 | 3 | 63 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| main | branch | `ceb4f92` | 2026-12-22 | 0 | 0 | 0 | 3 | 462 | 3 | 4 | 0 | 12 | 25 | **yes** |
+| tags/auditoria-br-03 | tag | `80dd2f9` | 2026-12-22 | 0 | 0 | 0 | 3 | 415 | 3 | 2 | 0 | 12 | 23 | **yes** |
+| tags/auditoria-fase-0 | tag | `78e9ac2` | 2026-12-22 | 0 | 0 | 0 | 3 | 337 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/confirmacao-eua-rascunho | tag | `b9ac4ef` | 2026-12-22 | 0 | 0 | 0 | 3 | 446 | 3 | 3 | 0 | 12 | 23 | **yes** |
+| tags/estudo-1 | tag | `8c9a823` | 2026-12-22 | 0 | 0 | 0 | 3 | 63 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| tags/estudo-2-lista-lacrada | tag | `aef83bb` | 2026-12-22 | 0 | 0 | 0 | 3 | 261 | 3 | 0 | 0 | 10 | 22 | **yes** |
+| tags/estudo-2-pre-abertura | tag | `3da9de3` | 2026-12-22 | 0 | 0 | 0 | 3 | 260 | 3 | 0 | 0 | 10 | 22 | **yes** |
+| tags/eua-congelado | tag | `998c024` | 2026-12-22 | 0 | 0 | 0 | 3 | 311 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/eua-pre-registro | tag | `f4761cf` | 2026-12-22 | 0 | 0 | 0 | 3 | 300 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/eua-resultado | tag | `043f60f` | 2026-12-22 | 0 | 0 | 0 | 3 | 316 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/laboratorio-eua | tag | `903e782` | 2026-12-22 | 0 | 0 | 0 | 3 | 397 | 3 | 2 | 0 | 10 | 23 | **yes** |
+| tags/mapa-do-dinheiro | tag | `ceb4f92` | 2026-12-22 | 0 | 0 | 0 | 3 | 462 | 3 | 4 | 0 | 12 | 25 | **yes** |
+| tags/motor-v2-congelado | tag | `0470a54` | 2026-12-22 | 0 | 0 | 0 | 3 | 287 | 3 | 0 | 0 | 10 | 23 | **yes** |
+| tags/motor-v2-lista-lacrada | tag | `000a80e` | 2026-12-22 | 0 | 0 | 0 | 3 | 294 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/motor-v2-pre-registro | tag | `35ae03c` | 2026-12-22 | 0 | 0 | 0 | 3 | 277 | 3 | 0 | 0 | 10 | 23 | **yes** |
+| tags/pre-registro-v1 | tag | `1e00ac0` | 2026-12-22 | 0 | 0 | 0 | 1 | 9 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| tags/pre-registro-v2 | tag | `6cc1d5f` | 2026-12-22 | 0 | 0 | 0 | 1 | 9 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| tags/pre-registro-v3 | tag | `99237fc` | 2026-12-22 | 0 | 0 | 0 | 1 | 11 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| tags/pre-registro-v4 | tag | `76d72e9` | 2026-12-22 | 0 | 0 | 0 | 3 | 23 | 0 | 0 | 0 | 0 | 3 | **yes** |
+| tags/pre-registro-v5 | tag | `bdcfac3` | 2026-12-22 | 0 | 0 | 0 | 3 | 26 | 0 | 0 | 0 | 0 | 6 | **yes** |
+| tags/pre-registro-v6 | tag | `0371868` | 2026-12-22 | 0 | 0 | 0 | 3 | 26 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| tags/pre-registro-v7 | tag | `69b0921` | 2026-12-22 | 0 | 0 | 0 | 3 | 45 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| tags/pre-registro-v8 | tag | `0a2828c` | 2026-12-22 | 0 | 0 | 0 | 3 | 55 | 0 | 0 | 0 | 0 | 8 | **yes** |
+| tags/v2.0.0-alpha.1 | tag | `0100fe2` | 2026-12-22 | 0 | 0 | 0 | 3 | 129 | 0 | 0 | 0 | 0 | 15 | **yes** |
+| tags/v2.0.0-alpha.10 | tag | `1fb2c9b` | 2026-12-22 | 0 | 0 | 0 | 3 | 299 | 3 | 1 | 0 | 10 | 23 | **yes** |
+| tags/v2.0.0-alpha.2 | tag | `a65a0a5` | 2026-12-22 | 0 | 0 | 0 | 3 | 129 | 0 | 0 | 0 | 0 | 15 | **yes** |
+| tags/v2.0.0-alpha.3 | tag | `7404cca` | 2026-12-22 | 0 | 0 | 0 | 3 | 153 | 0 | 0 | 0 | 1 | 17 | **yes** |
+| tags/v2.0.0-alpha.4 | tag | `898f2b3` | 2026-12-22 | 0 | 0 | 0 | 3 | 169 | 0 | 0 | 0 | 1 | 17 | **yes** |
+| tags/v2.0.0-alpha.5 | tag | `05c45d6` | 2026-12-22 | 0 | 0 | 0 | 3 | 169 | 0 | 0 | 0 | 1 | 17 | **yes** |
+| tags/v2.0.0-alpha.6 | tag | `2fe9990` | 2026-12-22 | 0 | 0 | 0 | 3 | 208 | 3 | 0 | 0 | 7 | 17 | **yes** |
+| tags/v2.0.0-alpha.7 | tag | `f6f9167` | 2026-12-22 | 0 | 0 | 0 | 3 | 215 | 3 | 0 | 0 | 7 | 17 | **yes** |
+| tags/v2.0.0-alpha.8 | tag | `ddab3ea` | 2026-12-22 | 0 | 0 | 0 | 3 | 249 | 3 | 0 | 0 | 10 | 17 | **yes** |
+| tags/v2.0.0-alpha.9 | tag | `99446ed` | 2026-12-22 | 0 | 0 | 0 | 3 | 268 | 3 | 0 | 0 | 10 | 23 | **yes** |
 
 ## CVM data: person columns
 
@@ -40,21 +79,21 @@ Rows with the field filled, by table and column, summed over the files in each p
 | dados-brutos | `cad_cia_aberta` | `TEL_RESP` | telefone | 2 | 5,212 | — |
 | dados-brutos | `fca_cia_aberta_auditor` | `Auditor` | nome | 16 | 27 | 121 |
 | dados-brutos | `fca_cia_aberta_auditor` | `CPF_CNPJ_Auditor` | cpf | 10 | 27 | 0 |
-| dados-brutos | `fca_cia_aberta_auditor` | `CPF_Responsavel_Tecnico` | cpf | 16 | 11,332 | — |
-| dados-brutos | `fca_cia_aberta_auditor` | `Responsavel_Tecnico` | nome | 16 | 13,292 | — |
+| dados-brutos | `fca_cia_aberta_auditor` | `CPF_Responsavel_Tecnico` | cpf | 17 | 11,688 | — |
+| dados-brutos | `fca_cia_aberta_auditor` | `Responsavel_Tecnico` | nome | 17 | 14,311 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `Contato` | nome | 16 | 9,094 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `DDD_Fax` | telefone | 16 | 7,166 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `DDD_Telefone` | telefone | 16 | 9,036 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `Email` | email | 16 | 9,013 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `Fax` | telefone | 16 | 7,117 | — |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `Telefone` | telefone | 16 | 9,036 | — |
-| dados-brutos | `fca_cia_aberta_dri` | `CPF_Responsavel` | cpf | 16 | 13,256 | — |
+| dados-brutos | `fca_cia_aberta_dri` | `CPF_Responsavel` | cpf | 17 | 14,251 | — |
 | dados-brutos | `fca_cia_aberta_dri` | `DDD_Fax` | telefone | 16 | 10,285 | — |
-| dados-brutos | `fca_cia_aberta_dri` | `DDD_Telefone` | telefone | 16 | 13,220 | — |
-| dados-brutos | `fca_cia_aberta_dri` | `Email` | email | 16 | 13,225 | — |
+| dados-brutos | `fca_cia_aberta_dri` | `DDD_Telefone` | telefone | 17 | 14,215 | — |
+| dados-brutos | `fca_cia_aberta_dri` | `Email` | email | 17 | 14,220 | — |
 | dados-brutos | `fca_cia_aberta_dri` | `Fax` | telefone | 16 | 10,222 | — |
-| dados-brutos | `fca_cia_aberta_dri` | `Responsavel` | nome | 16 | 13,256 | — |
-| dados-brutos | `fca_cia_aberta_dri` | `Telefone` | telefone | 16 | 13,219 | — |
+| dados-brutos | `fca_cia_aberta_dri` | `Responsavel` | nome | 17 | 14,251 | — |
+| dados-brutos | `fca_cia_aberta_dri` | `Telefone` | telefone | 17 | 14,214 | — |
 | dados-brutos | `fre_cia_aberta_administrador_membro_conselho_fiscal` | `CPF` | cpf | 15 | 116,030 | — |
 | dados-brutos | `fre_cia_aberta_administrador_membro_conselho_fiscal` | `Nome` | nome | 15 | 119,340 | — |
 | dados-brutos | `fre_cia_aberta_auditor` | `Auditor` | nome | 15 | 56 | 16,887 |
@@ -90,6 +129,13 @@ Rows with the field filled, by table and column, summed over the files in each p
 | estudo-2-dados | `cad_cia_aberta` | `FAX_RESP` | telefone | 1 | 1,217 | — |
 | estudo-2-dados | `cad_cia_aberta` | `RESP` | nome | 1 | 2,610 | — |
 | estudo-2-dados | `cad_cia_aberta` | `TEL_RESP` | telefone | 1 | 2,605 | — |
+| estudo-2-dados | `fca_cia_aberta_auditor` | `CPF_Responsavel_Tecnico` | cpf | 1 | 356 | — |
+| estudo-2-dados | `fca_cia_aberta_auditor` | `Responsavel_Tecnico` | nome | 1 | 1,019 | — |
+| estudo-2-dados | `fca_cia_aberta_dri` | `CPF_Responsavel` | cpf | 1 | 995 | — |
+| estudo-2-dados | `fca_cia_aberta_dri` | `DDD_Telefone` | telefone | 1 | 995 | — |
+| estudo-2-dados | `fca_cia_aberta_dri` | `Email` | email | 1 | 995 | — |
+| estudo-2-dados | `fca_cia_aberta_dri` | `Responsavel` | nome | 1 | 995 | — |
+| estudo-2-dados | `fca_cia_aberta_dri` | `Telefone` | telefone | 1 | 995 | — |
 
 ## CVM data: free text
 
@@ -101,13 +147,13 @@ Rows with each signal in the free-text columns, summed the same way; only column
 | dados-brutos | `cad_cia_aberta` | `LOGRADOURO` | 2 | 8 | 4,956 | 0 | 0 | 0 | 0 |
 | dados-brutos | `cad_cia_aberta` | `LOGRADOURO_RESP` | 2 | 6 | 4,774 | 0 | 0 | 0 | 0 |
 | dados-brutos | `dfp_cia_aberta_parecer` | `TXT_PARECER_DECL` | 16 | 12,624 | 49,162 | 1,133 | 25 | 126 | 10,581 |
-| dados-brutos | `fca_cia_aberta_canal_divulgacao` | `Canal_Divulgacao` | 5 | 0 | 4,475 | 0 | 13 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_canal_divulgacao` | `Canal_Divulgacao` | 6 | 0 | 5,183 | 0 | 17 | 0 | 0 |
 | dados-brutos | `fca_cia_aberta_departamento_acionistas` | `Logradouro` | 13 | 17 | 6,923 | 0 | 0 | 0 | 0 |
-| dados-brutos | `fca_cia_aberta_dri` | `Logradouro` | 15 | 18 | 11,475 | 0 | 0 | 0 | 0 |
-| dados-brutos | `fca_cia_aberta_endereco` | `Email` | 16 | 484 | 0 | 0 | 21,944 | 0 | 0 |
-| dados-brutos | `fca_cia_aberta_endereco` | `Logradouro` | 15 | 38 | 19,383 | 0 | 0 | 0 | 0 |
-| dados-brutos | `fca_cia_aberta_escriturador` | `Email` | 16 | 248 | 0 | 0 | 7,339 | 0 | 0 |
-| dados-brutos | `fca_cia_aberta_geral` | `Pagina_Web` | 8 | 5 | 0 | 0 | 8 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_dri` | `Logradouro` | 16 | 19 | 12,421 | 0 | 0 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_endereco` | `Email` | 17 | 502 | 0 | 0 | 23,391 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_endereco` | `Logradouro` | 16 | 42 | 20,755 | 0 | 0 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_escriturador` | `Email` | 17 | 250 | 0 | 0 | 7,869 | 0 | 0 |
+| dados-brutos | `fca_cia_aberta_geral` | `Pagina_Web` | 9 | 6 | 0 | 0 | 8 | 0 | 0 |
 | dados-brutos | `fre_cia_aberta_administrador_membro_conselho_fiscal` | `Complemento_Cargo_Eletivo_Ocupado` | 4 | 5 | 3,897 | 0 | 0 | 0 | 0 |
 | dados-brutos | `fre_cia_aberta_administrador_membro_conselho_fiscal` | `Experiencia_Profissional` | 15 | 37,124 | 115,271 | 1,508 | 29 | 13 | 589 |
 | dados-brutos | `fre_cia_aberta_administrador_membro_conselho_fiscal` | `Outro_Cargo_Funcao` | 14 | 698 | 18,297 | 0 | 0 | 0 | 0 |
@@ -155,6 +201,12 @@ Rows with each signal in the free-text columns, summed the same way; only column
 | estudo-2-dados | `cad_cia_aberta` | `EMAIL` | 1 | 32 | 0 | 0 | 1,766 | 0 | 0 |
 | estudo-2-dados | `cad_cia_aberta` | `LOGRADOURO` | 1 | 4 | 2,477 | 0 | 0 | 0 | 0 |
 | estudo-2-dados | `cad_cia_aberta` | `LOGRADOURO_RESP` | 1 | 3 | 2,386 | 0 | 0 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_canal_divulgacao` | `Canal_Divulgacao` | 1 | 0 | 708 | 0 | 4 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_dri` | `Logradouro` | 1 | 1 | 946 | 0 | 0 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_endereco` | `Email` | 1 | 18 | 0 | 0 | 1,447 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_endereco` | `Logradouro` | 1 | 4 | 1,372 | 0 | 0 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_escriturador` | `Email` | 1 | 2 | 0 | 0 | 530 | 0 | 0 |
+| estudo-2-dados | `fca_cia_aberta_geral` | `Pagina_Web` | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 ## Not scanned (seal)
 
@@ -165,581 +217,96 @@ Zips of sealed fiscal years, kept without opening; the reader refuses them befor
 | dados-brutos | `brutos/2026-11-23/dfp_cia_aberta_2024.zip` | 13,397,597 |
 | dados-brutos | `brutos/2026-11-23/dfp_cia_aberta_2025.zip` | 12,898,422 |
 | dados-brutos | `brutos/2026-11-23/dfp_cia_aberta_2026.zip` | 243,348 |
-| dados-brutos | `brutos/2026-11-23/fca_cia_aberta_2024.zip` | 391,984 |
 | dados-brutos | `brutos/2026-11-23/fca_cia_aberta_2025.zip` | 383,613 |
 | dados-brutos | `brutos/2026-11-23/fca_cia_aberta_2026.zip` | 364,798 |
 | estudo-2-dados | `brutos/dfp_cia_aberta_2024.zip` | 13,397,608 |
 | estudo-2-dados | `brutos/dfp_cia_aberta_2025.zip` | 12,863,177 |
-| estudo-2-dados | `brutos/fca_cia_aberta_2024.zip` | 391,984 |
 | estudo-2-dados | `brutos/fca_cia_aberta_2025.zip` | 383,613 |
 
 ## Other files
 
-Files with some signal (other than the CVM data above), by place. In places with many files, the table groups by folder, replacing document and company numbers with `N`; the file-by-file list is in the JSON.
+Files with a known name, CPF, e-mail, phone or CRC (other than the CVM data above; the possible name, which is a ceiling, is only in the table of places). In the data places and the site, the table groups by folder, replacing numbers with `N`. A row joins the places where the same file (or group) has the same counts; the file-by-file and place-by-place list is in the JSON.
 
-| Place | File or group | Files | Unit | Known name | Possible name | CPF | E-mail | Phone | CRC |
-| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| dados-brutos | `README.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| dados-brutos | `brutos/N-N-N/enet/N_con.csv` | 341 | lines | 0 | 113,219 | 0 | 0 | 0 | 18 |
-| dados-brutos | `brutos/N-N-N/enet_N_relatorio.txt` | 1 | lines | 1 | 1 | 0 | 0 | 0 | 1 |
-| dados-brutos | `brutos/N-N-N/meta_cad_cia_aberta.txt` | 1 | lines | 0 | 59 | 0 | 0 | 0 | 0 |
-| dados-brutos | `brutos/N-N-N/resolNconsolid.docx` | 1 | paragraphs | 17 | 94 | 0 | 0 | 0 | 0 |
-| dados-brutos | `cvm/enet/textos/N-N-N/enet_N_relatorio.txt` | 95 | lines | 89 | 806 | 0 | 0 | 0 | 176 |
-| dados-brutos | `manifesto.csv` | 1 | lines | 0 | 69 | 0 | 0 | 0 | 0 |
-| estudo-2-dados | `contingencia/enet-N-N-N/N_con.csv` | 25 | lines | 0 | 8,336 | 0 | 0 | 0 | 0 |
-| estudo-2-dados | `enet/N_con.csv` | 25 | lines | 0 | 8,336 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/N_jNbdzreqNm.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NcNizajcogNjN.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NczNdNmvNg_qN.js` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NfNhdNdwh.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NlzhcouqvNi.js` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NqfyNeoyh-ek.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NsNnsticNs.css` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NuNbugajNmoNt.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NvmNblNxxpt.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NwnovNfNxjy.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/NybkN-pNjjbN.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `_next/static/chunks/turbopack-NeNqnvhNhbaom.js` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/como-o-motor-foi-testado.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/empresas/N/N-N-N/en.json` | 95 | text fields | 0 | 162 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/empresas/N/N-N-N/pt.json` | 95 | text fields | 0 | 162 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/indice.json` | 1 | text fields | 0 | 38 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/investigacoes/N/N/N-N-N/en.json` | 267 | text fields | 0 | 24,348 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/investigacoes/N/N/N-N-N/en.pdf` | 267 | PDF text lines | 0 | 5,656 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/investigacoes/N/N/N-N-N/pt.json` | 267 | text fields | 0 | 27,006 | 0 | 0 | 0 | 0 |
-| gh-pages | `demo/investigacoes/N/N/N-N-N/pt.pdf` | 267 | PDF text lines | 0 | 7,775 | 0 | 0 | 0 | 0 |
-| gh-pages | `mapa/N.json` | 32 | text fields | 0 | 1,770 | 0 | 0 | 0 | 0 |
-| main | `.github/workflows/ci.yml` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `.github/workflows/reproducao-manual.yml` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `.gitignore` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `CLAUDE.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `LICENSE` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `Makefile` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `PROMPT.md` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `README.en.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `README.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `catalogo_sinais.yaml` | 1 | lines | 0 | 41 | 0 | 0 | 0 | 0 |
-| main | `chiocca/__init__.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/americanas.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/base.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/__init__.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/analises.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/baixar.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/calculo.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/comando.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/decisao.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/ensaio.py` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/registro.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/relatorio.py` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `chiocca/confirmacao_eua/reserva.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/cvm.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/dados.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/enet.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/enet_guardado.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/depois_do_resultado.py` | 1 | lines | 0 | 30 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/emenda_parcial.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/estudo.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/fase0.py` | 1 | lines | 0 | 58 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/fsds.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/itens.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/mapa.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/notas.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/pre_registro.py` | 1 | lines | 0 | 37 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/protecao.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/registro.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/relatorio.py` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/rotulos.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/sec.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/eua/taxa.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/ficha.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/grupos.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/guarda_privado.py` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `chiocca/inventario_dados_brutos.py` | 1 | lines | 0 | 26 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/brasil/br_exp_001.py` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/brasil/br_exp_001_textos.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/eua_03.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/eua_03_textos.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_alerta.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_alerta_textos.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_calibracao.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_calibracao_textos.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_r2a.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_r2a_textos.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_sequencial.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_sequencial_textos.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/poder_textos.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_005.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_005_textos.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_006.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_006_textos.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_006_v2.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_006_v2_textos.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_007.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_007_textos.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_008.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_008_textos.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_009.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_009_textos.py` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_010.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/eua/us_exp_010_textos.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/ficha_br.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/procedencia.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/registro.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/reserva.py` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/reserva_br.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/laboratorio/saida.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/mapa_dos_arquivos.py` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `chiocca/metricas.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/montar_base.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/recuperacao.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/relatorio_base.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `chiocca/relatorio_de_sessao.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/relatorio_resultados.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/reproducao_estudo_1.py` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/dpo.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/juro_implicito.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/lucro_sem_caixa.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/mscore.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/peso_nao_recorrente.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais/resultado.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/sinais_amostra.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/textos_resultados.py` | 1 | lines | 0 | 47 | 0 | 0 | 0 | 0 |
-| main | `chiocca/textos_resumo.py` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/__init__.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/analises_pos_estudo_1.py` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/analises_pos_estudo_1_dados.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/api.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/armazem.py` | 1 | lines | 0 | 26 | 0 | 0 | 0 | 1 |
-| main | `chiocca/v2/auditoria_assunto.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/busca.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/buscar_enet.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/catalogo_web.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/comparativo.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/conferencias.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/confianca.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/contexto.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/demonstracao.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/demonstracao_estatica.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/estudo2/lista.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/estudo2/registro.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/estudo2_numeros.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/exemplos.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/exibicao.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/ficha_do_motor.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/funcionarios_fre.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/gh_pages.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/invariante.py` | 1 | lines | 0 | 19 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/investigacao.py` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/ipe.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/lacre.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/__init__.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/baixar.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/enet_documentos.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/formulario.py` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/ler.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/nomes.py` | 1 | lines | 0 | 3 | 1 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/parecer.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/partes_relacionadas.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/secao.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor/texto.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor_f1_2/__init__.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor_f1_2/assunto.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor_f1_2/avaliacao.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor_f1_2/ler.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitor_f1_2/partes_relacionadas.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitura_exibicao.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/leitura_secao.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/limites.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/linhagem.py` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/mapa_do_dinheiro.py` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/mapa_do_dinheiro_relatorio.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/modelos.py` | 1 | lines | 0 | 86 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/monitor.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2/avaliacao.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2/benford.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2/lista.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2/registro.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2_br14_br15.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2_dentro_da_amostra.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/motor_v2_descricoes.py` | 1 | lines | 0 | 29 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/na_data.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/pdf_investigacao.py` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/pdf_simples.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/relatorio_conferencias.py` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/reproducao_manual.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/tabelas_cvm.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/textos_readme.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `chiocca/v2/validade.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `chiocca/variaveis.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `data/casos_em_observacao.csv` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `data/exemplo_eua.json` | 1 | text fields | 0 | 23 | 0 | 0 | 0 | 0 |
-| main | `data/exemplo_motor_v2.json` | 1 | text fields | 0 | 19 | 0 | 0 | 0 | 0 |
-| main | `data/exemplo_resolvido.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `data/gabarito_candidatos.csv` | 1 | lines | 0 | 39 | 0 | 0 | 0 | 0 |
-| main | `data/gabarito_casos.csv` | 1 | lines | 1 | 41 | 0 | 0 | 0 | 0 |
-| main | `data/leitor/maiusculas_assuntos.txt` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `data/leitor/nomes_comuns.txt` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `data/leitor/vocabulario_assuntos.txt` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/analises-pos-estudo-1.md` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `docs/armazenamento-temporal.md` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/autoanalise.md` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/contagem_br14_br15.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/correcoes-propostas.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/inventario-dados-brutos.md` | 1 | lines | 0 | 91 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/inventario_dados_brutos.json` | 1 | text fields | 0 | 153 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/mapa-literatura-engenharia.md` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/protecao-dos-estudos-congelados.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/registro-de-achados.md` | 1 | lines | 0 | 82 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/relatorio.md` | 1 | lines | 0 | 34 | 0 | 0 | 0 | 0 |
-| main | `docs/auditoria/reproducao-estudo-1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/base.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/base_numeros.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/carimbos/eua-registro.txt` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/carimbos/eua-resultado.txt` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/como-reproduzir.md` | 1 | lines | 0 | 11 | 0 | 0 | 0 | 0 |
-| main | `docs/conferencias.md` | 1 | lines | 0 | 11 | 0 | 0 | 0 | 0 |
-| main | `docs/conferencias_numeros.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/confirmacao-eua-congelamento.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/confirmacao-eua-ensaio.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/contratos.md` | 1 | lines | 0 | 58 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/findings-register.md` | 1 | lines | 0 | 77 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/frozen-studies-protection.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/literature-engineering-map.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/proposed-corrections.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/raw-data-inventory.md` | 1 | lines | 0 | 97 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/report.md` | 1 | lines | 0 | 38 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/self-review.md` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `docs/en/audit/study-1-reproduction.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/base.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/brazil-lab.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/code-origin.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/contracts.md` | 1 | lines | 0 | 41 | 0 | 0 | 0 | 0 |
-| main | `docs/en/data-checks.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/en/employees-in-cvm-data.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/en/engine-card.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/engine-v2-descriptions.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/engine-v2-in-sample.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/en/engine-v2-plan.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/engine-v2-preregistration.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/file-map.md` | 1 | lines | 0 | 31 | 0 | 0 | 0 | 0 |
-| main | `docs/en/history.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/en/how-to-reproduce.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/en/inventory.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/brazil/BR-EXP-001-v1.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/brazil/results/BR-EXP-001-v1.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/EUA-03-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-005-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-006-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-006-v2.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-007-v1.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-008-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-009-v1.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/experiments/US-EXP-010-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/EUA-03-v1.md` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-005-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-006-v2.md` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-007-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-008-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-009-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/reports/US-EXP-010-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/EUA-03-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-005-v1.md` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-006-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-006-v2.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-007-v1.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-008-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-009-v1.md` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `docs/en/lab/results/US-EXP-010-v1.md` | 1 | lines | 0 | 11 | 0 | 0 | 0 | 0 |
-| main | `docs/en/money-map-coverage.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/money-map-rules.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/money-trail.md` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `docs/en/plan-v2.md` | 1 | lines | 0 | 23 | 0 | 0 | 0 | 0 |
-| main | `docs/en/post-study-1-analyses.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/reader-preregistration.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/en/reconnaissance.md` | 1 | lines | 1 | 178 | 0 | 0 | 0 | 0 |
-| main | `docs/en/references.md` | 1 | lines | 0 | 24 | 0 | 0 | 0 | 0 |
-| main | `docs/en/results.md` | 1 | lines | 0 | 45 | 0 | 0 | 0 | 0 |
-| main | `docs/en/roadmap.md` | 1 | lines | 0 | 11 | 0 | 0 | 0 | 0 |
-| main | `docs/en/signal-policy.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/en/sources.md` | 1 | lines | 0 | 37 | 0 | 0 | 0 | 0 |
-| main | `docs/en/study-2-ground-truth-part-1-search.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/en/study-2-plan.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/en/study-2-preregistration.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/temporal-storage.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-after-the-result.md` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-confirmation-freeze-checklist.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-confirmation-preregistration-draft.md` | 1 | lines | 0 | 30 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-confirmation-rehearsal.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-lab.md` | 1 | lines | 0 | 41 | 0 | 0 | 0 | 1 |
-| main | `docs/en/us-phase-0.md` | 1 | lines | 0 | 27 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-preregistration.md` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-procedure-notes.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/en/us-results.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/en/ux-proposal.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/estudo-2-plano.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/eua-depois-do-resultado.md` | 1 | lines | 0 | 11 | 0 | 0 | 0 | 0 |
-| main | `docs/eua-fase-0.md` | 1 | lines | 0 | 24 | 0 | 0 | 0 | 0 |
-| main | `docs/eua-notas-de-procedimento.md` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/eua-resultado.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` | 1 | text fields | 0 | 141 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2022-04-30_en.pdf` | 1 | PDF text lines | 0 | 29 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2022-04-30_pt.json` | 1 | text fields | 0 | 150 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2022-04-30_pt.pdf` | 1 | PDF text lines | 0 | 36 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2024-12-31_en.json` | 1 | text fields | 0 | 378 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2024-12-31_en.pdf` | 1 | PDF text lines | 0 | 102 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2024-12-31_pt.json` | 1 | text fields | 0 | 387 | 0 | 0 | 0 | 0 |
-| main | `docs/exemplos/americanas_2021_em_2024-12-31_pt.pdf` | 1 | PDF text lines | 0 | 109 | 0 | 0 | 0 | 0 |
-| main | `docs/ficha-do-motor.md` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/fontes.md` | 1 | lines | 0 | 69 | 0 | 0 | 0 | 0 |
-| main | `docs/funcionarios-nos-dados-da-cvm.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/gabarito-estudo-2-parte-1-busca.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/historico.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/invariante_numeros.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `docs/inventario.md` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio-brasil.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio-eua.md` | 1 | lines | 0 | 53 | 0 | 0 | 0 | 1 |
-| main | `docs/laboratorio/brasil/BR-EXP-001-v1.json` | 1 | text fields | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/brasil/BR-EXP-001-v1.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/brasil/resultados/BR-EXP-001-v1.md` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/EUA-03-v1.json` | 1 | text fields | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/EUA-03-v1.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-005-v1.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-005-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-006-v1.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-006-v1.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-006-v2.json` | 1 | text fields | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-006-v2.md` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-007-v1.json` | 1 | text fields | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-007-v1.md` | 1 | lines | 0 | 13 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-008-v1.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-008-v1.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-009-v1.json` | 1 | text fields | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-009-v1.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-010-v1.json` | 1 | text fields | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/experimentos/US-EXP-010-v1.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/relatorios/US-EXP-008-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/relatorios/US-EXP-009-v1.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/EUA-03-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-005-v1.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-006-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-006-v2.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-007-v1.md` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-008-v1.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-009-v1.md` | 1 | lines | 0 | 20 | 0 | 0 | 0 | 0 |
-| main | `docs/laboratorio/resultados/US-EXP-010-v1.md` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `docs/leitor_desenvolvimento_f1_2.json` | 1 | text fields | 0 | 23 | 0 | 0 | 0 | 0 |
-| main | `docs/leitor_medida_f1_2.json` | 1 | text fields | 0 | 144 | 0 | 0 | 0 | 0 |
-| main | `docs/mapa-do-dinheiro-cobertura.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/mapa-do-dinheiro-regras.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/mapa-dos-arquivos.md` | 1 | lines | 0 | 32 | 0 | 0 | 0 | 0 |
-| main | `docs/mapa_dos_arquivos.json` | 1 | text fields | 0 | 37 | 0 | 0 | 0 | 0 |
-| main | `docs/motor-de-confianca.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/motor-v2-dentro-da-amostra.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `docs/motor-v2-descricoes.md` | 1 | lines | 0 | 18 | 0 | 0 | 0 | 0 |
-| main | `docs/motor-v2-plano.md` | 1 | lines | 0 | 17 | 0 | 0 | 0 | 0 |
-| main | `docs/origem-do-codigo.md` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `docs/plano-v2.md` | 1 | lines | 0 | 32 | 0 | 0 | 0 | 0 |
-| main | `docs/politica-de-sinais.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro-confirmacao-eua-rascunho.md` | 1 | lines | 0 | 28 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro-estudo-2.md` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro-eua.md` | 1 | lines | 0 | 18 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro-leitor.md` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro-motor-v2.md` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `docs/pre-registro.md` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `docs/rastro-do-dinheiro.md` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/reconhecimento.md` | 1 | lines | 1 | 185 | 0 | 0 | 0 | 0 |
-| main | `docs/referencias.md` | 1 | lines | 0 | 28 | 0 | 0 | 0 | 0 |
-| main | `docs/resultados.md` | 1 | lines | 0 | 51 | 0 | 0 | 0 | 0 |
-| main | `docs/resultados_numeros.json` | 1 | text fields | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `docs/resumo.md` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `docs/roadmap.md` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `docs/summary.md` | 1 | lines | 0 | 7 | 0 | 0 | 0 | 0 |
-| main | `docs/ux-proposta.md` | 1 | lines | 0 | 21 | 0 | 0 | 0 | 0 |
-| main | `glossario_pt_en.yaml` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `pyproject.toml` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `rascunhos/ux/capturar.mjs` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `rascunhos/ux/capturar_prototipos.mjs` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `rascunhos/ux/prototipos/estilo.css` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `rascunhos/ux/prototipos/investigacao.html` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `scripts/README.md` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `scripts/envia.sh` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/README.md` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/autorizados.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/comum.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/dfc.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/emenda5.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/enet_html.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/enet_teste.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/estrutura.py` | 1 | lines | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/grupos.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/setores.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `scripts/fase0/varredura_pas.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `scripts/gerar_lock.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/fixtures_cvm.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d11_nome_com_tratamento.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d12_nome_sem_tratamento.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d13_cpf.json` | 1 | text fields | 0 | 2 | 2 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d14_formulario_pessoas_fisicas.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d15_parecer_sem_ressalva_com_enfase.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d27_parecer_formato_antigo.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/d28_nomes_variados.json` | 1 | text fields | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/assuntos_d01_com_nome.json` | 1 | text fields | 0 | 53 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/assuntos_d02_sem_nome.json` | 1 | text fields | 0 | 21 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/e02_a_receber_a_pagar_receita_despesa.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/e03_companhia_controlada_por.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/e10_nome_de_pessoa_em_tabela.json` | 1 | text fields | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/e12_valores_zerados_e_subtitulos.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/desenvolvimento/f1_2/e14_tabela_com_indexador_e_vencimento.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados/g01_maiusculas_mutuo_da_controladora.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados/g10_parecer_incerteza_continuidade.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados/g11_parecer_com_ressalva_e_enfase.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados/g12_parecer_formato_antigo_com_ressalva.json` | 1 | text fields | 0 | 3 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados/g13_parecer_negativa_de_opiniao.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados/g14_parecer_adverso.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados/g15_pdf_sem_texto_com_formulario.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados/g16_nomes_de_pessoas_na_nota_e_no_formulario.json` | 1 | text fields | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados/g20_documento_completo.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados_f1_2/assuntos_h01_com_nome.json` | 1 | text fields | 0 | 133 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/assuntos_h02_sem_nome_eventos.json` | 1 | text fields | 0 | 51 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/assuntos_h03_sem_nome_companhias_e_lugares.json` | 1 | text fields | 0 | 43 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/assuntos_h04_sem_nome_ingles_e_siglas.json` | 1 | text fields | 0 | 24 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h05_tabela_de_mutuos_com_taxa_e_vencimento.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h06_tabela_de_garantias_prestadas.json` | 1 | text fields | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h07_tabela_com_provisao_e_baixa_de_incobraveis.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h10_tabela_toda_em_maiusculas.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h11_companhia_subsidiaria_integral_de_outra.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h16_nomes_de_pessoas_em_tabela_e_texto.json` | 1 | text fields | 0 | 12 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h19_parecer_com_ressalva_e_dois_paa.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados_f1_2/h20_parecer_sem_ressalva_com_enfases.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 1 |
-| main | `tests/leitor/casos/guardados_f1_2/h21_pdf_sem_texto_com_formulario.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/leitor/casos/guardados_f1_2/h22_documento_completo_com_tabela_formulario_e_parecer.json` | 1 | text fields | 0 | 10 | 0 | 0 | 0 | 1 |
-| main | `tests/referencia/gerar_exemplo_eua.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/referencia/gerar_exemplo_motor_v2.py` | 1 | lines | 0 | 14 | 0 | 0 | 0 | 0 |
-| main | `tests/referencia/gerar_exemplo_resolvido.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_base.py` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `tests/test_checagem_mensal.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_confirmacao_eua_calculo.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_confirmacao_eua_decisao.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_confirmacao_eua_equivalencia.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_confirmacao_eua_registro.py` | 1 | lines | 0 | 2 | 0 | 1 | 0 | 0 |
-| main | `tests/test_confirmacao_eua_relatorio.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `tests/test_dados.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_dependencias.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_auditoria_mapa_fsds.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_depois_do_resultado.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_estudo.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_fase0.py` | 1 | lines | 0 | 7 | 0 | 1 | 0 | 0 |
-| main | `tests/test_eua_notas.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_protecao.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_eua_relatorio.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_fase_final.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_funcionarios_fre.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `tests/test_guarda_privado.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_inventario_dados_brutos.py` | 1 | lines | 0 | 1 | 0 | 1 | 0 | 0 |
-| main | `tests/test_laboratorio_barreiras.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_br_exp_001.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_br_exp_001_ficha.py` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_poder.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_poder_alerta.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_poder_calibracao.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_poder_r2a.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_poder_sequencial.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_procedencia.py` | 1 | lines | 0 | 2 | 0 | 1 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_006.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_006_v2.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_007.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_008.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_009.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_009_ficha.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_010.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_010_ficha.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_laboratorio_us_exp_010_margem.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_mapa_do_dinheiro.py` | 1 | lines | 0 | 56 | 0 | 0 | 0 | 0 |
-| main | `tests/test_mapa_do_dinheiro_relatorio.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_mapa_dos_arquivos.py` | 1 | lines | 0 | 3 | 0 | 1 | 0 | 0 |
-| main | `tests/test_montar_base_anos.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_politica_de_sinais.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_pre_registro_confirmacao_eua.py` | 1 | lines | 0 | 34 | 0 | 0 | 0 | 0 |
-| main | `tests/test_recuperacao.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_relatorio_base.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_relatorio_de_sessao.py` | 1 | lines | 0 | 5 | 0 | 4 | 0 | 0 |
-| main | `tests/test_relatorio_resultados.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_reproducao_estudo_1.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_resumo.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_scripts_envia.py` | 1 | lines | 0 | 9 | 0 | 2 | 0 | 0 |
-| main | `tests/test_sinais_amostra.py` | 1 | lines | 0 | 9 | 0 | 0 | 0 | 0 |
-| main | `tests/test_tabelas_cvm.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_api.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_armazem.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_catalogo_web.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_contexto.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_docs.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_estudo2_gabarito.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_estudo2_lista_lacrada.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_estudo2_script.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_exibicao.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_investigacao.py` | 1 | lines | 0 | 15 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_ipe.py` | 1 | lines | 0 | 23 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_leitor.py` | 1 | lines | 0 | 28 | 1 | 0 | 0 | 0 |
-| main | `tests/test_v2_leitor_f1_2.py` | 1 | lines | 0 | 20 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_leitura_exibicao.py` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_limites.py` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_monitor.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_motor_confianca.py` | 1 | lines | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_motor_v2.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_motor_v2_br14_br15.py` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_motor_v2_lista_lacrada.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_motor_v2_plano.py` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_pre_registro_motor_v2.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_relatorio_conferencias.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_v2_reproducao_manual.py` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `tests/test_variaveis.py` | 1 | lines | 0 | 16 | 0 | 0 | 0 | 0 |
-| main | `web/.gitignore` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/como-o-motor-foi-testado/page.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/empresa/page.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/globals.css` | 1 | lines | 0 | 10 | 0 | 0 | 0 | 0 |
-| main | `web/app/investigacao/page.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/layout.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/not-found.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/app/page.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Ajuda.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/CabecalhoEmpresa.tsx` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `web/components/FaixaPrevia.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/FatosEComunicados.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Histograma.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/InformacaoDeHoje.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/LeituraDocumental.tsx` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/components/MapaDoDinheiro.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Pecas.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Resumo.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Sinais.tsx` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/components/Topo.tsx` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/fontes/OFL-Inter.txt` | 1 | lines | 0 | 32 | 0 | 0 | 0 | 0 |
-| main | `web/fontes/OFL-SourceSerif4.txt` | 1 | lines | 0 | 32 | 0 | 0 | 0 | 0 |
-| main | `web/fontes/ORIGEM.md` | 1 | lines | 0 | 19 | 0 | 0 | 0 | 0 |
-| main | `web/lib/api.ts` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `web/lib/catalogo.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `web/lib/contrato.mjs` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/lib/glossario.ts` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `web/lib/ipe.mjs` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/lib/textos.ts` | 1 | lines | 0 | 22 | 0 | 0 | 0 | 0 |
-| main | `web/lib/trechos.mjs` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/next.config.mjs` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `web/package-lock.json` | 1 | text fields | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `web/package.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/scripts/demonstracao-local.mjs` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato.test.mjs` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato/como_testado.json` | 1 | text fields | 0 | 6 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato/investigacao.json` | 1 | text fields | 0 | 21 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato/leitura_documental_en.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato/leitura_documental_pt.json` | 1 | text fields | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/tests/contrato/mapa_100.json` | 1 | text fields | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/tests/ipe.test.mjs` | 1 | lines | 0 | 1 | 0 | 0 | 0 | 0 |
-| main | `web/tests/mapa.test.mjs` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
-| main | `web/tests/regras.test.mjs` | 1 | lines | 0 | 8 | 0 | 0 | 0 | 0 |
-| main | `web/tests/tela/capturas.mjs` | 1 | lines | 0 | 4 | 0 | 0 | 0 | 0 |
-| main | `web/tests/tela/comum.mjs` | 1 | lines | 0 | 3 | 0 | 0 | 0 | 0 |
-| main | `web/tests/tela/servidor.mjs` | 1 | lines | 0 | 5 | 0 | 0 | 0 | 0 |
-| main | `web/tests/tela/tela.test.mjs` | 1 | lines | 0 | 22 | 0 | 0 | 0 | 0 |
-| main | `web/tests/tela/varredura-demo.mjs` | 1 | lines | 0 | 2 | 0 | 0 | 0 | 0 |
+| File or group | Places | Files | Unit | Known name | CPF | E-mail | Phone | CRC |
+| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| `brutos/N-N-N/enet/N_con.csv` | dados-brutos | 3 | lines | 0 | 0 | 0 | 0 | 18 |
+| `brutos/N-N-N/enet_N_relatorio.txt` | dados-brutos | 1 | lines | 1 | 0 | 0 | 0 | 1 |
+| `brutos/N-N-N/resolNconsolid.docx` | dados-brutos | 1 | paragraphs | 17 | 0 | 0 | 0 | 0 |
+| `chiocca/v2/armazem.py` | 24 places | 1 | lines | 0 | 0 | 0 | 0 | 1 |
+| `chiocca/v2/leitor/nomes.py` | 21 places | 1 | lines | 0 | 1 | 0 | 0 | 0 |
+| `cvm/enet/textos/N-N-N/enet_N_relatorio.txt` | dados-brutos | 91 | lines | 89 | 0 | 0 | 0 | 176 |
+| `data/gabarito_casos.csv` | 43 places | 1 | lines | 1 | 0 | 0 | 0 | 0 |
+| `docs/en/reconnaissance.md` | 38 places | 1 | lines | 1 | 0 | 0 | 0 | 0 |
+| `docs/en/us-lab.md` | 5 places | 1 | lines | 0 | 0 | 0 | 0 | 1 |
+| `docs/laboratorio-eua.md` | 5 places | 1 | lines | 0 | 0 | 0 | 0 | 1 |
+| `docs/reconhecimento.md` | 38 places | 1 | lines | 1 | 0 | 0 | 0 | 0 |
+| `tests/leitor/casos/desenvolvimento/d13_cpf.json` | 21 places | 1 | text fields | 0 | 2 | 0 | 0 | 0 |
+| `tests/leitor/casos/guardados/g10_parecer_incerteza_continuidade.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados/g11_parecer_com_ressalva_e_enfase.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados/g12_parecer_formato_antigo_com_ressalva.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados/g13_parecer_negativa_de_opiniao.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados/g14_parecer_adverso.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados/g20_documento_completo.json` | 21 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados_f1_2/h19_parecer_com_ressalva_e_dois_paa.json` | 19 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados_f1_2/h20_parecer_sem_ressalva_com_enfases.json` | 19 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/leitor/casos/guardados_f1_2/h22_documento_completo_com_tabela_formulario_e_parecer.json` | 19 places | 1 | text fields | 0 | 0 | 0 | 0 | 1 |
+| `tests/test_confirmacao_eua_registro.py` | claude/zen-ride-miwbut, main, tags/confirmacao-eua-rascunho, tags/mapa-do-dinheiro | 1 | lines | 0 | 0 | 1 | 0 | 0 |
+| `tests/test_eua_fase0.py` | 13 places | 1 | lines | 0 | 0 | 1 | 0 | 0 |
+| `tests/test_inventario_dados_brutos.py` | claude/zen-ride-miwbut | 1 | lines | 0 | 0 | 1 | 0 | 0 |
+| `tests/test_laboratorio_procedencia.py` | 6 places | 1 | lines | 0 | 0 | 1 | 0 | 0 |
+| `tests/test_mapa_dos_arquivos.py` | claude/zen-ride-miwbut | 1 | lines | 0 | 0 | 1 | 0 | 0 |
+| `tests/test_relatorio_de_sessao.py` | claude/zen-ride-miwbut | 1 | lines | 0 | 0 | 4 | 0 | 0 |
+| `tests/test_scripts_envia.py` | claude/zen-ride-miwbut, main, tags/mapa-do-dinheiro | 1 | lines | 0 | 0 | 2 | 0 | 0 |
+| `tests/test_v2_leitor.py` | 21 places | 1 | lines | 0 | 1 | 0 | 0 | 0 |
+
+## Releases
+
+32 releases, one per tag. Each release's automatic zip is the content of the tag, scanned above. Only releases with attachments appear here: each attachment and the scanned file with the same SHA-256.
+
+| Release | Attachment | Bytes | Same as |
+| --- | --- | ---: | --- |
+| v2.0.0-alpha.2 | `americanas_2021_em_2022-04-30_en.1.pdf` | 18,370 | `tags/v2.0.0-alpha.2:docs/exemplos/americanas_2021_em_2022-04-30_en.pdf` |
+| v2.0.0-alpha.2 | `americanas_2021_em_2022-04-30_pt.1.pdf` | 18,221 | `tags/v2.0.0-alpha.2:docs/exemplos/americanas_2021_em_2022-04-30_pt.pdf` |
+| v2.0.0-alpha.2 | `americanas_2021_em_2024-12-31_en.1.pdf` | 42,796 | `tags/v2.0.0-alpha.2:docs/exemplos/americanas_2021_em_2024-12-31_en.pdf` |
+| v2.0.0-alpha.2 | `americanas_2021_em_2024-12-31_pt.1.pdf` | 41,429 | `tags/v2.0.0-alpha.2:docs/exemplos/americanas_2021_em_2024-12-31_pt.pdf` |
+| v2.0.0-alpha.1 | `americanas_2021_em_2022-04-30_en.pdf` | 17,820 | `tags/v2.0.0-alpha.1:docs/exemplos/americanas_2021_em_2022-04-30_en.pdf` |
+| v2.0.0-alpha.1 | `americanas_2021_em_2022-04-30_pt.pdf` | 17,641 | `tags/v2.0.0-alpha.1:docs/exemplos/americanas_2021_em_2022-04-30_pt.pdf` |
+| v2.0.0-alpha.1 | `americanas_2021_em_2024-12-31_en.pdf` | 42,245 | `tags/v2.0.0-alpha.1:docs/exemplos/americanas_2021_em_2024-12-31_en.pdf` |
+| v2.0.0-alpha.1 | `americanas_2021_em_2024-12-31_pt.pdf` | 40,848 | `tags/v2.0.0-alpha.1:docs/exemplos/americanas_2021_em_2024-12-31_pt.pdf` |
+
+## The branches, main's history and the PRs
+
+Whether each branch's commit is in `main`'s history (so deleting the branch removes nothing public, because `main` keeps the same commits) and the PRs that came from it. Of the 32 tags, 32 are in `main`'s history.
+
+| Branch | Commit | In main's history | PRs from it |
+| --- | --- | --- | --- |
+| claude/zen-ride-miwbut | `9a6e04e` | no | #16, #17, #18, #19, #20, #21, #22, #23, #24 |
+| dados-brutos | `af7578b` | no | — |
+| estudo-2-dados | `6d79c1b` | no | — |
+| gh-pages | `3bc7daa` | no | — |
+| claude/new-session-jviosu | `6133996` | yes | #1, #2, #3, #4, #5, #6, #7, #8, #9, #10, #11, #12, #13, #14, #15 |
+| congelamento-v2 | `6cc1d5f` | yes | — |
+| congelamento-v3 | `99237fc` | yes | — |
+| congelamento-v4 | `76d72e9` | yes | — |
+| congelamento-v5 | `bdcfac3` | yes | — |
+| congelamento-v6 | `0371868` | yes | — |
+| congelamento-v7 | `69b0921` | yes | — |
+| congelamento-v8 | `0a2828c` | yes | — |
+| estudo-1-final | `8c9a823` | yes | — |
+| main | `ceb4f92` | yes | — |
+
+## Who cites the places with person data
+
+For each place with person data: the registries (freezes, sealed lists, timestamps, pre-registrations and amendments, in the working branch) and the releases that cite the place's name, the paths of the files with person data or only their SHA-256. For the SHA-256, the data files and documents those registries cite by path (such as the study 2 manifest, registered by the sealed list) also count. The name is searched as a word: "main" also counts when the text uses the English word. One row joins the places with the same citations.
+
+| Places | Files with person data | Cite the name | Cite the paths | Cite the SHA-256 |
+| --- | ---: | --- | --- | --- |
+| claude/new-session-jviosu, claude/zen-ride-miwbut, congelamento-v4, congelamento-v5, congelamento-v6, congelamento-v7, congelamento-v8, tags/auditoria-br-03, tags/auditoria-fase-0, tags/confirmacao-eua-rascunho, tags/estudo-2-lista-lacrada, tags/estudo-2-pre-abertura, tags/eua-congelado, tags/eua-pre-registro, tags/mapa-do-dinheiro, tags/motor-v2-congelado, tags/motor-v2-lista-lacrada, tags/motor-v2-pre-registro, tags/pre-registro-v4, tags/pre-registro-v5, tags/pre-registro-v6, tags/pre-registro-v7, tags/pre-registro-v8, tags/v2.0.0-alpha.10, tags/v2.0.0-alpha.2, tags/v2.0.0-alpha.3, tags/v2.0.0-alpha.5, tags/v2.0.0-alpha.6, tags/v2.0.0-alpha.7, tags/v2.0.0-alpha.8, tags/v2.0.0-alpha.9 | 3 | none | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| congelamento-v2, congelamento-v3, tags/pre-registro-v1, tags/pre-registro-v2, tags/pre-registro-v3 | 1 | none | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| dados-brutos | 152 | none | none | `data/estudo_2_manifesto.csv`, `data/manifesto_brutos.csv`, `docs/ipe_numeros.json` |
+| estudo-1-final, tags/estudo-1 | 3 | `releases/v2.0.0-alpha.1` | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| estudo-2-dados | 2 | `docs/estudo_2_lista_lacrada.json`, `docs/motor_v2_lista_lacrada.json`, `docs/pre-registro-estudo-2.md`, `releases/estudo-2-lista-lacrada` | none | `data/estudo_2_manifesto.csv` |
+| main | 3 | `releases/laboratorio-eua`, `releases/pre-registro-v5` | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| tags/eua-resultado, tags/laboratorio-eua | 3 | `docs/pre-registro-confirmacao-eua-rascunho.md` | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| tags/v2.0.0-alpha.1 | 3 | `releases/v2.0.0-alpha.2` | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |
+| tags/v2.0.0-alpha.4 | 3 | `releases/v2.0.0-alpha.5` | `docs/estudo_2_gabarito_parte_1_congelado.json`, `docs/pre-registro-estudo-2.md`, `docs/pre-registro-motor-v2.md`, `releases/pre-registro-v1`, `releases/pre-registro-v2`, `releases/pre-registro-v7`, `releases/pre-registro-v8` | none |

@@ -7,8 +7,12 @@ CPF, e-mail ou telefone sai daqui: nem no JSON, nem nos documentos, nem no log.
 
 Onde ela olha, sempre pelo Git e só para leitura, sem gravar nenhum arquivo lido:
 
-- os arquivos versionados do main (o commit varrido), os do `gh-pages` (inclusive o texto dos PDFs gerados), os do
-  `dados-brutos` e os do `estudo-2-dados`;
+- todos os branches e todas as tags do repositório remoto, na lista que sai do próprio remoto (`git ls-remote`), e não
+  de uma lista fixa (decisão de Roberto de 21/12/2026, resposta ao relatório da noite, item 2); em cada tag, o conteúdo
+  do commit, que é o que vai no zip automático da release. Cada arquivo (blob) é lido uma vez só, mesmo que esteja em
+  muitos lugares. Os lugares já varridos numa execução anterior (pelo nome) não são varridos de novo; dela, só são
+  refeitos os zips não abertos que a regra do lacre agora libera. Os anexos das releases são conferidos pelo SHA-256
+  contra os arquivos varridos;
 - nos zips da CVM (DFP, FCA, FRE e IPE), cada tabela pelo leitor versionado com o lacre (`chiocca.v2.tabelas_cvm`): o
   zip de exercício lacrado não é aberto e entra como não varrido, e as linhas entregues depois de 31/12/2024 são
   descartadas logo depois de ler, antes de qualquer conta. No índice do IPE, que não passa pelo `tabelas_cvm` (não tem
@@ -34,7 +38,8 @@ Os nomes das pessoas ficam só na memória, durante a varredura, para o detector
 projeto (Roberto Chiocca), que assina a direção do projeto por decisão dele, não conta como achado; quantas vezes ele
 aparece fica à parte.
 
-Uso: `python -I -m chiocca.varredura_de_nomes varrer` (grava `docs/auditoria/varredura_de_nomes.json`) e
+Uso: `python -I -m chiocca.varredura_de_nomes varrer` (grava `docs/auditoria/varredura_de_nomes.json`),
+`python -I -m chiocca.varredura_de_nomes citacoes` (refaz só as citações, sobre os lugares já varridos) e
 `python -m chiocca.varredura_de_nomes --documentos` (regera os documentos PT e EN a partir do JSON).
 """
 
@@ -42,6 +47,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import io
 import json
 import re
@@ -63,8 +69,6 @@ from chiocca.v2.leitor import nomes as detector_do_leitor
 RAIZ = Path(__file__).resolve().parents[1]
 JSON = Path("docs/auditoria/varredura_de_nomes.json")
 DOCS = {"pt": Path("docs/auditoria/varredura-de-nomes.md"), "en": Path("docs/en/audit/name-scan.md")}
-LOCAIS = {"main": "HEAD", "gh-pages": "origin/gh-pages", "dados-brutos": "origin/dados-brutos",
-          "estudo-2-dados": "origin/estudo-2-dados"}  # fmt: skip
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()
 AUTOR = ("ROBERTO", "CHIOCCA")
 SINAIS = ("nome_conhecido", "nome_possivel", "cpf", "email", "telefone", "crc")
@@ -363,19 +367,76 @@ def _git(raiz: Path, *args: str) -> bytes:
     return subprocess.run(["git", "-C", str(raiz), *args], capture_output=True, check=True).stdout
 
 
-def arquivos_do_ref(raiz: Path, ref: str) -> list[tuple[str, int]]:
-    """(caminho, bytes) de cada arquivo do ref."""
+def arquivos_do_ref(raiz: Path, ref: str) -> list[tuple[str, int, str]]:
+    """(caminho, bytes, blob) de cada arquivo do ref."""
     out = []
-    for linha in _git(raiz, "ls-tree", "-r", "-l", ref).decode("utf-8").splitlines():
+    for linha in _git(raiz, "-c", "core.quotepath=off", "ls-tree", "-r", "-l", ref).decode("utf-8").splitlines():
         meta, caminho = linha.split("\t", 1)
         partes = meta.split()
         if partes[1] == "blob":
-            out.append((caminho, int(partes[3]) if partes[3] != "-" else 0))
+            out.append((caminho, int(partes[3]) if partes[3] != "-" else 0, partes[2]))
     return out
 
 
 def conteudo(raiz: Path, ref: str, caminho: str) -> bytes:
     return _git(raiz, "cat-file", "blob", f"{ref}:{caminho}")
+
+
+def blob(raiz: Path, objeto: str) -> bytes:
+    return _git(raiz, "cat-file", "blob", objeto)
+
+
+def refs_do_remoto(raiz: Path, remoto: str = "origin") -> dict[str, tuple[str, str]]:
+    """rótulo → (tipo, commit) de cada branch e de cada tag do remoto. O rótulo do branch é o nome dele; o da tag,
+    `tags/<nome>`. Os objetos precisam estar no clone (git fetch dos branches e das tags)."""
+    out: dict[str, tuple[str, str]] = {}
+    pelados: dict[str, str] = {}
+    for linha in _git(raiz, "ls-remote", "--heads", "--tags", remoto).decode().splitlines():
+        sha, ref = linha.split("\t", 1)
+        if ref.startswith("refs/heads/"):
+            out[ref[len("refs/heads/") :]] = ("branch", sha)
+        elif ref.startswith("refs/tags/"):
+            nome = ref[len("refs/tags/") :]
+            if nome.endswith("^{}"):
+                pelados[nome[:-3]] = sha  # a tag anotada aponta para este commit
+            else:
+                out[f"tags/{nome}"] = ("tag", sha)
+    for nome, sha in pelados.items():
+        out[f"tags/{nome}"] = ("tag", sha)
+    return dict(sorted(out.items(), key=lambda kv: (kv[1][0] == "tag", kv[0])))
+
+
+def releases_do_github(repo: str = "robertochiocca/chiocca") -> list[dict[str, Any]]:
+    """As releases (tag, título, corpo e anexos com o SHA-256 que o GitHub dá), pelo `gh api`. Só a leitura."""
+    bruto = subprocess.run(["gh", "api", f"repos/{repo}/releases", "--paginate"], capture_output=True, check=True)
+    out = []
+    for r in json.loads(bruto.stdout.decode("utf-8").replace("][", ",")):
+        anexos = [{"nome": a["name"], "bytes": a["size"], "sha256": (a.get("digest") or "").removeprefix("sha256:")}
+                  for a in r["assets"]]  # fmt: skip
+        out.append({"tag": r["tag_name"], "titulo": r["name"], "corpo": r.get("body") or "", "anexos": anexos})
+    return out
+
+
+def prs_do_github(repo: str = "robertochiocca/chiocca") -> dict[str, list[int]]:
+    """Branch -> os números dos PRs que saíram dele (no próprio repositório), pelo `gh api`. Só a leitura."""
+    bruto = subprocess.run(["gh", "api", f"repos/{repo}/pulls?state=all&per_page=100", "--paginate"],
+                           capture_output=True, check=True)  # fmt: skip
+    out: dict[str, list[int]] = {}
+    for r in json.loads(bruto.stdout.decode("utf-8").replace("][", ",")):
+        if (r["head"].get("repo") or {}).get("full_name") == repo:
+            out.setdefault(r["head"]["ref"], []).append(int(r["number"]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def historico_dos_lugares(raiz: Path, commits: Mapping[str, str], prs: Mapping[str, list[int]],
+                          main: str = "origin/main") -> dict[str, dict[str, Any]]:  # fmt: skip
+    """Para cada lugar: se o commit dele está no histórico do `main` (então apagar o branch ou a tag não tira nada do
+    que é público) e os PRs que saíram dele."""
+    out = {}
+    for loc, sha in commits.items():
+        r = subprocess.run(["git", "-C", str(raiz), "merge-base", "--is-ancestor", sha, main], capture_output=True)
+        out[loc] = {"no_historico_do_main": r.returncode == 0, "prs": list(prs.get(loc, []))}
+    return out
 
 
 ZIP_DA_CVM = re.compile(r"^(dfp|itr|fca|fre|ipe)_cia_aberta_(\d{4})\.zip$")
@@ -396,9 +457,9 @@ def tabelas_da_cvm(nome: str, bruto: bytes) -> Iterator[tuple[str, pd.DataFrame]
     if not m:
         return
     prefixo, ano = m.group(1), int(m.group(2))
-    if prefixo in NUNCA_ABERTOS and ano >= NUNCA_ABERTOS[prefixo]:
-        raise tabelas_cvm.ArquivoLacrado(f"{nome}: pela regra do lacre, este zip nunca é aberto")
-    tabelas_cvm.garantir_ano(prefixo, ano)  # antes de abrir
+    motivo = lacrado(nome)
+    if motivo:
+        raise tabelas_cvm.ArquivoLacrado(motivo)  # antes de abrir
     with zipfile.ZipFile(io.BytesIO(bruto)) as z:
         for membro in z.namelist():
             if prefixo == "ipe":
@@ -529,68 +590,178 @@ def sinais_do_arquivo(
 # A varredura
 
 
+def lacrado(nome: str) -> str | None:
+    """O motivo pelo qual o zip da CVM nunca é aberto, ou None (decidido só pelo nome, antes de abrir)."""
+    m = ZIP_DA_CVM.match(nome)
+    if not m:
+        return None
+    prefixo, ano = m.group(1), int(m.group(2))
+    if prefixo in NUNCA_ABERTOS and ano >= NUNCA_ABERTOS[prefixo]:
+        return f"{nome}: pela regra do lacre, este zip nunca é aberto"
+    try:
+        tabelas_cvm.garantir_ano(prefixo, ano)
+    except tabelas_cvm.ArquivoLacrado as e:
+        return str(e)
+    return None
+
+
 def _e_dado_da_cvm(caminho: str) -> bool:
     nome = caminho.rsplit("/", 1)[-1]
     return nome == "cad_cia_aberta.csv" or bool(ZIP_DA_CVM.match(nome))
 
 
-def varrer(raiz: Path = RAIZ, locais: Mapping[str, str] = LOCAIS, log: Callable[[str], None] = print) -> dict[str, Any]:
-    """A varredura inteira, em duas passadas: os nomes das colunas de pessoa dos dados da CVM (só na memória) e depois
-    todos os arquivos. Só contagens saem daqui."""
-    shas = {loc: _git(raiz, "rev-parse", ref).decode().strip() for loc, ref in locais.items()}
-    locais = shas  # cada lugar lido no commit resolvido no início, mesmo que o ref ande durante a varredura
-    arquivos = {loc: arquivos_do_ref(raiz, ref) for loc, ref in locais.items()}
+def migra(anterior: Mapping[str, Any]) -> dict[str, Any]:
+    """O JSON de uma varredura anterior no formato de agora. No de 21/12/2026, o lugar "main" era o ramo de trabalho
+    (`claude/zen-ride-miwbut`, que Roberto chama de main); aqui ele leva o nome do branch, e o `main` do GitHub é outro
+    lugar."""
+    d = json.loads(json.dumps(anterior))
+    if "varreduras" in d:
+        return d
+    novo_nome = {"main": "claude/zen-ride-miwbut"}
+    d["commits"] = {novo_nome.get(k, k): v for k, v in d["commits"].items()}
+    d["resumo"] = {novo_nome.get(k, k): v for k, v in d["resumo"].items()}
+    for x in d["dados_cvm"] + d["textos"]:
+        x["local"] = novo_nome.get(x["local"], x["local"])
+    d["varreduras"] = [{"data": d["data"], "lugares": list(d["commits"]), "refeitos": [],
+                        "nomes_conhecidos": d["nomes_conhecidos"], "nomes_fora": d["nomes_fora"]}]  # fmt: skip
+    d["tipos"] = {k: "branch" for k in d["commits"]}
+    d["datas"] = {k: d["data"] for k in d["commits"]}
+    d.setdefault("releases", [])
+    d.setdefault("citacoes", {})
+    return d
+
+
+def _contagem_vazia() -> dict[str, Any]:
+    return {"arquivos_de_texto_com": dict.fromkeys(SINAIS, 0), "arquivos_com_o_autor": 0}
+
+
+def varrer(
+    raiz: Path = RAIZ,
+    locais: Mapping[str, str] | None = None,
+    log: Callable[[str], None] = print,
+    anterior: Mapping[str, Any] | None = None,
+    releases: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """A varredura, em duas passadas: os nomes das colunas de pessoa dos dados da CVM de todos os lugares (só na
+    memória) e depois os arquivos. `locais`: rótulo → ref; sem ele, todos os branches e tags do remoto. Com `anterior`,
+    os lugares já varridos nele ficam como estão (no commit varrido), salvo os zips não abertos que a regra do lacre
+    agora libera, que são refeitos. Só contagens saem daqui."""
+    tipos: dict[str, str] = {}
+    if locais is None:
+        remoto = refs_do_remoto(raiz)
+        locais = {r: sha for r, (_, sha) in remoto.items()}
+        tipos = {r: tipo for r, (tipo, _) in remoto.items()}
+    ant = migra(anterior) if anterior else None
+    shas = {loc: _git(raiz, "rev-parse", f"{ref}^{{commit}}").decode().strip() for loc, ref in locais.items()}
+    ja = {loc: ant["commits"][loc] for loc in shas if ant and loc in ant["commits"]}
+    novos = {loc: sha for loc, sha in shas.items() if loc not in ja}
+    todos = {**ja, **novos}
+    arquivos = {loc: arquivos_do_ref(raiz, sha) for loc, sha in todos.items()}
+    refazer = {(x["local"], x["arquivo"]) for x in (ant["dados_cvm"] if ant else []) if x["local"] in ja
+               and x["situacao"] == "lacrado" and not lacrado(x["arquivo"].rsplit("/", 1)[-1])}  # fmt: skip
     chaves: set[tuple[str, ...]] = set()
     corpus = NaoPessoa()
     for companhia in companhias():
         corpus.add(companhia)
-    lacrados: dict[tuple[str, str], str] = {}
-    for loc, ref in locais.items():  # 1ª passada: os nomes conhecidos e o que não é nome de pessoa
-        for caminho, _ in arquivos[loc]:
-            if not _e_dado_da_cvm(caminho):
-                continue
+    lidos: set[str] = set()
+    for loc in todos:  # 1ª passada: os nomes conhecidos e o que não é nome de pessoa, em todos os lugares
+        for caminho, _, obj in arquivos[loc]:
             nome = caminho.rsplit("/", 1)[-1]
-            try:
-                for base, df in tabelas_da_cvm(nome, conteudo(raiz, ref, caminho)):
-                    chaves.update(nomes_de_pessoa(df, base))
-                    for valor in nao_pessoa(df, base):
-                        corpus.add(valor)
-            except tabelas_cvm.ArquivoLacrado as e:
-                lacrados[(loc, caminho)] = str(e)
+            if not _e_dado_da_cvm(caminho) or lacrado(nome) or obj in lidos:
+                continue
+            lidos.add(obj)
+            for base, df in tabelas_da_cvm(nome, blob(raiz, obj)):
+                chaves.update(nomes_de_pessoa(df, base))
+                for valor in nao_pessoa(df, base):
+                    corpus.add(valor)
     fora = sum(1 for c in chaves if c in corpus)
     nomes = Nomes(c for c in chaves if c not in corpus)
     log(f"nomes conhecidos de pessoas físicas (só na memória): {len(nomes)}; fora do detector: {fora}")
     cache: dict[str, dict[str, int]] = {}
+    por_blob_cvm: dict[str, list[dict[str, Any]]] = {}
+    por_blob_texto: dict[tuple[str, str], tuple[str, int, int, dict[str, int]] | None] = {}
+    sha256_dos_blobs: dict[str, str] = {}
+
+    def entrada_cvm(loc: str, caminho: str, tamanho: int, obj: str) -> dict[str, Any]:
+        nome = caminho.rsplit("/", 1)[-1]
+        if lacrado(nome):
+            return {"local": loc, "arquivo": caminho, "bytes": tamanho, "situacao": "lacrado"}
+        if obj not in por_blob_cvm:
+            tabelas = []
+            for base, df in tabelas_da_cvm(nome, blob(raiz, obj)):
+                pessoa, livre = colunas_de_pessoa(base, df), texto_livre(df, base, nomes, cache)
+                if any(c["linhas"] or c.get("indeterminadas") for c in pessoa) or livre:
+                    tabelas.append({"tabela": base, "linhas_lidas": len(df), "colunas_de_pessoa": pessoa,
+                                    "texto_livre": livre})  # fmt: skip
+            por_blob_cvm[obj] = tabelas
+        return {"local": loc, "arquivo": caminho, "bytes": tamanho, "situacao": "varrido",
+                "tabelas": json.loads(json.dumps(por_blob_cvm[obj]))}  # fmt: skip
+
     dados: list[dict[str, Any]] = []
     textos: list[dict[str, Any]] = []
-    for loc, ref in locais.items():  # 2ª passada: as contagens
+    contagem: dict[str, dict[str, Any]] = {}
+    for loc in novos:  # 2ª passada: as contagens dos lugares novos
         log(f"varrendo {loc} ({len(arquivos[loc])} arquivos)")
-        for caminho, tamanho in arquivos[loc]:
-            if (loc, caminho) in lacrados:
-                dados.append({"local": loc, "arquivo": caminho, "bytes": tamanho, "situacao": "lacrado"})
-                continue
-            bruto = conteudo(raiz, ref, caminho)
+        c = contagem[loc] = _contagem_vazia()
+        for caminho, tamanho, obj in arquivos[loc]:
             if _e_dado_da_cvm(caminho):
-                tabelas = []
-                for base, df in tabelas_da_cvm(caminho.rsplit("/", 1)[-1], bruto):
-                    pessoa, livre = colunas_de_pessoa(base, df), texto_livre(df, base, nomes, cache)
-                    if any(c["linhas"] or c.get("indeterminadas") for c in pessoa) or livre:
-                        tabelas.append({"tabela": base, "linhas_lidas": len(df), "colunas_de_pessoa": pessoa,
-                                        "texto_livre": livre})  # fmt: skip
-                dados.append({"local": loc, "arquivo": caminho, "bytes": tamanho, "situacao": "varrido",
-                              "tabelas": tabelas})  # fmt: skip
+                dados.append(entrada_cvm(loc, caminho, tamanho, obj))
                 continue
-            u = unidades_de_texto(caminho, bruto)
-            if u is None:
+            chave = (obj, caminho.rsplit(".", 1)[-1].lower() if "." in caminho else "")
+            if chave not in por_blob_texto:
+                bruto = blob(raiz, obj)
+                sha256_dos_blobs[obj] = hashlib.sha256(bruto).hexdigest()
+                u = unidades_de_texto(caminho, bruto)
+                if u is None:
+                    por_blob_texto[chave] = None
+                else:
+                    autor, total = sinais_do_arquivo(u[1], nomes, cache)
+                    por_blob_texto[chave] = (u[0], len(u[1]), autor, total)
+            r = por_blob_texto[chave]
+            if r is None:
                 continue
-            unidade, lista = u
-            autor, total = sinais_do_arquivo(lista, nomes, cache)
-            if any(total.values()) or autor:
-                textos.append({"local": loc, "arquivo": caminho, "unidade": unidade, "unidades": len(lista),
+            unidade, n, autor, total = r
+            for k in SINAIS:
+                c["arquivos_de_texto_com"][k] += bool(total[k])
+            c["arquivos_com_o_autor"] += bool(autor)
+            # nos lugares do remoto, só os arquivos com sinal que não seja o teto (o nome possível e o autor ficam nas
+            # contagens do lugar); com uma lista explícita de lugares, todos os arquivos com algum sinal
+            if any(total[k] for k in SINAIS if k != "nome_possivel") or (not tipos and (any(total.values()) or autor)):
+                textos.append({"local": loc, "arquivo": caminho, "blob": obj, "unidade": unidade, "unidades": n,
                                "autor": autor, **total})  # fmt: skip
-    return {"data": date.today().isoformat(), "commits": shas, "nomes_conhecidos": len(nomes), "nomes_fora": fora,
-            "dados_cvm": dados,
-            "textos": textos, "resumo": resumo(dados, textos)}  # fmt: skip
+    refeitos = []
+    for x in ant["dados_cvm"] if ant else []:
+        if x["local"] not in ja:
+            continue
+        if (x["local"], x["arquivo"]) in refazer:
+            obj = next(o for cam, _, o in arquivos[x["local"]] if cam == x["arquivo"])
+            log(f"refazendo {x['local']}: {x['arquivo']}")
+            dados.append(entrada_cvm(x["local"], x["arquivo"], x["bytes"], obj))
+            refeitos.append(f"{x['local']}:{x['arquivo']}")
+        else:
+            dados.append(x)
+    textos = [x for x in (ant["textos"] if ant else []) if x["local"] in ja] + textos
+    resumo_ = resumo(dados, list(todos), {**(ant["resumo"] if ant else {}), **contagem})
+    hoje = date.today().isoformat()
+    esta = {
+        "data": hoje,
+        "lugares": list(novos),
+        "refeitos": refeitos,
+        "nomes_conhecidos": len(nomes),
+        "nomes_fora": fora,
+    }
+    varreduras = (ant["varreduras"] if ant else []) + [esta]
+    datas = {loc: (ant["datas"][loc] if loc in ja and ant else hoje) for loc in todos}
+    tipos_ = {loc: tipos.get(loc) or (ant["tipos"].get(loc) if ant else None) or "branch" for loc in todos}
+    rels = [{"tag": r["tag"], "anexos": [
+        {**a, "igual_a": sorted(f"{loc}:{cam}" for loc in novos for cam, _, o in arquivos[loc]
+                                if sha256_dos_blobs.get(o) == a["sha256"])} for a in r["anexos"]]}
+        for r in (releases or [])]  # fmt: skip
+    out = {"data": hoje, "datas": datas, "tipos": tipos_, "commits": todos, "nomes_conhecidos": len(nomes),
+           "nomes_fora": fora, "varreduras": varreduras, "dados_cvm": dados, "textos": textos, "resumo": resumo_,
+           "releases": rels}  # fmt: skip
+    out["citacoes"] = citacoes(raiz, out, releases or [], arquivos)
+    return out
 
 
 def _tem_pessoa(t: Mapping[str, Any]) -> bool:
@@ -603,18 +774,74 @@ def _arquivo_com_pessoa(x: Mapping[str, Any]) -> bool:
     return x["situacao"] == "varrido" and any(_tem_pessoa(y) for y in x["tabelas"])
 
 
-def resumo(dados: list[dict[str, Any]], textos: list[dict[str, Any]]) -> dict[str, Any]:
-    """Por local: arquivos da CVM com coluna de pessoa preenchida, lacrados, e arquivos com cada sinal."""
+def com_pessoa(r: Mapping[str, Any]) -> bool:
+    """O lugar tem dado de pessoa: arquivo da CVM com coluna de pessoa preenchida, nome conhecido ou CPF, ou outro
+    arquivo com nome conhecido. CPF, e-mail, telefone e CRC fora dos dados da CVM pedem diagnóstico à mão (no ramo de
+    trabalho, em 21/12/2026, eram números de exemplo e endereços sintéticos dos testes)."""
+    return bool(r["arquivos_da_cvm_com_pessoa"] or r["arquivos_de_texto_com"]["nome_conhecido"])
+
+
+def resumo(dados: list[dict[str, Any]], locais: list[str], textos: Mapping[str, Any]) -> dict[str, Any]:
+    """Por lugar: arquivos da CVM varridos, com dado de pessoa e não abertos (dos dados) e arquivos com cada sinal
+    (`textos`: lugar → contagens dos outros arquivos)."""
     out: dict[str, Any] = {}
-    for loc in LOCAIS:
+    for loc in locais:
         d = [x for x in dados if x["local"] == loc]
-        t = [x for x in textos if x["local"] == loc]
         out[loc] = {
             "arquivos_da_cvm_varridos": sum(x["situacao"] == "varrido" for x in d),
             "arquivos_da_cvm_com_pessoa": sum(_arquivo_com_pessoa(x) for x in d),
             "arquivos_da_cvm_lacrados": sum(x["situacao"] == "lacrado" for x in d),
-            "arquivos_de_texto_com": {k: sum(bool(x[k]) for x in t) for k in SINAIS},
-            "arquivos_com_o_autor": sum(bool(x["autor"]) for x in t),
+            "arquivos_de_texto_com": dict(textos[loc]["arquivos_de_texto_com"]),
+            "arquivos_com_o_autor": textos[loc]["arquivos_com_o_autor"],
+        }
+    return out
+
+
+REGISTROS = ("docs/*congelado*.json", "docs/*lista_lacrada*.json", "docs/carimbos/*.txt", "docs/pre-registro*.md",
+             "docs/en/pre-registration*.md", "docs/*emenda*.md", "docs/en/*amendment*.md")  # fmt: skip
+
+
+CAMINHO_CITADO = re.compile(r"(?<![\w/.-])((?:data|docs)/[\w./-]+\.(?:csv|json|md|txt))")
+
+
+def citacoes(raiz: Path, d: Mapping[str, Any], releases: list[dict[str, Any]],
+             arquivos: Mapping[str, list[tuple[str, int, str]]]) -> dict[str, Any]:  # fmt: skip
+    """Para cada lugar com dado de pessoa: os registros (congelamentos, listas lacradas, carimbos, pré-registros e
+    emendas, na árvore de trabalho, e os arquivos de dados e documentos que eles citam pelo caminho) e as releases que
+    citam o nome do lugar, os caminhos dos arquivos com dado de pessoa ou só o SHA-256 deles."""
+    textos_reg = {}
+    for padrao in REGISTROS:
+        for f in sorted(raiz.glob(padrao)):
+            textos_reg[f.relative_to(raiz).as_posix()] = f.read_text(encoding="utf-8", errors="replace")
+    # Um nível a mais: os arquivos de dados e documentos que os registros citam pelo caminho (por exemplo, o manifesto
+    # do estudo 2, registrado pela lista lacrada), porque é por eles que o SHA-256 de um arquivo baixado é citado.
+    # Esses só contam para o SHA-256: o nome de um lugar (como "main") e um caminho num arquivo de dados não são
+    # citação.
+    textos_reg.update({f"releases/{r['tag']}": r["corpo"] for r in releases})
+    citados_pelo_caminho = {c for v in textos_reg.values() for c in CAMINHO_CITADO.findall(v)}
+    textos_sha = dict(textos_reg)
+    for c in sorted(citados_pelo_caminho - set(textos_reg)):
+        f = raiz / c
+        if f.is_file():
+            textos_sha[c] = f.read_text(encoding="utf-8", errors="replace")
+    pessoa: dict[str, set[str]] = {}
+    for x in d["dados_cvm"]:
+        if _arquivo_com_pessoa(x):
+            pessoa.setdefault(x["local"], set()).add(x["arquivo"])
+    for x in d["textos"]:
+        if x["nome_conhecido"]:
+            pessoa.setdefault(x["local"], set()).add(x["arquivo"])
+    out: dict[str, Any] = {}
+    for loc, caminhos in sorted(pessoa.items()):
+        nome = loc.removeprefix("tags/")
+        busca = re.compile(rf"(?<![\w/.-]){re.escape(nome)}(?![\w-])")
+        objs = {cam: o for cam, _, o in arquivos.get(loc, []) if cam in caminhos}
+        shas = {cam: hashlib.sha256(blob(raiz, o)).hexdigest() for cam, o in objs.items()}
+        out[loc] = {
+            "nome": sorted(k for k, v in textos_reg.items() if busca.search(v)),
+            "caminhos": sorted(k for k, v in textos_reg.items() if any(c in v for c in caminhos)),
+            "sha256": sorted(k for k, v in textos_sha.items() if any(s in v for s in shas.values())),
+            "arquivos_com_pessoa": len(caminhos),
         }
     return out
 
@@ -640,17 +867,26 @@ TEXTO: dict[str, dict[str, Any]] = {
     "pt": {
         "titulo": "# Varredura de nomes e contatos de pessoas físicas",
         "intro": (
-            "Decisão de Roberto de 21/12/2026 (item 2a): antes de mudar qualquer coisa, varrer o main, o site "
-            "(`gh-pages`, inclusive o texto dos PDFs gerados), o `dados-brutos` e o `estudo-2-dados` à procura de "
-            "nomes e contatos de pessoas físicas (nome, CPF, e-mail ou telefone pessoal). Este documento diz só onde e "
-            "quanto: arquivo, tabela, coluna e número de linhas. Nenhum nome, CPF, e-mail ou telefone aparece aqui, no "
-            "JSON ou no log. Gerado de `docs/auditoria/varredura_de_nomes.json` por `python -m "
+            "Decisões de Roberto de 21/12/2026: antes de mudar qualquer coisa, varrer o que é público à procura de "
+            "nomes e contatos de pessoas físicas (nome, CPF, e-mail ou telefone pessoal). Primeiro o ramo de trabalho, "
+            "o site (`gh-pages`, inclusive o texto dos PDFs gerados), o `dados-brutos` e o `estudo-2-dados` (item 2a); "
+            "depois, tudo o que o repositório remoto tem: {branches} branches e {tags} tags, na lista que sai do "
+            "próprio remoto (resposta ao relatório da noite, item 2). Este documento diz só onde e quanto: arquivo, "
+            "tabela, coluna e número de linhas. Nenhum nome, CPF, e-mail ou telefone aparece aqui, no JSON ou no log, "
+            "e nada mudou nos lugares varridos. Gerado de `docs/auditoria/varredura_de_nomes.json` por `python -m "
             "chiocca.varredura_de_nomes --documentos`; a varredura (`python -I -m chiocca.varredura_de_nomes varrer`) "
-            "rodou em {data}, nos commits {commits}."
+            "rodou em {datas}."
         ),
         "metodo": "## Como foi feita",
         "metodo_itens": [
             "Tudo pelo Git e só para leitura: nenhum arquivo lido foi gravado.",
+            "**Os lugares:** todos os branches e todas as tags do remoto, na lista do próprio remoto (`git "
+            "ls-remote`). Em cada tag, o conteúdo do commit, que é o que vai no zip automático da release. Cada "
+            "arquivo (blob) foi lido uma vez só, mesmo que esteja em muitos lugares. Os quatro lugares varridos em "
+            "21/12/2026 não foram varridos de novo e ficam no commit de então; o que o relatório daquele dia chamou de "
+            "`main` é o ramo de trabalho (`claude/zen-ride-miwbut`, no commit `9a6e04e`), e aqui leva esse nome; o "
+            "`main` do GitHub foi varrido à parte, em 22/12/2026. Os anexos das releases foram conferidos pelo SHA-256 "
+            "que o GitHub dá, contra os arquivos varridos.",
             "Nos zips da CVM, cada tabela pelo leitor versionado com o lacre (`chiocca.v2.tabelas_cvm`): os zips de "
             "exercício lacrado não foram abertos e estão na seção dos não varridos: pela regra do lacre, os da DFP e "
             "do ITR de 2024 em diante e os do FCA, do FRE e do IPE de 2025 em diante nunca são abertos. No FCA, no FRE "
@@ -663,7 +899,8 @@ TEXTO: dict[str, dict[str, Any]] = {
             "que dizia que os zips da DFP e do FCA de 2024 em diante nunca são abertos, estava errada e foi corrigida "
             "em 21/12/2026 (só os da DFP e do ITR). A segunda execução, do mesmo dia, seguiu a regra errada e não "
             "abriu o FCA de 2024; os números da primeira foram descartados, e a contagem do FCA de 2024, com as linhas "
-            "até 31/12/2024, é refeita na atualização seguinte desta varredura.",
+            "até 31/12/2024, foi refeita em 22/12/2026 e é a que está aqui (os nomes do FCA de 2024 entram no detector "
+            "de nome conhecido desde então).",
             "**Colunas de pessoa:** as colunas de nome, CPF, e-mail e telefone de pessoa física de cada tabela "
             "(lista fixa no código, `REGRAS`); a linha conta se o campo está preenchido. Nas colunas que trazem pessoa "
             "física ou jurídica (acionista, parte relacionada, pessoa relacionada, auditor), só as linhas de pessoa "
@@ -683,20 +920,22 @@ TEXTO: dict[str, dict[str, Any]] = {
             "O nome do autor do projeto (Roberto Chiocca), que assina a direção do projeto por decisão dele, não conta "
             "como achado; os arquivos em que ele aparece contam à parte.",
         ],
-        "resumo": "## Resumo por lugar",
-        "cab_resumo": "| | main | gh-pages | dados-brutos | estudo-2-dados |\n| --- | ---: | ---: | ---: | ---: |",
-        "linhas_resumo": {
-            "arquivos_da_cvm_varridos": "Arquivos da CVM varridos (zips e cadastro)",
-            "arquivos_da_cvm_com_pessoa": "… com coluna de pessoa preenchida, nome conhecido ou CPF",
-            "arquivos_da_cvm_lacrados": "Arquivos da CVM não abertos (lacre)",
-            "nome_conhecido": "Outros arquivos com nome conhecido",
-            "nome_possivel": "Outros arquivos com nome possível",
-            "cpf": "Outros arquivos com CPF",
-            "email": "Outros arquivos com e-mail",
-            "telefone": "Outros arquivos com telefone",
-            "crc": "Outros arquivos com registro no CRC",
-            "arquivos_com_o_autor": "Arquivos com o nome do autor (não é achado)",
-        },
+        "resumo": "## Lugares",
+        "resumo_intro": (
+            "Um lugar por linha: arquivos da CVM varridos, com dado de pessoa e não abertos (lacre); depois, os outros "
+            "arquivos com cada sinal e com o nome do autor (que não é achado). A última coluna diz se o lugar tem dado "
+            "de pessoa: arquivo da CVM com coluna de pessoa preenchida, nome conhecido ou CPF, ou outro arquivo com "
+            "nome conhecido. CPF, e-mail, telefone e CRC fora dos dados da CVM pedem diagnóstico à mão (no ramo de "
+            "trabalho, em 21/12/2026, eram números de exemplo e endereços sintéticos dos testes)."
+        ),
+        "cab_resumo": "| Lugar | Tipo | Commit | Varrido em | CVM varridos | CVM com pessoa | CVM não abertos | Nome "
+        "conhecido | Nome possível | CPF | E-mail | Telefone | CRC | Autor | Dado de pessoa |\n| --- | --- | --- | "
+        "--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "tipos": {"branch": "branch", "tag": "tag"},
+        "sim": "**sim**",
+        "nao": "não",
+        "nenhum": "nenhum arquivo varrido",
+        "ninguem": "ninguém",
         "cvm": "## Dados da CVM: colunas de pessoa",
         "cvm_intro": (
             "Linhas com o campo preenchido, por tabela e coluna, somadas sobre os arquivos de cada lugar (o arquivo de "
@@ -715,27 +954,63 @@ TEXTO: dict[str, dict[str, Any]] = {
         "cab_lacrados": "| Lugar | Arquivo | Bytes |\n| --- | --- | ---: |",
         "textos": "## Outros arquivos",
         "textos_intro": (
-            "Arquivos com algum sinal (fora os dados da CVM acima), por lugar. Nos lugares com muitos arquivos, a "
-            "tabela agrupa por pasta, trocando os números de documento e de companhia por `N`; a lista arquivo por "
-            "arquivo está no JSON."
+            "Arquivos com nome conhecido, CPF, e-mail, telefone ou CRC (fora os dados da CVM acima; o nome possível, "
+            "que é um teto, fica só na tabela dos lugares). Nos lugares de dados e no site, a tabela agrupa por pasta, "
+            "trocando os números por `N`. Uma linha junta os lugares em que o mesmo arquivo (ou grupo) tem as mesmas "
+            "contagens; a lista arquivo por arquivo e lugar por lugar está no JSON."
         ),
-        "cab_textos": "| Lugar | Arquivo ou grupo | Arquivos | Unidade | Nome conhecido | Nome possível | CPF | "
-        "E-mail | Telefone | CRC |\n| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "cab_textos": "| Arquivo ou grupo | Lugares | Arquivos | Unidade | Nome conhecido | CPF | E-mail | Telefone | "
+        "CRC |\n| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
+        "releases": "## Releases",
+        "releases_intro": (
+            "{n} releases, uma por tag. O zip automático de cada release é o conteúdo da tag, varrido acima. Só as "
+            "releases com anexo aparecem aqui: cada anexo e o arquivo varrido com o mesmo SHA-256."
+        ),
+        "cab_releases": "| Release | Anexo | Bytes | Igual a |\n| --- | --- | ---: | --- |",
+        "historico": "## Os branches, o histórico do main e os PRs",
+        "historico_intro": (
+            "Se o commit de cada branch está no histórico do `main` (então apagar o branch não tira nada do que é "
+            "público, porque o `main` continua com os mesmos commits) e os PRs que saíram dele. Das {tags} tags, {no} "
+            "estão no histórico do `main`."
+        ),
+        "cab_historico": "| Branch | Commit | No histórico do main | PRs que saíram dele |\n| --- | --- | --- | --- |",
+        "citacoes": "## Quem cita os lugares com dado de pessoa",
+        "citacoes_intro": (
+            "Para cada lugar com dado de pessoa: os registros (congelamentos, listas lacradas, carimbos, pré-registros "
+            "e emendas, no ramo de trabalho) e as releases que citam o nome do lugar, os caminhos dos arquivos com "
+            "dado de pessoa ou só o SHA-256 deles. Para o SHA-256 contam também os arquivos de dados e documentos que "
+            "esses registros citam pelo caminho (como o manifesto do estudo 2, registrado pela lista lacrada). O nome "
+            'é procurado como palavra: "main" conta também quando o texto usa a palavra inglesa. Uma linha junta os '
+            "lugares com as mesmas citações."
+        ),
+        "cab_citacoes": (
+            "| Lugares | Arquivos com dado de pessoa | Citam o nome | Citam os caminhos | Citam o SHA-256 |\n"
+            "| --- | ---: | --- | --- | --- |"
+        ),
     },
     "en": {
         "titulo": "# Scan for names and contacts of natural persons",
         "intro": (
-            "Roberto's decision of 2026-12-21 (item 2a): before changing anything, scan main, the site (`gh-pages`, "
-            "including the text of the generated PDFs), `dados-brutos` and `estudo-2-dados` for names and contacts of "
-            "natural persons (name, CPF, personal e-mail or phone). This document only says where and how much: file, "
-            "table, column and number of rows. No name, CPF, e-mail or phone appears here, in the JSON or in the log. "
-            "Generated from `docs/auditoria/varredura_de_nomes.json` by `python -m chiocca.varredura_de_nomes "
-            "--documentos`; the scan (`python -I -m chiocca.varredura_de_nomes varrer`) ran on {data}, at commits "
-            "{commits}."
+            "Roberto's decisions of 2026-12-21: before changing anything, scan what is public for names and contacts "
+            "of natural persons (name, CPF, personal e-mail or phone). First the working branch, the site "
+            "(`gh-pages`, including the text of the generated PDFs), `dados-brutos` and `estudo-2-dados` (item 2a); "
+            "then everything the remote repository has: {branches} branches and {tags} tags, in the list that comes "
+            "from the remote itself (reply to the evening report, item 2). This document only says where and how "
+            "much: file, table, column and number of rows. No name, CPF, e-mail or phone appears here, in the JSON or "
+            "in the log, and nothing changed in the scanned places. Generated from "
+            "`docs/auditoria/varredura_de_nomes.json` by `python -m chiocca.varredura_de_nomes --documentos`; the scan "
+            "(`python -I -m chiocca.varredura_de_nomes varrer`) ran on {datas}."
         ),
         "metodo": "## How it was done",
         "metodo_itens": [
             "Everything through Git and read-only: no file that was read was written.",
+            "**The places:** all branches and all tags of the remote, in the list from the remote itself (`git "
+            "ls-remote`). In each tag, the content of the commit, which is what goes into the release's automatic zip. "
+            "Each file (blob) was read only once, even if it is in many places. The four places scanned on 2026-12-21 "
+            "were not scanned again and stay at the commit of that day; what that day's report called `main` is the "
+            "working branch (`claude/zen-ride-miwbut`, at commit `9a6e04e`), and here it takes that name; GitHub's "
+            "`main` was scanned separately, on 2026-12-22. The release attachments were checked by the SHA-256 GitHub "
+            "gives, against the scanned files.",
             "In the CVM zips, each table through the versioned reader with the seal (`chiocca.v2.tabelas_cvm`): the "
             "zips of sealed fiscal years were not opened and are in the section on what was not scanned: under the "
             "seal rule, the DFP and ITR zips from 2024 on and the FCA, FRE and IPE zips from 2025 on are never opened. "
@@ -748,7 +1023,8 @@ TEXTO: dict[str, dict[str, Any]] = {
             "said the DFP and FCA zips from 2024 on are never opened, was wrong and was corrected on 2026-12-21 (only "
             "the DFP and ITR ones). The second run, of the same day, followed the wrong rule and did not open the 2024 "
             "FCA; the numbers of the first were discarded, and the count of the 2024 FCA, with the rows up to "
-            "2024-12-31, is redone in the next update of this scan.",
+            "2024-12-31, was redone on 2026-12-22 and is the one here (the names of the 2024 FCA have been in the "
+            "known-name detector since then).",
             "**Person columns:** the name, CPF, e-mail and phone columns of natural persons in each table (a fixed "
             "list in the code, `REGRAS`); a row counts if the field is filled. In columns that hold a natural or legal "
             'person (shareholder, related party, related person, auditor), only the natural-person rows: type "PF" '
@@ -768,20 +1044,22 @@ TEXTO: dict[str, dict[str, Any]] = {
             "The name of the project's author (Roberto Chiocca), who signs the project's direction by his own "
             "decision, does not count as a finding; the files where it appears count separately.",
         ],
-        "resumo": "## Summary by place",
-        "cab_resumo": "| | main | gh-pages | dados-brutos | estudo-2-dados |\n| --- | ---: | ---: | ---: | ---: |",
-        "linhas_resumo": {
-            "arquivos_da_cvm_varridos": "CVM files scanned (zips and company register)",
-            "arquivos_da_cvm_com_pessoa": "… with a filled person column, a known name or a CPF",
-            "arquivos_da_cvm_lacrados": "CVM files not opened (seal)",
-            "nome_conhecido": "Other files with a known name",
-            "nome_possivel": "Other files with a possible name",
-            "cpf": "Other files with a CPF",
-            "email": "Other files with an e-mail",
-            "telefone": "Other files with a phone",
-            "crc": "Other files with a CRC registration",
-            "arquivos_com_o_autor": "Files with the author's name (not a finding)",
-        },
+        "resumo": "## Places",
+        "resumo_intro": (
+            "One place per row: CVM files scanned, with person data and not opened (seal); then the other files with "
+            "each signal and with the author's name (not a finding). The last column says whether the place has person "
+            "data: a CVM file with a filled person column, a known name or a CPF, or another file with a known name. "
+            "CPF, e-mail, phone and CRC outside the CVM data need a diagnosis by hand (in the working branch, on "
+            "2026-12-21, they were example numbers and synthetic test addresses)."
+        ),
+        "cab_resumo": "| Place | Type | Commit | Scanned on | CVM scanned | CVM with person | CVM not opened | Known "
+        "name | Possible name | CPF | E-mail | Phone | CRC | Author | Person data |\n| --- | --- | --- | --- | ---: | "
+        "---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |",
+        "tipos": {"branch": "branch", "tag": "tag"},
+        "sim": "**yes**",
+        "nao": "no",
+        "nenhum": "no scanned file",
+        "ninguem": "none",
         "cvm": "## CVM data: person columns",
         "cvm_intro": (
             "Rows with the field filled, by table and column, summed over the files in each place (each year's file "
@@ -800,11 +1078,37 @@ TEXTO: dict[str, dict[str, Any]] = {
         "cab_lacrados": "| Place | File | Bytes |\n| --- | --- | ---: |",
         "textos": "## Other files",
         "textos_intro": (
-            "Files with some signal (other than the CVM data above), by place. In places with many files, the table "
-            "groups by folder, replacing document and company numbers with `N`; the file-by-file list is in the JSON."
+            "Files with a known name, CPF, e-mail, phone or CRC (other than the CVM data above; the possible name, "
+            "which is a ceiling, is only in the table of places). In the data places and the site, the table groups by "
+            "folder, replacing numbers with `N`. A row joins the places where the same file (or group) has the same "
+            "counts; the file-by-file and place-by-place list is in the JSON."
         ),
-        "cab_textos": "| Place | File or group | Files | Unit | Known name | Possible name | CPF | E-mail | Phone | "
-        "CRC |\n| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "cab_textos": "| File or group | Places | Files | Unit | Known name | CPF | E-mail | Phone | CRC |\n"
+        "| --- | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |",
+        "releases": "## Releases",
+        "releases_intro": (
+            "{n} releases, one per tag. Each release's automatic zip is the content of the tag, scanned above. Only "
+            "releases with attachments appear here: each attachment and the scanned file with the same SHA-256."
+        ),
+        "cab_releases": "| Release | Attachment | Bytes | Same as |\n| --- | --- | ---: | --- |",
+        "historico": "## The branches, main's history and the PRs",
+        "historico_intro": (
+            "Whether each branch's commit is in `main`'s history (so deleting the branch removes nothing public, "
+            "because `main` keeps the same commits) and the PRs that came from it. Of the {tags} tags, {no} are in "
+            "`main`'s history."
+        ),
+        "cab_historico": "| Branch | Commit | In main's history | PRs from it |\n| --- | --- | --- | --- |",
+        "citacoes": "## Who cites the places with person data",
+        "citacoes_intro": (
+            "For each place with person data: the registries (freezes, sealed lists, timestamps, pre-registrations and "
+            "amendments, in the working branch) and the releases that cite the place's name, the paths of the files "
+            "with person data or only their SHA-256. For the SHA-256, the data files and documents those registries "
+            "cite by path (such as the study 2 manifest, registered by the sealed list) also count. The name is "
+            'searched as a word: "main" also counts when the text uses the English word. One row joins the places '
+            "with the same citations."
+        ),
+        "cab_citacoes": "| Places | Files with person data | Cite the name | Cite the paths | Cite the SHA-256 |\n"
+        "| --- | ---: | --- | --- | --- |",
     },
 }
 UNIDADES_EN = {"linhas": "lines", "campos de texto": "text fields", "linhas do texto do PDF": "PDF text lines",
@@ -816,23 +1120,40 @@ def grupo(caminho: str) -> str:
     return re.sub(r"\d+", "N", caminho)
 
 
+def _data(iso: str, lang: str) -> str:
+    return iso if lang == "en" else "/".join(reversed(iso.split("-")))
+
+
+def _lugares(locs: list[str], lang: str) -> str:
+    if len(locs) <= 4:
+        return ", ".join(locs)
+    return f"{len(locs)} {'lugares' if lang == 'pt' else 'places'}"
+
+
+SEM_GRUPO = ("gh-pages", "dados-brutos", "estudo-2-dados")
+
+
 def documento(d: Mapping[str, Any], lang: str) -> str:
     t = TEXTO[lang]
-    commits = ", ".join(f"{loc} `{sha[:7]}`" for loc, sha in d["commits"].items())
-    data = d["data"] if lang == "en" else "/".join(reversed(d["data"].split("-")))
-    out = [t["titulo"], "", t["intro"].format(data=data, commits=commits), "", t["metodo"], ""]
-    out += [
-        f"- {x.format(nomes=_n(d['nomes_conhecidos'], lang), fora=_n(d['nomes_fora'], lang))}"
-        for x in t["metodo_itens"]
-    ]
-    out += ["", t["resumo"], "", t["cab_resumo"]]
-    for chave, rotulo in t["linhas_resumo"].items():
-        valores = []
-        for loc in LOCAIS:
-            r = d["resumo"][loc]
-            v = r["arquivos_de_texto_com"][chave] if chave in SINAIS else r[chave]
-            valores.append(_n(v, lang))
-        out.append(f"| {rotulo} | " + " | ".join(valores) + " |")
+    runs = d["varreduras"]
+    datas = (" e " if lang == "pt" else " and ").join(_data(v["data"], lang) for v in runs)
+    nomes = (" e " if lang == "pt" else " and ").join(
+        f"{_n(v['nomes_conhecidos'], lang)} ({_data(v['data'], lang)})" for v in runs
+    )
+    foras = (" e " if lang == "pt" else " and ").join(f"{_n(v['nomes_fora'], lang)}" for v in runs)
+    n_branches = sum(1 for k in d["commits"] if d["tipos"][k] == "branch")
+    n_tags = len(d["commits"]) - n_branches
+    out = [t["titulo"], "", t["intro"].format(datas=datas, branches=n_branches, tags=n_tags), "", t["metodo"], ""]
+    out += [f"- {x.format(nomes=nomes, fora=foras)}" for x in t["metodo_itens"]]
+    out += ["", t["resumo"], "", t["resumo_intro"], "", t["cab_resumo"]]
+    for loc, sha in d["commits"].items():
+        r = d["resumo"][loc]
+        tipo = t["tipos"][d["tipos"][loc]]
+        vals = [r["arquivos_da_cvm_varridos"], r["arquivos_da_cvm_com_pessoa"], r["arquivos_da_cvm_lacrados"]]
+        vals += [r["arquivos_de_texto_com"][s] for s in SINAIS] + [r["arquivos_com_o_autor"]]
+        marca = t["sim"] if com_pessoa(r) else t["nao"]
+        out.append(f"| {loc} | {tipo} | `{sha[:7]}` | {_data(d['datas'][loc], lang)} | "
+                   + " | ".join(_n(v, lang) for v in vals) + f" | {marca} |")  # fmt: skip
     pessoa: dict[tuple[str, str, str, str], list[int]] = {}
     livre: dict[tuple[str, str, str], list[int]] = {}
     for x in d["dados_cvm"]:
@@ -864,18 +1185,47 @@ def documento(d: Mapping[str, Any], lang: str) -> str:
         if x["situacao"] == "lacrado":
             out.append(f"| {x['local']} | `{x['arquivo']}` | {_n(x['bytes'], lang)} |")
     out += ["", t["textos"], "", t["textos_intro"], "", t["cab_textos"]]
-    grupos: dict[tuple[str, str, str], list[int]] = {}
+    fortes = [s for s in SINAIS if s != "nome_possivel"]
+    por_lugar: dict[tuple[str, str, str], list[int]] = {}
     for x in d["textos"]:
-        if not any(x[s] for s in SINAIS):
+        if not any(x[s] for s in fortes):
             continue
-        g = grupo(x["arquivo"]) if x["local"] in ("gh-pages", "dados-brutos", "estudo-2-dados") else x["arquivo"]
-        unidade = x["unidade"] if lang == "pt" else UNIDADES_EN[x["unidade"]]
-        v = grupos.setdefault((x["local"], g, unidade), [0] * (1 + len(SINAIS)))
-        v[0] += 1
-        for i, s in enumerate(SINAIS):
-            v[1 + i] += x[s]
-    for (loc, g, unidade), v in sorted(grupos.items()):
-        out.append(f"| {loc} | `{g}` | {_n(v[0], lang)} | {unidade} | " + " | ".join(_n(n, lang) for n in v[1:]) + " |")
+        g = grupo(x["arquivo"]) if x["local"] in SEM_GRUPO else x["arquivo"]
+        acc = por_lugar.setdefault((x["local"], g, x["unidade"]), [0] * (1 + len(fortes)))
+        acc[0] += 1
+        for i, s in enumerate(fortes):
+            acc[1 + i] += x[s]
+    linhas_txt: dict[tuple[str, str, tuple[int, ...]], list[str]] = {}
+    for (loc, g, unidade), acc in por_lugar.items():
+        linhas_txt.setdefault((g, unidade, tuple(acc)), []).append(loc)
+    for (g, unidade, soma_), locs in sorted(linhas_txt.items()):
+        un = unidade if lang == "pt" else UNIDADES_EN[unidade]
+        out.append(f"| `{g}` | {_lugares(locs, lang)} | {_n(soma_[0], lang)} | {un} | "
+                   + " | ".join(_n(n, lang) for n in soma_[1:]) + " |")  # fmt: skip
+    out += ["", t["releases"], "", t["releases_intro"].format(n=_n(len(d["releases"]), lang)), "", t["cab_releases"]]
+    for r in d["releases"]:
+        for a in r["anexos"]:
+            igual = ", ".join(f"`{x}`" for x in a["igual_a"][:2]) + (" …" if len(a["igual_a"]) > 2 else "")
+            out.append(f"| {r['tag']} | `{a['nome']}` | {_n(a['bytes'], lang)} | {igual or t['nenhum']} |")
+    h = d.get("historico") or {}
+    if h:
+        tags = [loc for loc, tipo in d["tipos"].items() if tipo == "tag"]
+        no = sum(1 for loc in tags if h[loc]["no_historico_do_main"])
+        out += ["", t["historico"], "", t["historico_intro"].format(tags=_n(len(tags), lang), no=_n(no, lang)), "",
+                t["cab_historico"]]  # fmt: skip
+        for loc, tipo in d["tipos"].items():
+            if tipo == "branch":
+                prs = ", ".join(f"#{n}" for n in h[loc]["prs"]) or "—"
+                sim = t["sim"].strip("*") if h[loc]["no_historico_do_main"] else t["nao"]
+                out.append(f"| {loc} | `{d['commits'][loc][:7]}` | {sim} | {prs} |")
+    out += ["", t["citacoes"], "", t["citacoes_intro"], "", t["cab_citacoes"]]
+    grupos: dict[tuple[Any, ...], list[str]] = {}
+    for loc, c in d["citacoes"].items():
+        chave = (c["arquivos_com_pessoa"], *(tuple(c[k]) for k in ("nome", "caminhos", "sha256")))
+        grupos.setdefault(chave, []).append(loc)
+    for (n, *listas), locs in grupos.items():
+        cols = [", ".join(f"`{x}`" for x in lista) or t["ninguem"] for lista in listas]
+        out.append(f"| {', '.join(locs)} | {_n(n, lang)} | " + " | ".join(cols) + " |")
     return "\n".join(out) + "\n"
 
 
@@ -887,12 +1237,22 @@ def escreve_documentos(raiz: Path = RAIZ) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("comando", nargs="?", choices=["varrer"])
+    p.add_argument("comando", nargs="?", choices=["varrer", "citacoes"])
     p.add_argument("--documentos", action="store_true")
     a = p.parse_args(argv)
     if a.comando == "varrer":
-        grava(varrer(log=lambda s: print(s, file=sys.stderr)))
-    if a.comando == "varrer" or a.documentos:
+        _git(RAIZ, "fetch", "-q", "origin", "+refs/heads/*:refs/remotes/origin/*", "+refs/tags/*:refs/tags/*")
+        anterior = le() if (RAIZ / JSON).exists() else None
+        d = varrer(log=lambda s: print(s, file=sys.stderr), anterior=anterior, releases=releases_do_github())
+        d["historico"] = historico_dos_lugares(RAIZ, d["commits"], prs_do_github())
+        grava(d)
+    if a.comando == "citacoes":  # só as citações, sobre os lugares já varridos (cada um no commit em que foi varrido)
+        d = le()
+        arquivos = {loc: arquivos_do_ref(RAIZ, sha) for loc, sha in d["commits"].items()}
+        d["citacoes"] = citacoes(RAIZ, d, releases_do_github(), arquivos)
+        d["historico"] = historico_dos_lugares(RAIZ, d["commits"], prs_do_github())
+        grava(d)
+    if a.comando in ("varrer", "citacoes") or a.documentos:
         escreve_documentos()
     return 0
 

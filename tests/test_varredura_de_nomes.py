@@ -6,6 +6,7 @@ telefone sai no JSON ou nos documentos. Todos os nomes daqui são inventados."""
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -168,7 +169,7 @@ def test_o_json_guardado_nao_tem_nome_cpf_email_nem_telefone() -> None:
     CPF, e-mail ou telefone, e nenhum valor fora de um caminho, de um nome de tabela ou de coluna ou de um rótulo."""
     d = vn.le()
     rotulos = set(vn.SINAIS) | {"nome", "cpf", "email", "telefone", "varrido", "lacrado"} | set(vn.UNIDADES_EN)
-    rotulos |= set(vn.LOCAIS)  # main, gh-pages, dados-brutos e estudo-2-dados
+    rotulos |= set(d["commits"]) | {"branch", "tag"} | {r["tag"] for r in d["releases"]}  # os lugares e as releases
     colunas = {r.coluna for rs in vn.REGRAS.values() for r in rs}
 
     def textos(x: object) -> list[str]:
@@ -185,7 +186,7 @@ def test_o_json_guardado_nao_tem_nome_cpf_email_nem_telefone() -> None:
         assert (
             s in rotulos
             or s in colunas
-            or re.fullmatch(r"[0-9a-f]{40}|\d{4}-\d{2}-\d{2}", s)
+            or re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}|\d{4}-\d{2}-\d{2}", s)
             or re.fullmatch(r"[A-Za-z0-9_]+", s)  # tabela ou coluna de texto livre
             or "/" in s
             or "." in s  # caminho de arquivo
@@ -196,3 +197,82 @@ def test_os_documentos_saem_do_json() -> None:
     d = vn.le()
     for lang, caminho in vn.DOCS.items():
         assert (vn.RAIZ / caminho).read_text(encoding="utf-8") == vn.documento(d, lang)
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="sem git")
+def test_os_lugares_saem_do_remoto_branches_e_tags(tmp_path: Path) -> None:
+    """A lista do que varrer sai do remoto: todos os branches e todas as tags (a anotada aponta para o commit)."""
+    origem, clone = tmp_path / "origem", tmp_path / "clone"
+    origem.mkdir()
+    _git(origem, "init", "-q", "-b", "main")
+    (origem / "a.txt").write_text("a\n", encoding="utf-8")
+    _git(origem, "add", ".")
+    _git(origem, "commit", "-q", "-m", "a")
+    _git(origem, "branch", "outro")
+    _git(origem, "tag", "leve")
+    _git(origem, "tag", "-a", "anotada", "-m", "x")
+    _git(tmp_path, "clone", "-q", str(origem), str(clone))
+    refs = vn.refs_do_remoto(clone)
+    commit = _git(origem, "rev-parse", "HEAD").strip()
+    assert refs == {"main": ("branch", commit), "outro": ("branch", commit), "tags/anotada": ("tag", commit),
+                    "tags/leve": ("tag", commit)}  # fmt: skip
+    h = vn.historico_dos_lugares(clone, {loc: sha for loc, (_, sha) in refs.items()}, {"outro": [3]})
+    assert h["outro"] == {"no_historico_do_main": True, "prs": [3]} and h["tags/leve"]["prs"] == []
+
+
+@pytest.mark.skipif(shutil.which("git") is None, reason="sem git")
+def test_aproveita_a_varredura_anterior_e_refaz_o_que_a_regra_libera(tmp_path: Path) -> None:
+    """O lugar já varrido fica como estava, salvo o zip que a regra corrigida do lacre libera (refeito); o lugar novo é
+    varrido; o anexo da release é ligado ao arquivo de mesmo SHA-256; e quem cita o lugar com dado de pessoa aparece."""
+    repo = tmp_path / "r"
+    repo.mkdir()
+    _git(repo, "init", "-q", "-b", "claude/zen-ride-miwbut")
+    indice = ("CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\n"
+              "x;2024-01-01;1;ACME;1;FCA;10;2024-05-01;l\n")  # fmt: skip
+    dri = ("CNPJ_Companhia;Data_Referencia;Versao;ID_Documento;Responsavel;CPF_Responsavel\n"
+           f"x;2024-01-01;1;10;{NOME};{CPF}\n")  # fmt: skip
+    (repo / "fca_cia_aberta_2024.zip").write_bytes(
+        _zip({"fca_cia_aberta_2024.csv": indice, "fca_cia_aberta_dri_2024.csv": dri})
+    )
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "x")
+    _git(repo, "checkout", "-q", "-b", "outro")
+    (repo / "notas.md").write_text(f"Linha com {NOME}.\n", encoding="utf-8")
+    (repo / "docs").mkdir()
+    (repo / "docs" / "pre-registro.md").write_text("Os dados ficam no branch outro.\n", encoding="utf-8")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "y")
+    primeiro = _git(repo, "rev-parse", "claude/zen-ride-miwbut").strip()
+    anterior = {"data": "2026-12-21", "commits": {"main": primeiro}, "nomes_conhecidos": 0, "nomes_fora": 0,
+                "dados_cvm": [{"local": "main", "arquivo": "fca_cia_aberta_2024.zip", "bytes": 1,
+                               "situacao": "lacrado"}],
+                "textos": [{"local": "main", "arquivo": "velho.md", "unidade": "linhas", "unidades": 1, "autor": 0,
+                            **dict.fromkeys(vn.SINAIS, 0), "nome_possivel": 1}],
+                "resumo": {"main": {"arquivos_de_texto_com": {**dict.fromkeys(vn.SINAIS, 0), "nome_possivel": 1},
+                                    "arquivos_com_o_autor": 0}}}  # fmt: skip
+    notas = (repo / "notas.md").read_bytes()
+    releases = [
+        {
+            "tag": "t1",
+            "titulo": "x",
+            "corpo": "Release do branch outro.",
+            "anexos": [{"nome": "n.md", "bytes": len(notas), "sha256": hashlib.sha256(notas).hexdigest()}],
+        }
+    ]
+    d = vn.varrer(repo, {"claude/zen-ride-miwbut": "claude/zen-ride-miwbut", "outro": "outro"},
+                  log=lambda s: None, anterior=anterior, releases=releases)  # fmt: skip
+    assert (
+        d["commits"]["claude/zen-ride-miwbut"] == primeiro and [v["data"] for v in d["varreduras"]][0] == "2026-12-21"
+    )
+    assert d["varreduras"][-1]["lugares"] == ["outro"]
+    assert d["varreduras"][-1]["refeitos"] == ["claude/zen-ride-miwbut:fca_cia_aberta_2024.zip"]
+    fca = [x for x in d["dados_cvm"] if x["local"] == "claude/zen-ride-miwbut"]
+    assert len(fca) == 1 and fca[0]["situacao"] == "varrido"
+    assert d["resumo"]["claude/zen-ride-miwbut"]["arquivos_da_cvm_com_pessoa"] == 1
+    assert d["resumo"]["claude/zen-ride-miwbut"]["arquivos_de_texto_com"]["nome_possivel"] == 1  # o anterior
+    assert d["resumo"]["outro"]["arquivos_de_texto_com"]["nome_conhecido"] == 1
+    assert d["releases"][0]["anexos"][0]["igual_a"] == ["outro:notas.md"]
+    assert d["citacoes"]["outro"]["nome"] == ["docs/pre-registro.md", "releases/t1"]
+    texto = json.dumps(d, ensure_ascii=False) + vn.documento(d, "pt") + vn.documento(d, "en")
+    for proibido in (NOME, "ZULMIRA", CPF):
+        assert proibido not in texto
