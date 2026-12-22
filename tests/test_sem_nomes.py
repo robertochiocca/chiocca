@@ -217,3 +217,51 @@ def test_o_br19_registra_a_parte_1_com_os_numeros_dos_json(lang: str) -> None:
                   f"{n(comp['iguais'])} of {n(comp['comparadas'])} leaves equal"]  # fmt: skip
     for f in frases:
         assert f in bloco, f
+
+
+def test_os_originais_sairam_do_branch_e_estao_no_privado() -> None:
+    """Parte 2 (BR-19, opção A): depois da remoção, nenhum dos originais copiados está na ponta do dados-brutos, cada
+    um tem a linha do privado no manifesto, com o mesmo SHA-256, e as versões sem nomes continuam no branch."""
+    inv = inv_mod.le_inventario()
+    sem = inv.get("sem_nomes") or {}
+    if not sem.get("apagados"):
+        pytest.skip("os originais ainda não saíram do dados-brutos")
+    arquivos = inv_mod.arquivos_do_branch(RAIZ, "dados-brutos")
+    linhas = inv_mod.manifesto_dados_brutos()
+    no_priv = {(r["sha256"], r["onde"]) for r in linhas if r["onde"].startswith("chiocca-dados-privados: ")}
+    assert sem["apagados"]["arquivos"] == len(sem["copiados"]) == len(inv_mod.movidos(inv))
+    for c in sem["copiados"]:
+        assert c["caminho"] not in arquivos
+        assert (c["sha256"], f"chiocca-dados-privados: {c['privado']}") in no_priv
+    assert all(elo["sem_nomes"]["caminho"] in arquivos for elo in sem["cadeia"])
+    # os itens do inventário cuja cópia guardada era a do dados-brutos passaram ao privado (o número do documento)
+    shas = {c["sha256"] for c in sem["copiados"]}
+    no_privado = [i for i in inv["itens"] if i["sha256"] in shas and i["situacao"] == "chiocca-dados-privados"]
+    assert sem["apagados"]["itens_no_privado"] == len(no_privado)
+    assert all(i["guardado_em"] in {c["privado"] for c in sem["copiados"]} for i in no_privado)
+    assert not [i for i in inv["itens"] if i["sha256"] in shas and i["situacao"] == "dados-brutos"]
+    # nada com dado de pessoa ficou no branch (fora as versões sem nomes)
+    assert not [c for c in arquivos if sn.com_pessoa(c)]
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_br19_registra_a_parte_2(lang: str) -> None:
+    inv = inv_mod.le_inventario()
+    sem = inv.get("sem_nomes") or {}
+    if not sem.get("apagados"):
+        pytest.skip("os originais ainda não saíram do dados-brutos")
+    registro = {"pt": "docs/auditoria/registro-de-achados.md", "en": "docs/en/audit/findings-register.md"}[lang]
+    texto = (RAIZ / registro).read_text(encoding="utf-8")
+    i = texto.index("### BR-19 ·")
+    bloco = texto[i : texto.index("\n## ", i)]
+    inventario = {"pt": "docs/auditoria/inventario-dados-brutos.md", "en": "docs/en/audit/raw-data-inventory.md"}[lang]
+    doc = (RAIZ / inventario).read_text(encoding="utf-8")
+    ap = sem["apagados"]
+    if lang == "pt":
+        frases = [f"os {ap['arquivos']} originais saíram do `dados-brutos`", f"`{ap['commit'][:7]}`",
+                  "sem reescrever o histórico"]  # fmt: skip
+    else:
+        frases = [f"the {ap['arquivos']} originals left `dados-brutos`", f"`{ap['commit'][:7]}`",
+                  "without rewriting history"]  # fmt: skip
+    for f in frases:
+        assert f in bloco and f in doc, f

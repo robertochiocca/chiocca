@@ -13,7 +13,7 @@ import pytest
 from chiocca.cvm import Fontes
 from chiocca.v2 import armazem, comparativo, exemplos, investigacao, limites, modelos, pdf_investigacao
 from chiocca.v2 import leitura_secao as leitor_secao  # noqa: E402  (Fase F1: a seção só vem com o leitor ligado)
-from chiocca.v2.reproducao_manual import sem_campos_volateis
+from chiocca.v2.reproducao_manual import sem_campos_volateis, sem_os_originais
 from tests.test_base import mundo  # noqa: F401  (fixture)
 from tests.test_v2_armazem import mundo_c1  # noqa: F401  (fixture)
 
@@ -93,7 +93,11 @@ def test_pdf_do_exemplo_regenerado_do_json(nome: str) -> None:
     assert inv["aviso"] == investigacao.AVISO[inv["idioma"]]
 
 
-@pytest.mark.skipif(not (armazem.PASTA / "manifesto.json").exists(), reason="precisa de data/armazem (fora do git)")
+@pytest.mark.skipif(
+    not (armazem.PASTA / "manifesto.json").exists() or sem_os_originais(),
+    reason="precisa de data/armazem (fora do git) e dos originais com o parecer, o IPE e o FRE (só no ambiente do "
+    "agente, BR-19)",
+)
 @pytest.mark.parametrize("data,lang", exemplos.PARES)
 def test_exemplo_da_americanas_regenerado_igual_ao_guardado(data: str, lang: str) -> None:
     guardado = json.loads((exemplos.PASTA / f"{exemplos.nome(lang, data)}.json").read_text(encoding="utf-8"))

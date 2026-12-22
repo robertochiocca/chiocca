@@ -61,9 +61,30 @@ def test_recupera_recusa_pasta_com_arquivos(tmp_path: Path) -> None:
         rec.recupera(tmp_path)
 
 
+def test_o_indice_do_ipe_vem_so_do_privado(tmp_path: Path) -> None:
+    """O índice do IPE tem dado de pessoa (BR-19): sem o clone do privado, ou com outros bytes, a recuperação para."""
+    with pytest.raises(SystemExit, match="fica só no chiocca-dados-privados"):
+        rec.recupera(tmp_path / "a")
+    p = tmp_path / "privados/cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2021.zip"
+    p.parent.mkdir(parents=True)
+    p.write_bytes(b"outro")
+    with pytest.raises(SystemExit, match="do privado não é o de 07/11/2026"):
+        rec.recupera(tmp_path / "b", privados=tmp_path / "privados")
+    assert not (tmp_path / "a").exists() and not (tmp_path / "b").exists()
+
+
+def _no_privado_desde_22_12(inv: dict) -> dict[str, str]:
+    """Caminho no privado -> caminho antigo no dados-brutos, dos originais com dado de pessoa que saíram do branch
+    (BR-19, opção A, parte 2): o recuperado em 15/12/2026 fica com a linha antiga e passa a valer a cópia do privado."""
+    if not inv_mod.movidos(inv):
+        return {}
+    return {c["privado"]: c["caminho"] for c in inv["sem_nomes"]["copiados"]}
+
+
 def test_alvos_e_inventario_contam_a_mesma_recuperacao() -> None:
     """Cada alvo recuperado está marcado no inventário, guardado e fora das exceções; o do EDGAR continua perdido."""
     inv = inv_mod.le_inventario()
+    movidos = _no_privado_desde_22_12(inv)
     por_sha = {i["sha256"]: i for i in inv["itens"]}
     assert inv["recuperacao"]["alvos"] == len(rec.ALVOS)
     for a in rec.ALVOS:
@@ -75,8 +96,8 @@ def test_alvos_e_inventario_contam_a_mesma_recuperacao() -> None:
             continue
         assert item["recuperado_em"] == inv["recuperacao"]["data"]
         assert a["sha256"] not in inv["excecoes"]
-        pdf = item["guardado_em"].endswith(".pdf")
-        assert item["situacao"] == ("chiocca-dados-privados" if pdf else "dados-brutos")
+        privado = item["guardado_em"].endswith(".pdf") or item["guardado_em"] in movidos
+        assert item["situacao"] == ("chiocca-dados-privados" if privado else "dados-brutos")
     recuperados = {i["sha256"] for i in inv["itens"] if i.get("recuperado_em") == inv["recuperacao"]["data"]}
     assert recuperados == {a["sha256"] for a in rec.ALVOS if a["fonte"] != "edgar"}
 
@@ -87,8 +108,16 @@ def test_os_recuperados_estao_no_manifesto_do_dados_brutos_com_a_nota() -> None:
     for x in inv_mod.manifesto_dados_brutos():
         linhas.setdefault(x["sha256"], []).append(x)
     guardado = inv_mod.guardados()
+    movidos = _no_privado_desde_22_12(inv)
     for i in inv["itens"]:
         if not i.get("recuperado_em"):
+            continue
+        if i["guardado_em"] in movidos:  # recuperado no dados-brutos; desde 22/12/2026, só no privado (BR-19)
+            antigo = movidos[i["guardado_em"]]
+            [r] = [x for x in linhas[i["sha256"]] if x["caminho"] == antigo and x["onde"] == "dados-brutos"]
+            assert r["nota"].startswith("recuperado") and r["baixado_em_utc"].startswith(i["recuperado_em"])
+            assert any(x["onde"] == f"chiocca-dados-privados: {i['guardado_em']}" for x in linhas[i["sha256"]])
+            assert i["situacao"] == guardado[i["sha256"]] == "chiocca-dados-privados"
             continue
         # o mesmo SHA-256 pode estar guardado para dois documentos; a linha do item é a do caminho dele
         [r] = [x for x in linhas[i["sha256"]] if i["guardado_em"] in (x["caminho"], x["onde"].split(": ")[-1])]

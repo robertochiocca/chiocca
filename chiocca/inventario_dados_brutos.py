@@ -108,14 +108,28 @@ def _git(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
     return r.stdout if r.returncode == 0 else None
 
 
+def refs_do_branch(raiz: Path, branch: str) -> list[str]:
+    """A ordem em que um branch de dados é lido: o local primeiro quando ele contém o remoto (igual ou à frente)."""
+    refs = [f"origin/{branch}", branch]
+    if _git(raiz, "merge-base", "--is-ancestor", f"origin/{branch}", branch) is not None:
+        refs.reverse()
+    return refs
+
+
+def arquivos_do_branch(raiz: Path, branch: str) -> set[str]:
+    """Os caminhos que estão hoje na ponta do branch de dados (a mesma ref de `do_branch`)."""
+    for ref in refs_do_branch(raiz, branch):
+        b = _git(raiz, "ls-tree", "-r", "--name-only", ref)
+        if b is not None:
+            return set(b.decode("utf-8").splitlines())
+    raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+
+
 def do_branch(raiz: Path, branch: str, caminho: str) -> str:
     """Um arquivo de um branch de dados: o do remoto; o do local quando o local tem o remoto inteiro e está à frente
     (os commits que o scripts/envia.sh envia antes do commit do main, decisão de Roberto de 21/12/2026); sem remoto, o
     do local. Sem o branch, a trava não roda."""
-    refs = [f"origin/{branch}", branch]
-    if _git(raiz, "merge-base", "--is-ancestor", f"origin/{branch}", branch) is not None:
-        refs.reverse()  # o local contém o remoto (igual ou à frente)
-    for ref in refs:
+    for ref in refs_do_branch(raiz, branch):
         b = _git(raiz, "show", f"{ref}:{caminho}")
         if b is not None:
             return b.decode("utf-8")
@@ -126,13 +140,29 @@ def manifesto_dados_brutos(raiz: Path = RAIZ) -> list[dict[str, str]]:
     return list(csv.DictReader(io.StringIO(do_branch(raiz, "dados-brutos", "manifesto.csv"))))
 
 
+def movidos(inv: Mapping[str, Any]) -> set[str]:
+    """Os caminhos do `dados-brutos` que saíram do branch para o `chiocca-dados-privados` (BR-19, opção A): a linha
+    do manifesto fica (só acréscimos) e a cópia que vale é a do privado, que tem a sua própria linha."""
+    sem = inv.get("sem_nomes") or {}
+    return {c["caminho"] for c in sem.get("copiados", [])} if sem.get("apagados") else set()
+
+
+def no_branch(linhas: Iterable[Mapping[str, str]], fora: set[str]) -> list[Mapping[str, str]]:
+    """As linhas do manifesto do `dados-brutos` cujo arquivo está no branch (nem no privado, nem movido)."""
+    return [r for r in linhas if r["onde"] == "dados-brutos" and r["caminho"] not in fora]
+
+
 def guardados(raiz: Path = RAIZ) -> dict[str, str]:
     """SHA-256 -> onde está a cópia, de todo arquivo nos manifestos do dados-brutos e do estudo-2-dados: o branch, ou o
-    `chiocca-dados-privados` quando a linha do manifesto aponta para lá (os PDFs)."""
+    `chiocca-dados-privados` quando a linha do manifesto aponta para lá (os PDFs e, desde 22/12/2026, os originais com
+    dado de pessoa, cujas linhas antigas no `dados-brutos` não contam: `movidos`)."""
     out: dict[str, str] = {}
+    fora = movidos(le_inventario(raiz))
     for branch, caminhos in BRANCHES.items():
         for caminho in caminhos:
             for linha in csv.DictReader(io.StringIO(do_branch(raiz, branch, caminho))):
+                if branch == "dados-brutos" and linha.get("caminho") in fora:
+                    continue
                 onde = linha.get("onde") or ""
                 lugar = "chiocca-dados-privados" if onde.startswith("chiocca-dados-privados") else branch
                 for chave, valor in linha.items():
@@ -586,6 +616,12 @@ TEXTO: dict[str, dict[str, Any]] = {
             "nomes pela cadeia; com as versões sem nomes, o estudo 1 saiu com {iguais} de {comparadas} folhas iguais "
             "e a saída empresa a empresa com o mesmo SHA-256 (`{saida}`)."
         ),
+        "sem_nomes_apagados": (
+            "Em {data_br}, depois de conferido o SHA-256 de cada cópia no privado, os {n} originais saíram do "
+            "`dados-brutos` num commit novo (`{commit}`), sem reescrever o histórico e sem force push; o manifesto "
+            "continua com as linhas antigas (só acréscimos), e o histórico do branch continua com os arquivos. Os "
+            '{itens} itens cuja cópia guardada era a do `dados-brutos` passaram a "no `chiocca-dados-privados`".'
+        ),
         "sem_nomes_detalhes": "A cadeia: {n} arquivos",
         "cab_sem_nomes": ["Arquivo", "Original (SHA-256)", "Sem nomes (SHA-256)", "Colunas esvaziadas"],
         "guarda_privado": (
@@ -759,6 +795,12 @@ TEXTO: dict[str, dict[str, Any]] = {
             "name-free version through the chain; with the name-free versions, study 1 came out with {iguais} of "
             "{comparadas} leaves equal and the company-by-company output with the same SHA-256 (`{saida}`)."
         ),
+        "sem_nomes_apagados": (
+            "On {data_br}, after the SHA-256 of each private copy was checked, the {n} originals left `dados-brutos` "
+            "in a new commit (`{commit}`), without rewriting history and without force push; the manifest keeps the "
+            "old rows (append only), and the branch history still has the files. The {itens} items whose kept copy "
+            'was the `dados-brutos` one moved to "in `chiocca-dados-privados`".'
+        ),
         "sem_nomes_detalhes": "The chain: {n} files",
         "cab_sem_nomes": ["File", "Original (SHA-256)", "Name-free (SHA-256)", "Emptied columns"],
         "guarda_privado": (
@@ -927,6 +969,11 @@ def _sem_nomes(inv: Mapping[str, Any], lang: str) -> list[str]:
         n=_n(len(sn["cadeia"]), lang), copiados=_n(len(sn["copiados"]), lang), iguais=_n(comp["iguais"], lang),
         comparadas=_n(comp["comparadas"], lang), saida=sn["estudo_1"]["saida_sha256"],
     ), ""]  # fmt: skip
+    if ap := sn.get("apagados"):
+        linhas += [t["sem_nomes_apagados"].format(
+            data_br=_d(ap["data"], lang), n=_n(ap["arquivos"], lang), commit=ap["commit"][:7],
+            itens=_n(ap["itens_no_privado"], lang),
+        ), ""]  # fmt: skip
     linhas += ["<details>", f"<summary>{t['sem_nomes_detalhes'].format(n=_n(len(sn['cadeia']), lang))}</summary>", ""]
     linhas += ["| " + " | ".join(t["cab_sem_nomes"]) + " |", "| --- | --- | --- | --- |"]
     for e in sn["cadeia"]:

@@ -34,7 +34,11 @@ def test_o_indice_tem_cada_arquivo_guardado_uma_vez_sob_uma_funcao() -> None:
     enet = [x for x in linhas if x["conjunto"] == "enet-tabelas"]
     assert sum(len(x["arquivos"]) for x in enet) == 364
     assert {x["pasta"] for x in enet} == {f"brutos/{d}/enet/" for d in ("2026-11-23", "2026-11-24", "2026-12-15")}
-    assert any(x["pasta"] == "brutos/2026-11-23/" and x["conjunto"] == "dfp" for x in linhas)
+    # desde 22/12/2026 (BR-19, opção A), os dados abertos de 23/11/2026 com dado de pessoa estão só no privado, na
+    # pasta do conjunto; no dados-brutos, em brutos/2026-11-23/, ficam os metadados
+    assert any(x["pasta"] == "cvm/dados-abertos/dfp/2026-11-23/" and x["repositorio"] == "chiocca-dados-privados"
+               and x["conjunto"] == "dfp" for x in linhas)  # fmt: skip
+    assert any(x["pasta"] == "brutos/2026-11-23/" and x["conjunto"] == "metadados" for x in linhas)
     # o privado: os PDFs, a SEC, o pacote e os dois resultados por companhia; o estudo 2 inteiro
     privado = {x["pasta"] + a for x in linhas if x["repositorio"] == "chiocca-dados-privados" for a in x["arquivos"]}
     assert {"estudo-1/2026-12-15/sinais_empresa_ano.csv", "eua/2026-11-29/empresa_anos.csv.gz",

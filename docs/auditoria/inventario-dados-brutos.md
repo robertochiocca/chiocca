@@ -4,8 +4,8 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 ## O arquivo dos dados brutos
 
-- **Branch órfão `dados-brutos`** (commit `cc37cce1ea8525bf6475edf88f163a1964e6af57`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/` e as tabelas e os textos do ENET em `cvm/enet/tabelas/<data do download>/` e `cvm/enet/textos/<data do download>/`, cada pasta de conjunto com o seu manifesto. O manifesto da raiz (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado) é o índice de tudo. Tem 566 arquivos, 497.780.870 bytes; o maior é `brutos/2026-12-08/dfp_cia_aberta_2023.zip`, com 13.563.575 bytes. Na primeira entrada, de 15/12/2026, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
-- Por data do download: 07/11/2026: 1, 23/11/2026: 185, 24/11/2026: 37, 08/12/2026: 5, 14/12/2026: 1, 15/12/2026: 211, 21/12/2026: 95, 22/12/2026: 29.
+- **Branch órfão `dados-brutos`** (commit `35cf3547e60e67049014f6b1d4debe87beb81a6f`): só se acrescenta, nada é substituído nem apagado, e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do download>/` e as tabelas e os textos do ENET em `cvm/enet/tabelas/<data do download>/` e `cvm/enet/textos/<data do download>/`, cada pasta de conjunto com o seu manifesto. O manifesto da raiz (`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está registrado) é o índice de tudo. Tem 399 arquivos, 138.136.534 bytes; o maior é `cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip`, com 10.753.195 bytes. Na primeira entrada, de 15/12/2026, todos foram copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem abrir.
+- Por data do download: 07/11/2026: 1, 23/11/2026: 120, 24/11/2026: 37, 15/12/2026: 210, 22/12/2026: 29.
 - Gerados pelo código, sem valor por companhia, em `gerados/<conjunto>/<data em que foi gerado>/` (desde 21/12/2026, regra do regerável): 2.
 - Das 68 cópias de `data/manifesto_brutos.csv` que estavam no ambiente (baixadas de novo em 23/11/2026), 52 têm os mesmos bytes da cópia registrada; as outras 16 têm bytes diferentes, e a cópia registrada está na lista dos perdidos.
 - **Repositório privado**: nenhum PDF entra no Git público, nem os dados da SEC. Os 337 arquivos (5.934.197.793 bytes) com linha no manifesto do `dados-brutos`, os PDFs da Resolução CVM 80, os recuperados (seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit `5444c68749e134a300cd7dac94cf653b52fe6517`), e o manifesto diz onde.
@@ -16,9 +16,9 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 
 | Situação da cópia | SHA-256 citados |
 | --- | ---: |
-| guardada no `dados-brutos` | 68 |
+| guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 101 |
+| no `chiocca-dados-privados` | 164 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
@@ -72,7 +72,7 @@ Perdidos que não mudam com o tempo, baixados de novo em 15/12/2026 por decisão
 | --- | --- | --- | --- | --- |
 | `fato relevante (protocolo 858751, versão 2)` | 15/12/2026 | `298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_858751_v2.pdf` | `docs/fontes.md` e mais 1 |
 | `notas explicativas (ENET)` | 15/12/2026 | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | no `chiocca-dados-privados`: `cvm/2026-12-15/enet_112049_notas.pdf` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 5 |
-| `relatório do auditor (ENET)` | 15/12/2026 | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | guardada no `dados-brutos`: `brutos/2026-12-15/enet_112049_relatorio.txt` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
+| `relatório do auditor (ENET)` | 15/12/2026 | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | no `chiocca-dados-privados`: `cvm/enet-textos/2026-12-15/enet_112049_relatorio.txt` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
 | `fato relevante (protocolo 833599)` | 15/12/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_833599.pdf` | `docs/fontes.md` e mais 1 |
 | `ata de assembleia (protocolo 875411)` | 15/12/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | no `chiocca-dados-privados`: `cvm/2026-12-15/ipe_875411.pdf` | `docs/fontes.md` e mais 1 |
 
@@ -317,6 +317,8 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 
 Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite (opção A do achado BR-19): o `dados-brutos` fica só com uma versão sem nomes dos arquivos que o estudo 1 lê (a DFP e o FCA de 2010 a 2023 e o cadastro), com as colunas de pessoa, de contato e de texto livre achadas pela varredura dos nomes esvaziadas, inclusive as linhas indeterminadas e os logradouros, no mesmo formato. Os originais e os outros arquivos com dado de pessoa (o FRE, o IPE, os textos dos relatórios do ENET e a resolução em .docx) ficam só no `chiocca-dados-privados`. A cadeia: o SHA-256 do original (no privado), o script (`chiocca/sem_nomes.py`, SHA-256 `566d49ea09f309501eeb6c068a9d275dc46331db91b384433c1cc87bb214a1a0`) e o SHA-256 da versão sem nomes (no `dados-brutos`, em `cvm/sem-nomes/<conjunto>/2026-12-22/`). Em 22/12/2026: 29 versões sem nomes geradas e 167 originais copiados para o privado, cada um com o SHA-256 conferido. A conferência do estudo 1 aceita a versão sem nomes pela cadeia; com as versões sem nomes, o estudo 1 saiu com 3.884 de 3.884 folhas iguais e a saída empresa a empresa com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
 
+Em 22/12/2026, depois de conferido o SHA-256 de cada cópia no privado, os 167 originais saíram do `dados-brutos` num commit novo (`35cf354`), sem reescrever o histórico e sem force push; o manifesto continua com as linhas antigas (só acréscimos), e o histórico do branch continua com os arquivos. Os 63 itens cuja cópia guardada era a do `dados-brutos` passaram a "no `chiocca-dados-privados`".
+
 <details>
 <summary>A cadeia: 29 arquivos</summary>
 
@@ -367,76 +369,13 @@ Desde 15/12/2026 (achado BR-18, decisão de Roberto), a trava cobre também os d
 Cada SHA-256 citado que tem cópia guardada, por situação.
 
 <details>
-<summary>guardada no `dados-brutos`: 66</summary>
+<summary>guardada no `dados-brutos`: 3</summary>
 
 | Arquivo | Baixado em | SHA-256 | Citado em |
 | --- | --- | --- | --- |
-| `brutos/2026-11-23/ipe_cia_aberta_2012.zip` | 23/11/2026 | `0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2019.zip` | 23/11/2026 | `09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-12-08/cad_cia_aberta.csv` | 08/12/2026 | `0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80` | `data/mudanca5_manifesto.csv` |
-| `brutos/2026-11-23/fre_cia_aberta_2020.zip` | 23/11/2026 | `17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/ipe_cia_aberta_2019.zip` | 23/11/2026 | `1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55` | `data/manifesto_brutos.csv` e mais 8 |
-| `brutos/2026-11-23/fca_cia_aberta_2014.zip` | 23/11/2026 | `1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/dfp_cia_aberta_2017.zip` | 23/11/2026 | `1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2015.zip` | 23/11/2026 | `21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/fca_cia_aberta_2016.zip` | 23/11/2026 | `229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/dfp_cia_aberta_2018.zip` | 23/11/2026 | `280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2024.zip` | 23/11/2026 | `2a18357545e0a807544e769e9c3385d94bafe6540a559a314eef75fd0de98065` | `docs/funcionarios_fre_numeros.json` |
 | `brutos/2026-11-23/enet/123489_con.csv` | 23/11/2026 | `2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888` | `data/estudo_2_manifesto.csv` e mais 1 |
-| `brutos/2026-11-23/fre_cia_aberta_2013.zip` | 23/11/2026 | `2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/fre_cia_aberta_2019.zip` | 23/11/2026 | `30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/ipe_cia_aberta_2015.zip` | 23/11/2026 | `35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154` | `data/manifesto_brutos.csv` e mais 8 |
-| `brutos/2026-11-23/ipe_cia_aberta_2013.zip` | 23/11/2026 | `369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/dfp_cia_aberta_2015.zip` | 23/11/2026 | `39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/dfp_cia_aberta_2012.zip` | 23/11/2026 | `3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849` | `data/manifesto_brutos.csv` e mais 6 |
 | `brutos/2026-11-23/meta_cad_cia_aberta.txt` | 23/11/2026 | `3bb4c788ad8e9cefd024e4d241fcde41270116fd37fb31ad53a4a6984ab43255` | `data/manifesto_brutos.csv` e mais 2 |
-| `brutos/2026-12-08/dfp_cia_aberta_2022.zip` | 08/12/2026 | `3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626` | `data/mudanca5_manifesto.csv` e mais 1 |
-| `brutos/2026-11-23/ipe_cia_aberta_2022.zip` | 23/11/2026 | `44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2017.zip` | 23/11/2026 | `48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/fre_cia_aberta_2022.zip` | 23/11/2026 | `4e0f7ef48ec8785ba43f35d250dd24f73f240314648fbe8c373ba36e56653e56` | `docs/funcionarios_fre_numeros.json` |
-| `brutos/2026-11-23/dfp_cia_aberta_2023.zip` | 23/11/2026 | `504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d` | `docs/auditoria/contagem_br14_br15.json` |
-| `brutos/2026-11-23/ipe_cia_aberta_2010.zip` | 23/11/2026 | `5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/ipe_cia_aberta_2017.zip` | 23/11/2026 | `5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/dfp_cia_aberta_2021.zip` | 23/11/2026 | `64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4` | `data/manifesto_brutos.csv` e mais 10 |
-| `brutos/2026-11-23/ipe_cia_aberta_2024.zip` | 23/11/2026 | `65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2` | `data/manifesto_brutos.csv` e mais 4 |
-| `brutos/2026-11-23/fca_cia_aberta_2021.zip` | 23/11/2026 | `65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/fca_cia_aberta_2015.zip` | 23/11/2026 | `74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/ipe_cia_aberta_2020.zip` | 23/11/2026 | `757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910` | `data/manifesto_brutos.csv` e mais 8 |
-| `brutos/2026-11-23/dfp_cia_aberta_2016.zip` | 23/11/2026 | `772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2018.zip` | 23/11/2026 | `7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/fre_cia_aberta_2011.zip` | 23/11/2026 | `7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/dfp_cia_aberta_2011.zip` | 23/11/2026 | `858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2014.zip` | 23/11/2026 | `8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/fre_cia_aberta_2021.zip` | 23/11/2026 | `882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-12-08/dfp_cia_aberta_2023.zip` | 08/12/2026 | `8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec` | `data/mudanca5_manifesto.csv` e mais 1 |
-| `brutos/2026-11-23/ipe_cia_aberta_2018.zip` | 23/11/2026 | `8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/dfp_cia_aberta_2020.zip` | 23/11/2026 | `8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2010.zip` | 23/11/2026 | `9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/dfp_cia_aberta_2022.zip` | 23/11/2026 | `9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d` | `docs/auditoria/contagem_br14_br15.json` |
-| `brutos/2026-11-23/fre_cia_aberta_2010.zip` | 23/11/2026 | `a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b` | `data/manifesto_brutos.csv` e mais 1 |
-| `relatório do auditor (ENET)` | — | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
 | `brutos/2026-11-07/cdi_sgs4389.csv` | 07/11/2026 | `aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb` | `docs/estudo_2_codigo_congelado.json` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2018.zip` | 23/11/2026 | `b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/ipe_cia_aberta_2016.zip` | 23/11/2026 | `b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2023.zip` | 23/11/2026 | `b4a26fffd69c933eb1c30348e9b1c72141d1661c2a7ce520837b484865e17513` | `docs/funcionarios_fre_numeros.json` |
-| `brutos/2026-11-23/ipe_cia_aberta_2021.zip` | 23/11/2026 | `b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7` | `data/manifesto_brutos.csv` e mais 8 |
-| `brutos/2026-11-23/dfp_cia_aberta_2014.zip` | 23/11/2026 | `b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2012.zip` | 23/11/2026 | `ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/dfp_cia_aberta_2019.zip` | 23/11/2026 | `bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/cad_cia_aberta.csv` | 23/11/2026 | `bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c` | `data/estudo_2_manifesto.csv` |
-| `brutos/2026-11-23/fre_cia_aberta_2016.zip` | 23/11/2026 | `bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/dfp_cia_aberta_2010.zip` | 23/11/2026 | `c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fre_cia_aberta_2017.zip` | 23/11/2026 | `cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/fca_cia_aberta_2020.zip` | 23/11/2026 | `ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-11-23/fre_cia_aberta_2012.zip` | 23/11/2026 | `cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069` | `data/manifesto_brutos.csv` e mais 1 |
-| `brutos/2026-11-23/ipe_cia_aberta_2011.zip` | 23/11/2026 | `d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2013.zip` | 23/11/2026 | `d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-12-08/fca_cia_aberta_2023.zip` | 08/12/2026 | `d6baba0e4daa8ad720500e74e53d131075f7326448d3c090a8df21e32268332f` | `data/mudanca5_manifesto.csv` |
-| `brutos/2026-11-23/ipe_cia_aberta_2014.zip` | 23/11/2026 | `ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd` | `data/manifesto_brutos.csv` e mais 8 |
-| `brutos/2026-11-23/ipe_cia_aberta_2023.zip` | 23/11/2026 | `ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0` | `data/manifesto_brutos.csv` e mais 4 |
-| `brutos/2026-11-23/dfp_cia_aberta_2013.zip` | 23/11/2026 | `ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224` | `data/manifesto_brutos.csv` e mais 6 |
-| `brutos/2026-11-23/fca_cia_aberta_2011.zip` | 23/11/2026 | `f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8` | `data/manifesto_brutos.csv` e mais 5 |
-| `brutos/2026-12-08/fca_cia_aberta_2022.zip` | 08/12/2026 | `fedf73afd737811009403f7dac6e4023a6824b1ac78b4bfe825bf239b92b34cc` | `data/mudanca5_manifesto.csv` |
 
 </details>
 
@@ -478,14 +417,77 @@ Cada SHA-256 citado que tem cópia guardada, por situação.
 </details>
 
 <details>
-<summary>no `chiocca-dados-privados`: 4</summary>
+<summary>no `chiocca-dados-privados`: 67</summary>
 
 | Arquivo | Baixado em | SHA-256 | Citado em |
 | --- | --- | --- | --- |
+| `brutos/2026-11-23/ipe_cia_aberta_2012.zip` | 23/11/2026 | `0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fca_cia_aberta_2019.zip` | 23/11/2026 | `09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-12-08/cad_cia_aberta.csv` | 08/12/2026 | `0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80` | `data/mudanca5_manifesto.csv` |
+| `brutos/2026-11-23/fre_cia_aberta_2020.zip` | 23/11/2026 | `17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/ipe_cia_aberta_2019.zip` | 23/11/2026 | `1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55` | `data/manifesto_brutos.csv` e mais 8 |
+| `brutos/2026-11-23/fca_cia_aberta_2014.zip` | 23/11/2026 | `1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/dfp_cia_aberta_2017.zip` | 23/11/2026 | `1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fre_cia_aberta_2015.zip` | 23/11/2026 | `21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/fca_cia_aberta_2016.zip` | 23/11/2026 | `229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/dfp_cia_aberta_2018.zip` | 23/11/2026 | `280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f` | `data/manifesto_brutos.csv` e mais 6 |
 | `fato relevante (protocolo 858751, versão 2)` | 07/11/2026 | `298cc4babae20cc142626d33ad1b01ec38ba17b3f87b1a4a58802d32eabbd638` | `docs/fontes.md` e mais 1 |
+| `brutos/2026-11-23/fre_cia_aberta_2024.zip` | 23/11/2026 | `2a18357545e0a807544e769e9c3385d94bafe6540a559a314eef75fd0de98065` | `docs/funcionarios_fre_numeros.json` |
+| `brutos/2026-11-23/fre_cia_aberta_2013.zip` | 23/11/2026 | `2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/fre_cia_aberta_2019.zip` | 23/11/2026 | `30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/ipe_cia_aberta_2015.zip` | 23/11/2026 | `35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154` | `data/manifesto_brutos.csv` e mais 8 |
+| `brutos/2026-11-23/ipe_cia_aberta_2013.zip` | 23/11/2026 | `369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/dfp_cia_aberta_2015.zip` | 23/11/2026 | `39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/dfp_cia_aberta_2012.zip` | 23/11/2026 | `3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-12-08/dfp_cia_aberta_2022.zip` | 08/12/2026 | `3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626` | `data/mudanca5_manifesto.csv` e mais 1 |
+| `brutos/2026-11-23/ipe_cia_aberta_2022.zip` | 23/11/2026 | `44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fca_cia_aberta_2017.zip` | 23/11/2026 | `48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/fre_cia_aberta_2022.zip` | 23/11/2026 | `4e0f7ef48ec8785ba43f35d250dd24f73f240314648fbe8c373ba36e56653e56` | `docs/funcionarios_fre_numeros.json` |
+| `brutos/2026-11-23/dfp_cia_aberta_2023.zip` | 23/11/2026 | `504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d` | `docs/auditoria/contagem_br14_br15.json` |
+| `brutos/2026-11-23/ipe_cia_aberta_2010.zip` | 23/11/2026 | `5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/ipe_cia_aberta_2017.zip` | 23/11/2026 | `5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/dfp_cia_aberta_2021.zip` | 23/11/2026 | `64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4` | `data/manifesto_brutos.csv` e mais 10 |
+| `brutos/2026-11-23/ipe_cia_aberta_2024.zip` | 23/11/2026 | `65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2` | `data/manifesto_brutos.csv` e mais 4 |
+| `brutos/2026-11-23/fca_cia_aberta_2021.zip` | 23/11/2026 | `65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/fca_cia_aberta_2015.zip` | 23/11/2026 | `74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/ipe_cia_aberta_2020.zip` | 23/11/2026 | `757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910` | `data/manifesto_brutos.csv` e mais 8 |
+| `brutos/2026-11-23/dfp_cia_aberta_2016.zip` | 23/11/2026 | `772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fre_cia_aberta_2018.zip` | 23/11/2026 | `7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/fre_cia_aberta_2011.zip` | 23/11/2026 | `7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/dfp_cia_aberta_2011.zip` | 23/11/2026 | `858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fre_cia_aberta_2014.zip` | 23/11/2026 | `8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/fre_cia_aberta_2021.zip` | 23/11/2026 | `882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-12-08/dfp_cia_aberta_2023.zip` | 08/12/2026 | `8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec` | `data/mudanca5_manifesto.csv` e mais 1 |
+| `brutos/2026-11-23/ipe_cia_aberta_2018.zip` | 23/11/2026 | `8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/dfp_cia_aberta_2020.zip` | 23/11/2026 | `8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fca_cia_aberta_2010.zip` | 23/11/2026 | `9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/dfp_cia_aberta_2022.zip` | 23/11/2026 | `9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d` | `docs/auditoria/contagem_br14_br15.json` |
+| `brutos/2026-11-23/fre_cia_aberta_2010.zip` | 23/11/2026 | `a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b` | `data/manifesto_brutos.csv` e mais 1 |
 | `notas explicativas (ENET)` | — | `a8a14bde47a708a265bcf406a3916b006777f96fa80609bf6055e6714c807f6f` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 5 |
+| `relatório do auditor (ENET)` | — | `aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787` | `docs/exemplos/americanas_2021_em_2022-04-30_en.json` e mais 3 |
+| `brutos/2026-11-23/fca_cia_aberta_2018.zip` | 23/11/2026 | `b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/ipe_cia_aberta_2016.zip` | 23/11/2026 | `b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fre_cia_aberta_2023.zip` | 23/11/2026 | `b4a26fffd69c933eb1c30348e9b1c72141d1661c2a7ce520837b484865e17513` | `docs/funcionarios_fre_numeros.json` |
+| `brutos/2026-11-23/ipe_cia_aberta_2021.zip` | 23/11/2026 | `b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7` | `data/manifesto_brutos.csv` e mais 8 |
+| `brutos/2026-11-23/dfp_cia_aberta_2014.zip` | 23/11/2026 | `b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28` | `data/manifesto_brutos.csv` e mais 6 |
 | `fato relevante (protocolo 833599)` | 07/11/2026 | `b908c6b35f161c86fc632faf0e4750fed6813be06c4cae7d1591c359cce1e877` | `docs/fontes.md` e mais 1 |
+| `brutos/2026-11-23/fca_cia_aberta_2012.zip` | 23/11/2026 | `ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/dfp_cia_aberta_2019.zip` | 23/11/2026 | `bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/cad_cia_aberta.csv` | 23/11/2026 | `bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c` | `data/estudo_2_manifesto.csv` |
+| `brutos/2026-11-23/fre_cia_aberta_2016.zip` | 23/11/2026 | `bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/dfp_cia_aberta_2010.zip` | 23/11/2026 | `c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fre_cia_aberta_2017.zip` | 23/11/2026 | `cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/fca_cia_aberta_2020.zip` | 23/11/2026 | `ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-11-23/fre_cia_aberta_2012.zip` | 23/11/2026 | `cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069` | `data/manifesto_brutos.csv` e mais 1 |
+| `brutos/2026-11-23/ipe_cia_aberta_2011.zip` | 23/11/2026 | `d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fca_cia_aberta_2013.zip` | 23/11/2026 | `d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce` | `data/manifesto_brutos.csv` e mais 5 |
+| `brutos/2026-12-08/fca_cia_aberta_2023.zip` | 08/12/2026 | `d6baba0e4daa8ad720500e74e53d131075f7326448d3c090a8df21e32268332f` | `data/mudanca5_manifesto.csv` |
+| `brutos/2026-11-23/ipe_cia_aberta_2014.zip` | 23/11/2026 | `ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd` | `data/manifesto_brutos.csv` e mais 8 |
+| `brutos/2026-11-23/ipe_cia_aberta_2023.zip` | 23/11/2026 | `ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0` | `data/manifesto_brutos.csv` e mais 4 |
+| `brutos/2026-11-23/dfp_cia_aberta_2013.zip` | 23/11/2026 | `ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224` | `data/manifesto_brutos.csv` e mais 6 |
+| `brutos/2026-11-23/fca_cia_aberta_2011.zip` | 23/11/2026 | `f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8` | `data/manifesto_brutos.csv` e mais 5 |
 | `ata de assembleia (protocolo 875411)` | 07/11/2026 | `fbd901da26543fe9d1aeee4e829ac88fd2ec7db8c28da31d70a883ba1bb71b7c` | `docs/fontes.md` e mais 1 |
+| `brutos/2026-12-08/fca_cia_aberta_2022.zip` | 08/12/2026 | `fedf73afd737811009403f7dac6e4023a6824b1ac78b4bfe825bf239b92b34cc` | `data/mudanca5_manifesto.csv` |
 
 </details>
 

@@ -3,7 +3,8 @@
 Baixa de novo, numa pasta nova, os documentos perdidos que são estáticos e compara o SHA-256 com o registrado:
 
 - os três documentos do IPE da explicação da Americanas (`docs/fontes.md`, 07/11/2026), pelo `Link_Download` do índice
-  do IPE de 2021 na cópia do `dados-brutos` igual à de 07/11/2026;
+  do IPE de 2021 igual ao de 07/11/2026, que tem dado de pessoa e, desde 22/12/2026 (BR-19, opção A), é lido só da
+  cópia do `chiocca-dados-privados` (`--privados`), com o SHA-256 conferido;
 - as notas explicativas e o relatório do auditor da DFP de 2021 da Americanas (documento 112049 do ENET), pelas funções
   versionadas do leitor (`chiocca.v2.leitor.enet_documentos`);
 - o `submissions.zip` do EDGAR da Fase 0 dos EUA: a SEC regera esse arquivo todo dia, e por isso só o tamanho anunciado
@@ -24,7 +25,7 @@ compara cada SHA-256 com o da leitura documental dela, a lista dos bytes de 11/1
 recuperado, nas mesmas pastas de conjunto; o que já está guardado (o documento 112049, de 15/12/2026) não é guardado
 de novo. A lista vai para o inventário, de onde o job manual do BR-03 confere os documentos.
 
-Uso: `python -m chiocca.recuperacao PASTA [--leitor DEMO] [--dados-brutos CLONE --privados CLONE]` (grava
+Uso: `python -m chiocca.recuperacao PASTA [--leitor DEMO] [--privados CLONE [--dados-brutos CLONE]]` (grava
 `PASTA/recuperacao.json`; DEMO é a pasta `demo/` do gh-pages).
 """
 
@@ -117,16 +118,20 @@ def compara(alvo: Mapping[str, Any], dados: bytes | None, **extra: Any) -> dict[
     return out
 
 
-def recupera(pasta: Path, raiz: Path = RAIZ) -> list[dict[str, Any]]:
-    from chiocca.inventario_dados_brutos import _git
+def recupera(pasta: Path, raiz: Path = RAIZ, privados: Path | None = None) -> list[dict[str, Any]]:
+    from chiocca.sem_nomes import no_privado
     from chiocca.v2.leitor import enet_documentos
 
     if pasta.exists() and any(pasta.iterdir()):
         raise SystemExit(f"recuperação: {pasta} não está vazia")
-    pasta.mkdir(parents=True, exist_ok=True)
-    indice = _git(raiz, "show", f"origin/dados-brutos:{INDICE_IPE_2021}")
+    if privados is None:
+        raise SystemExit("recuperação: o índice do IPE de 2021 tem dado de pessoa e fica só no chiocca-dados-privados "
+                         "(BR-19): passe --privados com o clone do privado")  # fmt: skip
+    p = privados / no_privado(INDICE_IPE_2021)
+    indice = p.read_bytes() if p.is_file() else None
     if indice is None or _sha(indice) != SHA_INDICE_IPE_2021:
-        raise SystemExit("recuperação: o índice do IPE de 2021 do dados-brutos não é o de 07/11/2026")
+        raise SystemExit("recuperação: o índice do IPE de 2021 do privado não é o de 07/11/2026")
+    pasta.mkdir(parents=True, exist_ok=True)
     linhas = linhas_do_ipe(indice, [a["protocolo"] for a in ALVOS if a["fonte"] == "ipe"])
     out = []
     for a in ALVOS:
@@ -282,10 +287,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--privados", type=Path, help="cópia de trabalho do chiocca-dados-privados, para os PDFs")
     ap.add_argument("--leitor", type=Path, help="a pasta demo/ do gh-pages: os documentos do leitor da lista dela")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
-    if (a.dados_brutos is None) != (a.privados is None):
-        ap.error("--dados-brutos e --privados vão juntos")
+    if a.dados_brutos is not None and a.privados is None:
+        ap.error("--dados-brutos vai junto com --privados")
     pasta = a.pasta.resolve()
-    resultados = recupera(pasta) if a.leitor is None else recupera_leitor(pasta, a.leitor.resolve())
+    privados = None if a.privados is None else a.privados.resolve()
+    resultados = recupera(pasta, privados=privados) if a.leitor is None else recupera_leitor(pasta, a.leitor.resolve())
     for r in resultados:
         estado = "bate" if r.get("bate") else ("não bate" if r.get("bate") is False else "—")
         print(r["sha256"][:12], r["fonte"], r.get("num_doc", ""), estado)

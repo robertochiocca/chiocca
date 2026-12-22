@@ -16,6 +16,12 @@
 #   conferência de reprodução do estudo 1); se faltar alguma ou alguma não bater, nada é copiado e o passo diz quais.
 #   ENET: se faltar alguma versão, o passo falha e conta as que faltam, que são baixadas e guardadas fora do job
 #   (python -m chiocca.enet_guardado) antes de rodar de novo;
+# - sem dado de pessoa (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): a DFP, o
+#   FCA e o cadastro vêm da versão sem nomes do dados-brutos (cvm/sem-nomes/), pela cadeia do inventário, e o FRE e o
+#   IPE não entram (ficam só no repositório privado, que nenhum workflow lê). As partes que leem o parecer
+#   (TXT_PARECER_DECL), o auditor do FCA, o assunto do IPE ou o FRE passam a rodar só no ambiente do agente
+#   (copiar ... --privados <clone do privado>): aqui, o diagnóstico dos exemplos diz que só roda lá, e os testes que
+#   comparam a demonstração e os exemplos com a API são pulados;
 # - os documentos do leitor não podem ir para o Git público e nenhum workflow lê o repositório privado: o job os baixa
 #   do ENET e confere o SHA-256 de cada um com a lista do inventário (documentos_do_leitor em
 #   docs/auditoria/inventario_dados_brutos.json, decisão de Roberto de 21/12/2026: os bytes de 11/11/2026, guardados);
@@ -76,18 +82,10 @@ jobs:
             /cvm/enet/tabelas/
             /brutos/*/meta_dfp_cia_aberta_txt.zip
             /brutos/*/fca_cia_aberta.zip
-            /brutos/*/cad_cia_aberta.csv
             /brutos/*/meta_cad_cia_aberta.txt
-            /brutos/*/dfp_cia_aberta_201[0-9].zip
-            /brutos/*/dfp_cia_aberta_202[0-3].zip
-            /brutos/*/fca_cia_aberta_201[0-9].zip
-            /brutos/*/fca_cia_aberta_202[0-3].zip
-            /brutos/*/fre_cia_aberta_201[0-9].zip
-            /brutos/*/fre_cia_aberta_202[0-4].zip
-            /brutos/*/ipe_cia_aberta_201[0-9].zip
-            /brutos/*/ipe_cia_aberta_202[0-4].zip
+            /cvm/sem-nomes/
           persist-credentials: false
-      - name: Dados da CVM pelo lacre, das cópias guardadas (DFP e FCA até 2023; índice do IPE e FRE até 2024; cadastro)
+      - name: Dados da CVM pelo lacre, das cópias guardadas (DFP e FCA até 2023 e cadastro, nas versões sem nomes)
         run: python -m chiocca.v2.reproducao_manual copiar dados-brutos
       - name: Conferência com o manifesto de 07/11/2026 (quantas cópias têm os bytes de 07/11)
         run: python -m chiocca.v2.reproducao_manual conferir
@@ -121,11 +119,11 @@ jobs:
         run: python -m chiocca.v2.reproducao_manual conferir-leitor
       - name: Guarda do lacre (nada fora dele)
         run: python -m chiocca.v2.reproducao_manual guarda-arquivos
-      - name: Diagnóstico dos exemplos e da amostra da demonstração (só os nomes dos campos que diferem, sem valores)
+      - name: Diagnóstico dos exemplos e da amostra da demonstração (só no ambiente do agente; aqui, só o aviso)
         run: python -m chiocca.v2.reproducao_manual diagnostico-exemplos
       - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
         run: python -m chiocca.v2.motor_v2_br12
-      - name: Testes, teste por teste, sem traceback
+      - name: Testes, teste por teste, sem traceback (os que leem o parecer, o IPE ou o FRE são pulados aqui)
         run: python -m pytest -p no:cacheprovider -q -rA --tb=no
 
   dados-do-dia:

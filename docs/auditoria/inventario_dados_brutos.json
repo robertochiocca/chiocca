@@ -2,21 +2,18 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "cc37cce1ea8525bf6475edf88f163a1964e6af57",
-  "arquivos": 566,
-  "bytes": 497780870,
+  "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+  "arquivos": 399,
+  "bytes": 138136534,
   "maior": {
-   "caminho": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
-   "bytes": 13563575
+   "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
+   "bytes": 10753195
   },
   "por_data": {
    "2026-11-07": 1,
-   "2026-11-23": 185,
+   "2026-11-23": 120,
    "2026-11-24": 37,
-   "2026-12-08": 5,
-   "2026-12-14": 1,
-   "2026-12-15": 211,
-   "2026-12-21": 95,
+   "2026-12-15": 210,
    "2026-12-22": 29
   },
   "gerados": 2,
@@ -2770,6 +2767,12 @@
     "diferentes": []
    },
    "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+  },
+  "apagados": {
+   "data": "2026-12-22",
+   "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+   "arquivos": 167,
+   "itens_no_privado": 63
   }
  },
  "itens": [
@@ -2813,10 +2816,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2012.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2012.zip"
   },
   {
    "sha256": "0152cd11e16209c82a7f109dbeb13cbd2ca80c55242ff00b1b121febb13ba1e7",
@@ -2983,10 +2987,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2019.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2019.zip"
   },
   {
    "sha256": "0a1e41edc81900df6605448acb2fcf6fae36f9a8ac4756a7d658cd7c718a1501",
@@ -3037,10 +3042,11 @@
    "citado_em": [
     "data/mudanca5_manifesto.csv"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-12-08/cad_cia_aberta.csv",
-   "baixado_em": "2026-12-08"
+   "baixado_em": "2026-12-08",
+   "guardado_em": "cvm/dados-abertos/cadastro/2026-12-08/cad_cia_aberta.csv"
   },
   {
    "sha256": "0af834468287c89b5187f400b616baf2fab60cfbaa20a089c3a7b6bacc8eca7e",
@@ -3346,10 +3352,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2020.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip"
   },
   {
    "sha256": "181327faaa37c2a3b47cb6727004960b762954d908697b252d12bea245b9d26e",
@@ -3529,10 +3536,11 @@
     "docs/ipe_numeros.json",
     "docs/reconhecimento.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2019.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2019.zip"
   },
   {
    "sha256": "1f3838c2c2e037c5c819c0eee4bee52fe64f2545160e390a55dcd995de684337",
@@ -3558,10 +3566,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2014.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2014.zip"
   },
   {
    "sha256": "1f997c123b6d2fe892eeca0a5f12687e718ab5ae031f148b4a5d82f2689daec3",
@@ -3590,10 +3599,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2017.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2017.zip"
   },
   {
    "sha256": "2071e7908c2d1fa945b21b3d6a982eb41b1550360f19e5185cb5eb6fbf9a8fb9",
@@ -3617,10 +3627,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2015.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2015.zip"
   },
   {
    "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
@@ -3632,10 +3643,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2016.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2016.zip"
   },
   {
    "sha256": "23cd4bc8ab504e495ad290c3272a54e955f0d6dc3d4c0ce702c3da37487ab6dd",
@@ -3704,10 +3716,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2018.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2018.zip"
   },
   {
    "sha256": "280e4e7b18d5e582bc8adce53e80dfebe2e68f191e9d8499b51dc1b2b01089ad",
@@ -3783,10 +3796,11 @@
    "citado_em": [
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2024.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2024.zip"
   },
   {
    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888",
@@ -3847,10 +3861,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2013.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2013.zip"
   },
   {
    "sha256": "2ca6651b885fc4727b6d86c23c7dffc258e7c3eb10bdf5783d4c3b0141910117",
@@ -4037,10 +4052,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2019.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2019.zip"
   },
   {
    "sha256": "31853dc24874e8fd914aeef7b26717e943df335935a2a2e225eed9498d2afe29",
@@ -4124,10 +4140,11 @@
     "docs/ipe_numeros.json",
     "docs/reconhecimento.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2015.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2015.zip"
   },
   {
    "sha256": "357dc4565f4a8f2077c4c0119bd5346b68badc8091a4baff757c08c1b748ada8",
@@ -4152,10 +4169,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2013.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2013.zip"
   },
   {
    "sha256": "37565711f81c334fdfee7ea5ffb10c8127fc77844fbb07dfef91b4b0e0ba46f8",
@@ -4203,10 +4221,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2015.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2015.zip"
   },
   {
    "sha256": "39b42c3a0d40432fede186b26033aaa2735664c12fa27a8d38ec8df685cd88db",
@@ -4250,10 +4269,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2012.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2012.zip"
   },
   {
    "sha256": "3bb4c788ad8e9cefd024e4d241fcde41270116fd37fb31ad53a4a6984ab43255",
@@ -4291,10 +4311,11 @@
     "data/mudanca5_manifesto.csv",
     "docs/auditoria/contagem_br14_br15.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-12-08/dfp_cia_aberta_2022.zip",
-   "baixado_em": "2026-12-08"
+   "baixado_em": "2026-12-08",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2022.zip"
   },
   {
    "sha256": "3dc43a8559cba9e1a9bb5a283a99e1fdfd2b0eaa7a9460887d5b4c70d69cef63",
@@ -4471,10 +4492,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2022.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2022.zip"
   },
   {
    "sha256": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
@@ -4531,10 +4553,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2017.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2017.zip"
   },
   {
    "sha256": "4813617d9626c1f945fbcfe7efb09ce9d1640475bae841f5df0c1d6ae0d3b9f2",
@@ -4712,10 +4735,11 @@
    "citado_em": [
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2022.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2022.zip"
   },
   {
    "sha256": "4f734c89e6e061941af7246d93cb5b607b1cc603e93cb9262796a44fb3c7268d",
@@ -4745,10 +4769,11 @@
    "citado_em": [
     "docs/auditoria/contagem_br14_br15.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2023.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2023.zip"
   },
   {
    "sha256": "512aa581b32fa3ae350e4e54731c9277e650e983424812eeb4be3d1df5f97785",
@@ -4977,10 +5002,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2010.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2010.zip"
   },
   {
    "sha256": "5a87c5c3acfe63fdf440703329fc78ef6e263d773fbfd920bce9b827592b4de4",
@@ -5030,10 +5056,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2017.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2017.zip"
   },
   {
    "sha256": "5c89a6badede1b47ab540913c7484795c7fc4c2a4672ac601b34b8c0afe5a698",
@@ -5225,10 +5252,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2021.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2021.zip"
   },
   {
    "sha256": "64e9d70547490129e3a1ff65194827b950171468a7b97bd55d14a2f3e4294041",
@@ -5270,10 +5298,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2024.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2024.zip"
   },
   {
    "sha256": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
@@ -5285,10 +5314,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2021.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2021.zip"
   },
   {
    "sha256": "671fc0ca85c6e674536af6d6d4125f23dbceb32bbd794a1d4240726dfddfa9cd",
@@ -5564,10 +5594,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2015.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2015.zip"
   },
   {
    "sha256": "74f16fdf9d74eed4db778750bf223cca3c6d8032f65d1044a59b4e9f29c1dc66",
@@ -5594,10 +5625,11 @@
     "docs/ipe_numeros.json",
     "docs/reconhecimento.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2020.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2020.zip"
   },
   {
    "sha256": "761e23a0098776e36dafd5a1a65a8a44f446dc8cfc15c6fb77b4421cd1470de6",
@@ -5682,10 +5714,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2016.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2016.zip"
   },
   {
    "sha256": "7781ac25ddbd4f6eb8eb85e838656181fb06e8bc16b1dd5efccb9e21f8f5baa7",
@@ -5755,10 +5788,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2018.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2018.zip"
   },
   {
    "sha256": "7aa9d3d7738062b6c7e1c1e48012a3c754d68f526fb94c4d4758f7d55194e758",
@@ -5864,10 +5898,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2011.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2011.zip"
   },
   {
    "sha256": "7f31cc65410dd3dd09c4d6b7d69f0e509cbb6cd014ee956e2ec44c895c488dd1",
@@ -5974,10 +6009,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2011.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2011.zip"
   },
   {
    "sha256": "85f53d6aba99557ebb8a5f8b247c0610973230c1a0f97ab267da2216816a8ab6",
@@ -6068,10 +6104,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2014.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2014.zip"
   },
   {
    "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
@@ -6079,10 +6116,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2021.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2021.zip"
   },
   {
    "sha256": "8939a4cafeabf7c94bde48be0e8c444f6332e4a9663698a89242eddd1036d27e",
@@ -6118,10 +6156,11 @@
     "data/mudanca5_manifesto.csv",
     "docs/auditoria/contagem_br14_br15.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
-   "baixado_em": "2026-12-08"
+   "baixado_em": "2026-12-08",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2023.zip"
   },
   {
    "sha256": "8b01317ad4502c9b1b3c8e1f47ba95871a668afbe1dce7eb4caad76a6a779ac3",
@@ -6153,10 +6192,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2018.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2018.zip"
   },
   {
    "sha256": "8c42c47ccc04fc7e8823e89de9633ce2ae8709cf022b018ce5d3560b760f846a",
@@ -6211,10 +6251,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2020.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2020.zip"
   },
   {
    "sha256": "90047e907e125e7e9f3966adce1e40c2774c7755211dbff70f090303e63a7324",
@@ -6519,10 +6560,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2010.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2010.zip"
   },
   {
    "sha256": "9b501e428a23a46f8d72f2b3af1ae0be53268b4819ea563c1ad5deeead7f29a2",
@@ -6620,10 +6662,11 @@
    "citado_em": [
     "docs/auditoria/contagem_br14_br15.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2022.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2022.zip"
   },
   {
    "sha256": "9ec97f04de1751ba94ac4e3a36d65434041dca75225cd9563c2a984efc81d11f",
@@ -6774,10 +6817,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2010.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2010.zip"
   },
   {
    "sha256": "a87e6124f08bf914cc1ec5fab6b103050216bbb61f1b60c900bc4bb6b9fbe1fb",
@@ -6833,12 +6877,12 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_en.json",
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "relatório do auditor (ENET)",
    "baixado_em": "",
    "recuperado_em": "2026-12-15",
-   "guardado_em": "brutos/2026-12-15/enet_112049_relatorio.txt"
+   "guardado_em": "cvm/enet-textos/2026-12-15/enet_112049_relatorio.txt"
   },
   {
    "sha256": "ab03600231a08369a980a31dde8bb78b6cd49f56d39ab7b90ca5bc0cfd52aa7f",
@@ -7102,10 +7146,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2018.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2018.zip"
   },
   {
    "sha256": "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
@@ -7118,10 +7163,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2016.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2016.zip"
   },
   {
    "sha256": "b286e0942de859bcbb17a3a45882e306717b9c7e7760177f4457192fd18ce6fd",
@@ -7179,10 +7225,11 @@
    "citado_em": [
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2023.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2023.zip"
   },
   {
    "sha256": "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
@@ -7197,10 +7244,11 @@
     "docs/fontes.md",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2021.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2021.zip"
   },
   {
    "sha256": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
@@ -7253,10 +7301,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2014.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2014.zip"
   },
   {
    "sha256": "b8a9550c386ea95eefcc95fc3b3c19f2b1428c0a7f46d5d547a671c3f9284e26",
@@ -7307,10 +7356,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2012.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2012.zip"
   },
   {
    "sha256": "baa9e434480b8299593b781e8156f855e0c4548677329f166f495cbae287e52e",
@@ -7349,10 +7399,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2019.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2019.zip"
   },
   {
    "sha256": "bd796ea10c88e21205da013f9c3f6a20b2b14d3de94f0075e9f529e0ef9a3543",
@@ -7407,10 +7458,11 @@
    "citado_em": [
     "data/estudo_2_manifesto.csv"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/cad_cia_aberta.csv",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"
   },
   {
    "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
@@ -7418,10 +7470,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2016.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2016.zip"
   },
   {
    "sha256": "c039585f4d866dc602e04e3f079af51be5d0555f75064ee1bab0324c7479c292",
@@ -7570,10 +7623,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2010.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2010.zip"
   },
   {
    "sha256": "c6e81e30b29f0df74683ee3461b4c654b70c884eade9d3fbde9249d5320b8611",
@@ -7712,10 +7766,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2017.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2017.zip"
   },
   {
    "sha256": "cbaf679cf9e3553f8ab8255d3b2abd32a2560c8602c94b1cb07656cabe1ced16",
@@ -7759,10 +7814,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2020.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2020.zip"
   },
   {
    "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
@@ -7770,10 +7826,11 @@
     "data/manifesto_brutos.csv",
     "docs/funcionarios_fre_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2012.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2012.zip"
   },
   {
    "sha256": "cef4bc6ea0930a680450f56efaf1eec5af9868bcb639ed389fa367d202b1e251",
@@ -7835,10 +7892,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2011.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2011.zip"
   },
   {
    "sha256": "d5c608703106596c04d5d0e00334b487825bd05f7bf60b5c0e13586b7c3d8d34",
@@ -7881,20 +7939,22 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2013.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2013.zip"
   },
   {
    "sha256": "d6baba0e4daa8ad720500e74e53d131075f7326448d3c090a8df21e32268332f",
    "citado_em": [
     "data/mudanca5_manifesto.csv"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-12-08/fca_cia_aberta_2023.zip",
-   "baixado_em": "2026-12-08"
+   "baixado_em": "2026-12-08",
+   "guardado_em": "cvm/dados-abertos/fca/2026-12-08/fca_cia_aberta_2023.zip"
   },
   {
    "sha256": "d7ac86c92c01aadb634addea84b1da29c562966a5bb4a4bd0d4f9b297bcf58fb",
@@ -8213,10 +8273,11 @@
     "docs/ipe_numeros.json",
     "docs/reconhecimento.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2014.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2014.zip"
   },
   {
    "sha256": "ecc103d0979dacdf6cfcc7f0b2273f7b6046c41a3aa7f2e2aacfb8ccd45bc122",
@@ -8275,10 +8336,11 @@
     "docs/exemplos/americanas_2021_em_2024-12-31_pt.json",
     "docs/ipe_numeros.json"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/ipe_cia_aberta_2023.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2023.zip"
   },
   {
    "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
@@ -8291,10 +8353,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/dfp_cia_aberta_2013.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2013.zip"
   },
   {
    "sha256": "ef4bcdf38505204e3db7f55e8886b0cab835a68f390f71279252acbdaa66aba6",
@@ -8392,10 +8455,11 @@
     "docs/laboratorio/brasil/BR-EXP-001-v1.json",
     "docs/laboratorio/brasil/BR-EXP-001-v1.md"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-11-23/fca_cia_aberta_2011.zip",
-   "baixado_em": "2026-11-23"
+   "baixado_em": "2026-11-23",
+   "guardado_em": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2011.zip"
   },
   {
    "sha256": "f62e14372407441f117d82be181633aabbaba1a4a559677305b1b7e0c259604c",
@@ -8582,10 +8646,11 @@
    "citado_em": [
     "data/mudanca5_manifesto.csv"
    ],
-   "situacao": "dados-brutos",
+   "situacao": "chiocca-dados-privados",
    "tipo": "download-cvm",
    "arquivo": "brutos/2026-12-08/fca_cia_aberta_2022.zip",
-   "baixado_em": "2026-12-08"
+   "baixado_em": "2026-12-08",
+   "guardado_em": "cvm/dados-abertos/fca/2026-12-08/fca_cia_aberta_2022.zip"
   },
   {
    "sha256": "fef782aadd8c8f03eafaed32d28f08d8b85c56bbb7c8565ca44a48dd1549c898",

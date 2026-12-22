@@ -94,8 +94,11 @@ def arquivos_guardados(
 ) -> list[tuple[str, str]]:
     """(repositório, caminho) de cada arquivo guardado, dos manifestos e do inventário, sem repetir."""
     out: list[tuple[str, str]] = []
+    fora = inventario.movidos(inventario_)  # os originais com dado de pessoa que saíram do branch (BR-19)
     for linha in dados_brutos:
         privado = _privado(linha.get("onde") or "")
+        if not privado and linha["caminho"] in fora:
+            continue
         out.append(("chiocca-dados-privados", privado) if privado else ("dados-brutos", linha["caminho"]))
     for pasta, linhas in estudo_2.items():
         for linha in linhas:

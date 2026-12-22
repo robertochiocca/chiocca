@@ -41,7 +41,9 @@ def test_a_trava_nao_acha_nada() -> None:
 
 def test_totais_do_dados_brutos_conferem_com_o_manifesto_do_branch(inv: dict) -> None:
     linhas = inv_mod.manifesto_dados_brutos()
-    no_branch = [r for r in linhas if r["onde"] == "dados-brutos"]
+    # os originais com dado de pessoa que saíram do branch para o privado (BR-19, opção A) não contam no branch: a
+    # linha antiga fica no manifesto (só acréscimos), e a cópia que vale é a do privado, com a sua própria linha
+    no_branch = inv_mod.no_branch(linhas, inv_mod.movidos(inv))
     privados = [r for r in linhas if r["onde"] != "dados-brutos"]
     db = inv["dados_brutos"]
     assert db["arquivos"] == len(no_branch)
