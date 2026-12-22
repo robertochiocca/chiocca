@@ -8,7 +8,26 @@
 #   cada passo, contagens agregadas, os nomes das seções dos exemplos que diferem (sem valores) e o resultado dos
 #   testes, teste por teste, sem traceback;
 # - monta a base e o armazém de 2010 a 2023, copia a demonstração pública do gh-pages (lista do leitor e testes da
-#   demonstração), baixa os documentos do leitor, roda o diagnóstico dos exemplos, a contagem do BR-12 e os testes.
+#   demonstração), baixa os documentos do leitor, roda o diagnóstico dos exemplos, a contagem do BR-12 e os testes;
+# - sempre os mesmos bytes (decisão de Roberto de 21/12/2026): os dados abertos da CVM e as tabelas do ENET não são
+#   baixados pelo job; vêm das cópias guardadas no branch dados-brutos (só os arquivos que o job usa, pelo lacre), lido
+#   só com permissão de leitura e sem credencial guardada, com o SHA-256 de cada uma conferido com o manifesto do
+#   branch. Dados abertos: a cópia com os bytes de 07/11/2026, se houver; senão, a de 23/11/2026 (a regra da
+#   conferência de reprodução do estudo 1); se faltar alguma ou alguma não bater, nada é copiado e o passo diz quais.
+#   ENET: se faltar alguma versão, o passo falha e conta as que faltam, que são baixadas e guardadas fora do job
+#   (python -m chiocca.enet_guardado) antes de rodar de novo;
+# - sem dado de pessoa (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): a DFP, o
+#   FCA e o cadastro vêm da versão sem nomes do dados-brutos (cvm/sem-nomes/), pela cadeia do inventário, e o FRE e o
+#   IPE não entram (ficam só no repositório privado, que nenhum workflow lê). As partes que leem o parecer
+#   (TXT_PARECER_DECL), o auditor do FCA, o assunto do IPE ou o FRE passam a rodar só no ambiente do agente
+#   (copiar ... --privados <clone do privado>): aqui, o diagnóstico dos exemplos diz que só roda lá, e os testes que
+#   comparam a demonstração e os exemplos com a API são pulados;
+# - os documentos do leitor não podem ir para o Git público e nenhum workflow lê o repositório privado: o job os baixa
+#   do ENET e confere o SHA-256 de cada um com a lista do inventário (documentos_do_leitor em
+#   docs/auditoria/inventario_dados_brutos.json, decisão de Roberto de 21/12/2026: os bytes de 11/11/2026, guardados);
+#   se algum não bater ou não estiver na lista, o passo para e diz qual (número e tipo);
+# - modo à parte "dados-do-dia": só baixa os arquivos do dia da CVM (os mesmos, pelo lacre), calcula o SHA-256 em
+#   memória e diz quais mudaram em relação às cópias guardadas, sem gravar os arquivos e sem calcular nada com eles.
 # Não usa segredos nem faz deploy.
 name: Reprodução manual (2010 a 2023)
 
@@ -20,14 +39,97 @@ on:
         required: true
         default: "2023"
         type: string
+      modo:
+        description: "reproducao (a partir das cópias guardadas) ou dados-do-dia (só diz quais arquivos do dia da CVM mudaram)"
+        required: true
+        default: reproducao
+        type: choice
+        options:
+          - reproducao
+          - dados-do-dia
 
 permissions:
   contents: read
 
 jobs:
   reproducao:
+    if: inputs.modo == 'reproducao'
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    env:
+      ULTIMO_EXERCICIO: ${{ inputs.ultimo_exercicio }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # o histórico inteiro, como no CI, para os testes que leem commits antigos e os manifestos
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
+      - name: Pedido (só até o exercício de 2023)
+        run: python -m chiocca.v2.reproducao_manual guarda "$ULTIMO_EXERCICIO"
+      - name: Cópias guardadas (branch dados-brutos, só leitura; o manifesto, os dados abertos da CVM pelo lacre e o ENET)
+        uses: actions/checkout@v7
+        with:
+          ref: dados-brutos
+          path: dados-brutos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /manifesto.csv
+            /brutos/*/enet/
+            /cvm/enet/tabelas/
+            /brutos/*/meta_dfp_cia_aberta_txt.zip
+            /brutos/*/fca_cia_aberta.zip
+            /brutos/*/meta_cad_cia_aberta.txt
+            /cvm/sem-nomes/
+          persist-credentials: false
+      - name: Dados da CVM pelo lacre, das cópias guardadas (DFP e FCA até 2023 e cadastro, nas versões sem nomes)
+        run: python -m chiocca.v2.reproducao_manual copiar dados-brutos
+      - name: Conferência com o manifesto de 07/11/2026 (quantas cópias têm os bytes de 07/11)
+        run: python -m chiocca.v2.reproducao_manual conferir
+      - name: Base de 2010 a 2023
+        run: python -m chiocca.v2.reproducao_manual passo montar
+      - name: Versões da época no ENET (só consolidado, das cópias guardadas)
+        run: python -m chiocca.v2.reproducao_manual passo enet
+      - name: Base de novo, com as versões do ENET
+        run: python -m chiocca.v2.reproducao_manual passo montar
+      - name: Sinais do estudo 1
+        run: python -m chiocca.v2.reproducao_manual passo sinais
+      - name: Armazém temporal
+        run: python -m chiocca.v2.reproducao_manual passo armazem
+      - name: Versões que a data máxima do produto precisa (exercícios até 2023, das cópias guardadas)
+        run: python -m chiocca.v2.reproducao_manual passo buscar_enet
+      - name: Cópia de trabalho do dados-brutos apagada (o runner não publica nada)
+        run: rm -rf dados-brutos
+      - name: Demonstração pública (gh-pages), só a pasta demo/
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages-demo
+          sparse-checkout: demo
+          persist-credentials: false
+      - name: Demonstração conferida pelo manifesto do gh-pages e copiada para web/public/demo
+        run: python -m chiocca.v2.reproducao_manual demonstracao gh-pages-demo/demo && rm -rf gh-pages-demo
+      - name: Documentos do leitor usados pela demonstração
+        run: python -m chiocca.v2.reproducao_manual passo leitor
+        continue-on-error: true  # a conferência seguinte diz quais documentos faltam ou não batem
+      - name: Documentos do leitor conferidos pelo SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados)
+        run: python -m chiocca.v2.reproducao_manual conferir-leitor
+      - name: Guarda do lacre (nada fora dele)
+        run: python -m chiocca.v2.reproducao_manual guarda-arquivos
+      - name: Diagnóstico dos exemplos e da amostra da demonstração (só no ambiente do agente; aqui, só o aviso)
+        run: python -m chiocca.v2.reproducao_manual diagnostico-exemplos
+      - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
+        run: python -m chiocca.v2.motor_v2_br12
+      - name: Testes, teste por teste, sem traceback (os que leem o parecer, o IPE ou o FRE são pulados aqui)
+        run: python -m pytest -p no:cacheprovider -q -rA --tb=no
+
+  dados-do-dia:
+    if: inputs.modo == 'dados-do-dia'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
     env:
       ULTIMO_EXERCICIO: ${{ inputs.ultimo_exercicio }}
     steps:
@@ -40,39 +142,14 @@ jobs:
       - run: python -m pip install -r requirements-lock.txt && python -m pip install -e . --no-deps
       - name: Pedido (só até o exercício de 2023)
         run: python -m chiocca.v2.reproducao_manual guarda "$ULTIMO_EXERCICIO"
-      - name: Dados da CVM pelo lacre (DFP e FCA até 2023; índice do IPE e FRE até 2024; cadastro)
-        run: python -m chiocca.v2.reproducao_manual baixar
-      - name: Conferência com o manifesto versionado (a CVM regera arquivos)
-        run: python -m chiocca.v2.reproducao_manual conferir
-      - name: Base de 2010 a 2023
-        run: python -m chiocca.v2.reproducao_manual passo montar
-      - name: Versões da época no ENET (só consolidado)
-        run: python -m chiocca.v2.reproducao_manual passo enet
-      - name: Base de novo, com as versões do ENET
-        run: python -m chiocca.v2.reproducao_manual passo montar
-      - name: Sinais do estudo 1
-        run: python -m chiocca.v2.reproducao_manual passo sinais
-      - name: Armazém temporal
-        run: python -m chiocca.v2.reproducao_manual passo armazem
-      - name: Versões que a data máxima do produto precisa (exercícios até 2023)
-        run: python -m chiocca.v2.reproducao_manual passo buscar_enet
-      - name: Demonstração pública (gh-pages), só a pasta demo/
+      - name: Manifesto das cópias guardadas (branch dados-brutos, só leitura; só o manifesto)
         uses: actions/checkout@v7
         with:
-          ref: gh-pages
-          path: gh-pages-demo
-          sparse-checkout: demo
+          ref: dados-brutos
+          path: dados-brutos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /manifesto.csv
           persist-credentials: false
-      - name: Demonstração conferida pelo manifesto do gh-pages e copiada para web/public/demo
-        run: python -m chiocca.v2.reproducao_manual demonstracao gh-pages-demo/demo && rm -rf gh-pages-demo
-      - name: Documentos do leitor usados pela demonstração
-        run: python -m chiocca.v2.reproducao_manual passo leitor
-        continue-on-error: true  # sem o ENET, o teste do leitor pula, e o relatório diz qual
-      - name: Guarda do lacre (nada fora dele)
-        run: python -m chiocca.v2.reproducao_manual guarda-arquivos
-      - name: Diagnóstico dos exemplos e da amostra da demonstração (só os nomes dos campos que diferem, sem valores)
-        run: python -m chiocca.v2.reproducao_manual diagnostico-exemplos
-      - name: Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho)
-        run: python -m chiocca.v2.motor_v2_br12
-      - name: Testes, teste por teste, sem traceback
-        run: python -m pytest -p no:cacheprovider -q -rA --tb=no
+      - name: Arquivos do dia da CVM que mudaram em relação às cópias guardadas (só o SHA-256, nada gravado nem calculado)
+        run: python -m chiocca.v2.reproducao_manual dados-do-dia dados-brutos

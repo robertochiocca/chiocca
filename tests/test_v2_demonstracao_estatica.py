@@ -121,8 +121,11 @@ DEMO = demonstracao_estatica.DESTINO
 
 
 @pytest.mark.skipif(
-    not (DEMO / "manifesto.json").exists() or not (armazem.PASTA / "manifesto.json").exists(),
-    reason="precisa da demonstração gerada (web/public/demo) e de data/armazem (fora do git)",
+    not (DEMO / "manifesto.json").exists()
+    or not (armazem.PASTA / "manifesto.json").exists()
+    or reproducao_manual.sem_os_originais(),
+    reason="precisa da demonstração gerada (web/public/demo), de data/armazem (fora do git) e dos originais com o "
+    "parecer, o IPE e o FRE (só no ambiente do agente, BR-19)",
 )
 def test_amostra_da_demonstracao_real_igual_a_api() -> None:
     indice = json.loads((DEMO / "indice.json").read_text(encoding="utf-8"))

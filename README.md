@@ -44,7 +44,7 @@ M-score de Beneish (oito índices que comparam um ano com o anterior), salto no 
 
 ### Correção do software
 
-Os testes automáticos (pytest) rodam no CI em Python 3.12 e 3.13. O invariante reproduz o estudo 1 a partir do armazém temporal: 9.474 de 9.474 empresa-anos iguais ao estudo, coluna por coluna ([armazenamento temporal](docs/armazenamento-temporal.md)). O exemplo resolvido confere cada fórmula contra valores calculados à mão (`data/exemplo_resolvido.json`), e as conferências de qualidade testam os próprios dados da CVM ([conferências](docs/conferencias.md)). Isso mostra que o software calcula o que o pré-registro manda e reproduz o estudo 1.
+Os testes automáticos (pytest) rodam no CI em Python 3.12 e 3.13. Na execução de 09/11/2026, o invariante reproduziu o estudo 1 a partir do armazém temporal: 9.474 de 9.474 empresa-anos iguais ao estudo, coluna por coluna ([armazenamento temporal](docs/armazenamento-temporal.md)). O exemplo resolvido confere cada fórmula contra valores calculados à mão (`data/exemplo_resolvido.json`), e as conferências de qualidade testam os próprios dados da CVM ([conferências](docs/conferencias.md)). Isso mostra que o software calcula o que o pré-registro manda.
 
 ### Efetividade da detecção
 
@@ -82,7 +82,7 @@ python -m pytest                      # testes sem rede
 
 Para ver a demonstração no computador, `make demo` (Node.js 22 ou mais): serve a interface em `http://127.0.0.1:3000/` com os exemplos versionados em `docs/exemplos/` (Americanas, exercício 2021, em 30/04/2022 e em 31/12/2024), sem baixar nada da CVM e sem API. A demonstração completa está no link do topo.
 
-O invariante do estudo 1 (9.474 de 9.474 empresa-anos iguais ao estudo) roda localmente, com os dados da CVM em `data/brutos` e o armazém montado por `python -m chiocca.v2.armazem`. O CI não tem esses dados e pula 9 testes: 5 dependem do armazém (o invariante de 2021 e a regeneração dos 4 exemplos de `docs/exemplos/`) e 4 são valores da fase 2 do teste de referência, que ficam para depois.
+O invariante do estudo 1 (9.474 de 9.474 empresa-anos iguais ao estudo) roda localmente com os dados da CVM do dia, o resultado refeito e o armazém ([como reproduzir](docs/como-reproduzir.md)); só com as cópias guardadas, ainda não (achado BR-18). O CI não tem esses dados e pula 9 testes: 5 dependem do armazém (o invariante de 2021 e a regeneração dos 4 exemplos de `docs/exemplos/`) e 4 são valores da fase 2 do teste de referência, que ficam para depois.
 
 Os comandos completos (download da CVM, base, sinais, API, interface e demonstração estática) e a estrutura do repositório estão em [`docs/como-reproduzir.md`](docs/como-reproduzir.md). Além do branch de desenvolvimento, há os branches gerados `gh-pages` (o site da demonstração) e `estudo-2-dados` (os arquivos da CVM usados no estudo 2); para clonar só o código, `git clone --single-branch --branch main <endereço do repositório>`.
 

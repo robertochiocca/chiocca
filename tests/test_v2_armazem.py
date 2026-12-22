@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from chiocca import base, montar_base, sinais_amostra
+from chiocca import base, enet_guardado, montar_base, sinais_amostra
 from chiocca.cvm import Fontes
 from chiocca.v2 import armazem, buscar_enet, comparativo, invariante, na_data
 from chiocca.v2.lacre import DataForaDoIntervalo, ExercicioLacrado
@@ -249,20 +249,36 @@ def test_evidencias_do_contrato(mundo_c1: tuple[Fontes, armazem.FontesArmazem]) 
     assert na_data.exercicio_na_data(arm, "500", 2020, "2021-04-30").evidencias == ()
 
 
-def _baixa_falso(cache: Path, num: str, versao: int) -> pd.DataFrame:
-    d = pd.DataFrame([("DRE", "ÚLTIMO", "3.01", "Receita de Venda de Bens e/ou Serviços", 70_000.0),
-                      ("BPA", "ÚLTIMO", "1", "Ativo Total", 90_000.0)], columns=base.COLUNAS)  # fmt: skip
-    d.to_csv(cache / f"{num}_con.csv", index=False)
-    return d
+def _baixa_falso(num: str, versao: int) -> pd.DataFrame:
+    return pd.DataFrame([("DRE", "ÚLTIMO", "3.01", "Receita de Venda de Bens e/ou Serviços", 70_000.0),
+                         ("BPA", "ÚLTIMO", "1", "Ativo Total", 90_000.0)], columns=base.COLUNAS)  # fmt: skip
+
+
+def _dados_brutos(tmp_path: Path) -> Path:
+    """Uma cópia de trabalho vazia do branch dados-brutos (só o manifesto da raiz, com o cabeçalho)."""
+    db = tmp_path / "dados-brutos"
+    db.mkdir()
+    (db / "manifesto.csv").write_text(",".join(enet_guardado.COLUNAS_DADOS_BRUTOS) + "\n", encoding="utf-8")
+    return db
 
 
 def test_busca_no_enet_e_comando_separado(mundo_c1: tuple[Fontes, armazem.FontesArmazem], tmp_path: Path) -> None:
     brutos, arm = mundo_c1
+    db = _dados_brutos(tmp_path)
     lista = buscar_enet.pendentes(arm, "2023-04-30", [2022])
     assert list(lista.num_doc) == ["16001"] and list(lista.versao) == [1]
-    r = buscar_enet.buscar(lista, cache=brutos.cache_enet, baixar=_baixa_falso)
+    # só as guardadas (o job manual do BR-03): nada é baixado, a que falta é contada
+    r = buscar_enet.buscar(lista, db, cache=brutos.cache_enet, raiz=tmp_path, so_guardadas=True, baixa=_baixa_falso)
+    assert list(r.resultado) == ["nao_guardado"] and not (brutos.cache_enet / "16001_con.csv").exists()
+    # a busca guarda no dados-brutos antes do uso (mudança c do mapa dos arquivos) e só depois copia para o cache
+    r = buscar_enet.buscar(lista, db, cache=brutos.cache_enet, raiz=tmp_path, baixa=_baixa_falso)
     assert list(r.resultado) == ["baixado"]
-    assert list(buscar_enet.buscar(lista, cache=brutos.cache_enet, baixar=_baixa_falso).resultado) == ["ja_no_cache"]
+    [caminho] = enet_guardado.tabelas_guardadas(db).values()
+    assert caminho.startswith("cvm/enet/tabelas/")
+    assert (brutos.cache_enet / "16001_con.csv").read_bytes() == (db / caminho).read_bytes()
+    assert [x["num_doc"] for x in enet_guardado.le_csv(tmp_path / enet_guardado.MANIFESTO)] == ["16001"]
+    r = buscar_enet.buscar(lista, db, cache=brutos.cache_enet, raiz=tmp_path, so_guardadas=True, baixa=_baixa_falso)
+    assert list(r.resultado) == ["ja_guardado"]
     armazem.montar(brutos, tmp_path / "armazem2", anos=range(2020, 2024))
     novo = armazem.FontesArmazem(tmp_path / "armazem2")
     e = na_data.exercicio_na_data(novo, "160", 2022, "2023-04-30")
@@ -270,7 +286,7 @@ def test_busca_no_enet_e_comando_separado(mundo_c1: tuple[Fontes, armazem.Fontes
     assert buscar_enet.pendentes(novo, "2023-04-30", [2022]).empty
     tardia = lista.assign(dt_receb=date(2025, 2, 1))
     with pytest.raises(ValueError):
-        buscar_enet.buscar(tardia, cache=brutos.cache_enet, baixar=_baixa_falso)
+        buscar_enet.buscar(tardia, db, cache=brutos.cache_enet, raiz=tmp_path, baixa=_baixa_falso)
     with pytest.raises(ExercicioLacrado):
         buscar_enet.pendentes(novo, "2023-04-30", [2024])
 
@@ -406,8 +422,12 @@ def test_busca_registra_a_escala_do_enet(
               "<tr><td>1</td><td>Ativo Total</td><td>90</td><td>80</td></tr></table>")  # fmt: skip
     monkeypatch.setattr(enet, "baixa_consolidado", lambda num, versao: enet.parse_tabela(pagina, "BPA"))
     lista = buscar_enet.pendentes(arm, "2023-04-30", [2022])
-    assert list(buscar_enet.buscar(lista, cache=brutos.cache_enet).resultado) == ["baixado"]
+    db = _dados_brutos(tmp_path)
+    assert list(buscar_enet.buscar(lista, db, cache=brutos.cache_enet, raiz=tmp_path).resultado) == ["baixado"]
     assert json.loads((brutos.cache_enet / "16001_escala.json").read_text()) == {"BPA": "MIL"}
+    # a escala também é guardada no dados-brutos, ao lado da tabela, antes de chegar ao cache
+    [escala] = [x for x in enet_guardado.le_csv(db / "manifesto.csv") if x["arquivo"] == "16001_escala.json"]
+    assert (db / escala["caminho"]).read_bytes() == (brutos.cache_enet / "16001_escala.json").read_bytes()
     assert enet.parse_tabela.__name__ == "parse_tabela"  # a rota do estudo 1 volta como era
     armazem.montar(brutos, tmp_path / "armazem3", anos=range(2020, 2024))
     novo = armazem.FontesArmazem(tmp_path / "armazem3")

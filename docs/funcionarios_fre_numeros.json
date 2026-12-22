@@ -1,0 +1,299 @@
+{
+ "gerado_por": "python -m chiocca.v2.funcionarios_fre",
+ "o_que_e": "verificação do número de empregados nos dados abertos da CVM (pedido de Roberto de 14/12/2026): contagens agregadas de companhias, sem desfecho, gabarito, receita, sinal ou ficha",
+ "regra": {
+  "data_maxima_de_entrega": "2024-12-31",
+  "ultimo_exercicio": 2023,
+  "exercicio": "o formulário do ano E + 1 traz o exercício E (convenção do leitor)"
+ },
+ "arquivos": [
+  {
+   "arquivo": "fre_cia_aberta_2010.zip",
+   "ano": 2010,
+   "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2011.zip",
+   "ano": 2011,
+   "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2012.zip",
+   "ano": 2012,
+   "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2013.zip",
+   "ano": 2013,
+   "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2014.zip",
+   "ano": 2014,
+   "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2015.zip",
+   "ano": 2015,
+   "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2016.zip",
+   "ano": 2016,
+   "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2017.zip",
+   "ano": 2017,
+   "sha256": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2018.zip",
+   "ano": 2018,
+   "sha256": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2019.zip",
+   "ano": 2019,
+   "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2020.zip",
+   "ano": 2020,
+   "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2021.zip",
+   "ano": 2021,
+   "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2022.zip",
+   "ano": 2022,
+   "sha256": "4e0f7ef48ec8785ba43f35d250dd24f73f240314648fbe8c373ba36e56653e56"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2023.zip",
+   "ano": 2023,
+   "sha256": "b4a26fffd69c933eb1c30348e9b1c72141d1661c2a7ce520837b484865e17513"
+  },
+  {
+   "arquivo": "fre_cia_aberta_2024.zip",
+   "ano": 2024,
+   "sha256": "2a18357545e0a807544e769e9c3385d94bafe6540a559a314eef75fd0de98065"
+  }
+ ],
+ "anos_sem_tabela": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022
+ ],
+ "anos_com_tabela": [
+  2023,
+  2024
+ ],
+ "tabelas": [
+  "fre_cia_aberta_empregado_PCD_<ano>.csv",
+  "fre_cia_aberta_empregado_local_declaracao_genero_<ano>.csv",
+  "fre_cia_aberta_empregado_local_declaracao_raca_<ano>.csv",
+  "fre_cia_aberta_empregado_local_faixa_etaria_<ano>.csv",
+  "fre_cia_aberta_empregado_posicao_declaracao_genero_<ano>.csv",
+  "fre_cia_aberta_empregado_posicao_declaracao_raca_<ano>.csv",
+  "fre_cia_aberta_empregado_posicao_faixa_etaria_<ano>.csv",
+  "fre_cia_aberta_empregado_posicao_local_<ano>.csv"
+ ],
+ "principal": "fre_cia_aberta_empregado_posicao_local_<ano>.csv",
+ "por_exercicio": {
+  "2022": {
+   "formulario": 2023,
+   "exercicio": 2022,
+   "companhias": 716,
+   "versoes_depois_da_data": 15,
+   "ultima_versao_depois_da_data": 14,
+   "ultima_depois_com_linhas_ate_a_data": 0,
+   "primeira_versao_em_maio": 638,
+   "companhias_no_indice": 717,
+   "com_linhas": 499,
+   "com_o_numero": 492,
+   "com_as_sete_tabelas": 499,
+   "totais_iguais_nas_sete": 499,
+   "por_tabela": {
+    "posicao_local": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "posicao_declaracao_genero": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "posicao_declaracao_raca": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "posicao_faixa_etaria": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "local_declaracao_genero": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "local_declaracao_raca": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "local_faixa_etaria": {
+     "companhias": 499,
+     "total_positivo": 492
+    },
+    "PCD": {
+     "companhias": 0,
+     "total_positivo": 0
+    }
+   },
+   "documentos": 499,
+   "documentos_com_data_31_12": 499,
+   "fora_de_dezembro": 0,
+   "fora_de_dezembro_primeira_versao_no_ano_anterior": 0,
+   "por_categoria": {
+    "A": {
+     "companhias": 492,
+     "com_o_numero": 455
+    },
+    "B": {
+     "companhias": 217,
+     "com_o_numero": 33
+    },
+    "sem_fca": {
+     "companhias": 7,
+     "com_o_numero": "menos de 5"
+    }
+   },
+   "colunas": [
+    "Quantidade_Norte",
+    "Quantidade_Nordeste",
+    "Quantidade_Centro_Oeste",
+    "Quantidade_Sudeste",
+    "Quantidade_Sul",
+    "Quantidade_Exterior"
+   ],
+   "posicoes": [
+    "Liderança",
+    "Não-liderança"
+   ]
+  },
+  "2023": {
+   "formulario": 2024,
+   "exercicio": 2023,
+   "companhias": 715,
+   "versoes_depois_da_data": 1897,
+   "ultima_versao_depois_da_data": 540,
+   "ultima_depois_com_linhas_ate_a_data": 0,
+   "primeira_versao_em_maio": 630,
+   "companhias_no_indice": 721,
+   "com_linhas": 87,
+   "com_o_numero": 83,
+   "com_as_sete_tabelas": 87,
+   "totais_iguais_nas_sete": 87,
+   "por_tabela": {
+    "posicao_local": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "posicao_declaracao_genero": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "posicao_declaracao_raca": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "posicao_faixa_etaria": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "local_declaracao_genero": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "local_declaracao_raca": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "local_faixa_etaria": {
+     "companhias": 87,
+     "total_positivo": 83
+    },
+    "PCD": {
+     "companhias": "menos de 5",
+     "total_positivo": "menos de 5"
+    }
+   },
+   "documentos": 88,
+   "documentos_com_data_31_12": 78,
+   "fora_de_dezembro": 9,
+   "fora_de_dezembro_primeira_versao_no_ano_anterior": 9,
+   "por_categoria": {
+    "A": {
+     "companhias": 470,
+     "com_o_numero": 68
+    },
+    "B": {
+     "companhias": 225,
+     "com_o_numero": 13
+    },
+    "sem_fca": {
+     "companhias": 20,
+     "com_o_numero": "menos de 5"
+    }
+   },
+   "colunas": [
+    "Quantidade_Norte",
+    "Quantidade_Nordeste",
+    "Quantidade_Centro_Oeste",
+    "Quantidade_Sudeste",
+    "Quantidade_Sul",
+    "Quantidade_Exterior"
+   ],
+   "posicoes": [
+    "Liderança",
+    "Não-liderança"
+   ]
+  }
+ },
+ "com_o_numero_nos_dois_exercicios": 65,
+ "outros_conjuntos": {
+  "dfp": {
+   "arquivos": 14,
+   "com_alguma_palavra": 0
+  },
+  "fca": {
+   "arquivos": 15,
+   "com_alguma_palavra": 0
+  },
+  "ipe": {
+   "arquivos": 15,
+   "com_alguma_palavra": 0
+  },
+  "cad": {
+   "arquivos": 1,
+   "com_alguma_palavra": 0
+  }
+ },
+ "palavras_procuradas": [
+  "empreg",
+  "funcion",
+  "colaborador",
+  "pessoal"
+ ]
+}

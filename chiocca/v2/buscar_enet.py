@@ -5,29 +5,31 @@ Uma consulta numa data de referência pode precisar de uma versão de DFP que n�
 nada: devolve `versao_pendente_enet` (pergunta 9 do plano). Este comando é o caminho para buscar:
 
 1. `pendentes`: roda o `como_era` do motor v1 sobre o armazém na data e lista as versões pendentes;
-2. `buscar`: baixa cada uma com `chiocca.enet.baixa_para_cache` (rota do estudo 1, só consolidado, emenda 8) para
-   `data/cache/enet`, com as mesmas regras do lacre: só exercícios liberados e só versões entregues até a data máxima;
+2. `buscar`: com as mesmas regras do lacre (só exercícios liberados e só versões entregues até a data máxima), passa
+   cada versão pelo download guardado do ENET (`chiocca.enet_guardado`, mudança c do mapa dos arquivos, decisão de
+   Roberto de 15/12/2026): a tabela consolidada (leitor congelado do estudo 1, só consolidado, emenda 8) e a escala da
+   página são guardadas no `dados-brutos` no mesmo dia, antes do uso, e só depois copiadas para `data/cache/enet`,
+   com o SHA-256 conferido; uma versão já guardada não é baixada de novo, só copiada. Com `--so-guardadas`, nada é
+   baixado: só as guardadas são copiadas, e as que faltam são contadas (o job manual do BR-03);
 3. remonta o armazém (`chiocca.v2.armazem.montar`), que copia as versões novas.
 
-Uso: python -m chiocca.v2.buscar_enet AAAA-MM-DD [exercicio ...] [--listar]
-     sem exercícios, todos os liberados; com --listar, só lista, sem rede.
+Uso: python -m chiocca.v2.buscar_enet AAAA-MM-DD [exercicio ...] --dados-brutos PASTA [--so-guardadas]
+     python -m chiocca.v2.buscar_enet AAAA-MM-DD [exercicio ...] --listar
+     sem exercícios, todos os liberados; com --listar, só lista, sem rede e sem o `dados-brutos`.
 """
 
 from __future__ import annotations
 
-import json
-import re
 import sys
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
-from chiocca import base, enet
+from chiocca import base, enet_guardado
 from chiocca.cvm import Fontes
+from chiocca.enet_guardado import escala_da_pagina  # noqa: F401  (a escala da página mora no download guardado)
 from chiocca.v2 import armazem
 from chiocca.v2.lacre import (
     DATA_REFERENCIA_MAXIMA,
@@ -57,79 +59,57 @@ def pendentes(
     return pd.DataFrame(linhas, columns=COLUNAS)
 
 
-def escala_da_pagina(pagina: str) -> str | None:
-    """Escala informada na página do ENET: "Reais Mil" é MIL; "Reais" sem "Mil" é UNIDADE; sem nenhum dos dois, nada."""
-    texto = enet._limpa(pagina)
-    if "Reais Mil" in texto:
-        return "MIL"
-    return "UNIDADE" if re.search(r"\bReais\b", texto) else None
-
-
-@contextmanager
-def _registrando_escala() -> Iterator[dict[str, str]]:
-    """Durante a busca, anota a escala de cada página lida pela rota do estudo 1, sem mudar o que ela grava."""
-    original = enet.parse_tabela
-    escalas: dict[str, str] = {}
-
-    def com_escala(pagina: str, demonstracao: str) -> pd.DataFrame:
-        esc = escala_da_pagina(pagina)
-        if esc is not None:
-            escalas[demonstracao] = esc
-        return original(pagina, demonstracao)
-
-    enet.parse_tabela = com_escala  # type: ignore[assignment]
-    try:
-        yield escalas
-    finally:
-        enet.parse_tabela = original  # type: ignore[assignment]
-
-
-def baixar_com_escala(cache: Path, num_doc: str, versao: int) -> pd.DataFrame:
-    """`chiocca.enet.baixa_para_cache` e, se a página informar, a escala em `<documento>_escala.json` (09/11/2026)."""
-    with _registrando_escala() as escalas:
-        d = enet.baixa_para_cache(cache, num_doc, versao)
-    if escalas:
-        (cache / f"{num_doc}_escala.json").write_text(json.dumps(escalas, sort_keys=True) + "\n", encoding="utf-8")
-    return d
-
-
 def buscar(
     lista: pd.DataFrame,
+    dados_brutos: Path,
     cache: Path = base.CACHE_ENET,
-    baixar: Callable[[Path, str, int], pd.DataFrame] = baixar_com_escala,
+    raiz: Path = enet_guardado.RAIZ,
+    so_guardadas: bool = False,
+    **kw: Any,
 ) -> pd.DataFrame:
-    """Baixa cada versão pendente para o cache do ENET. Devolve a lista com o resultado de cada uma."""
-    resultados = []
+    """Passa cada versão pendente pelo download guardado e a copia para o cache. Devolve a lista com o resultado de cada
+    uma: `baixado` (guardada agora), `ja_guardado`, `nao_guardado` (com `so_guardadas`) ou `falha: ...`."""
     for r in lista.itertuples(index=False):
         garantir_liberado(int(r.exercicio))
         if pd.to_datetime(r.dt_receb).date() > DATA_REFERENCIA_MAXIMA:
             raise ValueError(f"versão entregue depois de {DATA_REFERENCIA_MAXIMA}: só metadados ({r.num_doc})")
-        if enet.le_cache(cache, str(r.num_doc)) is not None:
-            resultados.append("ja_no_cache")
-            continue
-        try:
-            baixar(cache, str(r.num_doc), int(r.versao))
-            resultados.append("baixado")
-        except enet.FalhaENET as e:
-            resultados.append(f"falha: {e}")
+    pedidos = [(str(r.num_doc), int(r.versao)) for r in lista.itertuples(index=False)]
+    antes = set(enet_guardado.tabelas_guardadas(dados_brutos))
+    res = enet_guardado.guarda_tabelas(pedidos, dados_brutos, raiz, cache=cache, so_guardadas=so_guardadas,
+                                       com_escala=True, **kw)  # fmt: skip
+    falhas = {f["num_doc"]: f["erro"] for f in res["falhas"]}
+    faltam = {f["num_doc"] for f in res["nao_guardadas"]}
+    resultados = ["ja_guardado" if n in antes else "nao_guardado" if n in faltam
+                  else f"falha: {falhas[n]}" if n in falhas else "baixado" for n, _ in pedidos]  # fmt: skip
     return lista.assign(resultado=resultados)
 
 
 def main(argv: list[str]) -> pd.DataFrame:
-    listar = "--listar" in argv
-    args = [a for a in argv if a != "--listar"]
+    listar, so_guardadas = "--listar" in argv, "--so-guardadas" in argv
+    args = [a for a in argv if a not in ("--listar", "--so-guardadas")]
+    dados_brutos: Path | None = None
+    if "--dados-brutos" in args:
+        k = args.index("--dados-brutos")
+        if k + 1 >= len(args):
+            raise SystemExit(__doc__)
+        dados_brutos = Path(args[k + 1])
+        del args[k : k + 2]
     if not args:
         raise SystemExit(__doc__)
+    if not listar and dados_brutos is None:
+        raise SystemExit("a busca guarda no dados-brutos antes do uso: passe --dados-brutos PASTA (ou --listar)")
     anos = [int(a) for a in args[1:]] or list(range(armazem.PRIMEIRO_EXERCICIO, ULTIMO_EXERCICIO_LIBERADO + 1))
     lista = pendentes(armazem.FontesArmazem(), args[0], anos)
     print(lista.to_string(index=False) if not lista.empty else "nenhuma versão pendente", flush=True)
-    if listar or lista.empty:
+    if listar or lista.empty or dados_brutos is None:
         return lista
-    r = buscar(lista)
+    r = buscar(lista, dados_brutos, so_guardadas=so_guardadas)
     print(r[["num_doc", "resultado"]].to_string(index=False), flush=True)
-    if (r.resultado == "baixado").any():
+    if r.resultado.isin(["baixado", "ja_guardado"]).any():
         armazem.montar(Fontes(base.BRUTOS, base.CACHE_ENET))
         print("armazém remontado", flush=True)
+    if (r.resultado == "nao_guardado").any():
+        raise SystemExit(f"{int((r.resultado == 'nao_guardado').sum())} versões não guardadas no dados-brutos")
     return r
 
 

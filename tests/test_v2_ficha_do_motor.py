@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 
 import pytest
 
@@ -68,3 +69,24 @@ def test_readme_separa_correcao_e_efetividade(lang: str) -> None:
     assert readme.index(s["h_correcao"]) < readme.index(s["h_efetividade"]) < readme.index(s["nao_prova"])
     link = "docs/ficha-do-motor.md" if lang == "pt" else "docs/en/engine-card.md"
     assert link in s["efetividade"]
+
+
+def test_readme_data_da_execucao_do_invariante() -> None:
+    """Pedido de 15/12/2026: a frase do invariante no README leva a data real da execução, a da última regeração de
+    docs/armazenamento-temporal.md (pelo Git, que o CI traz inteiro). Se o invariante rodar de novo e regerar o
+    documento, este teste acusa a data velha."""
+    ultima = subprocess.run(
+        ["git", "log", "-1", "--format=%ad", "--date=short", "--", "docs/armazenamento-temporal.md"],
+        cwd=RAIZ,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    assert ultima == textos_readme.DATA_DO_INVARIANTE
+    for lang, frase in (
+        ("pt", "Na execução de 09/11/2026, o invariante reproduziu"),
+        ("en", "In the run of 2026-11-09, the invariant reproduced"),
+    ):
+        assert frase in textos_readme.separacao(lang)["correcao"]
+        readme = (RAIZ / ("README.md" if lang == "pt" else "README.en.md")).read_text(encoding="utf-8")
+        assert "reproduz o estudo 1." not in readme and "reproduces study 1." not in readme

@@ -1,0 +1,5224 @@
+{
+ "decisao": "2026-12-15",
+ "commit": "891d5994a47645ba2f6b1da87db3bcd0bc5aac96",
+ "numeros": "docs/resultados_numeros.json",
+ "folhas": 3886,
+ "secoes": {
+  "pre_registro": 2,
+  "execucao": 4,
+  "abertura_teste": 2,
+  "regras": 3,
+  "amostra": 4,
+  "marcas": 7,
+  "taxa": 168,
+  "por_sinal": 112,
+  "nao_calculaveis": 120,
+  "casos": 2306,
+  "acerto": 9,
+  "alarmes": 48,
+  "robustez": 151,
+  "emenda5": 290,
+  "americanas": 203,
+  "descritiva": 184,
+  "ficha_exemplo": 40,
+  "secundaria": 8,
+  "emenda_1": 53,
+  "emenda_3": 4,
+  "observacao": 154,
+  "previsoes": 14
+ },
+ "excluidas": [
+  [
+   "execucao",
+   "inicio_utc"
+  ],
+  [
+   "execucao",
+   "fim_utc"
+  ]
+ ],
+ "arquivos_registrados": 19,
+ "manifesto_07_11": {
+  "copias": 68,
+  "iguais_guardadas": 52,
+  "iguais_lidas": 24,
+  "iguais_nao_lidas": [
+   "fre_cia_aberta_2010.zip",
+   "fre_cia_aberta_2011.zip",
+   "fre_cia_aberta_2012.zip",
+   "fre_cia_aberta_2013.zip",
+   "fre_cia_aberta_2014.zip",
+   "fre_cia_aberta_2015.zip",
+   "fre_cia_aberta_2016.zip",
+   "fre_cia_aberta_2017.zip",
+   "fre_cia_aberta_2018.zip",
+   "fre_cia_aberta_2019.zip",
+   "fre_cia_aberta_2020.zip",
+   "fre_cia_aberta_2021.zip",
+   "ipe_cia_aberta_2010.zip",
+   "ipe_cia_aberta_2011.zip",
+   "ipe_cia_aberta_2012.zip",
+   "ipe_cia_aberta_2013.zip",
+   "ipe_cia_aberta_2014.zip",
+   "ipe_cia_aberta_2015.zip",
+   "ipe_cia_aberta_2016.zip",
+   "ipe_cia_aberta_2017.zip",
+   "ipe_cia_aberta_2018.zip",
+   "ipe_cia_aberta_2019.zip",
+   "ipe_cia_aberta_2020.zip",
+   "ipe_cia_aberta_2021.zip",
+   "ipe_cia_aberta_2022.zip",
+   "ipe_cia_aberta_2023.zip",
+   "ipe_cia_aberta_2024.zip",
+   "meta_cad_cia_aberta.txt"
+  ]
+ },
+ "entradas": [
+  {
+   "arquivo": "dfp_cia_aberta_2010.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2010.zip",
+   "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "sha256_07_11": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2011.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2011.zip",
+   "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+   "sha256_07_11": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2012.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2012.zip",
+   "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+   "sha256_07_11": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2013.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2013.zip",
+   "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+   "sha256_07_11": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2014.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2014.zip",
+   "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+   "sha256_07_11": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2015.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2015.zip",
+   "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+   "sha256_07_11": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2016.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2016.zip",
+   "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+   "sha256_07_11": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2017.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2017.zip",
+   "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+   "sha256_07_11": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2018.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2018.zip",
+   "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+   "sha256_07_11": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2019.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2019.zip",
+   "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+   "sha256_07_11": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2020.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2020.zip",
+   "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+   "sha256_07_11": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2021.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2021.zip",
+   "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+   "sha256_07_11": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2022.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2022.zip",
+   "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+   "sha256_07_11": "0a40fd3cf0f151e0e2f8b608426768958324308e3dfc9c462c35d5a212036c9e",
+   "igual_a_07_11": false
+  },
+  {
+   "arquivo": "dfp_cia_aberta_2023.zip",
+   "caminho": "brutos/2026-11-23/dfp_cia_aberta_2023.zip",
+   "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+   "sha256_07_11": "76502c1044a51fa688a748aeca1a0325b47c670da99f2c7044e5accdad2c3cca",
+   "igual_a_07_11": false
+  },
+  {
+   "arquivo": "fca_cia_aberta_2010.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2010.zip",
+   "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+   "sha256_07_11": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2011.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2011.zip",
+   "sha256": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+   "sha256_07_11": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2012.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2012.zip",
+   "sha256": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+   "sha256_07_11": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2013.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2013.zip",
+   "sha256": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+   "sha256_07_11": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2014.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2014.zip",
+   "sha256": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+   "sha256_07_11": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2015.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2015.zip",
+   "sha256": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+   "sha256_07_11": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2016.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2016.zip",
+   "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+   "sha256_07_11": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2017.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2017.zip",
+   "sha256": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+   "sha256_07_11": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2018.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2018.zip",
+   "sha256": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+   "sha256_07_11": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2019.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2019.zip",
+   "sha256": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+   "sha256_07_11": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2020.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2020.zip",
+   "sha256": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+   "sha256_07_11": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2021.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2021.zip",
+   "sha256": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+   "sha256_07_11": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+   "igual_a_07_11": true
+  },
+  {
+   "arquivo": "fca_cia_aberta_2022.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2022.zip",
+   "sha256": "653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd",
+   "sha256_07_11": "1cf67f61d3fae38ae09e4bc333c9dada9eb30617abf4128350a23d5b0e4edeea",
+   "igual_a_07_11": false
+  },
+  {
+   "arquivo": "fca_cia_aberta_2023.zip",
+   "caminho": "brutos/2026-11-23/fca_cia_aberta_2023.zip",
+   "sha256": "35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57",
+   "sha256_07_11": "62b09231d90e9140f1fa17b36432c24e50e80eaf684ba8cdbadc74626b8956a7",
+   "igual_a_07_11": false
+  },
+  {
+   "arquivo": "cad_cia_aberta.csv",
+   "caminho": "brutos/2026-11-23/cad_cia_aberta.csv",
+   "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+   "sha256_07_11": "0068866ab4488bd6110209d05243006085ee34234eef4d5b4bc0207d750f874c",
+   "igual_a_07_11": false
+  }
+ ],
+ "resultado": {
+  "inicio_utc": "2026-12-15T11:49:33+00:00",
+  "fim_utc": "2026-12-15T11:52:13+00:00",
+  "arquivos_registrados_conferidos": 19,
+  "parou": {
+   "etapa": "enet",
+   "pedidas": 364,
+   "guardadas": 154,
+   "faltam": [
+    {
+     "num_doc": "5489",
+     "versao": 1
+    },
+    {
+     "num_doc": "5656",
+     "versao": 1
+    },
+    {
+     "num_doc": "5731",
+     "versao": 1
+    },
+    {
+     "num_doc": "5914",
+     "versao": 1
+    },
+    {
+     "num_doc": "6111",
+     "versao": 1
+    },
+    {
+     "num_doc": "6347",
+     "versao": 4
+    },
+    {
+     "num_doc": "11610",
+     "versao": 2
+    },
+    {
+     "num_doc": "14563",
+     "versao": 1
+    },
+    {
+     "num_doc": "14583",
+     "versao": 2
+    },
+    {
+     "num_doc": "14773",
+     "versao": 1
+    },
+    {
+     "num_doc": "15032",
+     "versao": 1
+    },
+    {
+     "num_doc": "15099",
+     "versao": 1
+    },
+    {
+     "num_doc": "15225",
+     "versao": 1
+    },
+    {
+     "num_doc": "15230",
+     "versao": 3
+    },
+    {
+     "num_doc": "15425",
+     "versao": 1
+    },
+    {
+     "num_doc": "15872",
+     "versao": 1
+    },
+    {
+     "num_doc": "15889",
+     "versao": 2
+    },
+    {
+     "num_doc": "16196",
+     "versao": 1
+    },
+    {
+     "num_doc": "16538",
+     "versao": 1
+    },
+    {
+     "num_doc": "16561",
+     "versao": 1
+    },
+    {
+     "num_doc": "24535",
+     "versao": 1
+    },
+    {
+     "num_doc": "24542",
+     "versao": 1
+    },
+    {
+     "num_doc": "24646",
+     "versao": 3
+    },
+    {
+     "num_doc": "24811",
+     "versao": 2
+    },
+    {
+     "num_doc": "24850",
+     "versao": 1
+    },
+    {
+     "num_doc": "25178",
+     "versao": 2
+    },
+    {
+     "num_doc": "25373",
+     "versao": 2
+    },
+    {
+     "num_doc": "25692",
+     "versao": 1
+    },
+    {
+     "num_doc": "25933",
+     "versao": 2
+    },
+    {
+     "num_doc": "30100",
+     "versao": 2
+    },
+    {
+     "num_doc": "31274",
+     "versao": 1
+    },
+    {
+     "num_doc": "34905",
+     "versao": 1
+    },
+    {
+     "num_doc": "34940",
+     "versao": 1
+    },
+    {
+     "num_doc": "35427",
+     "versao": 1
+    },
+    {
+     "num_doc": "35576",
+     "versao": 1
+    },
+    {
+     "num_doc": "35852",
+     "versao": 1
+    },
+    {
+     "num_doc": "35994",
+     "versao": 1
+    },
+    {
+     "num_doc": "36083",
+     "versao": 2
+    },
+    {
+     "num_doc": "36474",
+     "versao": 1
+    },
+    {
+     "num_doc": "44619",
+     "versao": 2
+    },
+    {
+     "num_doc": "44922",
+     "versao": 1
+    },
+    {
+     "num_doc": "45032",
+     "versao": 1
+    },
+    {
+     "num_doc": "45616",
+     "versao": 1
+    },
+    {
+     "num_doc": "45746",
+     "versao": 1
+    },
+    {
+     "num_doc": "45906",
+     "versao": 1
+    },
+    {
+     "num_doc": "53543",
+     "versao": 1
+    },
+    {
+     "num_doc": "53578",
+     "versao": 1
+    },
+    {
+     "num_doc": "53610",
+     "versao": 1
+    },
+    {
+     "num_doc": "53731",
+     "versao": 1
+    },
+    {
+     "num_doc": "53836",
+     "versao": 1
+    },
+    {
+     "num_doc": "53997",
+     "versao": 1
+    },
+    {
+     "num_doc": "54131",
+     "versao": 1
+    },
+    {
+     "num_doc": "54521",
+     "versao": 2
+    },
+    {
+     "num_doc": "54543",
+     "versao": 1
+    },
+    {
+     "num_doc": "54668",
+     "versao": 1
+    },
+    {
+     "num_doc": "54670",
+     "versao": 3
+    },
+    {
+     "num_doc": "54869",
+     "versao": 1
+    },
+    {
+     "num_doc": "54916",
+     "versao": 1
+    },
+    {
+     "num_doc": "54973",
+     "versao": 2
+    },
+    {
+     "num_doc": "55088",
+     "versao": 2
+    },
+    {
+     "num_doc": "62483",
+     "versao": 2
+    },
+    {
+     "num_doc": "62614",
+     "versao": 1
+    },
+    {
+     "num_doc": "62710",
+     "versao": 1
+    },
+    {
+     "num_doc": "62839",
+     "versao": 1
+    },
+    {
+     "num_doc": "63076",
+     "versao": 2
+    },
+    {
+     "num_doc": "63099",
+     "versao": 4
+    },
+    {
+     "num_doc": "63120",
+     "versao": 2
+    },
+    {
+     "num_doc": "63139",
+     "versao": 1
+    },
+    {
+     "num_doc": "63482",
+     "versao": 1
+    },
+    {
+     "num_doc": "63486",
+     "versao": 1
+    },
+    {
+     "num_doc": "63492",
+     "versao": 1
+    },
+    {
+     "num_doc": "63622",
+     "versao": 1
+    },
+    {
+     "num_doc": "63753",
+     "versao": 1
+    },
+    {
+     "num_doc": "63825",
+     "versao": 1
+    },
+    {
+     "num_doc": "63836",
+     "versao": 1
+    },
+    {
+     "num_doc": "63891",
+     "versao": 3
+    },
+    {
+     "num_doc": "63902",
+     "versao": 1
+    },
+    {
+     "num_doc": "63909",
+     "versao": 1
+    },
+    {
+     "num_doc": "63943",
+     "versao": 1
+    },
+    {
+     "num_doc": "64047",
+     "versao": 1
+    },
+    {
+     "num_doc": "64174",
+     "versao": 4
+    },
+    {
+     "num_doc": "64527",
+     "versao": 1
+    },
+    {
+     "num_doc": "71213",
+     "versao": 1
+    },
+    {
+     "num_doc": "71428",
+     "versao": 1
+    },
+    {
+     "num_doc": "71561",
+     "versao": 2
+    },
+    {
+     "num_doc": "71658",
+     "versao": 1
+    },
+    {
+     "num_doc": "71782",
+     "versao": 3
+    },
+    {
+     "num_doc": "71795",
+     "versao": 1
+    },
+    {
+     "num_doc": "71851",
+     "versao": 1
+    },
+    {
+     "num_doc": "71894",
+     "versao": 1
+    },
+    {
+     "num_doc": "71980",
+     "versao": 1
+    },
+    {
+     "num_doc": "72318",
+     "versao": 1
+    },
+    {
+     "num_doc": "72337",
+     "versao": 1
+    },
+    {
+     "num_doc": "72557",
+     "versao": 1
+    },
+    {
+     "num_doc": "72857",
+     "versao": 1
+    },
+    {
+     "num_doc": "72869",
+     "versao": 1
+    },
+    {
+     "num_doc": "72993",
+     "versao": 1
+    },
+    {
+     "num_doc": "73014",
+     "versao": 1
+    },
+    {
+     "num_doc": "73070",
+     "versao": 1
+    },
+    {
+     "num_doc": "73074",
+     "versao": 2
+    },
+    {
+     "num_doc": "73112",
+     "versao": 1
+    },
+    {
+     "num_doc": "73284",
+     "versao": 1
+    },
+    {
+     "num_doc": "80730",
+     "versao": 1
+    },
+    {
+     "num_doc": "80785",
+     "versao": 1
+    },
+    {
+     "num_doc": "80865",
+     "versao": 2
+    },
+    {
+     "num_doc": "80934",
+     "versao": 1
+    },
+    {
+     "num_doc": "81412",
+     "versao": 1
+    },
+    {
+     "num_doc": "81415",
+     "versao": 1
+    },
+    {
+     "num_doc": "81418",
+     "versao": 1
+    },
+    {
+     "num_doc": "81667",
+     "versao": 1
+    },
+    {
+     "num_doc": "81691",
+     "versao": 1
+    },
+    {
+     "num_doc": "81846",
+     "versao": 2
+    },
+    {
+     "num_doc": "81847",
+     "versao": 1
+    },
+    {
+     "num_doc": "81848",
+     "versao": 2
+    },
+    {
+     "num_doc": "81860",
+     "versao": 1
+    },
+    {
+     "num_doc": "81879",
+     "versao": 2
+    },
+    {
+     "num_doc": "81920",
+     "versao": 1
+    },
+    {
+     "num_doc": "81945",
+     "versao": 4
+    },
+    {
+     "num_doc": "82446",
+     "versao": 2
+    },
+    {
+     "num_doc": "82502",
+     "versao": 2
+    },
+    {
+     "num_doc": "90922",
+     "versao": 1
+    },
+    {
+     "num_doc": "90948",
+     "versao": 1
+    },
+    {
+     "num_doc": "91057",
+     "versao": 1
+    },
+    {
+     "num_doc": "91094",
+     "versao": 1
+    },
+    {
+     "num_doc": "91182",
+     "versao": 2
+    },
+    {
+     "num_doc": "91273",
+     "versao": 1
+    },
+    {
+     "num_doc": "91363",
+     "versao": 1
+    },
+    {
+     "num_doc": "91508",
+     "versao": 1
+    },
+    {
+     "num_doc": "91558",
+     "versao": 1
+    },
+    {
+     "num_doc": "91563",
+     "versao": 1
+    },
+    {
+     "num_doc": "91626",
+     "versao": 1
+    },
+    {
+     "num_doc": "91852",
+     "versao": 1
+    },
+    {
+     "num_doc": "91911",
+     "versao": 2
+    },
+    {
+     "num_doc": "91963",
+     "versao": 1
+    },
+    {
+     "num_doc": "92005",
+     "versao": 1
+    },
+    {
+     "num_doc": "92066",
+     "versao": 1
+    },
+    {
+     "num_doc": "92122",
+     "versao": 2
+    },
+    {
+     "num_doc": "92208",
+     "versao": 2
+    },
+    {
+     "num_doc": "92412",
+     "versao": 1
+    },
+    {
+     "num_doc": "94365",
+     "versao": 2
+    },
+    {
+     "num_doc": "100011",
+     "versao": 1
+    },
+    {
+     "num_doc": "100096",
+     "versao": 1
+    },
+    {
+     "num_doc": "100122",
+     "versao": 1
+    },
+    {
+     "num_doc": "100140",
+     "versao": 1
+    },
+    {
+     "num_doc": "100981",
+     "versao": 1
+    },
+    {
+     "num_doc": "101033",
+     "versao": 1
+    },
+    {
+     "num_doc": "101043",
+     "versao": 1
+    },
+    {
+     "num_doc": "102325",
+     "versao": 1
+    },
+    {
+     "num_doc": "102340",
+     "versao": 1
+    },
+    {
+     "num_doc": "102601",
+     "versao": 1
+    },
+    {
+     "num_doc": "102606",
+     "versao": 1
+    },
+    {
+     "num_doc": "102620",
+     "versao": 2
+    },
+    {
+     "num_doc": "102657",
+     "versao": 1
+    },
+    {
+     "num_doc": "102706",
+     "versao": 2
+    },
+    {
+     "num_doc": "111573",
+     "versao": 1
+    },
+    {
+     "num_doc": "111793",
+     "versao": 1
+    },
+    {
+     "num_doc": "111885",
+     "versao": 2
+    },
+    {
+     "num_doc": "112389",
+     "versao": 1
+    },
+    {
+     "num_doc": "112461",
+     "versao": 1
+    },
+    {
+     "num_doc": "112586",
+     "versao": 2
+    },
+    {
+     "num_doc": "112593",
+     "versao": 1
+    },
+    {
+     "num_doc": "112673",
+     "versao": 1
+    },
+    {
+     "num_doc": "112681",
+     "versao": 1
+    },
+    {
+     "num_doc": "112709",
+     "versao": 2
+    },
+    {
+     "num_doc": "112806",
+     "versao": 1
+    },
+    {
+     "num_doc": "112887",
+     "versao": 1
+    },
+    {
+     "num_doc": "112928",
+     "versao": 4
+    },
+    {
+     "num_doc": "112949",
+     "versao": 1
+    },
+    {
+     "num_doc": "113023",
+     "versao": 1
+    },
+    {
+     "num_doc": "113035",
+     "versao": 1
+    },
+    {
+     "num_doc": "113074",
+     "versao": 2
+    },
+    {
+     "num_doc": "113171",
+     "versao": 1
+    },
+    {
+     "num_doc": "113249",
+     "versao": 3
+    },
+    {
+     "num_doc": "113359",
+     "versao": 1
+    },
+    {
+     "num_doc": "113449",
+     "versao": 1
+    },
+    {
+     "num_doc": "113486",
+     "versao": 1
+    },
+    {
+     "num_doc": "120419",
+     "versao": 1
+    },
+    {
+     "num_doc": "123445",
+     "versao": 1
+    },
+    {
+     "num_doc": "123854",
+     "versao": 1
+    },
+    {
+     "num_doc": "123919",
+     "versao": 2
+    },
+    {
+     "num_doc": "123983",
+     "versao": 1
+    },
+    {
+     "num_doc": "123990",
+     "versao": 1
+    },
+    {
+     "num_doc": "123998",
+     "versao": 2
+    },
+    {
+     "num_doc": "124189",
+     "versao": 3
+    },
+    {
+     "num_doc": "124210",
+     "versao": 1
+    },
+    {
+     "num_doc": "124262",
+     "versao": 1
+    },
+    {
+     "num_doc": "124360",
+     "versao": 1
+    },
+    {
+     "num_doc": "124521",
+     "versao": 1
+    },
+    {
+     "num_doc": "124592",
+     "versao": 1
+    },
+    {
+     "num_doc": "124707",
+     "versao": 1
+    },
+    {
+     "num_doc": "124864",
+     "versao": 2
+    },
+    {
+     "num_doc": "124911",
+     "versao": 3
+    },
+    {
+     "num_doc": "124943",
+     "versao": 1
+    },
+    {
+     "num_doc": "133901",
+     "versao": 1
+    },
+    {
+     "num_doc": "133958",
+     "versao": 1
+    },
+    {
+     "num_doc": "134435",
+     "versao": 1
+    },
+    {
+     "num_doc": "134538",
+     "versao": 1
+    },
+    {
+     "num_doc": "134712",
+     "versao": 1
+    },
+    {
+     "num_doc": "134753",
+     "versao": 1
+    },
+    {
+     "num_doc": "134770",
+     "versao": 2
+    },
+    {
+     "num_doc": "134858",
+     "versao": 1
+    },
+    {
+     "num_doc": "135029",
+     "versao": 2
+    },
+    {
+     "num_doc": "135035",
+     "versao": 1
+    },
+    {
+     "num_doc": "135091",
+     "versao": 1
+    },
+    {
+     "num_doc": "135220",
+     "versao": 1
+    },
+    {
+     "num_doc": "135283",
+     "versao": 2
+    },
+    {
+     "num_doc": "135370",
+     "versao": 1
+    },
+    {
+     "num_doc": "135604",
+     "versao": 1
+    },
+    {
+     "num_doc": "135967",
+     "versao": 1
+    },
+    {
+     "num_doc": "136001",
+     "versao": 1
+    }
+   ]
+  }
+ },
+ "emenda": {
+  "decisao": "2026-12-15",
+  "palavras": {
+   "pt": [
+    "as entradas são as cópias guardadas: as de 07/11 que sobraram ou foram recuperadas; no lugar das outras, as de 23/11; as 154 versões do ENET de 23 e 24/11; e as 210 de 15/12",
+    "o que o teste mostra: se as cópias guardadas hoje reproduzem cada número registrado do estudo 1, e não que as cópias de 07/11 reproduziriam",
+    "a evidência a favor de os documentos do ENET não mudarem: no item 3, o documento 112049 do ENET e os três do IPE voltaram com os mesmos bytes. É evidência, não prova."
+   ],
+   "en": [
+    "the inputs are the kept copies: the ones of 07/11 that remained or were recovered; in place of the others, the ones of 23/11; the 154 ENET versions of 23 and 24/11; and the 210 of 15/12",
+    "what the test shows: whether the copies kept today reproduce every registered number of study 1, and not that the copies of 07/11 would",
+    "the evidence in favour of the ENET documents not changing: in item 3, ENET document 112049 and the three IPE ones came back with the same bytes. It is evidence, not proof."
+   ]
+  },
+  "manifesto_do_enet": "data/enet_manifesto.csv",
+  "enet_por_data": {
+   "2026-11-23": 117,
+   "2026-11-24": 37,
+   "2026-12-15": 210
+  },
+  "enet": [
+   {
+    "num_doc": "4728",
+    "caminho": "brutos/2026-11-23/enet/4728_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "4749",
+    "caminho": "brutos/2026-11-23/enet/4749_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "4803",
+    "caminho": "brutos/2026-11-23/enet/4803_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "4936",
+    "caminho": "brutos/2026-11-23/enet/4936_con.csv",
+    "sha256": "5eb15125b85855449aab57411365106468a8802091f598e5cbe64a8cb95209a9"
+   },
+   {
+    "num_doc": "4962",
+    "caminho": "brutos/2026-11-23/enet/4962_con.csv",
+    "sha256": "19e34d30fc3f50155b274257a6f04f40d4f4274f6013b2fd90e37eda2af21bef"
+   },
+   {
+    "num_doc": "5077",
+    "caminho": "brutos/2026-11-23/enet/5077_con.csv",
+    "sha256": "dd5f704fcad806d15d6ba9652b4199e5b9861b05b5649d5e1a7d61356170a302"
+   },
+   {
+    "num_doc": "5111",
+    "caminho": "brutos/2026-11-23/enet/5111_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "5205",
+    "caminho": "brutos/2026-11-23/enet/5205_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "5230",
+    "caminho": "brutos/2026-11-23/enet/5230_con.csv",
+    "sha256": "a3935d23d9142780656fe0b4f5a8c3ce5e3681b340f54d28414b19e8a9137a77"
+   },
+   {
+    "num_doc": "5293",
+    "caminho": "brutos/2026-11-23/enet/5293_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "5309",
+    "caminho": "brutos/2026-11-23/enet/5309_con.csv",
+    "sha256": "50c7c8953e03f326fd41a4382e7bf93a9069d968e4f7b633b9b5e60566bb4c69"
+   },
+   {
+    "num_doc": "5311",
+    "caminho": "brutos/2026-11-23/enet/5311_con.csv",
+    "sha256": "bcc452c443c3ec01657ae98b164d509b65abd96bb2bc0ade58956d11fe0aaec7"
+   },
+   {
+    "num_doc": "5369",
+    "caminho": "brutos/2026-11-23/enet/5369_con.csv",
+    "sha256": "e9808830a0582aab39d79a991b08c5bc1dd6a446d9f89352c0727556a8739e5c"
+   },
+   {
+    "num_doc": "5406",
+    "caminho": "brutos/2026-11-24/enet/5406_con.csv",
+    "sha256": "d43fd2f5684cb2f82e0ff95841390e72c5c5cc4be03016540fd1e6b6aad200b6"
+   },
+   {
+    "num_doc": "5444",
+    "caminho": "brutos/2026-11-23/enet/5444_con.csv",
+    "sha256": "79213a7d6f8b82e372396b5ceaced1b6a8273826fcdf998d88dfe43be7d3305b"
+   },
+   {
+    "num_doc": "5479",
+    "caminho": "brutos/2026-11-23/enet/5479_con.csv",
+    "sha256": "d219823b43a1f1c93ae5e0aa6b16a5b8cc2bd295ffb50f1c77e2f0e0682c7294"
+   },
+   {
+    "num_doc": "5480",
+    "caminho": "brutos/2026-11-23/enet/5480_con.csv",
+    "sha256": "c81812f343f25702b61265d53dd58d9fea4d4ecea8e8a6fb46bf386f85a7de0f"
+   },
+   {
+    "num_doc": "5489",
+    "caminho": "brutos/2026-12-15/enet/5489_con.csv",
+    "sha256": "027e18b1694623f1d4069ed84dbea7c274a14352f5841d139857b76e88548f13"
+   },
+   {
+    "num_doc": "5491",
+    "caminho": "brutos/2026-11-23/enet/5491_con.csv",
+    "sha256": "185a281a067f159fc60b4d30640cdcd3c9990f280b7a240efba9800ffc7b6286"
+   },
+   {
+    "num_doc": "5494",
+    "caminho": "brutos/2026-11-23/enet/5494_con.csv",
+    "sha256": "a36e2b00bf042ae76d94432dea4d122ae27c911adda7823b2371bb82710521df"
+   },
+   {
+    "num_doc": "5519",
+    "caminho": "brutos/2026-11-24/enet/5519_con.csv",
+    "sha256": "30d4ad37c57c6ec3d0beb2ee39b59d69676676a2ad651c3b836df6a832e654ca"
+   },
+   {
+    "num_doc": "5525",
+    "caminho": "brutos/2026-11-23/enet/5525_con.csv",
+    "sha256": "14710fc326c7fdbbde23d74106cca723d3b7334a27892d8707973a697983e0b8"
+   },
+   {
+    "num_doc": "5564",
+    "caminho": "brutos/2026-11-23/enet/5564_con.csv",
+    "sha256": "d252cb80c20815b9e98576f028662a93ef5be5cf8662afcaf6b11fa217a68b70"
+   },
+   {
+    "num_doc": "5602",
+    "caminho": "brutos/2026-11-23/enet/5602_con.csv",
+    "sha256": "199e046a0f803afd5e01b9a120b572f14437fcc97e92a0553a62f45005fc00b8"
+   },
+   {
+    "num_doc": "5617",
+    "caminho": "brutos/2026-11-23/enet/5617_con.csv",
+    "sha256": "81f589c06c8ff91539622847bc185dd5e85d0cd0cbf2613fee984ff502e3a9c1"
+   },
+   {
+    "num_doc": "5637",
+    "caminho": "brutos/2026-11-24/enet/5637_con.csv",
+    "sha256": "f1211b55a5120b11dfd83b9ce2044afe355679fb57ac3640d875d82935ed6a07"
+   },
+   {
+    "num_doc": "5641",
+    "caminho": "brutos/2026-11-23/enet/5641_con.csv",
+    "sha256": "dce51eb0ac2498366185da4bffdc319c0197f8fd8827f7b490d2e9374997b781"
+   },
+   {
+    "num_doc": "5643",
+    "caminho": "brutos/2026-11-24/enet/5643_con.csv",
+    "sha256": "85ff71f1a04d3eb57b33dc0c68d30732af1837f42dfa0c91662eeb5df9f3c5d4"
+   },
+   {
+    "num_doc": "5656",
+    "caminho": "brutos/2026-12-15/enet/5656_con.csv",
+    "sha256": "fba9857b2b3f417b78a8f8bfbc2166a4edac485040a084c3636e52c7bc594673"
+   },
+   {
+    "num_doc": "5731",
+    "caminho": "brutos/2026-12-15/enet/5731_con.csv",
+    "sha256": "8c5532d7c19ca26fc96f5bf9afcca9777eb829860609785790b22f29631cdc1d"
+   },
+   {
+    "num_doc": "5754",
+    "caminho": "brutos/2026-11-24/enet/5754_con.csv",
+    "sha256": "53983cd3448d0934f64f7ba16d4496a2a01e40a1c164b44b2c55149e956b39e8"
+   },
+   {
+    "num_doc": "5757",
+    "caminho": "brutos/2026-11-23/enet/5757_con.csv",
+    "sha256": "6bb843b2814c8f63438355658536aa8f4f490d5d134f8b49be339578ac684b79"
+   },
+   {
+    "num_doc": "5777",
+    "caminho": "brutos/2026-11-23/enet/5777_con.csv",
+    "sha256": "20da9ea683d1f63508ceb17cb590c987f57da1a482062bcf4be7dc14a7658d4f"
+   },
+   {
+    "num_doc": "5885",
+    "caminho": "brutos/2026-11-23/enet/5885_con.csv",
+    "sha256": "050e8ee716236cbe82001afe5f08b82906aa8d04fe80e6df718c5e5e52afba56"
+   },
+   {
+    "num_doc": "5890",
+    "caminho": "brutos/2026-11-23/enet/5890_con.csv",
+    "sha256": "11eba20b0e305f1baeff1cccd7806cb60826a9b134def96210b5ad4d16e5f01b"
+   },
+   {
+    "num_doc": "5914",
+    "caminho": "brutos/2026-12-15/enet/5914_con.csv",
+    "sha256": "ee88a5ee46f85585753aaab810fc30a552ebcfdd96bd74c75b7f661e165cec86"
+   },
+   {
+    "num_doc": "6049",
+    "caminho": "brutos/2026-11-23/enet/6049_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "6111",
+    "caminho": "brutos/2026-12-15/enet/6111_con.csv",
+    "sha256": "4e7cfa41f168ea33000ebbf0bf8defacdec4a8a412c9818258219669a18d6b52"
+   },
+   {
+    "num_doc": "6178",
+    "caminho": "brutos/2026-11-23/enet/6178_con.csv",
+    "sha256": "84a3f16c838e650a1316f2719f158f8af8dc40e27873d83b8bbbe769af31513e"
+   },
+   {
+    "num_doc": "6280",
+    "caminho": "brutos/2026-11-23/enet/6280_con.csv",
+    "sha256": "a621f9e7b4c31584153349af489ab4f828da7b15de37ca22642c79eb8e57c8b4"
+   },
+   {
+    "num_doc": "6291",
+    "caminho": "brutos/2026-11-23/enet/6291_con.csv",
+    "sha256": "ed8127f1f7525c28e20d2f3972a4ccf48acd43e6fe9cec74adfc796a910e4b22"
+   },
+   {
+    "num_doc": "6294",
+    "caminho": "brutos/2026-11-23/enet/6294_con.csv",
+    "sha256": "ef6931d955e61dea226f50ec37aa8b6770fcb124e67447c41333ae18505fcae1"
+   },
+   {
+    "num_doc": "6344",
+    "caminho": "brutos/2026-11-23/enet/6344_con.csv",
+    "sha256": "8e24ea0e5e3ec6307c7c14bfbd42da65610911e159d450749eb8e8148be40c4a"
+   },
+   {
+    "num_doc": "6347",
+    "caminho": "brutos/2026-12-15/enet/6347_con.csv",
+    "sha256": "e353b3fc72b70d9b3530ed676d796d8d5c7b6b801bde1a37b51ac72b78a0ab1d"
+   },
+   {
+    "num_doc": "6383",
+    "caminho": "brutos/2026-11-24/enet/6383_con.csv",
+    "sha256": "05254b1b7721c0bd7d9d9d780347e0d278314f6b9fe84588434c7f8175bd24ae"
+   },
+   {
+    "num_doc": "6404",
+    "caminho": "brutos/2026-11-23/enet/6404_con.csv",
+    "sha256": "27abf32de0022b5139e93cf05ea5dd59e8914e6b1589f3db8596a14118e1184a"
+   },
+   {
+    "num_doc": "6547",
+    "caminho": "brutos/2026-11-24/enet/6547_con.csv",
+    "sha256": "7cb08ef36de413ff12fc481383549edd52b05cf290eb5524567901851160a121"
+   },
+   {
+    "num_doc": "6570",
+    "caminho": "brutos/2026-11-23/enet/6570_con.csv",
+    "sha256": "7ff89c8852a3a89078b023cece64dfc4beec62df659495166900063a2fbc4d8d"
+   },
+   {
+    "num_doc": "6590",
+    "caminho": "brutos/2026-11-23/enet/6590_con.csv",
+    "sha256": "cf74b0efeec0f7236606ba880f545d994a3bbc23e4ce317aaac7ab275fadc079"
+   },
+   {
+    "num_doc": "6608",
+    "caminho": "brutos/2026-11-23/enet/6608_con.csv",
+    "sha256": "12d55ba445ee5aa2bfb9263edf7d65ceac51ddb073187d31ceb30a9897196b30"
+   },
+   {
+    "num_doc": "6657",
+    "caminho": "brutos/2026-11-23/enet/6657_con.csv",
+    "sha256": "d8430e98e93cfda9372c205ea2798659d0403754fefefe2cf40c30c9ca4b2943"
+   },
+   {
+    "num_doc": "6745",
+    "caminho": "brutos/2026-11-23/enet/6745_con.csv",
+    "sha256": "2e1606849618674302d1f88e982c42bc98f57067cdeb1970655f180ae4b03443"
+   },
+   {
+    "num_doc": "6769",
+    "caminho": "brutos/2026-11-23/enet/6769_con.csv",
+    "sha256": "5f594d0b351ef0a5efc8b26776aebd4788ce13bd4de73a705398164fe51bb13c"
+   },
+   {
+    "num_doc": "11610",
+    "caminho": "brutos/2026-12-15/enet/11610_con.csv",
+    "sha256": "a064c6e4abebe2869457eeac5597b69883dbf2781ce278c0127d17b110620b50"
+   },
+   {
+    "num_doc": "14118",
+    "caminho": "brutos/2026-11-23/enet/14118_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "14369",
+    "caminho": "brutos/2026-11-23/enet/14369_con.csv",
+    "sha256": "b9dca2674ebd847e1127954a69a364d2355640e9ad433e66e309f7c62473d73c"
+   },
+   {
+    "num_doc": "14391",
+    "caminho": "brutos/2026-11-23/enet/14391_con.csv",
+    "sha256": "bc20de3bd31fcc02cbe385489f45c3c568d0a93c7e3e9caea79d3cdfe2cf3cbe"
+   },
+   {
+    "num_doc": "14471",
+    "caminho": "brutos/2026-11-23/enet/14471_con.csv",
+    "sha256": "1090a3e27daad977c97314a95d6baac9611177f6337bf57ea2d621c3d2f1f42f"
+   },
+   {
+    "num_doc": "14563",
+    "caminho": "brutos/2026-12-15/enet/14563_con.csv",
+    "sha256": "172055a9b7f22460bf00ce6736b302adeec324b2753a8366677c1debf62b8b44"
+   },
+   {
+    "num_doc": "14583",
+    "caminho": "brutos/2026-12-15/enet/14583_con.csv",
+    "sha256": "2f6f3ce511b1329b207ab90855e65cde08e92ad1eee6ebdefe153d076db3847e"
+   },
+   {
+    "num_doc": "14613",
+    "caminho": "brutos/2026-11-23/enet/14613_con.csv",
+    "sha256": "cf61e4aa0be71cfa73d89b47974784ec23d66a9a3e4e724b1d198c1e1859e68c"
+   },
+   {
+    "num_doc": "14641",
+    "caminho": "brutos/2026-11-23/enet/14641_con.csv",
+    "sha256": "1f04aa579eaffc344c9f899c734f3400c044ff4fc5765379556422a3f17034dd"
+   },
+   {
+    "num_doc": "14650",
+    "caminho": "brutos/2026-11-23/enet/14650_con.csv",
+    "sha256": "c69e5d95662f15954d3d49ec5de491bf2cd3b9c3627d00467ca5472c9e0c4e52"
+   },
+   {
+    "num_doc": "14773",
+    "caminho": "brutos/2026-12-15/enet/14773_con.csv",
+    "sha256": "e3cca0a00d6c39fbd506ffdf956d6e8f4a90e5de2dda095b9f6b8971e84f76e5"
+   },
+   {
+    "num_doc": "14826",
+    "caminho": "brutos/2026-11-23/enet/14826_con.csv",
+    "sha256": "e3923895388292030f07971704ece3d95ec831fd35aacd53c907fd36b1940c8f"
+   },
+   {
+    "num_doc": "14953",
+    "caminho": "brutos/2026-11-23/enet/14953_con.csv",
+    "sha256": "12e426b9def8b9b7c653f64e0971dad4bc567912391afad513ee73dddb5ac95e"
+   },
+   {
+    "num_doc": "14976",
+    "caminho": "brutos/2026-11-23/enet/14976_con.csv",
+    "sha256": "4373044b59e348cfcad20ace5d7d42fb74b49dc0b3c5895e18d152ca4267401a"
+   },
+   {
+    "num_doc": "15004",
+    "caminho": "brutos/2026-11-23/enet/15004_con.csv",
+    "sha256": "0ec32bee7b552eb81e654bf7dfad0077043e8553c54f3b4078270a016c8077f4"
+   },
+   {
+    "num_doc": "15032",
+    "caminho": "brutos/2026-12-15/enet/15032_con.csv",
+    "sha256": "b4de6a66bdabeaa4d39aa1770513064cb11623e013faddb0a62053541c35445a"
+   },
+   {
+    "num_doc": "15034",
+    "caminho": "brutos/2026-11-23/enet/15034_con.csv",
+    "sha256": "715cd7e9a7f0d32600eb2117c22603152a3e68177a5f5e1da9ab310ae1ced6d1"
+   },
+   {
+    "num_doc": "15057",
+    "caminho": "brutos/2026-11-23/enet/15057_con.csv",
+    "sha256": "e32a74f0be14e011de35fc26461b1122c9ab853f7931422356803c0a0c50abf8"
+   },
+   {
+    "num_doc": "15099",
+    "caminho": "brutos/2026-12-15/enet/15099_con.csv",
+    "sha256": "6c74377e275b353cf22778bc609162c4ba46a64db4b11461687958cf07110810"
+   },
+   {
+    "num_doc": "15104",
+    "caminho": "brutos/2026-11-23/enet/15104_con.csv",
+    "sha256": "09799b5ae6994d037b1f81d07f30c0307a3847ef44a0762718c41c5ad7aa521c"
+   },
+   {
+    "num_doc": "15220",
+    "caminho": "brutos/2026-11-23/enet/15220_con.csv",
+    "sha256": "9d756b826b5c946de8c6dbfab075b64a77f13e07651fa6b77c8ce8aba86490b2"
+   },
+   {
+    "num_doc": "15225",
+    "caminho": "brutos/2026-12-15/enet/15225_con.csv",
+    "sha256": "2f409f24e562c3dd1b1e5fd9e4c8cb1ab01c171804fb170456d597d481f01037"
+   },
+   {
+    "num_doc": "15230",
+    "caminho": "brutos/2026-12-15/enet/15230_con.csv",
+    "sha256": "f17fb8ad58da8c3078aad165b0ca2394bb0980e229f7cab760c562e06990c13a"
+   },
+   {
+    "num_doc": "15339",
+    "caminho": "brutos/2026-11-24/enet/15339_con.csv",
+    "sha256": "b4b726771d07fdb92b35141eb6a8f9a1bb08b8cc66e50184ace15365d291effe"
+   },
+   {
+    "num_doc": "15380",
+    "caminho": "brutos/2026-11-23/enet/15380_con.csv",
+    "sha256": "b47524532436ee1ba61bf311711f64fbecededac04bc144ba9a592d49aadac88"
+   },
+   {
+    "num_doc": "15399",
+    "caminho": "brutos/2026-11-23/enet/15399_con.csv",
+    "sha256": "dfd8bedcd0ba403735e762e47045397c6fbd7f5d09246bc3340f7def19572a47"
+   },
+   {
+    "num_doc": "15425",
+    "caminho": "brutos/2026-12-15/enet/15425_con.csv",
+    "sha256": "33af8c2e1881dbe296a453fc32aed5ee5530bbf512ca2a9dfd7a8a733963592b"
+   },
+   {
+    "num_doc": "15485",
+    "caminho": "brutos/2026-11-23/enet/15485_con.csv",
+    "sha256": "8d3478c0d6a8db38f751255c974927a83ef929fff6924b531cee96c01f4c896a"
+   },
+   {
+    "num_doc": "15675",
+    "caminho": "brutos/2026-11-24/enet/15675_con.csv",
+    "sha256": "9078bfb741072a42ead68f7bba5ba03eccbb766b8a6acb85aa3a4f3dfa6e06c7"
+   },
+   {
+    "num_doc": "15693",
+    "caminho": "brutos/2026-11-23/enet/15693_con.csv",
+    "sha256": "f499ec701ba8216c265d5fb5988996ccd9aaee4ac5e6c619c0e3ee8841f41ec8"
+   },
+   {
+    "num_doc": "15697",
+    "caminho": "brutos/2026-11-23/enet/15697_con.csv",
+    "sha256": "2db730ce5275db57503a564fce9459bb8b7fa9c27c8e295e21fb0cd68193f580"
+   },
+   {
+    "num_doc": "15846",
+    "caminho": "brutos/2026-11-23/enet/15846_con.csv",
+    "sha256": "3c767e99806886960333b2b1c70a21f1cc77dd4e7ce3afa75b1387299a2533ed"
+   },
+   {
+    "num_doc": "15864",
+    "caminho": "brutos/2026-11-23/enet/15864_con.csv",
+    "sha256": "2ef94ed585497bf7e6a58a86b5cf6b84c4945c9545b9647683699026f6162f50"
+   },
+   {
+    "num_doc": "15868",
+    "caminho": "brutos/2026-11-23/enet/15868_con.csv",
+    "sha256": "10feb0e15ffad176e6a4890c2d84171c9cc52fc28f409e5ac33b8faaabed8a02"
+   },
+   {
+    "num_doc": "15872",
+    "caminho": "brutos/2026-12-15/enet/15872_con.csv",
+    "sha256": "f4463760807cd2445b9ccbd380affc5e77db0488afa4731c3573ebba2c99cb8b"
+   },
+   {
+    "num_doc": "15889",
+    "caminho": "brutos/2026-12-15/enet/15889_con.csv",
+    "sha256": "af0bd0c96feecfd2ed855141e01d99d96f201636bb8870d22fd1ed045756c90c"
+   },
+   {
+    "num_doc": "15897",
+    "caminho": "brutos/2026-11-23/enet/15897_con.csv",
+    "sha256": "39a8c45dca9932a241da2925da7008608b797d3234dbe24d86d38d54af4b5a95"
+   },
+   {
+    "num_doc": "16024",
+    "caminho": "brutos/2026-11-23/enet/16024_con.csv",
+    "sha256": "ab16ee74909efd5689acbae3936afe8778a24cc38279da610736a2fd67267b14"
+   },
+   {
+    "num_doc": "16055",
+    "caminho": "brutos/2026-11-23/enet/16055_con.csv",
+    "sha256": "b488cbb4480e0808b35e1402a79eba5c1cd1d251668d9dc211b9dbdc45cea9c9"
+   },
+   {
+    "num_doc": "16196",
+    "caminho": "brutos/2026-12-15/enet/16196_con.csv",
+    "sha256": "d7b05f9e8c4c503c81e8437cf11a59df28be11a1d96328065ac097b63b81f6ab"
+   },
+   {
+    "num_doc": "16538",
+    "caminho": "brutos/2026-12-15/enet/16538_con.csv",
+    "sha256": "b04d8e43e0144c61a36c049e72dfb901b6e069a8629023f8393d1af591c15fcf"
+   },
+   {
+    "num_doc": "16561",
+    "caminho": "brutos/2026-12-15/enet/16561_con.csv",
+    "sha256": "1158cecfbc3bf787f33f8d59b845c7d491b55ceb207c19f3e773b9613b02b338"
+   },
+   {
+    "num_doc": "24348",
+    "caminho": "brutos/2026-11-23/enet/24348_con.csv",
+    "sha256": "88e5903b346ce6f6108dd924410165557f0bdfd66749cc6399aa48a006da9700"
+   },
+   {
+    "num_doc": "24535",
+    "caminho": "brutos/2026-12-15/enet/24535_con.csv",
+    "sha256": "2a3432b0000ca739023870ed8e91a0326684af3a1327fe547866eac6a54b4cbd"
+   },
+   {
+    "num_doc": "24542",
+    "caminho": "brutos/2026-12-15/enet/24542_con.csv",
+    "sha256": "6c8758dc2378866246fcf400925c309fce356e061f5edbf110a3769358befb77"
+   },
+   {
+    "num_doc": "24646",
+    "caminho": "brutos/2026-12-15/enet/24646_con.csv",
+    "sha256": "555ca0de4aac086b9141439e8fbaed11a9d8364058b06bac4cc6f574b0d47fd2"
+   },
+   {
+    "num_doc": "24654",
+    "caminho": "brutos/2026-11-23/enet/24654_con.csv",
+    "sha256": "918639535e3be1c6c0ad5441b8e2e024183a2fb51c379b72a4cdf6fbe8a68c17"
+   },
+   {
+    "num_doc": "24811",
+    "caminho": "brutos/2026-12-15/enet/24811_con.csv",
+    "sha256": "d0d4f0f7b8b041b42223a5af023a2d30720bc9e9c193536ab964535723efd247"
+   },
+   {
+    "num_doc": "24850",
+    "caminho": "brutos/2026-12-15/enet/24850_con.csv",
+    "sha256": "c029457dfffec50c9df8a01e05bbbfb38917eea61527cb304c8d46b17deaaf32"
+   },
+   {
+    "num_doc": "24884",
+    "caminho": "brutos/2026-11-24/enet/24884_con.csv",
+    "sha256": "2d7fdb466cc11b65ffe00a67497c70f1d4b567ef2559661a8ceeec7e02056925"
+   },
+   {
+    "num_doc": "24966",
+    "caminho": "brutos/2026-11-23/enet/24966_con.csv",
+    "sha256": "500b705bd6232e4fd65c9f3b5ee1de9a8711bee91f8ff8c6d2609d71b239d8b5"
+   },
+   {
+    "num_doc": "24979",
+    "caminho": "brutos/2026-11-24/enet/24979_con.csv",
+    "sha256": "b9969d64db224080efdbbd234122f7cba22a1c76aedbc4b3cbb2a2b404441a25"
+   },
+   {
+    "num_doc": "25038",
+    "caminho": "brutos/2026-11-23/enet/25038_con.csv",
+    "sha256": "0e9bdf922c103285f50786c32927fbeada44e888085df0c6f4adde06b987be7e"
+   },
+   {
+    "num_doc": "25178",
+    "caminho": "brutos/2026-12-15/enet/25178_con.csv",
+    "sha256": "7ca578ae0ae7c1e1b311ea8d432a44eca2294373a5a5901aaeff454566a92d50"
+   },
+   {
+    "num_doc": "25206",
+    "caminho": "brutos/2026-11-23/enet/25206_con.csv",
+    "sha256": "a9216ea6141a5d07f396fc6afcaf04ec73e61fd57ed9c20666b241f3948198e5"
+   },
+   {
+    "num_doc": "25237",
+    "caminho": "brutos/2026-11-23/enet/25237_con.csv",
+    "sha256": "7b657427dee6300d2511a2373ec0de8f5cbb47047dac80b76452b6113d5dc1cb"
+   },
+   {
+    "num_doc": "25263",
+    "caminho": "brutos/2026-11-23/enet/25263_con.csv",
+    "sha256": "6c11818e353c4a54ff2b6f407addaa93af11ca06125bf2ecec84b657ce5bdf63"
+   },
+   {
+    "num_doc": "25373",
+    "caminho": "brutos/2026-12-15/enet/25373_con.csv",
+    "sha256": "75c437f0fcba4577df5681e3ba60bb1755cadc21d16dcf234a5fe8b6e5b0a3fa"
+   },
+   {
+    "num_doc": "25562",
+    "caminho": "brutos/2026-11-23/enet/25562_con.csv",
+    "sha256": "84538e452125b9f00b87312f708004c9344b920f25de2d60ac49084761c4f6ab"
+   },
+   {
+    "num_doc": "25692",
+    "caminho": "brutos/2026-12-15/enet/25692_con.csv",
+    "sha256": "d3b6fa0312b6bbd93345585f8ebd6b01fb2e886153b91aad1d3f371340f025e0"
+   },
+   {
+    "num_doc": "25933",
+    "caminho": "brutos/2026-12-15/enet/25933_con.csv",
+    "sha256": "ce6feb1a23452b100e6e667d2100d25333f9776aebef58bf08a5e8e4d9f3147f"
+   },
+   {
+    "num_doc": "26082",
+    "caminho": "brutos/2026-11-23/enet/26082_con.csv",
+    "sha256": "be545580f1d76ab0b16984dbbfd9219ee9f9311aaba6f89fe86db949384a3d9a"
+   },
+   {
+    "num_doc": "26274",
+    "caminho": "brutos/2026-11-23/enet/26274_con.csv",
+    "sha256": "0ca7a9fb7badb7f9fdf303ba38fbdf246b194170e065ed7318255062a868fd0d"
+   },
+   {
+    "num_doc": "26284",
+    "caminho": "brutos/2026-11-24/enet/26284_con.csv",
+    "sha256": "40a06a88db37374123522017afb454ae6a5b8498949de4dfdfaf66f1603543ed"
+   },
+   {
+    "num_doc": "26437",
+    "caminho": "brutos/2026-11-24/enet/26437_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "30100",
+    "caminho": "brutos/2026-12-15/enet/30100_con.csv",
+    "sha256": "5417309d25933b903bed3fdaa5f0b9060a797f5661004e33bb9155173804ea54"
+   },
+   {
+    "num_doc": "31274",
+    "caminho": "brutos/2026-12-15/enet/31274_con.csv",
+    "sha256": "5f480ed5c8a945c5c57b8b29bf6c040a3f8fe880620d7ab3986898b39f541c32"
+   },
+   {
+    "num_doc": "34905",
+    "caminho": "brutos/2026-12-15/enet/34905_con.csv",
+    "sha256": "66b6a8ee322c4dbfa0c3f523747a4b28746ccd37f5d6e2d81bf327c5e17b37bd"
+   },
+   {
+    "num_doc": "34940",
+    "caminho": "brutos/2026-12-15/enet/34940_con.csv",
+    "sha256": "082e8d7d70fbc1278c5201ee4100cbaa7dd003f9e305aa74c5b8419815337dba"
+   },
+   {
+    "num_doc": "35027",
+    "caminho": "brutos/2026-11-24/enet/35027_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "35123",
+    "caminho": "brutos/2026-11-24/enet/35123_con.csv",
+    "sha256": "3591f3c06afa7774fa760b52ef765c7303f23c29b1ca42ddf1eca59e0d627019"
+   },
+   {
+    "num_doc": "35214",
+    "caminho": "brutos/2026-11-24/enet/35214_con.csv",
+    "sha256": "67357c65b6a5d1b424d5ee3e9eaffe145ea7067b84c4aaf238b923dfc20b3bca"
+   },
+   {
+    "num_doc": "35244",
+    "caminho": "brutos/2026-11-24/enet/35244_con.csv",
+    "sha256": "2ebb72ce33536da6f23ee532ae353d552188283aa68be662ed5b11d7cdaac83a"
+   },
+   {
+    "num_doc": "35261",
+    "caminho": "brutos/2026-11-24/enet/35261_con.csv",
+    "sha256": "b504d7220580775a86d4d2982e5b5246492b8dab4b2bd6ca74f829fbabeb085c"
+   },
+   {
+    "num_doc": "35427",
+    "caminho": "brutos/2026-12-15/enet/35427_con.csv",
+    "sha256": "8a5eb6d7f076a4e609a9b3d83e54c099eed2b4f186ef325252b57b9532cce2a2"
+   },
+   {
+    "num_doc": "35560",
+    "caminho": "brutos/2026-11-24/enet/35560_con.csv",
+    "sha256": "cb33e650892fb033eb2ce887c12d9e3f759069d0f99fd74f106b02ee9c159ed1"
+   },
+   {
+    "num_doc": "35576",
+    "caminho": "brutos/2026-12-15/enet/35576_con.csv",
+    "sha256": "e3dda0f1b28c2f177fc0ce36a8925dca38dc209e0d848e338bc10875fd62bae1"
+   },
+   {
+    "num_doc": "35587",
+    "caminho": "brutos/2026-11-24/enet/35587_con.csv",
+    "sha256": "6ee4c1bc57540f8c24353c74270055eeb475ae63398a87e6726e5855f6ce206a"
+   },
+   {
+    "num_doc": "35767",
+    "caminho": "brutos/2026-11-24/enet/35767_con.csv",
+    "sha256": "9ec1bbddcc912435bdce1f6e90d827f570bde24cb9643b68065a079286b42fd1"
+   },
+   {
+    "num_doc": "35852",
+    "caminho": "brutos/2026-12-15/enet/35852_con.csv",
+    "sha256": "5c52a9d921ac217cd138343536eefa9e66aa0d60d30e1bd4695b9b1d1e91eaac"
+   },
+   {
+    "num_doc": "35854",
+    "caminho": "brutos/2026-11-24/enet/35854_con.csv",
+    "sha256": "81de435bf83d20d5a06570886e438067f16e8228917551f30b485366ae4eb3d7"
+   },
+   {
+    "num_doc": "35950",
+    "caminho": "brutos/2026-11-24/enet/35950_con.csv",
+    "sha256": "e8357af24ab2bc1644820ecd778313eeab23b290363aa818f6f772ac65a811da"
+   },
+   {
+    "num_doc": "35994",
+    "caminho": "brutos/2026-12-15/enet/35994_con.csv",
+    "sha256": "540c52801166e544cd775b447834f5fcbfa4508d2dea2e7072aa03d388711d28"
+   },
+   {
+    "num_doc": "36083",
+    "caminho": "brutos/2026-12-15/enet/36083_con.csv",
+    "sha256": "d82fd8d76f5e23b246a340bc84669d5edb00a62831f57a2bb97c343df65eedd9"
+   },
+   {
+    "num_doc": "36473",
+    "caminho": "brutos/2026-11-24/enet/36473_con.csv",
+    "sha256": "f0329e77e532868f58497cf0d9a6d56dcff507220d6c8025af1b215830608f4d"
+   },
+   {
+    "num_doc": "36474",
+    "caminho": "brutos/2026-12-15/enet/36474_con.csv",
+    "sha256": "39c64aee2876eb8a787fb989547a1a50d61512eeb33e208d35677217ebc60b9a"
+   },
+   {
+    "num_doc": "44282",
+    "caminho": "brutos/2026-11-24/enet/44282_con.csv",
+    "sha256": "89a622d23fea61ad5f0bb3e9022a4a323c4016e1ab0b7d8c333bb67e0c49c8f8"
+   },
+   {
+    "num_doc": "44619",
+    "caminho": "brutos/2026-12-15/enet/44619_con.csv",
+    "sha256": "f60e3e72d2b3d6fa7a6590da54754861d425421e70fba9679dc9f30906da7370"
+   },
+   {
+    "num_doc": "44922",
+    "caminho": "brutos/2026-12-15/enet/44922_con.csv",
+    "sha256": "5a4077abde82bf35b157b728f5ad24eeeb1618ca0ecfd801ad1b2939fd42a7ab"
+   },
+   {
+    "num_doc": "44952",
+    "caminho": "brutos/2026-11-24/enet/44952_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "45032",
+    "caminho": "brutos/2026-12-15/enet/45032_con.csv",
+    "sha256": "0f7ee15c799b82f5504af89e9f0cbc5aab87add6ea9a9bf2b48c2c4bb9eb017d"
+   },
+   {
+    "num_doc": "45062",
+    "caminho": "brutos/2026-11-24/enet/45062_con.csv",
+    "sha256": "985b802c4cf939da94d4e4ee8d659e982aa7078fe1b678b14780b48024e59877"
+   },
+   {
+    "num_doc": "45161",
+    "caminho": "brutos/2026-11-24/enet/45161_con.csv",
+    "sha256": "00bd869e8357c883c2fd3d3c907893f6ba755bfa0db7574f9a1cebf1bf64afb1"
+   },
+   {
+    "num_doc": "45259",
+    "caminho": "brutos/2026-11-24/enet/45259_con.csv",
+    "sha256": "69188d6adf8bb3b575b1f44c4d70f3a27276e828548d4aafae43cb9d0a5d3b0e"
+   },
+   {
+    "num_doc": "45587",
+    "caminho": "brutos/2026-11-24/enet/45587_con.csv",
+    "sha256": "e588422ddf838beae9560ed64a47fe06cd5ba52a5e39967c6aa4a0a43c5ebc15"
+   },
+   {
+    "num_doc": "45588",
+    "caminho": "brutos/2026-11-24/enet/45588_con.csv",
+    "sha256": "8cbc112d420d8c246b9378049faf261003ce410cc6581910904d205178b71f29"
+   },
+   {
+    "num_doc": "45616",
+    "caminho": "brutos/2026-12-15/enet/45616_con.csv",
+    "sha256": "81baab72737bc64688e112cb1a65f2536fd6c850e3fa386704453b678e4a0092"
+   },
+   {
+    "num_doc": "45746",
+    "caminho": "brutos/2026-12-15/enet/45746_con.csv",
+    "sha256": "5d175194354a86a1983054ba75c098ffa1f2d035760760ac662d5d2bef591507"
+   },
+   {
+    "num_doc": "45906",
+    "caminho": "brutos/2026-12-15/enet/45906_con.csv",
+    "sha256": "a3df13bc13233a5b2dc87e779f796fd707782f6404438e616c45acafaec6f688"
+   },
+   {
+    "num_doc": "53543",
+    "caminho": "brutos/2026-12-15/enet/53543_con.csv",
+    "sha256": "2a5d1ba9c05073984f49a71fd76743f5e02a9231e4c19cae92c508e8249bd4cd"
+   },
+   {
+    "num_doc": "53578",
+    "caminho": "brutos/2026-12-15/enet/53578_con.csv",
+    "sha256": "d4e667dfd229b28f7d2212317b46fe5617555a0b269c218b60b13224c0670911"
+   },
+   {
+    "num_doc": "53610",
+    "caminho": "brutos/2026-12-15/enet/53610_con.csv",
+    "sha256": "7a649eaf43ff09f97a8a9b2fdccd783826fa795a77491cefa3ea0e220260cb16"
+   },
+   {
+    "num_doc": "53731",
+    "caminho": "brutos/2026-12-15/enet/53731_con.csv",
+    "sha256": "64956a9556eb170c68c0592f61bbdbdc0f6da96b653055780448239e0d59de85"
+   },
+   {
+    "num_doc": "53836",
+    "caminho": "brutos/2026-12-15/enet/53836_con.csv",
+    "sha256": "f66e3409ba388ede1bbc66d2a3aeef600b59c64944d97a7dea8022b9f730d292"
+   },
+   {
+    "num_doc": "53997",
+    "caminho": "brutos/2026-12-15/enet/53997_con.csv",
+    "sha256": "c7309283e045876720568e361f73485b8601ecc41cca10d53ce34f3d893639c5"
+   },
+   {
+    "num_doc": "54003",
+    "caminho": "brutos/2026-11-24/enet/54003_con.csv",
+    "sha256": "766dbb7dc3d57c01c667a2003c9ed4373fb915bffde639018071effc2b742626"
+   },
+   {
+    "num_doc": "54131",
+    "caminho": "brutos/2026-12-15/enet/54131_con.csv",
+    "sha256": "1e70688aecc57c6fcbc599c2721d47513bb407e6f0999e0f2f3596e0320afaa7"
+   },
+   {
+    "num_doc": "54373",
+    "caminho": "brutos/2026-11-24/enet/54373_con.csv",
+    "sha256": "335360fbddd16b402a1c540e25ff2f9a2b22820360445b8f879b049005171f5b"
+   },
+   {
+    "num_doc": "54521",
+    "caminho": "brutos/2026-12-15/enet/54521_con.csv",
+    "sha256": "f32cde848f3ebee0e492bfc294f1f2bd848bbfaa70c787336a7664d603738089"
+   },
+   {
+    "num_doc": "54536",
+    "caminho": "brutos/2026-11-24/enet/54536_con.csv",
+    "sha256": "353b03dc1ccba2e97a67824a9720c64a22db7349f3c39e2796a45930ae96695a"
+   },
+   {
+    "num_doc": "54543",
+    "caminho": "brutos/2026-12-15/enet/54543_con.csv",
+    "sha256": "14cfe63cecb10223b410df315d3c7f626c5b36c2b86d505e64cf9dd3811aab92"
+   },
+   {
+    "num_doc": "54668",
+    "caminho": "brutos/2026-12-15/enet/54668_con.csv",
+    "sha256": "13622589b5b0a79b52331e454f5578bb7f61efa83e35821cd8c99a611c3bc6f1"
+   },
+   {
+    "num_doc": "54670",
+    "caminho": "brutos/2026-12-15/enet/54670_con.csv",
+    "sha256": "20fcb47235466e1c8fa8634a001e8a2996af85d7fc632a1e76a67089ce63fde5"
+   },
+   {
+    "num_doc": "54757",
+    "caminho": "brutos/2026-11-24/enet/54757_con.csv",
+    "sha256": "d23af8452bbb32d2386cc511588f52a37fc66092cf3f06728f5ca554a107a34e"
+   },
+   {
+    "num_doc": "54774",
+    "caminho": "brutos/2026-11-24/enet/54774_con.csv",
+    "sha256": "2464cd51743aa2a4801e9720def2fa30d27c5a76bee63c9f4db87fd1a3d795aa"
+   },
+   {
+    "num_doc": "54869",
+    "caminho": "brutos/2026-12-15/enet/54869_con.csv",
+    "sha256": "8acd2157b56f2269fd0c15e74eb3aa7d5761cd765ac9fd831b2e1f5bbbf676fe"
+   },
+   {
+    "num_doc": "54892",
+    "caminho": "brutos/2026-11-24/enet/54892_con.csv",
+    "sha256": "b94600ed73d304eff1b8bef07ed3d35950ad0777438285832d01bc8363a14c90"
+   },
+   {
+    "num_doc": "54916",
+    "caminho": "brutos/2026-12-15/enet/54916_con.csv",
+    "sha256": "eb860e7f4acf8420bfe016e6c82d77605a83f7bfa1e64b99703448134e7591c1"
+   },
+   {
+    "num_doc": "54973",
+    "caminho": "brutos/2026-12-15/enet/54973_con.csv",
+    "sha256": "3199461112c41d517db57000004c52cc71d7c711c92ebed2b3a3589c350c11d0"
+   },
+   {
+    "num_doc": "55088",
+    "caminho": "brutos/2026-12-15/enet/55088_con.csv",
+    "sha256": "f825a97cdd90485d020e229a3f6b30fb62539c2f7afac620bc23b122e4debb2f"
+   },
+   {
+    "num_doc": "62483",
+    "caminho": "brutos/2026-12-15/enet/62483_con.csv",
+    "sha256": "6c39b553e124e2292e75063b0d2b695edc7847676e1b018767b477a735ae2a04"
+   },
+   {
+    "num_doc": "62614",
+    "caminho": "brutos/2026-12-15/enet/62614_con.csv",
+    "sha256": "9a45eaef94cfa7c83c5b14b7f4778af734e15e82b61e74f17692af1adc65bd29"
+   },
+   {
+    "num_doc": "62710",
+    "caminho": "brutos/2026-12-15/enet/62710_con.csv",
+    "sha256": "8778c959b7240e2f7e286581ee143468e4924adf9eb9856a159948c69454ed06"
+   },
+   {
+    "num_doc": "62839",
+    "caminho": "brutos/2026-12-15/enet/62839_con.csv",
+    "sha256": "f3c6559ee5205735810dc0f22cb02cec103cdf4e9f29e8d4ac14b42ca92b475e"
+   },
+   {
+    "num_doc": "63076",
+    "caminho": "brutos/2026-12-15/enet/63076_con.csv",
+    "sha256": "81674294a1bdf627499a98f79c9d64110a0dfbea1223230c887f8f62e45aeec9"
+   },
+   {
+    "num_doc": "63099",
+    "caminho": "brutos/2026-12-15/enet/63099_con.csv",
+    "sha256": "532ed956d20dcf8320ed90b4271e15f926aa335c83e36ab4930f1ce5d7392fd8"
+   },
+   {
+    "num_doc": "63120",
+    "caminho": "brutos/2026-12-15/enet/63120_con.csv",
+    "sha256": "7493fb6ea9b534ae99ffc9e2d6b3f9770629d3178b60cadb98996792b50dd891"
+   },
+   {
+    "num_doc": "63139",
+    "caminho": "brutos/2026-12-15/enet/63139_con.csv",
+    "sha256": "d1f45df467fd88ff28ff97f67dddc10c5c045d29a410e41bb902ada0eea41a66"
+   },
+   {
+    "num_doc": "63482",
+    "caminho": "brutos/2026-12-15/enet/63482_con.csv",
+    "sha256": "ff24a0871db243d73d7a8b8f707239ea45a3587d6e47a9b29b7a95f32e063990"
+   },
+   {
+    "num_doc": "63486",
+    "caminho": "brutos/2026-12-15/enet/63486_con.csv",
+    "sha256": "987113e86c28dcbb744b4e7bb7af12e6b79be5aae62026288c5e3a8df136317d"
+   },
+   {
+    "num_doc": "63492",
+    "caminho": "brutos/2026-12-15/enet/63492_con.csv",
+    "sha256": "50d54c8d15d2bb2ae692fea8dd54afb5c213900c832fbfb1550b3073520cdc27"
+   },
+   {
+    "num_doc": "63622",
+    "caminho": "brutos/2026-12-15/enet/63622_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "63753",
+    "caminho": "brutos/2026-12-15/enet/63753_con.csv",
+    "sha256": "03ab38bdb491dc431e0cd862966b96e16f363b717561a9549c05c3476ed3440f"
+   },
+   {
+    "num_doc": "63825",
+    "caminho": "brutos/2026-12-15/enet/63825_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "63836",
+    "caminho": "brutos/2026-12-15/enet/63836_con.csv",
+    "sha256": "0ece665e072d5f58f6cdd4875f31636317192c77da3fb4ea22403296d1ea062b"
+   },
+   {
+    "num_doc": "63891",
+    "caminho": "brutos/2026-12-15/enet/63891_con.csv",
+    "sha256": "0be0f73c860203db9ad7a2b950f4309cc6a76f5717b050a25b41fcbc478123be"
+   },
+   {
+    "num_doc": "63902",
+    "caminho": "brutos/2026-12-15/enet/63902_con.csv",
+    "sha256": "1712a29b6002d8cebc6580e8f9bab269eec33263b9a7a37f051e4c52db04dbb8"
+   },
+   {
+    "num_doc": "63909",
+    "caminho": "brutos/2026-12-15/enet/63909_con.csv",
+    "sha256": "782b913a142c4a8507da340dba76ffa4fa36a7f58a52dbb4076334aec16f1062"
+   },
+   {
+    "num_doc": "63943",
+    "caminho": "brutos/2026-12-15/enet/63943_con.csv",
+    "sha256": "32023e8a74f43767a762bac4b5a4df76d097082a6a93521ef9b62b755da8bf6c"
+   },
+   {
+    "num_doc": "64047",
+    "caminho": "brutos/2026-12-15/enet/64047_con.csv",
+    "sha256": "f4ad044923ea8416a5cd0261b039e5f2f189c5afa0da317d4583a59c86e928d9"
+   },
+   {
+    "num_doc": "64174",
+    "caminho": "brutos/2026-12-15/enet/64174_con.csv",
+    "sha256": "d8c6eb79ff0bba658daa7fb0012c3e2450365f37efad3fd9ff5273f958bda575"
+   },
+   {
+    "num_doc": "64527",
+    "caminho": "brutos/2026-12-15/enet/64527_con.csv",
+    "sha256": "14a818df044ebe442558b41256f98860303112777e6da7bba1b8592b8a4ef5b2"
+   },
+   {
+    "num_doc": "71213",
+    "caminho": "brutos/2026-12-15/enet/71213_con.csv",
+    "sha256": "9678f49db1d545ebd439cddbdb83841e73943a407c06a4c5860238ceea126503"
+   },
+   {
+    "num_doc": "71428",
+    "caminho": "brutos/2026-12-15/enet/71428_con.csv",
+    "sha256": "2b9129c63e53d9305e6526b63098c3bb18fd2812fa1b69438a8c3ca5c2f80ad4"
+   },
+   {
+    "num_doc": "71561",
+    "caminho": "brutos/2026-12-15/enet/71561_con.csv",
+    "sha256": "a818a5bd3c14bfb22a17b87c1b4dd45564fb6900080de9f5f5a7d395a415bea2"
+   },
+   {
+    "num_doc": "71658",
+    "caminho": "brutos/2026-12-15/enet/71658_con.csv",
+    "sha256": "937d7119dc7149f1bf893668be0a0448e47a4140cfc8b7f1c2e987bf82c9623f"
+   },
+   {
+    "num_doc": "71782",
+    "caminho": "brutos/2026-12-15/enet/71782_con.csv",
+    "sha256": "05fb1cd756f4f1b672b7bb784671e25715dc775467a6d27b761c992c3c962554"
+   },
+   {
+    "num_doc": "71795",
+    "caminho": "brutos/2026-12-15/enet/71795_con.csv",
+    "sha256": "3dfcdb87db4e759072d60331207be73e42c3bb5e98f311ebcf9f7b14f3a009d0"
+   },
+   {
+    "num_doc": "71851",
+    "caminho": "brutos/2026-12-15/enet/71851_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "71894",
+    "caminho": "brutos/2026-12-15/enet/71894_con.csv",
+    "sha256": "3e74becf9c5c1edc89145e8f31c3a84693d7e4e5b7dffa1c14192cf1fabe456c"
+   },
+   {
+    "num_doc": "71980",
+    "caminho": "brutos/2026-12-15/enet/71980_con.csv",
+    "sha256": "ff6464ede90d50d23cf624c3047d610c0796e6125770e871716de3ec67b779d3"
+   },
+   {
+    "num_doc": "72318",
+    "caminho": "brutos/2026-12-15/enet/72318_con.csv",
+    "sha256": "c73bb41061c26a1065f4e694b60683d4e6ff2d51c0841f9e92ab960aacf86151"
+   },
+   {
+    "num_doc": "72337",
+    "caminho": "brutos/2026-12-15/enet/72337_con.csv",
+    "sha256": "9e8086ce2b1b1250ab097985df0aa51241a4657056089c8568bc72c3a668b2b7"
+   },
+   {
+    "num_doc": "72557",
+    "caminho": "brutos/2026-12-15/enet/72557_con.csv",
+    "sha256": "9ec77b0a7e468bc6f56babd5ba254134fd822ca2543fca9816c5160ef13f6be9"
+   },
+   {
+    "num_doc": "72857",
+    "caminho": "brutos/2026-12-15/enet/72857_con.csv",
+    "sha256": "df83e22bcd247fb86e343caf55e627fc682c6d77d5f3d8c9ac8eeb0b28d77351"
+   },
+   {
+    "num_doc": "72869",
+    "caminho": "brutos/2026-12-15/enet/72869_con.csv",
+    "sha256": "224caf8a133a63d0387902e576772198790c2a4511b8183c42f533b939f0a7cd"
+   },
+   {
+    "num_doc": "72993",
+    "caminho": "brutos/2026-12-15/enet/72993_con.csv",
+    "sha256": "936e07e44c352224531718eb28062b2fe75d9f5e8df6080cdd2221d5fa196f8a"
+   },
+   {
+    "num_doc": "73014",
+    "caminho": "brutos/2026-12-15/enet/73014_con.csv",
+    "sha256": "12cbf776c587d630a6d238bccfef26c331065d1c37ef03fe20825c6ce1cec33c"
+   },
+   {
+    "num_doc": "73070",
+    "caminho": "brutos/2026-12-15/enet/73070_con.csv",
+    "sha256": "d5f1370a8ea22a9cc7719ed606f3cf6047ca9461f677e9a5018a0640e9eabeb3"
+   },
+   {
+    "num_doc": "73074",
+    "caminho": "brutos/2026-12-15/enet/73074_con.csv",
+    "sha256": "ac242f8d8583c40e1036a368602f46e7e73330cfe0229ef3f68a7a0924e6c22d"
+   },
+   {
+    "num_doc": "73112",
+    "caminho": "brutos/2026-12-15/enet/73112_con.csv",
+    "sha256": "09da3aaaa7b1e2bdaedbd441f0a54c0b6c913d57296b70fcb6e35fab60491bd8"
+   },
+   {
+    "num_doc": "73284",
+    "caminho": "brutos/2026-12-15/enet/73284_con.csv",
+    "sha256": "032b1245c8f4f9e64a7d3638929826c9831407ee60d2f7a3fabd499868d3e7b6"
+   },
+   {
+    "num_doc": "80730",
+    "caminho": "brutos/2026-12-15/enet/80730_con.csv",
+    "sha256": "cbfd8ab49aeb160a99d32e71299289565e988144e3fca335a8a5dd9be1f60b6a"
+   },
+   {
+    "num_doc": "80785",
+    "caminho": "brutos/2026-12-15/enet/80785_con.csv",
+    "sha256": "7c5c1c91de82d779d59429502d563e59e3d0780f5a0392d932c4ed9a7f71a3e1"
+   },
+   {
+    "num_doc": "80865",
+    "caminho": "brutos/2026-12-15/enet/80865_con.csv",
+    "sha256": "8d84fbcd5c369d027585001f6230c34d248004a9db54048c6c085e725ab9a75b"
+   },
+   {
+    "num_doc": "80934",
+    "caminho": "brutos/2026-12-15/enet/80934_con.csv",
+    "sha256": "37ca9d48487194b1c437ddc595a8d37d209fef82706db29bdf4e1446a568b630"
+   },
+   {
+    "num_doc": "81412",
+    "caminho": "brutos/2026-12-15/enet/81412_con.csv",
+    "sha256": "70394009d49d201e4d475ff3f6f804bac14f5f9af34de91bf858165586662283"
+   },
+   {
+    "num_doc": "81415",
+    "caminho": "brutos/2026-12-15/enet/81415_con.csv",
+    "sha256": "44b9a35c7000cf778fc79faf9ce5d7518d2aeb83145a265ed8bc642f969584f2"
+   },
+   {
+    "num_doc": "81418",
+    "caminho": "brutos/2026-12-15/enet/81418_con.csv",
+    "sha256": "a0bd582b235107f58f38bb70268524252cdb6cb8f78087565fd11c4a8a5b325c"
+   },
+   {
+    "num_doc": "81667",
+    "caminho": "brutos/2026-12-15/enet/81667_con.csv",
+    "sha256": "cc87a0110a4dc9324f8d9ad8206f2e5e8a57468ef022b3e23b2dfeff79633f86"
+   },
+   {
+    "num_doc": "81691",
+    "caminho": "brutos/2026-12-15/enet/81691_con.csv",
+    "sha256": "61572cf609e4316311f92491b5d875ab1355e1e211913916806a158ea52c3444"
+   },
+   {
+    "num_doc": "81846",
+    "caminho": "brutos/2026-12-15/enet/81846_con.csv",
+    "sha256": "58502d4e21b2b7a4dc24b6ad5e213ea58d70bad06694239236f9d2093e50422c"
+   },
+   {
+    "num_doc": "81847",
+    "caminho": "brutos/2026-12-15/enet/81847_con.csv",
+    "sha256": "197ec99d38e444e8e7931dbe712f96810fcd9fbaa83373fb40ddaa43419a200b"
+   },
+   {
+    "num_doc": "81848",
+    "caminho": "brutos/2026-12-15/enet/81848_con.csv",
+    "sha256": "519f2c35955362229908a1fc61b0d038e0ec60a1b5f9dc438dd2cbd7bfcf8302"
+   },
+   {
+    "num_doc": "81860",
+    "caminho": "brutos/2026-12-15/enet/81860_con.csv",
+    "sha256": "1ccdfa624b48855652df461777adc2bca86dfae7652ae37349c20052fb852efb"
+   },
+   {
+    "num_doc": "81879",
+    "caminho": "brutos/2026-12-15/enet/81879_con.csv",
+    "sha256": "07a9ae2b968db3dcda823e3fa585e07c1457fb0ad880dc297fd6dedb2a8a7138"
+   },
+   {
+    "num_doc": "81920",
+    "caminho": "brutos/2026-12-15/enet/81920_con.csv",
+    "sha256": "b9dee271efb368f90115150553d4d7d91a1540f7f8138bae5ee7cf7e5f8086c2"
+   },
+   {
+    "num_doc": "81945",
+    "caminho": "brutos/2026-12-15/enet/81945_con.csv",
+    "sha256": "5b1eb1b9fe3861f1bff8669d74eaa2e8e5a518b5a570eef4603acc14fcdb4436"
+   },
+   {
+    "num_doc": "82446",
+    "caminho": "brutos/2026-12-15/enet/82446_con.csv",
+    "sha256": "2567c45fb6584c827b73acd068364413baf8304d31cdc331f461151d6393dd5b"
+   },
+   {
+    "num_doc": "82502",
+    "caminho": "brutos/2026-12-15/enet/82502_con.csv",
+    "sha256": "3bed98b68a3afe19f670981e1b1f84db43ebe7fae62cf697d4a0b189270d9dc8"
+   },
+   {
+    "num_doc": "90922",
+    "caminho": "brutos/2026-12-15/enet/90922_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "90948",
+    "caminho": "brutos/2026-12-15/enet/90948_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "91057",
+    "caminho": "brutos/2026-12-15/enet/91057_con.csv",
+    "sha256": "ade0edd5f4e64e9eb479c1d5cc9c7d027cd372fb85d129d6f83691f10eb1c697"
+   },
+   {
+    "num_doc": "91094",
+    "caminho": "brutos/2026-12-15/enet/91094_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "91182",
+    "caminho": "brutos/2026-12-15/enet/91182_con.csv",
+    "sha256": "b51ce5ace0a6967bb3acdc03718e016cca7a810cd6dd4fad46205843a1f46405"
+   },
+   {
+    "num_doc": "91273",
+    "caminho": "brutos/2026-12-15/enet/91273_con.csv",
+    "sha256": "26adca174ef3c128b73483f53c83db9d5e3c2678f8c95f5b6098d7865f135bfa"
+   },
+   {
+    "num_doc": "91363",
+    "caminho": "brutos/2026-12-15/enet/91363_con.csv",
+    "sha256": "5d4577fcc4a8899be372cf6b7aeb86727967848531ce704f6042c15c88274203"
+   },
+   {
+    "num_doc": "91508",
+    "caminho": "brutos/2026-12-15/enet/91508_con.csv",
+    "sha256": "c3bc7e68763a94614a8ff3038ff5b6bb7dd1dd8f802ffb2a38073d6b7856a5f8"
+   },
+   {
+    "num_doc": "91558",
+    "caminho": "brutos/2026-12-15/enet/91558_con.csv",
+    "sha256": "f5841972817abdcf201efb62f5c699f32d5fc781bb326d185ac9939c63d9441d"
+   },
+   {
+    "num_doc": "91563",
+    "caminho": "brutos/2026-12-15/enet/91563_con.csv",
+    "sha256": "2d48686f1230330f373c4bb2418da2e486d2e3d841535c080fbf315494673f1e"
+   },
+   {
+    "num_doc": "91626",
+    "caminho": "brutos/2026-12-15/enet/91626_con.csv",
+    "sha256": "7f7776101a9ed23fd8f2fb13862373c10203034bccf63a47f29ca9194213249c"
+   },
+   {
+    "num_doc": "91852",
+    "caminho": "brutos/2026-12-15/enet/91852_con.csv",
+    "sha256": "1a3fab5d71076627b1c997893159a66328798f96c2a4072f69852f6d8e3d091e"
+   },
+   {
+    "num_doc": "91911",
+    "caminho": "brutos/2026-12-15/enet/91911_con.csv",
+    "sha256": "f9405fda8811a5cc7dad515c79ba0118a3984bc5fb7efd47ea5aa3916284e4e8"
+   },
+   {
+    "num_doc": "91963",
+    "caminho": "brutos/2026-12-15/enet/91963_con.csv",
+    "sha256": "448e3b8c4a8b88a792566cbc2d51935ffbabd0dce7ccf2bf4c7454d69494c4e6"
+   },
+   {
+    "num_doc": "92005",
+    "caminho": "brutos/2026-12-15/enet/92005_con.csv",
+    "sha256": "c431f77539736da9d4aca5555de499fe524082601c4d8db184c68fcb59402979"
+   },
+   {
+    "num_doc": "92066",
+    "caminho": "brutos/2026-12-15/enet/92066_con.csv",
+    "sha256": "3ba31a8c31fa55a41a817cef4db302373a516ae760264a67ade50d6538ddb9c1"
+   },
+   {
+    "num_doc": "92122",
+    "caminho": "brutos/2026-12-15/enet/92122_con.csv",
+    "sha256": "c08757233728ee1870a78842560947236e876cf8b72c9083e1914f6992354b6c"
+   },
+   {
+    "num_doc": "92208",
+    "caminho": "brutos/2026-12-15/enet/92208_con.csv",
+    "sha256": "8d8861532a7321835d920956b017c953d40da7bd2f538d729445805210127855"
+   },
+   {
+    "num_doc": "92412",
+    "caminho": "brutos/2026-12-15/enet/92412_con.csv",
+    "sha256": "13447f0b4320cd276eb066572bee076ce23ca6572b7cd2ecfb743f65896437df"
+   },
+   {
+    "num_doc": "94365",
+    "caminho": "brutos/2026-12-15/enet/94365_con.csv",
+    "sha256": "bee514838b2ded9957dff060b6355fb66fda3324c87cf0d62031cc1cbbad7d54"
+   },
+   {
+    "num_doc": "100011",
+    "caminho": "brutos/2026-12-15/enet/100011_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "100096",
+    "caminho": "brutos/2026-12-15/enet/100096_con.csv",
+    "sha256": "55f44b436f2fa13664429eacb7f6acaf63b01b071b7bbb94129a11d3952fb341"
+   },
+   {
+    "num_doc": "100122",
+    "caminho": "brutos/2026-12-15/enet/100122_con.csv",
+    "sha256": "6ae73b3a2b145d1d9b902e64aec113dca1413fcedfea4e7cd3c47863daf30ab3"
+   },
+   {
+    "num_doc": "100140",
+    "caminho": "brutos/2026-12-15/enet/100140_con.csv",
+    "sha256": "7a45df266c17e0e1c1e9aa7bf398001aca2c26f814dcb9d653e890ede75b597f"
+   },
+   {
+    "num_doc": "100981",
+    "caminho": "brutos/2026-12-15/enet/100981_con.csv",
+    "sha256": "cf6ab8279f5e604286450e60523e254c7653baede73544947356f699ff202bda"
+   },
+   {
+    "num_doc": "101033",
+    "caminho": "brutos/2026-12-15/enet/101033_con.csv",
+    "sha256": "ef98ebe9aa3c956a98fcf2c88948489a132055634f20857625585f6ca4383462"
+   },
+   {
+    "num_doc": "101043",
+    "caminho": "brutos/2026-12-15/enet/101043_con.csv",
+    "sha256": "1aeeb08c2c98c9a40f49da615be9e827e57b6aa2e85cc2732291e8a2f59cd4fc"
+   },
+   {
+    "num_doc": "102325",
+    "caminho": "brutos/2026-12-15/enet/102325_con.csv",
+    "sha256": "417bbf75fa9ecf818fc3d85bdf3adb0c103fef2ce80e0dc46e6b698a3e1295a9"
+   },
+   {
+    "num_doc": "102340",
+    "caminho": "brutos/2026-12-15/enet/102340_con.csv",
+    "sha256": "da2ab5af0e56b5e88559f003f0ac529cfb5b93707aea16db12bdf928ec495198"
+   },
+   {
+    "num_doc": "102601",
+    "caminho": "brutos/2026-12-15/enet/102601_con.csv",
+    "sha256": "1ff3eb5a7ba346b4acc44592076eedf15f0ceb604066a61e27b8f63606d9f8c9"
+   },
+   {
+    "num_doc": "102606",
+    "caminho": "brutos/2026-12-15/enet/102606_con.csv",
+    "sha256": "81fdce87909642037be85cc37130174e2e16f499d86455639fdabfad0e9a1fab"
+   },
+   {
+    "num_doc": "102620",
+    "caminho": "brutos/2026-12-15/enet/102620_con.csv",
+    "sha256": "5b2ea968a75b569fe250bec5b702d80567df90aaa1a1c5edfb8e5acc3f0dd923"
+   },
+   {
+    "num_doc": "102657",
+    "caminho": "brutos/2026-12-15/enet/102657_con.csv",
+    "sha256": "2489c0805a7d2e60b3b75ede0995be7ed7e4f148846130a60e766300cc6feff3"
+   },
+   {
+    "num_doc": "102706",
+    "caminho": "brutos/2026-12-15/enet/102706_con.csv",
+    "sha256": "d6e1405a07e2b6c166c8e065739152497a025279283747c4e3190cb13d209269"
+   },
+   {
+    "num_doc": "111573",
+    "caminho": "brutos/2026-12-15/enet/111573_con.csv",
+    "sha256": "5827a8c39e2e406efe11a8a07126cf2aefdb7b88c73de70c607995692cef6eb9"
+   },
+   {
+    "num_doc": "111793",
+    "caminho": "brutos/2026-12-15/enet/111793_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "111885",
+    "caminho": "brutos/2026-12-15/enet/111885_con.csv",
+    "sha256": "90affb9018f26a21e0dcdb9d66c10c14df87cdec4cacd06c7b53b971a6e5b69e"
+   },
+   {
+    "num_doc": "112389",
+    "caminho": "brutos/2026-12-15/enet/112389_con.csv",
+    "sha256": "1055c1fe4657a389837d1766399a393c5e125d7ecde0a18464fcfac95af27953"
+   },
+   {
+    "num_doc": "112461",
+    "caminho": "brutos/2026-12-15/enet/112461_con.csv",
+    "sha256": "9006bcacc212a3ad8cd945ec2db6ec0ed43dbb47992133e8738922997d021b17"
+   },
+   {
+    "num_doc": "112586",
+    "caminho": "brutos/2026-12-15/enet/112586_con.csv",
+    "sha256": "a84d66db396964565748ffecb766e1798cc95714aab21cee9720c2ef372d871e"
+   },
+   {
+    "num_doc": "112593",
+    "caminho": "brutos/2026-12-15/enet/112593_con.csv",
+    "sha256": "ed18a81b2abff8553d42e24bf8c95e715b438134c4aa51ff533cf0906c9dd2c0"
+   },
+   {
+    "num_doc": "112673",
+    "caminho": "brutos/2026-12-15/enet/112673_con.csv",
+    "sha256": "3e110c6110a8edf8adabf205ef6cc9bb212d5d6d16aec5ceaf4aac0afa1b2dbb"
+   },
+   {
+    "num_doc": "112681",
+    "caminho": "brutos/2026-12-15/enet/112681_con.csv",
+    "sha256": "91741b5e0a7872c917337509400aa78b667f5e8e5fb8c92246bd749ae2af7c01"
+   },
+   {
+    "num_doc": "112709",
+    "caminho": "brutos/2026-12-15/enet/112709_con.csv",
+    "sha256": "4da7bb7e2e557a09115d195df22eea7221ca4df16b2e75fa74ac5f08416e2918"
+   },
+   {
+    "num_doc": "112806",
+    "caminho": "brutos/2026-12-15/enet/112806_con.csv",
+    "sha256": "6acfc670821e83776c7e88124539b98a85eb6f751ba775489e0b4b4364ddf6a9"
+   },
+   {
+    "num_doc": "112887",
+    "caminho": "brutos/2026-12-15/enet/112887_con.csv",
+    "sha256": "65284628a11cb9ba5e192911c3b169c4044e7bab817c3ab9d3c955025787b082"
+   },
+   {
+    "num_doc": "112928",
+    "caminho": "brutos/2026-12-15/enet/112928_con.csv",
+    "sha256": "e896d52a46c6650a829681f1e0e0c64cb23288c5aaca3e3da2d9c57f620093bf"
+   },
+   {
+    "num_doc": "112949",
+    "caminho": "brutos/2026-12-15/enet/112949_con.csv",
+    "sha256": "3201bd84d7c0baa29ec83c85fd85d5aaccf15ce945cc6e6188bc3cd5f376935c"
+   },
+   {
+    "num_doc": "113023",
+    "caminho": "brutos/2026-12-15/enet/113023_con.csv",
+    "sha256": "34192ff696d8e0e629dcc0989aa92d5d86b51cfe2c38442f56e1496283bfae20"
+   },
+   {
+    "num_doc": "113035",
+    "caminho": "brutos/2026-12-15/enet/113035_con.csv",
+    "sha256": "61aa25f85607fe6ec281ea79d3146d0b7df75d4de1e2e3f79316f9188e48074c"
+   },
+   {
+    "num_doc": "113074",
+    "caminho": "brutos/2026-12-15/enet/113074_con.csv",
+    "sha256": "684dab85e725438ea9ec209196b71e019ddbb1c0cf1e17c9c027140302fcf912"
+   },
+   {
+    "num_doc": "113171",
+    "caminho": "brutos/2026-12-15/enet/113171_con.csv",
+    "sha256": "cb8dbc6cb0ce366577e9b1a945d01a66e1d7ed8b5c00c55080427b57c10c262b"
+   },
+   {
+    "num_doc": "113249",
+    "caminho": "brutos/2026-12-15/enet/113249_con.csv",
+    "sha256": "c78dbbeff39eda8304c843242e7443895a088892174c7e671a036575cbc61d75"
+   },
+   {
+    "num_doc": "113359",
+    "caminho": "brutos/2026-12-15/enet/113359_con.csv",
+    "sha256": "860e657d90410b44480534ceb0b45b4b166b003b5f0915785b7d0fb3040b1b5e"
+   },
+   {
+    "num_doc": "113449",
+    "caminho": "brutos/2026-12-15/enet/113449_con.csv",
+    "sha256": "fe6878e85d010a1fbd13ed6e7ecc93d47c5b8342525058c9ca8fd02e5a2a8839"
+   },
+   {
+    "num_doc": "113486",
+    "caminho": "brutos/2026-12-15/enet/113486_con.csv",
+    "sha256": "2ad5976456344438f37b730f7b6f068bc4954bff3e86392f82d88c6ba4c1c17e"
+   },
+   {
+    "num_doc": "120419",
+    "caminho": "brutos/2026-12-15/enet/120419_con.csv",
+    "sha256": "ea3a4f4adb4d7a3fa5ca8692531346731aa081f84e3d94d7f5838ee58a469831"
+   },
+   {
+    "num_doc": "120585",
+    "caminho": "brutos/2026-11-23/enet/120585_con.csv",
+    "sha256": "1dfe9be85fd2bcbfb169d1c2379d60602442de6c6815dc2b60210d8b971eff9a"
+   },
+   {
+    "num_doc": "123445",
+    "caminho": "brutos/2026-12-15/enet/123445_con.csv",
+    "sha256": "6b0e2f9d25cd094ca6b89b17f9921206de8f69af150fc70c25cbec76f9f5720a"
+   },
+   {
+    "num_doc": "123489",
+    "caminho": "brutos/2026-11-23/enet/123489_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "123589",
+    "caminho": "brutos/2026-11-23/enet/123589_con.csv",
+    "sha256": "3ac4fcd7f6b779a6b65d623b56ed21dd1848f03c4747ca1b4a0ca21eeb728c70"
+   },
+   {
+    "num_doc": "123854",
+    "caminho": "brutos/2026-12-15/enet/123854_con.csv",
+    "sha256": "fb3a4fdd30ab2662dff3fd0f605220ebcaeb8e487172108ef9c5d47fac61076c"
+   },
+   {
+    "num_doc": "123919",
+    "caminho": "brutos/2026-12-15/enet/123919_con.csv",
+    "sha256": "217b3c17a485469e0f39e1f0907a68e224c297dd57f5161367d8181fdf402577"
+   },
+   {
+    "num_doc": "123946",
+    "caminho": "brutos/2026-11-23/enet/123946_con.csv",
+    "sha256": "0573802b20e4f277194451d6fb39a19f7ca455fc91b70c6440034aed49876899"
+   },
+   {
+    "num_doc": "123973",
+    "caminho": "brutos/2026-11-23/enet/123973_con.csv",
+    "sha256": "093da3940c8e5ad8cf379ec3a56b665fc82e999c84b9f834ca162be495649b71"
+   },
+   {
+    "num_doc": "123983",
+    "caminho": "brutos/2026-12-15/enet/123983_con.csv",
+    "sha256": "6bef2fa5eb830b3d1ac6c5601ad3003e664f5cba8a0b2d55b8aeb68c780b107b"
+   },
+   {
+    "num_doc": "123987",
+    "caminho": "brutos/2026-11-23/enet/123987_con.csv",
+    "sha256": "7b1cfe9183dadd7b24fb0644983c991bab196022b567da3948f15a526cb50120"
+   },
+   {
+    "num_doc": "123990",
+    "caminho": "brutos/2026-12-15/enet/123990_con.csv",
+    "sha256": "d52e39b979d4c755bf939bb79d6e32d43c21c792099cc2891487e04a9cec3859"
+   },
+   {
+    "num_doc": "123998",
+    "caminho": "brutos/2026-12-15/enet/123998_con.csv",
+    "sha256": "0c5ece9fd15fc939d625df4f9b6652bd3ecedc9ed5f781a933afd2c917e05a07"
+   },
+   {
+    "num_doc": "124049",
+    "caminho": "brutos/2026-11-23/enet/124049_con.csv",
+    "sha256": "9d6e38a8f0c012cba1ac75edcba7a6d5a39a9b34bbcaaa8bff5bb71587d4a061"
+   },
+   {
+    "num_doc": "124061",
+    "caminho": "brutos/2026-11-23/enet/124061_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "124126",
+    "caminho": "brutos/2026-11-23/enet/124126_con.csv",
+    "sha256": "be173a8d5868b9e78e3dc3ad84abd3792743d49a1da2b149d666e8bbfdadeb6c"
+   },
+   {
+    "num_doc": "124174",
+    "caminho": "brutos/2026-11-23/enet/124174_con.csv",
+    "sha256": "e5ec02f4aa7f7658c22f2daae661a37081e3a4f931b141dcbb68b58b7a1f865a"
+   },
+   {
+    "num_doc": "124189",
+    "caminho": "brutos/2026-12-15/enet/124189_con.csv",
+    "sha256": "1286a1cbace965609c54eec17f7760595089c031153a252f9bf6f89385fbb0ca"
+   },
+   {
+    "num_doc": "124200",
+    "caminho": "brutos/2026-11-23/enet/124200_con.csv",
+    "sha256": "6ee39887bb48400492b4f728122a5cc5f174bbe0a28b849d8a6a8a7ae91fc29f"
+   },
+   {
+    "num_doc": "124202",
+    "caminho": "brutos/2026-11-23/enet/124202_con.csv",
+    "sha256": "96a16aa51581e749a60c15b523fa61693adf5396576c7f1875f5c076e8f3c9aa"
+   },
+   {
+    "num_doc": "124210",
+    "caminho": "brutos/2026-12-15/enet/124210_con.csv",
+    "sha256": "78863ff1ba82d50de3dbeb11dbeee707744cad6e1015877984163fbbfb1173bb"
+   },
+   {
+    "num_doc": "124244",
+    "caminho": "brutos/2026-11-23/enet/124244_con.csv",
+    "sha256": "fb70af02b0e7f83f009240b13f23fcf35cd6ca8ce8d3ba174609044b9f164376"
+   },
+   {
+    "num_doc": "124254",
+    "caminho": "brutos/2026-11-23/enet/124254_con.csv",
+    "sha256": "8f4fd529f1b75cc4691c6cb96425eab3131728afec9b09d5d583c3a64bdf2433"
+   },
+   {
+    "num_doc": "124262",
+    "caminho": "brutos/2026-12-15/enet/124262_con.csv",
+    "sha256": "a499e8f771d82b1c2cc8a888c9c93882255db8e45c7f68034a1b53fc4f6f16b4"
+   },
+   {
+    "num_doc": "124316",
+    "caminho": "brutos/2026-11-23/enet/124316_con.csv",
+    "sha256": "5f7695ba502e701294f8d3891419c00754db53077ccc7f59f6a05b91da740613"
+   },
+   {
+    "num_doc": "124360",
+    "caminho": "brutos/2026-12-15/enet/124360_con.csv",
+    "sha256": "346868f9449db5d07d8f1d490eb3561cdd6b860e3d7769d85dd1dc2e4b54a257"
+   },
+   {
+    "num_doc": "124435",
+    "caminho": "brutos/2026-11-23/enet/124435_con.csv",
+    "sha256": "afb98baccd404d183b1856c5e24439c8cbbbfe0cee22adf4cf4815411632b3fe"
+   },
+   {
+    "num_doc": "124521",
+    "caminho": "brutos/2026-12-15/enet/124521_con.csv",
+    "sha256": "96ec4e0ae8eb6b11353de983a42fc2c74e99b7ac2426ba95d1152887544e9028"
+   },
+   {
+    "num_doc": "124525",
+    "caminho": "brutos/2026-11-23/enet/124525_con.csv",
+    "sha256": "fae5d16753b8a510b5582d2c4a25ac57fa13a6556c8e61e4f82c81556550da74"
+   },
+   {
+    "num_doc": "124526",
+    "caminho": "brutos/2026-11-23/enet/124526_con.csv",
+    "sha256": "283e7b706d04fb7d827171df26b0a9a60897ad973519146c72772b9ec2d7d11f"
+   },
+   {
+    "num_doc": "124592",
+    "caminho": "brutos/2026-12-15/enet/124592_con.csv",
+    "sha256": "d2ffe5b770d5b7c1ec61b45b9b31e6e6c9ec48d69a122ce6e9faa90883ffa037"
+   },
+   {
+    "num_doc": "124601",
+    "caminho": "brutos/2026-11-23/enet/124601_con.csv",
+    "sha256": "eaa4cb82e0735968999fdc3e41c64debba674943dc143ea710991d8c9ad45c57"
+   },
+   {
+    "num_doc": "124666",
+    "caminho": "brutos/2026-11-23/enet/124666_con.csv",
+    "sha256": "8bdefd5f0b78056a866f30027277cb43d5c873290245a69208ea11b7d993dab3"
+   },
+   {
+    "num_doc": "124670",
+    "caminho": "brutos/2026-11-23/enet/124670_con.csv",
+    "sha256": "b51ba01e7d7d8272f67a1a6d1903e7a8094cbe44bc47d6e43e635164b63f92f3"
+   },
+   {
+    "num_doc": "124706",
+    "caminho": "brutos/2026-11-23/enet/124706_con.csv",
+    "sha256": "c017c9c4fc77d57c99a3211fc8d8ec95065c2ef0c76c5b1704cf42cc2f8985dc"
+   },
+   {
+    "num_doc": "124707",
+    "caminho": "brutos/2026-12-15/enet/124707_con.csv",
+    "sha256": "ea0359b799e6c75092aa5b1386bae5e5e692a42134ef59661eee741788e46927"
+   },
+   {
+    "num_doc": "124711",
+    "caminho": "brutos/2026-11-23/enet/124711_con.csv",
+    "sha256": "9d2980168f5af027599cec7ae78f2eb635d104a463864b8fe1e7a1958ab89f9c"
+   },
+   {
+    "num_doc": "124729",
+    "caminho": "brutos/2026-11-23/enet/124729_con.csv",
+    "sha256": "f824a62870cf6bfa314c3ba35118cba9cd702279a822d4973c5671aefd9087e2"
+   },
+   {
+    "num_doc": "124791",
+    "caminho": "brutos/2026-11-23/enet/124791_con.csv",
+    "sha256": "89a6ad11d2084e9f5624e6fd5e593fc92933d7a0dd7b4db07d8aafe80e5bab0d"
+   },
+   {
+    "num_doc": "124794",
+    "caminho": "brutos/2026-11-23/enet/124794_con.csv",
+    "sha256": "3a7a65fdd5efb893d99e09b07c2fb414607ce67d51d851ce54cd4dae3c3702b3"
+   },
+   {
+    "num_doc": "124796",
+    "caminho": "brutos/2026-11-23/enet/124796_con.csv",
+    "sha256": "68dfc01120ece26713ee2b1b3beece9454a32c18729df34e40656a461abdb401"
+   },
+   {
+    "num_doc": "124864",
+    "caminho": "brutos/2026-12-15/enet/124864_con.csv",
+    "sha256": "5ea3d83e2dc7a2bfdee2f3a2a51da3e08226c661de3be0374477cc4e81044680"
+   },
+   {
+    "num_doc": "124911",
+    "caminho": "brutos/2026-12-15/enet/124911_con.csv",
+    "sha256": "8d924e42eb01d9621d0533f9d2da2feb5e12e4138d6e1cf0df038c11762d7d8a"
+   },
+   {
+    "num_doc": "124943",
+    "caminho": "brutos/2026-12-15/enet/124943_con.csv",
+    "sha256": "5610cb5e4ec5710f8684d6dee47ceb9236d88244b525d3f479b2db4372798372"
+   },
+   {
+    "num_doc": "124948",
+    "caminho": "brutos/2026-11-23/enet/124948_con.csv",
+    "sha256": "6a2a98ea06d9e04733d71b7e21029a654ce41a4a77247a04dc69c4b89a0a777c"
+   },
+   {
+    "num_doc": "125310",
+    "caminho": "brutos/2026-11-23/enet/125310_con.csv",
+    "sha256": "8adb3d6993dc6722d5e48f5330f727f312bfbaded68f2f327d3128f9b09f82a8"
+   },
+   {
+    "num_doc": "133844",
+    "caminho": "brutos/2026-11-23/enet/133844_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "133901",
+    "caminho": "brutos/2026-12-15/enet/133901_con.csv",
+    "sha256": "0da448a18cb3a5be83ccd0d58f6ed1f26e2f1a49f54fe7848c49a784abd38ba5"
+   },
+   {
+    "num_doc": "133958",
+    "caminho": "brutos/2026-12-15/enet/133958_con.csv",
+    "sha256": "669aa9580e0faf68107619607ae3ed79281499024db5f7eea5e7ae7c6f0025b9"
+   },
+   {
+    "num_doc": "134393",
+    "caminho": "brutos/2026-11-23/enet/134393_con.csv",
+    "sha256": "7e07744eaa589f521cd5c98ac0181f8e1dd1b9f31108f0e9722f65315b473b0d"
+   },
+   {
+    "num_doc": "134435",
+    "caminho": "brutos/2026-12-15/enet/134435_con.csv",
+    "sha256": "0818cda1d64b8312188af2b87c23a4b542e169a4b2d3172713ad5f20097c9d4e"
+   },
+   {
+    "num_doc": "134515",
+    "caminho": "brutos/2026-11-23/enet/134515_con.csv",
+    "sha256": "a1acec6d3960e9f8b71fd7b4bba637e5fff7606faa3f31e9359e72aec66e3215"
+   },
+   {
+    "num_doc": "134538",
+    "caminho": "brutos/2026-12-15/enet/134538_con.csv",
+    "sha256": "aab5a1ba75834e90fcecb596a660d3d9e43dbb64a910d39239cf8b26859e976f"
+   },
+   {
+    "num_doc": "134712",
+    "caminho": "brutos/2026-12-15/enet/134712_con.csv",
+    "sha256": "5a34b37be2c6c524b6321b6b168170fb60f279a7e21d618184efa37d368ca2b1"
+   },
+   {
+    "num_doc": "134729",
+    "caminho": "brutos/2026-11-23/enet/134729_con.csv",
+    "sha256": "48020d1f1e583317d798b5c0562391775139985430c37ba006423d0357d02445"
+   },
+   {
+    "num_doc": "134753",
+    "caminho": "brutos/2026-12-15/enet/134753_con.csv",
+    "sha256": "948542181bcf849faf31005cbd3fab5f6d6fe1399d98d31c3ced36883ecf75ab"
+   },
+   {
+    "num_doc": "134770",
+    "caminho": "brutos/2026-12-15/enet/134770_con.csv",
+    "sha256": "0e6a27ee241a08d0d2d6f134d78a65c68d689b0d48cf7136e33c310c3606a680"
+   },
+   {
+    "num_doc": "134849",
+    "caminho": "brutos/2026-11-23/enet/134849_con.csv",
+    "sha256": "346eb26362055e7d74e2f485b5bed9fdf551eae89ad78c7c377cd279c6ccd8e3"
+   },
+   {
+    "num_doc": "134858",
+    "caminho": "brutos/2026-12-15/enet/134858_con.csv",
+    "sha256": "ec5e1c86912e110b96891546762f1e2d916a25964bb4d0f50bc5a399895acda4"
+   },
+   {
+    "num_doc": "134914",
+    "caminho": "brutos/2026-11-23/enet/134914_con.csv",
+    "sha256": "5164402667bb36fe67eec32851f32df2a0eaaefd16d7b31c36de5ef0b7122dff"
+   },
+   {
+    "num_doc": "135029",
+    "caminho": "brutos/2026-12-15/enet/135029_con.csv",
+    "sha256": "ce0e58b0a70d497dbdc3eaba95622b509302fd6c4a9340ff9ea317ad0d8e46ac"
+   },
+   {
+    "num_doc": "135035",
+    "caminho": "brutos/2026-12-15/enet/135035_con.csv",
+    "sha256": "5fe43f48d9ea296f60305c2534bce4927e7a4a06a78985a00b6640e0e97c2962"
+   },
+   {
+    "num_doc": "135091",
+    "caminho": "brutos/2026-12-15/enet/135091_con.csv",
+    "sha256": "d9fcc4d90c77fa6c2259563d8556cb1ca0b2724b5d8499e3527ed5b2525e1aa1"
+   },
+   {
+    "num_doc": "135220",
+    "caminho": "brutos/2026-12-15/enet/135220_con.csv",
+    "sha256": "cf9b43ccedd71c120a68fae9c39ec8b1bc569a2a245cb0f8b6b582338bfcb3d1"
+   },
+   {
+    "num_doc": "135283",
+    "caminho": "brutos/2026-12-15/enet/135283_con.csv",
+    "sha256": "5cd26929b43c87c4cdd07fafa57bc186cea6af16d09e6f071190c198c114c148"
+   },
+   {
+    "num_doc": "135293",
+    "caminho": "brutos/2026-11-23/enet/135293_con.csv",
+    "sha256": "718443004ebb480c81a2f6457c0b8a2004401ae2959f294c9cf2637a05a545b7"
+   },
+   {
+    "num_doc": "135348",
+    "caminho": "brutos/2026-11-23/enet/135348_con.csv",
+    "sha256": "7273f3a161d8056fb03f877f37e0f87e5d51288f749adfc7a62d6e3efa5d7210"
+   },
+   {
+    "num_doc": "135370",
+    "caminho": "brutos/2026-12-15/enet/135370_con.csv",
+    "sha256": "57e017d8d2f9176ca977a0ccecf1e813c68b0fd6a25c29f97f1671cdb71e29cc"
+   },
+   {
+    "num_doc": "135397",
+    "caminho": "brutos/2026-11-23/enet/135397_con.csv",
+    "sha256": "068ca91b8b586d8724c52e9c1f8bff2ac2170abb52c291099a4c70eb9b5742a9"
+   },
+   {
+    "num_doc": "135537",
+    "caminho": "brutos/2026-11-23/enet/135537_con.csv",
+    "sha256": "7a69b6de7232844a0d01f7e76141e5124aabb0d824b4453ba2cb9817703ab41f"
+   },
+   {
+    "num_doc": "135604",
+    "caminho": "brutos/2026-12-15/enet/135604_con.csv",
+    "sha256": "40f73d67ec14dac450a802dc990b1ade579111184990302da70f8435751ce21c"
+   },
+   {
+    "num_doc": "135764",
+    "caminho": "brutos/2026-11-23/enet/135764_con.csv",
+    "sha256": "6ecf224f61815236874bbff53af34448a11710ee45e170c446fe1585c084af09"
+   },
+   {
+    "num_doc": "135807",
+    "caminho": "brutos/2026-11-23/enet/135807_con.csv",
+    "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+   },
+   {
+    "num_doc": "135967",
+    "caminho": "brutos/2026-12-15/enet/135967_con.csv",
+    "sha256": "9a090fff57309d81ff215b8bc4fb07b13054c1947eb4b731b82b7d586ac75692"
+   },
+   {
+    "num_doc": "136001",
+    "caminho": "brutos/2026-12-15/enet/136001_con.csv",
+    "sha256": "506a483354ea519eb92efe07180391c7edf92866be0560a52ff3a912b31ad36c"
+   }
+  ],
+  "resultado": {
+   "inicio_utc": "2026-12-15T18:28:50+00:00",
+   "fim_utc": "2026-12-15T18:40:50+00:00",
+   "arquivos_registrados_conferidos": 19,
+   "enet": [
+    {
+     "num_doc": "4728",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/4728_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "4749",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/4749_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "4803",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/4803_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "4936",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/4936_con.csv",
+     "sha256": "5eb15125b85855449aab57411365106468a8802091f598e5cbe64a8cb95209a9"
+    },
+    {
+     "num_doc": "4962",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/4962_con.csv",
+     "sha256": "19e34d30fc3f50155b274257a6f04f40d4f4274f6013b2fd90e37eda2af21bef"
+    },
+    {
+     "num_doc": "5077",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5077_con.csv",
+     "sha256": "dd5f704fcad806d15d6ba9652b4199e5b9861b05b5649d5e1a7d61356170a302"
+    },
+    {
+     "num_doc": "5111",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5111_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "5205",
+     "versao": 5,
+     "caminho": "brutos/2026-11-23/enet/5205_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "5230",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5230_con.csv",
+     "sha256": "a3935d23d9142780656fe0b4f5a8c3ce5e3681b340f54d28414b19e8a9137a77"
+    },
+    {
+     "num_doc": "5293",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/5293_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "5309",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/5309_con.csv",
+     "sha256": "50c7c8953e03f326fd41a4382e7bf93a9069d968e4f7b633b9b5e60566bb4c69"
+    },
+    {
+     "num_doc": "5311",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5311_con.csv",
+     "sha256": "bcc452c443c3ec01657ae98b164d509b65abd96bb2bc0ade58956d11fe0aaec7"
+    },
+    {
+     "num_doc": "5369",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/5369_con.csv",
+     "sha256": "e9808830a0582aab39d79a991b08c5bc1dd6a446d9f89352c0727556a8739e5c"
+    },
+    {
+     "num_doc": "5406",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/5406_con.csv",
+     "sha256": "d43fd2f5684cb2f82e0ff95841390e72c5c5cc4be03016540fd1e6b6aad200b6"
+    },
+    {
+     "num_doc": "5444",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5444_con.csv",
+     "sha256": "79213a7d6f8b82e372396b5ceaced1b6a8273826fcdf998d88dfe43be7d3305b"
+    },
+    {
+     "num_doc": "5479",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5479_con.csv",
+     "sha256": "d219823b43a1f1c93ae5e0aa6b16a5b8cc2bd295ffb50f1c77e2f0e0682c7294"
+    },
+    {
+     "num_doc": "5480",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/5480_con.csv",
+     "sha256": "c81812f343f25702b61265d53dd58d9fea4d4ecea8e8a6fb46bf386f85a7de0f"
+    },
+    {
+     "num_doc": "5489",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/5489_con.csv",
+     "sha256": "027e18b1694623f1d4069ed84dbea7c274a14352f5841d139857b76e88548f13"
+    },
+    {
+     "num_doc": "5491",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5491_con.csv",
+     "sha256": "185a281a067f159fc60b4d30640cdcd3c9990f280b7a240efba9800ffc7b6286"
+    },
+    {
+     "num_doc": "5494",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5494_con.csv",
+     "sha256": "a36e2b00bf042ae76d94432dea4d122ae27c911adda7823b2371bb82710521df"
+    },
+    {
+     "num_doc": "5519",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/5519_con.csv",
+     "sha256": "30d4ad37c57c6ec3d0beb2ee39b59d69676676a2ad651c3b836df6a832e654ca"
+    },
+    {
+     "num_doc": "5525",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/5525_con.csv",
+     "sha256": "14710fc326c7fdbbde23d74106cca723d3b7334a27892d8707973a697983e0b8"
+    },
+    {
+     "num_doc": "5564",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5564_con.csv",
+     "sha256": "d252cb80c20815b9e98576f028662a93ef5be5cf8662afcaf6b11fa217a68b70"
+    },
+    {
+     "num_doc": "5602",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5602_con.csv",
+     "sha256": "199e046a0f803afd5e01b9a120b572f14437fcc97e92a0553a62f45005fc00b8"
+    },
+    {
+     "num_doc": "5617",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5617_con.csv",
+     "sha256": "81f589c06c8ff91539622847bc185dd5e85d0cd0cbf2613fee984ff502e3a9c1"
+    },
+    {
+     "num_doc": "5637",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/5637_con.csv",
+     "sha256": "f1211b55a5120b11dfd83b9ce2044afe355679fb57ac3640d875d82935ed6a07"
+    },
+    {
+     "num_doc": "5641",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5641_con.csv",
+     "sha256": "dce51eb0ac2498366185da4bffdc319c0197f8fd8827f7b490d2e9374997b781"
+    },
+    {
+     "num_doc": "5643",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/5643_con.csv",
+     "sha256": "85ff71f1a04d3eb57b33dc0c68d30732af1837f42dfa0c91662eeb5df9f3c5d4"
+    },
+    {
+     "num_doc": "5656",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/5656_con.csv",
+     "sha256": "fba9857b2b3f417b78a8f8bfbc2166a4edac485040a084c3636e52c7bc594673"
+    },
+    {
+     "num_doc": "5731",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/5731_con.csv",
+     "sha256": "8c5532d7c19ca26fc96f5bf9afcca9777eb829860609785790b22f29631cdc1d"
+    },
+    {
+     "num_doc": "5754",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/5754_con.csv",
+     "sha256": "53983cd3448d0934f64f7ba16d4496a2a01e40a1c164b44b2c55149e956b39e8"
+    },
+    {
+     "num_doc": "5757",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5757_con.csv",
+     "sha256": "6bb843b2814c8f63438355658536aa8f4f490d5d134f8b49be339578ac684b79"
+    },
+    {
+     "num_doc": "5777",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5777_con.csv",
+     "sha256": "20da9ea683d1f63508ceb17cb590c987f57da1a482062bcf4be7dc14a7658d4f"
+    },
+    {
+     "num_doc": "5885",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5885_con.csv",
+     "sha256": "050e8ee716236cbe82001afe5f08b82906aa8d04fe80e6df718c5e5e52afba56"
+    },
+    {
+     "num_doc": "5890",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/5890_con.csv",
+     "sha256": "11eba20b0e305f1baeff1cccd7806cb60826a9b134def96210b5ad4d16e5f01b"
+    },
+    {
+     "num_doc": "5914",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/5914_con.csv",
+     "sha256": "ee88a5ee46f85585753aaab810fc30a552ebcfdd96bd74c75b7f661e165cec86"
+    },
+    {
+     "num_doc": "6049",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/6049_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "6111",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/6111_con.csv",
+     "sha256": "4e7cfa41f168ea33000ebbf0bf8defacdec4a8a412c9818258219669a18d6b52"
+    },
+    {
+     "num_doc": "6178",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6178_con.csv",
+     "sha256": "84a3f16c838e650a1316f2719f158f8af8dc40e27873d83b8bbbe769af31513e"
+    },
+    {
+     "num_doc": "6280",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6280_con.csv",
+     "sha256": "a621f9e7b4c31584153349af489ab4f828da7b15de37ca22642c79eb8e57c8b4"
+    },
+    {
+     "num_doc": "6291",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6291_con.csv",
+     "sha256": "ed8127f1f7525c28e20d2f3972a4ccf48acd43e6fe9cec74adfc796a910e4b22"
+    },
+    {
+     "num_doc": "6294",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6294_con.csv",
+     "sha256": "ef6931d955e61dea226f50ec37aa8b6770fcb124e67447c41333ae18505fcae1"
+    },
+    {
+     "num_doc": "6344",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6344_con.csv",
+     "sha256": "8e24ea0e5e3ec6307c7c14bfbd42da65610911e159d450749eb8e8148be40c4a"
+    },
+    {
+     "num_doc": "6347",
+     "versao": 4,
+     "caminho": "brutos/2026-12-15/enet/6347_con.csv",
+     "sha256": "e353b3fc72b70d9b3530ed676d796d8d5c7b6b801bde1a37b51ac72b78a0ab1d"
+    },
+    {
+     "num_doc": "6383",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/6383_con.csv",
+     "sha256": "05254b1b7721c0bd7d9d9d780347e0d278314f6b9fe84588434c7f8175bd24ae"
+    },
+    {
+     "num_doc": "6404",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/6404_con.csv",
+     "sha256": "27abf32de0022b5139e93cf05ea5dd59e8914e6b1589f3db8596a14118e1184a"
+    },
+    {
+     "num_doc": "6547",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/6547_con.csv",
+     "sha256": "7cb08ef36de413ff12fc481383549edd52b05cf290eb5524567901851160a121"
+    },
+    {
+     "num_doc": "6570",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6570_con.csv",
+     "sha256": "7ff89c8852a3a89078b023cece64dfc4beec62df659495166900063a2fbc4d8d"
+    },
+    {
+     "num_doc": "6590",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/6590_con.csv",
+     "sha256": "cf74b0efeec0f7236606ba880f545d994a3bbc23e4ce317aaac7ab275fadc079"
+    },
+    {
+     "num_doc": "6608",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/6608_con.csv",
+     "sha256": "12d55ba445ee5aa2bfb9263edf7d65ceac51ddb073187d31ceb30a9897196b30"
+    },
+    {
+     "num_doc": "6657",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/6657_con.csv",
+     "sha256": "d8430e98e93cfda9372c205ea2798659d0403754fefefe2cf40c30c9ca4b2943"
+    },
+    {
+     "num_doc": "6745",
+     "versao": 4,
+     "caminho": "brutos/2026-11-23/enet/6745_con.csv",
+     "sha256": "2e1606849618674302d1f88e982c42bc98f57067cdeb1970655f180ae4b03443"
+    },
+    {
+     "num_doc": "6769",
+     "versao": 4,
+     "caminho": "brutos/2026-11-23/enet/6769_con.csv",
+     "sha256": "5f594d0b351ef0a5efc8b26776aebd4788ce13bd4de73a705398164fe51bb13c"
+    },
+    {
+     "num_doc": "11610",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/11610_con.csv",
+     "sha256": "a064c6e4abebe2869457eeac5597b69883dbf2781ce278c0127d17b110620b50"
+    },
+    {
+     "num_doc": "14118",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14118_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "14369",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14369_con.csv",
+     "sha256": "b9dca2674ebd847e1127954a69a364d2355640e9ad433e66e309f7c62473d73c"
+    },
+    {
+     "num_doc": "14391",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14391_con.csv",
+     "sha256": "bc20de3bd31fcc02cbe385489f45c3c568d0a93c7e3e9caea79d3cdfe2cf3cbe"
+    },
+    {
+     "num_doc": "14471",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14471_con.csv",
+     "sha256": "1090a3e27daad977c97314a95d6baac9611177f6337bf57ea2d621c3d2f1f42f"
+    },
+    {
+     "num_doc": "14563",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/14563_con.csv",
+     "sha256": "172055a9b7f22460bf00ce6736b302adeec324b2753a8366677c1debf62b8b44"
+    },
+    {
+     "num_doc": "14583",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/14583_con.csv",
+     "sha256": "2f6f3ce511b1329b207ab90855e65cde08e92ad1eee6ebdefe153d076db3847e"
+    },
+    {
+     "num_doc": "14613",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14613_con.csv",
+     "sha256": "cf61e4aa0be71cfa73d89b47974784ec23d66a9a3e4e724b1d198c1e1859e68c"
+    },
+    {
+     "num_doc": "14641",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14641_con.csv",
+     "sha256": "1f04aa579eaffc344c9f899c734f3400c044ff4fc5765379556422a3f17034dd"
+    },
+    {
+     "num_doc": "14650",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14650_con.csv",
+     "sha256": "c69e5d95662f15954d3d49ec5de491bf2cd3b9c3627d00467ca5472c9e0c4e52"
+    },
+    {
+     "num_doc": "14773",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/14773_con.csv",
+     "sha256": "e3cca0a00d6c39fbd506ffdf956d6e8f4a90e5de2dda095b9f6b8971e84f76e5"
+    },
+    {
+     "num_doc": "14826",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14826_con.csv",
+     "sha256": "e3923895388292030f07971704ece3d95ec831fd35aacd53c907fd36b1940c8f"
+    },
+    {
+     "num_doc": "14953",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/14953_con.csv",
+     "sha256": "12e426b9def8b9b7c653f64e0971dad4bc567912391afad513ee73dddb5ac95e"
+    },
+    {
+     "num_doc": "14976",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/14976_con.csv",
+     "sha256": "4373044b59e348cfcad20ace5d7d42fb74b49dc0b3c5895e18d152ca4267401a"
+    },
+    {
+     "num_doc": "15004",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/15004_con.csv",
+     "sha256": "0ec32bee7b552eb81e654bf7dfad0077043e8553c54f3b4078270a016c8077f4"
+    },
+    {
+     "num_doc": "15032",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/15032_con.csv",
+     "sha256": "b4de6a66bdabeaa4d39aa1770513064cb11623e013faddb0a62053541c35445a"
+    },
+    {
+     "num_doc": "15034",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15034_con.csv",
+     "sha256": "715cd7e9a7f0d32600eb2117c22603152a3e68177a5f5e1da9ab310ae1ced6d1"
+    },
+    {
+     "num_doc": "15057",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15057_con.csv",
+     "sha256": "e32a74f0be14e011de35fc26461b1122c9ab853f7931422356803c0a0c50abf8"
+    },
+    {
+     "num_doc": "15099",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/15099_con.csv",
+     "sha256": "6c74377e275b353cf22778bc609162c4ba46a64db4b11461687958cf07110810"
+    },
+    {
+     "num_doc": "15104",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15104_con.csv",
+     "sha256": "09799b5ae6994d037b1f81d07f30c0307a3847ef44a0762718c41c5ad7aa521c"
+    },
+    {
+     "num_doc": "15220",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15220_con.csv",
+     "sha256": "9d756b826b5c946de8c6dbfab075b64a77f13e07651fa6b77c8ce8aba86490b2"
+    },
+    {
+     "num_doc": "15225",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/15225_con.csv",
+     "sha256": "2f409f24e562c3dd1b1e5fd9e4c8cb1ab01c171804fb170456d597d481f01037"
+    },
+    {
+     "num_doc": "15230",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/15230_con.csv",
+     "sha256": "f17fb8ad58da8c3078aad165b0ca2394bb0980e229f7cab760c562e06990c13a"
+    },
+    {
+     "num_doc": "15339",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/15339_con.csv",
+     "sha256": "b4b726771d07fdb92b35141eb6a8f9a1bb08b8cc66e50184ace15365d291effe"
+    },
+    {
+     "num_doc": "15380",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15380_con.csv",
+     "sha256": "b47524532436ee1ba61bf311711f64fbecededac04bc144ba9a592d49aadac88"
+    },
+    {
+     "num_doc": "15399",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15399_con.csv",
+     "sha256": "dfd8bedcd0ba403735e762e47045397c6fbd7f5d09246bc3340f7def19572a47"
+    },
+    {
+     "num_doc": "15425",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/15425_con.csv",
+     "sha256": "33af8c2e1881dbe296a453fc32aed5ee5530bbf512ca2a9dfd7a8a733963592b"
+    },
+    {
+     "num_doc": "15485",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15485_con.csv",
+     "sha256": "8d3478c0d6a8db38f751255c974927a83ef929fff6924b531cee96c01f4c896a"
+    },
+    {
+     "num_doc": "15675",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/15675_con.csv",
+     "sha256": "9078bfb741072a42ead68f7bba5ba03eccbb766b8a6acb85aa3a4f3dfa6e06c7"
+    },
+    {
+     "num_doc": "15693",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15693_con.csv",
+     "sha256": "f499ec701ba8216c265d5fb5988996ccd9aaee4ac5e6c619c0e3ee8841f41ec8"
+    },
+    {
+     "num_doc": "15697",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15697_con.csv",
+     "sha256": "2db730ce5275db57503a564fce9459bb8b7fa9c27c8e295e21fb0cd68193f580"
+    },
+    {
+     "num_doc": "15846",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15846_con.csv",
+     "sha256": "3c767e99806886960333b2b1c70a21f1cc77dd4e7ce3afa75b1387299a2533ed"
+    },
+    {
+     "num_doc": "15864",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15864_con.csv",
+     "sha256": "2ef94ed585497bf7e6a58a86b5cf6b84c4945c9545b9647683699026f6162f50"
+    },
+    {
+     "num_doc": "15868",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/15868_con.csv",
+     "sha256": "10feb0e15ffad176e6a4890c2d84171c9cc52fc28f409e5ac33b8faaabed8a02"
+    },
+    {
+     "num_doc": "15872",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/15872_con.csv",
+     "sha256": "f4463760807cd2445b9ccbd380affc5e77db0488afa4731c3573ebba2c99cb8b"
+    },
+    {
+     "num_doc": "15889",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/15889_con.csv",
+     "sha256": "af0bd0c96feecfd2ed855141e01d99d96f201636bb8870d22fd1ed045756c90c"
+    },
+    {
+     "num_doc": "15897",
+     "versao": 5,
+     "caminho": "brutos/2026-11-23/enet/15897_con.csv",
+     "sha256": "39a8c45dca9932a241da2925da7008608b797d3234dbe24d86d38d54af4b5a95"
+    },
+    {
+     "num_doc": "16024",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/16024_con.csv",
+     "sha256": "ab16ee74909efd5689acbae3936afe8778a24cc38279da610736a2fd67267b14"
+    },
+    {
+     "num_doc": "16055",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/16055_con.csv",
+     "sha256": "b488cbb4480e0808b35e1402a79eba5c1cd1d251668d9dc211b9dbdc45cea9c9"
+    },
+    {
+     "num_doc": "16196",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/16196_con.csv",
+     "sha256": "d7b05f9e8c4c503c81e8437cf11a59df28be11a1d96328065ac097b63b81f6ab"
+    },
+    {
+     "num_doc": "16538",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/16538_con.csv",
+     "sha256": "b04d8e43e0144c61a36c049e72dfb901b6e069a8629023f8393d1af591c15fcf"
+    },
+    {
+     "num_doc": "16561",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/16561_con.csv",
+     "sha256": "1158cecfbc3bf787f33f8d59b845c7d491b55ceb207c19f3e773b9613b02b338"
+    },
+    {
+     "num_doc": "24348",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/24348_con.csv",
+     "sha256": "88e5903b346ce6f6108dd924410165557f0bdfd66749cc6399aa48a006da9700"
+    },
+    {
+     "num_doc": "24535",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/24535_con.csv",
+     "sha256": "2a3432b0000ca739023870ed8e91a0326684af3a1327fe547866eac6a54b4cbd"
+    },
+    {
+     "num_doc": "24542",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/24542_con.csv",
+     "sha256": "6c8758dc2378866246fcf400925c309fce356e061f5edbf110a3769358befb77"
+    },
+    {
+     "num_doc": "24646",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/24646_con.csv",
+     "sha256": "555ca0de4aac086b9141439e8fbaed11a9d8364058b06bac4cc6f574b0d47fd2"
+    },
+    {
+     "num_doc": "24654",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/24654_con.csv",
+     "sha256": "918639535e3be1c6c0ad5441b8e2e024183a2fb51c379b72a4cdf6fbe8a68c17"
+    },
+    {
+     "num_doc": "24811",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/24811_con.csv",
+     "sha256": "d0d4f0f7b8b041b42223a5af023a2d30720bc9e9c193536ab964535723efd247"
+    },
+    {
+     "num_doc": "24850",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/24850_con.csv",
+     "sha256": "c029457dfffec50c9df8a01e05bbbfb38917eea61527cb304c8d46b17deaaf32"
+    },
+    {
+     "num_doc": "24884",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/24884_con.csv",
+     "sha256": "2d7fdb466cc11b65ffe00a67497c70f1d4b567ef2559661a8ceeec7e02056925"
+    },
+    {
+     "num_doc": "24966",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/24966_con.csv",
+     "sha256": "500b705bd6232e4fd65c9f3b5ee1de9a8711bee91f8ff8c6d2609d71b239d8b5"
+    },
+    {
+     "num_doc": "24979",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/24979_con.csv",
+     "sha256": "b9969d64db224080efdbbd234122f7cba22a1c76aedbc4b3cbb2a2b404441a25"
+    },
+    {
+     "num_doc": "25038",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/25038_con.csv",
+     "sha256": "0e9bdf922c103285f50786c32927fbeada44e888085df0c6f4adde06b987be7e"
+    },
+    {
+     "num_doc": "25178",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/25178_con.csv",
+     "sha256": "7ca578ae0ae7c1e1b311ea8d432a44eca2294373a5a5901aaeff454566a92d50"
+    },
+    {
+     "num_doc": "25206",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/25206_con.csv",
+     "sha256": "a9216ea6141a5d07f396fc6afcaf04ec73e61fd57ed9c20666b241f3948198e5"
+    },
+    {
+     "num_doc": "25237",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/25237_con.csv",
+     "sha256": "7b657427dee6300d2511a2373ec0de8f5cbb47047dac80b76452b6113d5dc1cb"
+    },
+    {
+     "num_doc": "25263",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/25263_con.csv",
+     "sha256": "6c11818e353c4a54ff2b6f407addaa93af11ca06125bf2ecec84b657ce5bdf63"
+    },
+    {
+     "num_doc": "25373",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/25373_con.csv",
+     "sha256": "75c437f0fcba4577df5681e3ba60bb1755cadc21d16dcf234a5fe8b6e5b0a3fa"
+    },
+    {
+     "num_doc": "25562",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/25562_con.csv",
+     "sha256": "84538e452125b9f00b87312f708004c9344b920f25de2d60ac49084761c4f6ab"
+    },
+    {
+     "num_doc": "25692",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/25692_con.csv",
+     "sha256": "d3b6fa0312b6bbd93345585f8ebd6b01fb2e886153b91aad1d3f371340f025e0"
+    },
+    {
+     "num_doc": "25933",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/25933_con.csv",
+     "sha256": "ce6feb1a23452b100e6e667d2100d25333f9776aebef58bf08a5e8e4d9f3147f"
+    },
+    {
+     "num_doc": "26082",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/26082_con.csv",
+     "sha256": "be545580f1d76ab0b16984dbbfd9219ee9f9311aaba6f89fe86db949384a3d9a"
+    },
+    {
+     "num_doc": "26274",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/26274_con.csv",
+     "sha256": "0ca7a9fb7badb7f9fdf303ba38fbdf246b194170e065ed7318255062a868fd0d"
+    },
+    {
+     "num_doc": "26284",
+     "versao": 3,
+     "caminho": "brutos/2026-11-24/enet/26284_con.csv",
+     "sha256": "40a06a88db37374123522017afb454ae6a5b8498949de4dfdfaf66f1603543ed"
+    },
+    {
+     "num_doc": "26437",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/26437_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "30100",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/30100_con.csv",
+     "sha256": "5417309d25933b903bed3fdaa5f0b9060a797f5661004e33bb9155173804ea54"
+    },
+    {
+     "num_doc": "31274",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/31274_con.csv",
+     "sha256": "5f480ed5c8a945c5c57b8b29bf6c040a3f8fe880620d7ab3986898b39f541c32"
+    },
+    {
+     "num_doc": "34905",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/34905_con.csv",
+     "sha256": "66b6a8ee322c4dbfa0c3f523747a4b28746ccd37f5d6e2d81bf327c5e17b37bd"
+    },
+    {
+     "num_doc": "34940",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/34940_con.csv",
+     "sha256": "082e8d7d70fbc1278c5201ee4100cbaa7dd003f9e305aa74c5b8419815337dba"
+    },
+    {
+     "num_doc": "35027",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35027_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "35123",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35123_con.csv",
+     "sha256": "3591f3c06afa7774fa760b52ef765c7303f23c29b1ca42ddf1eca59e0d627019"
+    },
+    {
+     "num_doc": "35214",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35214_con.csv",
+     "sha256": "67357c65b6a5d1b424d5ee3e9eaffe145ea7067b84c4aaf238b923dfc20b3bca"
+    },
+    {
+     "num_doc": "35244",
+     "versao": 4,
+     "caminho": "brutos/2026-11-24/enet/35244_con.csv",
+     "sha256": "2ebb72ce33536da6f23ee532ae353d552188283aa68be662ed5b11d7cdaac83a"
+    },
+    {
+     "num_doc": "35261",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35261_con.csv",
+     "sha256": "b504d7220580775a86d4d2982e5b5246492b8dab4b2bd6ca74f829fbabeb085c"
+    },
+    {
+     "num_doc": "35427",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/35427_con.csv",
+     "sha256": "8a5eb6d7f076a4e609a9b3d83e54c099eed2b4f186ef325252b57b9532cce2a2"
+    },
+    {
+     "num_doc": "35560",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35560_con.csv",
+     "sha256": "cb33e650892fb033eb2ce887c12d9e3f759069d0f99fd74f106b02ee9c159ed1"
+    },
+    {
+     "num_doc": "35576",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/35576_con.csv",
+     "sha256": "e3dda0f1b28c2f177fc0ce36a8925dca38dc209e0d848e338bc10875fd62bae1"
+    },
+    {
+     "num_doc": "35587",
+     "versao": 3,
+     "caminho": "brutos/2026-11-24/enet/35587_con.csv",
+     "sha256": "6ee4c1bc57540f8c24353c74270055eeb475ae63398a87e6726e5855f6ce206a"
+    },
+    {
+     "num_doc": "35767",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35767_con.csv",
+     "sha256": "9ec1bbddcc912435bdce1f6e90d827f570bde24cb9643b68065a079286b42fd1"
+    },
+    {
+     "num_doc": "35852",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/35852_con.csv",
+     "sha256": "5c52a9d921ac217cd138343536eefa9e66aa0d60d30e1bd4695b9b1d1e91eaac"
+    },
+    {
+     "num_doc": "35854",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/35854_con.csv",
+     "sha256": "81de435bf83d20d5a06570886e438067f16e8228917551f30b485366ae4eb3d7"
+    },
+    {
+     "num_doc": "35950",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/35950_con.csv",
+     "sha256": "e8357af24ab2bc1644820ecd778313eeab23b290363aa818f6f772ac65a811da"
+    },
+    {
+     "num_doc": "35994",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/35994_con.csv",
+     "sha256": "540c52801166e544cd775b447834f5fcbfa4508d2dea2e7072aa03d388711d28"
+    },
+    {
+     "num_doc": "36083",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/36083_con.csv",
+     "sha256": "d82fd8d76f5e23b246a340bc84669d5edb00a62831f57a2bb97c343df65eedd9"
+    },
+    {
+     "num_doc": "36473",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/36473_con.csv",
+     "sha256": "f0329e77e532868f58497cf0d9a6d56dcff507220d6c8025af1b215830608f4d"
+    },
+    {
+     "num_doc": "36474",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/36474_con.csv",
+     "sha256": "39c64aee2876eb8a787fb989547a1a50d61512eeb33e208d35677217ebc60b9a"
+    },
+    {
+     "num_doc": "44282",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/44282_con.csv",
+     "sha256": "89a622d23fea61ad5f0bb3e9022a4a323c4016e1ab0b7d8c333bb67e0c49c8f8"
+    },
+    {
+     "num_doc": "44619",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/44619_con.csv",
+     "sha256": "f60e3e72d2b3d6fa7a6590da54754861d425421e70fba9679dc9f30906da7370"
+    },
+    {
+     "num_doc": "44922",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/44922_con.csv",
+     "sha256": "5a4077abde82bf35b157b728f5ad24eeeb1618ca0ecfd801ad1b2939fd42a7ab"
+    },
+    {
+     "num_doc": "44952",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/44952_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "45032",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/45032_con.csv",
+     "sha256": "0f7ee15c799b82f5504af89e9f0cbc5aab87add6ea9a9bf2b48c2c4bb9eb017d"
+    },
+    {
+     "num_doc": "45062",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/45062_con.csv",
+     "sha256": "985b802c4cf939da94d4e4ee8d659e982aa7078fe1b678b14780b48024e59877"
+    },
+    {
+     "num_doc": "45161",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/45161_con.csv",
+     "sha256": "00bd869e8357c883c2fd3d3c907893f6ba755bfa0db7574f9a1cebf1bf64afb1"
+    },
+    {
+     "num_doc": "45259",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/45259_con.csv",
+     "sha256": "69188d6adf8bb3b575b1f44c4d70f3a27276e828548d4aafae43cb9d0a5d3b0e"
+    },
+    {
+     "num_doc": "45587",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/45587_con.csv",
+     "sha256": "e588422ddf838beae9560ed64a47fe06cd5ba52a5e39967c6aa4a0a43c5ebc15"
+    },
+    {
+     "num_doc": "45588",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/45588_con.csv",
+     "sha256": "8cbc112d420d8c246b9378049faf261003ce410cc6581910904d205178b71f29"
+    },
+    {
+     "num_doc": "45616",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/45616_con.csv",
+     "sha256": "81baab72737bc64688e112cb1a65f2536fd6c850e3fa386704453b678e4a0092"
+    },
+    {
+     "num_doc": "45746",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/45746_con.csv",
+     "sha256": "5d175194354a86a1983054ba75c098ffa1f2d035760760ac662d5d2bef591507"
+    },
+    {
+     "num_doc": "45906",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/45906_con.csv",
+     "sha256": "a3df13bc13233a5b2dc87e779f796fd707782f6404438e616c45acafaec6f688"
+    },
+    {
+     "num_doc": "53543",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53543_con.csv",
+     "sha256": "2a5d1ba9c05073984f49a71fd76743f5e02a9231e4c19cae92c508e8249bd4cd"
+    },
+    {
+     "num_doc": "53578",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53578_con.csv",
+     "sha256": "d4e667dfd229b28f7d2212317b46fe5617555a0b269c218b60b13224c0670911"
+    },
+    {
+     "num_doc": "53610",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53610_con.csv",
+     "sha256": "7a649eaf43ff09f97a8a9b2fdccd783826fa795a77491cefa3ea0e220260cb16"
+    },
+    {
+     "num_doc": "53731",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53731_con.csv",
+     "sha256": "64956a9556eb170c68c0592f61bbdbdc0f6da96b653055780448239e0d59de85"
+    },
+    {
+     "num_doc": "53836",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53836_con.csv",
+     "sha256": "f66e3409ba388ede1bbc66d2a3aeef600b59c64944d97a7dea8022b9f730d292"
+    },
+    {
+     "num_doc": "53997",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/53997_con.csv",
+     "sha256": "c7309283e045876720568e361f73485b8601ecc41cca10d53ce34f3d893639c5"
+    },
+    {
+     "num_doc": "54003",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/54003_con.csv",
+     "sha256": "766dbb7dc3d57c01c667a2003c9ed4373fb915bffde639018071effc2b742626"
+    },
+    {
+     "num_doc": "54131",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/54131_con.csv",
+     "sha256": "1e70688aecc57c6fcbc599c2721d47513bb407e6f0999e0f2f3596e0320afaa7"
+    },
+    {
+     "num_doc": "54373",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/54373_con.csv",
+     "sha256": "335360fbddd16b402a1c540e25ff2f9a2b22820360445b8f879b049005171f5b"
+    },
+    {
+     "num_doc": "54521",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/54521_con.csv",
+     "sha256": "f32cde848f3ebee0e492bfc294f1f2bd848bbfaa70c787336a7664d603738089"
+    },
+    {
+     "num_doc": "54536",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/54536_con.csv",
+     "sha256": "353b03dc1ccba2e97a67824a9720c64a22db7349f3c39e2796a45930ae96695a"
+    },
+    {
+     "num_doc": "54543",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/54543_con.csv",
+     "sha256": "14cfe63cecb10223b410df315d3c7f626c5b36c2b86d505e64cf9dd3811aab92"
+    },
+    {
+     "num_doc": "54668",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/54668_con.csv",
+     "sha256": "13622589b5b0a79b52331e454f5578bb7f61efa83e35821cd8c99a611c3bc6f1"
+    },
+    {
+     "num_doc": "54670",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/54670_con.csv",
+     "sha256": "20fcb47235466e1c8fa8634a001e8a2996af85d7fc632a1e76a67089ce63fde5"
+    },
+    {
+     "num_doc": "54757",
+     "versao": 2,
+     "caminho": "brutos/2026-11-24/enet/54757_con.csv",
+     "sha256": "d23af8452bbb32d2386cc511588f52a37fc66092cf3f06728f5ca554a107a34e"
+    },
+    {
+     "num_doc": "54774",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/54774_con.csv",
+     "sha256": "2464cd51743aa2a4801e9720def2fa30d27c5a76bee63c9f4db87fd1a3d795aa"
+    },
+    {
+     "num_doc": "54869",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/54869_con.csv",
+     "sha256": "8acd2157b56f2269fd0c15e74eb3aa7d5761cd765ac9fd831b2e1f5bbbf676fe"
+    },
+    {
+     "num_doc": "54892",
+     "versao": 1,
+     "caminho": "brutos/2026-11-24/enet/54892_con.csv",
+     "sha256": "b94600ed73d304eff1b8bef07ed3d35950ad0777438285832d01bc8363a14c90"
+    },
+    {
+     "num_doc": "54916",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/54916_con.csv",
+     "sha256": "eb860e7f4acf8420bfe016e6c82d77605a83f7bfa1e64b99703448134e7591c1"
+    },
+    {
+     "num_doc": "54973",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/54973_con.csv",
+     "sha256": "3199461112c41d517db57000004c52cc71d7c711c92ebed2b3a3589c350c11d0"
+    },
+    {
+     "num_doc": "55088",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/55088_con.csv",
+     "sha256": "f825a97cdd90485d020e229a3f6b30fb62539c2f7afac620bc23b122e4debb2f"
+    },
+    {
+     "num_doc": "62483",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/62483_con.csv",
+     "sha256": "6c39b553e124e2292e75063b0d2b695edc7847676e1b018767b477a735ae2a04"
+    },
+    {
+     "num_doc": "62614",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/62614_con.csv",
+     "sha256": "9a45eaef94cfa7c83c5b14b7f4778af734e15e82b61e74f17692af1adc65bd29"
+    },
+    {
+     "num_doc": "62710",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/62710_con.csv",
+     "sha256": "8778c959b7240e2f7e286581ee143468e4924adf9eb9856a159948c69454ed06"
+    },
+    {
+     "num_doc": "62839",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/62839_con.csv",
+     "sha256": "f3c6559ee5205735810dc0f22cb02cec103cdf4e9f29e8d4ac14b42ca92b475e"
+    },
+    {
+     "num_doc": "63076",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/63076_con.csv",
+     "sha256": "81674294a1bdf627499a98f79c9d64110a0dfbea1223230c887f8f62e45aeec9"
+    },
+    {
+     "num_doc": "63099",
+     "versao": 4,
+     "caminho": "brutos/2026-12-15/enet/63099_con.csv",
+     "sha256": "532ed956d20dcf8320ed90b4271e15f926aa335c83e36ab4930f1ce5d7392fd8"
+    },
+    {
+     "num_doc": "63120",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/63120_con.csv",
+     "sha256": "7493fb6ea9b534ae99ffc9e2d6b3f9770629d3178b60cadb98996792b50dd891"
+    },
+    {
+     "num_doc": "63139",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63139_con.csv",
+     "sha256": "d1f45df467fd88ff28ff97f67dddc10c5c045d29a410e41bb902ada0eea41a66"
+    },
+    {
+     "num_doc": "63482",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63482_con.csv",
+     "sha256": "ff24a0871db243d73d7a8b8f707239ea45a3587d6e47a9b29b7a95f32e063990"
+    },
+    {
+     "num_doc": "63486",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63486_con.csv",
+     "sha256": "987113e86c28dcbb744b4e7bb7af12e6b79be5aae62026288c5e3a8df136317d"
+    },
+    {
+     "num_doc": "63492",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63492_con.csv",
+     "sha256": "50d54c8d15d2bb2ae692fea8dd54afb5c213900c832fbfb1550b3073520cdc27"
+    },
+    {
+     "num_doc": "63622",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63622_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "63753",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63753_con.csv",
+     "sha256": "03ab38bdb491dc431e0cd862966b96e16f363b717561a9549c05c3476ed3440f"
+    },
+    {
+     "num_doc": "63825",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63825_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "63836",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63836_con.csv",
+     "sha256": "0ece665e072d5f58f6cdd4875f31636317192c77da3fb4ea22403296d1ea062b"
+    },
+    {
+     "num_doc": "63891",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/63891_con.csv",
+     "sha256": "0be0f73c860203db9ad7a2b950f4309cc6a76f5717b050a25b41fcbc478123be"
+    },
+    {
+     "num_doc": "63902",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63902_con.csv",
+     "sha256": "1712a29b6002d8cebc6580e8f9bab269eec33263b9a7a37f051e4c52db04dbb8"
+    },
+    {
+     "num_doc": "63909",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63909_con.csv",
+     "sha256": "782b913a142c4a8507da340dba76ffa4fa36a7f58a52dbb4076334aec16f1062"
+    },
+    {
+     "num_doc": "63943",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/63943_con.csv",
+     "sha256": "32023e8a74f43767a762bac4b5a4df76d097082a6a93521ef9b62b755da8bf6c"
+    },
+    {
+     "num_doc": "64047",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/64047_con.csv",
+     "sha256": "f4ad044923ea8416a5cd0261b039e5f2f189c5afa0da317d4583a59c86e928d9"
+    },
+    {
+     "num_doc": "64174",
+     "versao": 4,
+     "caminho": "brutos/2026-12-15/enet/64174_con.csv",
+     "sha256": "d8c6eb79ff0bba658daa7fb0012c3e2450365f37efad3fd9ff5273f958bda575"
+    },
+    {
+     "num_doc": "64527",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/64527_con.csv",
+     "sha256": "14a818df044ebe442558b41256f98860303112777e6da7bba1b8592b8a4ef5b2"
+    },
+    {
+     "num_doc": "71213",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71213_con.csv",
+     "sha256": "9678f49db1d545ebd439cddbdb83841e73943a407c06a4c5860238ceea126503"
+    },
+    {
+     "num_doc": "71428",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71428_con.csv",
+     "sha256": "2b9129c63e53d9305e6526b63098c3bb18fd2812fa1b69438a8c3ca5c2f80ad4"
+    },
+    {
+     "num_doc": "71561",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/71561_con.csv",
+     "sha256": "a818a5bd3c14bfb22a17b87c1b4dd45564fb6900080de9f5f5a7d395a415bea2"
+    },
+    {
+     "num_doc": "71658",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71658_con.csv",
+     "sha256": "937d7119dc7149f1bf893668be0a0448e47a4140cfc8b7f1c2e987bf82c9623f"
+    },
+    {
+     "num_doc": "71782",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/71782_con.csv",
+     "sha256": "05fb1cd756f4f1b672b7bb784671e25715dc775467a6d27b761c992c3c962554"
+    },
+    {
+     "num_doc": "71795",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71795_con.csv",
+     "sha256": "3dfcdb87db4e759072d60331207be73e42c3bb5e98f311ebcf9f7b14f3a009d0"
+    },
+    {
+     "num_doc": "71851",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71851_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "71894",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71894_con.csv",
+     "sha256": "3e74becf9c5c1edc89145e8f31c3a84693d7e4e5b7dffa1c14192cf1fabe456c"
+    },
+    {
+     "num_doc": "71980",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/71980_con.csv",
+     "sha256": "ff6464ede90d50d23cf624c3047d610c0796e6125770e871716de3ec67b779d3"
+    },
+    {
+     "num_doc": "72318",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72318_con.csv",
+     "sha256": "c73bb41061c26a1065f4e694b60683d4e6ff2d51c0841f9e92ab960aacf86151"
+    },
+    {
+     "num_doc": "72337",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72337_con.csv",
+     "sha256": "9e8086ce2b1b1250ab097985df0aa51241a4657056089c8568bc72c3a668b2b7"
+    },
+    {
+     "num_doc": "72557",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72557_con.csv",
+     "sha256": "9ec77b0a7e468bc6f56babd5ba254134fd822ca2543fca9816c5160ef13f6be9"
+    },
+    {
+     "num_doc": "72857",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72857_con.csv",
+     "sha256": "df83e22bcd247fb86e343caf55e627fc682c6d77d5f3d8c9ac8eeb0b28d77351"
+    },
+    {
+     "num_doc": "72869",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72869_con.csv",
+     "sha256": "224caf8a133a63d0387902e576772198790c2a4511b8183c42f533b939f0a7cd"
+    },
+    {
+     "num_doc": "72993",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/72993_con.csv",
+     "sha256": "936e07e44c352224531718eb28062b2fe75d9f5e8df6080cdd2221d5fa196f8a"
+    },
+    {
+     "num_doc": "73014",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/73014_con.csv",
+     "sha256": "12cbf776c587d630a6d238bccfef26c331065d1c37ef03fe20825c6ce1cec33c"
+    },
+    {
+     "num_doc": "73070",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/73070_con.csv",
+     "sha256": "d5f1370a8ea22a9cc7719ed606f3cf6047ca9461f677e9a5018a0640e9eabeb3"
+    },
+    {
+     "num_doc": "73074",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/73074_con.csv",
+     "sha256": "ac242f8d8583c40e1036a368602f46e7e73330cfe0229ef3f68a7a0924e6c22d"
+    },
+    {
+     "num_doc": "73112",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/73112_con.csv",
+     "sha256": "09da3aaaa7b1e2bdaedbd441f0a54c0b6c913d57296b70fcb6e35fab60491bd8"
+    },
+    {
+     "num_doc": "73284",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/73284_con.csv",
+     "sha256": "032b1245c8f4f9e64a7d3638929826c9831407ee60d2f7a3fabd499868d3e7b6"
+    },
+    {
+     "num_doc": "80730",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/80730_con.csv",
+     "sha256": "cbfd8ab49aeb160a99d32e71299289565e988144e3fca335a8a5dd9be1f60b6a"
+    },
+    {
+     "num_doc": "80785",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/80785_con.csv",
+     "sha256": "7c5c1c91de82d779d59429502d563e59e3d0780f5a0392d932c4ed9a7f71a3e1"
+    },
+    {
+     "num_doc": "80865",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/80865_con.csv",
+     "sha256": "8d84fbcd5c369d027585001f6230c34d248004a9db54048c6c085e725ab9a75b"
+    },
+    {
+     "num_doc": "80934",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/80934_con.csv",
+     "sha256": "37ca9d48487194b1c437ddc595a8d37d209fef82706db29bdf4e1446a568b630"
+    },
+    {
+     "num_doc": "81412",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81412_con.csv",
+     "sha256": "70394009d49d201e4d475ff3f6f804bac14f5f9af34de91bf858165586662283"
+    },
+    {
+     "num_doc": "81415",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81415_con.csv",
+     "sha256": "44b9a35c7000cf778fc79faf9ce5d7518d2aeb83145a265ed8bc642f969584f2"
+    },
+    {
+     "num_doc": "81418",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81418_con.csv",
+     "sha256": "a0bd582b235107f58f38bb70268524252cdb6cb8f78087565fd11c4a8a5b325c"
+    },
+    {
+     "num_doc": "81667",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81667_con.csv",
+     "sha256": "cc87a0110a4dc9324f8d9ad8206f2e5e8a57468ef022b3e23b2dfeff79633f86"
+    },
+    {
+     "num_doc": "81691",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81691_con.csv",
+     "sha256": "61572cf609e4316311f92491b5d875ab1355e1e211913916806a158ea52c3444"
+    },
+    {
+     "num_doc": "81846",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/81846_con.csv",
+     "sha256": "58502d4e21b2b7a4dc24b6ad5e213ea58d70bad06694239236f9d2093e50422c"
+    },
+    {
+     "num_doc": "81847",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81847_con.csv",
+     "sha256": "197ec99d38e444e8e7931dbe712f96810fcd9fbaa83373fb40ddaa43419a200b"
+    },
+    {
+     "num_doc": "81848",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/81848_con.csv",
+     "sha256": "519f2c35955362229908a1fc61b0d038e0ec60a1b5f9dc438dd2cbd7bfcf8302"
+    },
+    {
+     "num_doc": "81860",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81860_con.csv",
+     "sha256": "1ccdfa624b48855652df461777adc2bca86dfae7652ae37349c20052fb852efb"
+    },
+    {
+     "num_doc": "81879",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/81879_con.csv",
+     "sha256": "07a9ae2b968db3dcda823e3fa585e07c1457fb0ad880dc297fd6dedb2a8a7138"
+    },
+    {
+     "num_doc": "81920",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/81920_con.csv",
+     "sha256": "b9dee271efb368f90115150553d4d7d91a1540f7f8138bae5ee7cf7e5f8086c2"
+    },
+    {
+     "num_doc": "81945",
+     "versao": 4,
+     "caminho": "brutos/2026-12-15/enet/81945_con.csv",
+     "sha256": "5b1eb1b9fe3861f1bff8669d74eaa2e8e5a518b5a570eef4603acc14fcdb4436"
+    },
+    {
+     "num_doc": "82446",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/82446_con.csv",
+     "sha256": "2567c45fb6584c827b73acd068364413baf8304d31cdc331f461151d6393dd5b"
+    },
+    {
+     "num_doc": "82502",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/82502_con.csv",
+     "sha256": "3bed98b68a3afe19f670981e1b1f84db43ebe7fae62cf697d4a0b189270d9dc8"
+    },
+    {
+     "num_doc": "90922",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/90922_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "90948",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/90948_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "91057",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91057_con.csv",
+     "sha256": "ade0edd5f4e64e9eb479c1d5cc9c7d027cd372fb85d129d6f83691f10eb1c697"
+    },
+    {
+     "num_doc": "91094",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91094_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "91182",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/91182_con.csv",
+     "sha256": "b51ce5ace0a6967bb3acdc03718e016cca7a810cd6dd4fad46205843a1f46405"
+    },
+    {
+     "num_doc": "91273",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91273_con.csv",
+     "sha256": "26adca174ef3c128b73483f53c83db9d5e3c2678f8c95f5b6098d7865f135bfa"
+    },
+    {
+     "num_doc": "91363",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91363_con.csv",
+     "sha256": "5d4577fcc4a8899be372cf6b7aeb86727967848531ce704f6042c15c88274203"
+    },
+    {
+     "num_doc": "91508",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91508_con.csv",
+     "sha256": "c3bc7e68763a94614a8ff3038ff5b6bb7dd1dd8f802ffb2a38073d6b7856a5f8"
+    },
+    {
+     "num_doc": "91558",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91558_con.csv",
+     "sha256": "f5841972817abdcf201efb62f5c699f32d5fc781bb326d185ac9939c63d9441d"
+    },
+    {
+     "num_doc": "91563",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91563_con.csv",
+     "sha256": "2d48686f1230330f373c4bb2418da2e486d2e3d841535c080fbf315494673f1e"
+    },
+    {
+     "num_doc": "91626",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91626_con.csv",
+     "sha256": "7f7776101a9ed23fd8f2fb13862373c10203034bccf63a47f29ca9194213249c"
+    },
+    {
+     "num_doc": "91852",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91852_con.csv",
+     "sha256": "1a3fab5d71076627b1c997893159a66328798f96c2a4072f69852f6d8e3d091e"
+    },
+    {
+     "num_doc": "91911",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/91911_con.csv",
+     "sha256": "f9405fda8811a5cc7dad515c79ba0118a3984bc5fb7efd47ea5aa3916284e4e8"
+    },
+    {
+     "num_doc": "91963",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/91963_con.csv",
+     "sha256": "448e3b8c4a8b88a792566cbc2d51935ffbabd0dce7ccf2bf4c7454d69494c4e6"
+    },
+    {
+     "num_doc": "92005",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/92005_con.csv",
+     "sha256": "c431f77539736da9d4aca5555de499fe524082601c4d8db184c68fcb59402979"
+    },
+    {
+     "num_doc": "92066",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/92066_con.csv",
+     "sha256": "3ba31a8c31fa55a41a817cef4db302373a516ae760264a67ade50d6538ddb9c1"
+    },
+    {
+     "num_doc": "92122",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/92122_con.csv",
+     "sha256": "c08757233728ee1870a78842560947236e876cf8b72c9083e1914f6992354b6c"
+    },
+    {
+     "num_doc": "92208",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/92208_con.csv",
+     "sha256": "8d8861532a7321835d920956b017c953d40da7bd2f538d729445805210127855"
+    },
+    {
+     "num_doc": "92412",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/92412_con.csv",
+     "sha256": "13447f0b4320cd276eb066572bee076ce23ca6572b7cd2ecfb743f65896437df"
+    },
+    {
+     "num_doc": "94365",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/94365_con.csv",
+     "sha256": "bee514838b2ded9957dff060b6355fb66fda3324c87cf0d62031cc1cbbad7d54"
+    },
+    {
+     "num_doc": "100011",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/100011_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "100096",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/100096_con.csv",
+     "sha256": "55f44b436f2fa13664429eacb7f6acaf63b01b071b7bbb94129a11d3952fb341"
+    },
+    {
+     "num_doc": "100122",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/100122_con.csv",
+     "sha256": "6ae73b3a2b145d1d9b902e64aec113dca1413fcedfea4e7cd3c47863daf30ab3"
+    },
+    {
+     "num_doc": "100140",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/100140_con.csv",
+     "sha256": "7a45df266c17e0e1c1e9aa7bf398001aca2c26f814dcb9d653e890ede75b597f"
+    },
+    {
+     "num_doc": "100981",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/100981_con.csv",
+     "sha256": "cf6ab8279f5e604286450e60523e254c7653baede73544947356f699ff202bda"
+    },
+    {
+     "num_doc": "101033",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/101033_con.csv",
+     "sha256": "ef98ebe9aa3c956a98fcf2c88948489a132055634f20857625585f6ca4383462"
+    },
+    {
+     "num_doc": "101043",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/101043_con.csv",
+     "sha256": "1aeeb08c2c98c9a40f49da615be9e827e57b6aa2e85cc2732291e8a2f59cd4fc"
+    },
+    {
+     "num_doc": "102325",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/102325_con.csv",
+     "sha256": "417bbf75fa9ecf818fc3d85bdf3adb0c103fef2ce80e0dc46e6b698a3e1295a9"
+    },
+    {
+     "num_doc": "102340",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/102340_con.csv",
+     "sha256": "da2ab5af0e56b5e88559f003f0ac529cfb5b93707aea16db12bdf928ec495198"
+    },
+    {
+     "num_doc": "102601",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/102601_con.csv",
+     "sha256": "1ff3eb5a7ba346b4acc44592076eedf15f0ceb604066a61e27b8f63606d9f8c9"
+    },
+    {
+     "num_doc": "102606",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/102606_con.csv",
+     "sha256": "81fdce87909642037be85cc37130174e2e16f499d86455639fdabfad0e9a1fab"
+    },
+    {
+     "num_doc": "102620",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/102620_con.csv",
+     "sha256": "5b2ea968a75b569fe250bec5b702d80567df90aaa1a1c5edfb8e5acc3f0dd923"
+    },
+    {
+     "num_doc": "102657",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/102657_con.csv",
+     "sha256": "2489c0805a7d2e60b3b75ede0995be7ed7e4f148846130a60e766300cc6feff3"
+    },
+    {
+     "num_doc": "102706",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/102706_con.csv",
+     "sha256": "d6e1405a07e2b6c166c8e065739152497a025279283747c4e3190cb13d209269"
+    },
+    {
+     "num_doc": "111573",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/111573_con.csv",
+     "sha256": "5827a8c39e2e406efe11a8a07126cf2aefdb7b88c73de70c607995692cef6eb9"
+    },
+    {
+     "num_doc": "111793",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/111793_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "111885",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/111885_con.csv",
+     "sha256": "90affb9018f26a21e0dcdb9d66c10c14df87cdec4cacd06c7b53b971a6e5b69e"
+    },
+    {
+     "num_doc": "112389",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112389_con.csv",
+     "sha256": "1055c1fe4657a389837d1766399a393c5e125d7ecde0a18464fcfac95af27953"
+    },
+    {
+     "num_doc": "112461",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112461_con.csv",
+     "sha256": "9006bcacc212a3ad8cd945ec2db6ec0ed43dbb47992133e8738922997d021b17"
+    },
+    {
+     "num_doc": "112586",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/112586_con.csv",
+     "sha256": "a84d66db396964565748ffecb766e1798cc95714aab21cee9720c2ef372d871e"
+    },
+    {
+     "num_doc": "112593",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112593_con.csv",
+     "sha256": "ed18a81b2abff8553d42e24bf8c95e715b438134c4aa51ff533cf0906c9dd2c0"
+    },
+    {
+     "num_doc": "112673",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112673_con.csv",
+     "sha256": "3e110c6110a8edf8adabf205ef6cc9bb212d5d6d16aec5ceaf4aac0afa1b2dbb"
+    },
+    {
+     "num_doc": "112681",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112681_con.csv",
+     "sha256": "91741b5e0a7872c917337509400aa78b667f5e8e5fb8c92246bd749ae2af7c01"
+    },
+    {
+     "num_doc": "112709",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/112709_con.csv",
+     "sha256": "4da7bb7e2e557a09115d195df22eea7221ca4df16b2e75fa74ac5f08416e2918"
+    },
+    {
+     "num_doc": "112806",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112806_con.csv",
+     "sha256": "6acfc670821e83776c7e88124539b98a85eb6f751ba775489e0b4b4364ddf6a9"
+    },
+    {
+     "num_doc": "112887",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112887_con.csv",
+     "sha256": "65284628a11cb9ba5e192911c3b169c4044e7bab817c3ab9d3c955025787b082"
+    },
+    {
+     "num_doc": "112928",
+     "versao": 4,
+     "caminho": "brutos/2026-12-15/enet/112928_con.csv",
+     "sha256": "e896d52a46c6650a829681f1e0e0c64cb23288c5aaca3e3da2d9c57f620093bf"
+    },
+    {
+     "num_doc": "112949",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/112949_con.csv",
+     "sha256": "3201bd84d7c0baa29ec83c85fd85d5aaccf15ce945cc6e6188bc3cd5f376935c"
+    },
+    {
+     "num_doc": "113023",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113023_con.csv",
+     "sha256": "34192ff696d8e0e629dcc0989aa92d5d86b51cfe2c38442f56e1496283bfae20"
+    },
+    {
+     "num_doc": "113035",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113035_con.csv",
+     "sha256": "61aa25f85607fe6ec281ea79d3146d0b7df75d4de1e2e3f79316f9188e48074c"
+    },
+    {
+     "num_doc": "113074",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/113074_con.csv",
+     "sha256": "684dab85e725438ea9ec209196b71e019ddbb1c0cf1e17c9c027140302fcf912"
+    },
+    {
+     "num_doc": "113171",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113171_con.csv",
+     "sha256": "cb8dbc6cb0ce366577e9b1a945d01a66e1d7ed8b5c00c55080427b57c10c262b"
+    },
+    {
+     "num_doc": "113249",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/113249_con.csv",
+     "sha256": "c78dbbeff39eda8304c843242e7443895a088892174c7e671a036575cbc61d75"
+    },
+    {
+     "num_doc": "113359",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113359_con.csv",
+     "sha256": "860e657d90410b44480534ceb0b45b4b166b003b5f0915785b7d0fb3040b1b5e"
+    },
+    {
+     "num_doc": "113449",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113449_con.csv",
+     "sha256": "fe6878e85d010a1fbd13ed6e7ecc93d47c5b8342525058c9ca8fd02e5a2a8839"
+    },
+    {
+     "num_doc": "113486",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/113486_con.csv",
+     "sha256": "2ad5976456344438f37b730f7b6f068bc4954bff3e86392f82d88c6ba4c1c17e"
+    },
+    {
+     "num_doc": "120419",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/120419_con.csv",
+     "sha256": "ea3a4f4adb4d7a3fa5ca8692531346731aa081f84e3d94d7f5838ee58a469831"
+    },
+    {
+     "num_doc": "120585",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/120585_con.csv",
+     "sha256": "1dfe9be85fd2bcbfb169d1c2379d60602442de6c6815dc2b60210d8b971eff9a"
+    },
+    {
+     "num_doc": "123445",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/123445_con.csv",
+     "sha256": "6b0e2f9d25cd094ca6b89b17f9921206de8f69af150fc70c25cbec76f9f5720a"
+    },
+    {
+     "num_doc": "123489",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/123489_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "123589",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/123589_con.csv",
+     "sha256": "3ac4fcd7f6b779a6b65d623b56ed21dd1848f03c4747ca1b4a0ca21eeb728c70"
+    },
+    {
+     "num_doc": "123854",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/123854_con.csv",
+     "sha256": "fb3a4fdd30ab2662dff3fd0f605220ebcaeb8e487172108ef9c5d47fac61076c"
+    },
+    {
+     "num_doc": "123919",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/123919_con.csv",
+     "sha256": "217b3c17a485469e0f39e1f0907a68e224c297dd57f5161367d8181fdf402577"
+    },
+    {
+     "num_doc": "123946",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/123946_con.csv",
+     "sha256": "0573802b20e4f277194451d6fb39a19f7ca455fc91b70c6440034aed49876899"
+    },
+    {
+     "num_doc": "123973",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/123973_con.csv",
+     "sha256": "093da3940c8e5ad8cf379ec3a56b665fc82e999c84b9f834ca162be495649b71"
+    },
+    {
+     "num_doc": "123983",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/123983_con.csv",
+     "sha256": "6bef2fa5eb830b3d1ac6c5601ad3003e664f5cba8a0b2d55b8aeb68c780b107b"
+    },
+    {
+     "num_doc": "123987",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/123987_con.csv",
+     "sha256": "7b1cfe9183dadd7b24fb0644983c991bab196022b567da3948f15a526cb50120"
+    },
+    {
+     "num_doc": "123990",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/123990_con.csv",
+     "sha256": "d52e39b979d4c755bf939bb79d6e32d43c21c792099cc2891487e04a9cec3859"
+    },
+    {
+     "num_doc": "123998",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/123998_con.csv",
+     "sha256": "0c5ece9fd15fc939d625df4f9b6652bd3ecedc9ed5f781a933afd2c917e05a07"
+    },
+    {
+     "num_doc": "124049",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/124049_con.csv",
+     "sha256": "9d6e38a8f0c012cba1ac75edcba7a6d5a39a9b34bbcaaa8bff5bb71587d4a061"
+    },
+    {
+     "num_doc": "124061",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124061_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "124126",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124126_con.csv",
+     "sha256": "be173a8d5868b9e78e3dc3ad84abd3792743d49a1da2b149d666e8bbfdadeb6c"
+    },
+    {
+     "num_doc": "124174",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124174_con.csv",
+     "sha256": "e5ec02f4aa7f7658c22f2daae661a37081e3a4f931b141dcbb68b58b7a1f865a"
+    },
+    {
+     "num_doc": "124189",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/124189_con.csv",
+     "sha256": "1286a1cbace965609c54eec17f7760595089c031153a252f9bf6f89385fbb0ca"
+    },
+    {
+     "num_doc": "124200",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124200_con.csv",
+     "sha256": "6ee39887bb48400492b4f728122a5cc5f174bbe0a28b849d8a6a8a7ae91fc29f"
+    },
+    {
+     "num_doc": "124202",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124202_con.csv",
+     "sha256": "96a16aa51581e749a60c15b523fa61693adf5396576c7f1875f5c076e8f3c9aa"
+    },
+    {
+     "num_doc": "124210",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124210_con.csv",
+     "sha256": "78863ff1ba82d50de3dbeb11dbeee707744cad6e1015877984163fbbfb1173bb"
+    },
+    {
+     "num_doc": "124244",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124244_con.csv",
+     "sha256": "fb70af02b0e7f83f009240b13f23fcf35cd6ca8ce8d3ba174609044b9f164376"
+    },
+    {
+     "num_doc": "124254",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124254_con.csv",
+     "sha256": "8f4fd529f1b75cc4691c6cb96425eab3131728afec9b09d5d583c3a64bdf2433"
+    },
+    {
+     "num_doc": "124262",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124262_con.csv",
+     "sha256": "a499e8f771d82b1c2cc8a888c9c93882255db8e45c7f68034a1b53fc4f6f16b4"
+    },
+    {
+     "num_doc": "124316",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124316_con.csv",
+     "sha256": "5f7695ba502e701294f8d3891419c00754db53077ccc7f59f6a05b91da740613"
+    },
+    {
+     "num_doc": "124360",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124360_con.csv",
+     "sha256": "346868f9449db5d07d8f1d490eb3561cdd6b860e3d7769d85dd1dc2e4b54a257"
+    },
+    {
+     "num_doc": "124435",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124435_con.csv",
+     "sha256": "afb98baccd404d183b1856c5e24439c8cbbbfe0cee22adf4cf4815411632b3fe"
+    },
+    {
+     "num_doc": "124521",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124521_con.csv",
+     "sha256": "96ec4e0ae8eb6b11353de983a42fc2c74e99b7ac2426ba95d1152887544e9028"
+    },
+    {
+     "num_doc": "124525",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124525_con.csv",
+     "sha256": "fae5d16753b8a510b5582d2c4a25ac57fa13a6556c8e61e4f82c81556550da74"
+    },
+    {
+     "num_doc": "124526",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124526_con.csv",
+     "sha256": "283e7b706d04fb7d827171df26b0a9a60897ad973519146c72772b9ec2d7d11f"
+    },
+    {
+     "num_doc": "124592",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124592_con.csv",
+     "sha256": "d2ffe5b770d5b7c1ec61b45b9b31e6e6c9ec48d69a122ce6e9faa90883ffa037"
+    },
+    {
+     "num_doc": "124601",
+     "versao": 4,
+     "caminho": "brutos/2026-11-23/enet/124601_con.csv",
+     "sha256": "eaa4cb82e0735968999fdc3e41c64debba674943dc143ea710991d8c9ad45c57"
+    },
+    {
+     "num_doc": "124666",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124666_con.csv",
+     "sha256": "8bdefd5f0b78056a866f30027277cb43d5c873290245a69208ea11b7d993dab3"
+    },
+    {
+     "num_doc": "124670",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/124670_con.csv",
+     "sha256": "b51ba01e7d7d8272f67a1a6d1903e7a8094cbe44bc47d6e43e635164b63f92f3"
+    },
+    {
+     "num_doc": "124706",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124706_con.csv",
+     "sha256": "c017c9c4fc77d57c99a3211fc8d8ec95065c2ef0c76c5b1704cf42cc2f8985dc"
+    },
+    {
+     "num_doc": "124707",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124707_con.csv",
+     "sha256": "ea0359b799e6c75092aa5b1386bae5e5e692a42134ef59661eee741788e46927"
+    },
+    {
+     "num_doc": "124711",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124711_con.csv",
+     "sha256": "9d2980168f5af027599cec7ae78f2eb635d104a463864b8fe1e7a1958ab89f9c"
+    },
+    {
+     "num_doc": "124729",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124729_con.csv",
+     "sha256": "f824a62870cf6bfa314c3ba35118cba9cd702279a822d4973c5671aefd9087e2"
+    },
+    {
+     "num_doc": "124791",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124791_con.csv",
+     "sha256": "89a6ad11d2084e9f5624e6fd5e593fc92933d7a0dd7b4db07d8aafe80e5bab0d"
+    },
+    {
+     "num_doc": "124794",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124794_con.csv",
+     "sha256": "3a7a65fdd5efb893d99e09b07c2fb414607ce67d51d851ce54cd4dae3c3702b3"
+    },
+    {
+     "num_doc": "124796",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/124796_con.csv",
+     "sha256": "68dfc01120ece26713ee2b1b3beece9454a32c18729df34e40656a461abdb401"
+    },
+    {
+     "num_doc": "124864",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/124864_con.csv",
+     "sha256": "5ea3d83e2dc7a2bfdee2f3a2a51da3e08226c661de3be0374477cc4e81044680"
+    },
+    {
+     "num_doc": "124911",
+     "versao": 3,
+     "caminho": "brutos/2026-12-15/enet/124911_con.csv",
+     "sha256": "8d924e42eb01d9621d0533f9d2da2feb5e12e4138d6e1cf0df038c11762d7d8a"
+    },
+    {
+     "num_doc": "124943",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/124943_con.csv",
+     "sha256": "5610cb5e4ec5710f8684d6dee47ceb9236d88244b525d3f479b2db4372798372"
+    },
+    {
+     "num_doc": "124948",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/124948_con.csv",
+     "sha256": "6a2a98ea06d9e04733d71b7e21029a654ce41a4a77247a04dc69c4b89a0a777c"
+    },
+    {
+     "num_doc": "125310",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/125310_con.csv",
+     "sha256": "8adb3d6993dc6722d5e48f5330f727f312bfbaded68f2f327d3128f9b09f82a8"
+    },
+    {
+     "num_doc": "133844",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/133844_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "133901",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/133901_con.csv",
+     "sha256": "0da448a18cb3a5be83ccd0d58f6ed1f26e2f1a49f54fe7848c49a784abd38ba5"
+    },
+    {
+     "num_doc": "133958",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/133958_con.csv",
+     "sha256": "669aa9580e0faf68107619607ae3ed79281499024db5f7eea5e7ae7c6f0025b9"
+    },
+    {
+     "num_doc": "134393",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/134393_con.csv",
+     "sha256": "7e07744eaa589f521cd5c98ac0181f8e1dd1b9f31108f0e9722f65315b473b0d"
+    },
+    {
+     "num_doc": "134435",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/134435_con.csv",
+     "sha256": "0818cda1d64b8312188af2b87c23a4b542e169a4b2d3172713ad5f20097c9d4e"
+    },
+    {
+     "num_doc": "134515",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/134515_con.csv",
+     "sha256": "a1acec6d3960e9f8b71fd7b4bba637e5fff7606faa3f31e9359e72aec66e3215"
+    },
+    {
+     "num_doc": "134538",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/134538_con.csv",
+     "sha256": "aab5a1ba75834e90fcecb596a660d3d9e43dbb64a910d39239cf8b26859e976f"
+    },
+    {
+     "num_doc": "134712",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/134712_con.csv",
+     "sha256": "5a34b37be2c6c524b6321b6b168170fb60f279a7e21d618184efa37d368ca2b1"
+    },
+    {
+     "num_doc": "134729",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/134729_con.csv",
+     "sha256": "48020d1f1e583317d798b5c0562391775139985430c37ba006423d0357d02445"
+    },
+    {
+     "num_doc": "134753",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/134753_con.csv",
+     "sha256": "948542181bcf849faf31005cbd3fab5f6d6fe1399d98d31c3ced36883ecf75ab"
+    },
+    {
+     "num_doc": "134770",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/134770_con.csv",
+     "sha256": "0e6a27ee241a08d0d2d6f134d78a65c68d689b0d48cf7136e33c310c3606a680"
+    },
+    {
+     "num_doc": "134849",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/134849_con.csv",
+     "sha256": "346eb26362055e7d74e2f485b5bed9fdf551eae89ad78c7c377cd279c6ccd8e3"
+    },
+    {
+     "num_doc": "134858",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/134858_con.csv",
+     "sha256": "ec5e1c86912e110b96891546762f1e2d916a25964bb4d0f50bc5a399895acda4"
+    },
+    {
+     "num_doc": "134914",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/134914_con.csv",
+     "sha256": "5164402667bb36fe67eec32851f32df2a0eaaefd16d7b31c36de5ef0b7122dff"
+    },
+    {
+     "num_doc": "135029",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/135029_con.csv",
+     "sha256": "ce0e58b0a70d497dbdc3eaba95622b509302fd6c4a9340ff9ea317ad0d8e46ac"
+    },
+    {
+     "num_doc": "135035",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135035_con.csv",
+     "sha256": "5fe43f48d9ea296f60305c2534bce4927e7a4a06a78985a00b6640e0e97c2962"
+    },
+    {
+     "num_doc": "135091",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135091_con.csv",
+     "sha256": "d9fcc4d90c77fa6c2259563d8556cb1ca0b2724b5d8499e3527ed5b2525e1aa1"
+    },
+    {
+     "num_doc": "135220",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135220_con.csv",
+     "sha256": "cf9b43ccedd71c120a68fae9c39ec8b1bc569a2a245cb0f8b6b582338bfcb3d1"
+    },
+    {
+     "num_doc": "135283",
+     "versao": 2,
+     "caminho": "brutos/2026-12-15/enet/135283_con.csv",
+     "sha256": "5cd26929b43c87c4cdd07fafa57bc186cea6af16d09e6f071190c198c114c148"
+    },
+    {
+     "num_doc": "135293",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/135293_con.csv",
+     "sha256": "718443004ebb480c81a2f6457c0b8a2004401ae2959f294c9cf2637a05a545b7"
+    },
+    {
+     "num_doc": "135348",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/135348_con.csv",
+     "sha256": "7273f3a161d8056fb03f877f37e0f87e5d51288f749adfc7a62d6e3efa5d7210"
+    },
+    {
+     "num_doc": "135370",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135370_con.csv",
+     "sha256": "57e017d8d2f9176ca977a0ccecf1e813c68b0fd6a25c29f97f1671cdb71e29cc"
+    },
+    {
+     "num_doc": "135397",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/135397_con.csv",
+     "sha256": "068ca91b8b586d8724c52e9c1f8bff2ac2170abb52c291099a4c70eb9b5742a9"
+    },
+    {
+     "num_doc": "135537",
+     "versao": 1,
+     "caminho": "brutos/2026-11-23/enet/135537_con.csv",
+     "sha256": "7a69b6de7232844a0d01f7e76141e5124aabb0d824b4453ba2cb9817703ab41f"
+    },
+    {
+     "num_doc": "135604",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135604_con.csv",
+     "sha256": "40f73d67ec14dac450a802dc990b1ade579111184990302da70f8435751ce21c"
+    },
+    {
+     "num_doc": "135764",
+     "versao": 2,
+     "caminho": "brutos/2026-11-23/enet/135764_con.csv",
+     "sha256": "6ecf224f61815236874bbff53af34448a11710ee45e170c446fe1585c084af09"
+    },
+    {
+     "num_doc": "135807",
+     "versao": 3,
+     "caminho": "brutos/2026-11-23/enet/135807_con.csv",
+     "sha256": "2a3d4f89455e34a3362922b418c90ca3c1b07cd63b9e15b3e4687ce8ef3c2888"
+    },
+    {
+     "num_doc": "135967",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/135967_con.csv",
+     "sha256": "9a090fff57309d81ff215b8bc4fb07b13054c1947eb4b731b82b7d586ac75692"
+    },
+    {
+     "num_doc": "136001",
+     "versao": 1,
+     "caminho": "brutos/2026-12-15/enet/136001_con.csv",
+     "sha256": "506a483354ea519eb92efe07180391c7edf92866be0560a52ff3a912b31ad36c"
+    }
+   ],
+   "comparacao": {
+    "folhas": 3886,
+    "excluidas": 2,
+    "comparadas": 3884,
+    "iguais": 3884,
+    "diferentes": []
+   },
+   "bate": true,
+   "saida": {
+    "arquivo": "resultados/sinais_empresa_ano.csv",
+    "sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+    "bytes": 3771882,
+    "linhas": 9474,
+    "guardada_em": {
+     "repositorio": "chiocca-dados-privados",
+     "caminho": "estudo-1/2026-12-15/sinais_empresa_ano.csv",
+     "commit": "f006e91"
+    }
+   }
+  }
+ },
+ "sem_nomes": {
+  "decisao": "resposta de Roberto ao relatório de 21/12/2026, à noite (BR-19, opção A)",
+  "cadeia": "docs/auditoria/inventario_dados_brutos.json",
+  "inicio": "2026-12-22T00:52:56+00:00",
+  "fim": "2026-12-22T01:03:07+00:00",
+  "entradas_sem_nomes": 29,
+  "comparacao": {
+   "comparadas": 3884,
+   "iguais": 3884,
+   "diferentes": []
+  },
+  "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "saida_igual": true,
+  "bate": true
+ },
+ "gabarito": {
+  "decisao": "exceção decidida por Roberto, item 5 da resposta ao relatório de 21/12/2026, à noite (BR-19)",
+  "arquivo": "data/gabarito_casos.csv",
+  "linha": 3,
+  "colunas": [
+   "notas",
+   "notas_en"
+  ],
+  "sha256_antes": "86660becabec078ac21c88e921f2a1bfc16b04b034db5eb01a37ef12c57b44f3",
+  "sha256_depois": "9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20",
+  "sha256_lido": "9592d1e82baff406b6ec55b2357a3d1df5d3e8403f511b460eafdd1d68578c20",
+  "inicio": "2026-12-22T03:46:15+00:00",
+  "fim": "2026-12-22T03:59:40+00:00",
+  "entradas_sem_nomes": 29,
+  "comparacao": {
+   "comparadas": 3884,
+   "iguais": 3884,
+   "diferentes": []
+  },
+  "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "saida_igual": true,
+  "bate": true
+ }
+}

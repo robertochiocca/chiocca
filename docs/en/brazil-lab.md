@@ -1,0 +1,30 @@
+# Brazil lab: the queue
+
+> **exploratory, not registered.** The queue of the Brazil lab, separate from the queue of the [US lab](us-lab.md); the one-experiment-at-a-time rule applies to both together. Created on 2026-12-14.
+
+## Rules
+
+- What the lab produces is exploratory and not registered: it does not change study 1, study 2, the product or any registered file.
+- Data: Brazilian fiscal years up to 2023 and versions delivered by 2024-12-31, always through the versioned readers, also in explorations (finding BR-17 in the [findings register](audit/findings-register.md)). No reserved data is read.
+- No cell with fewer than 5 companies, and no list or ordering of companies by alert.
+- Each experiment has a card, in `docs/laboratorio/brasil/` (PT) and `docs/en/lab/brazil/` (EN), generated from a JSON by `python -m chiocca.laboratorio.ficha_br --documentos`. Nothing runs before Roberto's approval.
+
+## In the queue
+
+- **BR-EXP-001 · Synthetic injection of known manipulation in Brazil** ([card v1](lab/brazil/BR-EXP-001-v1.md)): written on 2026-12-14; the approval, the adjustments and the amendment of 2026-12-15 (the five inputs replaced by the copies of 2026-11-23, already kept in the `dados-brutos` branch) are recorded in the card itself. It ran on 2026-12-20, in the third run, after amendment 3: the [result](lab/brazil/results/BR-EXP-001-v1.md) and the [short report](lab/brazil/reports/BR-EXP-001-v1.md). Roberto accepted the result as it is on 2026-12-21.
+  - **Roberto's decision of 2026-12-21:** the result accepted as it is. Under the rule written beforehand, it neither chooses, discards nor changes any signal, and it does not change study 2, the signal policy or the product.
+  - **Brazil and the US, as description only:** in Brazil, the M-score is computable in 2,312 of the 2,866 company-years of the expense mechanic, and v1's alert responds to the three mechanics from 1%, only through the M-score. In the US (US-EXP-010, in the [US lab](us-lab.md)), the M-score was computable in about a quarter of the expense eligibles (7,472 of 29,138), and v1 barely responded to the omitted expense (-0.07 pp, -0.12 pp and +0.08 pp at 1%, 2% and 5%, and +1.83 pp at 10%). The comparison between the two countries is description only: the mechanics are not identical (in Brazil, the expense comes out of current liabilities outside suppliers and loans, and the margin's cost goes to suppliers by the company's own proportion), nor are the samples.
+  - **It reacts, but whether it is selective is not known:** with the rate before close to 50% (49.88% in the universe; 58.51%, 49.80% and 45.57% among the expense, revenue and margin eligibles), the result says that the Brazilian v1 alert reacts to manipulation, but not that it is selective. This stays as an observation for the next version, with nothing changed now.
+  - **The margin:** the fictitious revenue is 11.9 times the injected profit at the median. The margin's numbers are not comparable with the revenue's at the same size, as the report says.
+  - **The universe:** the 6,710 rows, against study 1's 6,704 company-years (6 pairs of company and fiscal year with two reference dates), are recorded as they are in the report.
+
+## Parked, without a card
+
+### Revenue against the number of employees
+
+- **The idea:** compare revenue growth with growth in a non-financial measure, the number of employees (Brazel, Jones and Zimbelman, 2009, Journal of Accounting Research, 47(5)).
+- **Roberto's decision of 2026-12-14:** the signal is parked, without a card, because of what the [check of the CVM data](employees-in-cvm-data.md) found:
+  - the number only exists from fiscal year 2022;
+  - under the data rule, only 65 companies have the number in two consecutive fiscal years;
+  - the date of the count is not known.
+- **When it is considered again:** only when the data rule allows at least three consecutive fiscal years with the number and the date of the count has been checked in the forms themselves.

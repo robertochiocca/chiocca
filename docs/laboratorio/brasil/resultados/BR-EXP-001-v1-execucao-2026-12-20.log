@@ -1,0 +1,11 @@
+BR-EXP-001: a execução limpa reproduz o estudo 1 (não financeiras, avaliadas e em alerta em cada exercício)
+BR-EXP-001: a execução limpa é igual ao estudo 1 empresa-ano por empresa-ano, em cada sinal e em cada alerta
+BR-EXP-001: despesa injetada
+BR-EXP-001: receita injetada
+BR-EXP-001: margem injetada
+BR-EXP-001: a injeção de 0% e os controles negativos exatos conferidos; medindo
+BR-EXP-001: medidas principais prontas
+BR-EXP-001: recorte da margem pronto
+BR-EXP-001: interseção pronta
+BR-EXP-001: resultado gravado em docs/laboratorio/brasil/resultados/BR-EXP-001-v1.json
+EXIT 0

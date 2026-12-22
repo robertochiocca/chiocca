@@ -184,9 +184,11 @@ def test_fecho_do_calculo_no_repositorio() -> None:
         "chiocca/eua/estudo.py",
         "chiocca/eua/mapa.py",
         "chiocca/eua/itens.py",
+        "chiocca/eua/emenda_parcial.py",  # a contagem da emenda parcial (EUA-19), decisão de Roberto de 13/12/2026
         "chiocca/v2/estudo2/secundaria.py",
     }
     assert confirmacao | laboratorio | estudo | {LACRE} <= codigo
+    assert "chiocca/eua/contagem_eua_19.py" not in codigo  # o dimensionamento de 2011 a 2024 fica fora
     assert "chiocca/confirmacao_eua/ensaio.py" not in codigo and not any(c.startswith("tests/") for c in codigo)
 
 

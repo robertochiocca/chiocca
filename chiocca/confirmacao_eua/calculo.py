@@ -1,6 +1,7 @@
 """O cálculo de cada análise da confirmação dos EUA (rascunho do pré-registro, seções 1, 2, 3, 5 e 7; seção 9.2,
 item 5): a amostra, a fração de informação e a fronteira antes do desfecho, o desfecho, a estatística da principal e a
-decisão, as secundárias na final, as descrições e as contagens das limitações herdadas.
+decisão, as secundárias na final, as descrições e as contagens das limitações herdadas, entre elas a da emenda parcial
+como versão usada (achado EUA-19, `chiocca.eua.emenda_parcial`; decisão de Roberto de 13/12/2026).
 
 As funções recebem a tabela das empresa-anos já lida pela reserva e passada pelas funções congeladas
 (`estudo.empresa_anos` e `estudo.motores`), e chamam as do estudo e as do laboratório sem mudar nenhuma linha. A
@@ -25,7 +26,7 @@ import pandas as pd
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises, baixar, decisao, reserva
 from chiocca.confirmacao_eua.analises import Analise
-from chiocca.eua import estudo, fsds, mapa, sec
+from chiocca.eua import emenda_parcial, estudo, fsds, mapa, sec
 from chiocca.laboratorio.eua import eua_03, poder_alerta, poder_r2a
 from chiocca.laboratorio.eua import us_exp_005 as e5
 from chiocca.laboratorio.eua import us_exp_006_v2 as v2
@@ -182,12 +183,13 @@ def valores_r2a(u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, 
     return np.array(out, dtype=float)
 
 
-def teste_c1(u: pd.DataFrame) -> dict[str, Any]:
-    """A C1 (seção 1.2): o coeficiente do percentil da C1 numa logística com as dummies dos decis de alavancagem e o
-    erro agrupado por companhia pela linearização (`poder_r2a.logistica_c1`); z = coeficiente ÷ erro."""
+def teste_c1(u: pd.DataFrame, valor: str = "alavancagem") -> dict[str, Any]:
+    """A C1 (seção 1.2): o coeficiente do percentil da C1 numa logística com as dummies dos decis de `valor` (na
+    secundária, a alavancagem) e o erro agrupado por companhia pela linearização (`poder_r2a.logistica_c1`);
+    z = coeficiente ÷ erro."""
     beta, erro = poder_r2a.logistica_c1(
         u.exercicio.to_numpy(np.int64),
-        u.alavancagem.to_numpy(float),
+        u[valor].to_numpy(float),
         u[poder_r2a.COLUNAS_C1].to_numpy(float),
         u.positiva.to_numpy(bool),
         u.cd_cvm.to_numpy(),
@@ -207,6 +209,106 @@ def valores_z2(
         v = None if d is None else v2.z2(d["contas_t"], v_novas.get(versao, {}), eua_03._data(periodo))
         out.append(math.nan if v is None else v)
     return np.array(out, dtype=float)
+
+
+def roa(c: Mapping[str, float | None], c1: Mapping[str, float | None]) -> float | None:
+    """O ROA (seção 1.3; plano de Roberto de 09/12/2026): lucro líquido em t ÷ ativo médio [(ativo total em t + ativo
+    total em t−1) ÷ 2], com as contas do mapa congelado (`lucro_liquido` e `ativo_total`); sem conta, ou com o ativo
+    médio ≤ 0, não calculável (None)."""
+    lucro, a, a1 = c["lucro_liquido"], c["ativo_total"], c1["ativo_total"]
+    if lucro is None or a is None or a1 is None or a + a1 <= 0:
+        return None
+    return lucro / ((a + a1) / 2)
+
+
+def crescimento_das_vendas(c: Mapping[str, float | None], c1: Mapping[str, float | None]) -> float | None:
+    """O crescimento das vendas (seção 1.3; plano de Roberto de 09/12/2026): (receita em t − receita em t−1) ÷ receita
+    em t−1, com a conta do mapa congelado (`receita_liquida`); sem conta, ou com a receita em t−1 ≤ 0, não calculável
+    (None)."""
+    r, r1 = c["receita_liquida"], c1["receita_liquida"]
+    if r is None or r1 is None or r1 <= 0:
+        return None
+    return (r - r1) / r1
+
+
+DESEMPENHO: dict[str, Callable[[Mapping[str, float | None], Mapping[str, float | None]], float | None]] = {
+    "roa": roa,
+    "crescimento_das_vendas": crescimento_das_vendas,
+}
+
+
+def valores_das_contas(
+    u: pd.DataFrame,
+    detalhe: Mapping[tuple[str, str], Mapping[str, Any]],
+    f: Callable[[Mapping[str, float | None], Mapping[str, float | None]], float | None],
+) -> np.ndarray:
+    """`f` de cada empresa-ano com as contas do mapa congelado em t e t−1 (do mesmo 10-K) que o estudo já devolve
+    (`EmpresaAnos.detalhe`); sem valor, nan."""
+    out = []
+    for cd, dt in zip(u.cd_cvm, u.dt_refer, strict=True):
+        d = detalhe.get((str(cd), str(dt)))
+        v = None if d is None else f(d["contas_t"], d["contas_t1"])
+        out.append(math.nan if v is None else v)
+    return np.array(out, dtype=float)
+
+
+def nos_decis_de_desempenho(
+    u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]], alerta: np.ndarray
+) -> dict[str, dict[str, Any]]:
+    """A DR do alerta dentro dos decis de ROA e, à parte, dentro dos decis de crescimento das vendas (seção 1.3; plano
+    de Roberto de 09/12/2026; Kothari, Leone e Wasley, 2005; Collins, Pungaliya e Vijh, 2017), pela mesma função da
+    principal, sem reamostragens, com o decil de cada exercício (`us_exp_005.decis`). Só descrição: não decide nada e
+    não muda as fronteiras."""
+    out = {}
+    for nome, f in DESEMPENHO.items():
+        v = valores_das_contas(u, detalhe, f)
+        out[f"v1_nos_decis_de_{nome}"] = dr_nos_decis(u.assign(**{nome: v}), {"v1": alerta}, nome, 0)["v1"]
+    return out
+
+
+PARTES_DO_V1 = {"mscore": "alerta_mscore", "dpo": "alerta_dpo", "juro": "alerta_juro"}
+
+
+def partes_do_v1(u: pd.DataFrame) -> dict[str, dict[str, Any]]:
+    """A DR do alerta de cada parte do v1 sozinha (o M-score, o salto do DPO e o juro implícito, cada uma pelo corte
+    congelado: as colunas `alerta_mscore`, `alerta_dpo` e `alerta_juro` da tabela do estudo) dentro dos decis de
+    alavancagem, pela mesma função da principal, sem reamostragens (seção 1.3; decisão de Roberto de 14/12/2026). A do
+    M-score só nas empresa-anos em que ele é calculável (`mscore` com valor), com os decis de cada exercício refeitos
+    nelas; a contagem delas é a `empresa_anos` da própria medida. Troca a suposição do item (b) da seção 7 (a DR da
+    principal mede sobretudo o DPO e o juro implícito) por uma medida. Só descrição: sem teste, fora do Holm; não
+    decide nada e não muda as fronteiras."""
+    calculavel = u.mscore.notna().to_numpy(bool)
+    out: dict[str, dict[str, Any]] = {}
+    for nome, coluna in PARTES_DO_V1.items():
+        un = u[calculavel].reset_index(drop=True) if nome == "mscore" else u
+        out[nome] = dr_nos_decis(un, {nome: un[coluna].to_numpy(bool)}, "alavancagem", 0)[nome]
+    return out
+
+
+def secundarias_nos_decis_de_desempenho(
+    u: pd.DataFrame, detalhe: Mapping[tuple[str, str], Mapping[str, Any]], alerta_r2a: np.ndarray
+) -> dict[str, dict[str, Any]]:
+    """As duas secundárias dentro dos decis de ROA e, à parte, dentro dos decis de crescimento das vendas, na final, ao
+    lado das descrições do v1 (seção 1.3; decisão de Roberto de 14/12/2026), com as definições e os decis de cada
+    exercício de `nos_decis_de_desempenho`: o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens;
+    a C1 pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização
+    (`teste_c1`, trocando só a variável dos decis), e o coeficiente ± 1,96 × erro como descrição. Só descrição: sem
+    teste e sem z, fora do Holm; não decide nada e não muda as fronteiras."""
+    out: dict[str, dict[str, Any]] = {}
+    for nome, f in DESEMPENHO.items():
+        v = valores_das_contas(u, detalhe, f)
+        ud = u.assign(**{nome: v})
+        out[f"r2a_nos_decis_de_{nome}"] = dr_nos_decis(ud, {"r2a": alerta_r2a}, nome, 0)["r2a"]
+        c1 = teste_c1(ud, nome)
+        b, e = c1["coeficiente"], c1["erro"]
+        out[f"c1_nos_decis_de_{nome}"] = {
+            "empresa_anos": conta(len(u)),
+            "sem_valor_para_os_decis": conta(int(np.isnan(v).sum())),
+            "coeficiente": b,
+            "erro": e,
+            "intervalo_95": [b - Z_95 * e, b + Z_95 * e] if c1["z"] is not None else None,
+        }
+    return out
 
 
 def valores_m_d(u: pd.DataFrame, v_mapa: Mapping[str, Any], v_cand: Mapping[str, Any]) -> np.ndarray:
@@ -334,11 +436,13 @@ def analisa(
     le_ultimas: Callable[[], Mapping[str, str]] | None = None,
     le_num: Callable[[frozenset[str], set[str]], pd.DataFrame] | None = None,
     referencia_cobertura: Mapping[str, float] | None = None,
+    emendas: pd.DataFrame | None = None,
     reamostragens: int = REAMOSTRAGENS,
     semente: int = SEMENTE,
 ) -> dict[str, Any]:
-    """Uma análise do calendário: (1) sem o desfecho, a amostra, as contagens das limitações, a cobertura e, na
-    intermediária e na final, a fração e a fronteira, guardadas antes de qualquer leitura dos 8-K; (2) só então os 8-K
+    """Uma análise do calendário: (1) sem o desfecho, a amostra, as contagens das limitações (com a da emenda parcial,
+    de `emendas`, a saída de `emenda_parcial.compara`), a cobertura e, na intermediária e na final, a fração e a
+    fronteira, guardadas antes de qualquer leitura dos 8-K; (2) só então os 8-K
     e o desfecho; (3) a principal (DR dentro dos decis, erro do bootstrap, z) e a decisão; na final, as secundárias com
     Holm; as descrições e a leitura anual do último exercício."""
     if "positiva" in s.columns:
@@ -360,6 +464,7 @@ def analisa(
     u0 = universo(s, a)
     out["observadas"] = len(u0)
     out["limitacoes"] = limitacoes(s, detalhe, a)
+    out["emenda_parcial"] = None if emendas is None else emenda_parcial.resumo(emendas, a.exercicios, conta)
     cob = cobertura(s, detalhe, a.exercicios)
     out["cobertura"] = {"por_exercicio": cob, "referencia": dict(referencia_cobertura or {})}
     out["cobertura"]["abaixo_de_metade"] = quedas(cob, referencia_cobertura) if referencia_cobertura else None
@@ -432,6 +537,10 @@ def analisa(
     descricoes: dict[str, Any] = {}
     if a.papel != analises.DESCRICAO:
         descricoes["jackknife_por_exercicio"] = jackknife_por_exercicio(u, alertas["v1"])
+        descricoes |= nos_decis_de_desempenho(u, detalhe, alertas["v1"])
+        descricoes["partes_do_v1"] = partes_do_v1(u)  # decisão de Roberto de 14/12/2026
+    if a.papel == analises.FINAL:  # as secundárias também, só como descrição (decisão de Roberto de 14/12/2026)
+        descricoes |= secundarias_nos_decis_de_desempenho(u, detalhe, alertas["r2a"])
     if valores_extra is not None:
         z2 = valores_z2(u, detalhe, valores_extra[2])
         descricoes["v1_nos_decis_do_z2"] = dr_nos_decis(u.assign(z2=z2), {"v1": alertas["v1"]}, "z2", 0)["v1"]
@@ -462,7 +571,8 @@ def calcula(
 ) -> dict[str, Any]:
     """Uma análise lida pela reserva: os trimestres dela (`reserva.le_fsds`), as empresa-anos e os motores pelas
     funções congeladas (com a série DFF `taxa`) e `analisa`, que só chama a leitura dos 8-K, das últimas entregas e
-    das tags das descrições depois de guardar a fração e a fronteira. A reserva recusa antes de abrir qualquer
+    das tags das descrições depois de guardar a fração e a fronteira; a contagem da emenda parcial (EUA-19) sai das
+    mesmas entregas, antes do desfecho. A reserva recusa antes de abrir qualquer
     arquivo, se a análise tocar os dados reservados antes do registro, do carimbo e da data do cálculo, ou com um
     arquivo, o Python ou o carimbo diferentes do registro. Depois, em toda
     análise, o SHA-256 dos 68 trimestres até 2025q4 é conferido contra o manifesto do estudo. Numa análise
@@ -475,6 +585,7 @@ def calcula(
     e = reserva.le_fsds(a, hoje, pasta, manifesto, registro, confirmacao)
     ea = estudo.empresa_anos(e, taxa)
     s, _ = estudo.motores(ea)
+    emendas = emenda_parcial.compara(e, taxa, a.exercicios)  # a emenda parcial (EUA-19), sem o desfecho
 
     def le_num(tags: frozenset[str], versoes: set[str]) -> pd.DataFrame:
         return reserva.le_tags(a, hoje, tags, versoes, pasta, manifesto, registro, confirmacao=confirmacao)
@@ -486,6 +597,7 @@ def calcula(
         lambda: reserva.datas_8k(a, hoje, submissions, registro),
         le_ultimas=lambda: reserva.ultimas_entregas(a, hoje, submissions, registro),
         le_num=le_num,
+        emendas=emendas,
         **opcoes,
     )
     r["data_real_do_calculo"] = hoje.isoformat()  # seção 5, item 5: a data real, se a janela não fechou na data

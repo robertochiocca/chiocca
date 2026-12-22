@@ -1,0 +1,1761 @@
+{
+ "titulo": {
+  "pt": "Mapa dos arquivos",
+  "en": "File map"
+ },
+ "aviso": {
+  "pt": "**Aprovado por Roberto em 15/12/2026.** Pedido de Roberto de 15/12/2026 (\"a organização dos arquivos\"): cada arquivo numa pasta pela função, e nada de que um número dependa morando só no ambiente. Nenhum arquivo existente se move; a estrutura nova vale para o que for gravado daqui em diante; o `estudo-2-dados` e os manifestos em `data/` não mudam. Na aprovação, Roberto aprovou também a mudança (f) e pediu o índice por função (seção 6). Este documento é gerado de `docs/mapa_dos_arquivos.json` e dos manifestos (`python -m chiocca.mapa_dos_arquivos --documentos`), com teste.",
+  "en": "**Approved by Roberto on 2026-12-15.** Roberto's request of 2026-12-15 (\"the organization of the files\"): each file in a folder by function, and nothing a number depends on living only in the environment. No existing file moves; the new structure applies to what is written from now on; `estudo-2-dados` and the manifests in `data/` do not change. In the approval, Roberto also approved change (f) and asked for the index by function (section 6). This document is generated from `docs/mapa_dos_arquivos.json` and the manifests (`python -m chiocca.mapa_dos_arquivos --documentos`), with a test."
+ },
+ "ambiente": {
+  "pt": "\"Ambiente\" é a máquina da sessão: some quando a sessão acaba. \"Público\" é o repositório `robertochiocca/chiocca`; \"privado\" é o `chiocca-dados-privados`.",
+  "en": "\"Environment\" is the session's machine: it disappears when the session ends. \"Public\" is the `robertochiocca/chiocca` repository; \"private\" is `chiocca-dados-privados`."
+ },
+ "funcoes": [
+  {
+   "id": "codigo",
+   "funcao": {
+    "pt": "Código e testes",
+    "en": "Code and tests"
+   },
+   "onde": {
+    "pt": "`chiocca/`, `tests/`, `web/`, `scripts/` e `.github/` no público; o branch de trabalho chega à `main` por PR com merge commit, feito por Roberto",
+    "en": "`chiocca/`, `tests/`, `web/`, `scripts/` and `.github/` in the public repository; the working branch reaches `main` through a PR with a merge commit, made by Roberto"
+   },
+   "quem_escreve": {
+    "pt": "o agente, sob a direção de Roberto; o merge, só Roberto",
+    "en": "the agent, under Roberto's direction; the merge, only Roberto"
+   },
+   "protege": {
+    "pt": "Git sem force push, um envio por commit, a suíte inteira antes de cada envio, o CI job a job; o código congelado nos registros de SHA-256 (`docs/estudo_2_codigo_congelado.json`, `docs/motor_v2_codigo_congelado.json`, `docs/eua_codigo_congelado.json`, `docs/leitor_congelado.json`, `docs/leitor_congelado_f1_2.json`), com testes",
+    "en": "Git without force push, one push per commit, the whole suite before each push, CI job by job; the frozen code in the SHA-256 records (`docs/estudo_2_codigo_congelado.json`, `docs/motor_v2_codigo_congelado.json`, `docs/eua_codigo_congelado.json`, `docs/leitor_congelado.json`, `docs/leitor_congelado_f1_2.json`), with tests"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "cvm-dados-abertos",
+   "funcao": {
+    "pt": "Downloads brutos da CVM, dados abertos (DFP, FCA, FRE, IPE, cadastro)",
+    "en": "Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register)"
+   },
+   "onde": {
+    "pt": "branch órfão `dados-brutos` do público: as cópias de antes da mudança (b) em `brutos/<data>/`; desde ela, em `cvm/dados-abertos/<conjunto>/<data>/`, cada pasta de conjunto com o seu `manifesto.csv`; o `manifesto.csv` da raiz (URL, data e hora, bytes, SHA-256) é o índice de tudo; a cópia de trabalho em `data/brutos/cvm/`, no ambiente",
+    "en": "the orphan branch `dados-brutos` of the public repository: the copies from before change (b) in `brutos/<data>/`; since then, in `cvm/dados-abertos/<conjunto>/<data>/`, each set folder with its own `manifesto.csv`; the root `manifesto.csv` (URL, date and time, bytes, SHA-256) is the index of everything; the working copy in `data/brutos/cvm/`, in the environment"
+   },
+   "quem_escreve": {
+    "pt": "`python -m chiocca.dados baixar --dados-brutos <cópia de trabalho>` (mudança b), que guarda no `dados-brutos` antes do uso e só depois copia para `data/brutos/cvm/`, conferindo o SHA-256; a cópia de trabalho do branch é enviada à parte; desde 21/12/2026, o job manual do BR-03 não baixa dados abertos: copia as cópias guardadas no `dados-brutos` (a com os bytes de 07/11/2026 ou a de 23/11/2026, pela regra da conferência de reprodução do estudo 1), com o SHA-256 conferido, e o modo `dados-do-dia` só diz quais arquivos do dia mudaram, sem gravá-los",
+    "en": "`python -m chiocca.dados baixar --dados-brutos <cópia de trabalho>` (change b), which keeps in `dados-brutos` before use and only then copies to `data/brutos/cvm/`, checking the SHA-256; the branch working copy is pushed separately; since 2026-12-21, the BR-03 manual job downloads no open data: it copies the copies kept in `dados-brutos` (the one with the bytes of 2026-11-07 or the one of 2026-11-23, by the rule of the study 1 reproduction check), with the SHA-256 checked, and the `dados-do-dia` mode only says which files of the day changed, without writing them"
+   },
+   "protege": {
+    "pt": "o branch só se acrescenta, sem force push; o SHA-256 no manifesto; o inventário no `main` (`docs/auditoria/inventario_dados_brutos.json`), com teste contra a ponta do branch",
+    "en": "the branch is append-only, without force push; the SHA-256 in the manifest; the inventory on `main` (`docs/auditoria/inventario_dados_brutos.json`), with a test against the branch tip"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa; os exercícios lacrados (2024 em diante) são guardados sem abrir",
+    "en": "anyone; the sealed fiscal years (2024 onwards) are kept without opening"
+   }
+  },
+  {
+   "id": "cvm-enet",
+   "funcao": {
+    "pt": "CVM, ENET (tabelas consolidadas)",
+    "en": "CVM, ENET (consolidated tables)"
+   },
+   "onde": {
+    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
+    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
+   },
+   "quem_escreve": {
+    "pt": "`python -m chiocca.enet_guardado` e `python -m chiocca.v2.buscar_enet` (que passa por ele desde a mudança c), que guardam no mesmo dia e só depois copiam para o cache; o job manual do BR-03 não baixa tabela do ENET: copia as guardadas, lidas só com permissão de leitura, e falha se faltar alguma",
+    "en": "`python -m chiocca.enet_guardado` and `python -m chiocca.v2.buscar_enet` (which goes through it since change c), which keep on the same day and only then copy to the cache; the BR-03 manual job downloads no ENET table: it copies the kept ones, read with read permission only, and fails if any is missing"
+   },
+   "protege": {
+    "pt": "como acima, e a trava do BR-18",
+    "en": "as above, and the BR-18 lock"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "cvm-documentos",
+   "funcao": {
+    "pt": "CVM, documentos do IPE e do ENET (PDF)",
+    "en": "CVM, IPE and ENET documents (PDF)"
+   },
+   "onde": {
+    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; cada um com uma linha no manifesto do `dados-brutos` que diz onde está",
+    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; each with a row in the `dados-brutos` manifest that says where it is"
+   },
+   "quem_escreve": {
+    "pt": "`chiocca.enet_guardado` (as notas do ENET) e `chiocca.recuperacao` (o que bate, com `--dados-brutos` e `--privados`), direto nas pastas novas desde a mudança e; o job manual do BR-03 baixa os documentos do leitor no runner, sem guardar (não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados em 21/12/2026); se algum não bater, o job para",
+    "en": "`chiocca.enet_guardado` (the ENET notes) and `chiocca.recuperacao` (what matches, with `--dados-brutos` and `--privados`), directly in the new folders since change e; the BR-03 manual job downloads the reader documents on the runner, without keeping them (they cannot go to the public repository, and the job does not read the private one), and checks each one against the SHA-256 of the inventory's list (the bytes of 2026-11-11, kept on 2026-12-21); if one does not match, the job stops"
+   },
+   "protege": {
+    "pt": "SHA-256 na linha do manifesto; o privado sem force push",
+    "en": "SHA-256 in the manifest row; the private repository without force push"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar",
+    "en": "Roberto and whoever he authorizes"
+   }
+  },
+  {
+   "id": "cvm-legislacao",
+   "funcao": {
+    "pt": "CVM, legislação (resoluções)",
+    "en": "CVM, legislation (resolutions)"
+   },
+   "onde": {
+    "pt": "o texto (`.docx`) no `dados-brutos`, em `brutos/<data>/`; os PDFs no privado, em `cvm/<data>/`; cada um com uma linha no manifesto do `dados-brutos`",
+    "en": "the text (`.docx`) in `dados-brutos`, in `brutos/<data>/`; the PDFs in the private repository, in `cvm/<data>/`; each with a row in the `dados-brutos` manifest"
+   },
+   "quem_escreve": {
+    "pt": "a cópia foi feita à parte, no dia do download (14/12/2026)",
+    "en": "the copy was made separately, on the day of the download (2026-12-14)"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto; o branch e o privado sem force push",
+    "en": "SHA-256 in the manifest; the branch and the private repository without force push"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa (o texto); Roberto e quem ele autorizar (os PDFs)",
+    "en": "anyone (the text); Roberto and whoever he authorizes (the PDFs)"
+   }
+  },
+  {
+   "id": "bcb",
+   "funcao": {
+    "pt": "Banco Central (CDI, série SGS 4389)",
+    "en": "Banco Central (CDI, SGS series 4389)"
+   },
+   "onde": {
+    "pt": "`data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`)",
+    "en": "`data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`)"
+   },
+   "quem_escreve": {
+    "pt": "`python -m chiocca.dados` (CDI)",
+    "en": "`python -m chiocca.dados` (CDI)"
+   },
+   "protege": {
+    "pt": "os registros de SHA-256 do código congelado",
+    "en": "the SHA-256 records of the frozen code"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "sec",
+   "funcao": {
+    "pt": "SEC (FSDS e `submissions.zip`)",
+    "en": "SEC (FSDS and `submissions.zip`)"
+   },
+   "onde": {
+    "pt": "privado, pelo Git LFS: os de 29/11/2026 em `eua/2026-11-29/`; desde a mudança d, em `sec/<conjunto>/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; o manifesto da frente dos EUA no público (`data/eua_manifesto.csv`); a cópia de trabalho em `data/eua/`",
+    "en": "private, through Git LFS: the 2026-11-29 ones in `eua/2026-11-29/`; since change d, in `sec/<conjunto>/<data do download>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the US front's manifest in the public repository (`data/eua_manifesto.csv`); the working copy in `data/eua/`"
+   },
+   "quem_escreve": {
+    "pt": "os comandos congelados da frente dos EUA gravam em `data/eua/`; no mesmo dia, `python -m chiocca.guarda_privado sec` copia para o privado, conferindo o SHA-256 com o manifesto dos EUA (mudança d)",
+    "en": "the frozen US-front commands write to `data/eua/`; on the same day, `python -m chiocca.guarda_privado sec` copies to the private repository, checking the SHA-256 against the US manifest (change d)"
+   },
+   "protege": {
+    "pt": "SHA-256 nos manifestos; o carimbo do resultado dos EUA",
+    "en": "SHA-256 in the manifests; the timestamp of the US result"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar; a frente dos EUA fica fora do README, do site e da API",
+    "en": "Roberto and whoever he authorizes; the US front stays out of the README, the site and the API"
+   }
+  },
+  {
+   "id": "ferramentas",
+   "funcao": {
+    "pt": "Ferramentas de terceiros guardadas (pacotes Python)",
+    "en": "Kept third-party tools (Python packages)"
+   },
+   "onde": {
+    "pt": "privado, em `eua/2026-11-23/era_py/`, pelo Git LFS; uma linha no manifesto do `dados-brutos`",
+    "en": "private, in `eua/2026-11-23/era_py/`, through Git LFS; a row in the `dados-brutos` manifest"
+   },
+   "quem_escreve": {
+    "pt": "a cópia para o privado foi feita à parte",
+    "en": "the copy to the private repository was made separately"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto do `dados-brutos` e no manifesto dos EUA (`data/eua_manifesto.csv`)",
+    "en": "SHA-256 in the `dados-brutos` manifest and in the US manifest (`data/eua_manifesto.csv`)"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar",
+    "en": "Roberto and whoever he authorizes"
+   }
+  },
+  {
+   "id": "estudo-2",
+   "funcao": {
+    "pt": "Insumos do estudo 2",
+    "en": "Study 2 inputs"
+   },
+   "onde": {
+    "pt": "branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/` e `estudo_2_manifesto.csv`)",
+    "en": "the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/` and `estudo_2_manifesto.csv`)"
+   },
+   "quem_escreve": {
+    "pt": "ninguém: não muda",
+    "en": "nobody: it does not change"
+   },
+   "protege": {
+    "pt": "o manifesto do estudo 2 citado pelas listas lacradas e pelos carimbos",
+    "en": "the study 2 manifest cited by the sealed lists and the timestamps"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa; os exercícios lacrados guardados sem abrir",
+    "en": "anyone; the sealed fiscal years kept without opening"
+   }
+  },
+  {
+   "id": "resultados-agregados",
+   "funcao": {
+    "pt": "Resultados gerados, agregados",
+    "en": "Generated results, aggregate"
+   },
+   "onde": {
+    "pt": "JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles; os gerados sem valor por companhia que não saem iguais quando refeitos, no `dados-brutos`, em `gerados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026)",
+    "en": "versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them; the generated files with no per-company value that do not come out the same when rebuilt, in `dados-brutos`, in `gerados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21)"
+   },
+   "quem_escreve": {
+    "pt": "os comandos de cada estudo, conferência e experimento",
+    "en": "the commands of each study, check and experiment"
+   },
+   "protege": {
+    "pt": "Git; os números dos documentos saem do JSON, com teste",
+    "en": "Git; the documents' numbers come from the JSON, with a test"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "resultados-por-companhia",
+   "funcao": {
+    "pt": "Resultados gerados, por companhia",
+    "en": "Generated results, per company"
+   },
+   "onde": {
+    "pt": "privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente; os gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém), em `resultados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026)",
+    "en": "private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment; the generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the store), in `resultados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21)"
+   },
+   "quem_escreve": {
+    "pt": "os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f)",
+    "en": "the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d); the US lab tables, `python -m chiocca.guarda_privado laboratorio`, only if the file was written inside the run registered in the experiment's JSON (change f)"
+   },
+   "protege": {
+    "pt": "SHA-256 no inventário e no documento que o usa",
+    "en": "SHA-256 in the inventory and in the document that uses it"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar; nunca no público (tem alerta por companhia)",
+    "en": "Roberto and whoever he authorizes; never in the public repository (it has alerts by company)"
+   }
+  },
+  {
+   "id": "registros",
+   "funcao": {
+    "pt": "Registros congelados",
+    "en": "Frozen records"
+   },
+   "onde": {
+    "pt": "no público: os pré-registros e as emendas registradas, os registros de congelamento (`docs/*_congelado.json`), os carimbos (`docs/carimbos/`), os branches `estudo-1-final` e `congelamento-v2` a `congelamento-v8`, e os arquivos que os registros listam",
+    "en": "in the public repository: the pre-registrations and the registered amendments, the freeze records (`docs/*_congelado.json`), the timestamps (`docs/carimbos/`), the branches `estudo-1-final` and `congelamento-v2` to `congelamento-v8`, and the files the records list"
+   },
+   "quem_escreve": {
+    "pt": "ninguém: não mudam",
+    "en": "nobody: they do not change"
+   },
+   "protege": {
+    "pt": "SHA-256 nos registros, OpenTimestamps, testes que acusam qualquer mudança",
+    "en": "SHA-256 in the records, OpenTimestamps, tests that flag any change"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "documentos",
+   "funcao": {
+    "pt": "Documentos do produto, da auditoria e do laboratório (PT e EN)",
+    "en": "Product, audit and laboratory documents (PT and EN)"
+   },
+   "onde": {
+    "pt": "`docs/` e `docs/en/`; a auditoria em `docs/auditoria/` e `docs/en/audit/`; o laboratório em `docs/laboratorio/`, `docs/en/lab/` e `docs/laboratorio-*.md`",
+    "en": "`docs/` and `docs/en/`; the audit in `docs/auditoria/` and `docs/en/audit/`; the laboratory in `docs/laboratorio/`, `docs/en/lab/` and `docs/laboratorio-*.md`"
+   },
+   "quem_escreve": {
+    "pt": "o agente, sob a direção de Roberto, PT e EN no mesmo commit",
+    "en": "the agent, under Roberto's direction, PT and EN in the same commit"
+   },
+   "protege": {
+    "pt": "testes de paridade PT e EN e dos números",
+    "en": "PT and EN parity tests and number tests"
+   },
+   "quem_le": {
+    "pt": "qualquer pessoa",
+    "en": "anyone"
+   }
+  },
+  {
+   "id": "listas-lacradas",
+   "funcao": {
+    "pt": "Listas lacradas",
+    "en": "Sealed lists"
+   },
+   "onde": {
+    "pt": "com Roberto; no público, só o SHA-256 (`docs/estudo_2_lista_lacrada.json`, `docs/motor_v2_lista_lacrada.json`) e os carimbos",
+    "en": "with Roberto; in the public repository, only the SHA-256 (`docs/estudo_2_lista_lacrada.json`, `docs/motor_v2_lista_lacrada.json`) and the timestamps"
+   },
+   "quem_escreve": {
+    "pt": "Roberto",
+    "en": "Roberto"
+   },
+   "protege": {
+    "pt": "o SHA-256 carimbado no Bitcoin",
+    "en": "the SHA-256 timestamped on Bitcoin"
+   },
+   "quem_le": {
+    "pt": "só Roberto",
+    "en": "only Roberto"
+   }
+  },
+  {
+   "id": "pdfs",
+   "funcao": {
+    "pt": "PDFs",
+    "en": "PDFs"
+   },
+   "onde": {
+    "pt": "só no privado; as exceções são os exemplos gerados (`docs/exemplos/`) e o `gh-pages`",
+    "en": "only in the private repository; the exceptions are the generated examples (`docs/exemplos/`) and `gh-pages`"
+   },
+   "quem_escreve": {
+    "pt": "quem baixa ou gera",
+    "en": "whoever downloads or generates them"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto",
+    "en": "SHA-256 in the manifest"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar",
+    "en": "Roberto and whoever he authorizes"
+   }
+  },
+  {
+   "id": "copias-de-trabalho",
+   "funcao": {
+    "pt": "Cópias de trabalho (ambiente)",
+    "en": "Working copies (environment)"
+   },
+   "onde": {
+    "pt": "`data/brutos/`, `data/cache/`, `data/base/`, `data/armazem*/`, `data/eua/`, `data/monitor/` e `resultados/`",
+    "en": "`data/brutos/`, `data/cache/`, `data/base/`, `data/armazem*/`, `data/eua/`, `data/monitor/` and `resultados/`"
+   },
+   "quem_escreve": {
+    "pt": "os comandos",
+    "en": "the commands"
+   },
+   "protege": {
+    "pt": "nada: somem com o ambiente",
+    "en": "nothing: they disappear with the environment"
+   },
+   "quem_le": {
+    "pt": "só a sessão",
+    "en": "only the session"
+   }
+  }
+ ],
+ "copias": {
+  "pt": "As cópias de trabalho continuam existindo: o código congelado lê daí (o pré-registro do estudo 2 e as listas lacradas citam `data/brutos`, `data/cache` e `data/base`), e nada nele pode mudar. A regra proposta é que nenhuma cópia de trabalho seja o único lugar de um arquivo: cada uma tem de ter o mesmo SHA-256 de um arquivo guardado numa pasta de função, ou ser regerável só a partir de arquivos guardados. Desde 21/12/2026 (decisão de Roberto), regerável quer dizer já refeito pelo menos uma vez com o mesmo SHA-256, com a conferência registrada no inventário (seção 8).",
+  "en": "The working copies keep existing: the frozen code reads from them (the study 2 pre-registration and the sealed lists cite `data/brutos`, `data/cache` and `data/base`), and nothing in it can change. The proposed rule is that no working copy is the only place of a file: each one must have the same SHA-256 as a file kept in a function folder, or be regenerable only from kept files. Since 2026-12-21 (Roberto's decision), regenerable means already rebuilt at least once with the same SHA-256, with the check recorded in the inventory (section 8)."
+ },
+ "estrutura": {
+  "pt": "No lugar de `brutos/<data>/`, para os downloads de agora em diante; o que já existe fica onde está (seção 3) e é achado pela função no índice (seção 6). Cada pasta de conjunto tem o seu `manifesto.csv` (nome, URL, data e hora do download, bytes e SHA-256), e o `manifesto.csv` da raiz continua como o índice de tudo, só com acréscimos.",
+  "en": "In place of `brutos/<data>/`, for downloads from now on; what already exists stays where it is (section 3) and is found by function in the index (section 6). Each set folder has its own `manifesto.csv` (name, URL, date and time of the download, bytes and SHA-256), and the root `manifesto.csv` stays as the index of everything, append-only."
+ },
+ "estrutura_pastas": {
+  "dados-brutos": [
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/dfp/<data do download>/",
+     "en": "cvm/dados-abertos/dfp/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/fca/<data do download>/",
+     "en": "cvm/dados-abertos/fca/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/fre/<data do download>/",
+     "en": "cvm/dados-abertos/fre/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/ipe/<data do download>/",
+     "en": "cvm/dados-abertos/ipe/<download date>/"
+    },
+    "nota": {
+     "pt": "os índices; os documentos em PDF vão para o privado",
+     "en": "the indexes; the PDF documents go to the private repository"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/cadastro/<data do download>/",
+     "en": "cvm/dados-abertos/cadastro/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/metadados/<data do download>/",
+     "en": "cvm/dados-abertos/metadados/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/sem-nomes/<conjunto>/<data em que foi gerada>/",
+     "en": "cvm/sem-nomes/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "a versão sem nomes da DFP, do FCA e do cadastro que o estudo 1 lê (chiocca/sem_nomes.py), desde 22/12/2026 (BR-19); o original fica só no privado",
+     "en": "the name-free version of the DFP, FCA and register files that study 1 reads (chiocca/sem_nomes.py), since 2026-12-22 (BR-19); the original stays only in the private repository"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/enet/tabelas/<data do download>/",
+     "en": "cvm/enet/tabelas/<download date>/"
+    },
+    "nota": {
+     "pt": "as tabelas consolidadas",
+     "en": "the consolidated tables"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/enet/textos/<data do download>/",
+     "en": "cvm/enet/textos/<download date>/"
+    },
+    "nota": {
+     "pt": "o texto dos relatórios dos auditores",
+     "en": "the text of the auditors' reports"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/legislacao/<data do download>/",
+     "en": "cvm/legislacao/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "bcb/sgs-4389/<data do download>/",
+     "en": "bcb/sgs-4389/<download date>/"
+    },
+    "nota": {
+     "pt": "",
+     "en": ""
+    }
+   },
+   {
+    "pasta": {
+     "pt": "gerados/<conjunto>/<data em que foi gerado>/",
+     "en": "gerados/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "gerados sem valor por companhia que não saem iguais quando refeitos, desde 21/12/2026",
+     "en": "generated files with no per-company value that do not come out the same when rebuilt, since 2026-12-21"
+    }
+   }
+  ],
+  "chiocca-dados-privados": [
+   {
+    "pasta": {
+     "pt": "cvm/dados-abertos/<conjunto>/<data do download>/",
+     "en": "cvm/dados-abertos/<conjunto>/<download date>/"
+    },
+    "nota": {
+     "pt": "os originais com dado de pessoa (DFP, FCA, FRE, IPE e cadastro), desde 22/12/2026 (BR-19)",
+     "en": "the originals with personal data (DFP, FCA, FRE, IPE and register), since 2026-12-22 (BR-19)"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/enet-textos/<data do download>/",
+     "en": "cvm/enet-textos/<download date>/"
+    },
+    "nota": {
+     "pt": "o texto dos relatórios dos auditores, desde 22/12/2026 (BR-19)",
+     "en": "the text of the auditors' reports, since 2026-12-22 (BR-19)"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/ipe-documentos/<data do download>/",
+     "en": "cvm/ipe-documentos/<download date>/"
+    },
+    "nota": {
+     "pt": "PDF",
+     "en": "PDF"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/enet-documentos/<data do download>/",
+     "en": "cvm/enet-documentos/<download date>/"
+    },
+    "nota": {
+     "pt": "PDF",
+     "en": "PDF"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/legislacao/<data do download>/",
+     "en": "cvm/legislacao/<download date>/"
+    },
+    "nota": {
+     "pt": "PDF e DOCX",
+     "en": "PDF and DOCX"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "sec/fsds/<data do download>/",
+     "en": "sec/fsds/<download date>/"
+    },
+    "nota": {
+     "pt": "Git LFS",
+     "en": "Git LFS"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "sec/submissions/<data do download>/",
+     "en": "sec/submissions/<download date>/"
+    },
+    "nota": {
+     "pt": "Git LFS",
+     "en": "Git LFS"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "resultados/<estudo, conferência ou experimento>/<data da execução>/",
+     "en": "resultados/<study, check or experiment>/<run date>/"
+    },
+    "nota": {
+     "pt": "por companhia",
+     "en": "per company"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "resultados/<conjunto>/<data em que foi gerado>/",
+     "en": "resultados/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "gerados por companhia que não saem iguais quando refeitos, desde 21/12/2026",
+     "en": "per-company generated files that do not come out the same when rebuilt, since 2026-12-21"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "ferramentas/<data do download>/",
+     "en": "ferramentas/<download date>/"
+    },
+    "nota": {
+     "pt": "pacotes de terceiros guardados, como o era_py",
+     "en": "third-party packages kept, like era_py"
+    }
+   }
+  ]
+ },
+ "fica_intro": {
+  "pt": "**Nenhum arquivo existente se move.** A estrutura nova vale para o que for gravado depois da aprovação, de 15/12/2026. O que existe fica onde está:",
+  "en": "**No existing file moves.** The new structure applies to what is written after the approval of 2026-12-15. What exists stays where it is:"
+ },
+ "fica": [
+  {
+   "pt": "`dados-brutos`, `brutos/<data>/`: o branch só se acrescenta (decisão de 14/12/2026: nunca se substitui nem se apaga), e os caminhos são citados por registros que não mudam. A emenda 1 do BR-EXP-001 cita `brutos/2026-11-23/`. A emenda da conferência de reprodução do estudo 1 cita cada versão do ENET pelo caminho, em `brutos/2026-11-23/enet/`, `brutos/2026-11-24/enet/` e `brutos/2026-12-15/enet/`. O `data/enet_manifesto.csv` e o `manifesto.csv` do branch, que só se acrescentam, também têm os caminhos. Mover seria apagar caminhos citados.",
+   "en": "`dados-brutos`, `brutos/<data>/`: the branch is append-only (decision of 2026-12-14: never replaced or deleted), and the paths are cited by records that do not change. Amendment 1 of BR-EXP-001 cites `brutos/2026-11-23/`. The amendment of the study 1 reproduction check cites each ENET version by path, in `brutos/2026-11-23/enet/`, `brutos/2026-11-24/enet/` and `brutos/2026-12-15/enet/`. `data/enet_manifesto.csv` and the branch's `manifesto.csv`, both append-only, also hold the paths. Moving would delete cited paths."
+  },
+  {
+   "pt": "Privado, `eua/2026-11-29/`: o resultado dos EUA cita o `submissions.zip` e o `empresa_anos.csv.gz` pelo caminho (`chiocca/eua/depois_do_resultado.py`, `docs/eua-depois-do-resultado.md` e o EN), e o resultado dos EUA não se move.",
+   "en": "Private, `eua/2026-11-29/`: the US result cites `submissions.zip` and `empresa_anos.csv.gz` by path (`chiocca/eua/depois_do_resultado.py`, `docs/eua-depois-do-resultado.md` and the EN), and the US result does not move."
+  },
+  {
+   "pt": "Privado, `estudo-1/2026-12-15/`: citado pela conferência de reprodução (`docs/auditoria/reproducao_estudo_1.json` e os documentos PT e EN) e pelo inventário.",
+   "en": "Private, `estudo-1/2026-12-15/`: cited by the reproduction check (`docs/auditoria/reproducao_estudo_1.json` and the PT and EN documents) and by the inventory."
+  },
+  {
+   "pt": "Privado, `cvm/2026-12-14/`, `cvm/2026-12-15/` e `eua/2026-11-23/`: citados pelas linhas do manifesto do `dados-brutos`, que só se acrescenta (e `cvm/2026-12-15/` também por `tests/test_enet_guardado.py`).",
+   "en": "Private, `cvm/2026-12-14/`, `cvm/2026-12-15/` and `eua/2026-11-23/`: cited by the rows of the `dados-brutos` manifest, which is append-only (and `cvm/2026-12-15/` also by `tests/test_enet_guardado.py`)."
+  },
+  {
+   "pt": "`estudo-2-dados`: nada muda.",
+   "en": "`estudo-2-dados`: nothing changes."
+  },
+  {
+   "pt": "No público, `data/`: os manifestos e os dados versionados ficam. O `data/manifesto_brutos.csv` (as cópias de 07/11/2026) é citado pelo pré-registro do estudo 2 e pela ficha do BR-EXP-001; o `data/estudo_2_manifesto.csv`, pelas listas lacradas e pelos carimbos; o `data/cdi_sgs4389.csv`, o `data/eua_dff.csv`, os exemplos e `data/leitor/`, pelos registros do código congelado; o `data/gabarito_*.csv` e o `data/casos_em_observacao.csv`, pelos pré-registros.",
+   "en": "In the public repository, `data/`: the manifests and the versioned data stay. `data/manifesto_brutos.csv` (the 2026-11-07 copies) is cited by the study 2 pre-registration and the BR-EXP-001 card; `data/estudo_2_manifesto.csv`, by the sealed lists and the timestamps; `data/cdi_sgs4389.csv`, `data/eua_dff.csv`, the examples and `data/leitor/`, by the frozen code records; `data/gabarito_*.csv` and `data/casos_em_observacao.csv`, by the pre-registrations."
+  }
+ ],
+ "guardar_intro": {
+  "pt": "**O que se guarda (cópia, não movimento)**, por existir só no ambiente e ter número que depende dele:",
+  "en": "**What is kept (a copy, not a move)**, because it exists only in the environment and a number depends on it:"
+ },
+ "guardar": [
+  {
+   "pt": "os resultados por empresa-ano dos experimentos dos EUA (`resultados/laboratorio/*_empresa_anos.csv`), por companhia, para `resultados/laboratorio/<experimento>/<data>/` no privado, com o SHA-256 no inventário. Os números registrados desses experimentos estão nos JSONs agregados; estes arquivos são o detalhe de onde eles saíram. Aprovado por Roberto em 15/12/2026; feito em 20/12/2026 (mudança f).",
+   "en": "the company-year results of the US experiments (`resultados/laboratorio/*_empresa_anos.csv`), per company, to `resultados/laboratorio/<experiment>/<data>/` in the private repository, with the SHA-256 in the inventory. The registered numbers of those experiments are in the aggregate JSONs; these files are the detail they came from. Approved by Roberto on 2026-12-15; done on 2026-12-20 (change f)."
+  },
+  {
+   "pt": "o script do diagnóstico do BR-EXP-001 de 15/12/2026, que virou código versionado (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), e os logs das duas execuções paradas e a saída do diagnóstico, que só têm contagens, em `docs/laboratorio/brasil/resultados/`. Feito, por decisão de Roberto de 15/12/2026.",
+   "en": "the BR-EXP-001 diagnostic script of 2026-12-15, which became versioned code (`chiocca/laboratorio/brasil/br_exp_001_diagnostico.py`), and the logs of the two stopped runs and the diagnostic output, which only have counts, in `docs/laboratorio/brasil/resultados/`. Done, by Roberto's decision of 2026-12-15."
+  },
+  {
+   "pt": "a base do Brasil de 15/12/2026 (os 15 arquivos de `data/base/` que o BR-EXP-001 leu, com o SHA-256 citado pelo resultado dele conferido antes, 15 de 15) e a tabela de contas do armazém da mudança 5 de 09/12/2026, por companhia, para `resultados/base/2026-12-15/` e `resultados/armazem-mudanca5/2026-12-09/` no privado; o manifesto do armazém, sem valor por companhia, para `gerados/armazem-mudanca5/2026-12-09/` no `dados-brutos`. Feito em 21/12/2026 por `python -m chiocca.guarda_privado excecao`, com a data em que cada arquivo foi gerado (a pasta) e a data em que foi guardado (o manifesto da pasta). É uma exceção única à regra do mesmo dia, aprovada por Roberto em 21/12/2026: o SHA-256 citado garante que os bytes são os mesmos. O comando só aceita o arquivo declarado no inventário como gerado e só no ambiente, e o da base só com o SHA-256 citado pelo BR-EXP-001; se algum não bater, nada é guardado.",
+   "en": "the Brazil base of 2026-12-15 (the 15 files of `data/base/` read by BR-EXP-001, with the SHA-256 cited by its result checked first, 15 of 15) and the accounts table of the change 5 store of 2026-12-09, per company, to `resultados/base/2026-12-15/` and `resultados/armazem-mudanca5/2026-12-09/` in the private repository; the store manifest, with no per-company value, to `gerados/armazem-mudanca5/2026-12-09/` in `dados-brutos`. Done on 2026-12-21 by `python -m chiocca.guarda_privado excecao`, with the date each file was generated (the folder) and the date it was kept (the folder manifest). It is a one-off exception to the same-day rule, approved by Roberto on 2026-12-21: the cited SHA-256 guarantees that the bytes are the same. The command only accepts a file declared in the inventory as generated and only in the environment, and a base file only with the SHA-256 cited by BR-EXP-001; if any does not match, nothing is kept."
+  }
+ ],
+ "resto": {
+  "pt": "O resto do ambiente é cópia de trabalho de arquivos já guardados (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` e `resultados/eua/empresa_anos.csv.gz`, iguais pelo SHA-256 aos guardados) ou é regerável a partir deles, com a conferência de 21/12/2026 registrada (as 8 tabelas de `data/armazem_mudanca5/` que refeitas saíram iguais). Os 15 arquivos de `data/base/`, a tabela de contas e o manifesto do armazém, que refeitos não saíram iguais (ou, no caso do `empresa_ano.csv`, foram guardados com a base), estão guardados pela exceção de 21/12/2026. A verificação de fim de sessão (mudança g) confere isso arquivo por arquivo.",
+  "en": "The rest of the environment is a working copy of files already kept (`data/brutos/`, `data/cache/enet/`, `data/eua/`, `resultados/sinais_empresa_ano.csv` and `resultados/eua/empresa_anos.csv.gz`, equal by SHA-256 to the kept ones) or is regenerable from them, with the 2026-12-21 check recorded (the 8 tables of `data/armazem_mudanca5/` that came out the same when rebuilt). The 15 files of `data/base/`, the accounts table and the store manifest, which did not come out the same when rebuilt (or, for `empresa_ano.csv`, were kept with the base), are kept under the 2026-12-21 exception. The end-of-session check (change g) checks this file by file."
+ },
+ "mudancas": [
+  {
+   "id": "a",
+   "mudanca": {
+    "pt": "O download guardado do ENET grava em `cvm/enet/tabelas/<data>/`, e o texto dos relatórios em `cvm/enet/textos/<data>/`",
+    "en": "The kept ENET download writes to `cvm/enet/tabelas/<data>/`, and the text of the reports to `cvm/enet/textos/<data>/`"
+   },
+   "atualizar": {
+    "pt": "`chiocca/enet_guardado.py` (o caminho e `tabelas_guardadas`, que hoje procura `/enet/`), `tests/test_enet_guardado.py`, o `README.md` do `dados-brutos` (PT e EN), `docs/como-reproduzir.md` e `docs/en/how-to-reproduce.md`, o inventário (`chiocca/inventario_dados_brutos.py`, o JSON e os documentos PT e EN) e `tests/test_inventario_dados_brutos.py`",
+    "en": "`chiocca/enet_guardado.py` (the path and `tabelas_guardadas`, which today looks for `/enet/`), `tests/test_enet_guardado.py`, the `dados-brutos` `README.md` (PT and EN), `docs/como-reproduzir.md` and `docs/en/how-to-reproduce.md`, the inventory (`chiocca/inventario_dados_brutos.py`, the JSON and the PT and EN documents) and `tests/test_inventario_dados_brutos.py`"
+   },
+   "situacao": {
+    "pt": "feita, em `chiocca/enet_guardado.py`, com teste; o índice tem as regras das pastas novas",
+    "en": "done, in `chiocca/enet_guardado.py`, with a test; the index has the rules for the new folders"
+   }
+  },
+  {
+   "id": "b",
+   "mudanca": {
+    "pt": "O download dos dados abertos da CVM grava direto em `cvm/dados-abertos/<conjunto>/<data>/` de uma cópia de trabalho do `dados-brutos`, com o manifesto da pasta, e só depois copia para `data/brutos/cvm/`, conferindo o SHA-256; deixa de reescrever o `data/manifesto_brutos.csv`, que fica como o registro de 07/11/2026",
+    "en": "The CVM open-data download writes directly to `cvm/dados-abertos/<conjunto>/<data>/` of a working copy of `dados-brutos`, with the folder manifest, and only then copies to `data/brutos/cvm/`, checking the SHA-256; it stops rewriting `data/manifesto_brutos.csv`, which stays as the 2026-11-07 record"
+   },
+   "atualizar": {
+    "pt": "`chiocca/dados.py` (não está em nenhum registro congelado), os testes dele, `docs/como-reproduzir.md` e o EN, o inventário e o teste dele. O leitor congelado continua lendo `data/brutos/cvm/`",
+    "en": "`chiocca/dados.py` (not in any frozen record), its tests, `docs/como-reproduzir.md` and the EN, the inventory and its test. The frozen reader keeps reading `data/brutos/cvm/`"
+   },
+   "situacao": {
+    "pt": "feita, em `chiocca/dados.py`, com teste; o índice tem as regras das pastas novas",
+    "en": "done, in `chiocca/dados.py`, with a test; the index has the rules for the new folders"
+   }
+  },
+  {
+   "id": "c",
+   "mudanca": {
+    "pt": "`python -m chiocca.v2.buscar_enet` e o job manual do BR-03 passam a baixar pelo `chiocca.enet_guardado` (o ponto aberto do BR-18)",
+    "en": "`python -m chiocca.v2.buscar_enet` and the BR-03 manual job download through `chiocca.enet_guardado` (the open point of BR-18)"
+   },
+   "atualizar": {
+    "pt": "`chiocca/v2/buscar_enet.py` (não está em nenhum registro congelado; o `chiocca/enet.py`, congelado, não muda), o workflow do BR-03 (`.github/workflows/reproducao-manual.yml`), os testes deles, o BR-18 no registro de achados (PT e EN)",
+    "en": "`chiocca/v2/buscar_enet.py` (not in any frozen record; `chiocca/enet.py`, frozen, does not change), the BR-03 workflow (`.github/workflows/reproducao-manual.yml`), their tests, BR-18 in the findings register (PT and EN)"
+   },
+   "situacao": {
+    "pt": "feita, com teste: `python -m chiocca.v2.buscar_enet` passa pelo `chiocca.enet_guardado`, que guarda a tabela e a escala da página antes do uso. O job manual do BR-03 só tem permissão de leitura e não usa segredo, por isso não baixa tabela do ENET: lê as cópias guardadas do `dados-brutos`, confere o SHA-256 e falha contando as que faltam, que são guardadas fora do job antes de rodar de novo. Desde 21/12/2026 (decisão de Roberto), o job também não baixa os dados abertos da CVM: copia as cópias guardadas. O passo do leitor baixa os documentos no runner, sem guardar, e confere cada um com o SHA-256 da lista do inventário: os 192 arquivos dos 96 documentos da demonstração foram baixados uma vez em 21/12/2026, bateram com os bytes de 11/11/2026 e foram guardados como recuperados, as notas no privado e o texto do relatório no `dados-brutos` (decisão de Roberto de 21/12/2026, BR-18)",
+    "en": "done, with a test: `python -m chiocca.v2.buscar_enet` goes through `chiocca.enet_guardado`, which keeps the table and the page scale before use. The BR-03 manual job only has read permission and uses no secret, so it downloads no ENET table: it reads the kept copies from `dados-brutos`, checks the SHA-256 and fails counting the missing ones, which are kept outside the job before running again. Since 2026-12-21 (Roberto's decision), the job does not download the CVM open data either: it copies the kept copies. The reader step downloads the documents on the runner, without keeping them, and checks each one against the SHA-256 of the inventory's list: the 192 files of the 96 demonstration documents were downloaded once on 2026-12-21, matched the bytes of 2026-11-11 and were kept as recovered, the notes in the private repository and the report text in `dados-brutos` (Roberto's decision of 2026-12-21, BR-18)"
+   }
+  },
+  {
+   "id": "d",
+   "mudanca": {
+    "pt": "Os downloads da SEC e o resultado por companhia de um comando congelado (`chiocca/eua/sec.py`, `chiocca/eua/fsds.py` e `chiocca/sinais_amostra.py` não podem mudar) passam a ser guardados por um comando novo, que roda no mesmo dia, copia para a pasta de função do privado e confere o SHA-256",
+    "en": "The SEC downloads and the per-company result of a frozen command (`chiocca/eua/sec.py`, `chiocca/eua/fsds.py` and `chiocca/sinais_amostra.py` cannot change) are kept by a new command, which runs on the same day, copies to the private function folder and checks the SHA-256"
+   },
+   "atualizar": {
+    "pt": "um módulo novo, com teste; o `README.md` do privado; o inventário e o teste dele",
+    "en": "a new module, with a test; the private `README.md`; the inventory and its test"
+   },
+   "situacao": {
+    "pt": "feita, em `chiocca/guarda_privado.py`, com teste: `sec` para os downloads da SEC, só no dia do download e só para um destino que o `.gitattributes` do privado manda para o Git LFS; `resultado` para o resultado por companhia, só no dia da execução, que também põe o SHA-256 no inventário; o índice tem as regras das pastas novas",
+    "en": "done, in `chiocca/guarda_privado.py`, with a test: `sec` for the SEC downloads, only on the download day and only to a destination that the private repository's `.gitattributes` sends to Git LFS; `resultado` for the per-company result, only on the run day, which also puts the SHA-256 in the inventory; the index has the rules for the new folders"
+   }
+  },
+  {
+   "id": "e",
+   "mudanca": {
+    "pt": "Os documentos em PDF e os resultados por companhia vão para as pastas novas do privado",
+    "en": "The PDF documents and the per-company results go to the new folders of the private repository"
+   },
+   "atualizar": {
+    "pt": "`chiocca/enet_guardado.py` (`guarda_documento`), `chiocca/recuperacao.py`, os testes deles, o `README.md` do privado, o inventário",
+    "en": "`chiocca/enet_guardado.py` (`guarda_documento`), `chiocca/recuperacao.py`, their tests, the private `README.md`, the inventory"
+   },
+   "situacao": {
+    "pt": "feita, com teste: o PDF das notas do ENET vai para `cvm/enet-documentos/<data>/`, e o que a recuperação acha igual vai para `cvm/ipe-documentos/<data>/`, `cvm/enet-documentos/<data>/` ou, o texto, `cvm/enet/textos/<data>/`, no mesmo dia, cada pasta com o seu manifesto; os resultados por companhia vão para `resultados/` pelo comando da mudança d; o índice tem as regras das pastas novas; nenhum arquivo mudou de lugar",
+    "en": "done, with a test: the ENET notes PDF goes to `cvm/enet-documentos/<data>/`, and what the recovery finds equal goes to `cvm/ipe-documentos/<data>/`, `cvm/enet-documentos/<data>/` or, the text, `cvm/enet/textos/<data>/`, on the same day, each folder with its own manifest; the per-company results go to `resultados/` through the change d command; the index has the rules for the new folders; no file changed place"
+   }
+  },
+  {
+   "id": "f",
+   "mudanca": {
+    "pt": "Os resultados por empresa-ano dos experimentos dos EUA guardados no privado, aprovado por Roberto em 15/12/2026",
+    "en": "The company-year results of the US experiments kept in the private repository, approved by Roberto on 2026-12-15"
+   },
+   "atualizar": {
+    "pt": "o inventário (JSON, documentos PT e EN), o `README.md` do privado",
+    "en": "the inventory (JSON, PT and EN documents), the private `README.md`"
+   },
+   "situacao": {
+    "pt": "feita, com teste: `python -m chiocca.guarda_privado laboratorio` guardou as 8 tabelas (EUA-03 v1, US-EXP-005 v1, US-EXP-006 v1 e v2, US-EXP-007 v1, US-EXP-008 v1, US-EXP-009 v1, US-EXP-010 v1) em `resultados/laboratorio/<experimento>/<data da execução>/`, com o manifesto da pasta e o SHA-256 no inventário; é a única guarda de arquivo de outro dia, e só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (do início até 60 segundos depois do fim); as 3 que estavam no inventário como só no ambiente passaram a guardadas",
+    "en": "done, with a test: `python -m chiocca.guarda_privado laboratorio` kept the 8 tables (EUA-03 v1, US-EXP-005 v1, US-EXP-006 v1 and v2, US-EXP-007 v1, US-EXP-008 v1, US-EXP-009 v1, US-EXP-010 v1) in `resultados/laboratorio/<experimento>/<data da execução>/`, with the folder manifest and the SHA-256 in the inventory; it is the only guard of a file from another day, and only if the file was written inside the run registered in the experiment's JSON (from the start to 60 seconds after the end); the 3 that were in the inventory as only in the environment became kept"
+   }
+  },
+  {
+   "id": "g",
+   "mudanca": {
+    "pt": "A verificação de fim de sessão: um comando que lista os arquivos de dados e de resultados que só existem no ambiente (`data/`, `resultados/` e os caches) e de que um número, uma ficha ou um documento depende, comparando o SHA-256 de cada um com os manifestos das pastas de função; roda antes de cada relatório, e o relatório diz o resultado (\"Nada só no ambiente\" é a resposta esperada)",
+    "en": "The end-of-session check: a command that lists the data and result files that exist only in the environment (`data/`, `resultados/` and the caches) and that a number, a card or a document depends on, comparing the SHA-256 of each one with the manifests of the function folders; it runs before each report, and the report states the result (\"Nada só no ambiente\", nothing only in the environment, is the expected answer)"
+   },
+   "atualizar": {
+    "pt": "um módulo novo, com teste sintético; `docs/como-reproduzir.md` e o EN",
+    "en": "a new module, with a synthetic test; `docs/como-reproduzir.md` and the EN"
+   },
+   "situacao": {
+    "pt": "feita (seção 8), no módulo do mapa (`chiocca/mapa_dos_arquivos.py`), com teste sintético",
+    "en": "done (section 8), in the map module (`chiocca/mapa_dos_arquivos.py`), with a synthetic test"
+   }
+  },
+  {
+   "id": "h",
+   "mudanca": {
+    "pt": "Um teste que falha se um comando gravar dados ou resultados fora das pastas do mapa",
+    "en": "A test that fails if a command writes data or results outside the map's folders"
+   },
+   "atualizar": {
+    "pt": "o JSON do mapa (o documento passa a ser gerado dele), o teste novo, e este documento e o EN",
+    "en": "the map's JSON (the document becomes generated from it), the new test, and this document and the PT"
+   },
+   "situacao": {
+    "pt": "feita (seção 7)",
+    "en": "done (section 7)"
+   }
+  }
+ ],
+ "ordem": {
+  "pt": "A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b), porque o comando de download não pode reescrever o `data/manifesto_brutos.csv`, o registro de 07/11/2026; depois (a), (c), (d), (e) e (f), uma por commit, cada uma com os manifestos e o inventário no mesmo commit. A partir da (g), a verificação de fim de sessão roda antes de cada relatório a Roberto, e o relatório diz o resultado.",
+  "en": "The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b), because the download command cannot rewrite `data/manifesto_brutos.csv`, the record of 2026-11-07; then (a), (c), (d), (e) and (f), one per commit, each with the manifests and the inventory in the same commit. From (g) on, the end-of-session check runs before each report to Roberto, and the report states the result."
+ },
+ "problemas": [
+  {
+   "pt": "O comando que baixa os dados abertos da CVM (`python -m chiocca.dados baixar`) reescrevia o `data/manifesto_brutos.csv`, o registro das cópias de 07/11/2026 citado pelo pré-registro do estudo 2 e pela ficha do BR-EXP-001 (nada foi enviado assim). A mudança (b) corrigiu isso: o comando guarda no `dados-brutos` antes do uso e não grava mais nesse arquivo, e um teste falha se algum módulo gravar nele.",
+   "en": "The command that downloads the CVM open data (`python -m chiocca.dados baixar`) used to rewrite `data/manifesto_brutos.csv`, the record of the 2026-11-07 copies cited by the study 2 pre-registration and the BR-EXP-001 card (nothing was pushed that way). Change (b) fixed this: the command keeps the files in `dados-brutos` before use and no longer writes to that file, and a test fails if any module writes to it."
+  },
+  {
+   "pt": "Os comandos congelados gravam onde o pré-registro diz, no ambiente; por isso a guarda é feita por um comando separado, e a verificação de fim de sessão é o que garante que ela aconteceu.",
+   "en": "The frozen commands write where the pre-registration says, in the environment; that is why the keeping is done by a separate command, and the end-of-session check is what ensures it happened."
+  },
+  {
+   "pt": "O armazém temporal (`data/armazem/`) não está neste ambiente. Ele foi montado na Fase C1 com as cópias de 07/11/2026, parte das quais se perdeu (BR-18); hoje ele só pode ser remontado com as cópias guardadas, que em parte têm outros bytes, e o invariante não foi refeito sobre um armazém remontado. Isso fica registrado aqui e não muda nenhum número.",
+   "en": "The temporal store (`data/armazem/`) is not in this environment. It was built in Phase C1 with the 2026-11-07 copies, part of which were lost (BR-18); today it can only be rebuilt with the kept copies, part of which have other bytes, and the invariant was not redone on a rebuilt store. This is recorded here and changes no number."
+  }
+ ],
+ "indice_intro": {
+  "pt": "Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São {n} arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.",
+  "en": "Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are {n} files. A new file in a manifest without a rule in the map stops the generation and the test."
+ },
+ "repositorios": {
+  "dados-brutos": {
+   "pt": "`dados-brutos`",
+   "en": "`dados-brutos`"
+  },
+  "estudo-2-dados": {
+   "pt": "`estudo-2-dados`",
+   "en": "`estudo-2-dados`"
+  },
+  "chiocca-dados-privados": {
+   "pt": "privado",
+   "en": "private"
+  }
+ },
+ "conjuntos": [
+  {
+   "conjunto": "dfp",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "DFP",
+    "en": "DFP"
+   }
+  },
+  {
+   "conjunto": "fca",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "FCA",
+    "en": "FCA"
+   }
+  },
+  {
+   "conjunto": "fre",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "FRE",
+    "en": "FRE"
+   }
+  },
+  {
+   "conjunto": "ipe",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "IPE (os índices)",
+    "en": "IPE (the indexes)"
+   }
+  },
+  {
+   "conjunto": "cadastro",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "cadastro",
+    "en": "register"
+   }
+  },
+  {
+   "conjunto": "metadados",
+   "funcao": "cvm-dados-abertos",
+   "nome": {
+    "pt": "metadados",
+    "en": "metadata"
+   }
+  },
+  {
+   "conjunto": "enet-tabelas",
+   "funcao": "cvm-enet",
+   "nome": {
+    "pt": "tabelas consolidadas (e a escala da página, desde a mudança c)",
+    "en": "consolidated tables (and the page scale, since change c)"
+   }
+  },
+  {
+   "conjunto": "enet-textos",
+   "funcao": "cvm-enet",
+   "nome": {
+    "pt": "texto dos relatórios dos auditores",
+    "en": "text of the auditors' reports"
+   }
+  },
+  {
+   "conjunto": "ipe-documentos",
+   "funcao": "cvm-documentos",
+   "nome": {
+    "pt": "documentos do IPE (PDF)",
+    "en": "IPE documents (PDF)"
+   }
+  },
+  {
+   "conjunto": "enet-documentos",
+   "funcao": "cvm-documentos",
+   "nome": {
+    "pt": "documentos do ENET (PDF)",
+    "en": "ENET documents (PDF)"
+   }
+  },
+  {
+   "conjunto": "legislacao",
+   "funcao": "cvm-legislacao",
+   "nome": {
+    "pt": "resoluções",
+    "en": "resolutions"
+   }
+  },
+  {
+   "conjunto": "cdi",
+   "funcao": "bcb",
+   "nome": {
+    "pt": "CDI (série SGS 4389)",
+    "en": "CDI (SGS series 4389)"
+   }
+  },
+  {
+   "conjunto": "fsds",
+   "funcao": "sec",
+   "nome": {
+    "pt": "FSDS (os trimestres)",
+    "en": "FSDS (the quarters)"
+   }
+  },
+  {
+   "conjunto": "submissions",
+   "funcao": "sec",
+   "nome": {
+    "pt": "histórico de entregas do EDGAR",
+    "en": "EDGAR filing history"
+   }
+  },
+  {
+   "conjunto": "pacotes",
+   "funcao": "ferramentas",
+   "nome": {
+    "pt": "pacotes Python",
+    "en": "Python packages"
+   }
+  },
+  {
+   "conjunto": "estudo-2-brutos",
+   "funcao": "estudo-2",
+   "nome": {
+    "pt": "dados abertos da CVM",
+    "en": "CVM open data"
+   }
+  },
+  {
+   "conjunto": "estudo-2-enet",
+   "funcao": "estudo-2",
+   "nome": {
+    "pt": "tabelas do ENET",
+    "en": "ENET tables"
+   }
+  },
+  {
+   "conjunto": "estudo-2-contingencia",
+   "funcao": "estudo-2",
+   "nome": {
+    "pt": "contingência do ENET de 07/11/2026",
+    "en": "ENET contingency of 2026-11-07"
+   }
+  },
+  {
+   "conjunto": "resultado-estudo-1",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "o resultado do estudo 1 regerado",
+    "en": "the regenerated study 1 result"
+   }
+  },
+  {
+   "conjunto": "resultado-eua",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "o resultado dos EUA por empresa-ano",
+    "en": "the US result by company-year"
+   }
+  },
+  {
+   "conjunto": "resultados-guardados",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "resultados por companhia guardados no dia da execução (mudança d)",
+    "en": "per-company results kept on the run day (change d)"
+   }
+  },
+  {
+   "conjunto": "gerados-por-companhia",
+   "funcao": "resultados-por-companhia",
+   "nome": {
+    "pt": "gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém da mudança 5), pela regra do regerável de 21/12/2026",
+    "en": "generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the change 5 store), under the regenerable rule of 2026-12-21"
+   }
+  },
+  {
+   "conjunto": "gerados-sem-valor-por-companhia",
+   "funcao": "resultados-agregados",
+   "nome": {
+    "pt": "gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026",
+    "en": "generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21"
+   }
+  }
+ ],
+ "regras": [
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta(_[0-9]{4})?\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fre",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/fre_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "ipe",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "metadados",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/meta_[a-z_]+\\.(zip|txt)"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fre",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/fre/[0-9]{4}-[0-9]{2}-[0-9]{2}/fre_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "ipe",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/ipe/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "metadados",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/dados-abertos/metadados/[0-9]{4}-[0-9]{2}-[0-9]{2}/(meta_[a-z_]+\\.(zip|txt)|fca_cia_aberta\\.zip)"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-tabelas",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-tabelas",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-tabelas",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]+_escala\\.json"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-textos",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_relatorio\\.txt"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-textos",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/enet/textos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_relatorio\\.txt"
+  },
+  {
+   "funcao": "cvm-legislacao",
+   "conjunto": "legislacao",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/resol[0-9]+[a-z]*\\.docx"
+  },
+  {
+   "funcao": "bcb",
+   "conjunto": "cdi",
+   "repositorio": "dados-brutos",
+   "caminho": "brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/cdi_sgs4389\\.csv"
+  },
+  {
+   "funcao": "resultados-agregados",
+   "conjunto": "gerados-sem-valor-por-companhia",
+   "repositorio": "dados-brutos",
+   "caminho": "gerados/[a-z0-9][a-z0-9-]*/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fre",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/fre/[0-9]{4}-[0-9]{2}-[0-9]{2}/fre_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "ipe",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/ipe/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-textos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/enet-textos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_relatorio\\.txt"
+  },
+  {
+   "funcao": "cvm-legislacao",
+   "conjunto": "legislacao",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/legislacao/[0-9]{4}-[0-9]{2}-[0-9]{2}/resol[0-9]+[a-z]*\\.(pdf|docx)"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "ipe-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_[0-9]+(_v[0-9]+)?\\.pdf"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "enet-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_notas\\.pdf"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "ipe-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/ipe-documentos/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_[0-9]+(_v[0-9]+)?\\.pdf"
+  },
+  {
+   "funcao": "cvm-documentos",
+   "conjunto": "enet-documentos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/enet-documentos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_notas\\.pdf"
+  },
+  {
+   "funcao": "cvm-legislacao",
+   "conjunto": "legislacao",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/[0-9]{4}-[0-9]{2}-[0-9]{2}/resol[0-9]+[a-z]*\\.pdf"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "fsds",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/fsds/[0-9]{4}q[1-4]\\.zip"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "submissions",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/submissions\\.zip"
+  },
+  {
+   "funcao": "ferramentas",
+   "conjunto": "pacotes",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/era_py/[^/]+\\.whl"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "resultado-estudo-1",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "estudo-1/[0-9]{4}-[0-9]{2}-[0-9]{2}/sinais_empresa_ano\\.csv"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "resultado-eua",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/empresa_anos\\.csv\\.gz"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "fsds",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "sec/fsds/[0-9]{4}-[0-9]{2}-[0-9]{2}/[0-9]{4}q[1-4]\\.zip"
+  },
+  {
+   "funcao": "sec",
+   "conjunto": "submissions",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "sec/submissions/[0-9]{4}-[0-9]{2}-[0-9]{2}/submissions\\.zip"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "resultados-guardados",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "resultados/(?!base/|armazem-mudanca5/)[a-z0-9][a-z0-9-]*(/[A-Za-z0-9][A-Za-z0-9-]*)?/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "resultados-por-companhia",
+   "conjunto": "gerados-por-companhia",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "resultados/(base|armazem-mudanca5)/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "estudo-2",
+   "conjunto": "estudo-2-brutos",
+   "repositorio": "estudo-2-dados",
+   "caminho": "brutos/[a-z_]+(_[0-9]{4})?\\.(zip|csv)"
+  },
+  {
+   "funcao": "estudo-2",
+   "conjunto": "estudo-2-enet",
+   "repositorio": "estudo-2-dados",
+   "caminho": "enet/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "estudo-2",
+   "conjunto": "estudo-2-contingencia",
+   "repositorio": "estudo-2-dados",
+   "caminho": "contingencia/enet-2026-11-07/[0-9]+_con\\.csv"
+  }
+ ],
+ "pastas_intro": {
+  "pt": "O teste `tests/test_mapa_dos_arquivos.py` falha se um comando gravar fora destas pastas: todo caminho escrito no código (`chiocca/` e `scripts/`), lido ou gravado, montado a partir da raiz do repositório ou começando por uma pasta do topo, tem de cair numa delas; e todo módulo que grava arquivo tem de estar na lista abaixo, que o teste confere com o código, nos dois sentidos. Um caminho que só existe na hora da execução (vindo de um argumento ou de uma variável de ambiente) não é visto pelo teste; o destino padrão escrito no código é.",
+  "en": "The test `tests/test_mapa_dos_arquivos.py` fails if a command writes outside these folders: every path written in the code (`chiocca/` and `scripts/`), read or written, built from the repository root or starting with a top-level folder, has to fall in one of them; and every module that writes a file has to be in the list below, which the test checks against the code, both ways. A path that only exists at run time (coming from an argument or an environment variable) is not seen by the test; the default destination written in the code is."
+ },
+ "escritores_intro": {
+  "pt": "Os {n} módulos que gravam arquivo:",
+  "en": "The {n} modules that write files:"
+ },
+ "lugares": {
+  "git": {
+   "pt": "Git (público)",
+   "en": "Git (public)"
+  },
+  "ambiente": {
+   "pt": "ambiente",
+   "en": "environment"
+  },
+  "dados-brutos": {
+   "pt": "`dados-brutos`",
+   "en": "`dados-brutos`"
+  },
+  "estudo-2-dados": {
+   "pt": "`estudo-2-dados`",
+   "en": "`estudo-2-dados`"
+  },
+  "chiocca-dados-privados": {
+   "pt": "privado",
+   "en": "private"
+  }
+ },
+ "pastas": [
+  {
+   "padrao": "chiocca/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "o código",
+    "en": "the code"
+   }
+  },
+  {
+   "padrao": "scripts/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "os scripts (o envio, o lock, a Fase 0 dos EUA)",
+    "en": "the scripts (the push, the lock, the US Phase 0)"
+   }
+  },
+  {
+   "padrao": "tests/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "os testes e os dados sintéticos deles",
+    "en": "the tests and their synthetic data"
+   }
+  },
+  {
+   "padrao": "web/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "o site e a API (o `web/out/` é gerado)",
+    "en": "the site and the API (`web/out/` is generated)"
+   }
+  },
+  {
+   "padrao": ".github/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "os workflows do CI e do job manual",
+    "en": "the CI and manual job workflows"
+   }
+  },
+  {
+   "padrao": "docs/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "os documentos (PT e EN), os registros congelados, os carimbos, os resultados agregados e os exemplos",
+    "en": "the documents (PT and EN), the frozen records, the timestamps, the aggregate results and the examples"
+   }
+  },
+  {
+   "padrao": "data/*.csv",
+   "onde": "git",
+   "descricao": {
+    "pt": "os manifestos e os dados versionados (CDI, DFF, gabaritos, casos em observação)",
+    "en": "the manifests and the versioned data (CDI, DFF, answer keys, cases under observation)"
+   }
+  },
+  {
+   "padrao": "data/*.json",
+   "onde": "git",
+   "descricao": {
+    "pt": "os exemplos versionados",
+    "en": "the versioned examples"
+   }
+  },
+  {
+   "padrao": "data/leitor/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "as listas versionadas do leitor",
+    "en": "the reader's versioned lists"
+   }
+  },
+  {
+   "padrao": "data/eua/confirmacao/*/dff.csv",
+   "onde": "git",
+   "descricao": {
+    "pt": "a série DFF de cada análise da confirmação dos EUA",
+    "en": "the DFF series of each US confirmation analysis"
+   }
+  },
+  {
+   "padrao": "rascunhos/**",
+   "onde": "git",
+   "descricao": {
+    "pt": "os rascunhos de UX",
+    "en": "the UX drafts"
+   }
+  },
+  {
+   "padrao": "pyproject.toml",
+   "onde": "git",
+   "descricao": {
+    "pt": "a configuração do pacote Python",
+    "en": "the Python package configuration"
+   }
+  },
+  {
+   "padrao": "requirements-lock.txt",
+   "onde": "git",
+   "descricao": {
+    "pt": "o lock das dependências",
+    "en": "the dependency lock"
+   }
+  },
+  {
+   "padrao": "data/brutos/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "a cópia de trabalho dos dados abertos da CVM",
+    "en": "the working copy of the CVM open data"
+   }
+  },
+  {
+   "padrao": "data/cache/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "a cópia de trabalho do ENET e os caches do leitor",
+    "en": "the working copy of ENET and the reader's caches"
+   }
+  },
+  {
+   "padrao": "data/base/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "a base como era na época (regerável só com a conferência, seção 8)",
+    "en": "the base as it was at the time (regenerable only with the check, section 8)"
+   }
+  },
+  {
+   "padrao": "data/armazem/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "o armazém temporal da v2 (regerável só com a conferência, seção 8)",
+    "en": "the v2 temporal store (regenerable only with the check, section 8)"
+   }
+  },
+  {
+   "padrao": "data/armazem_mudanca5/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "o armazém do mapa do dinheiro (regerável só com a conferência, seção 8)",
+    "en": "the money map store (regenerable only with the check, section 8)"
+   }
+  },
+  {
+   "padrao": "data/eua/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "a cópia de trabalho da SEC",
+    "en": "the working copy of the SEC data"
+   }
+  },
+  {
+   "padrao": "data/monitor/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "o estado do monitor da CVM",
+    "en": "the state of the CVM monitor"
+   }
+  },
+  {
+   "padrao": "data/privado/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "o clone do repositório privado",
+    "en": "the clone of the private repository"
+   }
+  },
+  {
+   "padrao": "resultados/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "os resultados por companhia dos comandos e as tabelas intermediárias do laboratório",
+    "en": "the per-company results of the commands and the laboratory's intermediate tables"
+   }
+  },
+  {
+   "padrao": "referencias/**",
+   "onde": "ambiente",
+   "descricao": {
+    "pt": "os livros e PDFs de estudo, só locais",
+    "en": "the study books and PDFs, local only"
+   }
+  },
+  {
+   "padrao": "brutos/**",
+   "onde": "dados-brutos",
+   "descricao": {
+    "pt": "as cópias até 15/12/2026, por data",
+    "en": "the copies up to 2026-12-15, by date"
+   }
+  },
+  {
+   "padrao": "manifesto.csv",
+   "onde": "dados-brutos",
+   "descricao": {
+    "pt": "o índice de tudo, só com acréscimos",
+    "en": "the index of everything, append-only"
+   }
+  },
+  {
+   "padrao": "cvm/**",
+   "onde": "dados-brutos",
+   "descricao": {
+    "pt": "a estrutura nova da CVM (seção 2)",
+    "en": "the new CVM structure (section 2)"
+   }
+  },
+  {
+   "padrao": "bcb/**",
+   "onde": "dados-brutos",
+   "descricao": {
+    "pt": "a estrutura nova do Banco Central (seção 2)",
+    "en": "the new Banco Central structure (section 2)"
+   }
+  },
+  {
+   "padrao": "enet/**",
+   "onde": "estudo-2-dados",
+   "descricao": {
+    "pt": "as tabelas do ENET do estudo 2 (não muda)",
+    "en": "the study 2 ENET tables (does not change)"
+   }
+  },
+  {
+   "padrao": "contingencia/**",
+   "onde": "estudo-2-dados",
+   "descricao": {
+    "pt": "a contingência do ENET (não muda)",
+    "en": "the ENET contingency (does not change)"
+   }
+  },
+  {
+   "padrao": "cvm/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "os PDFs da CVM, por data e, de agora em diante, por conjunto",
+    "en": "the CVM PDFs, by date and, from now on, by set"
+   }
+  },
+  {
+   "padrao": "eua/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "os dados e o resultado dos EUA (não move)",
+    "en": "the US data and result (does not move)"
+   }
+  },
+  {
+   "padrao": "estudo-1/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "o resultado do estudo 1 regerado",
+    "en": "the regenerated study 1 result"
+   }
+  },
+  {
+   "padrao": "sec/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "a estrutura nova da SEC (seção 2)",
+    "en": "the new SEC structure (section 2)"
+   }
+  },
+  {
+   "padrao": "resultados/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "a estrutura nova dos resultados por companhia (seção 2)",
+    "en": "the new structure of the per-company results (section 2)"
+   }
+  },
+  {
+   "padrao": "ferramentas/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "a estrutura nova das ferramentas de terceiros (seção 2)",
+    "en": "the new structure of third-party tools (section 2)"
+   }
+  }
+ ],
+ "escritores": [
+  "chiocca/americanas.py",
+  "chiocca/cdi.py",
+  "chiocca/confirmacao_eua/baixar.py",
+  "chiocca/confirmacao_eua/comando.py",
+  "chiocca/confirmacao_eua/ensaio.py",
+  "chiocca/confirmacao_eua/registro.py",
+  "chiocca/confirmacao_eua/relatorio.py",
+  "chiocca/dados.py",
+  "chiocca/emenda5.py",
+  "chiocca/enet.py",
+  "chiocca/enet_guardado.py",
+  "chiocca/eua/contagem_eua_19.py",
+  "chiocca/eua/contagens_depois.py",
+  "chiocca/eua/depois_do_resultado.py",
+  "chiocca/eua/estudo.py",
+  "chiocca/eua/fase0.py",
+  "chiocca/eua/notas.py",
+  "chiocca/eua/pre_registro.py",
+  "chiocca/eua/protecao.py",
+  "chiocca/eua/registro.py",
+  "chiocca/eua/relatorio.py",
+  "chiocca/eua/rotulos.py",
+  "chiocca/eua/sec.py",
+  "chiocca/eua/taxa.py",
+  "chiocca/guarda_privado.py",
+  "chiocca/inventario_dados_brutos.py",
+  "chiocca/laboratorio/saida.py",
+  "chiocca/mapa_dos_arquivos.py",
+  "chiocca/montar_base.py",
+  "chiocca/recuperacao.py",
+  "chiocca/relatorio_base.py",
+  "chiocca/relatorio_resultados.py",
+  "chiocca/reproducao_estudo_1.py",
+  "chiocca/sem_nomes.py",
+  "chiocca/sinais_amostra.py",
+  "chiocca/v2/analises_pos_estudo_1.py",
+  "chiocca/v2/analises_pos_estudo_1_dados.py",
+  "chiocca/v2/armazem.py",
+  "chiocca/v2/auditoria_assunto.py",
+  "chiocca/v2/catalogo_web.py",
+  "chiocca/v2/demonstracao_estatica.py",
+  "chiocca/v2/estudo2/lista.py",
+  "chiocca/v2/estudo2/registro.py",
+  "chiocca/v2/estudo2/secundaria.py",
+  "chiocca/v2/estudo2_numeros.py",
+  "chiocca/v2/exemplos.py",
+  "chiocca/v2/ficha_do_motor.py",
+  "chiocca/v2/funcionarios_fre.py",
+  "chiocca/v2/gh_pages.py",
+  "chiocca/v2/invariante.py",
+  "chiocca/v2/ipe.py",
+  "chiocca/v2/leitor/avaliar.py",
+  "chiocca/v2/leitor/baixar.py",
+  "chiocca/v2/leitor/enet_documentos.py",
+  "chiocca/v2/leitor/excecoes.py",
+  "chiocca/v2/leitor_f1_2/assunto.py",
+  "chiocca/v2/leitor_f1_2/avaliar.py",
+  "chiocca/v2/leitura_real.py",
+  "chiocca/v2/mapa_do_dinheiro.py",
+  "chiocca/v2/mapa_do_dinheiro_relatorio.py",
+  "chiocca/v2/monitor.py",
+  "chiocca/v2/motor_v2/avaliacao.py",
+  "chiocca/v2/motor_v2/lista.py",
+  "chiocca/v2/motor_v2/registro.py",
+  "chiocca/v2/motor_v2_br14_br15.py",
+  "chiocca/v2/motor_v2_dentro_da_amostra.py",
+  "chiocca/v2/motor_v2_descricoes.py",
+  "chiocca/v2/motor_v2_invariante.py",
+  "chiocca/v2/na_data.py",
+  "chiocca/v2/relatorio_conferencias.py",
+  "chiocca/v2/reproducao_manual.py",
+  "chiocca/varredura_de_nomes.py",
+  "scripts/fase0/baixar.py",
+  "scripts/fase0/varredura_pas.py",
+  "scripts/gerar_lock.py"
+ ],
+ "fim_de_sessao_intro": {
+  "pt": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, com `--repositorio` para cada outro clone usado na sessão (o do `dados-brutos` e o do privado). Lista os arquivos das pastas do ambiente (seção 7) que o Git não versiona e cujo SHA-256 não está numa pasta de função (os manifestos do `dados-brutos` e do `estudo-2-dados`, inclusive as linhas que apontam para o privado, e o inventário dos dados brutos), fora os regeráveis da tabela abaixo que já foram refeitos com o mesmo SHA-256, com a conferência registrada no inventário; e, em cada clone, os arquivos fora do Git, os alterados sem commit e os commits não enviados. Calcula o SHA-256 dos bytes de cada arquivo, como na guarda, sem interpretar o conteúdo. Com `--envio SHA`, como o `scripts/envia.sh` a roda antes de enviar (decisão de Roberto de 21/12/2026), não conta como pendente o que esse envio leva: o commit do main e os commits ainda não enviados das cópias de dados, que o script envia antes dele. Por decisão de Roberto de 15/12/2026, roda antes de cada relatório a ele, e o relatório diz o resultado; \"Nada só no ambiente\" é a resposta esperada, e o comando sai com erro quando não é. Um regerável vale porque as entradas dele são conferidas na mesma passada: se uma entrada não estiver guardada, ela aparece na lista. Pela regra de Roberto de 21/12/2026, um arquivo gerado só pode ser declarado regerável se já tiver sido refeito pelo menos uma vez com o mesmo SHA-256, e essa conferência ficar registrada: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compara cada arquivo das pastas regeráveis do ambiente com o mesmo arquivo refeito num outro clone (num commit conhecido, com as mesmas entradas) e registra no inventário os que saem iguais (o arquivo, o comando, o dia, o commit e `mesmo_sha256`). O que não sai igual, como os `.gz` da base (a hora no cabeçalho do gzip), tem de ser guardado no mesmo dia em que é gerado: no privado se tiver valor por companhia, no `dados-brutos` se não tiver. A verificação e a trava do inventário aplicam a regra, com teste: um arquivo de pasta regerável sem a conferência aparece como só no ambiente, e um item gerado só no ambiente ou regerável sem a conferência faz a trava falhar. A última coluna da tabela diz o que a conferência de 21/12/2026 achou, refeita no commit `7437a23`.",
+  "en": "`python -m chiocca.mapa_dos_arquivos --fim-de-sessao`, with `--repositorio` for each other clone used in the session (the `dados-brutos` one and the private one). It lists the files in the environment folders (section 7) that Git does not version and whose SHA-256 is not in a function folder (the `dados-brutos` and `estudo-2-dados` manifests, including the rows that point to the private repository, and the raw-data inventory), except the regenerable ones in the table below that have already been rebuilt with the same SHA-256, with the check recorded in the inventory; and, in each clone, the files outside Git, the ones changed without a commit and the commits not pushed. It computes the SHA-256 of the bytes of each file, as the guard does, without interpreting the content. With `--envio SHA`, as `scripts/envia.sh` runs it before sending (Roberto's decision of 2026-12-21), what that send carries does not count as pending: the main commit and the commits not yet pushed in the data copies, which the script pushes before it. By Roberto's decision of 2026-12-15, it runs before each report to him, and the report states the result; \"Nada só no ambiente\" (nothing only in the environment) is the expected answer, and the command exits with an error when it is not. A regenerable file counts because its inputs are checked in the same pass: if an input is not kept, it appears in the list. Under Roberto's rule of 2026-12-21, a generated file can only be declared regenerable if it has already been rebuilt at least once with the same SHA-256, and that check is recorded: `python -m chiocca.mapa_dos_arquivos --conferir-regeracao CLONE` compares each file in the environment's regenerable folders with the same file rebuilt in another clone (at a known commit, with the same inputs) and records in the inventory the ones that come out the same (the file, the command, the day, the commit and `mesmo_sha256`). What does not come out the same, like the base `.gz` files (the time in the gzip header), has to be kept on the day it is generated: in the private repository if it has per-company values, in `dados-brutos` if it does not. The check and the inventory lock apply the rule, with tests: a file in a regenerable folder without the check shows up as only in the environment, and a generated item only in the environment, or regenerable without the check, makes the lock fail. The last column of the table says what the 2026-12-21 check found, rebuilt at commit `7437a23`."
+ },
+ "regeraveis": [
+  {
+   "padrao": "data/base/**",
+   "comando": "python -m chiocca.montar_base_ate_2023",
+   "descricao": {
+    "pt": "dos dados abertos da CVM em `data/brutos/cvm/` e das tabelas do ENET em `data/cache/enet/`",
+    "en": "from the CVM open data in `data/brutos/cvm/` and the ENET tables in `data/cache/enet/`"
+   },
+   "conferencia": {
+    "pt": "o `empresa_ano.csv` saiu igual; os 14 `contas_<ano>.csv.gz` saíram com o mesmo conteúdo descomprimido e outro SHA-256 (a hora no cabeçalho do gzip). Os 15 foram guardados no privado pela exceção de 21/12/2026; uma base nova é guardada no dia em que é gerada",
+    "en": "`empresa_ano.csv` came out the same; the 14 `contas_<ano>.csv.gz` came out with the same decompressed content and another SHA-256 (the time in the gzip header). The 15 were kept in the private repository under the 2026-12-21 exception; a new base is kept on the day it is generated"
+   }
+  },
+  {
+   "padrao": "data/cache/enet/pendentes.txt",
+   "comando": "python -m chiocca.montar_base_ate_2023",
+   "descricao": {
+    "pt": "a lista das versões do ENET que faltam no cache, gravada pela montagem da base",
+    "en": "the list of ENET versions missing from the cache, written by the base build"
+   },
+   "conferencia": {
+    "pt": "saiu igual (vazio); os bytes vazios estão versionados no Git",
+    "en": "came out the same (empty); the empty bytes are versioned in Git"
+   }
+  },
+  {
+   "padrao": "data/armazem/**",
+   "comando": "python -m chiocca.v2.armazem",
+   "descricao": {
+    "pt": "de `data/brutos/cvm/` e `data/cache/enet/`",
+    "en": "from `data/brutos/cvm/` and `data/cache/enet/`"
+   },
+   "conferencia": {
+    "pt": "nenhum arquivo no ambiente nem no inventário: nada a conferir; remontado, só vale como regerável depois de refeito com o mesmo SHA-256",
+    "en": "no file in the environment or in the inventory: nothing to check; if rebuilt, it only counts as regenerable after being rebuilt with the same SHA-256"
+   }
+  },
+  {
+   "padrao": "data/armazem_mudanca5/**",
+   "comando": "python -m chiocca.v2.mapa_do_dinheiro armazem",
+   "descricao": {
+    "pt": "das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`",
+    "en": "from the sources checked by `data/mudanca5_manifesto.csv`, in `data/brutos/mudanca5/`"
+   },
+   "conferencia": {
+    "pt": "8 dos 10 arquivos saíram iguais (as tabelas que não são a de contas; conferência no inventário); a tabela de contas e o `manifesto.json` saíram com outro SHA-256, porque as tabelas do ENET no ambiente passaram de 139 para 341 documentos depois de 09/12/2026, e foram guardados pela exceção (contas no privado, o manifesto no `dados-brutos`)",
+    "en": "8 of the 10 files came out the same (the tables other than the accounts one; check in the inventory); the accounts table and `manifesto.json` came out with another SHA-256, because the ENET tables in the environment went from 139 to 341 documents after 2026-12-09, and they were kept under the exception (accounts in the private repository, the manifest in `dados-brutos`)"
+   }
+  }
+ ],
+ "fora_intro": {
+  "pt": "Ficam fora da verificação:",
+  "en": "Left out of the check:"
+ },
+ "fora_da_verificacao": [
+  {
+   "padrao": "data/privado/**",
+   "por_que": {
+    "pt": "é um clone do repositório privado, que é ele mesmo a pasta de função; o clone entra pelo `--repositorio`",
+    "en": "it is a clone of the private repository, which is itself the function folder; the clone comes in through `--repositorio`"
+   }
+  },
+  {
+   "padrao": "referencias/**",
+   "por_que": {
+    "pt": "livros e PDFs de estudo, com direitos autorais, só para leitura local; nenhum número é calculado deles",
+    "en": "study books and PDFs, copyrighted, for local reading only; no number is computed from them"
+   }
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+BR-EXP-001: as entradas locais não têm os SHA-256 da ficha; nada é lido da base: ['dfp_cia_aberta_2022.zip não tem o SHA-256 da ficha', 'dfp_cia_aberta_2023.zip não tem o SHA-256 da ficha', 'fca_cia_aberta_2022.zip não tem o SHA-256 da ficha', 'fca_cia_aberta_2023.zip não tem o SHA-256 da ficha', 'cad_cia_aberta.csv não tem o SHA-256 da ficha']
+
+real	0m1.438s
+user	0m0.912s
+sys	0m0.132s
+EXIT 1

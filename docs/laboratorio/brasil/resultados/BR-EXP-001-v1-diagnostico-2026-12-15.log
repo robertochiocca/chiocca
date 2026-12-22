@@ -1,0 +1,41 @@
+{
+ "elegiveis_da_margem": 4326,
+ "com_m_acima_de_1": 69,
+ "1%": {
+  "valores_que_mudam": 8,
+  "dos_que_mudam_com_m_acima_de_1": 8,
+  "dos_que_mudam_com_o_custo_trocando_de_sinal": 8,
+  "com_o_custo_trocando_de_sinal_no_total": 24,
+  "maior_mudanca_dias": 292.0,
+  "menor_mudanca_dias": 14.212389380530976,
+  "maior_mudanca_entre_os_que_nao_trocam_de_sinal": 5.684341886080802e-14
+ },
+ "2%": {
+  "valores_que_mudam": 12,
+  "dos_que_mudam_com_m_acima_de_1": 12,
+  "dos_que_mudam_com_o_custo_trocando_de_sinal": 12,
+  "com_o_custo_trocando_de_sinal_no_total": 29,
+  "maior_mudanca_dias": 324.7020476389469,
+  "menor_mudanca_dias": 10.293288212069942,
+  "maior_mudanca_entre_os_que_nao_trocam_de_sinal": 5.684341886080802e-14
+ },
+ "5%": {
+  "valores_que_mudam": 13,
+  "dos_que_mudam_com_m_acima_de_1": 13,
+  "dos_que_mudam_com_o_custo_trocando_de_sinal": 13,
+  "com_o_custo_trocando_de_sinal_no_total": 42,
+  "maior_mudanca_dias": 324.7020476389469,
+  "menor_mudanca_dias": 10.293288212069935,
+  "maior_mudanca_entre_os_que_nao_trocam_de_sinal": 1.1368683772161603e-13
+ },
+ "10%": {
+  "valores_que_mudam": 14,
+  "dos_que_mudam_com_m_acima_de_1": 14,
+  "dos_que_mudam_com_o_custo_trocando_de_sinal": 14,
+  "com_o_custo_trocando_de_sinal_no_total": 48,
+  "maior_mudanca_dias": 324.7020476389469,
+  "menor_mudanca_dias": 10.293288212069935,
+  "maior_mudanca_entre_os_que_nao_trocam_de_sinal": 1.1368683772161603e-13
+ }
+}
+EXIT 0

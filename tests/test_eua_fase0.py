@@ -88,6 +88,13 @@ def test_nenhum_arquivo_versionado_com_email_pessoal() -> None:
         assert not padrao.search(p.read_text(encoding="utf-8", errors="ignore")), a
 
 
+# A exceção estreita da barreira da confirmação (aprovação de Roberto de 13/12/2026, ficha do US-EXP-009): só o módulo
+# do US-EXP-009 importa da confirmação, só por esta linha, e só as duas definições de desempenho da seção 1.3.
+EXCECAO_DA_CONFIRMACAO = {
+    "chiocca/laboratorio/eua/us_exp_009.py": "from chiocca.confirmacao_eua.calculo import crescimento_das_vendas, roa",
+}
+
+
 def test_fora_do_produto_e_do_readme() -> None:
     importa = re.compile(r"chiocca\.eua(?![\w])|from chiocca import [^\n]*\beua\b")
     confirmacao = re.compile(r"chiocca\.confirmacao_eua|from chiocca import [^\n]*\bconfirmacao_eua\b")
@@ -100,7 +107,8 @@ def test_fora_do_produto_e_do_readme() -> None:
         if not caminho.startswith(("chiocca/eua/", "chiocca/laboratorio/", "chiocca/confirmacao_eua/")):
             assert not importa.search(texto), caminho
         if not caminho.startswith("chiocca/confirmacao_eua/"):
-            assert not confirmacao.search(texto), caminho
+            linhas = [x for x in texto.splitlines() if confirmacao.search(x)]
+            assert linhas == ([EXCECAO_DA_CONFIRMACAO[caminho]] if caminho in EXCECAO_DA_CONFIRMACAO else []), caminho
     for readme in ("README.md", "README.en.md"):
         texto = (RAIZ / readme).read_text(encoding="utf-8")
         assert "eua-fase-0" not in texto and "us-phase-0" not in texto and "AAER" not in texto

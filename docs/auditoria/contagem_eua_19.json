@@ -1,0 +1,2145 @@
+{
+ "o_que_e": "dimensionamento do achado EUA-19 no estudo registrado, de 2011 a 2024 (aprovado por Roberto em 13/12/2026; não é experimento do laboratório): as empresa-anos cuja versão usada é uma 10-K/A e, delas, quantas não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de referência, conta por conta, quantas mudariam de situação nas exclusões (4) e (5) pela versão original e quantas são avaliáveis pelo v1 por uma versão e não pela outra (decisão de Roberto de 14/12/2026); sem o desfecho e sem a DR",
+ "escopo": "o sub.txt e o num.txt dos trimestres já baixados, conferidos pelo manifesto, e o pre.txt dos mesmos zips só para os 10-K originais das empresa-anos cuja versão usada é uma 10-K/A (resposta de Roberto da noite de 13/12/2026); a tabela registrada sem a coluna do desfecho; só agregados por exercício, com a máscara de menos de 5",
+ "exato": "com o pre.txt dos 10-K originais, a elegibilidade de cada original pela regra do Benford (as demonstrações em que cada número aparece) é a do estudo, e a situação pela original é exata",
+ "antes_do_pre": {
+  "acima_de_1_por_cento": {
+   "inferior": [],
+   "superior": [
+    "2012"
+   ]
+  }
+ },
+ "minimo_do_benford": 20,
+ "limite_de_roberto": 0.01,
+ "originais_lidos_com_o_pre": 975,
+ "por_exercicio": {
+  "2011": {
+   "avaliadas_v1": 2354,
+   "exato": {
+    "versao_usada_e_emenda": 81,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": "menos de 5",
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": "menos de 5",
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 12,
+    "indeterminadas_elegiveis_pelo_pre": 12,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 81,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": "menos de 5",
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 81,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": "menos de 5",
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 12
+     },
+     "muda_4_ou_5": 12,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 12
+    },
+    "fracao_das_avaliadas_superior": 0.005097706032285472
+   }
+  },
+  "2012": {
+   "avaliadas_v1": 2733,
+   "exato": {
+    "versao_usada_e_emenda": 112,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": "menos de 5",
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 29,
+    "indeterminadas_elegiveis_pelo_pre": 29,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 112,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 112,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 29
+     },
+     "muda_4_ou_5": 29,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 29
+    },
+    "fracao_das_avaliadas_superior": 0.010611050128064398
+   }
+  },
+  "2013": {
+   "avaliadas_v1": 2754,
+   "exato": {
+    "versao_usada_e_emenda": 83,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": "menos de 5",
+     "ativo_total": "menos de 5",
+     "caixa_operacional": "menos de 5",
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": "menos de 5",
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": "menos de 5",
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": "menos de 5",
+     "passivo_total": "menos de 5",
+     "patrimonio_liquido": "menos de 5",
+     "receita_liquida": "menos de 5",
+     "resultado_bruto": "menos de 5"
+    },
+    "exclusao_4": {
+     "sairia": "menos de 5",
+     "entraria": "menos de 5"
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": "menos de 5",
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": "menos de 5"
+    },
+    "muda_v1": "menos de 5",
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": null,
+   "fracao_das_avaliadas_v1": null,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 20,
+    "indeterminadas_elegiveis_pelo_pre": 20,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 83,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": "menos de 5",
+      "ativo_total": "menos de 5",
+      "caixa_operacional": "menos de 5",
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": "menos de 5",
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": "menos de 5",
+      "passivo_total": "menos de 5",
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": "menos de 5"
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": "menos de 5",
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": null,
+    "limite_superior": {
+     "versao_usada_e_emenda": 83,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": "menos de 5",
+      "ativo_total": "menos de 5",
+      "caixa_operacional": "menos de 5",
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": "menos de 5",
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": "menos de 5",
+      "passivo_total": "menos de 5",
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": "menos de 5"
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 20
+     },
+     "muda_4_ou_5": 22,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 22
+    },
+    "fracao_das_avaliadas_superior": 0.007988380537400145
+   }
+  },
+  "2014": {
+   "avaliadas_v1": 2730,
+   "exato": {
+    "versao_usada_e_emenda": 83,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": "menos de 5",
+     "receita_liquida": "menos de 5",
+     "resultado_bruto": "menos de 5"
+    },
+    "exclusao_4": {
+     "sairia": "menos de 5",
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": "menos de 5",
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": "menos de 5"
+    },
+    "muda_v1": "menos de 5",
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": null,
+   "fracao_das_avaliadas_v1": null,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 14,
+    "indeterminadas_elegiveis_pelo_pre": 14,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 83,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": "menos de 5",
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": null,
+    "limite_superior": {
+     "versao_usada_e_emenda": 83,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 14
+     },
+     "muda_4_ou_5": 15,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 15
+    },
+    "fracao_das_avaliadas_superior": 0.005494505494505495
+   }
+  },
+  "2015": {
+   "avaliadas_v1": 2620,
+   "exato": {
+    "versao_usada_e_emenda": 56,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": "menos de 5",
+     "receita_liquida": "menos de 5",
+     "resultado_bruto": "menos de 5"
+    },
+    "exclusao_4": {
+     "sairia": "menos de 5",
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": "menos de 5",
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": "menos de 5"
+    },
+    "muda_v1": "menos de 5",
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": null,
+   "fracao_das_avaliadas_v1": null,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 11,
+    "indeterminadas_elegiveis_pelo_pre": 11,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 56,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": "menos de 5",
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": null,
+    "limite_superior": {
+     "versao_usada_e_emenda": 56,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 11
+     },
+     "muda_4_ou_5": 12,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 12
+    },
+    "fracao_das_avaliadas_superior": 0.004580152671755725
+   }
+  },
+  "2016": {
+   "avaliadas_v1": 2447,
+   "exato": {
+    "versao_usada_e_emenda": 55,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": "menos de 5",
+     "depreciacao": "menos de 5",
+     "despesas_financeiras": "menos de 5",
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": "menos de 5",
+     "receita_liquida": "menos de 5",
+     "resultado_bruto": "menos de 5"
+    },
+    "exclusao_4": {
+     "sairia": "menos de 5",
+     "entraria": "menos de 5"
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": "menos de 5",
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": "menos de 5"
+    },
+    "muda_v1": "menos de 5",
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": null,
+   "fracao_das_avaliadas_v1": null,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 7,
+    "indeterminadas_elegiveis_pelo_pre": 7,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 55,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": "menos de 5",
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": "menos de 5"
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": "menos de 5",
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": null,
+    "limite_superior": {
+     "versao_usada_e_emenda": 55,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": "menos de 5",
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": "menos de 5",
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": "menos de 5"
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": "menos de 5"
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 7
+     },
+     "muda_4_ou_5": 9,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": "menos de 5"
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 9
+    },
+    "fracao_das_avaliadas_superior": 0.0036779730281977932
+   }
+  },
+  "2017": {
+   "avaliadas_v1": 2452,
+   "exato": {
+    "versao_usada_e_emenda": 64,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": "menos de 5",
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 9,
+    "indeterminadas_elegiveis_pelo_pre": 9,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 64,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": "menos de 5",
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 64,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": "menos de 5",
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 9
+     },
+     "muda_4_ou_5": 9,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 9
+    },
+    "fracao_das_avaliadas_superior": 0.00367047308319739
+   }
+  },
+  "2018": {
+   "avaliadas_v1": 2491,
+   "exato": {
+    "versao_usada_e_emenda": 69,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 13,
+    "indeterminadas_elegiveis_pelo_pre": 13,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 69,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 69,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 13
+     },
+     "muda_4_ou_5": 13,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 13
+    },
+    "fracao_das_avaliadas_superior": 0.005218787635487756
+   }
+  },
+  "2019": {
+   "avaliadas_v1": 2319,
+   "exato": {
+    "versao_usada_e_emenda": 53,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": "menos de 5",
+     "entraria": 0
+    },
+    "muda_v1": "menos de 5",
+    "muda_v1_fora_da_4_e_da_5": "menos de 5",
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": null,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 13,
+    "indeterminadas_elegiveis_pelo_pre": 13,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 53,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": "menos de 5",
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 53,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 13
+     },
+     "muda_4_ou_5": 13,
+     "avaliada_v1": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "muda_v1": "menos de 5",
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 13
+    },
+    "fracao_das_avaliadas_superior": 0.00560586459680897
+   }
+  },
+  "2020": {
+   "avaliadas_v1": 2393,
+   "exato": {
+    "versao_usada_e_emenda": 62,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 13,
+    "indeterminadas_elegiveis_pelo_pre": 13,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 62,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 62,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 13
+     },
+     "muda_4_ou_5": 13,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 13
+    },
+    "fracao_das_avaliadas_superior": 0.005432511491851233
+   }
+  },
+  "2021": {
+   "avaliadas_v1": 2575,
+   "exato": {
+    "versao_usada_e_emenda": 64,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 11,
+    "indeterminadas_elegiveis_pelo_pre": 11,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 64,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 64,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 11
+     },
+     "muda_4_ou_5": 11,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 11
+    },
+    "fracao_das_avaliadas_superior": 0.004271844660194175
+   }
+  },
+  "2022": {
+   "avaliadas_v1": 2479,
+   "exato": {
+    "versao_usada_e_emenda": 67,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 12,
+    "indeterminadas_elegiveis_pelo_pre": 12,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 67,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 67,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 12
+     },
+     "muda_4_ou_5": 12,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 12
+    },
+    "fracao_das_avaliadas_superior": 0.004840661557079467
+   }
+  },
+  "2023": {
+   "avaliadas_v1": 2358,
+   "exato": {
+    "versao_usada_e_emenda": 68,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": "menos de 5",
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": "menos de 5",
+     "custo_vendas": 0,
+     "depreciacao": "menos de 5",
+     "despesas_financeiras": "menos de 5",
+     "despesas_gerais_adm": "menos de 5",
+     "despesas_vendas": "menos de 5",
+     "emprestimos_cp": "menos de 5",
+     "emprestimos_lp": 0,
+     "fornecedores": "menos de 5",
+     "imobilizado": "menos de 5",
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": "menos de 5",
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": "menos de 5",
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": "menos de 5",
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": "menos de 5"
+   },
+   "fracao_das_avaliadas": null,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": null,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 16,
+    "indeterminadas_elegiveis_pelo_pre": 16,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 68,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": "menos de 5",
+      "custo_vendas": 0,
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": "menos de 5",
+      "despesas_vendas": "menos de 5",
+      "emprestimos_cp": "menos de 5",
+      "emprestimos_lp": 0,
+      "fornecedores": "menos de 5",
+      "imobilizado": "menos de 5",
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": "menos de 5",
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": "menos de 5"
+    },
+    "fracao_das_avaliadas_inferior": null,
+    "limite_superior": {
+     "versao_usada_e_emenda": 68,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": "menos de 5",
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": "menos de 5",
+      "custo_vendas": 0,
+      "depreciacao": "menos de 5",
+      "despesas_financeiras": "menos de 5",
+      "despesas_gerais_adm": "menos de 5",
+      "despesas_vendas": "menos de 5",
+      "emprestimos_cp": "menos de 5",
+      "emprestimos_lp": 0,
+      "fornecedores": "menos de 5",
+      "imobilizado": "menos de 5",
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": "menos de 5",
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": "menos de 5",
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 16
+     },
+     "muda_4_ou_5": 16,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 16
+    },
+    "fracao_das_avaliadas_superior": 0.006785411365564037
+   }
+  },
+  "2024": {
+   "avaliadas_v1": 2279,
+   "exato": {
+    "versao_usada_e_emenda": 58,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 0,
+    "por_conta": {
+     "ativo_circulante": 0,
+     "ativo_total": 0,
+     "caixa_operacional": 0,
+     "contas_a_receber": 0,
+     "custo_vendas": 0,
+     "depreciacao": 0,
+     "despesas_financeiras": 0,
+     "despesas_gerais_adm": 0,
+     "despesas_vendas": 0,
+     "emprestimos_cp": 0,
+     "emprestimos_lp": 0,
+     "fornecedores": 0,
+     "imobilizado": 0,
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": 0,
+     "passivo_total": 0,
+     "patrimonio_liquido": 0,
+     "receita_liquida": 0,
+     "resultado_bruto": 0
+    },
+    "exclusao_4": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 0,
+    "avaliada_v1": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_v1": 0,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 0
+   },
+   "fracao_das_avaliadas": 0.0,
+   "fracao_das_avaliadas_v1": 0.0,
+   "fracao_das_avaliadas_4_5_ou_v1": 0.0,
+   "antes_do_pre": {
+    "indeterminadas_na_5": 13,
+    "indeterminadas_elegiveis_pelo_pre": 13,
+    "limite_inferior": {
+     "versao_usada_e_emenda": 58,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_4_ou_5": 0,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 0
+    },
+    "fracao_das_avaliadas_inferior": 0.0,
+    "limite_superior": {
+     "versao_usada_e_emenda": 58,
+     "original_depois_do_corte": 0,
+     "sem_conta_do_original": 0,
+     "por_conta": {
+      "ativo_circulante": 0,
+      "ativo_total": 0,
+      "caixa_operacional": 0,
+      "contas_a_receber": 0,
+      "custo_vendas": 0,
+      "depreciacao": 0,
+      "despesas_financeiras": 0,
+      "despesas_gerais_adm": 0,
+      "despesas_vendas": 0,
+      "emprestimos_cp": 0,
+      "emprestimos_lp": 0,
+      "fornecedores": 0,
+      "imobilizado": 0,
+      "lucro_liquido": 0,
+      "lucro_operacoes_continuadas": 0,
+      "passivo_circulante": 0,
+      "passivo_total": 0,
+      "patrimonio_liquido": 0,
+      "receita_liquida": 0,
+      "resultado_bruto": 0
+     },
+     "exclusao_4": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "exclusao_5": {
+      "sairia": 0,
+      "entraria": 13
+     },
+     "muda_4_ou_5": 13,
+     "avaliada_v1": {
+      "sairia": 0,
+      "entraria": 0
+     },
+     "muda_v1": 0,
+     "muda_v1_fora_da_4_e_da_5": 0,
+     "muda_4_5_ou_v1": 13
+    },
+    "fracao_das_avaliadas_superior": 0.005704256252742431
+   }
+  }
+ },
+ "acima_de_1_por_cento": [],
+ "acima_de_1_por_cento_4_5_ou_v1": [],
+ "total": {
+  "avaliadas_v1": 34984,
+  "exato": {
+   "versao_usada_e_emenda": 975,
+   "original_depois_do_corte": 0,
+   "sem_conta_do_original": 11,
+   "por_conta": {
+    "ativo_circulante": "menos de 5",
+    "ativo_total": "menos de 5",
+    "caixa_operacional": "menos de 5",
+    "contas_a_receber": "menos de 5",
+    "custo_vendas": "menos de 5",
+    "depreciacao": "menos de 5",
+    "despesas_financeiras": "menos de 5",
+    "despesas_gerais_adm": "menos de 5",
+    "despesas_vendas": "menos de 5",
+    "emprestimos_cp": "menos de 5",
+    "emprestimos_lp": 0,
+    "fornecedores": "menos de 5",
+    "imobilizado": "menos de 5",
+    "lucro_liquido": 0,
+    "lucro_operacoes_continuadas": 0,
+    "passivo_circulante": "menos de 5",
+    "passivo_total": "menos de 5",
+    "patrimonio_liquido": 5,
+    "receita_liquida": 5,
+    "resultado_bruto": 5
+   },
+   "exclusao_4": {
+    "sairia": 6,
+    "entraria": "menos de 5"
+   },
+   "exclusao_5": {
+    "sairia": 0,
+    "entraria": 0
+   },
+   "muda_4_ou_5": 8,
+   "avaliada_v1": {
+    "sairia": "menos de 5",
+    "entraria": "menos de 5"
+   },
+   "muda_v1": 5,
+   "muda_v1_fora_da_4_e_da_5": "menos de 5",
+   "muda_4_5_ou_v1": 9
+  },
+  "fracao_das_avaliadas": 0.000228675966155957,
+  "fracao_das_avaliadas_v1": 0.00014292247884747312,
+  "fracao_das_avaliadas_4_5_ou_v1": 0.00025726046192545165,
+  "antes_do_pre": {
+   "indeterminadas_na_5": 193,
+   "indeterminadas_elegiveis_pelo_pre": 193,
+   "limite_inferior": {
+    "versao_usada_e_emenda": 975,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 11,
+    "por_conta": {
+     "ativo_circulante": "menos de 5",
+     "ativo_total": "menos de 5",
+     "caixa_operacional": "menos de 5",
+     "contas_a_receber": "menos de 5",
+     "custo_vendas": "menos de 5",
+     "depreciacao": "menos de 5",
+     "despesas_financeiras": "menos de 5",
+     "despesas_gerais_adm": "menos de 5",
+     "despesas_vendas": "menos de 5",
+     "emprestimos_cp": "menos de 5",
+     "emprestimos_lp": 0,
+     "fornecedores": "menos de 5",
+     "imobilizado": "menos de 5",
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": "menos de 5",
+     "passivo_total": "menos de 5",
+     "patrimonio_liquido": 5,
+     "receita_liquida": 5,
+     "resultado_bruto": 5
+    },
+    "exclusao_4": {
+     "sairia": 6,
+     "entraria": "menos de 5"
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 0
+    },
+    "muda_4_ou_5": 8,
+    "avaliada_v1": {
+     "sairia": "menos de 5",
+     "entraria": "menos de 5"
+    },
+    "muda_v1": 5,
+    "muda_v1_fora_da_4_e_da_5": "menos de 5",
+    "muda_4_5_ou_v1": 9
+   },
+   "fracao_das_avaliadas_inferior": 0.000228675966155957,
+   "limite_superior": {
+    "versao_usada_e_emenda": 975,
+    "original_depois_do_corte": 0,
+    "sem_conta_do_original": 11,
+    "por_conta": {
+     "ativo_circulante": "menos de 5",
+     "ativo_total": "menos de 5",
+     "caixa_operacional": "menos de 5",
+     "contas_a_receber": "menos de 5",
+     "custo_vendas": "menos de 5",
+     "depreciacao": "menos de 5",
+     "despesas_financeiras": "menos de 5",
+     "despesas_gerais_adm": "menos de 5",
+     "despesas_vendas": "menos de 5",
+     "emprestimos_cp": "menos de 5",
+     "emprestimos_lp": 0,
+     "fornecedores": "menos de 5",
+     "imobilizado": "menos de 5",
+     "lucro_liquido": 0,
+     "lucro_operacoes_continuadas": 0,
+     "passivo_circulante": "menos de 5",
+     "passivo_total": "menos de 5",
+     "patrimonio_liquido": 5,
+     "receita_liquida": 5,
+     "resultado_bruto": 5
+    },
+    "exclusao_4": {
+     "sairia": 6,
+     "entraria": "menos de 5"
+    },
+    "exclusao_5": {
+     "sairia": 0,
+     "entraria": 193
+    },
+    "muda_4_ou_5": 199,
+    "avaliada_v1": {
+     "sairia": "menos de 5",
+     "entraria": "menos de 5"
+    },
+    "muda_v1": 5,
+    "muda_v1_fora_da_4_e_da_5": 0,
+    "muda_4_5_ou_v1": 199
+   },
+   "fracao_das_avaliadas_superior": 0.00568831465812943
+  }
+ },
+ "execucao": {
+  "inicio_utc": "2026-12-14T08:39:45+00:00",
+  "trimestres_conferidos": 68,
+  "tabela_sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "manifesto_sha256": "42566ad170dff6f1c8948ee3d59aa1d4c62565eb1c8108a13bff62abe96d843c",
+  "codigo_sha256": {
+   "chiocca/eua/contagem_eua_19.py": "ff675ffc3a7a6fe9c30eebee32a2f4fefd03986d87164a2b2328b6fbff7897a6",
+   "chiocca/eua/emenda_parcial.py": "e7b56534b814e6e203ec8415076953ffb9ba1c8894f5411137855f9326493086"
+  }
+ }
+}

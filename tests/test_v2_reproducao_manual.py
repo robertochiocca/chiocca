@@ -3,6 +3,7 @@ e sem dados reais."""
 
 from __future__ import annotations
 
+import fnmatch
 import hashlib
 import json
 import re
@@ -13,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from chiocca import sem_nomes
 from chiocca.base import RAIZ
 from chiocca.v2 import motor_v2_br12
 from chiocca.v2 import reproducao_manual as r
@@ -177,6 +179,47 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
               "guarda-arquivos", "diagnostico-exemplos", "motor_v2_br12", "pytest")]  # fmt: skip
     assert ordem == sorted(ordem)
     assert "persist-credentials: false" in texto
+    # as tabelas do ENET vêm das cópias guardadas no dados-brutos, lidas antes dos passos do ENET e apagadas depois
+    # (mudança c do mapa dos arquivos); o job não baixa tabela do ENET
+    reproducao = texto[texto.index("\n  reproducao:") : texto.index("\n  dados-do-dia:")]
+    assert "    if: inputs.modo == 'reproducao'" in reproducao
+    assert "fetch-depth: 0" in reproducao.split("\n      - ")[1]  # o histórico inteiro, como no CI, para os testes
+    blocos = reproducao.split("\n      - ")
+    [copia] = [b for b in blocos if "ref: dados-brutos" in b]
+    assert "persist-credentials: false" in copia and "path: dados-brutos" in copia
+    padroes = _padroes(copia)
+    assert {"/manifesto.csv", "/brutos/*/enet/", "/cvm/enet/tabelas/", "/cvm/sem-nomes/"} <= padroes
+    # os dados abertos da CVM também vêm das cópias guardadas (decisão de Roberto de 21/12/2026): só os nomes do lacre,
+    # e nenhum arquivo com dado de pessoa (BR-19, opção A): a DFP, o FCA e o cadastro pela versão sem nomes, e nem o FRE
+    # nem o IPE
+    assert {n for n in r.nomes() if _no_padrao(f"brutos/2026-11-23/{n}", padroes)} == {
+        "meta_dfp_cia_aberta_txt.zip", "fca_cia_aberta.zip", "meta_cad_cia_aberta.txt"}  # fmt: skip
+    com_versao = [n for n in r.nomes() if re.fullmatch(r"cad_cia_aberta\.csv|(dfp|fca)_cia_aberta_\d{4}\.zip", n)]
+    assert len(com_versao) == 29
+    assert all(_no_padrao(sem_nomes.caminho_sem_nomes(n, "2026-12-22"), padroes) for n in com_versao)
+    fora = [f"{d}_cia_aberta_{a}.zip" for d in ("dfp", "fca", "itr", "fre", "ipe") for a in range(2009, 2031)]
+    fora += ["cad_cia_aberta.csv"]
+    assert not [n for n in fora if _no_padrao(f"brutos/2026-11-23/{n}", padroes)]
+    ordem_enet = [next(i for i, b in enumerate(blocos) if chave in b) for chave in
+                  ("ref: dados-brutos", "copiar dados-brutos", "reproducao_manual conferir", "passo montar",
+                   "passo enet", "passo buscar_enet", "rm -rf dados-brutos")]  # fmt: skip
+    assert ordem_enet == sorted(ordem_enet)
+    assert "reproducao_manual baixar" not in texto and not hasattr(r, "baixar")  # o job não baixa os dados do dia
+    # os documentos do leitor: conferidos pelo SHA-256 da lista do inventário; se algum não bater, o passo para
+    [leitor] = [i for i, b in enumerate(blocos) if "passo leitor" in b]
+    assert "conferir-leitor" in blocos[leitor + 1] and "continue-on-error" not in blocos[leitor + 1]
+    # o modo à parte: só o manifesto do dados-brutos, e o comando que só diz quais arquivos do dia mudaram
+    dia = texto[texto.index("\n  dados-do-dia:") :]
+    assert "    if: inputs.modo == 'dados-do-dia'" in dia and "persist-credentials: false" in dia
+    assert 'guarda "$ULTIMO_EXERCICIO"' in dia and "reproducao_manual dados-do-dia dados-brutos" in dia
+    [manifesto] = [b for b in dia.split("\n      - ") if "ref: dados-brutos" in b]
+    assert _padroes(manifesto) == {"/manifesto.csv"}
+    assert "options:\n          - reproducao\n          - dados-do-dia" in gatilhos
+    for nome in ("enet", "buscar_enet"):
+        comando = r.PASSOS[nome]
+        assert comando[comando.index("--dados-brutos") + 1] == r.DADOS_BRUTOS_DO_JOB == "dados-brutos"
+        assert comando[-1] == "--so-guardadas"
+    assert r.PASSOS["enet"][:2] == ["-m", "chiocca.enet_guardado"]
     passos = [linha for linha in texto.splitlines() if "reproducao_manual" in linha and "run:" in linha]
     assert passos[0].strip().endswith('guarda "$ULTIMO_EXERCICIO"')  # o pedido conferido antes de tudo
     assert not re.search(r"run:.*\$\{\{\s*inputs", texto)  # o pedido entra por variável de ambiente, não no comando
@@ -193,6 +236,230 @@ def test_workflow_so_manual_sem_artefato_e_com_os_limites() -> None:
         "secrets",
         "inputs",
     }
+
+
+def _padroes(bloco: str) -> set[str]:
+    linhas = bloco.split("sparse-checkout: |", 1)[1].splitlines()
+    return {x.strip() for x in linhas if x.strip().startswith("/")}
+
+
+def _no_padrao(caminho: str, padroes: set[str]) -> bool:
+    """O caminho dentro de algum padrão do sparse-checkout (sem cone: `*` não passa de uma pasta)."""
+    partes = caminho.split("/")
+    for padrao in padroes:
+        p = padrao.strip("/").split("/")
+        if len(p) <= len(partes) and all(fnmatch.fnmatchcase(a, b) for a, b in zip(partes, p, strict=False)):
+            if len(p) == len(partes) or padrao.endswith("/"):
+                return True
+    return False
+
+
+def test_copias_escolhidas_pela_regra_da_reproducao_do_estudo_1(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A cópia com os bytes de 07/11/2026, se houver; senão, a de 23/11/2026; nada do ENET; sem cópia, o nome falta."""
+    from chiocca import reproducao_estudo_1
+
+    assert r.DATA_DAS_TROCAS == reproducao_estudo_1.DATA_DAS_TROCAS == "2026-11-23"
+    monkeypatch.setattr(r, "urls", lambda: [f"https://x/{n}" for n in ("a.zip", "b.zip", "c.zip", "d.zip")])
+    linhas = [
+        {"caminho": "brutos/2026-11-23/a.zip", "arquivo": "a.zip", "sha256": "1"},
+        {"caminho": "brutos/2026-12-08/a.zip", "arquivo": "a.zip", "sha256": "0"},  # os bytes de 07/11
+        {"caminho": "brutos/2026-11-23/b.zip", "arquivo": "b.zip", "sha256": "2"},
+        {"caminho": "brutos/2026-12-08/b.zip", "arquivo": "b.zip", "sha256": "3"},
+        {"caminho": "brutos/2026-11-23/enet/c.zip", "arquivo": "c.zip", "sha256": "4"},  # do ENET: não conta
+        {"caminho": "", "arquivo": "d.zip", "sha256": "5"},  # fora do branch (no privado)
+    ]
+    escolhidas, faltam = r.copias_escolhidas(linhas, {"a.zip": "0", "b.zip": "9"})
+    assert [(e["arquivo"], e["caminho"], e["igual_a_07_11"]) for e in escolhidas] == [
+        ("a.zip", "brutos/2026-12-08/a.zip", True), ("b.zip", "brutos/2026-11-23/b.zip", False)]  # fmt: skip
+    assert faltam == ["c.zip", "d.zip"]
+
+
+def _branch(raiz: Path, arquivos: dict[str, bytes]) -> Path:
+    raiz.mkdir()
+    linhas = ["caminho,arquivo,sha256"]
+    for caminho, conteudo in arquivos.items():
+        (raiz / caminho).parent.mkdir(parents=True, exist_ok=True)
+        (raiz / caminho).write_bytes(conteudo)
+        linhas.append(f"{caminho},{caminho.rsplit('/', 1)[1]},{hashlib.sha256(conteudo).hexdigest()}")
+    (raiz / "manifesto.csv").write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    return raiz
+
+
+def test_copiar_confere_tudo_antes_e_nao_baixa_nada(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(r, "urls", lambda: ["https://x/a.zip", "https://x/b.csv"])
+    monkeypatch.setattr(r.dados, "_baixa", lambda url: pytest.fail("o job não baixa os dados do dia"))
+    db = _branch(tmp_path / "db", {"brutos/2026-11-23/a.zip": b"A", "brutos/2026-11-23/b.csv": b"B"})
+    registro = tmp_path / "manifesto_brutos.csv"
+    registro.write_text(f"arquivo,sha256\na.zip,{hashlib.sha256(b'A').hexdigest()}\nb.csv,velho\n", encoding="utf-8")
+    brutos = tmp_path / "brutos"
+    assert r.copiar(db, brutos, registro, cadeia={}) == {"arquivos": 2, "bytes": 2, "com_os_bytes_de_07_11": 1,
+                                                         "de_2026_11_23": 1, "sem_nomes": 0, "do_privado": 0,
+                                                         "so_no_ambiente_do_agente": 0}  # fmt: skip
+    assert (brutos / "a.zip").read_bytes() == b"A" and (brutos / "b.csv").read_bytes() == b"B"
+    assert not r.sem_os_originais(brutos)
+    # uma cópia que não confere com o manifesto do branch, ou que falta: nada é copiado, e o passo diz quais
+    (db / "brutos/2026-11-23/b.csv").write_bytes(b"outro")
+    outra = tmp_path / "outra"
+    with pytest.raises(SystemExit, match=r"b\.csv: a cópia \(dados_brutos\) não confere com o SHA-256"):
+        r.copiar(db, outra, registro, cadeia={})
+    (db / "brutos/2026-11-23/a.zip").unlink()
+    with pytest.raises(SystemExit, match=r"(?s)a\.zip: a\.zip não está na cópia \(dados_brutos\).*b\.csv"):
+        r.copiar(db, outra, registro, cadeia={})
+    assert not outra.exists()
+
+
+def test_copiar_sem_dado_de_pessoa_no_actions_e_com_os_originais_no_ambiente_do_agente(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """BR-19, opção A: no Actions, a versão sem nomes pela cadeia e nada do FRE nem do IPE (com a marca); com o clone
+    do privado, os originais, com o SHA-256 conferido (e sem a marca)."""
+    nomes = ["cad_cia_aberta.csv", "fre_cia_aberta_2020.zip", "meta_cad_cia_aberta.txt"]
+    monkeypatch.setattr(r, "urls", lambda: [f"https://x/{n}" for n in nomes])
+    db = _branch(tmp_path / "db", {"brutos/2026-11-23/cad_cia_aberta.csv": b"CAD",
+                                   "brutos/2026-11-23/fre_cia_aberta_2020.zip": b"FRE",
+                                   "brutos/2026-11-23/meta_cad_cia_aberta.txt": b"META",
+                                   "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv": b"SEM"})  # fmt: skip
+    for n in ("cad_cia_aberta.csv", "fre_cia_aberta_2020.zip"):
+        (db / "brutos/2026-11-23" / n).unlink()  # os originais saíram do branch
+    sha = {x: hashlib.sha256(x).hexdigest() for x in (b"CAD", b"FRE", b"META", b"SEM")}
+    registro = tmp_path / "manifesto_brutos.csv"
+    registro.write_text("arquivo,sha256\n" + "".join(f"{n},{s}\n" for n, s in zip(nomes, sha.values(), strict=False)),
+                        encoding="utf-8")  # fmt: skip
+    cadeia = {sha[b"CAD"]: {"caminho": "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv", "sha256": sha[b"SEM"]}}
+    brutos = tmp_path / "brutos"
+    c = r.copiar(db, brutos, registro, cadeia=cadeia)
+    assert (c["arquivos"], c["sem_nomes"], c["do_privado"], c["so_no_ambiente_do_agente"]) == (2, 1, 0, 1)
+    assert (brutos / "cad_cia_aberta.csv").read_bytes() == b"SEM" and not (brutos / "fre_cia_aberta_2020.zip").exists()
+    assert r.sem_os_originais(brutos)
+    assert json.loads((brutos / r.MARCA_SEM_NOMES).read_text(encoding="utf-8")) == {
+        "sem_nomes": ["cad_cia_aberta.csv"], "fora": ["fre_cia_aberta_2020.zip"]}  # fmt: skip
+    priv = tmp_path / "privados"
+    for n, b in (("cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv", b"CAD"),
+                 ("cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip", b"FRE")):  # fmt: skip
+        (priv / n).parent.mkdir(parents=True, exist_ok=True)
+        (priv / n).write_bytes(b)
+    c = r.copiar(db, brutos, registro, privados=priv, cadeia=cadeia)
+    assert (c["arquivos"], c["sem_nomes"], c["do_privado"], c["so_no_ambiente_do_agente"]) == (3, 0, 2, 0)
+    assert (brutos / "cad_cia_aberta.csv").read_bytes() == b"CAD" and not r.sem_os_originais(brutos)
+    (priv / "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip").write_bytes(b"outro")
+    with pytest.raises(SystemExit, match=r"fre_cia_aberta_2020\.zip: a cópia \(privado\) não confere"):
+        r.copiar(db, tmp_path / "outra", registro, privados=priv, cadeia=cadeia)
+
+
+def test_o_diagnostico_dos_exemplos_so_roda_com_os_originais(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(r.dados, "BRUTOS", tmp_path)
+    (tmp_path / r.MARCA_SEM_NOMES).write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(r, "diagnostico_exemplos", lambda: pytest.fail("lê o parecer, o IPE e o FRE"))
+    assert r.main(["diagnostico-exemplos"]) == 0
+    assert "só no ambiente do agente" in capsys.readouterr().out
+
+
+def test_dados_do_dia_so_diz_quais_mudaram_sem_gravar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(r, "urls", lambda: ["https://x/a.zip", "https://x/b.zip", "https://x/c.zip"])
+    db = _branch(tmp_path / "db", {"brutos/2026-11-23/a.zip": b"A", "brutos/2026-11-23/b.zip": b"B"})
+    registro = tmp_path / "manifesto_brutos.csv"
+    registro.write_text("arquivo,sha256\n", encoding="utf-8")
+    antes = sorted(tmp_path.rglob("*"))
+    do_dia = {"https://x/a.zip": b"A", "https://x/b.zip": b"B2", "https://x/c.zip": b"C"}
+    assert r.dados_do_dia(db, registro, do_dia.__getitem__) == {"iguais": ["a.zip"], "mudaram": ["b.zip"],
+                                                                "sem_copia_guardada": ["c.zip"]}  # fmt: skip
+    assert sorted(tmp_path.rglob("*")) == antes  # nada gravado
+
+
+def _investigacao(demo: Path, cd: str, num: str, notas: str | None, relatorio: str | None) -> None:
+    doc: dict = {"num_doc": num}
+    doc |= {"notas": {"sha256": notas}} if notas else {}
+    doc |= {"relatorio": {"sha256": relatorio}} if relatorio else {}
+    pasta = demo / "investigacoes" / cd / "2020" / "2021-04-30"
+    pasta.mkdir(parents=True)
+    for lang in ("pt", "en"):
+        inv = {"exercicios": [{"num_doc": num, "situacao": "ok"}], "leitura_documental": {"documento": doc}}
+        (pasta / f"{lang}.json").write_text(json.dumps(inv), encoding="utf-8")
+
+
+def _no_cache(cache: Path, num: str, tipo: str, conteudo: bytes | None) -> None:
+    (cache / num).mkdir(parents=True, exist_ok=True)
+    meta: dict = {"sem_conteudo": True} if conteudo is None else {"arquivo": f"{tipo}.bin"}
+    if conteudo is not None:
+        (cache / num / f"{tipo}.bin").write_bytes(conteudo)
+    (cache / num / f"{tipo}.json").write_text(json.dumps(meta), encoding="utf-8")
+
+
+def _inventario(raiz: Path, documentos: list[dict]) -> None:
+    arq = raiz / "docs" / "auditoria" / "inventario_dados_brutos.json"
+    arq.parent.mkdir(parents=True, exist_ok=True)
+    arq.write_text(json.dumps({"documentos_do_leitor": {"documentos": documentos}}), encoding="utf-8")
+
+
+def test_documentos_do_leitor_conferidos_pela_lista_do_inventario(tmp_path: Path) -> None:
+    """Decisão de Roberto de 21/12/2026: a lista é a do inventário (os bytes de 11/11/2026, guardados), não a do
+    gh-pages; o que o passo do leitor baixa sai da demonstração, mas o SHA-256 esperado sai do inventário."""
+    h = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
+    demo, cache, raiz = tmp_path / "demo", tmp_path / "cache", tmp_path / "raiz"
+    for i, num in enumerate(("10", "20", "30", "40"), start=1):
+        _investigacao(demo, str(i), num, h(b"outro"), h(b"outro"))  # o SHA-256 da demonstração não conta
+    _inventario(raiz, [{"num_doc": "10", "notas": h(b"n10"), "relatorio": h(b"r10")},
+                       {"num_doc": "20", "notas": h(b"n20"), "relatorio": h(b"r20")},
+                       {"num_doc": "30", "notas": h(b"n30")}])  # fmt: skip
+    assert r.documentos_esperados(raiz) == {"10": {"notas": h(b"n10"), "relatorio": h(b"r10")},
+                                            "20": {"notas": h(b"n20"), "relatorio": h(b"r20")},
+                                            "30": {"notas": h(b"n30")}}  # fmt: skip
+    _no_cache(cache, "10", "notas", b"n10")
+    _no_cache(cache, "10", "relatorio", b"r10")
+    _no_cache(cache, "20", "notas", b"outro PDF")
+    _no_cache(cache, "20", "relatorio", None)
+    _no_cache(cache, "30", "notas", b"n30")
+    _no_cache(cache, "40", "notas", b"n40")
+    assert r.conferir_leitor(demo, cache, raiz) == (3, [
+        "documento 20 (notas): SHA-256 diferente do do inventário",
+        "documento 20 (relatorio): o ENET não tem o grupo",
+        "documento 30 (relatorio): sem SHA-256 no inventário",
+        "documento 40 (notas): sem SHA-256 no inventário",
+        "documento 40 (relatorio): sem SHA-256 no inventário"])  # fmt: skip
+    (cache / "10" / "notas.json").unlink()
+    assert "documento 10 (notas): não baixado" in r.conferir_leitor(demo, cache, raiz)[1]
+
+
+def test_a_lista_do_inventario_tem_os_documentos_guardados() -> None:
+    """Cada documento da lista do inventário tem o SHA-256 guardado (no dados-brutos ou no privado, pelo manifesto)."""
+    from chiocca import inventario_dados_brutos as inv_mod
+
+    guardado = inv_mod.guardados()
+    esperados = r.documentos_esperados()
+    assert esperados and all(s in guardado for tipos in esperados.values() for s in tipos.values())
+    assert all(guardado[t["notas"]] == "chiocca-dados-privados" for t in esperados.values() if "notas" in t)
+
+
+def test_todo_arquivo_do_job_tem_copia_guardada_dentro_dos_padroes_do_workflow() -> None:
+    """Com o manifesto do branch dados-brutos: os 62 arquivos do job têm cópia escolhida (52 com os bytes de 07/11/2026
+    e 10 de 23/11/2026). No Actions (BR-19, opção A), 32 entram: 29 pela versão sem nomes da cadeia do inventário e 3
+    sem dado de pessoa, cada um nos padrões do sparse-checkout do workflow; os 30 do FRE e do IPE só no ambiente do
+    agente."""
+    from chiocca import inventario_dados_brutos as inv_mod
+    from chiocca.reproducao_estudo_1 import cadeia_sem_nomes
+
+    escolhidas, faltam = r.copias_escolhidas(inv_mod.manifesto_dados_brutos(), dict(_registro_07_11()))
+    assert faltam == [] and len(escolhidas) == len(r.nomes()) == 62
+    assert sum(e["igual_a_07_11"] for e in escolhidas) == 52
+    cadeia = cadeia_sem_nomes()
+    if not cadeia:
+        pytest.skip("a cadeia das versões sem nomes ainda não está no inventário")
+    copias, fora = r.origens(escolhidas, Path("dados-brutos"), cadeia, None)
+    assert len(fora) == 30 and {n.split("_")[0] for n in fora} == {"fre", "ipe"}
+    assert [e["de"] for e in copias].count("sem_nomes") == 29 and len(copias) == 32
+    texto = WORKFLOW.read_text(encoding="utf-8")
+    [copia] = [b for b in texto.split("\n      - ") if "ref: dados-brutos" in b and "copiar" not in b
+               and "/brutos/*/enet/" in b]  # fmt: skip
+    assert all(_no_padrao(e["origem"].relative_to("dados-brutos").as_posix(), _padroes(copia)) for e in copias)
+
+
+def _registro_07_11() -> list[tuple[str, str]]:
+    import csv
+
+    with r.dados.MANIFESTO.open(encoding="utf-8", newline="") as f:
+        return [(x["arquivo"], x["sha256"]) for x in csv.DictReader(f)]
 
 
 def test_sem_campos_volateis_ignora_so_a_hora_do_download_e_o_hash_do_link() -> None:

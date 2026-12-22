@@ -36,6 +36,9 @@ LIMITACOES = (
     "so_juro",
     "mais_de_um",
 )
+EMENDA_PARCIAL = ("versao_usada_e_emenda", "original_depois_do_corte", "sem_conta_do_original")
+MUDANCAS = (("exclusao_4", "sairia"), ("exclusao_4", "entraria"), ("exclusao_5", "sairia"), ("exclusao_5", "entraria"))
+MUDANCAS_V1 = (("avaliada_v1", "sairia"), ("avaliada_v1", "entraria"))  # a amostra das três perguntas (Roberto, 14/12)
 
 T: dict[str, dict[str, str]] = {
     "pt": {
@@ -100,8 +103,56 @@ T: dict[str, dict[str, str]] = {
         "dr_decis": "DR dentro dos decis",
         "variante_d": "### A variante (d) do M-score dentro dos decis de alavancagem",
         "z2": "### O alerta do v1 dentro dos decis do Z''",
+        "roa": "### O alerta do v1 dentro dos decis de ROA",
+        "crescimento_das_vendas": "### O alerta do v1 dentro dos decis de crescimento das vendas",
+        "partes_do_v1": "### O alerta de cada parte do v1 sozinha dentro dos decis de alavancagem",
+        "partes_do_v1_nota": (
+            "Cada parte pelo corte congelado, pela mesma função da principal, sem reamostragens; a do M-score só nas "
+            "empresa-anos em que ele é calculável, com os decis de cada exercício refeitos nelas. Mede quanto da DR "
+            "da principal vem de cada parte, em vez de supor (seção 7, item (b), do rascunho). Só descrição: sem "
+            "teste, fora do Holm; não decide nada e não muda as fronteiras."
+        ),
+        "parte_mscore": "#### O M-score (só nas empresa-anos com o M-score calculável)",
+        "parte_dpo": "#### O salto do DPO",
+        "parte_juro": "#### O juro implícito",
+        "secundarias_desempenho": "### As secundárias dentro dos decis de ROA e de crescimento das vendas",
+        "secundarias_desempenho_nota": (
+            "Na final, ao lado do v1: o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens; a C1 "
+            "pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização. Só "
+            "descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras."
+        ),
+        "r2a_roa": "#### O alerta do R2a dentro dos decis de ROA",
+        "r2a_crescimento_das_vendas": "#### O alerta do R2a dentro dos decis de crescimento das vendas",
+        "c1_roa": "#### A C1 dentro dos decis de ROA",
+        "c1_crescimento_das_vendas": "#### A C1 dentro dos decis de crescimento das vendas",
+        "intervalo_c1": "Coeficiente ± 1,96 × erro (descrição)",
         "sem_entrega": "### Empresa-anos cuja companhia não entregou nenhum 10-K, 10-Q ou 8-K depois do corte",
         "limitacoes": "## As limitações herdadas, por exercício (só descrição, sem o desfecho)",
+        "emenda_parcial": "## A 10-K/A como versão usada, por exercício (EUA-19; só descrição, sem o desfecho)",
+        "emenda_parcial_nota": (
+            "A regra das versões é a do estudo registrado: a última entrega até o corte entre o 10-K original e os "
+            "10-K/A com pelo menos um valor de uma tag do mapa na data de referência. Aqui, as empresa-anos cuja "
+            "versão usada é uma 10-K/A, comparadas com a versão original, o último 10-K entregue até o corte. "
+            '"Sairia" está na exclusão pela versão usada e não estaria pela original; "entraria", o contrário. '
+            "(4): sem receita; (5): sem nenhum sinal calculável. Na avaliação do v1, a amostra das três perguntas, "
+            '"sairia" é avaliada pelo v1 pela versão usada e não seria pela original; "entraria", o contrário. Essa '
+            "mudança pode não estar na (4) nem na (5): a empresa-ano avaliada pelo v1 por uma versão pode ser "
+            "avaliada só pelo Benford pela outra."
+        ),
+        "versao_usada_e_emenda": "Versão usada: 10-K/A",
+        "original_depois_do_corte": "10-K original depois do corte",
+        "sem_conta_do_original": "Sem alguma conta do original",
+        "exclusao_4_sairia": "Sairia da (4)",
+        "exclusao_4_entraria": "Entraria na (4)",
+        "exclusao_5_sairia": "Sairia da (5)",
+        "exclusao_5_entraria": "Entraria na (5)",
+        "muda_4_ou_5": "Muda na (4) ou na (5)",
+        "avaliada_v1_sairia": "Sairia da avaliação do v1",
+        "avaliada_v1_entraria": "Entraria na avaliação do v1",
+        "muda_4_5_ou_v1": "Muda na (4), na (5) ou na avaliação do v1",
+        "total": "Total",
+        "emenda_por_conta": "### As contas do original que faltam na versão usada",
+        "sem_contas_faltando": "Nenhuma conta do original falta na versão usada.",
         "cobertura": "## A cobertura das contas do mapa, por exercício",
         "sem_referencia": "A referência de 2020 a 2024 não foi dada a esta análise.",
         "sem_quedas": "Nenhuma conta abaixo de metade da referência.",
@@ -222,8 +273,60 @@ T: dict[str, dict[str, str]] = {
         "dr_decis": "RD within deciles",
         "variante_d": "### The M-score variant (d) within leverage deciles",
         "z2": "### The v1 alert within Z'' deciles",
+        "roa": "### The v1 alert within ROA deciles",
+        "crescimento_das_vendas": "### The v1 alert within sales-growth deciles",
+        "partes_do_v1": "### The alert of each v1 part alone within leverage deciles",
+        "partes_do_v1_nota": (
+            "Each part by the frozen cut-off, by the same function as the main question, with no resamples; the "
+            "M-score's only in the company-years in which it is computable, with each fiscal year's deciles redone "
+            "in them. It measures how much of the main question's RD comes from each part, instead of assuming it "
+            "(section 7, item (b), of the draft). Description only: no test, outside Holm; it decides nothing and "
+            "does not change the boundaries."
+        ),
+        "parte_mscore": "#### The M-score (only in the company-years with a computable M-score)",
+        "parte_dpo": "#### The DPO jump",
+        "parte_juro": "#### The implied interest rate",
+        "secundarias_desempenho": "### The secondary questions within ROA and sales-growth deciles",
+        "secundarias_desempenho_nota": (
+            "In the final, beside v1: R2a by the RD of the alert, by the same function as the main question, with no "
+            "resamples; C1 by the coefficient of the percentile in the logistic regression with the dummies of these "
+            "deciles, with the error by linearization. Description only: no test, outside Holm; it decides nothing "
+            "and does not change the boundaries."
+        ),
+        "r2a_roa": "#### The R2a alert within ROA deciles",
+        "r2a_crescimento_das_vendas": "#### The R2a alert within sales-growth deciles",
+        "c1_roa": "#### C1 within ROA deciles",
+        "c1_crescimento_das_vendas": "#### C1 within sales-growth deciles",
+        "intervalo_c1": "Coefficient ± 1.96 × error (description)",
         "sem_entrega": "### Company-years whose company filed no 10-K, 10-Q or 8-K after the cut-off",
         "limitacoes": "## The inherited limitations, by fiscal year (description only, without the outcome)",
+        "emenda_parcial": (
+            "## The 10-K/A as the version used, by fiscal year (EUA-19; description only, without the outcome)"
+        ),
+        "emenda_parcial_nota": (
+            "The version rule is the registered study's: the last filing by the cut-off between the original 10-K and "
+            "the 10-K/As with at least one value of a map tag on the reference date. Here, the company-years whose "
+            "version used is a 10-K/A, compared with the original version, the last 10-K filed by the cut-off. "
+            '"Would leave" is in the exclusion under the version used and would not be under the original; "would '
+            'enter", the opposite. (4): no revenue; (5): no computable signal. In the v1 evaluation, the sample of the '
+            'three questions, "would leave" is evaluated by v1 under the version used and would not be under the '
+            'original; "would enter", the opposite. This change may be in neither (4) nor (5): a company-year '
+            "evaluated by v1 under one version may be evaluated only by Benford under the other."
+        ),
+        "versao_usada_e_emenda": "Version used: 10-K/A",
+        "original_depois_do_corte": "Original 10-K after the cut-off",
+        "sem_conta_do_original": "Missing some account of the original",
+        "exclusao_4_sairia": "Would leave (4)",
+        "exclusao_4_entraria": "Would enter (4)",
+        "exclusao_5_sairia": "Would leave (5)",
+        "exclusao_5_entraria": "Would enter (5)",
+        "muda_4_ou_5": "Changes in (4) or (5)",
+        "avaliada_v1_sairia": "Would leave the v1 evaluation",
+        "avaliada_v1_entraria": "Would enter the v1 evaluation",
+        "muda_4_5_ou_v1": "Changes in (4), (5) or the v1 evaluation",
+        "total": "Total",
+        "emenda_por_conta": "### The original's accounts missing from the version used",
+        "sem_contas_faltando": "No account of the original is missing from the version used.",
         "cobertura": "## The coverage of the map accounts, by fiscal year",
         "sem_referencia": "The 2020 to 2024 reference was not given to this analysis.",
         "sem_quedas": "No account below half of the reference.",
@@ -358,7 +461,8 @@ def _secundaria(s: Mapping[str, Any], lang: str) -> str:
 
 
 def _medidas(m: Mapping[str, Any], lang: str) -> list[list[str]]:
-    """As linhas de uma DR dentro dos decis (a principal, o R2a, a variante (d), os decis do Z'', a leitura anual)."""
+    """As linhas de uma DR dentro dos decis (a principal, o R2a, a variante (d), os decis do Z'', de ROA e de
+    crescimento das vendas, as partes do v1, a leitura anual)."""
     t = T[lang]
     linhas = [[t[k], contagem(m[k], lang)] for k in ("empresa_anos", "companhias", "em_alerta", "positivas")]
     linhas += [[t[k], contagem(m[k], lang)] for k in ("positivas_em_alerta", "sem_valor_para_os_decis")]
@@ -480,6 +584,17 @@ def _secundarias(r: Mapping[str, Any], lang: str) -> list[str]:
     return out + ["", t["r2a"], ""] + _tabela(cab, linhas_r2a)
 
 
+def _c1_descricao(m: Mapping[str, Any], lang: str) -> list[list[str]]:
+    """As linhas da C1 dentro dos decis de ROA ou de crescimento das vendas: só descrição, sem z nem p."""
+    t = T[lang]
+    linhas = [[t[k], contagem(m[k], lang)] for k in ("empresa_anos", "sem_valor_para_os_decis")]
+    linhas += [[t["coeficiente"], numero(m["coeficiente"], 4, lang)], [t["erro_c1"], numero(m["erro"], 4, lang)]]
+    if m.get("intervalo_95"):
+        a, b = m["intervalo_95"]
+        linhas.append([t["intervalo_c1"], f"{numero(a, 4, lang)} {t['ate']} {numero(b, 4, lang)}"])
+    return linhas
+
+
 def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
     t = T[lang]
     if not d:
@@ -493,6 +608,20 @@ def _descricoes(d: Mapping[str, Any], lang: str) -> list[str]:
         out += ["", t["variante_d"], ""] + _tabela(cab, _medidas(d["variante_d"], lang))
     if "v1_nos_decis_do_z2" in d:
         out += ["", t["z2"], ""] + _tabela(cab, _medidas(d["v1_nos_decis_do_z2"], lang))
+    for nome in ("roa", "crescimento_das_vendas"):
+        if f"v1_nos_decis_de_{nome}" in d:
+            out += ["", t[nome], ""] + _tabela(cab, _medidas(d[f"v1_nos_decis_de_{nome}"], lang))
+    if "partes_do_v1" in d:
+        out += ["", t["partes_do_v1"], "", t["partes_do_v1_nota"]]
+        for nome, m in d["partes_do_v1"].items():
+            out += ["", t[f"parte_{nome}"], ""] + _tabela(cab, _medidas(m, lang))
+    if any(k.startswith(("r2a_nos_decis_de_", "c1_nos_decis_de_")) for k in d):
+        out += ["", t["secundarias_desempenho"], "", t["secundarias_desempenho_nota"]]
+        for nome in ("roa", "crescimento_das_vendas"):
+            if f"r2a_nos_decis_de_{nome}" in d:
+                out += ["", t[f"r2a_{nome}"], ""] + _tabela(cab, _medidas(d[f"r2a_nos_decis_de_{nome}"], lang))
+            if f"c1_nos_decis_de_{nome}" in d:
+                out += ["", t[f"c1_{nome}"], ""] + _tabela(cab, _c1_descricao(d[f"c1_nos_decis_de_{nome}"], lang))
     if "sem_entrega_depois_do_corte" in d:
         linhas = [[a, contagem(v, lang)] for a, v in d["sem_entrega_depois_do_corte"].items()]
         out += ["", t["sem_entrega"], ""] + _tabela([t["exercicio"], t["empresa_anos"]], linhas)
@@ -503,6 +632,30 @@ def _limitacoes(lim: Mapping[str, Mapping[str, Any]], lang: str) -> list[str]:
     t = T[lang]
     linhas = [[a] + [contagem(v[c], lang) for c in LIMITACOES] for a, v in lim.items()]
     return ["", t["limitacoes"], ""] + _tabela([t["exercicio"]] + [t[c] for c in LIMITACOES], linhas)
+
+
+def _emenda_parcial(ep: Mapping[str, Any], lang: str) -> list[str]:
+    """A contagem da emenda parcial (EUA-19): por exercício e no total, e as contas do original que faltam na versão
+    usada, só as que faltam em alguma empresa-ano."""
+    t = T[lang]
+    blocos = {**ep["por_exercicio"], t["total"]: ep["total"]}
+    cab = [t["exercicio"], *(t[c] for c in EMENDA_PARCIAL), *(t[f"{e}_{x}"] for e, x in MUDANCAS), t["muda_4_ou_5"],
+           *(t[f"{e}_{x}"] for e, x in MUDANCAS_V1), t["muda_4_5_ou_v1"]]  # fmt: skip
+    linhas = [
+        [a]
+        + [contagem(v[c], lang) for c in EMENDA_PARCIAL]
+        + [contagem(v[e][x], lang) for e, x in MUDANCAS]
+        + [contagem(v["muda_4_ou_5"], lang)]
+        + [contagem(v[e][x], lang) for e, x in MUDANCAS_V1]
+        + [contagem(v["muda_4_5_ou_v1"], lang)]
+        for a, v in blocos.items()
+    ]
+    out = ["", t["emenda_parcial"], "", t["emenda_parcial_nota"], ""] + _tabela(cab, linhas)
+    contas = [c for c in ep["total"]["por_conta"] if any(v["por_conta"][c] != 0 for v in blocos.values())]
+    if not contas:
+        return out + ["", t["sem_contas_faltando"]]
+    linhas = [[f"`{c}`"] + [contagem(v["por_conta"][c], lang) for v in blocos.values()] for c in contas]
+    return out + ["", t["emenda_por_conta"], ""] + _tabela([t["conta"], *blocos], linhas)
 
 
 def _cobertura(cob: Mapping[str, Any], lang: str) -> list[str]:
@@ -562,6 +715,8 @@ def documento(r: Mapping[str, Any], lang: str, desvios: Sequence[Mapping[str, An
         out += _secundarias(r, lang)
     out += _descricoes(r.get("descricoes", {}), lang)
     out += _limitacoes(r["limitacoes"], lang)
+    if r.get("emenda_parcial"):
+        out += _emenda_parcial(r["emenda_parcial"], lang)
     out += _cobertura(r["cobertura"], lang)
     out += _leitura(r["leitura_anual"], lang)
     out += _episodios(r["episodios"], lang)

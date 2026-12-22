@@ -1,0 +1,30 @@
+# Laboratório do Brasil: a fila
+
+> **exploratório, não registrado.** A fila do laboratório do Brasil, separada da fila do [laboratório dos EUA](laboratorio-eua.md); a regra de um experimento por vez vale para as duas juntas. Criada em 14/12/2026.
+
+## Regras
+
+- O que o laboratório produz é exploratório e não registrado: não muda o estudo 1, o estudo 2, o produto nem nenhum arquivo registrado.
+- Dados: exercícios brasileiros até 2023 e versões entregues até 31/12/2024, sempre pelos leitores versionados, também nas explorações (achado BR-17 do [registro de achados](auditoria/registro-de-achados.md)). Nenhum dado reservado é lido.
+- Nenhuma célula com menos de 5 companhias, e nenhuma lista nem ordem de companhias por alerta.
+- Cada experimento tem uma ficha, em `docs/laboratorio/brasil/` (PT) e `docs/en/lab/brazil/` (EN), gerada de um JSON por `python -m chiocca.laboratorio.ficha_br --documentos`. Nada roda antes da aprovação de Roberto.
+
+## Na fila
+
+- **BR-EXP-001 · Injeção sintética de manipulação conhecida no Brasil** ([ficha v1](laboratorio/brasil/BR-EXP-001-v1.md)): escrita em 14/12/2026; a aprovação, os ajustes e a emenda de 15/12/2026 (as cinco entradas trocadas pelas cópias de 23/11/2026, já guardadas no branch `dados-brutos`) ficam registrados na própria ficha. Rodou em 20/12/2026, na terceira execução, depois da emenda 3: o [resultado](laboratorio/brasil/resultados/BR-EXP-001-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-001-v1.md). Roberto aceitou o resultado como está em 21/12/2026.
+  - **Decisão de Roberto de 21/12/2026:** o resultado aceito como está. Pela regra escrita antes, ele não escolhe, não descarta nem muda sinal, e não muda o estudo 2, a política de sinais nem o produto.
+  - **O Brasil e os EUA, só como descrição:** no Brasil, o M-score é calculável em 2.312 das 2.866 empresa-anos da despesa, e o alerta do v1 responde às três mecânicas desde 1%, só pelo M-score. Nos EUA (o US-EXP-010, no [laboratório dos EUA](laboratorio-eua.md)), o M-score era calculável em cerca de um quarto das elegíveis da despesa (7.472 de 29.138), e o v1 quase não respondia à despesa omitida (-0,07 p.p., -0,12 p.p. e +0,08 p.p. em 1%, 2% e 5%, e +1,83 p.p. em 10%). A comparação entre os dois países é só descrição: as mecânicas não são idênticas (no Brasil, a despesa sai do passivo circulante fora de fornecedores e de empréstimos, e o custo da margem vai para fornecedores pela proporção da própria companhia), nem as amostras.
+  - **Reage, mas não se sabe se é seletivo:** com a taxa antes perto de 50% (49,88% no universo; 58,51%, 49,80% e 45,57% nas elegíveis da despesa, da receita e da margem), o resultado diz que o alerta do v1 brasileiro reage à manipulação, mas não que ele seja seletivo. Fica como observação para a próxima versão, sem mudar nada agora.
+  - **A margem:** a receita fictícia é 11,9 vezes o lucro injetado na mediana. Os números da margem não se comparam com os da receita no mesmo tamanho, como o relatório diz.
+  - **O universo:** as 6.710 linhas, contra as 6.704 empresa-anos do estudo 1 (6 pares de companhia e exercício com duas datas de referência), ficam registradas como estão no relatório.
+
+## Parado, sem ficha
+
+### Receita contra número de empregados
+
+- **A ideia:** comparar o crescimento da receita com o de uma medida não financeira, o número de empregados (Brazel, Jones e Zimbelman, 2009, Journal of Accounting Research, 47(5)).
+- **Decisão de Roberto de 14/12/2026:** o sinal fica parado, sem ficha, pelo que a [verificação dos dados da CVM](funcionarios-nos-dados-da-cvm.md) achou:
+  - o número só existe desde o exercício de 2022;
+  - pela regra dos dados, só 65 companhias têm o número em dois exercícios seguidos;
+  - a data da contagem não é conhecida.
+- **Quando volta a ser considerado:** só quando a regra dos dados permitir pelo menos três exercícios seguidos com o número e a data da contagem tiver sido conferida nos próprios formulários.

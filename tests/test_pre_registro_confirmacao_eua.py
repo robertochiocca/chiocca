@@ -173,6 +173,66 @@ def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() ->
         )
 
 
+REFERENCIAS_DAS_LIMITACOES = {
+    "karpoff": "Karpoff, J. M., Koester, A., Lee, D. S. {e} Martin, G. S. (2017). Proxies and Databases in Financial "
+    "Misconduct Research. *The Accounting Review* 92(6):129-163. DOI `10.2308/accr-51766`.",
+    "hribar": "Hribar, P. {e} Collins, D. W. (2002). Errors in estimating accruals: implications for empirical "
+    "research. *Journal of Accounting Research* 40(1):105-134.",
+    "dyck": "Dyck, A., Morse, A. {e} Zingales, L. (2024). How pervasive is corporate fraud? *Review of Accounting "
+    "Studies* 29(1):736-769. DOI `10.1007/s11142-022-09738-5`.",
+}
+
+
+def test_limitacoes_do_desfecho_e_das_medidas_do_plano_de_09_12() -> None:
+    """Plano de Roberto de 09/12/2026, item 2: na seção 7, só texto, o desfecho como proxy de uma declaração (Karpoff et
+    al., 2017), os negativos com casos não descobertos (Dyck, Morse e Zingales), a ressalva da descoberta entre as
+    empresas em dificuldade e o TATA com Hribar e Collins (2002). O TATA do código congelado é pelo fluxo de caixa, e o
+    caixa operacional do mapa congelado começa pelo total: o texto diz isso, e o teste confere no código. As referências
+    com o título sem a palavra proibida ficam no rascunho; a de Dyck, Morse e Zingales, na lista do laboratório."""
+    import inspect
+
+    from chiocca.eua import mapa
+    from chiocca.sinais import mscore
+
+    fonte = inspect.getsource(mscore.tata)
+    assert 'conta(t, "lucro_operacoes_continuadas") - conta(t, "caixa_operacional")' in fonte
+    assert 'conta(t, "ativo_total")' in fonte
+    assert mapa.FLUXO["caixa_operacional"][0] == "NetCashProvidedByUsedInOperatingActivities"
+    frases = {
+        "pt": ("**As limitações do desfecho e das medidas (plano de Roberto de 09/12/2026).**",
+               "nenhuma muda as perguntas, as definições, as fronteiras nem o código congelado, e nenhuma é testada",
+               "não de má conduta financeira", "Karpoff, Koester, Lee e Martin (2017)", "Audit Analytics",
+               "Dyck, Morse e Zingales (2024", "é um piso", "(ressalva de interpretação, não um teste)",
+               "Hribar e Collins (2002)", "pela demonstração dos fluxos de caixa, e não pelo balanço",
+               "aquisições, operações descontinuadas e conversão cambial", "sem mudança no código congelado",
+               "leitura nossa"),
+        "en": ("**The limitations of the outcome and of the measures (Roberto's plan of 2026-12-09).**",
+               "none changes the questions, the definitions, the boundaries or the frozen code, and none is tested",
+               "not for financial misconduct", "Karpoff, Koester, Lee and Martin (2017)", "Audit Analytics",
+               "Dyck, Morse and Zingales (2024", "is a floor", "(an interpretation caveat, not a test)",
+               "Hribar and Collins (2002)", "from the cash flow statement, not from the balance sheet",
+               "acquisitions, discontinued operations and currency translation", "with no change to the frozen code",
+               "our reading"),
+    }  # fmt: skip
+    numeros = {"pt": ("1.243", "109 a 1.008 dias", "2,6% a 42,6%", "13% a 61%"),
+               "en": ("1,243", "109 to 1,008 days", "2.6% to 42.6%", "13% to 61%")}  # fmt: skip
+    lab = {"pt": RAIZ / "docs" / "laboratorio-eua.md", "en": RAIZ / "docs" / "en" / "us-lab.md"}
+    for lingua, texto in _textos().items():
+        secao = _secao(texto, TITULOS[lingua][0])
+        for frase in (*frases[lingua], *numeros[lingua]):
+            assert frase in secao, (lingua, frase)
+        itens = re.findall(r"^- \*\*\(([a-z])\) ", secao, re.M)
+        assert itens == list("abcdefghij")
+        assert "`chiocca/sinais/mscore.py`" in secao and "`NetCashProvidedByUsedInOperatingActivities`" in secao
+        e = "e" if lingua == "pt" else "and"
+        referencias = _secao(texto, "## 11. ")
+        for chave in ("karpoff", "hribar"):
+            assert "- " + REFERENCIAS_DAS_LIMITACOES[chave].format(e=e) in referencias, (lingua, chave)
+        assert "Dyck" not in referencias
+        lista = _secao(lab[lingua].read_text(encoding="utf-8"), "## 11. ")
+        assert "- " + REFERENCIAS_DAS_LIMITACOES["dyck"].format(e=e) in lista
+
+
 def test_decisoes_de_08_12_sobre_o_codigo_escritas_cada_uma_no_seu_lugar() -> None:
     """Resposta de Roberto de 08/12/2026 (madrugada): Holm com um p ausente (seção 1.2), as interpretações aceitas, cada
     uma no seu lugar, as duas regras dos downloads e a trava dos 68 trimestres (seção 2) e os caminhos (seção 6), com
@@ -320,6 +380,56 @@ def test_fracao_baixa_e_saidas_do_ensaio_escritas_no_rascunho() -> None:
         assert "pela reserva do laboratório, que recusa" not in texto and "through the lab reserve, which" not in texto
 
 
+REFERENCIAS_DOS_DECIS_DE_DESEMPENHO = (
+    "Kothari, S. P., Leone, A. J. {e} Wasley, C. E. (2005). Performance matched discretionary accrual measures. "
+    "*Journal of Accounting and Economics* 39(1):163-197. DOI `10.1016/j.jacceco.2004.11.002`.",
+    "Collins, D. W., Pungaliya, R. S. {e} Vijh, A. M. (2017). The Effects of Firm Growth and Model Specification "
+    "Choices on Tests of Earnings Management in Quarterly Settings. *The Accounting Review* 92(2):69-100. DOI "
+    "`10.2308/accr-51551`.",
+)
+
+
+def test_decis_de_roa_e_de_crescimento_nas_descricoes() -> None:
+    """Plano de Roberto de 09/12/2026, item 4: na seção 1.3, ao lado dos decis do Z'', a DR do v1 dentro dos decis de
+    ROA e dentro dos decis de crescimento das vendas, só descrição, com as definições pelas contas que o mapa congelado
+    já devolve; as funções citadas existem no código, as tags do lucro líquido são as do mapa, na mesma ordem, e as
+    duas referências estão na seção 11."""
+    from chiocca.confirmacao_eua import calculo
+    from chiocca.eua import mapa
+
+    assert callable(calculo.nos_decis_de_desempenho) and list(calculo.DESEMPENHO) == ["roa", "crescimento_das_vendas"]
+    assert calculo.DESEMPENHO["roa"] is calculo.roa
+    assert calculo.DESEMPENHO["crescimento_das_vendas"] is calculo.crescimento_das_vendas
+    assert mapa.FLUXO["lucro_liquido"] == ("NetIncomeLoss", "ProfitLoss")
+    comuns = ["`calculo.nos_decis_de_desempenho`", "`calculo.roa`", "`calculo.crescimento_das_vendas`",
+              "`lucro_liquido`: `NetIncomeLoss`", "`ProfitLoss`", "`receita_liquida`"]  # fmt: skip
+    frases = {
+        "pt": [*comuns, "**Os decis de ROA e de crescimento das vendas (plano de Roberto de 09/12/2026; Kothari, Leone "
+               "e Wasley, 2005; Collins, Pungaliya e Vijh, 2017):**", "ao lado dos decis do Z''",
+               "na intermediária e na final", "sem reamostragens", "com o decil de cada exercício",
+               "÷ ativo médio [(ativo total em t + ativo total em t−1) ÷ 2]",
+               "(receita em t − receita em t−1) ÷ receita em t−1", "com o ativo médio ≤ 0 ou com a receita em t−1 ≤ 0",
+               "Só descrição: sem teste, não decide nada e não muda as fronteiras.",
+               "O ensaio do commit a congelar cobre a mudança."],
+        "en": [*comuns, "**The ROA and sales-growth deciles (Roberto's plan of 2026-12-09; Kothari, Leone and Wasley, "
+               "2005; Collins, Pungaliya and Vijh, 2017):**", "alongside the Z'' deciles",
+               "at the interim and at the final", "without resamples", "with the decile of each fiscal year",
+               "÷ average assets [(total assets in t + total assets in t−1) ÷ 2]",
+               "(revenue in t − revenue in t−1) ÷ revenue in t−1",
+               "with average assets ≤ 0 or with revenue in t−1 ≤ 0",
+               "Description only: no test, it decides nothing and does not change the boundaries.",
+               "The rehearsal of the commit to be frozen covers the change."],
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        assert secao.index("Z''") < secao.index("ROA")
+        e = "e" if lingua == "pt" else "and"
+        for ref in REFERENCIAS_DOS_DECIS_DE_DESEMPENHO:
+            assert f"- {ref.format(e=e)}" in _secao(texto, "## 11. "), (lingua, ref[:20])
+
+
 def test_jackknife_por_exercicio_nas_descricoes() -> None:
     """O jackknife por exercício da principal na seção 1.3 (decisão de Roberto de 08/12/2026): 3 valores na
     intermediária e 5 na final, só descrição, e o nome da função que o calcula, que existe no código."""
@@ -368,3 +478,231 @@ def test_lista_de_verificacao_do_congelamento() -> None:
                         "chiocca/confirmacao_eua/comando.py",
                         "tests/test_confirmacao_eua_congelado.py", PT.relative_to(RAIZ).as_posix()):  # fmt: skip
             assert f"`{caminho}`" in texto, (lang, caminho)
+
+
+def test_lista_do_congelamento_confere_a_mascara_por_subtracao() -> None:
+    """Decisão de Roberto de 14/12/2026: antes do registro, conferir se uma célula mascarada de uma saída com o desfecho
+    ou o alerta pode ser recuperada por subtração de totais exatos da mesma saída, e relatar a Roberto. Só o item."""
+    for lang, antes, frases in (
+        ("pt", "| antes do registro | ",
+         ("A conferência da máscara por subtração (decisão de Roberto de 14/12/2026)",
+          "que traga o desfecho ou o alerta", "pode ser recuperada por subtração de totais exatos da mesma saída",
+          "é relatado a Roberto antes do registro", "Só a conferência: nada muda agora",
+          "`docs/auditoria/contagem_eua_19.json`")),
+        ("en", "| before the registration | ",
+         ("The check of masking by subtraction (Roberto's decision of 2026-12-14)",
+          "that carries the outcome or the alert", "can be recovered by subtracting exact totals of the same output",
+          "is reported to Roberto before the registration", "Only the check: nothing changes now",
+          "`docs/auditoria/contagem_eua_19.json`")),
+    ):  # fmt: skip
+        texto = LISTA[lang].read_text(encoding="utf-8")
+        linha = next(x for x in texto.splitlines() if x.startswith(antes) and frases[0] in x)
+        assert all(f in linha for f in frases), lang
+        secao = texto[texto.index("## 5.") :]
+        assert linha in secao
+
+
+def test_emenda_parcial_e_decis_sem_tabela_ano_a_ano_pelas_decisoes_de_13_12() -> None:
+    """Resposta de Roberto de 13/12/2026: (1) o EUA-19 fica com a regra do estudo registrado, e a contagem da emenda
+    parcial entra nas descrições (seção 1.3) e nas limitações (seção 7, item (i)), pela função que o código chama; (2)
+    as descrições por ROA e crescimento ficam sem tabela ano a ano, com o motivo numa frase."""
+    from chiocca.confirmacao_eua import calculo
+    from chiocca.eua import emenda_parcial
+
+    assert calculo.emenda_parcial is emenda_parcial and callable(emenda_parcial.compara)
+    descricoes = {
+        "pt": ("**A emenda parcial como versão usada (achado EUA-19; decisão de Roberto de 13/12/2026):**",
+               "a regra das versões fica a do estudo registrado e do ensaio (seção 7, item (i))",
+               "quantas não têm alguma conta do mapa que o 10-K original entregue até o corte tinha na data de "
+               "referência, conta por conta",
+               "nas exclusões (4), sem receita, e (5), sem nenhum sinal calculável, pela versão original, o último "
+               "10-K entregue até o corte", "`chiocca/eua/emenda_parcial.py`",
+               "quantas são avaliáveis pelo v1 por uma versão e não pela outra, as que sairiam e as que entrariam da "
+               "amostra das três perguntas, que é a das avaliadas pelo v1 (decisão de Roberto de 14/12/2026; essa "
+               "mudança pode não estar na (4) nem na (5)",
+               "Os decis são os de cada exercício, e a DR junta os exercícios da análise, sem tabela ano a ano "
+               "(decisão de Roberto de 13/12/2026): as células por exercício ficam pequenas, e o jackknife por "
+               "exercício já mostra se um exercício carrega o resultado."),
+        "en": ("**The partial amendment as the version used (finding EUA-19; Roberto's decision of 2026-12-13):**",
+               "the version rule stays that of the registered study and of the rehearsal (section 7, item (i))",
+               "how many lack some map account that the original 10-K filed by the cut-off had on the reference date, "
+               "account by account", "in exclusions (4), no revenue, and (5), no computable signal, under the original "
+               "version, the last 10-K filed by the cut-off", "`chiocca/eua/emenda_parcial.py`",
+               "how many are evaluable by v1 under one version and not under the other, those that would leave and "
+               "those that would enter the sample of the three questions, which is that of the company-years "
+               "evaluated by v1 (Roberto's decision of 2026-12-14; this change may be in neither (4) nor (5)",
+               "The deciles are those of each fiscal year, and the RD pools the fiscal years of the analysis, with no "
+               "year-by-year table (Roberto's decision of 2026-12-13): the cells by fiscal year are small, and the "
+               "jackknife by fiscal year already shows whether one fiscal year carries the result."),
+    }  # fmt: skip
+    limitacao = {
+        "pt": ("**A limitação da regra das versões (achado EUA-19; decisão de Roberto de 13/12/2026).**",
+               "- **(i) A 10-K/A parcial como versão usada (EUA-19).**", "(\"pelo menos um valor de uma tag do mapa\")",
+               "quer dizer alguma conta, não todas", "Não é desvio: é uma limitação empírica da regra, de gravidade "
+               "média (decisão de Roberto de 13/12/2026)", "só para menos dados, nunca para valores trocados"),
+        "en": ("**The limitation of the version rule (finding EUA-19; Roberto's decision of 2026-12-13).**",
+               "- **(i) The partial 10-K/A as the version used (EUA-19).**", "(\"at least one value of a map tag\")",
+               "means some account, not all of them", "It is not a deviation: it is an empirical limitation of the "
+               "rule, of medium severity (Roberto's decision of 2026-12-13)",
+               "only toward less data, never toward swapped values"),
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in descricoes[lingua]:
+            assert frase in secao, (lingua, frase)
+        sete = _secao(texto, TITULOS[lingua][0])
+        for frase in limitacao[lingua]:
+            assert frase in sete, (lingua, frase)
+        assert sete.index("(h)") < sete.index("EUA-19")
+
+
+def test_secundarias_nos_decis_de_desempenho_nas_descricoes() -> None:
+    """Decisão de Roberto de 14/12/2026: na final, ao lado das descrições do v1, as duas secundárias dentro dos decis de
+    ROA e, à parte, dentro dos de crescimento das vendas (o R2a pela DR do alerta, sem reamostragens; a C1 pelo
+    coeficiente na logística com as dummies desses decis, com o erro pela linearização), só descrição, fora do Holm,
+    com o motivo escrito no rascunho; as funções citadas existem no código."""
+    import inspect
+
+    from chiocca.confirmacao_eua import calculo
+
+    assert callable(calculo.secundarias_nos_decis_de_desempenho)
+    assert inspect.signature(calculo.teste_c1).parameters["valor"].default == "alavancagem"
+    frases = {
+        "pt": [
+            "**As secundárias dentro dos decis de ROA e de crescimento das vendas (decisão de Roberto de "
+            "14/12/2026):**",
+            "na final, ao lado das descrições do v1 nos decis do Z'', de ROA e de crescimento das vendas",
+            "`calculo.secundarias_nos_decis_de_desempenho`",
+            "o R2a pela DR do alerta, pela mesma função da principal, sem reamostragens",
+            "a C1 pelo coeficiente do percentil na logística com as dummies desses decis, com o erro pela linearização",
+            "`calculo.teste_c1`, trocando só a variável dos decis",
+            "Só descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras.",
+            "Motivo: se uma secundária passar em 2031, a primeira pergunta de quem ler será se a ligação é só "
+            "desempenho, e a resposta deve vir de exercícios ainda não vistos",
+        ],
+        "en": [
+            "**The secondary questions within ROA and sales-growth deciles (Roberto's decision of 2026-12-14):**",
+            "at the final, alongside the v1 descriptions in the Z'', ROA and sales-growth deciles",
+            "`calculo.secundarias_nos_decis_de_desempenho`",
+            "R2a by the RD of the alert, by the same function as the main question, without resamples",
+            "C1 by the coefficient of the percentile in the logistic regression with the dummies of these deciles, "
+            "with the error by linearization",
+            "`calculo.teste_c1`, changing only the decile variable",
+            "Description only: no test, outside Holm; it decides nothing and does not change the boundaries.",
+            "Reason: if a secondary question passes in 2031, the first question of whoever reads it will be whether "
+            "the link is only performance, and the answer should come from fiscal years not yet seen",
+        ],
+    }
+    v1 = {"pt": "**Os decis de ROA e de crescimento das vendas", "en": "**The ROA and sales-growth deciles"}
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        assert secao.index(v1[lingua]) < secao.index(frases[lingua][0])  # ao lado das descrições do v1, depois delas
+
+
+def test_limitacao_j_da_injecao_sintetica_com_os_numeros_do_us_exp_010() -> None:
+    """Decisão de Roberto de 14/12/2026, item 2: na seção 7, o item (j), ao lado do (b), só interpretação (sem mudar o
+    desenho, as fronteiras, os testes nem as secundárias). Os números citados vêm de US-EXP-010-v1.json, e as leituras
+    que o texto afirma (o v1 sensível à receita desde 1% e só em 10% na despesa, a C1 sensível às duas desde 1%, o R2a
+    contrário nas duas, o M-score calculável em cerca de um quarto) são conferidas no resultado; a margem não entra."""
+    from chiocca.laboratorio.eua import us_exp_005 as e5
+    from chiocca.laboratorio.eua import us_exp_010_textos as textos
+
+    res = _json(RESULTADOS / "US-EXP-010-v1.json")
+    med = {(c["mecanica"], c["sinal"], c["tamanho"]): c for c in res["medidas"]["celulas"]}
+    tamanhos = (0.01, 0.02, 0.05, 0.1)
+    s, z, c = "sensivel", "sem_diferenca_distinguivel", "na_direcao_contraria"
+    assert [med[("receita", "v1", t)]["leitura"] for t in tamanhos] == [s] * 4
+    assert [med[("despesa", "v1", t)]["leitura"] for t in tamanhos] == [z, c, z, s]
+    assert med[("despesa", "C1", 0.01)]["leitura"] == med[("receita", "C1", 0.01)]["leitura"] == s
+    assert all(med[(m, "R2a", t)]["leitura"] == c for m in ("despesa", "receita") for t in tamanhos)
+    assert [med[("despesa", "dpo", t)]["leitura"] for t in tamanhos] == [c] * 4
+    elegiveis = res["elegibilidade"]["despesa"]["empresa_anos"]
+    assert 0.2 < med[("despesa", "mscore", 0.01)]["empresa_anos"] / elegiveis < 0.3
+    titulos = {
+        "pt": ("**A limitação de interpretação da injeção sintética, ao lado do (b) (US-EXP-010; decisão de Roberto de "
+               "14/12/2026).** Só interpretação: não muda o desenho, as fronteiras, os testes nem as secundárias.",
+               "- **(j) O que o v1 e as secundárias enxergam (US-EXP-010, exploratório, não registrado; decisão de "
+               "Roberto de 14/12/2026).**",
+               ("não mostra que o v1 detecta manipulação por accruals em geral", "ele mede o prazo de fornecedores",
+                "escrita antes de ver os dados reservados", "quando a tag de fornecedores inclui as despesas a pagar",
+                "os da margem não entram"),
+               "](laboratorio/resultados/US-EXP-010-v1.md)"),
+        "en": ("**The interpretation limitation from the synthetic injection, alongside (b) (US-EXP-010; Roberto's "
+               "decision of 2026-12-14).** Interpretation only: it does not change the design, the boundaries, the "
+               "tests or the secondary questions.",
+               "- **(j) What v1 and the secondary questions see (US-EXP-010, exploratory, not registered; Roberto's "
+               "decision of 2026-12-14).**",
+               ("does not show that v1 detects accrual manipulation in general", "it measures the payables period",
+                "written before seeing the reserved data", "when the payables tag includes accrued expenses",
+                "the margin numbers do not go in"),
+               "](lab/results/US-EXP-010-v1.md)"),
+    }  # fmt: skip
+    for lingua, texto in _textos().items():
+        titulo, item, frases, link = titulos[lingua]
+        secao = _secao(texto, TITULOS[lingua][0])
+        assert titulo in secao and secao.index(titulo) < secao.index(item)
+        j = next(x for x in secao.splitlines() if x.startswith(item))
+        numeros = (
+            *(e5._pp(med[k]["diferenca"], lingua) for k in (("receita", "v1", 0.01), ("despesa", "v1", 0.1))),
+            e5._n(med[("despesa", "mscore", 0.01)]["empresa_anos"], lingua),
+            e5._n(elegiveis, lingua),
+            e5._n(textos._tag_larga(res), lingua),
+            *(e5._pp(med[(m, "C1", 0.01)]["diferenca"], lingua) for m in ("despesa", "receita")),
+        )
+        esperado = {
+            "pt": ("+0,62 p.p.", "+1,83 p.p.", "7.472", "29.138", "2.860", "+0,28 p.p.", "+3,40 p.p."),
+            "en": ("+0.62 pp", "+1.83 pp", "7,472", "29,138", "2,860", "+0.28 pp", "+3.40 pp"),
+        }
+        assert numeros == esperado[lingua]
+        assert all(x in j for x in (*numeros, *frases, link)), lingua
+        assert "86,55" not in j and "86.55" not in j and "66,9" not in j and "66.9" not in j
+
+
+def test_a_ligacao_de_cada_parte_do_v1_nas_descricoes() -> None:
+    """Decisão de Roberto de 14/12/2026, item 3: na intermediária e na final, a DR do alerta de cada parte do v1 sozinha
+    (o M-score, o salto do DPO e o juro implícito, pelo corte congelado) dentro dos decis de alavancagem, pela mesma
+    função da principal, sem reamostragens; a do M-score só nas calculáveis, com a contagem ao lado; só descrição, com
+    o motivo (o item (b) da seção 7), e o item (b) aponta para a medida. As colunas citadas são as da função."""
+    from chiocca.confirmacao_eua import calculo
+
+    assert calculo.PARTES_DO_V1 == dict(zip(("mscore", "dpo", "juro"), calculo.SINAIS_DO_V1, strict=True))
+    frases = {
+        "pt": [
+            "**A ligação de cada parte do v1 (decisão de Roberto de 14/12/2026):** na intermediária e na final",
+            "a DR do alerta de cada parte do v1 sozinha (o M-score, o salto do DPO e o juro implícito, cada uma pelo "
+            "corte congelado",
+            "`alerta_mscore`, `alerta_dpo` e `alerta_juro`",
+            "dentro dos decis de alavancagem, pela mesma função da principal, sem reamostragens "
+            "(`calculo.partes_do_v1`)",
+            "A do M-score só nas empresa-anos em que ele é calculável, com os decis de cada exercício refeitos nelas e "
+            "a contagem ao lado. Com a máscara de sempre.",
+            "esta descrição troca a suposição por uma medida",
+            "Só descrição: sem teste, fora do Holm; não decide nada e não muda as fronteiras.",
+        ],
+        "en": [
+            "**The link of each v1 part (Roberto's decision of 2026-12-14):** in the interim and in the final",
+            "the RD of the alert of each v1 part alone (the M-score, the DPO jump and the implied interest rate, each "
+            "by the frozen cut-off",
+            "`alerta_mscore`, `alerta_dpo` and `alerta_juro`",
+            "within leverage deciles, by the same function as the main question, with no resamples "
+            "(`calculo.partes_do_v1`)",
+            "The M-score's only in the company-years in which it is computable, with each fiscal year's deciles redone "
+            "in them and the count beside it. With the usual mask.",
+            "this description replaces the assumption with a measure",
+            "Description only: no test, outside Holm; it decides nothing and does not change the boundaries.",
+        ],
+    }
+    b = {
+        "pt": "Na intermediária e na final, a DR de cada parte sozinha é medida como descrição (seção 1.3; decisão de "
+        "Roberto de 14/12/2026).",
+        "en": "In the interim and in the final, the RD of each part alone is measured as description (section 1.3; "
+        "Roberto's decision of 2026-12-14).",
+    }
+    for lingua, texto in _textos().items():
+        secao = texto[texto.index("### 1.3 ") : texto.index("## 2. ")]
+        for frase in frases[lingua]:
+            assert frase in secao, (lingua, frase)
+        item_b = next(x for x in _secao(texto, TITULOS[lingua][0]).splitlines() if x.startswith("- **(b) "))
+        assert item_b.endswith(b[lingua])

@@ -1,0 +1,106 @@
+# Regras permanentes do Chiocca
+
+Este arquivo vale para toda sessão do agente neste repositório (decisão de Roberto de 21/12/2026). Ele só muda por
+decisão de Roberto, e o relatório automático (`python -m chiocca.relatorio_de_sessao <commit inicial>`) acusa qualquer
+mudança nele.
+
+O trabalho mecânico fica com o código (decisão de Roberto de 21/12/2026). A automação não decide, não escreve ficha e
+não interpreta resultado.
+
+## Envio
+
+- O `main` só muda por PR com merge commit, feito por Roberto. O agente envia ao ramo de trabalho.
+- Só pelo `scripts/envia.sh`, um commit por push.
+- Nenhum envio sem a última linha da suíte Python inteira em EXIT 0, sem nenhum FAILED e com ruff, black e mypy em 0.
+  O CI vai job a job no relatório (o relatório automático já traz).
+- Um texto que algum teste lê muda no mesmo commit que o teste.
+- PT e EN no mesmo commit.
+- A mensagem de commit termina só com a linha "Desenvolvido com um agente de IA sob a direção de Roberto Chiocca · Built
+  with an AI agent under Roberto Chiocca's direction", sem Co-Authored-By, sem link de sessão e sem "Generated with".
+- Nunca reescrever commit enviado nem usar force push em nenhum branch.
+
+## Registros
+
+Nunca tocar nem mover:
+
+- os registros de congelamento (`docs/*_congelado.json`) nem os arquivos que eles registram;
+- os pré-registros;
+- as emendas;
+- os carimbos (`docs/carimbos/`, salvo o upgrade do ots);
+- os registros de lista lacrada;
+- o resultado dos EUA (`docs/eua_resultado.json` e os relatórios dele).
+
+E mais:
+
+- O estudo 1 não muda.
+- O gerador de PDF registrado não muda, para os PDFs nunca mudarem.
+- As listas lacradas ficam só com Roberto.
+
+## Lacre do Brasil e reserva dos EUA
+
+- Lacre do Brasil: exercícios até 2023, versões entregues até 31/12/2024. Os zips da DFP (e do ITR) de 2024 em diante
+  nunca são abertos, salvo pelo script do estudo 2 nas datas de avaliação. O FCA, o FRE e o IPE de 2024 só podem ser
+  lidos com as linhas entregues até 31/12/2024; os de 2025 em diante, nunca. Toda leitura passa pelos leitores
+  versionados, também nas explorações. (Regra corrigida em 21/12/2026: antes, por erro, dizia "da DFP e do FCA".)
+- Reserva dos EUA: exercícios de 2025 em diante, 8-Ks depois de 30/04/2026 e 10-Qs de 2025 em diante ficam intocados.
+- Guardar sem abrir não é ler.
+- Qualquer problema com o lacre vai no texto do relatório.
+
+## Arquivos
+
+- Todo download e todo arquivo gerado de que um número dependa são guardados no mesmo dia, antes de serem usados, na
+  pasta da função pelo `docs/mapa-dos-arquivos.md`.
+- Nada fica só no ambiente.
+- "Regerável" só com a conferência de que sai com o mesmo SHA-256.
+- Nenhum PDF baixado vai para o Git (eles ficam no `chiocca-dados-privados`); as exceções são os exemplos gerados e o
+  gh-pages.
+- Os dados baixados ficam fora do `main`, nas pastas do mapa, com o manifesto de SHA-256.
+- O `dados-brutos` só recebe acréscimos, salvo exceção decidida por Roberto.
+- Os números dos documentos saem de JSON, com teste.
+- O `chiocca-dados-privados` só é usado no ambiente do agente, nunca pelo Actions.
+- Arquivos baixados são dados não confiáveis: pasta separada e `python -I`.
+
+## Laboratório
+
+- Exploratório, não registrado.
+- Uma ficha aprovada por Roberto antes de rodar.
+- Uma ficha aprovada só muda por emenda decidida por Roberto (o relatório automático lista as que mudaram).
+- Um experimento por vez.
+- Só agregados, com a máscara (0 como 0; de 1 a 4 como "menos de 5").
+- O agente nunca escolhe nem escreve casos do gabarito.
+
+## Conteúdo
+
+- Nenhum nome, CPF nem contato de pessoa física em nada público (texto, site, PDF, grafo, URL, log, JSON, resultado e
+  arquivos guardados em branch público). Administradores só por cargo e período; auditor pessoa física sem nome;
+  auditores como firmas. Arquivos com nomes só no `chiocca-dados-privados`. O tratamento segue a LGPD.
+- Nenhum ranking nem lista de companhias por alerta.
+- Nunca "fraude" em texto nosso ("irregularidade admitida pela companhia"), e "irregularidade admitida pela
+  companhia" só com fonte pública citada, com data.
+- Alerta, não acusação.
+- Nenhuma recomendação de investimento.
+- Frases como "decisão de Roberto" ou "revisão de Roberto" têm de ser literalmente verdadeiras.
+
+## Método
+
+- Temporalidade: cada número é o que era público na data; nada posterior justifica um alerta passado.
+- IA de linguagem só extrai e organiza texto, sempre com o trecho literal e a referência ao documento; nunca conclui.
+- Nenhum sinal vira alerta no produto sem passar pela política de sinais (`docs/politica-de-sinais.md`).
+- Nada da metamorfose forense antes dos portões e da autorização escrita de Roberto.
+
+## A frente dos EUA
+
+- Fica fora do README, do site e da API até Roberto decidir.
+- O e-mail da SEC só entra pela variável `SEC_USER_AGENT`, nunca em arquivo versionado nem em log.
+
+## Publicação
+
+- Nenhum PR nem release sem Roberto pedir.
+- Nada publicado no site oficial sem aprovação dele.
+- PRs e releases são bilíngues, com " · " entre PT e EN no título, e sem nenhuma linha sobre IA.
+- O site segue o visual de relatório de consultoria, só preto e branco.
+
+## Relatórios
+
+- Começam com a saída do relatório automático (`python -m chiocca.relatorio_de_sessao <commit inicial>`), sem editar.
+- Parar quando Roberto pede.

@@ -27,7 +27,10 @@ PARES = [
     ("docs/eua-notas-de-procedimento.md", "docs/en/us-procedure-notes.md"),
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
+    ("docs/politica-de-sinais.md", "docs/en/signal-policy.md"),
+    ("docs/funcionarios-nos-dados-da-cvm.md", "docs/en/employees-in-cvm-data.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
+    ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
     ("docs/mapa-do-dinheiro-regras.md", "docs/en/money-map-rules.md"),
@@ -44,12 +47,16 @@ PARES = [
     ("docs/eua-fase-0.md", "docs/en/us-phase-0.md"),
     ("docs/pre-registro-motor-v2.md", "docs/en/engine-v2-preregistration.md"),
     ("docs/estudo-2-emenda-5-rascunho.md", "docs/en/study-2-amendment-5-draft.md"),
+    ("docs/estudo-2-emenda-6-rascunho.md", "docs/en/study-2-amendment-6-draft.md"),
     ("docs/auditoria/correcoes-propostas.md", "docs/en/audit/proposed-corrections.md"),
     ("docs/auditoria/protecao-dos-estudos-congelados.md", "docs/en/audit/frozen-studies-protection.md"),
     ("docs/auditoria/mapa-literatura-engenharia.md", "docs/en/audit/literature-engineering-map.md"),
     ("docs/auditoria/autoanalise.md", "docs/en/audit/self-review.md"),
     ("docs/auditoria/relatorio.md", "docs/en/audit/report.md"),
     ("docs/auditoria/registro-de-achados.md", "docs/en/audit/findings-register.md"),
+    ("docs/auditoria/inventario-dados-brutos.md", "docs/en/audit/raw-data-inventory.md"),
+    ("docs/auditoria/reproducao-estudo-1.md", "docs/en/audit/study-1-reproduction.md"),
+    ("docs/mapa-dos-arquivos.md", "docs/en/file-map.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."

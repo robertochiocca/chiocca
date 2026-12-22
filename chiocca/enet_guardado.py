@@ -1,0 +1,373 @@
+"""Download guardado do ENET (achado BR-18; decisão de Roberto de 15/12/2026).
+
+As tabelas do ENET baixadas em 07/11/2026 nunca tiveram SHA-256 registrado nem cópia guardada, e a trava dos dados
+brutos, que olha os SHA-256 citados no repositório, não as via: foi assim que 210 versões usadas pelo estudo 1
+escaparam. Desde 15/12/2026, todo download do ENET tem SHA-256 registrado e é guardado no `dados-brutos` no mesmo dia,
+antes de ser usado. Este módulo é o caminho para isso:
+
+- tabelas consolidadas de uma versão (`tabelas`): baixadas pelo leitor congelado (`chiocca.enet.baixa_consolidado`, sem
+  mudar nada nele), com as mesmas tentativas do cache do estudo 1, e gravadas com a mesma chamada do cache
+  (`DataFrame.to_csv(..., index=False)`), direto na pasta do dia de uma cópia de trabalho do `dados-brutos`:
+  `cvm/enet/tabelas/<data do download>/<NumeroSequencialDocumento>_con.csv` (mudança a do mapa dos arquivos; até
+  15/12/2026, `brutos/<data do download>/enet/`);
+- notas explicativas e relatório do auditor (`documentos`): baixados pelo leitor registrado
+  (`chiocca.v2.leitor.enet_documentos`) numa pasta temporária; o texto do relatório, que traz o nome do auditor pessoa
+  física, vai para `cvm/enet-textos/<data>/enet_<n>_relatorio.txt` numa cópia de trabalho do `chiocca-dados-privados`
+  (desde 22/12/2026, BR-19, opção A; até então, `cvm/enet/textos/<data>/` no `dados-brutos`, e até 15/12/2026,
+  `brutos/<data>/`) e o PDF das notas para `cvm/enet-documentos/<data>/enet_<n>_notas.pdf`, também no privado (sem
+  PDF no Git público; mudança e do mapa dos arquivos; até 15/12/2026, `cvm/<data>/`), com a linha no manifesto do
+  `dados-brutos` dizendo onde;
+- cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`, o índice de tudo), a linha no manifesto da
+  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` no `dados-brutos`; `cvm/enet-textos/manifesto.csv` ou
+  `cvm/enet-documentos/manifesto.csv` no privado) e a linha no manifesto versionado do ENET (`data/enet_manifesto.csv`);
+  só depois, se pedido, o arquivo guardado é copiado para um cache de uso.
+
+O manifesto versionado cai na trava (`chiocca.inventario_dados_brutos`): todo SHA-256 dele tem de estar no manifesto
+do `dados-brutos`, no mesmo caminho, com a data da pasta igual à do download. A trava também confere que, fora do código
+registrado, só as rotas listadas em `ROTAS_DO_ENET` chamam o download do ENET.
+
+Depois de baixar: commit e envio do `dados-brutos` (e do `chiocca-dados-privados`, se houver PDF) no mesmo dia, com o
+SHA de cada commit relatado, e commit do `data/enet_manifesto.csv` no main.
+
+Uso:
+  python -m chiocca.enet_guardado tabelas PEDIDOS --dados-brutos PASTA [--cache PASTA]
+  python -m chiocca.enet_guardado documentos NUMEROS --dados-brutos PASTA --privados PASTA
+`PEDIDOS` tem o formato do `pendentes.txt` (número e versão por linha); `NUMEROS`, um número por linha. Uma tabela já
+guardada no `dados-brutos` não é baixada de novo.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import tempfile
+import time
+from collections.abc import Callable, Iterator, Mapping, Sequence
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+
+from chiocca import sem_nomes
+
+RAIZ = Path(__file__).resolve().parents[1]
+MANIFESTO = "data/enet_manifesto.csv"
+COLUNAS = ("num_doc", "versao", "conteudo", "caminho", "onde", "bytes", "sha256", "baixado_em_utc")
+COLUNAS_DADOS_BRUTOS = ("caminho", "arquivo", "url", "baixado_em_utc", "fonte_da_hora", "bytes", "sha256", "onde",
+                        "registrado_em", "nota")  # fmt: skip
+PAGINA = (
+    "https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento={}&CodigoTipoInstituicao=2"
+)
+FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.enet_guardado)"
+TABELAS = "cvm/enet/tabelas"  # no `dados-brutos` (mudança a do mapa dos arquivos)
+TEXTOS = "cvm/enet/textos"
+DOCUMENTOS_DO_ENET = "cvm/enet-documentos"  # no `chiocca-dados-privados`: os PDFs (mudança e do mapa dos arquivos)
+DOCUMENTOS_DO_IPE = "cvm/ipe-documentos"
+COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")  # o manifesto da pasta do conjunto
+# uma tabela guardada: em `cvm/enet/tabelas/<data>/` e, até 15/12/2026, em `brutos/<data>/enet/`
+TABELA = re.compile(
+    r"(?:cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}|brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet)/([0-9]+)_con\.csv"
+)
+ESCALA = re.compile(r"cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/([0-9]+)_escala\.json")  # a escala da página (c)
+PRIVADOS = "chiocca-dados-privados"
+TENTATIVAS = 3
+
+
+class JaGuardado(Exception):
+    """O caminho do dia já existe no `dados-brutos`: o branch só recebe arquivo novo."""
+
+
+def _agora() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
+
+
+def _iso(hora: datetime) -> str:
+    return hora.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _sha(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+def pedidos(texto: str) -> list[tuple[str, int]]:
+    """As versões pedidas, no formato do `pendentes.txt`: número e versão por linha."""
+    return [(p[0], int(p[1])) for p in (linha.split() for linha in texto.splitlines()) if p]
+
+
+def le_csv(p: Path) -> list[dict[str, str]]:
+    if not p.exists():
+        return []
+    with p.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def acrescenta(p: Path, colunas: Sequence[str], linha: Mapping[str, Any]) -> None:
+    """Acrescenta uma linha ao fim de um manifesto (com o cabeçalho, se o arquivo for novo); nada é reescrito."""
+    novo = not p.exists() or p.stat().st_size == 0
+    if not novo:
+        texto = p.read_bytes()
+        if not texto.endswith(b"\n"):
+            raise SystemExit(f"manifesto: {p} não termina em quebra de linha")
+        cabecalho = next(csv.reader([texto.split(b"\n", 1)[0].decode("utf-8")]))
+        if tuple(cabecalho) != tuple(colunas):
+            raise SystemExit(f"manifesto: as colunas de {p} não são {', '.join(colunas)}")
+    p.parent.mkdir(parents=True, exist_ok=True)
+    with p.open("a", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(colunas), lineterminator="\n")
+        if novo:
+            w.writeheader()
+        w.writerow({c: linha.get(c, "") for c in colunas})
+
+
+def _guardados(dados_brutos: Path, padrao: re.Pattern[str]) -> dict[str, dict[str, str]]:
+    out: dict[str, dict[str, str]] = {}
+    for r in sorted(le_csv(dados_brutos / "manifesto.csv"), key=lambda r: r["caminho"]):
+        m = padrao.fullmatch(r["caminho"])
+        if m:
+            out.setdefault(m.group(1), r)
+    return out
+
+
+def tabelas_guardadas(dados_brutos: Path) -> dict[str, str]:
+    """NumeroSequencialDocumento -> caminho da tabela do ENET já guardada (a mais antiga, se houver duas)."""
+    return {n: r["caminho"] for n, r in _guardados(dados_brutos, TABELA).items()}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A escala da página (Reais Mil ou Reais), anotada durante a leitura da tabela (09/11/2026; guardada desde a mudança c)
+
+
+def escala_da_pagina(pagina: str) -> str | None:
+    """Escala informada na página do ENET: "Reais Mil" é MIL; "Reais" sem "Mil" é UNIDADE; sem nenhum dos dois, nada."""
+    from chiocca import enet
+
+    texto = enet._limpa(pagina)
+    if "Reais Mil" in texto:
+        return "MIL"
+    return "UNIDADE" if re.search(r"\bReais\b", texto) else None
+
+
+@contextmanager
+def registrando_escala() -> Iterator[dict[str, str]]:
+    """Durante o download, anota a escala de cada página lida pelo leitor congelado, sem mudar o que ele devolve."""
+    from chiocca import enet
+
+    original = enet.parse_tabela
+    escalas: dict[str, str] = {}
+
+    def com_escala(pagina: str, demonstracao: str) -> pd.DataFrame:
+        esc = escala_da_pagina(pagina)
+        if esc is not None:
+            escalas[demonstracao] = esc
+        return original(pagina, demonstracao)
+
+    enet.parse_tabela = com_escala  # type: ignore[assignment]
+    try:
+        yield escalas
+    finally:
+        enet.parse_tabela = original  # type: ignore[assignment]
+
+
+def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
+              onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str,
+              privados: Path | None = None) -> dict[str, str]:  # fmt: skip
+    sha, quando = _sha(b), _iso(hora)
+    repositorio = dados_brutos if onde == "dados-brutos" else privados
+    if repositorio is not None:  # a pasta do conjunto, no repositório onde o arquivo está: o caminho até a pasta do dia
+        pasta = caminho.rsplit("/", 2)[0]
+        da_pasta = {"arquivo": arquivo, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha}
+        acrescenta(repositorio / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
+    acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
+        "caminho": caminho if onde == "dados-brutos" else "", "arquivo": arquivo, "url": url, "baixado_em_utc": quando,
+        "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
+        "onde": onde if onde == "dados-brutos" else f"{PRIVADOS}: {caminho}", "registrado_em": MANIFESTO, "nota": nota,
+    })  # fmt: skip
+    linha = {"num_doc": num_doc, "versao": str(versao), "conteudo": conteudo, "caminho": caminho, "onde": onde,
+             "bytes": str(len(b)), "sha256": sha, "baixado_em_utc": quando}  # fmt: skip
+    acrescenta(raiz / MANIFESTO, COLUNAS, linha)
+    return linha
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Tabelas consolidadas
+
+
+def baixa_tabela(num_doc: str, versao: int, baixa: Callable[[str, int], pd.DataFrame] | None = None,
+                 espera: Callable[[float], None] = time.sleep) -> pd.DataFrame:  # fmt: skip
+    """A tabela consolidada pelo leitor congelado, com as tentativas do cache do estudo 1."""
+    from chiocca import enet
+
+    f = baixa or enet.baixa_consolidado
+    erro: Exception | None = None
+    for i in range(TENTATIVAS):
+        try:
+            return f(num_doc, versao)
+        except (OSError, enet.FalhaENET) as e:
+            erro = e
+            espera(5 * (i + 1))
+    raise enet.FalhaENET(f"documento {num_doc}: {erro}")
+
+
+def guarda_tabela(num_doc: str, versao: int, dados_brutos: Path, raiz: Path = RAIZ,
+                  baixa: Callable[[str, int], pd.DataFrame] | None = None, agora: Callable[[], datetime] = _agora,
+                  espera: Callable[[float], None] = time.sleep,
+                  com_escala: bool = False) -> dict[str, str]:  # fmt: skip
+    """Baixa e guarda a tabela consolidada; com `com_escala`, também a escala da página (`<n>_escala.json`, ao lado)."""
+    escalas: dict[str, str] = {}
+    if com_escala:
+        with registrando_escala() as escalas:
+            d = baixa_tabela(num_doc, versao, baixa, espera)
+    else:
+        d = baixa_tabela(num_doc, versao, baixa, espera)
+    hora = agora()
+    caminho = f"{TABELAS}/{hora.date().isoformat()}/{num_doc}_con.csv"
+    destino = dados_brutos / caminho
+    if destino.exists():
+        raise JaGuardado(caminho)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    d.to_csv(destino, index=False)  # a mesma chamada de chiocca.enet.baixa_para_cache: os mesmos bytes do cache
+    linha = _registra(dados_brutos, raiz, num_doc=num_doc, versao=versao, conteudo="tabela", caminho=caminho,
+                      onde="dados-brutos", arquivo=destino.name, url=PAGINA.format(num_doc), b=destino.read_bytes(),
+                      hora=hora, nota=f"tabela consolidada da versão {versao}, gravada por chiocca.enet_guardado "
+                      "(leitor congelado chiocca.enet)")  # fmt: skip
+    if escalas:  # os mesmos bytes que chiocca.v2.buscar_enet gravava no cache (09/11/2026)
+        b = (json.dumps(escalas, sort_keys=True) + "\n").encode("utf-8")
+        cam = caminho.removesuffix("_con.csv") + "_escala.json"
+        if (dados_brutos / cam).exists():
+            raise JaGuardado(cam)
+        (dados_brutos / cam).write_bytes(b)
+        _registra(dados_brutos, raiz, num_doc=num_doc, versao=versao, conteudo="escala", caminho=cam,
+                  onde="dados-brutos", arquivo=Path(cam).name, url=PAGINA.format(num_doc), b=b, hora=hora,
+                  nota=f"escala da página da versão {versao} (Reais Mil ou Reais), anotada por chiocca.enet_guardado "
+                  "durante a leitura da tabela")  # fmt: skip
+    return linha
+
+
+def para_o_cache(dados_brutos: Path, caminho: str, sha256: str, cache: Path) -> Path:
+    """Copia uma tabela já guardada para um cache de uso, conferindo o SHA-256."""
+    b = (dados_brutos / caminho).read_bytes()
+    if _sha(b) != sha256:
+        raise SystemExit(f"download guardado do ENET: {caminho} não tem o SHA-256 do manifesto")
+    cache.mkdir(parents=True, exist_ok=True)
+    destino = cache / Path(caminho).name
+    destino.write_bytes(b)
+    return destino
+
+
+def guarda_tabelas(lista: Sequence[tuple[str, int]], dados_brutos: Path, raiz: Path = RAIZ,
+                   cache: Path | None = None, so_guardadas: bool = False, **kw: Any) -> dict[str, Any]:  # fmt: skip
+    """Guarda as versões pedidas que ainda não estão no `dados-brutos` e, com `cache`, copia cada tabela guardada (e a
+    escala, se houver), nova ou antiga, para o cache de uso, conferindo o SHA-256. Com `so_guardadas`, não baixa nada:
+    só copia as guardadas e lista as que faltam (o job manual do BR-03, mudança c do mapa dos arquivos)."""
+    from chiocca import enet
+
+    ja = _guardados(dados_brutos, TABELA)
+    antes = set(ja)
+    novas, falhas, faltam, copiadas = [], [], [], 0
+    for k, (num, versao) in enumerate(lista, 1):
+        if num not in ja:
+            if so_guardadas:
+                faltam.append({"num_doc": num, "versao": versao})
+                continue
+            try:
+                novas.append(guarda_tabela(num, versao, dados_brutos, raiz, **kw))
+            except enet.FalhaENET as e:
+                falhas.append({"num_doc": num, "versao": versao, "erro": str(e)})
+                continue
+            ja = _guardados(dados_brutos, TABELA)
+            print(f"{k}/{len(lista)} {num}", flush=True)
+        if cache is not None:
+            para_o_cache(dados_brutos, ja[num]["caminho"], ja[num]["sha256"], cache)
+            escala = _guardados(dados_brutos, ESCALA).get(num)
+            if escala is not None:
+                para_o_cache(dados_brutos, escala["caminho"], escala["sha256"], cache)
+            copiadas += 1
+    return {"pedidas": len(lista), "ja_guardadas": sum(1 for n, _ in lista if n in antes), "novas": novas,
+            "falhas": falhas, "nao_guardadas": faltam, "copiadas_para_o_cache": copiadas}  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Notas explicativas e relatório do auditor
+
+
+def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path, raiz: Path = RAIZ,
+                     leitor: Any = None) -> dict[str, str] | None:  # fmt: skip
+    """Baixa as notas (`nome="notas"`) ou o relatório do auditor (`nome="relatorio"`) e guarda; None sem o grupo."""
+    if leitor is None:
+        from chiocca.v2.leitor import enet_documentos as leitor
+    f = {"notas": leitor.notas, "relatorio": leitor.relatorio_do_auditor}[nome]
+    with tempfile.TemporaryDirectory() as tmp:
+        conteudo, meta = f(num_doc, pasta=Path(tmp), rede=True)
+    if conteudo is None:
+        return None
+    b = conteudo if isinstance(conteudo, bytes) else conteudo.encode("utf-8")
+    hora = datetime.strptime(meta["baixado_em_utc"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    data = hora.date().isoformat()
+    if b.startswith(b"%PDF-"):
+        arquivo, onde = f"enet_{num_doc}_{nome}.pdf", PRIVADOS
+        caminho, raiz_destino = f"{DOCUMENTOS_DO_ENET}/{data}/{arquivo}", privados
+    elif sem_nomes.com_pessoa(f"enet_{num_doc}_{nome}.txt"):  # o texto do relatório do auditor (BR-19, opção A)
+        arquivo, onde = f"enet_{num_doc}_{nome}.txt", PRIVADOS
+        caminho, raiz_destino = f"{sem_nomes.TEXTOS_NO_PRIVADO}/{data}/{arquivo}", privados
+    else:
+        arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
+        caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
+    destino = raiz_destino / caminho
+    if destino.exists():
+        raise JaGuardado(caminho)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_bytes(b)
+    o_que = {"notas": "notas explicativas", "relatorio": "relatório do auditor"}[nome]
+    nota = f"{o_que} do documento {num_doc} do ENET, gravado por chiocca.enet_guardado"
+    nota += " (leitor registrado chiocca.v2.leitor.enet_documentos)"
+    if onde == PRIVADOS:
+        nota += "; PDF, fora do Git público" if arquivo.endswith(".pdf") else "; dado de pessoa física: só no privado"
+    return _registra(dados_brutos, raiz, num_doc=num_doc, versao="", conteudo=nome, caminho=caminho, onde=onde,
+                     arquivo=arquivo, url=str(meta.get("url") or PAGINA.format(num_doc)), b=b, hora=hora,
+                     privados=privados, nota=nota)  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="o_que", required=True)
+    t = sub.add_parser("tabelas")
+    t.add_argument("pedidos", type=Path)
+    t.add_argument("--dados-brutos", type=Path, required=True)
+    t.add_argument("--cache", type=Path)
+    t.add_argument("--com-escala", action="store_true", help="guarda também a escala da página (Reais Mil ou Reais)")
+    t.add_argument("--so-guardadas", action="store_true", help="não baixa: só copia as guardadas e conta as que faltam")
+    d = sub.add_parser("documentos")
+    d.add_argument("numeros", type=Path)
+    d.add_argument("--dados-brutos", type=Path, required=True)
+    d.add_argument("--privados", type=Path, required=True)
+    a = ap.parse_args(argv)
+    if not (a.dados_brutos / "manifesto.csv").exists():
+        raise SystemExit(f"download guardado do ENET: {a.dados_brutos} não é uma cópia de trabalho do dados-brutos")
+    if a.o_que == "tabelas":
+        r = guarda_tabelas(pedidos(a.pedidos.read_text(encoding="utf-8")), a.dados_brutos, cache=a.cache,
+                           so_guardadas=a.so_guardadas, com_escala=a.com_escala)  # fmt: skip
+        print(f"pedidas {r['pedidas']}; já guardadas {r['ja_guardadas']}; guardadas agora {len(r['novas'])}; "
+              f"falhas {len(r['falhas'])}; não guardadas {len(r['nao_guardadas'])}; "
+              f"copiadas para o cache {r['copiadas_para_o_cache']}")  # fmt: skip
+        for f in r["falhas"]:
+            print(f"falha {f['num_doc']} {f['versao']}: {f['erro']}")
+        return 1 if r["falhas"] or r["nao_guardadas"] else 0
+    n = 0
+    for num in (x.strip() for x in a.numeros.read_text(encoding="utf-8").splitlines() if x.strip()):
+        for nome in ("notas", "relatorio"):
+            if guarda_documento(num, nome, a.dados_brutos, a.privados) is not None:
+                n += 1
+    print(f"documentos guardados {n}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

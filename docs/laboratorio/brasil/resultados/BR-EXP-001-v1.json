@@ -1,0 +1,7395 @@
+{
+ "id": "BR-EXP-001",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": false,
+ "exercicios": [
+  2010,
+  2023
+ ],
+ "universo": {
+  "empresa_anos": 6710,
+  "companhias": 908,
+  "em_alerta_pelo_v1": 3347,
+  "taxa_de_alerta_do_v1": 0.49880774962742175
+ },
+ "conferencias": {
+  "entradas": "bate",
+  "execucao_limpa_contra_o_estudo_1": {
+   "resultado": "bate",
+   "avaliadas": 6704,
+   "em_alerta": 3345
+  },
+  "execucao_limpa_empresa_a_empresa": {
+   "resultado": "bate",
+   "empresa_anos": 6938
+  },
+  "sinais_refeitos": "bate",
+  "injecao_de_zero": {
+   "despesa": 2866,
+   "receita": 6662,
+   "margem": 4257
+  },
+  "controles_negativos": [
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "juro",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "dpo",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "DSRI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "GMI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "AQI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "SGI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "SGAI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "juro",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "dpo",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "DSRI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "GMI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "AQI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "SGI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "SGAI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "juro",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "dpo",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "DSRI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "GMI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "AQI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "SGI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "SGAI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "juro",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "dpo",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "DSRI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "GMI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "AQI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "SGI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "SGAI",
+    "empresa_anos": 2866,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "juro",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "dpo",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "juro",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "dpo",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "juro",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "dpo",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "juro",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "dpo",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 6662,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "juro",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "dpo",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 5.684341886080802e-14
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "juro",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "dpo",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 5.684341886080802e-14
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "juro",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "dpo",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 1.1368683772161603e-13
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "juro",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "dpo",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": 0,
+    "maior_desvio_absoluto": 1.1368683772161603e-13
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 4257,
+    "valores_que_mudam": 0,
+    "alertas_que_mudam": null,
+    "maior_desvio_absoluto": 0.0
+   }
+  ]
+ },
+ "elegibilidade": {
+  "despesa": {
+   "empresa_anos": 2866,
+   "companhias": 650,
+   "nao_elegiveis": {
+    "ativo_anterior_ausente_ou_nao_positivo": 48,
+    "passivo_circulante_ausente": 0,
+    "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 3796,
+    "saldo_reduzido_ficaria_negativo": 0
+   },
+   "por_exercicio": {
+    "celulas": [
+     {
+      "exercicio": 2010,
+      "companhias": 200,
+      "elegiveis": 200,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 205,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2011,
+      "companhias": 201,
+      "elegiveis": 202,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 222,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2012,
+      "companhias": 165,
+      "elegiveis": 165,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 261,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2013,
+      "companhias": 176,
+      "elegiveis": 176,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 267,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2014,
+      "companhias": 156,
+      "elegiveis": 156,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 276,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2015,
+      "companhias": 170,
+      "elegiveis": 170,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 269,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2016,
+      "companhias": 165,
+      "elegiveis": 165,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 265,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2017,
+      "companhias": 177,
+      "elegiveis": 177,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 275,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2018,
+      "companhias": 196,
+      "elegiveis": 196,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 251,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2019,
+      "companhias": 186,
+      "elegiveis": 186,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 262,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2020,
+      "companhias": 261,
+      "elegiveis": 261,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 278,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2021,
+      "companhias": 298,
+      "elegiveis": 299,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 8,
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 291,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2022,
+      "companhias": 269,
+      "elegiveis": 269,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 7,
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 321,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2023,
+      "companhias": 243,
+      "elegiveis": 244,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "passivo_circulante_ausente": 0,
+       "passivo_fora_de_fornecedores_e_emprestimos_abaixo_de_10": 353,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     }
+    ],
+    "celulas_em_outros": 0,
+    "celulas_suprimidas": 0
+   }
+  },
+  "receita": {
+   "empresa_anos": 6662,
+   "companhias": 903,
+   "nao_elegiveis": {
+    "ativo_anterior_ausente_ou_nao_positivo": 48,
+    "receita_ausente": 0,
+    "recebiveis_ausentes": 0,
+    "saldo_reduzido_ficaria_negativo": 0
+   },
+   "por_exercicio": {
+    "celulas": [
+     {
+      "exercicio": 2010,
+      "companhias": 405,
+      "elegiveis": 405,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2011,
+      "companhias": 423,
+      "elegiveis": 424,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2012,
+      "companhias": 426,
+      "elegiveis": 426,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2013,
+      "companhias": 441,
+      "elegiveis": 443,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2014,
+      "companhias": 432,
+      "elegiveis": 432,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2015,
+      "companhias": 439,
+      "elegiveis": 439,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2016,
+      "companhias": 430,
+      "elegiveis": 430,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2017,
+      "companhias": 452,
+      "elegiveis": 452,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2018,
+      "companhias": 447,
+      "elegiveis": 447,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2019,
+      "companhias": 448,
+      "elegiveis": 448,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2020,
+      "companhias": 539,
+      "elegiveis": 539,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2021,
+      "companhias": 589,
+      "elegiveis": 590,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 8,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2022,
+      "companhias": 589,
+      "elegiveis": 590,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 7,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2023,
+      "companhias": 596,
+      "elegiveis": 597,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     }
+    ],
+    "celulas_em_outros": 0,
+    "celulas_suprimidas": 0
+   }
+  },
+  "margem": {
+   "empresa_anos": 4257,
+   "companhias": 457,
+   "nao_elegiveis": {
+    "ativo_anterior_ausente_ou_nao_positivo": 48,
+    "receita_ausente": 0,
+    "recebiveis_ausentes": 0,
+    "custo_ausente_ou_zero": 268,
+    "fornecedores_ausentes": 0,
+    "proporcao_de_fornecedores_fora_de_0_a_1": 279,
+    "sem_margem_mediana": 471,
+    "margem_mediana_nao_positiva": 1318,
+    "margem_mediana_de_1_ou_mais": 69,
+    "saldo_reduzido_ficaria_negativo": 0
+   },
+   "por_exercicio": {
+    "celulas": [
+     {
+      "exercicio": 2010,
+      "companhias": 241,
+      "elegiveis": 241,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 11,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 10,
+       "sem_margem_mediana": 57,
+       "margem_mediana_nao_positiva": 78,
+       "margem_mediana_de_1_ou_mais": 8,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2011,
+      "companhias": 256,
+      "elegiveis": 256,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 12,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 20,
+       "sem_margem_mediana": 42,
+       "margem_mediana_nao_positiva": 87,
+       "margem_mediana_de_1_ou_mais": 7,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2012,
+      "companhias": 270,
+      "elegiveis": 270,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 23,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 19,
+       "sem_margem_mediana": 17,
+       "margem_mediana_nao_positiva": 89,
+       "margem_mediana_de_1_ou_mais": 8,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2013,
+      "companhias": 290,
+      "elegiveis": 292,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 25,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 18,
+       "sem_margem_mediana": 12,
+       "margem_mediana_nao_positiva": 90,
+       "margem_mediana_de_1_ou_mais": 6,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2014,
+      "companhias": 286,
+      "elegiveis": 286,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 23,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 17,
+       "sem_margem_mediana": 7,
+       "margem_mediana_nao_positiva": 95,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2015,
+      "companhias": 291,
+      "elegiveis": 291,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 19,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 18,
+       "sem_margem_mediana": 10,
+       "margem_mediana_nao_positiva": 97,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2016,
+      "companhias": 296,
+      "elegiveis": 296,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 18,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 15,
+       "sem_margem_mediana": 6,
+       "margem_mediana_nao_positiva": 91,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2017,
+      "companhias": 309,
+      "elegiveis": 309,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 23,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 14,
+       "sem_margem_mediana": 6,
+       "margem_mediana_nao_positiva": 96,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2018,
+      "companhias": 301,
+      "elegiveis": 301,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 20,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 20,
+       "sem_margem_mediana": "menos de 5",
+       "margem_mediana_nao_positiva": 99,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2019,
+      "companhias": 313,
+      "elegiveis": 313,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": "menos de 5",
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 17,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 20,
+       "sem_margem_mediana": 6,
+       "margem_mediana_nao_positiva": 88,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2020,
+      "companhias": 363,
+      "elegiveis": 363,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 21,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 34,
+       "sem_margem_mediana": 12,
+       "margem_mediana_nao_positiva": 104,
+       "margem_mediana_de_1_ou_mais": 5,
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2021,
+      "companhias": 360,
+      "elegiveis": 360,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 8,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 18,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 31,
+       "sem_margem_mediana": 72,
+       "margem_mediana_nao_positiva": 105,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2022,
+      "companhias": 346,
+      "elegiveis": 346,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 7,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 21,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 22,
+       "sem_margem_mediana": 99,
+       "margem_mediana_nao_positiva": 98,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     },
+     {
+      "exercicio": 2023,
+      "companhias": 332,
+      "elegiveis": 333,
+      "nao_elegiveis": {
+       "ativo_anterior_ausente_ou_nao_positivo": 5,
+       "receita_ausente": 0,
+       "recebiveis_ausentes": 0,
+       "custo_ausente_ou_zero": 17,
+       "fornecedores_ausentes": 0,
+       "proporcao_de_fornecedores_fora_de_0_a_1": 21,
+       "sem_margem_mediana": 122,
+       "margem_mediana_nao_positiva": 101,
+       "margem_mediana_de_1_ou_mais": "menos de 5",
+       "saldo_reduzido_ficaria_negativo": 0
+      }
+     }
+    ],
+    "celulas_em_outros": 0,
+    "celulas_suprimidas": 0
+   }
+  }
+ },
+ "medidas": {
+  "celulas": [
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "sinal": "v1",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "taxa_antes": 0.5851360781577111,
+    "taxa_depois": 0.5914166085136078,
+    "diferenca": 0.006280530355896707,
+    "erro": 0.001447720853426078,
+    "intervalo_95": [
+     0.0034430496235140044,
+     0.00911801108827941
+    ],
+    "largura_do_intervalo": 0.005674961464765406,
+    "leitura": "sensivel",
+    "entram": 0.015138772077375946,
+    "erro_de_entram": 0.003453924878647216,
+    "intervalo_95_de_entram": [
+     0.008369203709920527,
+     0.021908340444831365
+    ],
+    "largura_do_intervalo_de_entram": 0.013539136734910837,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "sinal": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "taxa_antes": 0.18209342560553632,
+    "taxa_depois": 0.19550173010380623,
+    "diferenca": 0.013408304498269907,
+    "erro": 0.0023385027634577793,
+    "intervalo_95": [
+     0.008824923304145272,
+     0.017991685692394545
+    ],
+    "largura_do_intervalo": 0.009166762388249271,
+    "leitura": "sensivel",
+    "entram": 0.01639344262295082,
+    "erro_de_entram": 0.002882346573206373,
+    "intervalo_95_de_entram": [
+     0.010744147148503889,
+     0.022042738097397752
+    ],
+    "largura_do_intervalo_de_entram": 0.011298590948893865,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "sinal": "dpo",
+    "empresa_anos": 2715,
+    "companhias": 612,
+    "taxa_antes": 0.10423572744014734,
+    "taxa_depois": 0.10423572744014734,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "sinal": "juro",
+    "empresa_anos": 2565,
+    "companhias": 605,
+    "taxa_antes": 0.5220272904483431,
+    "taxa_depois": 0.5220272904483431,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "sinal": "v1",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "taxa_antes": 0.5851360781577111,
+    "taxa_depois": 0.5949057920446615,
+    "diferenca": 0.00976971388695047,
+    "erro": 0.0020179929118929745,
+    "intervalo_95": [
+     0.005814520458583131,
+     0.013724907315317812
+    ],
+    "largura_do_intervalo": 0.00791038685673468,
+    "leitura": "sensivel",
+    "entram": 0.023549201009251473,
+    "erro_de_entram": 0.0047769608531579725,
+    "intervalo_95_de_entram": [
+     0.01418652978150412,
+     0.032911872236998825
+    ],
+    "largura_do_intervalo_de_entram": 0.018725342455494707,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "sinal": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "taxa_antes": 0.18209342560553632,
+    "taxa_depois": 0.20371972318339102,
+    "diferenca": 0.021626297577854697,
+    "erro": 0.0031223840959112934,
+    "intervalo_95": [
+     0.015506537203967906,
+     0.02774605795174149
+    ],
+    "largura_do_intervalo": 0.012239520747773583,
+    "leitura": "sensivel",
+    "entram": 0.026441036488630356,
+    "erro_de_entram": 0.003851344830420297,
+    "intervalo_95_de_entram": [
+     0.018892539328962052,
+     0.03398953364829866
+    ],
+    "largura_do_intervalo_de_entram": 0.015096994319336605,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "sinal": "dpo",
+    "empresa_anos": 2715,
+    "companhias": 612,
+    "taxa_antes": 0.10423572744014734,
+    "taxa_depois": 0.10423572744014734,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "sinal": "juro",
+    "empresa_anos": 2565,
+    "companhias": 605,
+    "taxa_antes": 0.5220272904483431,
+    "taxa_depois": 0.5220272904483431,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "sinal": "v1",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "taxa_antes": 0.5851360781577111,
+    "taxa_depois": 0.6133984647592463,
+    "diferenca": 0.02826238660153524,
+    "erro": 0.003600066912953485,
+    "intervalo_95": [
+     0.02120638511021212,
+     0.03531838809285836
+    ],
+    "largura_do_intervalo": 0.014112002982646244,
+    "leitura": "sensivel",
+    "entram": 0.06812447434819176,
+    "erro_de_entram": 0.00816190709185191,
+    "intervalo_95_de_entram": [
+     0.05212743040299997,
+     0.08412151829338355
+    ],
+    "largura_do_intervalo_de_entram": 0.03199408789038358,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "sinal": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "taxa_antes": 0.18209342560553632,
+    "taxa_depois": 0.2530276816608997,
+    "diferenca": 0.07093425605536335,
+    "erro": 0.005453011399470506,
+    "intervalo_95": [
+     0.06024655010511481,
+     0.0816219620056119
+    ],
+    "largura_do_intervalo": 0.021375411900497094,
+    "leitura": "sensivel",
+    "entram": 0.08672659968270756,
+    "erro_de_entram": 0.00671659179500219,
+    "intervalo_95_de_entram": [
+     0.07356232166564604,
+     0.09989087769976908
+    ],
+    "largura_do_intervalo_de_entram": 0.026328556034123048,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "sinal": "dpo",
+    "empresa_anos": 2715,
+    "companhias": 612,
+    "taxa_antes": 0.10423572744014734,
+    "taxa_depois": 0.10423572744014734,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "sinal": "juro",
+    "empresa_anos": 2565,
+    "companhias": 605,
+    "taxa_antes": 0.5220272904483431,
+    "taxa_depois": 0.5220272904483431,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "sinal": "v1",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "taxa_antes": 0.5851360781577111,
+    "taxa_depois": 0.6545708304256804,
+    "diferenca": 0.06943475226796936,
+    "erro": 0.006247582523795188,
+    "intervalo_95": [
+     0.05718971553088894,
+     0.08167978900504978
+    ],
+    "largura_do_intervalo": 0.02449007347416084,
+    "leitura": "sensivel",
+    "entram": 0.16736753574432295,
+    "erro_de_entram": 0.013652325609422542,
+    "intervalo_95_de_entram": [
+     0.14060946924464093,
+     0.19412560224400496
+    ],
+    "largura_do_intervalo_de_entram": 0.053516132999364044,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "sinal": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "taxa_antes": 0.18209342560553632,
+    "taxa_depois": 0.3615916955017301,
+    "diferenca": 0.17949826989619377,
+    "erro": 0.008952595744766973,
+    "intervalo_95": [
+     0.16195150466830396,
+     0.19704503512408358
+    ],
+    "largura_do_intervalo": 0.035093530455779606,
+    "leitura": "sensivel",
+    "entram": 0.21946060285563193,
+    "erro_de_entram": 0.01104533637636569,
+    "intervalo_95_de_entram": [
+     0.19781214136082503,
+     0.24110906435043883
+    ],
+    "largura_do_intervalo_de_entram": 0.04329692298961379,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "sinal": "dpo",
+    "empresa_anos": 2715,
+    "companhias": 612,
+    "taxa_antes": 0.10423572744014734,
+    "taxa_depois": 0.10423572744014734,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "sinal": "juro",
+    "empresa_anos": 2565,
+    "companhias": 605,
+    "taxa_antes": 0.5220272904483431,
+    "taxa_depois": 0.5220272904483431,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "sinal": "v1",
+    "empresa_anos": 6660,
+    "companhias": 903,
+    "taxa_antes": 0.49804804804804803,
+    "taxa_depois": 0.5361861861861862,
+    "diferenca": 0.038138138138138156,
+    "erro": 0.004331286783826362,
+    "intervalo_95": [
+     0.029648972035124167,
+     0.04662730424115215
+    ],
+    "largura_do_intervalo": 0.016978332206027978,
+    "leitura": "sensivel",
+    "entram": 0.08016751420879449,
+    "erro_de_entram": 0.00852722958952644,
+    "intervalo_95_de_entram": [
+     0.06345445132541841,
+     0.09688057709217057
+    ],
+    "largura_do_intervalo_de_entram": 0.03342612576675218,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.004220681338558939
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "sinal": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "taxa_antes": 0.150278293135436,
+    "taxa_depois": 0.21576994434137292,
+    "diferenca": 0.06549165120593692,
+    "erro": 0.006367634108715011,
+    "intervalo_95": [
+     0.05301131768612669,
+     0.07797198472574715
+    ],
+    "largura_do_intervalo": 0.02496066703962045,
+    "leitura": "sensivel",
+    "entram": 0.08558951965065502,
+    "erro_de_entram": 0.0075354934715601415,
+    "intervalo_95_de_entram": [
+     0.07082022384066045,
+     0.10035881546064959
+    ],
+    "largura_do_intervalo_de_entram": 0.029538591619989153,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.04814814814814815
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "sinal": "dpo",
+    "empresa_anos": 6340,
+    "companhias": 860,
+    "taxa_antes": 0.10110410094637223,
+    "taxa_depois": 0.10110410094637223,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "sinal": "juro",
+    "empresa_anos": 6167,
+    "companhias": 864,
+    "taxa_antes": 0.40538349278417385,
+    "taxa_depois": 0.40538349278417385,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "sinal": "v1",
+    "empresa_anos": 6659,
+    "companhias": 903,
+    "taxa_antes": 0.4979726685688542,
+    "taxa_depois": 0.5739600540621715,
+    "diferenca": 0.07598738549331735,
+    "erro": 0.006466593315424861,
+    "intervalo_95": [
+     0.06331309549241716,
+     0.08866167549421754
+    ],
+    "largura_do_intervalo": 0.025348580001800375,
+    "leitura": "sensivel",
+    "entram": 0.15584804068202213,
+    "erro_de_entram": 0.012308161742157285,
+    "intervalo_95_de_entram": [
+     0.13172448695150007,
+     0.17997159441254418
+    ],
+    "largura_do_intervalo_de_entram": 0.04824710746104408,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.004523522316043426
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "sinal": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "taxa_antes": 0.150278293135436,
+    "taxa_depois": 0.2901669758812616,
+    "diferenca": 0.1398886827458256,
+    "erro": 0.009829972583321918,
+    "intervalo_95": [
+     0.1206222905134985,
+     0.15915507497815273
+    ],
+    "largura_do_intervalo": 0.03853278446465422,
+    "leitura": "sensivel",
+    "entram": 0.17292576419213973,
+    "erro_de_entram": 0.011586041119967918,
+    "intervalo_95_de_entram": [
+     0.1502175408736025,
+     0.19563398751067695
+    ],
+    "largura_do_intervalo_de_entram": 0.04541644663707445,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.04691358024691358
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "sinal": "dpo",
+    "empresa_anos": 6340,
+    "companhias": 860,
+    "taxa_antes": 0.10110410094637223,
+    "taxa_depois": 0.10110410094637223,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "sinal": "juro",
+    "empresa_anos": 6167,
+    "companhias": 864,
+    "taxa_antes": 0.40538349278417385,
+    "taxa_depois": 0.40538349278417385,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "sinal": "v1",
+    "empresa_anos": 6657,
+    "companhias": 903,
+    "taxa_antes": 0.4978218416704221,
+    "taxa_depois": 0.6701216764308247,
+    "diferenca": 0.17229983476040256,
+    "erro": 0.009639798347959224,
+    "intervalo_95": [
+     0.15340617718017377,
+     0.19119349234063135
+    ],
+    "largura_do_intervalo": 0.03778731516045757,
+    "leitura": "sensivel",
+    "entram": 0.34699371821717023,
+    "erro_de_entram": 0.017071403477611866,
+    "intervalo_95_de_entram": [
+     0.3135343822354992,
+     0.3804530541988413
+    ],
+    "largura_do_intervalo_de_entram": 0.06691867196334216,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.003922751961375981
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "sinal": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "taxa_antes": 0.150278293135436,
+    "taxa_depois": 0.4894248608534323,
+    "diferenca": 0.3391465677179963,
+    "erro": 0.013198348455822767,
+    "intervalo_95": [
+     0.31327828008917386,
+     0.3650148553468187
+    ],
+    "largura_do_intervalo": 0.051736575257644905,
+    "leitura": "sensivel",
+    "entram": 0.40633187772925766,
+    "erro_de_entram": 0.015332199749483435,
+    "intervalo_95_de_entram": [
+     0.3762813184164961,
+     0.43638243704201923
+    ],
+    "largura_do_intervalo_de_entram": 0.06010111862552313,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.040740740740740744
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "sinal": "dpo",
+    "empresa_anos": 6340,
+    "companhias": 860,
+    "taxa_antes": 0.10110410094637223,
+    "taxa_depois": 0.10110410094637223,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "sinal": "juro",
+    "empresa_anos": 6167,
+    "companhias": 864,
+    "taxa_antes": 0.40538349278417385,
+    "taxa_depois": 0.40538349278417385,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "sinal": "v1",
+    "empresa_anos": 6657,
+    "companhias": 903,
+    "taxa_antes": 0.4978218416704221,
+    "taxa_depois": 0.7857893946222022,
+    "diferenca": 0.2879675529517801,
+    "erro": 0.011337097787839444,
+    "intervalo_95": [
+     0.26574724959840607,
+     0.31018785630515416
+    ],
+    "largura_do_intervalo": 0.04444060670674805,
+    "leitura": "sensivel",
+    "entram": 0.5743344301525576,
+    "erro_de_entram": 0.01749907636516517,
+    "intervalo_95_de_entram": [
+     0.5400368707141178,
+     0.6086319895909974
+    ],
+    "largura_do_intervalo_de_entram": 0.06859511887687962,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0009052504526252263
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "sinal": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "taxa_antes": 0.150278293135436,
+    "taxa_depois": 0.7474953617810761,
+    "diferenca": 0.5972170686456402,
+    "erro": 0.0122152983173426,
+    "intervalo_95": [
+     0.573275523883236,
+     0.6211586134080443
+    ],
+    "largura_do_intervalo": 0.04788308952480843,
+    "leitura": "sensivel",
+    "entram": 0.7065502183406114,
+    "erro_de_entram": 0.01306385057746262,
+    "intervalo_95_de_entram": [
+     0.6809455417093718,
+     0.7321548949718509
+    ],
+    "largura_do_intervalo_de_entram": 0.05120935326247903,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.020987654320987655
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "sinal": "dpo",
+    "empresa_anos": 6340,
+    "companhias": 860,
+    "taxa_antes": 0.10110410094637223,
+    "taxa_depois": 0.10110410094637223,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "sinal": "juro",
+    "empresa_anos": 6167,
+    "companhias": 864,
+    "taxa_antes": 0.40538349278417385,
+    "taxa_depois": 0.40538349278417385,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "sinal": "v1",
+    "empresa_anos": 4255,
+    "companhias": 457,
+    "taxa_antes": 0.4556991774383079,
+    "taxa_depois": 0.7515863689776733,
+    "diferenca": 0.2958871915393654,
+    "erro": 0.015033690256889547,
+    "intervalo_95": [
+     0.26642170008113114,
+     0.3253526829975996
+    ],
+    "largura_do_intervalo": 0.058930982916468436,
+    "leitura": "sensivel",
+    "entram": 0.5436096718480138,
+    "erro_de_entram": 0.023237432287632316,
+    "intervalo_95_de_entram": [
+     0.4980651414710663,
+     0.5891542022249613
+    ],
+    "largura_do_intervalo_de_entram": 0.09108906075389506,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "sinal": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "taxa_antes": 0.122869708631116,
+    "taxa_depois": 0.6918636613523914,
+    "diferenca": 0.5689939527212754,
+    "erro": 0.017784994260797434,
+    "intervalo_95": [
+     0.5341360045048609,
+     0.6038519009376899
+    ],
+    "largura_do_intervalo": 0.06971589643282905,
+    "leitura": "sensivel",
+    "entram": 0.649012848636791,
+    "erro_de_entram": 0.019462190975343914,
+    "intervalo_95_de_entram": [
+     0.6108676552648764,
+     0.6871580420087056
+    ],
+    "largura_do_intervalo_de_entram": 0.07629038674382906,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0022371364653243847
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "sinal": "dpo",
+    "empresa_anos": 4248,
+    "companhias": 456,
+    "taxa_antes": 0.06803201506591337,
+    "taxa_depois": 0.06803201506591337,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "sinal": "juro",
+    "empresa_anos": 3976,
+    "companhias": 437,
+    "taxa_antes": 0.375,
+    "taxa_depois": 0.375,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "sinal": "v1",
+    "empresa_anos": 4255,
+    "companhias": 457,
+    "taxa_antes": 0.4556991774383079,
+    "taxa_depois": 0.8408930669800235,
+    "diferenca": 0.38519388954171563,
+    "erro": 0.015549971557382768,
+    "intervalo_95": [
+     0.3547165053286232,
+     0.41567127375480806
+    ],
+    "largura_do_intervalo": 0.060954768426184865,
+    "leitura": "sensivel",
+    "entram": 0.7085492227979274,
+    "erro_de_entram": 0.02049313030325799,
+    "intervalo_95_de_entram": [
+     0.6683834254730554,
+     0.7487150201227994
+    ],
+    "largura_do_intervalo_de_entram": 0.0803315946497441,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0010314595152140279
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "sinal": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "taxa_antes": 0.122869708631116,
+    "taxa_depois": 0.8721825178669599,
+    "diferenca": 0.7493128092358439,
+    "erro": 0.013151210713533586,
+    "intervalo_95": [
+     0.7235369098842207,
+     0.775088708587467
+    ],
+    "largura_do_intervalo": 0.051551798703246256,
+    "leitura": "sensivel",
+    "entram": 0.855531181447822,
+    "erro_de_entram": 0.01192095736739985,
+    "intervalo_95_de_entram": [
+     0.8321665343464809,
+     0.8788958285491631
+    ],
+    "largura_do_intervalo_de_entram": 0.04672929420268224,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.008948545861297539
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "sinal": "dpo",
+    "empresa_anos": 4248,
+    "companhias": 456,
+    "taxa_antes": 0.06803201506591337,
+    "taxa_depois": 0.06803201506591337,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "sinal": "juro",
+    "empresa_anos": 3976,
+    "companhias": 437,
+    "taxa_antes": 0.375,
+    "taxa_depois": 0.375,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "sinal": "v1",
+    "empresa_anos": 4255,
+    "companhias": 457,
+    "taxa_antes": 0.4556991774383079,
+    "taxa_depois": 0.8925969447708578,
+    "diferenca": 0.4368977673325499,
+    "erro": 0.016276428449074787,
+    "intervalo_95": [
+     0.4049965537754202,
+     0.46879898088967964
+    ],
+    "largura_do_intervalo": 0.0638024271142594,
+    "leitura": "sensivel",
+    "entram": 0.8026770293609672,
+    "erro_de_entram": 0.019625707932415932,
+    "intervalo_95_de_entram": [
+     0.7642113486423299,
+     0.8411427100796045
+    ],
+    "largura_do_intervalo_de_entram": 0.07693136143727454,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "sinal": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "taxa_antes": 0.122869708631116,
+    "taxa_depois": 0.9802089059923035,
+    "diferenca": 0.8573391973611875,
+    "erro": 0.008537292871041944,
+    "intervalo_95": [
+     0.8406064108084748,
+     0.8740719839139002
+    ],
+    "largura_do_intervalo": 0.03346557310542552,
+    "leitura": "sensivel",
+    "entram": 0.9777499216546537,
+    "erro_de_entram": 0.004118620776722971,
+    "intervalo_95_de_entram": [
+     0.9696775732662983,
+     0.985822270043009
+    ],
+    "largura_do_intervalo_de_entram": 0.016144696776710807,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0022371364653243847
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "sinal": "dpo",
+    "empresa_anos": 4248,
+    "companhias": 456,
+    "taxa_antes": 0.06803201506591337,
+    "taxa_depois": 0.06803201506591337,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "sinal": "juro",
+    "empresa_anos": 3976,
+    "companhias": 437,
+    "taxa_antes": 0.375,
+    "taxa_depois": 0.375,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "sinal": "v1",
+    "empresa_anos": 4255,
+    "companhias": 457,
+    "taxa_antes": 0.4556991774383079,
+    "taxa_depois": 0.8989424206815512,
+    "diferenca": 0.44324324324324327,
+    "erro": 0.016422249315706672,
+    "intervalo_95": [
+     0.4110562260393206,
+     0.4754302604471659
+    ],
+    "largura_do_intervalo": 0.06437403440784524,
+    "leitura": "sensivel",
+    "entram": 0.8143350604490501,
+    "erro_de_entram": 0.019590835688472846,
+    "intervalo_95_de_entram": [
+     0.7759377280726014,
+     0.8527323928254988
+    ],
+    "largura_do_intervalo_de_entram": 0.07679466475289745,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "sinal": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "taxa_antes": 0.122869708631116,
+    "taxa_depois": 0.9956019791094007,
+    "diferenca": 0.8727322704782847,
+    "erro": 0.007607873927314482,
+    "intervalo_95": [
+     0.8578211115818271,
+     0.8876434293747424
+    ],
+    "largura_do_intervalo": 0.02982231779291536,
+    "leitura": "sensivel",
+    "entram": 0.9949858978376684,
+    "erro_de_entram": 0.001653390908913471,
+    "intervalo_95_de_entram": [
+     0.9917453112038321,
+     0.9982264844715047
+    ],
+    "largura_do_intervalo_de_entram": 0.006481173267672695,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "sinal": "dpo",
+    "empresa_anos": 4248,
+    "companhias": 456,
+    "taxa_antes": 0.06803201506591337,
+    "taxa_depois": 0.06803201506591337,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "sinal": "juro",
+    "empresa_anos": 3976,
+    "companhias": 437,
+    "taxa_antes": 0.375,
+    "taxa_depois": 0.375,
+    "diferenca": 0.0,
+    "erro": 0.0,
+    "intervalo_95": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo": 0.0,
+    "leitura": "sem_diferenca_distinguivel",
+    "entram": 0.0,
+    "erro_de_entram": 0.0,
+    "intervalo_95_de_entram": [
+     0.0,
+     0.0
+    ],
+    "largura_do_intervalo_de_entram": 0.0,
+    "reamostragens_sem_base_de_entram": 0,
+    "saem": 0.0
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "recorte_da_margem": {
+  "medidas": {
+   "celulas": [
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "v1",
+     "recorte": true,
+     "empresa_anos": 3831,
+     "companhias": 429,
+     "taxa_antes": 0.4544505351083268,
+     "taxa_depois": 0.7379274340903158,
+     "diferenca": 0.283476898981989,
+     "erro": 0.0152689313308242,
+     "intervalo_95": [
+      0.25355034349115835,
+      0.3134034544728197
+     ],
+     "largura_do_intervalo": 0.05985311098166133,
+     "leitura": "sensivel",
+     "entram": 0.5196172248803828,
+     "erro_de_entram": 0.023709542124688333,
+     "intervalo_95_de_entram": [
+      0.47314737622605835,
+      0.5660870735347071
+     ],
+     "largura_do_intervalo_de_entram": 0.09293969730864879,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "mscore",
+     "recorte": true,
+     "empresa_anos": 3283,
+     "companhias": 386,
+     "taxa_antes": 0.12123058178495279,
+     "taxa_depois": 0.6615900091379836,
+     "diferenca": 0.5403594273530308,
+     "erro": 0.01842620038145038,
+     "intervalo_95": [
+      0.5042447382334698,
+      0.5764741164725917
+     ],
+     "largura_do_intervalo": 0.07222937823912187,
+     "leitura": "sensivel",
+     "entram": 0.6152512998266898,
+     "erro_de_entram": 0.01998051796858181,
+     "intervalo_95_de_entram": [
+      0.576090204215814,
+      0.6544123954375656
+     ],
+     "largura_do_intervalo_de_entram": 0.07832219122175149,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.002512562814070352
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "dpo",
+     "recorte": true,
+     "empresa_anos": 3825,
+     "companhias": 429,
+     "taxa_antes": 0.06352941176470588,
+     "taxa_depois": 0.06352941176470588,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "juro",
+     "recorte": true,
+     "empresa_anos": 3578,
+     "companhias": 412,
+     "taxa_antes": 0.3767467859139184,
+     "taxa_depois": 0.3767467859139184,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "v1",
+     "recorte": true,
+     "empresa_anos": 3432,
+     "companhias": 397,
+     "taxa_antes": 0.45367132867132864,
+     "taxa_depois": 0.828088578088578,
+     "diferenca": 0.3744172494172494,
+     "erro": 0.01694307385285482,
+     "intervalo_95": [
+      0.34120943487825167,
+      0.40762506395624715
+     ],
+     "largura_do_intervalo": 0.06641562907799546,
+     "leitura": "sensivel",
+     "entram": 0.6858666666666666,
+     "erro_de_entram": 0.022875862958583813,
+     "intervalo_95_de_entram": [
+      0.6410307991525684,
+      0.7307025341807648
+     ],
+     "largura_do_intervalo_de_entram": 0.0896717350281963,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0006422607578676942
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "mscore",
+     "recorte": true,
+     "empresa_anos": 2932,
+     "companhias": 355,
+     "taxa_antes": 0.11971350613915416,
+     "taxa_depois": 0.8461800818553888,
+     "diferenca": 0.7264665757162347,
+     "erro": 0.014788104203009373,
+     "intervalo_95": [
+      0.697482424078711,
+      0.7554507273537585
+     ],
+     "largura_do_intervalo": 0.05796830327504753,
+     "leitura": "sensivel",
+     "entram": 0.8264238667183262,
+     "erro_de_entram": 0.013667681270797897,
+     "intervalo_95_de_entram": [
+      0.7996357036753897,
+      0.8532120297612628
+     ],
+     "largura_do_intervalo_de_entram": 0.05357632608587302,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.008547008547008548
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "dpo",
+     "recorte": true,
+     "empresa_anos": 3426,
+     "companhias": 396,
+     "taxa_antes": 0.0595446584938704,
+     "taxa_depois": 0.0595446584938704,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "juro",
+     "recorte": true,
+     "empresa_anos": 3192,
+     "companhias": 380,
+     "taxa_antes": 0.37907268170426067,
+     "taxa_depois": 0.37907268170426067,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "v1",
+     "recorte": true,
+     "empresa_anos": 2176,
+     "companhias": 309,
+     "taxa_antes": 0.46691176470588236,
+     "taxa_depois": 0.8740808823529411,
+     "diferenca": 0.40716911764705876,
+     "erro": 0.020882204309085575,
+     "intervalo_95": [
+      0.3662407492834439,
+      0.4480974860106736
+     ],
+     "largura_do_intervalo": 0.08185673672722968,
+     "leitura": "sensivel",
+     "entram": 0.7637931034482759,
+     "erro_de_entram": 0.02768510538250803,
+     "intervalo_95_de_entram": [
+      0.7095312939903642,
+      0.8180549129061876
+     ],
+     "largura_do_intervalo_de_entram": 0.10852361891582345,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "mscore",
+     "recorte": true,
+     "empresa_anos": 1824,
+     "companhias": 271,
+     "taxa_antes": 0.1337719298245614,
+     "taxa_depois": 0.96875,
+     "diferenca": 0.8349780701754386,
+     "erro": 0.012525061433465497,
+     "intervalo_95": [
+      0.8104294008616946,
+      0.8595267394891826
+     ],
+     "largura_do_intervalo": 0.04909733862748798,
+     "leitura": "sensivel",
+     "entram": 0.9645569620253165,
+     "erro_de_entram": 0.0073022019413317525,
+     "intervalo_95_de_entram": [
+      0.9502449092124678,
+      0.9788690148381651
+     ],
+     "largura_do_intervalo_de_entram": 0.028624105625697394,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.004098360655737705
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "dpo",
+     "recorte": true,
+     "empresa_anos": 2171,
+     "companhias": 306,
+     "taxa_antes": 0.06080147397512667,
+     "taxa_depois": 0.06080147397512667,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "juro",
+     "recorte": true,
+     "empresa_anos": 1998,
+     "companhias": 292,
+     "taxa_antes": 0.3938938938938939,
+     "taxa_depois": 0.3938938938938939,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "v1",
+     "recorte": true,
+     "empresa_anos": 762,
+     "companhias": 161,
+     "taxa_antes": 0.489501312335958,
+     "taxa_depois": 0.8398950131233596,
+     "diferenca": 0.35039370078740156,
+     "erro": 0.03291386625916608,
+     "intervalo_95": [
+      0.285883708327468,
+      0.4149036932473351
+     ],
+     "largura_do_intervalo": 0.12901998491986716,
+     "leitura": "sensivel",
+     "entram": 0.6863753213367609,
+     "erro_de_entram": 0.04445887061398562,
+     "intervalo_95_de_entram": [
+      0.599237536140023,
+      0.7735131065334989
+     ],
+     "largura_do_intervalo_de_entram": 0.1742755703934759,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "mscore",
+     "recorte": true,
+     "empresa_anos": 584,
+     "companhias": 130,
+     "taxa_antes": 0.17636986301369864,
+     "taxa_depois": 0.9845890410958904,
+     "diferenca": 0.8082191780821918,
+     "erro": 0.0210479004840371,
+     "intervalo_95": [
+      0.7669660511832959,
+      0.8494723049810877
+     ],
+     "largura_do_intervalo": 0.08250625379779175,
+     "leitura": "sensivel",
+     "entram": 0.9812889812889813,
+     "erro_de_entram": 0.007383509149676371,
+     "intervalo_95_de_entram": [
+      0.9668175692760937,
+      0.9957603933018689
+     ],
+     "largura_do_intervalo_de_entram": 0.028942824025775287,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "dpo",
+     "recorte": true,
+     "empresa_anos": 756,
+     "companhias": 157,
+     "taxa_antes": 0.07142857142857142,
+     "taxa_depois": 0.07142857142857142,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "juro",
+     "recorte": true,
+     "empresa_anos": 653,
+     "companhias": 145,
+     "taxa_antes": 0.43032159264931086,
+     "taxa_depois": 0.43032159264931086,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "contagem": {
+   "celulas": [
+    {
+     "exercicio": 2010,
+     "tamanho": 0.01,
+     "companhias": 213,
+     "elegiveis": 241,
+     "no_recorte": 213
+    },
+    {
+     "exercicio": 2011,
+     "tamanho": 0.01,
+     "companhias": 234,
+     "elegiveis": 256,
+     "no_recorte": 234
+    },
+    {
+     "exercicio": 2012,
+     "tamanho": 0.01,
+     "companhias": 245,
+     "elegiveis": 270,
+     "no_recorte": 245
+    },
+    {
+     "exercicio": 2013,
+     "tamanho": 0.01,
+     "companhias": 255,
+     "elegiveis": 292,
+     "no_recorte": 257
+    },
+    {
+     "exercicio": 2014,
+     "tamanho": 0.01,
+     "companhias": 253,
+     "elegiveis": 286,
+     "no_recorte": 253
+    },
+    {
+     "exercicio": 2015,
+     "tamanho": 0.01,
+     "companhias": 263,
+     "elegiveis": 291,
+     "no_recorte": 263
+    },
+    {
+     "exercicio": 2016,
+     "tamanho": 0.01,
+     "companhias": 260,
+     "elegiveis": 296,
+     "no_recorte": 260
+    },
+    {
+     "exercicio": 2017,
+     "tamanho": 0.01,
+     "companhias": 280,
+     "elegiveis": 309,
+     "no_recorte": 280
+    },
+    {
+     "exercicio": 2018,
+     "tamanho": 0.01,
+     "companhias": 281,
+     "elegiveis": 301,
+     "no_recorte": 281
+    },
+    {
+     "exercicio": 2019,
+     "tamanho": 0.01,
+     "companhias": 288,
+     "elegiveis": 313,
+     "no_recorte": 288
+    },
+    {
+     "exercicio": 2020,
+     "tamanho": 0.01,
+     "companhias": 325,
+     "elegiveis": 363,
+     "no_recorte": 325
+    },
+    {
+     "exercicio": 2021,
+     "tamanho": 0.01,
+     "companhias": 320,
+     "elegiveis": 360,
+     "no_recorte": 320
+    },
+    {
+     "exercicio": 2022,
+     "tamanho": 0.01,
+     "companhias": 315,
+     "elegiveis": 346,
+     "no_recorte": 315
+    },
+    {
+     "exercicio": 2023,
+     "tamanho": 0.01,
+     "companhias": 298,
+     "elegiveis": 333,
+     "no_recorte": 298
+    },
+    {
+     "exercicio": 2010,
+     "tamanho": 0.02,
+     "companhias": 191,
+     "elegiveis": 241,
+     "no_recorte": 191
+    },
+    {
+     "exercicio": 2011,
+     "tamanho": 0.02,
+     "companhias": 213,
+     "elegiveis": 256,
+     "no_recorte": 213
+    },
+    {
+     "exercicio": 2012,
+     "tamanho": 0.02,
+     "companhias": 227,
+     "elegiveis": 270,
+     "no_recorte": 227
+    },
+    {
+     "exercicio": 2013,
+     "tamanho": 0.02,
+     "companhias": 233,
+     "elegiveis": 292,
+     "no_recorte": 234
+    },
+    {
+     "exercicio": 2014,
+     "tamanho": 0.02,
+     "companhias": 225,
+     "elegiveis": 286,
+     "no_recorte": 225
+    },
+    {
+     "exercicio": 2015,
+     "tamanho": 0.02,
+     "companhias": 234,
+     "elegiveis": 291,
+     "no_recorte": 234
+    },
+    {
+     "exercicio": 2016,
+     "tamanho": 0.02,
+     "companhias": 232,
+     "elegiveis": 296,
+     "no_recorte": 232
+    },
+    {
+     "exercicio": 2017,
+     "tamanho": 0.02,
+     "companhias": 247,
+     "elegiveis": 309,
+     "no_recorte": 247
+    },
+    {
+     "exercicio": 2018,
+     "tamanho": 0.02,
+     "companhias": 247,
+     "elegiveis": 301,
+     "no_recorte": 247
+    },
+    {
+     "exercicio": 2019,
+     "tamanho": 0.02,
+     "companhias": 252,
+     "elegiveis": 313,
+     "no_recorte": 252
+    },
+    {
+     "exercicio": 2020,
+     "tamanho": 0.02,
+     "companhias": 291,
+     "elegiveis": 363,
+     "no_recorte": 291
+    },
+    {
+     "exercicio": 2021,
+     "tamanho": 0.02,
+     "companhias": 292,
+     "elegiveis": 360,
+     "no_recorte": 292
+    },
+    {
+     "exercicio": 2022,
+     "tamanho": 0.02,
+     "companhias": 280,
+     "elegiveis": 346,
+     "no_recorte": 280
+    },
+    {
+     "exercicio": 2023,
+     "tamanho": 0.02,
+     "companhias": 268,
+     "elegiveis": 333,
+     "no_recorte": 268
+    },
+    {
+     "exercicio": 2010,
+     "tamanho": 0.05,
+     "companhias": 125,
+     "elegiveis": 241,
+     "no_recorte": 125
+    },
+    {
+     "exercicio": 2011,
+     "tamanho": 0.05,
+     "companhias": 138,
+     "elegiveis": 256,
+     "no_recorte": 138
+    },
+    {
+     "exercicio": 2012,
+     "tamanho": 0.05,
+     "companhias": 148,
+     "elegiveis": 270,
+     "no_recorte": 148
+    },
+    {
+     "exercicio": 2013,
+     "tamanho": 0.05,
+     "companhias": 150,
+     "elegiveis": 292,
+     "no_recorte": 150
+    },
+    {
+     "exercicio": 2014,
+     "tamanho": 0.05,
+     "companhias": 144,
+     "elegiveis": 286,
+     "no_recorte": 144
+    },
+    {
+     "exercicio": 2015,
+     "tamanho": 0.05,
+     "companhias": 143,
+     "elegiveis": 291,
+     "no_recorte": 143
+    },
+    {
+     "exercicio": 2016,
+     "tamanho": 0.05,
+     "companhias": 133,
+     "elegiveis": 296,
+     "no_recorte": 133
+    },
+    {
+     "exercicio": 2017,
+     "tamanho": 0.05,
+     "companhias": 156,
+     "elegiveis": 309,
+     "no_recorte": 156
+    },
+    {
+     "exercicio": 2018,
+     "tamanho": 0.05,
+     "companhias": 162,
+     "elegiveis": 301,
+     "no_recorte": 162
+    },
+    {
+     "exercicio": 2019,
+     "tamanho": 0.05,
+     "companhias": 170,
+     "elegiveis": 313,
+     "no_recorte": 170
+    },
+    {
+     "exercicio": 2020,
+     "tamanho": 0.05,
+     "companhias": 182,
+     "elegiveis": 363,
+     "no_recorte": 182
+    },
+    {
+     "exercicio": 2021,
+     "tamanho": 0.05,
+     "companhias": 188,
+     "elegiveis": 360,
+     "no_recorte": 188
+    },
+    {
+     "exercicio": 2022,
+     "tamanho": 0.05,
+     "companhias": 181,
+     "elegiveis": 346,
+     "no_recorte": 181
+    },
+    {
+     "exercicio": 2023,
+     "tamanho": 0.05,
+     "companhias": 157,
+     "elegiveis": 333,
+     "no_recorte": 157
+    },
+    {
+     "exercicio": 2010,
+     "tamanho": 0.1,
+     "companhias": 46,
+     "elegiveis": 241,
+     "no_recorte": 46
+    },
+    {
+     "exercicio": 2011,
+     "tamanho": 0.1,
+     "companhias": 47,
+     "elegiveis": 256,
+     "no_recorte": 47
+    },
+    {
+     "exercicio": 2012,
+     "tamanho": 0.1,
+     "companhias": 54,
+     "elegiveis": 270,
+     "no_recorte": 54
+    },
+    {
+     "exercicio": 2013,
+     "tamanho": 0.1,
+     "companhias": 53,
+     "elegiveis": 292,
+     "no_recorte": 53
+    },
+    {
+     "exercicio": 2014,
+     "tamanho": 0.1,
+     "companhias": 53,
+     "elegiveis": 286,
+     "no_recorte": 53
+    },
+    {
+     "exercicio": 2015,
+     "tamanho": 0.1,
+     "companhias": 52,
+     "elegiveis": 291,
+     "no_recorte": 52
+    },
+    {
+     "exercicio": 2016,
+     "tamanho": 0.1,
+     "companhias": 44,
+     "elegiveis": 296,
+     "no_recorte": 44
+    },
+    {
+     "exercicio": 2017,
+     "tamanho": 0.1,
+     "companhias": 54,
+     "elegiveis": 309,
+     "no_recorte": 54
+    },
+    {
+     "exercicio": 2018,
+     "tamanho": 0.1,
+     "companhias": 55,
+     "elegiveis": 301,
+     "no_recorte": 55
+    },
+    {
+     "exercicio": 2019,
+     "tamanho": 0.1,
+     "companhias": 56,
+     "elegiveis": 313,
+     "no_recorte": 56
+    },
+    {
+     "exercicio": 2020,
+     "tamanho": 0.1,
+     "companhias": 66,
+     "elegiveis": 363,
+     "no_recorte": 66
+    },
+    {
+     "exercicio": 2021,
+     "tamanho": 0.1,
+     "companhias": 70,
+     "elegiveis": 360,
+     "no_recorte": 70
+    },
+    {
+     "exercicio": 2022,
+     "tamanho": 0.1,
+     "companhias": 62,
+     "elegiveis": 346,
+     "no_recorte": 62
+    },
+    {
+     "exercicio": 2023,
+     "tamanho": 0.1,
+     "companhias": 50,
+     "elegiveis": 333,
+     "no_recorte": 50
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "intersecao": {
+  "empresa_anos": 1633,
+  "companhias": 339,
+  "medidas": {
+   "celulas": [
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.5453431372549019,
+     "diferenca": 0.008578431372548989,
+     "erro": 0.0022144637840011984,
+     "intervalo_95": [
+      0.004238162110838356,
+      0.012918700634259622
+     ],
+     "largura_do_intervalo": 0.008680538523421266,
+     "leitura": "sensivel",
+     "entram": 0.018518518518518517,
+     "erro_de_entram": 0.004712284163906866,
+     "intervalo_95_de_entram": [
+      0.00928261127234262,
+      0.027754425764694415
+     ],
+     "largura_do_intervalo_de_entram": 0.018471814492351794,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.5551470588235294,
+     "diferenca": 0.018382352941176516,
+     "erro": 0.004015859679619953,
+     "intervalo_95": [
+      0.01051141260215485,
+      0.02625329328019818
+     ],
+     "largura_do_intervalo": 0.015741880678043333,
+     "leitura": "sensivel",
+     "entram": 0.042328042328042326,
+     "erro_de_entram": 0.00848304721741392,
+     "intervalo_95_de_entram": [
+      0.025701575302758323,
+      0.05895450935332633
+     ],
+     "largura_do_intervalo_de_entram": 0.033252934050568006,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.00228310502283105
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.7383578431372549,
+     "diferenca": 0.20159313725490202,
+     "erro": 0.01568707248257833,
+     "intervalo_95": [
+      0.17084704016617916,
+      0.23233923434362488
+     ],
+     "largura_do_intervalo": 0.06149219417744571,
+     "leitura": "sensivel",
+     "entram": 0.4351851851851852,
+     "erro_de_entram": 0.030312580588437683,
+     "intervalo_95_de_entram": [
+      0.37577361895337935,
+      0.494596751416991
+     ],
+     "largura_do_intervalo_de_entram": 0.1188231324636116,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.17064352856109907,
+     "diferenca": 0.014461315979754169,
+     "erro": 0.0031497852651153116,
+     "intervalo_95": [
+      0.008287850301093214,
+      0.020634781658415126
+     ],
+     "largura_do_intervalo": 0.01234693135732191,
+     "leitura": "sensivel",
+     "entram": 0.01713796058269066,
+     "erro_de_entram": 0.003768456036680166,
+     "intervalo_95_de_entram": [
+      0.009751922473474985,
+      0.024523998691906336
+     ],
+     "largura_do_intervalo_de_entram": 0.014772076218431353,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.19016630513376717,
+     "diferenca": 0.03398409255242227,
+     "erro": 0.005893428706283505,
+     "intervalo_95": [
+      0.022433184542652116,
+      0.045535000562192424
+     ],
+     "largura_do_intervalo": 0.023101816019540304,
+     "leitura": "sensivel",
+     "entram": 0.04284490145672665,
+     "erro_de_entram": 0.006979190864104455,
+     "intervalo_95_de_entram": [
+      0.02916593872185094,
+      0.05652386419160235
+     ],
+     "largura_do_intervalo_de_entram": 0.027357925469751417,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.013888888888888888
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.6384671005061461,
+     "diferenca": 0.4822848879248012,
+     "erro": 0.021384256166193535,
+     "intervalo_95": [
+      0.4403725160028833,
+      0.524197259846719
+     ],
+     "largura_do_intervalo": 0.08382474384383579,
+     "leitura": "sensivel",
+     "entram": 0.5715509854327335,
+     "erro_de_entram": 0.025234589010332615,
+     "intervalo_95_de_entram": [
+      0.5220920998078113,
+      0.6210098710576557
+     ],
+     "largura_do_intervalo_de_entram": 0.09891777124984431,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.5508578431372549,
+     "diferenca": 0.014093137254902022,
+     "erro": 0.003267028215502769,
+     "intervalo_95": [
+      0.007689879616040434,
+      0.02049639489376361
+     ],
+     "largura_do_intervalo": 0.012806515277723175,
+     "leitura": "sensivel",
+     "entram": 0.03042328042328042,
+     "erro_de_entram": 0.006900195659519205,
+     "intervalo_95_de_entram": [
+      0.016899145444343178,
+      0.043947415402217666
+     ],
+     "largura_do_intervalo_de_entram": 0.027048269957874488,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.5704656862745098,
+     "diferenca": 0.033700980392156854,
+     "erro": 0.005232216717047433,
+     "intervalo_95": [
+      0.02344602406743549,
+      0.04395593671687822
+     ],
+     "largura_do_intervalo": 0.02050991264944273,
+     "leitura": "sensivel",
+     "entram": 0.07539682539682539,
+     "erro_de_entram": 0.010950758254278284,
+     "intervalo_95_de_entram": [
+      0.05393373361503524,
+      0.09685991717861554
+     ],
+     "largura_do_intervalo_de_entram": 0.04292618356358029,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.00228310502283105
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.8296568627450981,
+     "diferenca": 0.29289215686274517,
+     "erro": 0.01882668128673634,
+     "intervalo_95": [
+      0.25599253959232776,
+      0.3297917741331626
+     ],
+     "largura_do_intervalo": 0.07379923454083484,
+     "leitura": "sensivel",
+     "entram": 0.6322751322751323,
+     "erro_de_entram": 0.031117074173970923,
+     "intervalo_95_de_entram": [
+      0.5712867875898879,
+      0.6932634769603767
+     ],
+     "largura_do_intervalo_de_entram": 0.12197668937048889,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.18148951554591466,
+     "diferenca": 0.02530730296456976,
+     "erro": 0.004325521974757021,
+     "intervalo_95": [
+      0.016829435679709428,
+      0.03378517024943009
+     ],
+     "largura_do_intervalo": 0.016955734569720667,
+     "leitura": "sensivel",
+     "entram": 0.029991431019708654,
+     "erro_de_entram": 0.005193026026021863,
+     "intervalo_95_de_entram": [
+      0.01981328703792664,
+      0.04016957500149067
+     ],
+     "largura_do_intervalo_de_entram": 0.020356287963564024,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.22559652928416485,
+     "diferenca": 0.06941431670281994,
+     "erro": 0.008014787310423419,
+     "intervalo_95": [
+      0.0537056222306414,
+      0.08512301117499849
+     ],
+     "largura_do_intervalo": 0.03141738894435708,
+     "leitura": "sensivel",
+     "entram": 0.08483290488431877,
+     "erro_de_entram": 0.009738675165925272,
+     "intervalo_95_de_entram": [
+      0.06574545230197061,
+      0.10392035746666693
+     ],
+     "largura_do_intervalo_de_entram": 0.03817490516469633,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.013888888888888888
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.8496023138105567,
+     "diferenca": 0.6934201012292118,
+     "erro": 0.01750991198525415,
+     "intervalo_95": [
+      0.6591013043656475,
+      0.7277388980927761
+     ],
+     "largura_do_intervalo": 0.06863759372712873,
+     "leitura": "sensivel",
+     "entram": 0.8217652099400171,
+     "erro_de_entram": 0.017013076444218858,
+     "intervalo_95_de_entram": [
+      0.7884201928431214,
+      0.8551102270369129
+     ],
+     "largura_do_intervalo_de_entram": 0.06669003419379144,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.5741421568627451,
+     "diferenca": 0.037377450980392135,
+     "erro": 0.005719684172596992,
+     "intervalo_95": [
+      0.026167075999158254,
+      0.048587825961626016
+     ],
+     "largura_do_intervalo": 0.022420749962467762,
+     "leitura": "sensivel",
+     "entram": 0.08068783068783068,
+     "erro_de_entram": 0.011514354622852201,
+     "intervalo_95_de_entram": [
+      0.058120110321818096,
+      0.10325555105384326
+     ],
+     "largura_do_intervalo_de_entram": 0.045135440732025175,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.6470588235294118,
+     "diferenca": 0.11029411764705888,
+     "erro": 0.011360423706596297,
+     "intervalo_95": [
+      0.08802809633301512,
+      0.13256013896110264
+     ],
+     "largura_do_intervalo": 0.04453204262808753,
+     "leitura": "sensivel",
+     "entram": 0.24074074074074073,
+     "erro_de_entram": 0.022184315766355222,
+     "intervalo_95_de_entram": [
+      0.1972602808170204,
+      0.28422120066446105
+     ],
+     "largura_do_intervalo_de_entram": 0.08696091984744063,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.00228310502283105
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.8946078431372549,
+     "diferenca": 0.357843137254902,
+     "erro": 0.022409220536878136,
+     "intervalo_95": [
+      0.3139218720810055,
+      0.4017644024287985
+     ],
+     "largura_do_intervalo": 0.08784253034779295,
+     "leitura": "sensivel",
+     "entram": 0.7724867724867724,
+     "erro_de_entram": 0.03289237944384705,
+     "intervalo_95_de_entram": [
+      0.7080188934110067,
+      0.8369546515625382
+     ],
+     "largura_do_intervalo_de_entram": 0.12893575815153163,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.2393347794649313,
+     "diferenca": 0.08315256688358641,
+     "erro": 0.007826657414833594,
+     "intervalo_95": [
+      0.0678126002311792,
+      0.09849253353599362
+     ],
+     "largura_do_intervalo": 0.03067993330481441,
+     "leitura": "sensivel",
+     "entram": 0.09854327335047129,
+     "erro_de_entram": 0.00941943963782762,
+     "intervalo_95_de_entram": [
+      0.08008151090578015,
+      0.11700503579516243
+     ],
+     "largura_do_intervalo_de_entram": 0.03692352488938228,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.40997830802603036,
+     "diferenca": 0.25379609544468545,
+     "erro": 0.014845656534258928,
+     "intervalo_95": [
+      0.22469914331068624,
+      0.28289304757868466
+     ],
+     "largura_do_intervalo": 0.05819390426799842,
+     "leitura": "sensivel",
+     "entram": 0.30248500428449016,
+     "erro_de_entram": 0.01797822264447338,
+     "intervalo_95_de_entram": [
+      0.26724833539527987,
+      0.33772167317370044
+     ],
+     "largura_do_intervalo_de_entram": 0.07047333777842053,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.009259259259259259
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.9855386840202458,
+     "diferenca": 0.8293564714389009,
+     "erro": 0.012734164259805707,
+     "intervalo_95": [
+      0.8043979681164646,
+      0.8543149747613372
+     ],
+     "largura_do_intervalo": 0.049917006644872676,
+     "leitura": "sensivel",
+     "entram": 0.9828620394173093,
+     "erro_de_entram": 0.0044696087175160265,
+     "intervalo_95_de_entram": [
+      0.9741017673059916,
+      0.991622311528627
+     ],
+     "largura_do_intervalo_de_entram": 0.01752054422263534,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.6292892156862745,
+     "diferenca": 0.09252450980392157,
+     "erro": 0.00944225086932261,
+     "intervalo_95": [
+      0.07401803816705724,
+      0.11103098144078591
+     ],
+     "largura_do_intervalo": 0.03701294327372866,
+     "leitura": "sensivel",
+     "entram": 0.19973544973544974,
+     "erro_de_entram": 0.018657355914390193,
+     "intervalo_95_de_entram": [
+      0.1631677040964996,
+      0.23630319537439987
+     ],
+     "largura_do_intervalo_de_entram": 0.07313549127790027,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.7677696078431373,
+     "diferenca": 0.23100490196078438,
+     "erro": 0.016462367462805404,
+     "intervalo_95": [
+      0.19873925463342176,
+      0.26327054928814697
+     ],
+     "largura_do_intervalo": 0.06453129465472522,
+     "leitura": "sensivel",
+     "entram": 0.5,
+     "erro_de_entram": 0.029234340469322974,
+     "intervalo_95_de_entram": [
+      0.4427017455683452,
+      0.5572982544316548
+     ],
+     "largura_do_intervalo_de_entram": 0.11459650886330959,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.001141552511415525
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "v1",
+     "empresa_anos": 1632,
+     "companhias": 339,
+     "taxa_antes": 0.5367647058823529,
+     "taxa_depois": 0.9013480392156863,
+     "diferenca": 0.36458333333333337,
+     "erro": 0.02257673233096306,
+     "intervalo_95": [
+      0.3203337510760448,
+      0.40883291559062196
+     ],
+     "largura_do_intervalo": 0.08849916451457723,
+     "leitura": "sensivel",
+     "entram": 0.7870370370370371,
+     "erro_de_entram": 0.03287681526174922,
+     "intervalo_95_de_entram": [
+      0.7225996631976318,
+      0.8514744108764424
+     ],
+     "largura_do_intervalo_de_entram": 0.12887474767881052,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.37020968908170643,
+     "diferenca": 0.21402747650036152,
+     "erro": 0.012246374188793041,
+     "intervalo_95": [
+      0.19002502414912625,
+      0.2380299288515968
+     ],
+     "largura_do_intervalo": 0.04800490470247055,
+     "leitura": "sensivel",
+     "entram": 0.2536418166238218,
+     "erro_de_entram": 0.014989029440988073,
+     "intervalo_95_de_entram": [
+      0.22426385875627464,
+      0.28301977449136895
+     ],
+     "largura_do_intervalo_de_entram": 0.05875591573509431,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.6861894432393347,
+     "diferenca": 0.5300072306579898,
+     "erro": 0.017395113671643005,
+     "intervalo_95": [
+      0.49591343435458923,
+      0.5641010269613904
+     ],
+     "largura_do_intervalo": 0.06818759260680117,
+     "leitura": "sensivel",
+     "entram": 0.6289631533847472,
+     "erro_de_entram": 0.019858304790418616,
+     "intervalo_95_de_entram": [
+      0.5900415912015075,
+      0.6678847155679869
+     ],
+     "largura_do_intervalo_de_entram": 0.07784312436647942,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.004629629629629629
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "mscore",
+     "empresa_anos": 1383,
+     "companhias": 290,
+     "taxa_antes": 0.1561822125813449,
+     "taxa_depois": 0.9978308026030369,
+     "diferenca": 0.841648590021692,
+     "erro": 0.01190061615889722,
+     "intervalo_95": [
+      0.818323810956418,
+      0.864973369086966
+     ],
+     "largura_do_intervalo": 0.046649558130547886,
+     "leitura": "sensivel",
+     "entram": 0.9974293059125964,
+     "erro_de_entram": 0.0014836554427745759,
+     "intervalo_95_de_entram": [
+      0.9945213946792913,
+      1.0003372171459013
+     ],
+     "largura_do_intervalo_de_entram": 0.00581582246660999,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "dpo",
+     "empresa_anos": 1627,
+     "companhias": 336,
+     "taxa_antes": 0.054701905347264906,
+     "taxa_depois": 0.054701905347264906,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "sinal": "juro",
+     "empresa_anos": 1468,
+     "companhias": 317,
+     "taxa_antes": 0.49114441416893734,
+     "taxa_depois": 0.49114441416893734,
+     "diferenca": 0.0,
+     "erro": 0.0,
+     "intervalo_95": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo": 0.0,
+     "leitura": "sem_diferenca_distinguivel",
+     "entram": 0.0,
+     "erro_de_entram": 0.0,
+     "intervalo_95_de_entram": [
+      0.0,
+      0.0
+     ],
+     "largura_do_intervalo_de_entram": 0.0,
+     "reamostragens_sem_base_de_entram": 0,
+     "saem": 0.0
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "v1_por_exercicio": {
+  "por_exercicio": {
+   "celulas": [
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2010,
+     "companhias": 200,
+     "empresa_anos": 200,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2011,
+     "companhias": 201,
+     "empresa_anos": 202,
+     "diferenca": 0.014851485148514754
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2012,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2013,
+     "companhias": 176,
+     "empresa_anos": 176,
+     "diferenca": 0.005681818181818232
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2014,
+     "companhias": 156,
+     "empresa_anos": 156,
+     "diferenca": 0.012820512820512886
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2015,
+     "companhias": 170,
+     "empresa_anos": 170,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2016,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2017,
+     "companhias": 177,
+     "empresa_anos": 177,
+     "diferenca": 0.005649717514124242
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2018,
+     "companhias": 196,
+     "empresa_anos": 196,
+     "diferenca": 0.005102040816326592
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2019,
+     "companhias": 186,
+     "empresa_anos": 186,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2020,
+     "companhias": 261,
+     "empresa_anos": 261,
+     "diferenca": 0.00766283524904221
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2021,
+     "companhias": 298,
+     "empresa_anos": 299,
+     "diferenca": 0.01672240802675584
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2022,
+     "companhias": 269,
+     "empresa_anos": 269,
+     "diferenca": 0.0037174721189591198
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.01,
+     "exercicio": 2023,
+     "companhias": 243,
+     "empresa_anos": 244,
+     "diferenca": 0.008196721311475419
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2010,
+     "companhias": 200,
+     "empresa_anos": 200,
+     "diferenca": 0.010000000000000009
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2011,
+     "companhias": 201,
+     "empresa_anos": 202,
+     "diferenca": 0.014851485148514754
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2012,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.0060606060606061
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2013,
+     "companhias": 176,
+     "empresa_anos": 176,
+     "diferenca": 0.011363636363636354
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2014,
+     "companhias": 156,
+     "empresa_anos": 156,
+     "diferenca": 0.012820512820512886
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2015,
+     "companhias": 170,
+     "empresa_anos": 170,
+     "diferenca": 0.00588235294117645
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2016,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.0060606060606061
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2017,
+     "companhias": 177,
+     "empresa_anos": 177,
+     "diferenca": 0.005649717514124242
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2018,
+     "companhias": 196,
+     "empresa_anos": 196,
+     "diferenca": 0.010204081632653073
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2019,
+     "companhias": 186,
+     "empresa_anos": 186,
+     "diferenca": 0.0
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2020,
+     "companhias": 261,
+     "empresa_anos": 261,
+     "diferenca": 0.011494252873563315
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2021,
+     "companhias": 298,
+     "empresa_anos": 299,
+     "diferenca": 0.01672240802675584
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2022,
+     "companhias": 269,
+     "empresa_anos": 269,
+     "diferenca": 0.0037174721189591198
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.02,
+     "exercicio": 2023,
+     "companhias": 243,
+     "empresa_anos": 244,
+     "diferenca": 0.016393442622950838
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2010,
+     "companhias": 200,
+     "empresa_anos": 200,
+     "diferenca": 0.03500000000000003
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2011,
+     "companhias": 201,
+     "empresa_anos": 202,
+     "diferenca": 0.04950495049504944
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2012,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.036363636363636376
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2013,
+     "companhias": 176,
+     "empresa_anos": 176,
+     "diferenca": 0.011363636363636354
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2014,
+     "companhias": 156,
+     "empresa_anos": 156,
+     "diferenca": 0.03205128205128205
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2015,
+     "companhias": 170,
+     "empresa_anos": 170,
+     "diferenca": 0.02352941176470591
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2016,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.018181818181818188
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2017,
+     "companhias": 177,
+     "empresa_anos": 177,
+     "diferenca": 0.02259887005649719
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2018,
+     "companhias": 196,
+     "empresa_anos": 196,
+     "diferenca": 0.030612244897959218
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2019,
+     "companhias": 186,
+     "empresa_anos": 186,
+     "diferenca": 0.010752688172043001
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2020,
+     "companhias": 261,
+     "empresa_anos": 261,
+     "diferenca": 0.019157088122605415
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2021,
+     "companhias": 298,
+     "empresa_anos": 299,
+     "diferenca": 0.04013377926421402
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2022,
+     "companhias": 269,
+     "empresa_anos": 269,
+     "diferenca": 0.014869888475836479
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.05,
+     "exercicio": 2023,
+     "companhias": 243,
+     "empresa_anos": 244,
+     "diferenca": 0.04508196721311475
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2010,
+     "companhias": 200,
+     "empresa_anos": 200,
+     "diferenca": 0.08500000000000008
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2011,
+     "companhias": 201,
+     "empresa_anos": 202,
+     "diferenca": 0.09405940594059403
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2012,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.06060606060606055
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2013,
+     "companhias": 176,
+     "empresa_anos": 176,
+     "diferenca": 0.0625
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2014,
+     "companhias": 156,
+     "empresa_anos": 156,
+     "diferenca": 0.05769230769230771
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2015,
+     "companhias": 170,
+     "empresa_anos": 170,
+     "diferenca": 0.04705882352941171
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2016,
+     "companhias": 165,
+     "empresa_anos": 165,
+     "diferenca": 0.030303030303030276
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2017,
+     "companhias": 177,
+     "empresa_anos": 177,
+     "diferenca": 0.09039548022598864
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2018,
+     "companhias": 196,
+     "empresa_anos": 196,
+     "diferenca": 0.056122448979591844
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2019,
+     "companhias": 186,
+     "empresa_anos": 186,
+     "diferenca": 0.053763440860215006
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2020,
+     "companhias": 261,
+     "empresa_anos": 261,
+     "diferenca": 0.06130268199233724
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2021,
+     "companhias": 298,
+     "empresa_anos": 299,
+     "diferenca": 0.10033444816053516
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2022,
+     "companhias": 269,
+     "empresa_anos": 269,
+     "diferenca": 0.06319702602230493
+    },
+    {
+     "mecanica": "despesa",
+     "tamanho": 0.1,
+     "exercicio": 2023,
+     "companhias": 243,
+     "empresa_anos": 244,
+     "diferenca": 0.08196721311475408
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2010,
+     "companhias": 405,
+     "empresa_anos": 405,
+     "diferenca": 0.024691358024691412
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2011,
+     "companhias": 423,
+     "empresa_anos": 424,
+     "diferenca": 0.03066037735849053
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2012,
+     "companhias": 426,
+     "empresa_anos": 426,
+     "diferenca": 0.023474178403755874
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2013,
+     "companhias": 441,
+     "empresa_anos": 443,
+     "diferenca": 0.040632054176072185
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2014,
+     "companhias": 432,
+     "empresa_anos": 432,
+     "diferenca": 0.048611111111111105
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2015,
+     "companhias": 439,
+     "empresa_anos": 439,
+     "diferenca": 0.03189066059225509
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2016,
+     "companhias": 430,
+     "empresa_anos": 430,
+     "diferenca": 0.048837209302325546
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2017,
+     "companhias": 452,
+     "empresa_anos": 452,
+     "diferenca": 0.03097345132743362
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2018,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.04921700223713643
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2019,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.03579418344519014
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2020,
+     "companhias": 539,
+     "empresa_anos": 539,
+     "diferenca": 0.04452690166975881
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2021,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.03220338983050841
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2022,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.04915254237288136
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.01,
+     "exercicio": 2023,
+     "companhias": 595,
+     "empresa_anos": 596,
+     "diferenca": 0.03859060402684561
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2010,
+     "companhias": 405,
+     "empresa_anos": 405,
+     "diferenca": 0.05925925925925929
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2011,
+     "companhias": 423,
+     "empresa_anos": 424,
+     "diferenca": 0.07075471698113212
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2012,
+     "companhias": 426,
+     "empresa_anos": 426,
+     "diferenca": 0.06103286384976525
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2013,
+     "companhias": 441,
+     "empresa_anos": 443,
+     "diferenca": 0.0722347629796839
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2014,
+     "companhias": 432,
+     "empresa_anos": 432,
+     "diferenca": 0.09490740740740738
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2015,
+     "companhias": 439,
+     "empresa_anos": 439,
+     "diferenca": 0.06833712984054663
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2016,
+     "companhias": 429,
+     "empresa_anos": 429,
+     "diferenca": 0.0815850815850816
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2017,
+     "companhias": 452,
+     "empresa_anos": 452,
+     "diferenca": 0.08628318584070793
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2018,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.08277404921700227
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2019,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.06487695749440714
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2020,
+     "companhias": 539,
+     "empresa_anos": 539,
+     "diferenca": 0.06679035250463816
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2021,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.07118644067796609
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2022,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.0898305084745763
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.02,
+     "exercicio": 2023,
+     "companhias": 595,
+     "empresa_anos": 596,
+     "diferenca": 0.08724832214765099
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2010,
+     "companhias": 405,
+     "empresa_anos": 405,
+     "diferenca": 0.15802469135802472
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2011,
+     "companhias": 423,
+     "empresa_anos": 424,
+     "diferenca": 0.214622641509434
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2012,
+     "companhias": 426,
+     "empresa_anos": 426,
+     "diferenca": 0.15962441314553988
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2013,
+     "companhias": 440,
+     "empresa_anos": 442,
+     "diferenca": 0.165158371040724
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2014,
+     "companhias": 432,
+     "empresa_anos": 432,
+     "diferenca": 0.16435185185185192
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2015,
+     "companhias": 439,
+     "empresa_anos": 439,
+     "diferenca": 0.1617312072892938
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2016,
+     "companhias": 429,
+     "empresa_anos": 429,
+     "diferenca": 0.1748251748251748
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2017,
+     "companhias": 452,
+     "empresa_anos": 452,
+     "diferenca": 0.19026548672566368
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2018,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.17002237136465326
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2019,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.15436241610738255
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2020,
+     "companhias": 539,
+     "empresa_anos": 539,
+     "diferenca": 0.13543599257884964
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2021,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.15932203389830502
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2022,
+     "companhias": 588,
+     "empresa_anos": 589,
+     "diferenca": 0.200339558573854
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.05,
+     "exercicio": 2023,
+     "companhias": 595,
+     "empresa_anos": 596,
+     "diferenca": 0.19798657718120805
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2010,
+     "companhias": 405,
+     "empresa_anos": 405,
+     "diferenca": 0.30370370370370375
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2011,
+     "companhias": 423,
+     "empresa_anos": 424,
+     "diferenca": 0.339622641509434
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2012,
+     "companhias": 426,
+     "empresa_anos": 426,
+     "diferenca": 0.27699530516431925
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2013,
+     "companhias": 440,
+     "empresa_anos": 442,
+     "diferenca": 0.2918552036199095
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2014,
+     "companhias": 432,
+     "empresa_anos": 432,
+     "diferenca": 0.3078703703703704
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2015,
+     "companhias": 439,
+     "empresa_anos": 439,
+     "diferenca": 0.25284738041002275
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2016,
+     "companhias": 429,
+     "empresa_anos": 429,
+     "diferenca": 0.30069930069930073
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2017,
+     "companhias": 452,
+     "empresa_anos": 452,
+     "diferenca": 0.32964601769911506
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2018,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.2751677852348994
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2019,
+     "companhias": 447,
+     "empresa_anos": 447,
+     "diferenca": 0.2639821029082774
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2020,
+     "companhias": 539,
+     "empresa_anos": 539,
+     "diferenca": 0.22634508348794058
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2021,
+     "companhias": 589,
+     "empresa_anos": 590,
+     "diferenca": 0.22881355932203384
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2022,
+     "companhias": 588,
+     "empresa_anos": 589,
+     "diferenca": 0.29032258064516137
+    },
+    {
+     "mecanica": "receita",
+     "tamanho": 0.1,
+     "exercicio": 2023,
+     "companhias": 595,
+     "empresa_anos": 596,
+     "diferenca": 0.3557046979865771
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2010,
+     "companhias": 241,
+     "empresa_anos": 241,
+     "diferenca": 0.2946058091286307
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2011,
+     "companhias": 256,
+     "empresa_anos": 256,
+     "diferenca": 0.37890625
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2012,
+     "companhias": 270,
+     "empresa_anos": 270,
+     "diferenca": 0.3074074074074074
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2013,
+     "companhias": 290,
+     "empresa_anos": 292,
+     "diferenca": 0.27739726027397255
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2014,
+     "companhias": 286,
+     "empresa_anos": 286,
+     "diferenca": 0.3286713286713287
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2015,
+     "companhias": 291,
+     "empresa_anos": 291,
+     "diferenca": 0.27491408934707906
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2016,
+     "companhias": 296,
+     "empresa_anos": 296,
+     "diferenca": 0.3040540540540541
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2017,
+     "companhias": 309,
+     "empresa_anos": 309,
+     "diferenca": 0.29126213592233013
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2018,
+     "companhias": 301,
+     "empresa_anos": 301,
+     "diferenca": 0.2558139534883721
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2019,
+     "companhias": 312,
+     "empresa_anos": 312,
+     "diferenca": 0.2628205128205129
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2020,
+     "companhias": 363,
+     "empresa_anos": 363,
+     "diferenca": 0.2341597796143251
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2021,
+     "companhias": 360,
+     "empresa_anos": 360,
+     "diferenca": 0.26388888888888895
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2022,
+     "companhias": 346,
+     "empresa_anos": 346,
+     "diferenca": 0.30924855491329484
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.01,
+     "exercicio": 2023,
+     "companhias": 331,
+     "empresa_anos": 332,
+     "diferenca": 0.3825301204819277
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2010,
+     "companhias": 241,
+     "empresa_anos": 241,
+     "diferenca": 0.3900414937759336
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2011,
+     "companhias": 256,
+     "empresa_anos": 256,
+     "diferenca": 0.49609375
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2012,
+     "companhias": 270,
+     "empresa_anos": 270,
+     "diferenca": 0.362962962962963
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2013,
+     "companhias": 290,
+     "empresa_anos": 292,
+     "diferenca": 0.39041095890410954
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2014,
+     "companhias": 286,
+     "empresa_anos": 286,
+     "diferenca": 0.43006993006993005
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2015,
+     "companhias": 291,
+     "empresa_anos": 291,
+     "diferenca": 0.3608247422680413
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2016,
+     "companhias": 296,
+     "empresa_anos": 296,
+     "diferenca": 0.40202702702702703
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2017,
+     "companhias": 309,
+     "empresa_anos": 309,
+     "diferenca": 0.41423948220064727
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2018,
+     "companhias": 301,
+     "empresa_anos": 301,
+     "diferenca": 0.34883720930232565
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2019,
+     "companhias": 312,
+     "empresa_anos": 312,
+     "diferenca": 0.34935897435897434
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2020,
+     "companhias": 363,
+     "empresa_anos": 363,
+     "diferenca": 0.2975206611570248
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2021,
+     "companhias": 360,
+     "empresa_anos": 360,
+     "diferenca": 0.30833333333333335
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2022,
+     "companhias": 346,
+     "empresa_anos": 346,
+     "diferenca": 0.3843930635838151
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.02,
+     "exercicio": 2023,
+     "companhias": 331,
+     "empresa_anos": 332,
+     "diferenca": 0.4969879518072289
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2010,
+     "companhias": 241,
+     "empresa_anos": 241,
+     "diferenca": 0.4356846473029046
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2011,
+     "companhias": 256,
+     "empresa_anos": 256,
+     "diferenca": 0.5234375
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2012,
+     "companhias": 270,
+     "empresa_anos": 270,
+     "diferenca": 0.40370370370370373
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2013,
+     "companhias": 290,
+     "empresa_anos": 292,
+     "diferenca": 0.4349315068493151
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2014,
+     "companhias": 286,
+     "empresa_anos": 286,
+     "diferenca": 0.5034965034965035
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2015,
+     "companhias": 291,
+     "empresa_anos": 291,
+     "diferenca": 0.4329896907216495
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2016,
+     "companhias": 296,
+     "empresa_anos": 296,
+     "diferenca": 0.49662162162162166
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2017,
+     "companhias": 309,
+     "empresa_anos": 309,
+     "diferenca": 0.46925566343042074
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2018,
+     "companhias": 301,
+     "empresa_anos": 301,
+     "diferenca": 0.4053156146179402
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2019,
+     "companhias": 312,
+     "empresa_anos": 312,
+     "diferenca": 0.39743589743589747
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2020,
+     "companhias": 363,
+     "empresa_anos": 363,
+     "diferenca": 0.347107438016529
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2021,
+     "companhias": 360,
+     "empresa_anos": 360,
+     "diferenca": 0.3222222222222223
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2022,
+     "companhias": 346,
+     "empresa_anos": 346,
+     "diferenca": 0.4335260115606937
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.05,
+     "exercicio": 2023,
+     "companhias": 331,
+     "empresa_anos": 332,
+     "diferenca": 0.5542168674698795
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2010,
+     "companhias": 241,
+     "empresa_anos": 241,
+     "diferenca": 0.4356846473029046
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2011,
+     "companhias": 256,
+     "empresa_anos": 256,
+     "diferenca": 0.53125
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2012,
+     "companhias": 270,
+     "empresa_anos": 270,
+     "diferenca": 0.41111111111111115
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2013,
+     "companhias": 290,
+     "empresa_anos": 292,
+     "diferenca": 0.44178082191780815
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2014,
+     "companhias": 286,
+     "empresa_anos": 286,
+     "diferenca": 0.5069930069930071
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2015,
+     "companhias": 291,
+     "empresa_anos": 291,
+     "diferenca": 0.43986254295532645
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2016,
+     "companhias": 296,
+     "empresa_anos": 296,
+     "diferenca": 0.5101351351351351
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2017,
+     "companhias": 309,
+     "empresa_anos": 309,
+     "diferenca": 0.4757281553398058
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2018,
+     "companhias": 301,
+     "empresa_anos": 301,
+     "diferenca": 0.4053156146179402
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2019,
+     "companhias": 312,
+     "empresa_anos": 312,
+     "diferenca": 0.40384615384615385
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2020,
+     "companhias": 363,
+     "empresa_anos": 363,
+     "diferenca": 0.35812672176308546
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2021,
+     "companhias": 360,
+     "empresa_anos": 360,
+     "diferenca": 0.3305555555555556
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2022,
+     "companhias": 346,
+     "empresa_anos": 346,
+     "diferenca": 0.43641618497109835
+    },
+    {
+     "mecanica": "margem",
+     "tamanho": 0.1,
+     "exercicio": 2023,
+     "companhias": 331,
+     "empresa_anos": 332,
+     "diferenca": 0.5602409638554217
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  },
+  "extremos": {
+   "despesa_0.01": {
+    "menor": {
+     "exercicio": 2010,
+     "diferenca": 0.0
+    },
+    "maior": {
+     "exercicio": 2021,
+     "diferenca": 0.01672240802675584
+    }
+   },
+   "despesa_0.02": {
+    "menor": {
+     "exercicio": 2019,
+     "diferenca": 0.0
+    },
+    "maior": {
+     "exercicio": 2021,
+     "diferenca": 0.01672240802675584
+    }
+   },
+   "despesa_0.05": {
+    "menor": {
+     "exercicio": 2019,
+     "diferenca": 0.010752688172043001
+    },
+    "maior": {
+     "exercicio": 2011,
+     "diferenca": 0.04950495049504944
+    }
+   },
+   "despesa_0.10": {
+    "menor": {
+     "exercicio": 2016,
+     "diferenca": 0.030303030303030276
+    },
+    "maior": {
+     "exercicio": 2021,
+     "diferenca": 0.10033444816053516
+    }
+   },
+   "receita_0.01": {
+    "menor": {
+     "exercicio": 2012,
+     "diferenca": 0.023474178403755874
+    },
+    "maior": {
+     "exercicio": 2018,
+     "diferenca": 0.04921700223713643
+    }
+   },
+   "receita_0.02": {
+    "menor": {
+     "exercicio": 2010,
+     "diferenca": 0.05925925925925929
+    },
+    "maior": {
+     "exercicio": 2014,
+     "diferenca": 0.09490740740740738
+    }
+   },
+   "receita_0.05": {
+    "menor": {
+     "exercicio": 2020,
+     "diferenca": 0.13543599257884964
+    },
+    "maior": {
+     "exercicio": 2011,
+     "diferenca": 0.214622641509434
+    }
+   },
+   "receita_0.10": {
+    "menor": {
+     "exercicio": 2020,
+     "diferenca": 0.22634508348794058
+    },
+    "maior": {
+     "exercicio": 2023,
+     "diferenca": 0.3557046979865771
+    }
+   },
+   "margem_0.01": {
+    "menor": {
+     "exercicio": 2020,
+     "diferenca": 0.2341597796143251
+    },
+    "maior": {
+     "exercicio": 2023,
+     "diferenca": 0.3825301204819277
+    }
+   },
+   "margem_0.02": {
+    "menor": {
+     "exercicio": 2020,
+     "diferenca": 0.2975206611570248
+    },
+    "maior": {
+     "exercicio": 2023,
+     "diferenca": 0.4969879518072289
+    }
+   },
+   "margem_0.05": {
+    "menor": {
+     "exercicio": 2021,
+     "diferenca": 0.3222222222222223
+    },
+    "maior": {
+     "exercicio": 2023,
+     "diferenca": 0.5542168674698795
+    }
+   },
+   "margem_0.10": {
+    "menor": {
+     "exercicio": 2021,
+     "diferenca": 0.3305555555555556
+    },
+    "maior": {
+     "exercicio": 2023,
+     "diferenca": 0.5602409638554217
+    }
+   }
+  }
+ },
+ "fora_da_medida": {
+  "despesa": {
+   "v1": {
+    "nao_calculavel_antes": 0,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "mscore": {
+    "nao_calculavel_antes": 554,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "dpo": {
+    "nao_calculavel_antes": 151,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "juro": {
+    "nao_calculavel_antes": 301,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   }
+  },
+  "receita": {
+   "v1": {
+    "nao_calculavel_antes": 0,
+    "saem_depois": {
+     "0.01": "menos de 5",
+     "0.02": "menos de 5",
+     "0.05": 5,
+     "0.10": 5
+    }
+   },
+   "mscore": {
+    "nao_calculavel_antes": 1272,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "dpo": {
+    "nao_calculavel_antes": 322,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "juro": {
+    "nao_calculavel_antes": 495,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   }
+  },
+  "margem": {
+   "v1": {
+    "nao_calculavel_antes": 0,
+    "saem_depois": {
+     "0.01": "menos de 5",
+     "0.02": "menos de 5",
+     "0.05": "menos de 5",
+     "0.10": "menos de 5"
+    }
+   },
+   "mscore": {
+    "nao_calculavel_antes": 619,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "dpo": {
+    "nao_calculavel_antes": 9,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   },
+   "juro": {
+    "nao_calculavel_antes": 281,
+    "saem_depois": {
+     "0.01": 0,
+     "0.02": 0,
+     "0.05": 0,
+     "0.10": 0
+    }
+   }
+  }
+ },
+ "tamanho_da_mudanca": {
+  "celulas": [
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "mediana": 0.048722218005057494,
+    "p10": 0.03523026709839887,
+    "p90": 0.060655887724789144
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "DSRI",
+    "empresa_anos": 2745,
+    "companhias": 611,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "GMI",
+    "empresa_anos": 2824,
+    "companhias": 632,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "AQI",
+    "empresa_anos": 2779,
+    "companhias": 619,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "SGI",
+    "empresa_anos": 2829,
+    "companhias": 633,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 2391,
+    "companhias": 538,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "SGAI",
+    "empresa_anos": 2788,
+    "companhias": 620,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "TATA",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "mediana": 0.009121321231358028,
+    "p10": 0.006000459827620448,
+    "p90": 0.011153913358556776
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.01,
+    "valor": "LVGI",
+    "empresa_anos": 2856,
+    "companhias": 642,
+    "mediana": -0.01697440208874379,
+    "p10": -0.037304024053855134,
+    "p90": -0.006963486684062992
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "mediana": 0.09744443601011521,
+    "p10": 0.07046053419679779,
+    "p90": 0.12131177544957797
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "DSRI",
+    "empresa_anos": 2745,
+    "companhias": 611,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "GMI",
+    "empresa_anos": 2824,
+    "companhias": 632,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "AQI",
+    "empresa_anos": 2779,
+    "companhias": 619,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "SGI",
+    "empresa_anos": 2829,
+    "companhias": 633,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 2391,
+    "companhias": 538,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "SGAI",
+    "empresa_anos": 2788,
+    "companhias": 620,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "TATA",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "mediana": 0.018242642462716056,
+    "p10": 0.012000919655240892,
+    "p90": 0.02230782671711356
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.02,
+    "valor": "LVGI",
+    "empresa_anos": 2856,
+    "companhias": 642,
+    "mediana": -0.03394880417748747,
+    "p10": -0.0746080481077101,
+    "p90": -0.013926973368126094
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "mediana": 0.24361109002528836,
+    "p10": 0.17615133549199452,
+    "p90": 0.3032794386239448
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "DSRI",
+    "empresa_anos": 2745,
+    "companhias": 611,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "GMI",
+    "empresa_anos": 2824,
+    "companhias": 632,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "AQI",
+    "empresa_anos": 2779,
+    "companhias": 619,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "SGI",
+    "empresa_anos": 2829,
+    "companhias": 633,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 2391,
+    "companhias": 538,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "SGAI",
+    "empresa_anos": 2788,
+    "companhias": 620,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "TATA",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "mediana": 0.045606606156790144,
+    "p10": 0.030002299138102217,
+    "p90": 0.05576956679278389
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.05,
+    "valor": "LVGI",
+    "empresa_anos": 2856,
+    "companhias": 642,
+    "mediana": -0.08487201044371873,
+    "p10": -0.18652012026927534,
+    "p90": -0.034817433420315236
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "mscore",
+    "empresa_anos": 2312,
+    "companhias": 517,
+    "mediana": 0.4872221800505767,
+    "p10": 0.3523026709839891,
+    "p90": 0.6065588772478896
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "DSRI",
+    "empresa_anos": 2745,
+    "companhias": 611,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "GMI",
+    "empresa_anos": 2824,
+    "companhias": 632,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "AQI",
+    "empresa_anos": 2779,
+    "companhias": 619,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "SGI",
+    "empresa_anos": 2829,
+    "companhias": 633,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 2391,
+    "companhias": 538,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "SGAI",
+    "empresa_anos": 2788,
+    "companhias": 620,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "TATA",
+    "empresa_anos": 2866,
+    "companhias": 650,
+    "mediana": 0.09121321231358029,
+    "p10": 0.060004598276204434,
+    "p90": 0.11153913358556777
+   },
+   {
+    "mecanica": "despesa",
+    "tamanho": 0.1,
+    "valor": "LVGI",
+    "empresa_anos": 2856,
+    "companhias": 642,
+    "mediana": -0.16974402088743729,
+    "p10": -0.37304024053855056,
+    "p90": -0.06963486684063064
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "mediana": 0.11773454823245322,
+    "p10": 0.0507510460173453,
+    "p90": 0.6254962319478279
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "DSRI",
+    "empresa_anos": 6424,
+    "companhias": 880,
+    "mediana": 0.07572948615921163,
+    "p10": 0.01570231231269008,
+    "p90": 0.5672316462495196
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "GMI",
+    "empresa_anos": 6569,
+    "companhias": 894,
+    "mediana": -0.029681134692713385,
+    "p10": -0.12888881096009425,
+    "p90": -0.002179315061067234
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "AQI",
+    "empresa_anos": 6509,
+    "companhias": 880,
+    "mediana": -0.009367141844825566,
+    "p10": -0.013346153224706336,
+    "p90": -0.0061276156445016165
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "SGI",
+    "empresa_anos": 6595,
+    "companhias": 896,
+    "mediana": 0.02127494189329937,
+    "p10": 0.008438083524750884,
+    "p90": 0.10496636407399465
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 5576,
+    "companhias": 760,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "SGAI",
+    "empresa_anos": 6498,
+    "companhias": 888,
+    "mediana": -0.018056242614158058,
+    "p10": -0.09785569786311993,
+    "p90": -0.006635188030583815
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "TATA",
+    "empresa_anos": 6660,
+    "companhias": 903,
+    "mediana": 0.0096399761698328,
+    "p10": 0.00672608873859399,
+    "p90": 0.012494685555813574
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.01,
+    "valor": "LVGI",
+    "empresa_anos": 6647,
+    "companhias": 900,
+    "mediana": -0.009304738984231342,
+    "p10": -0.012522988843167404,
+    "p90": -0.00644494686806054
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "mediana": 0.23532908384323625,
+    "p10": 0.10442519776743246,
+    "p90": 1.2187373726186594
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "DSRI",
+    "empresa_anos": 6424,
+    "companhias": 880,
+    "mediana": 0.148639544271847,
+    "p10": 0.030482736743836895,
+    "p90": 1.0786244969169907
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "GMI",
+    "empresa_anos": 6569,
+    "companhias": 894,
+    "mediana": -0.05625288868303946,
+    "p10": -0.22650132890888353,
+    "p90": -0.004453671378230488
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "AQI",
+    "empresa_anos": 6509,
+    "companhias": 880,
+    "mediana": -0.018553582266308766,
+    "p10": -0.026401272087741432,
+    "p90": -0.012160260981883565
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "SGI",
+    "empresa_anos": 6595,
+    "companhias": 896,
+    "mediana": 0.04254988378659874,
+    "p10": 0.016876167049501636,
+    "p90": 0.2099327281479893
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 5576,
+    "companhias": 760,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "SGAI",
+    "empresa_anos": 6498,
+    "companhias": 888,
+    "mediana": -0.03541935872688312,
+    "p10": -0.17971954925982292,
+    "p90": -0.013130848531213466
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "TATA",
+    "empresa_anos": 6660,
+    "companhias": 903,
+    "mediana": 0.0191016855703236,
+    "p10": 0.013357702194114892,
+    "p90": 0.024734657380804933
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.02,
+    "valor": "LVGI",
+    "empresa_anos": 6647,
+    "companhias": 900,
+    "mediana": -0.018435485174033817,
+    "p10": -0.024786894130505478,
+    "p90": -0.01278624250266899
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "mediana": 0.5807019240034064,
+    "p10": 0.2741687148343644,
+    "p90": 2.734682815607376
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "DSRI",
+    "empresa_anos": 6424,
+    "companhias": 880,
+    "mediana": 0.35324096137152416,
+    "p10": 0.07301189130164988,
+    "p90": 2.3110053427950685
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "GMI",
+    "empresa_anos": 6569,
+    "companhias": 894,
+    "mediana": -0.1219065412538316,
+    "p10": -0.41854952169784315,
+    "p90": -0.011964707802522626
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "AQI",
+    "empresa_anos": 6509,
+    "companhias": 880,
+    "mediana": -0.04512918509647945,
+    "p10": -0.06400205404328534,
+    "p90": -0.029765574845429965
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "SGI",
+    "empresa_anos": 6595,
+    "companhias": 896,
+    "mediana": 0.10637470946649685,
+    "p10": 0.04219041762375393,
+    "p90": 0.5248318203699734
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 5576,
+    "companhias": 760,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "SGAI",
+    "empresa_anos": 6498,
+    "companhias": 888,
+    "mediana": -0.08372079167698138,
+    "p10": -0.35577070244246406,
+    "p90": -0.031895396468349
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "TATA",
+    "empresa_anos": 6660,
+    "companhias": 903,
+    "mediana": 0.04647018465172433,
+    "p10": 0.03266688508076255,
+    "p90": 0.05990360409833812
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.05,
+    "valor": "LVGI",
+    "empresa_anos": 6647,
+    "companhias": 900,
+    "mediana": -0.044844187562200766,
+    "p10": -0.06002284370626998,
+    "p90": -0.031192400703176436
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "mscore",
+    "empresa_anos": 5390,
+    "companhias": 744,
+    "mediana": 1.150304008275,
+    "p10": 0.575876927736922,
+    "p90": 4.8628749097198325
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "DSRI",
+    "empresa_anos": 6424,
+    "companhias": 880,
+    "mediana": 0.6512790574155781,
+    "p10": 0.13300802649206953,
+    "p90": 3.8426701410018573
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "GMI",
+    "empresa_anos": 6569,
+    "companhias": 894,
+    "mediana": -0.20047670017625685,
+    "p10": -0.564081314776444,
+    "p90": -0.02217259918247853
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "AQI",
+    "empresa_anos": 6509,
+    "companhias": 880,
+    "mediana": -0.08637597306506462,
+    "p10": -0.12198496043021581,
+    "p90": -0.057414627887694476
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "SGI",
+    "empresa_anos": 6595,
+    "companhias": 896,
+    "mediana": 0.21274941893299348,
+    "p10": 0.08438083524750795,
+    "p90": 1.0496636407399467
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 5576,
+    "companhias": 760,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "SGAI",
+    "empresa_anos": 6498,
+    "companhias": 888,
+    "mediana": -0.15319466140335714,
+    "p10": -0.5342994235495755,
+    "p90": -0.061346106943815204
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "TATA",
+    "empresa_anos": 6660,
+    "companhias": 903,
+    "mediana": 0.08897410069983501,
+    "p10": 0.06317127028316327,
+    "p90": 0.11365918891696548
+   },
+   {
+    "mecanica": "receita",
+    "tamanho": 0.1,
+    "valor": "LVGI",
+    "empresa_anos": 6647,
+    "companhias": 900,
+    "mediana": -0.08584439348762096,
+    "p10": -0.11440629647326488,
+    "p90": -0.060033116749653566
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "mediana": 1.0450086870730622,
+    "p10": 0.3658752144669581,
+    "p90": 5.2140674667105635
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "DSRI",
+    "empresa_anos": 4199,
+    "companhias": 454,
+    "mediana": 0.7873939124939291,
+    "p10": 0.1885472180304839,
+    "p90": 3.7335011551724886
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "GMI",
+    "empresa_anos": 4245,
+    "companhias": 457,
+    "mediana": 0.11875021083643766,
+    "p10": 0.025026367025343055,
+    "p90": 0.8108298422857542
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "AQI",
+    "empresa_anos": 4183,
+    "companhias": 451,
+    "mediana": -0.09723890800182144,
+    "p10": -0.34544702752443934,
+    "p90": -0.026724469941029214
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "SGI",
+    "empresa_anos": 4247,
+    "companhias": 457,
+    "mediana": 0.2156866944006135,
+    "p10": 0.08461804992661581,
+    "p90": 1.138505143374345
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "DEPI",
+    "empresa_anos": 3738,
+    "companhias": 413,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "SGAI",
+    "empresa_anos": 4185,
+    "companhias": 456,
+    "mediana": -0.16640828329639878,
+    "p10": -0.5247684510807166,
+    "p90": -0.06533395880180187
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "TATA",
+    "empresa_anos": 4256,
+    "companhias": 457,
+    "mediana": 0.011745014145332137,
+    "p10": 0.0016873586305064777,
+    "p90": 0.03337318488461752
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.01,
+    "valor": "LVGI",
+    "empresa_anos": 4253,
+    "companhias": 457,
+    "mediana": 0.09633826101562859,
+    "p10": 0.009247751003305238,
+    "p90": 0.43700728145970025
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "mediana": 1.8667641295899955,
+    "p10": 0.68672147893624,
+    "p90": 8.191211566804267
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "DSRI",
+    "empresa_anos": 4199,
+    "companhias": 454,
+    "mediana": 1.3440805339830049,
+    "p10": 0.33800455385066525,
+    "p90": 5.368937717790234
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "GMI",
+    "empresa_anos": 4245,
+    "companhias": 457,
+    "mediana": 0.22416015171283044,
+    "p10": 0.047746183942623865,
+    "p90": 1.4780257805010626
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "AQI",
+    "empresa_anos": 4183,
+    "companhias": 451,
+    "mediana": -0.17729630607292157,
+    "p10": -0.5294023649863744,
+    "p90": -0.051977588087510664
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "SGI",
+    "empresa_anos": 4247,
+    "companhias": 457,
+    "mediana": 0.4313733888012268,
+    "p10": 0.16923609985323157,
+    "p90": 2.2770102867486903
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "DEPI",
+    "empresa_anos": 3738,
+    "companhias": 413,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "SGAI",
+    "empresa_anos": 4185,
+    "companhias": 456,
+    "mediana": -0.2843324033667619,
+    "p10": -0.6877318971139228,
+    "p90": -0.12108467356403857
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "TATA",
+    "empresa_anos": 4256,
+    "companhias": 457,
+    "mediana": 0.02171464996206372,
+    "p10": 0.003059793213789598,
+    "p90": 0.052823964132692934
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.02,
+    "valor": "LVGI",
+    "empresa_anos": 4253,
+    "companhias": 457,
+    "mediana": 0.1727942729805796,
+    "p10": 0.017780796180605758,
+    "p90": 0.7063902191265654
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "mediana": 3.7152085930773096,
+    "p10": 1.5236665519728267,
+    "p90": 14.199236581157407
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "DSRI",
+    "empresa_anos": 4199,
+    "companhias": 454,
+    "mediana": 2.3416292923160045,
+    "p10": 0.6364860545085937,
+    "p90": 7.955885825800913
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "GMI",
+    "empresa_anos": 4245,
+    "companhias": 457,
+    "mediana": 0.4822314872141782,
+    "p10": 0.10769342639659334,
+    "p90": 2.9692346034043213
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "AQI",
+    "empresa_anos": 4183,
+    "companhias": 451,
+    "mediana": -0.34839727505800244,
+    "p10": -0.7596387285093503,
+    "p90": -0.11992863195973524
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "SGI",
+    "empresa_anos": 4247,
+    "companhias": 457,
+    "mediana": 1.0784334720030662,
+    "p10": 0.42309024963307884,
+    "p90": 5.692525716871726
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "DEPI",
+    "empresa_anos": 3738,
+    "companhias": 413,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "SGAI",
+    "empresa_anos": 4185,
+    "companhias": 456,
+    "mediana": -0.4958590936361703,
+    "p10": -0.8741706395182195,
+    "p90": -0.24811097186208542
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "TATA",
+    "empresa_anos": 4256,
+    "companhias": 457,
+    "mediana": 0.045125338082624936,
+    "p10": 0.005276565035894579,
+    "p90": 0.08728412781743153
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.05,
+    "valor": "LVGI",
+    "empresa_anos": 4253,
+    "companhias": 457,
+    "mediana": 0.32608287068170827,
+    "p10": 0.03971232774635114,
+    "p90": 1.192610571345463
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "mscore",
+    "empresa_anos": 3638,
+    "companhias": 408,
+    "mediana": 5.859646704783002,
+    "p10": 2.6390556453326286,
+    "p90": 21.819750514655723
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "DSRI",
+    "empresa_anos": 4199,
+    "companhias": 454,
+    "mediana": 3.0883376894038923,
+    "p10": 0.8900566815084734,
+    "p90": 9.918960654877822
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "GMI",
+    "empresa_anos": 4245,
+    "companhias": 457,
+    "mediana": 0.7975282840570902,
+    "p10": 0.18353862128877582,
+    "p90": 4.514564348790166
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "AQI",
+    "empresa_anos": 4183,
+    "companhias": 451,
+    "mediana": -0.5123210240481328,
+    "p10": -0.8946334710938071,
+    "p90": -0.21215620957481943
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "SGI",
+    "empresa_anos": 4247,
+    "companhias": 457,
+    "mediana": 2.1568669440061328,
+    "p10": 0.8461804992661577,
+    "p90": 11.385051433743453
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "DEPI",
+    "empresa_anos": 3738,
+    "companhias": 413,
+    "mediana": 0.0,
+    "p10": 0.0,
+    "p90": 0.0
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "SGAI",
+    "empresa_anos": 4185,
+    "companhias": 456,
+    "mediana": -0.6567907617102539,
+    "p10": -0.9859968400815897,
+    "p90": -0.380039026943294
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "TATA",
+    "empresa_anos": 4256,
+    "companhias": 457,
+    "mediana": 0.06912650271368143,
+    "p10": 0.007430009949550134,
+    "p90": 0.12044238578174914
+   },
+   {
+    "mecanica": "margem",
+    "tamanho": 0.1,
+    "valor": "LVGI",
+    "empresa_anos": 4253,
+    "companhias": 457,
+    "mediana": 0.4706056188466661,
+    "p10": 0.06501053837853361,
+    "p90": 1.6581307736077149
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "tamanho_de_g": {
+  "celulas": [
+   {
+    "tamanho": 0.01,
+    "empresa_anos": 4257,
+    "companhias": 457,
+    "g_sobre_ativo_mediana": 0.11862710700938144,
+    "g_sobre_ativo_p90": 0.5088355019696789,
+    "g_sobre_ativo_p99": 5.717162977867203,
+    "g_sobre_receita_mediana": 0.1960947585852496,
+    "g_sobre_receita_p90": 0.9965183302972778,
+    "g_sobre_receita_p99": 10.00005067701668
+   },
+   {
+    "tamanho": 0.02,
+    "empresa_anos": 4257,
+    "companhias": 457,
+    "g_sobre_ativo_mediana": 0.23725421401876287,
+    "g_sobre_ativo_p90": 1.0176710039393577,
+    "g_sobre_ativo_p99": 11.434325955734407,
+    "g_sobre_receita_mediana": 0.3921895171704992,
+    "g_sobre_receita_p90": 1.9930366605945555,
+    "g_sobre_receita_p99": 20.00010135403336
+   },
+   {
+    "tamanho": 0.05,
+    "empresa_anos": 4257,
+    "companhias": 457,
+    "g_sobre_ativo_mediana": 0.5931355350469072,
+    "g_sobre_ativo_p90": 2.5441775098483945,
+    "g_sobre_ativo_p99": 28.585814889336017,
+    "g_sobre_receita_mediana": 0.9804737929262479,
+    "g_sobre_receita_p90": 4.982591651486389,
+    "g_sobre_receita_p99": 50.000253385083404
+   },
+   {
+    "tamanho": 0.1,
+    "empresa_anos": 4257,
+    "companhias": 457,
+    "g_sobre_ativo_mediana": 1.1862710700938144,
+    "g_sobre_ativo_p90": 5.088355019696789,
+    "g_sobre_ativo_p99": 57.171629778672035,
+    "g_sobre_receita_mediana": 1.9609475858524958,
+    "g_sobre_receita_p90": 9.965183302972777,
+    "g_sobre_receita_p99": 100.00050677016681
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "proporcao_de_fornecedores": {
+  "celulas": [
+   {
+    "empresa_anos": 4257,
+    "companhias": 457,
+    "mediana": 0.11709631941683069,
+    "p10": 0.0317902181737662,
+    "p90": 0.31018959961410314
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "execucao": {
+  "commit": "038caf10ec50a8e2c01665d42e1a42b29f4bdfa1",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-20T23:51:15+00:00",
+  "semente": 20261214,
+  "reamostragens": 10000,
+  "fim": "2026-12-20T23:53:33+00:00",
+  "entradas": {
+   "dfp_2010": {
+    "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+    "origem": "local"
+   },
+   "dfp_2011": {
+    "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+    "origem": "local"
+   },
+   "dfp_2012": {
+    "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+    "origem": "local"
+   },
+   "dfp_2013": {
+    "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+    "origem": "local"
+   },
+   "dfp_2014": {
+    "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+    "origem": "local"
+   },
+   "dfp_2015": {
+    "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+    "origem": "local"
+   },
+   "dfp_2016": {
+    "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+    "origem": "local"
+   },
+   "dfp_2017": {
+    "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+    "origem": "local"
+   },
+   "dfp_2018": {
+    "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+    "origem": "local"
+   },
+   "dfp_2019": {
+    "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+    "origem": "local"
+   },
+   "dfp_2020": {
+    "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+    "origem": "local"
+   },
+   "dfp_2021": {
+    "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+    "origem": "local"
+   },
+   "dfp_2022": {
+    "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+    "origem": "local",
+    "emenda": "2026-12-15"
+   },
+   "dfp_2023": {
+    "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+    "origem": "local",
+    "emenda": "2026-12-15"
+   },
+   "fca_2010": {
+    "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+    "origem": "local"
+   },
+   "fca_2011": {
+    "sha256": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+    "origem": "local"
+   },
+   "fca_2012": {
+    "sha256": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+    "origem": "local"
+   },
+   "fca_2013": {
+    "sha256": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+    "origem": "local"
+   },
+   "fca_2014": {
+    "sha256": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+    "origem": "local"
+   },
+   "fca_2015": {
+    "sha256": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+    "origem": "local"
+   },
+   "fca_2016": {
+    "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+    "origem": "local"
+   },
+   "fca_2017": {
+    "sha256": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+    "origem": "local"
+   },
+   "fca_2018": {
+    "sha256": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+    "origem": "local"
+   },
+   "fca_2019": {
+    "sha256": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+    "origem": "local"
+   },
+   "fca_2020": {
+    "sha256": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+    "origem": "local"
+   },
+   "fca_2021": {
+    "sha256": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+    "origem": "local"
+   },
+   "fca_2022": {
+    "sha256": "653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd",
+    "origem": "local",
+    "emenda": "2026-12-15"
+   },
+   "fca_2023": {
+    "sha256": "35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57",
+    "origem": "local",
+    "emenda": "2026-12-15"
+   },
+   "cad_cia_aberta": {
+    "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+    "origem": "local",
+    "emenda": "2026-12-15"
+   },
+   "cdi_sgs4389": {
+    "sha256": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb",
+    "origem": "local"
+   },
+   "base": {
+    "comando": "python -m chiocca.montar_base_ate_2023",
+    "sha256": {
+     "empresa_ano.csv": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+     "contas_2010.csv.gz": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+     "contas_2011.csv.gz": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+     "contas_2012.csv.gz": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+     "contas_2013.csv.gz": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+     "contas_2014.csv.gz": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+     "contas_2015.csv.gz": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+     "contas_2016.csv.gz": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+     "contas_2017.csv.gz": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+     "contas_2018.csv.gz": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+     "contas_2019.csv.gz": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+     "contas_2020.csv.gz": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+     "contas_2021.csv.gz": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+     "contas_2022.csv.gz": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+     "contas_2023.csv.gz": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001"
+    }
+   },
+   "resultado_do_estudo_1": {
+    "arquivo": "resultados/sinais_empresa_ano.csv",
+    "sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+    "emenda": "2026-12-15"
+   }
+  }
+ }
+}

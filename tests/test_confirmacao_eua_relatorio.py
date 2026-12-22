@@ -12,14 +12,31 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
 import pytest
 
 from chiocca.confirmacao_eua import analises, calculo, decisao, relatorio, reserva
+from chiocca.eua import emenda_parcial, estudo
 from tests import fixtures_confirmacao_eua
 from tests.test_confirmacao_eua_calculo import FINAL, INTER, POUCAS, _no_intervalo, _tabela
 
 PLAN = 700
 REFERENCIA = {"fornecedores": 0.9, "ativo_total": 0.95, "receita_liquida": 0.8}
+
+
+def _emendas() -> Any:
+    """Uma contagem da emenda parcial feita à mão (EUA-19): em 2018, sete empresa-anos com a 10-K/A como versão usada,
+    cinco sem a receita do original (da (4) para avaliada); em 2020, uma com o 10-K original depois do corte (da (5)
+    para sem versão) e uma sem os fornecedores (avaliada pelas duas)."""
+    sem_receita = ("2018", estudo.FORA_SEM_RECEITA, emenda_parcial.AVALIADA_V1, True, ("receita_liquida",))
+    linhas = [sem_receita] * 5 + [("2018", emenda_parcial.AVALIADA_V1, emenda_parcial.AVALIADA_V1, True, ())] * 2
+    linhas += [("2020", emenda_parcial.EXCLUSAO_5, estudo.FORA_SEM_VERSAO, False, ())]
+    linhas += [("2020", emenda_parcial.AVALIADA_V1, emenda_parcial.AVALIADA_V1, True, ("fornecedores",))]
+    return pd.DataFrame(
+        [{"cd_cvm": f"e{i}", "dt_refer": f"{x[0]}-12-31", "exercicio": int(x[0]), "situacao_usada": x[1],
+          "situacao_original": x[2], "original_no_corte": x[3], "faltam": x[4]} for i, x in enumerate(linhas)],
+        columns=emenda_parcial.COLUNAS,
+    )  # fmt: skip
 
 
 @cache
@@ -32,7 +49,14 @@ def _analises() -> dict[str, Any]:
     opcoes: dict[str, Any] = {"planejadas": PLAN, "intermediaria": inter, "reamostragens": POUCAS}
     ultimas = {"1000": "2030-01-01"}
     r2 = calculo.analisa(
-        FINAL, s, detalhe, lambda: datas, le_ultimas=lambda: ultimas, referencia_cobertura=REFERENCIA, **opcoes
+        FINAL,
+        s,
+        detalhe,
+        lambda: datas,
+        le_ultimas=lambda: ultimas,
+        referencia_cobertura=REFERENCIA,
+        emendas=_emendas(),
+        **opcoes,
     )
     r3 = calculo.analisa(FINAL, s, detalhe, lambda: datas, parou=True, **opcoes)
     leitura = analises.ENSAIO["ensaio_leitura_2019"]
@@ -119,7 +143,24 @@ def test_os_numeros_saem_do_json() -> None:
             assert len(jk) == len(r["exercicios"]) and relatorio.T[lang]["jackknife"] in doc
             for tirado, dr in jk.items():
                 assert f"| {tirado.removeprefix('sem_')} | {relatorio.pontos(dr, lang)} |" in doc
+            for nome in ("roa", "crescimento_das_vendas"):  # ao lado dos decis do Z'', só descrição
+                m = r["descricoes"][f"v1_nos_decis_de_{nome}"]
+                assert relatorio.T[lang][nome] in doc and m["erro"] is None and m["z"] is None
+            t = relatorio.T[lang]  # cada parte do v1 sozinha (decisão de Roberto de 14/12/2026), só descrição
+            partes = doc[doc.index(t["partes_do_v1"]) :]
+            assert t["partes_do_v1_nota"] in partes and list(r["descricoes"]["partes_do_v1"]) == [
+                "mscore",
+                "dpo",
+                "juro",
+            ]
+            for parte, m in r["descricoes"]["partes_do_v1"].items():
+                tabela = partes[partes.index(t[f"parte_{parte}"]) :]
+                tabela = tabela[: tabela.index("\n#", 1)]
+                assert f"| {t['empresa_anos']} | {relatorio.contagem(m['empresa_anos'], lang)} |" in tabela
+                assert f"| {t['dr']} | {relatorio.pontos(m['dr'], lang)} |" in tabela and m["z"] is None
     assert relatorio.T["pt"]["jackknife"] not in relatorio.documento(_r("leitura"), "pt")
+    assert relatorio.T["pt"]["roa"] not in relatorio.documento(_r("leitura"), "pt")
+    assert relatorio.T["pt"]["partes_do_v1"] not in relatorio.documento(_r("leitura"), "pt")
     r = _r("final")
     s = r["decisao"]["secundarias"]
     for lang, doc in _docs(r).items():
@@ -130,6 +171,39 @@ def test_os_numeros_saem_do_json() -> None:
     trocado["principal"]["dr"] = 0.123456
     assert "12,35 p.p." in relatorio.documento(trocado, "pt") and "12,35 p.p." not in relatorio.documento(r, "pt")
     assert "12.35 pp" in relatorio.documento(trocado, "en")
+
+
+def test_a_emenda_parcial_no_relatorio() -> None:
+    """A contagem da emenda parcial (EUA-19) vem do JSON, por exercício e no total, com as contas que faltam em alguma
+    empresa-ano; sem a contagem no JSON (as saídas guardadas do ensaio), a seção não aparece."""
+    r = _r("final")
+    ep = r["emenda_parcial"]
+    assert ep["por_exercicio"]["2018"]["versao_usada_e_emenda"] == 7 and ep["total"]["versao_usada_e_emenda"] == 9
+    assert ep["por_exercicio"]["2018"]["exclusao_4"]["sairia"] == 5
+    assert ep["por_exercicio"]["2020"]["exclusao_5"]["sairia"] == calculo.MENOS_DE_5
+    # a avaliação do v1 (decisão de Roberto de 14/12/2026): as cinco de 2018 entrariam, e também saem da (4)
+    assert ep["por_exercicio"]["2018"]["avaliada_v1"] == {"sairia": 0, "entraria": 5}
+    assert ep["por_exercicio"]["2018"]["muda_4_5_ou_v1"] == 5 and ep["total"]["muda_v1_fora_da_4_e_da_5"] == 0
+    for lang, doc in _docs(r).items():
+        t = relatorio.T[lang]
+        assert t["emenda_parcial"] in doc and t["emenda_parcial_nota"] in doc and t["emenda_por_conta"] in doc
+        for ano, v in [*ep["por_exercicio"].items(), (t["total"], ep["total"])]:
+            celulas = [v[c] for c in relatorio.EMENDA_PARCIAL] + [v[e][x] for e, x in relatorio.MUDANCAS]
+            celulas += [v["muda_4_ou_5"], *(v[e][x] for e, x in relatorio.MUDANCAS_V1), v["muda_4_5_ou_v1"]]
+            linha = f"| {ano} | " + " | ".join(relatorio.contagem(x, lang) for x in celulas)
+            assert linha + " |" in doc, (lang, ano)
+        assert "| `receita_liquida` | 5 | 0 | 0 | 0 | 0 | 5 |" in doc
+        menos = relatorio.contagem(calculo.MENOS_DE_5, lang)
+        assert f"| `fornecedores` | 0 | 0 | {menos} | 0 | 0 | {menos} |" in doc
+        assert "`ativo_total`" not in doc.split(t["emenda_por_conta"])[1].split("##")[0]
+        assert not re.search(r"\bv2\b", doc)
+    for nome in ("inter", "parou", "leitura"):
+        assert _r(nome)["emenda_parcial"] is None
+        assert relatorio.T["pt"]["emenda_parcial"] not in relatorio.documento(_r(nome), "pt")
+    sem = copy.deepcopy(r)
+    for v in [*sem["emenda_parcial"]["por_exercicio"].values(), sem["emenda_parcial"]["total"]]:
+        v["por_conta"] = {k: 0 for k in v["por_conta"]}
+    assert relatorio.T["en"]["sem_contas_faltando"] in relatorio.documento(sem, "en")
 
 
 def test_pt_e_en_com_os_mesmos_numeros_na_mesma_ordem() -> None:
@@ -307,3 +381,28 @@ def test_caminhos_da_secao_6_e_nada_antes_do_congelamento(tmp_path: Path) -> Non
         relatorio.confere_destinos(destinos.values(), ensaio=True, registro=sem)
     relatorio.confere_destinos([tmp_path / "x.md", raiz / "docs/confirmacao-eua-ensaio.md"], ensaio=True)  # fora
     assert not any(p.exists() for p in relatorio.PASTAS.values())
+
+
+def test_as_secundarias_nos_decis_de_desempenho_so_na_final_e_so_descricao() -> None:
+    """As duas secundárias dentro dos decis de ROA e de crescimento das vendas (decisão de Roberto de 14/12/2026): só
+    na final, ao lado do v1, com a nota de que são só descrição, e os números do JSON; a C1 sem z e sem p."""
+    r = _r("final")
+    for lang, doc in _docs(r).items():
+        t = relatorio.T[lang]
+        assert t["secundarias_desempenho"] in doc and t["secundarias_desempenho_nota"] in doc
+        assert doc.index(t["crescimento_das_vendas"]) < doc.index(t["secundarias_desempenho"])
+        for nome in ("roa", "crescimento_das_vendas"):
+            assert t[f"r2a_{nome}"] in doc and t[f"c1_{nome}"] in doc
+            c1 = doc[doc.index(t[f"c1_{nome}"]) :]
+            c1 = c1[: c1.index("\n#", 1)]
+            assert f"| {t['z']} |" not in c1 and f"| {t['p']} |" not in c1 and f"| {t['coeficiente']} |" in c1
+    for nome in ("inter", "leitura"):
+        assert relatorio.T["pt"]["secundarias_desempenho"] not in relatorio.documento(_r(nome), "pt")
+    trocado = copy.deepcopy(r)
+    novo_c1 = {"coeficiente": 0.5635, "erro": 0.1, "intervalo_95": [0.3675, 0.7595]}
+    trocado["descricoes"]["c1_nos_decis_de_roa"] |= novo_c1
+    trocado["descricoes"]["r2a_nos_decis_de_crescimento_das_vendas"]["dr"] = 0.012345
+    pt, en = relatorio.documento(trocado, "pt"), relatorio.documento(trocado, "en")
+    assert "| Coeficiente do percentil da C1 | 0,5635 |" in pt and "| 0,3675 a 0,7595 |" in pt
+    assert "| Coefficient of the C1 percentile | 0.5635 |" in en and "0.3675 to 0.7595" in en
+    assert "1,23 p.p." in pt and "1.23 pp" in en and "1,23 p.p." not in relatorio.documento(r, "pt")

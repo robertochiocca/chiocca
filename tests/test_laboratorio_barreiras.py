@@ -43,7 +43,19 @@ def _rel(p: Path) -> str:
 
 def test_o_pacote_existe_com_a_estrutura_comum() -> None:
     nomes = {_rel(p) for p in MODULOS}
-    for m in ("__init__", "reserva", "procedencia", "saida", "registro", "eua/__init__", "eua/__main__"):
+    for m in (
+        "__init__",
+        "reserva",
+        "procedencia",
+        "saida",
+        "registro",
+        "eua/__init__",
+        "eua/__main__",
+        "ficha_br",
+        "reserva_br",
+        "brasil/__init__",
+        "brasil/__main__",
+    ):
         assert f"chiocca/laboratorio/{m}.py" in nomes
 
 
@@ -72,10 +84,22 @@ def test_so_a_reserva_abre_os_dados_americanos() -> None:
     leituras = {"read_csv", "read_parquet", "read_table", "read_json", "le_trimestre", "entregas", "datas_dos_8k",
                 "submissoes", "ZipFile"}  # fmt: skip
     for p in MODULOS:
-        if p.name == "reserva.py":
+        if p.name in ("reserva.py", "reserva_br.py"):
             continue
         importados, usados = _nomes(p)
         assert "zipfile" not in importados and not usados & leituras, _rel(p)
+
+
+def test_a_reserva_do_brasil_so_le_a_base_brasileira() -> None:
+    """A exceção do Brasil (ajuste 2 da aprovação de Roberto de 14/12/2026 na ficha do BR-EXP-001): a reserva do Brasil
+    só lê, com `read_csv`, a tabela das empresa-anos e as contas da base brasileira montada pelo caminho do produto e,
+    pela emenda de 15/12/2026, o resultado do estudo 1; não abre zip nem nada dos EUA. O lacre dela é testado em
+    tests/test_laboratorio_reserva_br.py."""
+    leituras = {"read_csv", "read_parquet", "read_table", "read_json", "le_trimestre", "entregas", "datas_dos_8k",
+                "submissoes", "ZipFile"}  # fmt: skip
+    importados, usados = _nomes(LAB / "reserva_br.py")
+    assert "zipfile" not in importados and not [m for m in importados if "eua" in m.split(".")]
+    assert usados & leituras == {"read_csv"}
 
 
 def test_nenhum_modulo_baixa_nada() -> None:
