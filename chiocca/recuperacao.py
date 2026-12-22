@@ -15,9 +15,10 @@ O que bater é marcado como "recuperado" no inventário e guardado (PDF no repos
 
 Com `--dados-brutos` e `--privados` (mudança e do mapa dos arquivos, decisão de Roberto de 15/12/2026), o que bater é
 guardado no mesmo dia, direto nas pastas de conjunto: os PDFs do IPE em `cvm/ipe-documentos/<data do download>/` e os
-do ENET em `cvm/enet-documentos/<data do download>/` do `chiocca-dados-privados`, o texto do relatório do auditor em
-`cvm/enet/textos/<data do download>/` do `dados-brutos`; cada arquivo ganha a linha no manifesto da pasta e a linha no
-manifesto do `dados-brutos`, que diz onde está. A marca de recuperado no inventário continua feita à mão.
+do ENET em `cvm/enet-documentos/<data do download>/` do `chiocca-dados-privados`, o texto do relatório do auditor, que
+traz o nome do auditor pessoa física, em `cvm/enet-textos/<data do download>/` também do privado (desde 22/12/2026,
+BR-19, opção A; até então, `cvm/enet/textos/` do `dados-brutos`); cada arquivo ganha a linha no manifesto da pasta e
+a linha no manifesto do `dados-brutos`, que diz onde está. A marca de recuperado no inventário continua feita à mão.
 
 Os documentos do leitor (decisão de Roberto de 21/12/2026): com `--leitor`, baixa uma vez, pelas funções versionadas
 do leitor, as notas explicativas e o relatório do auditor dos 96 documentos da demonstração publicada no gh-pages e
@@ -226,15 +227,16 @@ def ja_guardados(dados_brutos: Path) -> set[str]:
 
 def destino(r: Mapping[str, Any]) -> tuple[str, str]:
     """O repositório e o caminho de um recuperado nas pastas de conjunto do mapa dos arquivos (mudança e)."""
-    from chiocca.enet_guardado import DOCUMENTOS_DO_ENET, DOCUMENTOS_DO_IPE, PRIVADOS, TEXTOS
+    from chiocca.enet_guardado import DOCUMENTOS_DO_ENET, DOCUMENTOS_DO_IPE, PRIVADOS
+    from chiocca.sem_nomes import TEXTOS_NO_PRIVADO
 
     data = str(r["baixado_em_utc"])[:10]
     if r["fonte"] == "ipe":
         return PRIVADOS, f"{DOCUMENTOS_DO_IPE}/{data}/{r['nome']}"
     if r["fonte"] == "enet_notas":
         return PRIVADOS, f"{DOCUMENTOS_DO_ENET}/{data}/enet_{r['num_doc']}_notas.pdf"
-    if r["fonte"] == "enet_relatorio":
-        return "dados-brutos", f"{TEXTOS}/{data}/enet_{r['num_doc']}_relatorio.txt"
+    if r["fonte"] == "enet_relatorio":  # o texto traz o nome do auditor pessoa física: só no privado (BR-19)
+        return PRIVADOS, f"{TEXTOS_NO_PRIVADO}/{data}/enet_{r['num_doc']}_relatorio.txt"
     raise ValueError(f"recuperação: {r['fonte']} não tem cópia para guardar")
 
 

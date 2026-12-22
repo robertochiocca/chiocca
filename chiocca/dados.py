@@ -11,6 +11,16 @@ Só depois de todos guardados, cada arquivo é copiado para `data/brutos/cvm/`, 
 SHA-256. Um caminho do dia que já existe no `dados-brutos` não é regravado: o branch só recebe arquivo novo. Depois de
 baixar: commit e envio do `dados-brutos` no mesmo dia, sem force push, com o SHA do commit relatado.
 
+Dado de pessoa física (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): desde
+22/12/2026, todo arquivo com dado de pessoa (`chiocca.sem_nomes.com_pessoa`: a DFP, o FCA, o FRE, o IPE de cada ano e o
+cadastro) vai direto para uma cópia de trabalho do `chiocca-dados-privados` (`--privados`), na mesma pasta de conjunto
+(`cvm/dados-abertos/<conjunto>/<data do download>/<nome>`), com a linha no manifesto da pasta do privado e a linha no
+manifesto da raiz do `dados-brutos` que diz onde está; nunca para o `dados-brutos`. Para o `dados-brutos` vai só a
+versão sem nomes (`cvm/sem-nomes/<conjunto>/<data>/<nome>`), e só da DFP e do FCA de exercícios liberados pelo lacre
+(até 2023) e do cadastro, os arquivos que o estudo 1 lê; os outros não são abertos (o lacre) e não têm versão pública.
+A linha da versão sem nomes diz o SHA-256 do original e o do script. Os dicionários (`metadados`) não têm dado de
+pessoa e vão para o `dados-brutos` como antes. A pasta de uso (`data/brutos/cvm/`) recebe o original, do privado.
+
 O `data/manifesto_brutos.csv` é o registro das cópias de 07/11/2026 (citado pelo pré-registro do estudo 2 e pela ficha
 do BR-EXP-001) e nenhum comando o reescreve; `verificar` confere os arquivos de `data/brutos/cvm/` contra ele. A CVM
 regera os arquivos (docs/reconhecimento.md, 1.1): um download novo pode ter outro hash, e `verificar` acusa esses
@@ -26,11 +36,12 @@ baixado) entram por um comando próprio, como o Formulário de Referência. O de
 monitor (chiocca.v2.monitor) olha os metadados, sem guardar o assunto.
 
 Uso:
-  python -m chiocca.dados baixar --dados-brutos PASTA      # DFP, FCA, cadastro e dicionários
-  python -m chiocca.dados baixar-fre --dados-brutos PASTA  # só o Formulário de Referência de 2010 a 2024
-  python -m chiocca.dados baixar-ipe --dados-brutos PASTA  # só os índices do IPE de 2010 a 2024
+  python -m chiocca.dados baixar --dados-brutos PASTA --privados CLONE      # DFP, FCA, cadastro e dicionários
+  python -m chiocca.dados baixar-fre --dados-brutos PASTA --privados CLONE  # só o Formulário de Referência, 2010 a 2024
+  python -m chiocca.dados baixar-ipe --dados-brutos PASTA --privados CLONE  # só os índices do IPE de 2010 a 2024
   python -m chiocca.dados verificar   # confere data/brutos/cvm contra o registro de 07/11/2026 (sem rede)
-`PASTA` é uma cópia de trabalho do branch `dados-brutos` (`git worktree add ../dados-brutos dados-brutos`).
+`PASTA` é uma cópia de trabalho do branch `dados-brutos` (`git worktree add ../dados-brutos dados-brutos`); `CLONE`, uma
+do `chiocca-dados-privados`.
 """
 
 from __future__ import annotations
@@ -46,7 +57,8 @@ from collections.abc import Callable, Sequence
 from datetime import datetime, timezone
 from pathlib import Path
 
-from chiocca.enet_guardado import COLUNAS_DA_PASTA, COLUNAS_DADOS_BRUTOS, acrescenta
+from chiocca import sem_nomes
+from chiocca.enet_guardado import COLUNAS_DA_PASTA, COLUNAS_DADOS_BRUTOS, PRIVADOS, acrescenta
 
 RAIZ = Path(__file__).resolve().parents[1]
 BRUTOS = Path(os.environ.get("CHIOCCA_CVM_RAW", RAIZ / "data" / "brutos" / "cvm"))
@@ -58,6 +70,8 @@ DADOS_ABERTOS = "cvm/dados-abertos"  # no `dados-brutos` (mudança b do mapa dos
 CONJUNTOS = ("dfp", "fca", "fre", "ipe", "cadastro", "metadados")
 FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.dados)"
 NOTA = "dados abertos da CVM, gravados por chiocca.dados antes do uso (mudança b do mapa dos arquivos)"
+NOTA_PRIVADO = "; dado de pessoa física: só no chiocca-dados-privados (BR-19, opção A)"
+ULTIMO_COM_VERSAO_SEM_NOMES = 2023  # o lacre: a DFP e o FCA de 2024 em diante não são abertos para gerar nada
 
 
 def urls() -> list[str]:
@@ -125,16 +139,33 @@ def _agora() -> datetime:
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
+def tem_versao_sem_nomes(nome: str) -> bool:
+    """Só a DFP e o FCA de exercícios liberados pelo lacre e o cadastro: os arquivos que o estudo 1 lê. Os outros com
+    dado de pessoa não são abertos aqui."""
+    m = sem_nomes.DADO_DA_CVM.search(nome)
+    if m is None:
+        return False
+    if m.group(1):
+        return True
+    return m.group(2) in ("dfp", "fca") and int(nome.rsplit("_", 1)[1][:4]) <= ULTIMO_COM_VERSAO_SEM_NOMES
+
+
 def guarda(url: str, dados_brutos: Path, baixa: Callable[[str], bytes] = _baixa,
-           agora: Callable[[], datetime] = _agora) -> dict[str, str]:  # fmt: skip
-    """Baixa um arquivo e o grava na pasta do dia do conjunto no `dados-brutos`, com a linha no manifesto da pasta do
-    conjunto e a do manifesto da raiz."""
+           agora: Callable[[], datetime] = _agora, privados: Path | None = None) -> dict[str, str]:  # fmt: skip
+    """Baixa um arquivo e o grava na pasta do dia do conjunto, com a linha no manifesto da pasta do conjunto e a do
+    manifesto da raiz do `dados-brutos`: no `dados-brutos` se não tem dado de pessoa; senão, no privado, e no
+    `dados-brutos` só a versão sem nomes, quando houver (`tem_versao_sem_nomes`)."""
     b = baixa(url)
     hora = agora()
     nome = url.rsplit("/", 1)[1]
     pasta = f"{DADOS_ABERTOS}/{conjunto(url)}"
     caminho = f"{pasta}/{hora.date().isoformat()}/{nome}"
-    destino = dados_brutos / caminho
+    pessoa = sem_nomes.com_pessoa(caminho)
+    if pessoa and privados is None:
+        raise SystemExit(f"download da CVM: {nome} tem dado de pessoa física e vai só para o {PRIVADOS} (BR-19): "
+                         "passe --privados CLONE")  # fmt: skip
+    repositorio = privados if pessoa and privados is not None else dados_brutos
+    destino = repositorio / caminho
     if destino.exists():
         raise JaGuardado(caminho)
     destino.parent.mkdir(parents=True, exist_ok=True)
@@ -143,14 +174,41 @@ def guarda(url: str, dados_brutos: Path, baixa: Callable[[str], bytes] = _baixa,
     if sha256(destino) != sha:
         raise SystemExit(f"download da CVM: {caminho} foi gravado com outro SHA-256")
     quando = hora.strftime("%Y-%m-%dT%H:%M:%SZ")
-    acrescenta(dados_brutos / pasta / "manifesto.csv", COLUNAS_DA_PASTA,
+    acrescenta(repositorio / pasta / "manifesto.csv", COLUNAS_DA_PASTA,
                {"arquivo": nome, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha})  # fmt: skip
     acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
-        "caminho": caminho, "arquivo": nome, "url": url, "baixado_em_utc": quando, "fonte_da_hora": FONTE_DA_HORA,
-        "bytes": len(b), "sha256": sha, "onde": "dados-brutos", "registrado_em": f"{pasta}/manifesto.csv",
-        "nota": NOTA,
+        "caminho": "" if pessoa else caminho, "arquivo": nome, "url": url, "baixado_em_utc": quando,
+        "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
+        "onde": f"{PRIVADOS}: {caminho}" if pessoa else "dados-brutos",
+        "registrado_em": f"{PRIVADOS}: {pasta}/manifesto.csv" if pessoa else f"{pasta}/manifesto.csv",
+        "nota": NOTA + (NOTA_PRIVADO if pessoa else ""),
     })  # fmt: skip
-    return {"caminho": caminho, "arquivo": nome, "sha256": sha}
+    out = {"caminho": caminho, "arquivo": nome, "sha256": sha, "onde": PRIVADOS if pessoa else "dados-brutos"}
+    if pessoa and tem_versao_sem_nomes(nome):
+        out["sem_nomes"] = guarda_sem_nomes(destino, caminho, url, quando, dados_brutos, agora)
+    return out
+
+
+def guarda_sem_nomes(original: Path, caminho: str, url: str, baixado_em: str, dados_brutos: Path,
+                     agora: Callable[[], datetime] = _agora) -> str:  # fmt: skip
+    """Gera a versão sem nomes do original (no privado) e a grava no `dados-brutos`, na pasta do dia em que é gerada,
+    com a linha no manifesto da raiz (o SHA-256 do original e o do script). Devolve o caminho."""
+    hora = agora()
+    gerado_em = hora.strftime("%Y-%m-%dT%H:%M:%SZ")
+    destino = sem_nomes.caminho_sem_nomes(original.name, hora.date().isoformat())
+    if (dados_brutos / destino).exists():
+        raise JaGuardado(destino)
+    g = sem_nomes.gerar(original, dados_brutos / destino)
+    script = sem_nomes.script()
+    acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
+        "caminho": destino, "arquivo": original.name, "url": "", "baixado_em_utc": gerado_em,
+        "fonte_da_hora": f"a hora de gravação da versão sem nomes (não é download); o original foi baixado em "
+                         f"{baixado_em} de {url}",
+        "bytes": g["bytes"], "sha256": g["sha256"], "onde": "dados-brutos", "registrado_em": "manifesto.csv",
+        "nota": f"versão sem nomes de {PRIVADOS}: {caminho} (SHA-256 {g['sha256_original']}), pela regra de "
+                f"{script['caminho']} (SHA-256 {script['sha256']}; BR-19, opção A); o original fica só no privado",
+    })  # fmt: skip
+    return destino
 
 
 def para_o_uso(dados_brutos: Path, caminho: str, sha: str, pasta: Path = BRUTOS) -> Path:
@@ -171,18 +229,24 @@ def baixar(
     baixa: Callable[[str], bytes] = _baixa,
     agora: Callable[[], datetime] = _agora,
     espera: Callable[[float], None] = time.sleep,
+    privados: Path | None = None,
 ) -> list[dict[str, str]]:
-    """Guarda todos os arquivos da lista no `dados-brutos` e só depois copia cada um para a pasta de uso."""
+    """Guarda todos os arquivos da lista (no `dados-brutos` ou, com dado de pessoa, no privado) e só depois copia cada
+    um para a pasta de uso."""
     if not (dados_brutos / "manifesto.csv").is_file():
         raise SystemExit(f"download da CVM: {dados_brutos} não é uma cópia de trabalho do dados-brutos")
+    if privados is None and any(sem_nomes.com_pessoa(u.rsplit("/", 1)[1]) for u in lista):
+        raise SystemExit(f"download da CVM: a lista tem arquivo com dado de pessoa física, que vai só para o "
+                         f"{PRIVADOS} (BR-19): passe --privados CLONE")  # fmt: skip
     guardados = []
     for i, url in enumerate(lista):
         if i:
             espera(1)
-        guardados.append(guarda(url, dados_brutos, baixa, agora))
-        print(guardados[-1]["caminho"], flush=True)
+        guardados.append(guarda(url, dados_brutos, baixa, agora, privados))
+        print(guardados[-1]["caminho"], f"({guardados[-1]['onde']})", flush=True)
     for g in guardados:
-        para_o_uso(dados_brutos, g["caminho"], g["sha256"], pasta)
+        de = privados if g["onde"] == PRIVADOS and privados is not None else dados_brutos
+        para_o_uso(de, g["caminho"], g["sha256"], pasta)
     return guardados
 
 
@@ -203,6 +267,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m chiocca.dados", description=(__doc__ or "").split("\n", 1)[0])
     ap.add_argument("comando", choices=("baixar", "baixar-fre", "baixar-ipe", "verificar"))
     ap.add_argument("--dados-brutos", type=Path, help="cópia de trabalho do branch dados-brutos (para baixar)")
+    ap.add_argument("--privados", type=Path, help="cópia de trabalho do chiocca-dados-privados (dado de pessoa)")
     a = ap.parse_args(argv)
     if a.comando == "verificar":
         p = verificar()
@@ -211,7 +276,7 @@ def main(argv: list[str] | None = None) -> int:
     if a.dados_brutos is None:
         ap.error("o download guarda no dados-brutos antes do uso: passe --dados-brutos PASTA")
     lista = {"baixar": urls, "baixar-fre": urls_fre, "baixar-ipe": urls_ipe}[a.comando]()
-    baixar(lista, a.dados_brutos)
+    baixar(lista, a.dados_brutos, privados=a.privados)
     return 0
 
 

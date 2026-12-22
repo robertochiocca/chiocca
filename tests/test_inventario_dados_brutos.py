@@ -313,3 +313,23 @@ def test_do_branch_le_o_local_so_quando_ele_tem_o_remoto_inteiro(tmp_path: Path)
     assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "dois\n"
     git(clone, "commit", "-q", "--allow-empty", "-m", "outro")  # divergente: vale o remoto
     assert inv_mod.do_branch(clone, "dados-brutos", "manifesto.csv") == "dois\n"
+
+
+def test_a_trava_acusa_dado_de_pessoa_no_dados_brutos() -> None:
+    """BR-19, opção A: com dado de pessoa, só os originais que saíram do branch (as linhas antigas ficam no
+    manifesto); um arquivo novo com dado de pessoa no branch, pela linha ou pela ponta, é acusado. Dados sintéticos."""
+    linhas = [
+        {"caminho": "brutos/2026-11-23/cad_cia_aberta.csv", "onde": "dados-brutos"},  # movido para o privado
+        {"caminho": "", "onde": "chiocca-dados-privados: cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"},
+        {"caminho": "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv", "onde": "dados-brutos"},
+        {"caminho": "cvm/dados-abertos/metadados/2026-12-22/fca_cia_aberta.zip", "onde": "dados-brutos"},
+    ]
+    fora = {"brutos/2026-11-23/cad_cia_aberta.csv"}
+    arquivos = ["manifesto.csv", "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv",
+                "cvm/dados-abertos/metadados/2026-12-22/fca_cia_aberta.zip"]  # fmt: skip
+    assert inv_mod.problemas_de_pessoa(linhas, fora, arquivos) == []
+    novos = [{"caminho": "cvm/dados-abertos/fre/2026-12-23/fre_cia_aberta_2020.zip", "onde": "dados-brutos"}]
+    assert len(inv_mod.problemas_de_pessoa(linhas + novos, fora, arquivos)) == 1
+    assert len(inv_mod.problemas_de_pessoa(linhas, set(), arquivos)) == 1  # a linha de um original que não saiu
+    sem_linha = [*arquivos, "cvm/enet/textos/2026-12-23/enet_1_relatorio.txt", "x/resol175.docx"]
+    assert len(inv_mod.problemas_de_pessoa(linhas, fora, sem_linha)) == 2

@@ -11,13 +11,14 @@ antes de ser usado. Este módulo é o caminho para isso:
   `cvm/enet/tabelas/<data do download>/<NumeroSequencialDocumento>_con.csv` (mudança a do mapa dos arquivos; até
   15/12/2026, `brutos/<data do download>/enet/`);
 - notas explicativas e relatório do auditor (`documentos`): baixados pelo leitor registrado
-  (`chiocca.v2.leitor.enet_documentos`) numa pasta temporária; o texto do relatório vai para
-  `cvm/enet/textos/<data>/enet_<n>_relatorio.txt` no `dados-brutos` (até 15/12/2026, `brutos/<data>/`) e o PDF das
-  notas para `cvm/enet-documentos/<data>/enet_<n>_notas.pdf` numa cópia de trabalho do `chiocca-dados-privados` (sem
+  (`chiocca.v2.leitor.enet_documentos`) numa pasta temporária; o texto do relatório, que traz o nome do auditor pessoa
+  física, vai para `cvm/enet-textos/<data>/enet_<n>_relatorio.txt` numa cópia de trabalho do `chiocca-dados-privados`
+  (desde 22/12/2026, BR-19, opção A; até então, `cvm/enet/textos/<data>/` no `dados-brutos`, e até 15/12/2026,
+  `brutos/<data>/`) e o PDF das notas para `cvm/enet-documentos/<data>/enet_<n>_notas.pdf`, também no privado (sem
   PDF no Git público; mudança e do mapa dos arquivos; até 15/12/2026, `cvm/<data>/`), com a linha no manifesto do
   `dados-brutos` dizendo onde;
 - cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`, o índice de tudo), a linha no manifesto da
-  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` ou `cvm/enet/textos/manifesto.csv` no `dados-brutos`;
+  pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` no `dados-brutos`; `cvm/enet-textos/manifesto.csv` ou
   `cvm/enet-documentos/manifesto.csv` no privado) e a linha no manifesto versionado do ENET (`data/enet_manifesto.csv`);
   só depois, se pedido, o arquivo guardado é copiado para um cache de uso.
 
@@ -51,6 +52,8 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
+
+from chiocca import sem_nomes
 
 RAIZ = Path(__file__).resolve().parents[1]
 MANIFESTO = "data/enet_manifesto.csv"
@@ -308,6 +311,9 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     if b.startswith(b"%PDF-"):
         arquivo, onde = f"enet_{num_doc}_{nome}.pdf", PRIVADOS
         caminho, raiz_destino = f"{DOCUMENTOS_DO_ENET}/{data}/{arquivo}", privados
+    elif sem_nomes.com_pessoa(f"enet_{num_doc}_{nome}.txt"):  # o texto do relatório do auditor (BR-19, opção A)
+        arquivo, onde = f"enet_{num_doc}_{nome}.txt", PRIVADOS
+        caminho, raiz_destino = f"{sem_nomes.TEXTOS_NO_PRIVADO}/{data}/{arquivo}", privados
     else:
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
         caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
@@ -319,7 +325,8 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     o_que = {"notas": "notas explicativas", "relatorio": "relatório do auditor"}[nome]
     nota = f"{o_que} do documento {num_doc} do ENET, gravado por chiocca.enet_guardado"
     nota += " (leitor registrado chiocca.v2.leitor.enet_documentos)"
-    nota += "; PDF, fora do Git público" if onde == PRIVADOS else ""
+    if onde == PRIVADOS:
+        nota += "; PDF, fora do Git público" if arquivo.endswith(".pdf") else "; dado de pessoa física: só no privado"
     return _registra(dados_brutos, raiz, num_doc=num_doc, versao="", conteudo=nome, caminho=caminho, onde=onde,
                      arquivo=arquivo, url=str(meta.get("url") or PAGINA.format(num_doc)), b=b, hora=hora,
                      privados=privados, nota=nota)  # fmt: skip

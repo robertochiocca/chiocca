@@ -265,3 +265,30 @@ def test_o_br19_registra_a_parte_2(lang: str) -> None:
                   "without rewriting history"]  # fmt: skip
     for f in frases:
         assert f in bloco and f in doc, f
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_br19_registra_a_parte_3(lang: str) -> None:
+    """A parte 3 (os comandos que guardam e a trava) no BR-19, com os nomes do código que o texto cita."""
+    from chiocca import dados, enet_guardado, recuperacao
+
+    registro = {"pt": "docs/auditoria/registro-de-achados.md", "en": "docs/en/audit/findings-register.md"}[lang]
+    texto = (RAIZ / registro).read_text(encoding="utf-8")
+    i = texto.index("### BR-19 ·")
+    bloco = texto[i : texto.index("\n## ", i)]
+    marca = {"pt": "opção A, parte 3", "en": "option A, part 3"}[lang]
+    assert marca in bloco
+    for f in (
+        "`--privados`",
+        f"`{sn.TEXTOS_NO_PRIVADO}/`",
+        "`python -m chiocca.inventario_dados_brutos`",
+        "`tests/test_dados.py`",
+        "`tests/test_enet_guardado.py`",
+        "`tests/test_inventario_dados_brutos.py`",
+    ):
+        assert f in bloco, f
+    assert dados.ULTIMO_COM_VERSAO_SEM_NOMES == 2023 and ("até 2023" if lang == "pt" else "up to 2023") in bloco
+    assert '"--privados"' in Path(dados.__file__).read_text("utf-8")
+    assert "problemas_de_pessoa" in inv_mod.problemas_da_trava.__code__.co_names
+    assert "TEXTOS_NO_PRIVADO" in Path(enet_guardado.__file__).read_text("utf-8")
+    assert "TEXTOS_NO_PRIVADO" in Path(recuperacao.__file__).read_text("utf-8")

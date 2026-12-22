@@ -180,23 +180,23 @@ def test_o_que_bate_vai_para_as_pastas_de_conjunto_no_mesmo_dia(tmp_path: Path) 
     linhas = rec.guarda_recuperados(resultados, pasta, db, priv, hoje="2026-12-20")
     ipe = "cvm/ipe-documentos/2026-12-20/ipe_1.pdf"
     notas = "cvm/enet-documentos/2026-12-20/enet_9_notas.pdf"
-    texto = "cvm/enet/textos/2026-12-20/enet_9_relatorio.txt"
+    texto = "cvm/enet-textos/2026-12-20/enet_9_relatorio.txt"  # tem o nome do auditor: só no privado (BR-19)
     assert (priv / ipe).read_bytes() == b"%PDF-ipe" and (priv / notas).read_bytes() == b"%PDF-notas"
-    assert (db / texto).read_text(encoding="utf-8") == "Relatório"
+    assert (priv / texto).read_text(encoding="utf-8") == "Relatório" and not (db / "cvm").exists()
     assert not (priv / "cvm/ipe-documentos/2026-12-20/ipe_2.pdf").exists()  # o que não bate continua perdido
     assert [x["onde"] for x in linhas] == [f"chiocca-dados-privados: {ipe}", f"chiocca-dados-privados: {notas}",
-                                           "dados-brutos"]  # fmt: skip
-    assert [x["caminho"] for x in linhas] == ["", "", texto]
+                                           f"chiocca-dados-privados: {texto}"]  # fmt: skip
+    assert [x["caminho"] for x in linhas] == ["", "", ""]
     with (db / "manifesto.csv").open(encoding="utf-8", newline="") as f:
         assert [r["sha256"] for r in csv.DictReader(f)] == [r["sha256"] for r in resultados[:3]]
     for repositorio, pasta_do_conjunto, arquivo in ((priv, "cvm/ipe-documentos", "ipe_1.pdf"),
                                                      (priv, "cvm/enet-documentos", "enet_9_notas.pdf"),
-                                                     (db, "cvm/enet/textos", "enet_9_relatorio.txt")):  # fmt: skip
+                                                     (priv, "cvm/enet-textos", "enet_9_relatorio.txt")):  # fmt: skip
         with (repositorio / pasta_do_conjunto / "manifesto.csv").open(encoding="utf-8", newline="") as f:
             assert [r["arquivo"] for r in csv.DictReader(f)] == [arquivo]
     regras = mapa.le()["regras"]
     achados = mapa.classifica([("chiocca-dados-privados", ipe), ("chiocca-dados-privados", notas),
-                               ("dados-brutos", texto)], regras)  # fmt: skip
+                               ("chiocca-dados-privados", texto)], regras)  # fmt: skip
     assert [x["conjunto"] for x in achados] == ["ipe-documentos", "enet-documentos", "enet-textos"]
 
 

@@ -401,6 +401,20 @@ def problemas_do_enet(linhas: Iterable[Mapping[str, str]], dados_brutos: Iterabl
     return out
 
 
+def problemas_de_pessoa(linhas: Iterable[Mapping[str, str]], fora: set[str], arquivos: Iterable[str]) -> list[str]:
+    """BR-19, opção A (decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): todo arquivo com dado de
+    pessoa física vai direto para o privado, e só a versão sem nomes vai para o `dados-brutos`. Fora os originais que
+    saíram do branch para o privado (`movidos`, a linha antiga fica no manifesto), nenhuma linha do manifesto no branch
+    e nenhum arquivo na ponta do branch pode ter dado de pessoa (`chiocca.sem_nomes.com_pessoa`)."""
+    from chiocca.sem_nomes import com_pessoa
+
+    out = [f"{r['caminho']}: linha do manifesto com dado de pessoa física no dados-brutos (vai só para o privado, "
+           "BR-19)" for r in no_branch(linhas, fora) if r["caminho"] and com_pessoa(r["caminho"])]  # fmt: skip
+    out += [f"{c}: arquivo com dado de pessoa física na ponta do dados-brutos (vai só para o privado, BR-19)"
+            for c in sorted(arquivos) if com_pessoa(c)]  # fmt: skip
+    return out
+
+
 def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
     inv = le_inventario(raiz)
     guardado = guardados(raiz)
@@ -413,7 +427,9 @@ def problemas_da_trava(raiz: Path = RAIZ) -> list[str]:
             + excecoes_so_diminuem(versoes_das_excecoes(raiz))
             + problemas_do_inventario(inv, guardado, versionado)
             + problemas_do_enet(le_manifesto_do_enet(raiz), manifesto_dados_brutos(raiz), entradas_no_branch(raiz))
-            + problemas_das_rotas(rotas_do_enet(raiz)))  # fmt: skip
+            + problemas_das_rotas(rotas_do_enet(raiz))
+            + problemas_de_pessoa(manifesto_dados_brutos(raiz), movidos(inv),
+                                  arquivos_do_branch(raiz, "dados-brutos")))  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------

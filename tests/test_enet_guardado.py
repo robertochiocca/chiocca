@@ -173,7 +173,9 @@ def test_comando_com_so_guardadas_falha_quando_falta_versao(tmp_path: Path, caps
                                                         "guardadas 1; copiadas para o cache 0")  # fmt: skip
 
 
-def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> None:
+def test_documentos_pdf_e_texto_do_relatorio_no_privado(tmp_path: Path) -> None:
+    """O PDF das notas e, desde 22/12/2026 (BR-19, opção A), o texto do relatório do auditor, que traz o nome do
+    auditor pessoa física: só no privado, com a linha do manifesto do dados-brutos dizendo onde."""
     db, raiz, priv = _pastas(tmp_path)
     leitor = _Leitor(b"%PDF-1.7 notas %%EOF", "Relatório do auditor")
     n = g.guarda_documento("777", "notas", db, priv, raiz, leitor=leitor)
@@ -181,19 +183,19 @@ def test_documentos_pdf_no_privado_e_texto_no_dados_brutos(tmp_path: Path) -> No
     assert n is not None and r is not None and leitor.chamadas == [("notas", True), ("relatorio", True)]
     pdf = "cvm/enet-documentos/2026-12-15/enet_777_notas.pdf"  # a pasta do conjunto no privado (mudança e)
     assert (priv / pdf).read_bytes() == b"%PDF-1.7 notas %%EOF"
-    texto = "cvm/enet/textos/2026-12-15/enet_777_relatorio.txt"
-    assert (db / texto).read_text(encoding="utf-8") == "Relatório do auditor"
+    texto = "cvm/enet-textos/2026-12-15/enet_777_relatorio.txt"
+    assert (priv / texto).read_text(encoding="utf-8") == "Relatório do auditor"
     linhas = _csv(db / "manifesto.csv")
-    assert [x["caminho"] for x in linhas] == ["", texto]
+    assert [x["caminho"] for x in linhas] == ["", ""]
     # cada pasta de conjunto tem o seu manifesto, no repositório onde o arquivo está
-    assert [x["arquivo"] for x in _csv(db / "cvm/enet/textos/manifesto.csv")] == ["enet_777_relatorio.txt"]
+    assert [x["arquivo"] for x in _csv(priv / "cvm/enet-textos/manifesto.csv")] == ["enet_777_relatorio.txt"]
     [m] = _csv(priv / "cvm/enet-documentos/manifesto.csv")
     assert (m["arquivo"], m["sha256"], m["bytes"]) == ("enet_777_notas.pdf", linhas[0]["sha256"], linhas[0]["bytes"])
-    assert not (db / "cvm/enet-documentos").exists()
-    assert linhas[0]["onde"] == f"chiocca-dados-privados: {pdf}"
-    assert "PDF, fora do Git público" in linhas[0]["nota"] and linhas[1]["onde"] == "dados-brutos"
-    assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [("notas", "chiocca-dados-privados"),
-                                                                            ("relatorio", "dados-brutos")]  # fmt: skip
+    assert not (db / "cvm/enet-documentos").exists() and not (db / "cvm/enet/textos").exists()
+    assert [x["onde"] for x in linhas] == [f"chiocca-dados-privados: {pdf}", f"chiocca-dados-privados: {texto}"]
+    assert "PDF, fora do Git público" in linhas[0]["nota"] and "dado de pessoa física" in linhas[1]["nota"]
+    assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [
+        ("notas", "chiocca-dados-privados"), ("relatorio", "chiocca-dados-privados")]  # fmt: skip
     assert g.guarda_documento("778", "notas", db, priv, raiz, leitor=_Leitor(None, None)) is None
 
 
@@ -218,7 +220,8 @@ def test_os_caminhos_novos_caem_numa_regra_so_do_indice_do_mapa(tmp_path: Path) 
     t = g.guarda_tabela("9", 1, db, raiz, baixa=lambda n, v: _tabela(), agora=lambda: HORA)
     r = g.guarda_documento("9", "relatorio", db, priv, raiz, leitor=_Leitor(None, "texto"))
     assert r is not None
-    linhas = mapa.classifica([("dados-brutos", t["caminho"]), ("dados-brutos", r["caminho"])], mapa.le()["regras"])
+    linhas = mapa.classifica([("dados-brutos", t["caminho"]), ("chiocca-dados-privados", r["caminho"])],
+                             mapa.le()["regras"])  # fmt: skip
     assert [x["conjunto"] for x in linhas] == ["enet-tabelas", "enet-textos"]
 
 
