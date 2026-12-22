@@ -453,6 +453,16 @@
    },
    {
     "pasta": {
+     "pt": "cvm/sem-nomes/<conjunto>/<data em que foi gerada>/",
+     "en": "cvm/sem-nomes/<conjunto>/<date it was generated>/"
+    },
+    "nota": {
+     "pt": "a versão sem nomes da DFP, do FCA e do cadastro que o estudo 1 lê (chiocca/sem_nomes.py), desde 22/12/2026 (BR-19); o original fica só no privado",
+     "en": "the name-free version of the DFP, FCA and register files that study 1 reads (chiocca/sem_nomes.py), since 2026-12-22 (BR-19); the original stays only in the private repository"
+    }
+   },
+   {
+    "pasta": {
      "pt": "cvm/enet/tabelas/<data do download>/",
      "en": "cvm/enet/tabelas/<download date>/"
     },
@@ -505,6 +515,26 @@
   "chiocca-dados-privados": [
    {
     "pasta": {
+     "pt": "cvm/dados-abertos/<conjunto>/<data do download>/",
+     "en": "cvm/dados-abertos/<conjunto>/<download date>/"
+    },
+    "nota": {
+     "pt": "os originais com dado de pessoa (DFP, FCA, FRE, IPE e cadastro), desde 22/12/2026 (BR-19)",
+     "en": "the originals with personal data (DFP, FCA, FRE, IPE and register), since 2026-12-22 (BR-19)"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/enet-textos/<data do download>/",
+     "en": "cvm/enet-textos/<download date>/"
+    },
+    "nota": {
+     "pt": "o texto dos relatórios dos auditores, desde 22/12/2026 (BR-19)",
+     "en": "the text of the auditors' reports, since 2026-12-22 (BR-19)"
+    }
+   },
+   {
+    "pasta": {
      "pt": "cvm/ipe-documentos/<data do download>/",
      "en": "cvm/ipe-documentos/<download date>/"
     },
@@ -529,8 +559,8 @@
      "en": "cvm/legislacao/<download date>/"
     },
     "nota": {
-     "pt": "PDF",
-     "en": "PDF"
+     "pt": "PDF e DOCX",
+     "en": "PDF and DOCX"
     }
    },
    {
@@ -1103,6 +1133,66 @@
    "caminho": "gerados/[a-z0-9][a-z0-9-]*/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "dados-brutos",
+   "caminho": "cvm/sem-nomes/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "dfp",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/dfp/[0-9]{4}-[0-9]{2}-[0-9]{2}/dfp_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fca",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/fca/[0-9]{4}-[0-9]{2}-[0-9]{2}/fca_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "fre",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/fre/[0-9]{4}-[0-9]{2}-[0-9]{2}/fre_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "ipe",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/ipe/[0-9]{4}-[0-9]{2}-[0-9]{2}/ipe_cia_aberta_[0-9]{4}\\.zip"
+  },
+  {
+   "funcao": "cvm-dados-abertos",
+   "conjunto": "cadastro",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/dados-abertos/cadastro/[0-9]{4}-[0-9]{2}-[0-9]{2}/cad_cia_aberta\\.csv"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-textos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/enet-textos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_relatorio\\.txt"
+  },
+  {
+   "funcao": "cvm-legislacao",
+   "conjunto": "legislacao",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/legislacao/[0-9]{4}-[0-9]{2}-[0-9]{2}/resol[0-9]+[a-z]*\\.(pdf|docx)"
+  },
+  {
    "funcao": "cvm-documentos",
    "conjunto": "ipe-documentos",
    "repositorio": "chiocca-dados-privados",
@@ -1551,6 +1641,7 @@
   "chiocca/relatorio_base.py",
   "chiocca/relatorio_resultados.py",
   "chiocca/reproducao_estudo_1.py",
+  "chiocca/sem_nomes.py",
   "chiocca/sinais_amostra.py",
   "chiocca/v2/analises_pos_estudo_1.py",
   "chiocca/v2/analises_pos_estudo_1_dados.py",

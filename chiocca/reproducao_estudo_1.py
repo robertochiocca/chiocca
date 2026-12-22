@@ -29,6 +29,14 @@ versões do ENET registradas na emenda, e compara cada número de `docs/resultad
 saída empresa a empresa, sem gravar nada no JSON e sem mostrar nenhum valor; sai com 1 se algum não bater. Roda no
 workflow agendado `.github/workflows/checagem-mensal.yml`.
 
+As versões sem nomes (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): os originais
+das entradas têm dado de pessoa e ficam só no `chiocca-dados-privados`; no `dados-brutos` fica a versão sem nomes de
+cada um (`chiocca/sem_nomes.py`). A checagem mensal aceita a versão sem nomes pela cadeia do inventário dos dados brutos
+(`sem_nomes` em `docs/auditoria/inventario_dados_brutos.json`: o SHA-256 do original, o script e o SHA-256 da versão
+sem nomes): para cada entrada registrada cujo original está na cadeia, copia a versão sem nomes, com o SHA-256 dela
+conferido. Antes de qualquer envio, o estudo 1 com as versões sem nomes saiu com as 3.884 folhas iguais e o mesmo
+SHA-256 da saída empresa a empresa (`sem_nomes` em `docs/auditoria/reproducao_estudo_1.json`).
+
 Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda`,
 `python -m chiocca.reproducao_estudo_1 conferir PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos` (regera os
 documentos PT e EN a partir do JSON).
@@ -62,6 +70,8 @@ SAIDA = "resultados/sinais_empresa_ano.csv"  # o resultado empresa a empresa (al
 DATA_DA_EMENDA = "2026-12-15"  # a emenda de Roberto depois da parada no ENET
 DATAS_DO_ENET = ("2026-11-23", "2026-11-24")  # as cópias do ENET guardadas antes da primeira execução
 MANIFESTO_DO_ENET = "data/enet_manifesto.csv"  # o SHA-256 de cada download guardado do ENET (chiocca.enet_guardado)
+INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"  # a cadeia das versões sem nomes (`sem_nomes`)
+PASTA_SEM_NOMES = "cvm/sem-nomes"  # as versões sem nomes no `dados-brutos` (chiocca/sem_nomes.py)
 # As palavras de Roberto na emenda (PT, como ele escreveu; EN, a tradução, com as datas em dia/mês como no original).
 PALAVRAS_DA_EMENDA = {
     "pt": [
@@ -110,11 +120,17 @@ def manifesto_07_11(raiz: Path = RAIZ) -> dict[str, str]:
         return {r["arquivo"]: r["sha256"] for r in csv.DictReader(f)}
 
 
+def _download(caminho: str) -> bool:
+    """Uma cópia de download no `dados-brutos`: não a linha do privado, nem o ENET, nem a versão sem nomes."""
+    return bool(caminho) and "/enet/" not in caminho and not caminho.startswith(PASTA_SEM_NOMES + "/")
+
+
 def entradas(dados_brutos: Sequence[Mapping[str, str]], registro: Mapping[str, str]) -> list[dict[str, Any]]:
-    """A cópia de cada entrada no `dados-brutos`: a de bytes iguais aos de 07/11/2026, se houver; senão, a da troca."""
+    """A cópia de cada entrada no `dados-brutos`: a de bytes iguais aos de 07/11/2026, se houver; senão, a da troca.
+    Só as linhas dos downloads (não as do privado nem as das versões sem nomes, que entram pela cadeia)."""
     out = []
     for nome in nomes_das_entradas():
-        copias = sorted((r for r in dados_brutos if r["arquivo"] == nome and "/enet/" not in r["caminho"]),
+        copias = sorted((r for r in dados_brutos if r["arquivo"] == nome and _download(r["caminho"])),
                         key=lambda r: r["caminho"])  # fmt: skip
         antigo = registro.get(nome)
         iguais = [r for r in copias if antigo is not None and r["sha256"] == antigo]
@@ -221,6 +237,24 @@ def copia_do_branch(raiz: Path, caminho: str, sha256: str, destino: Path) -> Non
         raise SystemExit(f"reprodução do estudo 1: {caminho} tem SHA-256 {_sha(b)}, e o manifesto diz {sha256}")
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_bytes(b)
+
+
+def cadeia_sem_nomes(raiz: Path = RAIZ) -> dict[str, dict[str, Any]]:
+    """SHA-256 do original -> a versão sem nomes no `dados-brutos` (caminho e SHA-256), pela cadeia do inventário."""
+    p = raiz / INVENTARIO
+    sem = json.loads(p.read_text(encoding="utf-8")).get("sem_nomes") if p.exists() else None
+    return {e["original"]["sha256"]: e["sem_nomes"] for e in (sem or {}).get("cadeia", [])}
+
+
+def copia_da_entrada(raiz: Path, e: Mapping[str, Any], cadeia: Mapping[str, Mapping[str, Any]], destino: Path) -> bool:
+    """Copia uma entrada registrada: a versão sem nomes, se o original estiver na cadeia; senão, o original. Devolve se
+    foi a versão sem nomes."""
+    elo = cadeia.get(e["sha256"])
+    if elo is None:
+        copia_do_branch(raiz, e["caminho"], e["sha256"], destino)
+        return False
+    copia_do_branch(raiz, elo["caminho"], elo["sha256"], destino)
+    return True
 
 
 def arquivos_do_estudo_1_registrados(raiz: Path = RAIZ) -> dict[str, str]:
@@ -345,13 +379,14 @@ def rodar(pasta: Path, raiz: Path = RAIZ) -> int:
 
 
 def resumo_da_checagem(
-    n_registrados: int, n_entradas: int, n_enet: int, comp: Mapping[str, Any], saida_igual: bool
+    n_registrados: int, n_entradas: int, n_enet: int, comp: Mapping[str, Any], saida_igual: bool, n_sem_nomes: int = 0
 ) -> tuple[str, bool]:
     """O texto da checagem mensal, sem nenhum valor (só contagens e os nomes das folhas que diferem), e se bateu."""
     linhas = [
         "Checagem mensal do estudo 1 (python -m chiocca.reproducao_estudo_1 conferir)",
         f"arquivos do estudo 1 conferidos pelo SHA-256 registrado: {n_registrados}",
         f"entradas copiadas do dados-brutos, com o SHA-256 conferido: {n_entradas}",
+        f"  das quais na versão sem nomes, pela cadeia do inventário: {n_sem_nomes}",
         f"versões do ENET da emenda de 15/12/2026, com o SHA-256 conferido: {n_enet}",
         f"folhas de {NUMEROS} comparadas: {comp['comparadas']}; iguais: {comp['iguais']}; "
         f"diferentes: {len(comp['diferentes'])}",
@@ -364,9 +399,17 @@ def resumo_da_checagem(
 
 
 def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """A checagem mensal: `_confere` e o texto sem nenhum valor."""
+    r = _confere(pasta, raiz)
+    return resumo_da_checagem(r["arquivos_registrados"], r["entradas"], r["enet"], r["comparacao"], r["saida_igual"],
+                              r["sem_nomes"])  # fmt: skip
+
+
+def _confere(pasta: Path, raiz: Path = RAIZ) -> dict[str, Any]:
     """Refaz o estudo 1 como `rodar`, com as entradas e as versões do ENET registradas na emenda de 15/12/2026, e
     compara com `docs/resultados_numeros.json` e com o SHA-256 registrado da saída empresa a empresa. Não grava nada no
-    JSON nem nos documentos, e não mostra nenhum valor: é a checagem mensal do GitHub."""
+    JSON nem nos documentos, e não mostra nenhum valor: é a checagem mensal do GitHub. Cada entrada cujo original está
+    na cadeia das versões sem nomes entra pela versão sem nomes (BR-19), com o SHA-256 dela conferido."""
     dados = le(raiz)
     registrado_da_emenda = (dados.get("emenda") or {}).get("resultado") or {}
     if not registrado_da_emenda.get("bate"):
@@ -382,8 +425,8 @@ def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
     try:
         n_registrados = confere_checkout(raiz, codigo)
         brutos, cache = codigo / "data" / "brutos" / "cvm", codigo / "data" / "cache" / "enet"
-        for e in esperadas:
-            copia_do_branch(raiz, e["caminho"], e["sha256"], brutos / e["arquivo"])
+        cadeia = cadeia_sem_nomes(raiz)
+        n_sem_nomes = sum(copia_da_entrada(raiz, e, cadeia, brutos / e["arquivo"]) for e in esperadas)
         _roda(codigo, MONTAGEM, log)
         guardado = {e["num_doc"]: e for e in dados["emenda"]["enet"]}
         pedidos = pendentes((cache / "pendentes.txt").read_text(encoding="utf-8"))
@@ -400,9 +443,10 @@ def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
             _roda(codigo, m, log)
         registrado = json.loads((raiz / NUMEROS).read_text(encoding="utf-8"))
         regerado = json.loads((codigo / NUMEROS).read_text(encoding="utf-8"))
-        saida_igual = _sha((codigo / SAIDA).read_bytes()) == registrado_da_emenda["saida"]["sha256"]
-        return resumo_da_checagem(n_registrados, len(esperadas), len(pedidos), compara(registrado, regerado),
-                                  saida_igual)  # fmt: skip
+        saida = _sha((codigo / SAIDA).read_bytes())
+        return {"arquivos_registrados": n_registrados, "entradas": len(esperadas), "sem_nomes": n_sem_nomes,
+                "enet": len(pedidos), "comparacao": compara(registrado, regerado), "saida_sha256": saida,
+                "saida_igual": saida == registrado_da_emenda["saida"]["sha256"]}  # fmt: skip
     finally:
         subprocess.run(["git", "-C", str(raiz), "worktree", "remove", "--force", str(codigo)], capture_output=True,
                        check=False)  # fmt: skip
@@ -415,6 +459,36 @@ def conferir(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
 def le(raiz: Path = RAIZ) -> dict[str, Any]:
     dados: dict[str, Any] = json.loads((raiz / JSON).read_text(encoding="utf-8"))
     return dados
+
+
+def _agora() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def conferir_sem_nomes(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """Uma vez, antes de apagar os originais do `dados-brutos` (BR-19, opção A): a checagem mensal com todas as
+    entradas pela versão sem nomes, gravada em `sem_nomes` no JSON (só contagens e SHA-256, nenhum valor)."""
+    dados = le(raiz)
+    if "sem_nomes" in dados:
+        raise SystemExit("sem nomes: o resultado com as versões sem nomes já está gravado")
+    inicio = _agora()
+    r = _confere(pasta, raiz)
+    if r["sem_nomes"] != len(dados["entradas"]):
+        raise SystemExit(f"sem nomes: só {r['sem_nomes']} das {len(dados['entradas'])} entradas têm versão sem nomes")
+    comp = r["comparacao"]
+    dados = dict(dados)
+    dados["sem_nomes"] = {
+        "decisao": "resposta de Roberto ao relatório de 21/12/2026, à noite (BR-19, opção A)",
+        "cadeia": INVENTARIO, "inicio": inicio, "fim": _agora(), "entradas_sem_nomes": r["sem_nomes"],
+        "comparacao": {"comparadas": comp["comparadas"], "iguais": comp["iguais"],
+                       "diferentes": [".".join(map(str, d["caminho"])) for d in comp["diferentes"]]},
+        "saida_sha256": r["saida_sha256"], "saida_igual": r["saida_igual"],
+        "bate": not comp["diferentes"] and r["saida_igual"],
+    }  # fmt: skip
+    grava(dados, raiz)
+    grava_documentos(raiz)
+    return resumo_da_checagem(r["arquivos_registrados"], r["entradas"], r["enet"], comp, r["saida_igual"],
+                              r["sem_nomes"])  # fmt: skip
 
 
 def grava(dados: Mapping[str, Any], raiz: Path = RAIZ) -> None:
@@ -736,7 +810,73 @@ def documento(dados: Mapping[str, Any], lang: str) -> str:
         linhas += _resultado(r, lang)
     if "emenda" in dados:
         linhas += ["", *_emenda(dados, lang)]
+    if "sem_nomes" in dados:
+        linhas += ["", *_sem_nomes(dados["sem_nomes"], lang)]
     return "\n".join(linhas) + "\n"
+
+
+def _sem_nomes(sn: Mapping[str, Any], lang: str) -> list[str]:
+    t, comp = SN[lang], sn["comparacao"]
+    out = [t["titulo"], "", t["texto"].format(cadeia=sn["cadeia"]), "",
+           t["rodou"].format(data=_d(sn["inicio"][:10], lang), inicio=sn["inicio"], fim=sn["fim"],
+                             n=sn["entradas_sem_nomes"])]  # fmt: skip
+    if sn["bate"]:
+        out.append(t["bate"].format(n=_n(comp["comparadas"], lang), sha=sn["saida_sha256"]))
+    else:
+        out.append(t["nao_bate"].format(d=len(comp["diferentes"]), n=_n(comp["comparadas"], lang),
+                                        saida=t["sim"] if sn["saida_igual"] else t["nao"]))  # fmt: skip
+    return out
+
+
+SN: dict[str, dict[str, str]] = {
+    "pt": {
+        "titulo": "## As versões sem nomes (BR-19, opção A)",
+        "texto": (
+            "Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite: os originais das entradas têm dado "
+            "de pessoa física e ficam só no `chiocca-dados-privados`; no `dados-brutos` fica a versão sem nomes de "
+            "cada um, com as colunas de pessoa, de contato e de texto livre esvaziadas, no mesmo formato "
+            "(`chiocca/sem_nomes.py`). A checagem mensal aceita a versão sem nomes pela cadeia de `{cadeia}` (o "
+            "SHA-256 do original, o script e o SHA-256 da versão sem nomes). Antes de apagar qualquer original do "
+            "`dados-brutos`, a checagem rodou uma vez com todas as entradas pela versão sem nomes "
+            "(`python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`), sem nenhuma outra mudança."
+        ),
+        "rodou": "- Rodou em {data}, de `{inicio}` a `{fim}`, com as {n} entradas pela versão sem nomes.",
+        "bate": (
+            "- **Tudo bateu:** as {n} folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída "
+            "empresa a empresa saiu com o mesmo SHA-256 (`{sha}`). Nenhum número depende das colunas esvaziadas."
+        ),
+        "nao_bate": (
+            "- **Não bateu:** {d} das {n} folhas comparadas saíram diferentes; saída com o mesmo SHA-256: {saida}. "
+            "Nenhum original foi apagado."
+        ),
+        "sim": "sim",
+        "nao": "não",
+    },
+    "en": {
+        "titulo": "## The name-free versions (BR-19, option A)",
+        "texto": (
+            "Roberto's decision in reply to the report of 2026-12-21, evening: the originals of the inputs contain "
+            "personal data and stay only in `chiocca-dados-privados`; `dados-brutos` keeps the name-free version of "
+            "each one, with the personal, contact and free-text columns emptied, in the same format "
+            "(`chiocca/sem_nomes.py`). The monthly check accepts the name-free version through the chain in "
+            "`{cadeia}` (the SHA-256 of the original, the script and the SHA-256 of the name-free version). Before "
+            "deleting any original from `dados-brutos`, the check ran once with every input through its name-free "
+            "version (`python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`), with no other change."
+        ),
+        "rodou": "- Ran on {data}, from `{inicio}` to `{fim}`, with the {n} inputs through the name-free version.",
+        "bate": (
+            "- **Everything matched:** the {n} compared leaves of `docs/resultados_numeros.json` came out the same, "
+            "and the company-by-company output came out with the same SHA-256 (`{sha}`). No number depends on the "
+            "emptied columns."
+        ),
+        "nao_bate": (
+            "- **Did not match:** {d} of the {n} compared leaves came out different; output with the same SHA-256: "
+            "{saida}. No original was deleted."
+        ),
+        "sim": "yes",
+        "nao": "no",
+    },
+}
 
 
 def _emenda(dados: Mapping[str, Any], lang: str) -> list[str]:
@@ -931,7 +1071,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("emenda", help="escreve a emenda de 15/12/2026 no JSON, antes da segunda execução")
     c = sub.add_parser("conferir", help="a checagem mensal: refaz numa pasta nova e compara, sem gravar nada")
     c.add_argument("pasta", type=Path)
+    s = sub.add_parser("conferir-sem-nomes", help="a checagem com as versões sem nomes, gravada uma vez no JSON")
+    s.add_argument("pasta", type=Path)
     a = p.parse_args(argv)
+    if a.comando == "conferir-sem-nomes":
+        texto, ok = conferir_sem_nomes(a.pasta.resolve())
+        print(texto)
+        return 0 if ok else 1
     if a.comando == "rodar":
         return rodar(a.pasta.resolve())
     if a.comando == "conferir":

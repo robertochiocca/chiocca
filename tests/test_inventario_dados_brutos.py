@@ -86,6 +86,7 @@ def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
                 re.escape(x)
                 .replace(re.escape("<data do download>"), dia)
                 .replace(re.escape("<data em que foi gerado>"), dia)
+                .replace(re.escape("<data em que foi gerada>"), dia)  # as versões sem nomes (BR-19, 22/12/2026)
                 .replace(re.escape("<conjunto>"), "[a-z0-9][a-z0-9-]*")
                 for x in [f"brutos/{dia}/", *pastas]
             ]

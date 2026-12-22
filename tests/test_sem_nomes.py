@@ -1,0 +1,219 @@
+"""As versões sem nomes (BR-19, opção A): a regra cobre o que a varredura achou, a geração só esvazia as colunas da
+regra, no mesmo formato, e a cadeia original -> script -> versão sem nomes fecha. Dados sintéticos, salvo a cobertura
+(a varredura registrada) e a cadeia (o inventário dos dados brutos)."""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import subprocess
+import zipfile
+from fnmatch import fnmatchcase
+from pathlib import Path
+
+import pytest
+
+from chiocca import inventario_dados_brutos as inv_mod
+from chiocca import sem_nomes as sn
+
+RAIZ = Path(__file__).resolve().parents[1]
+SINAIS = ("nome_conhecido", "cpf", "email", "telefone", "crc")
+
+
+def _cad(linhas: list[list[str]]) -> bytes:
+    cab = ["CNPJ_CIA", "DENOM_SOCIAL", "CD_CVM", "SIT", "SETOR_ATIV", "LOGRADOURO", "RESP", "EMAIL_RESP", "AUDITOR"]
+    return ("\r\n".join(";".join(x) for x in [cab, *linhas]) + "\r\n").encode("latin1")
+
+
+def _zip(membros: dict[str, bytes]) -> bytes:
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        for nome, dados in membros.items():
+            info = zipfile.ZipInfo(nome, date_time=(2024, 5, 6, 7, 8, 10))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, dados)
+    return b.getvalue()
+
+
+def test_a_regra_cobre_as_colunas_de_pessoa_e_os_sinais_da_varredura() -> None:
+    """Toda coluna de pessoa e toda coluna de texto livre com sinal (nome conhecido, CPF, e-mail, telefone ou CRC) que a
+    varredura de 21/12/2026 achou na DFP, no FCA e no cadastro está na regra, fora o falso positivo conferido à mão."""
+    varredura = json.loads((RAIZ / "docs/auditoria/varredura_de_nomes.json").read_text(encoding="utf-8"))
+    achadas: dict[str, set[str]] = {}
+    for arquivo in varredura["dados_cvm"]:
+        for t in arquivo.get("tabelas", []):
+            if not t["tabela"].startswith(("cad_", "dfp_", "fca_")):
+                continue
+            cols = achadas.setdefault(t["tabela"], set())
+            cols.update(c["coluna"] for c in t["colunas_de_pessoa"])
+            cols.update(c["coluna"] for c in t["texto_livre"] if any(c[k] for k in SINAIS))
+    assert {"cad_cia_aberta", "dfp_cia_aberta_parecer", "fca_cia_aberta_dri"} <= set(achadas)
+    for tabela, cols in achadas.items():
+        falsos = {c for padrao, cs in sn.FALSOS_POSITIVOS.items() if fnmatchcase(tabela, padrao) for c in cs}
+        assert cols - falsos <= set(sn.REGRA.get(tabela, ())), tabela
+    # os logradouros todos, inclusive o do escriturador (sem sinal na varredura)
+    for tabela in ("dri", "departamento_acionistas", "endereco", "escriturador"):
+        assert "Logradouro" in sn.REGRA[f"fca_cia_aberta_{tabela}"]
+    assert {"LOGRADOURO", "LOGRADOURO_RESP"} <= set(sn.REGRA["cad_cia_aberta"])
+
+
+def test_esvazia_so_as_colunas_da_regra_no_mesmo_formato() -> None:
+    bruto = _cad([["1", "CIA A", "10", "ATIVO", "Energia", "RUA X 1", "Fulano", "a@b.c", ""],
+                  ["2", "CIA B", "20", "CANCELADA", "", "", "", "", "FIRMA"]])  # fmt: skip
+    novo, cont = sn.esvazia(bruto, sn.REGRA["cad_cia_aberta"], "cad_cia_aberta.csv")
+    assert novo == _cad([["1", "CIA A", "10", "ATIVO", "Energia", "", "", "", ""],
+                         ["2", "CIA B", "20", "CANCELADA", "", "", "", "", ""]])  # fmt: skip
+    assert cont == {"LOGRADOURO": 1, "RESP": 1, "EMAIL_RESP": 1, "AUDITOR": 1}
+    assert novo.count(b"\r\n") == bruto.count(b"\r\n")
+    with pytest.raises(sn.ArquivoForaDoFormato):
+        sn.esvazia(bruto + b"3;a;b\r\n", sn.REGRA["cad_cia_aberta"])
+
+
+def test_zip_mesmos_membros_ordem_data_e_bytes_fora_da_regra() -> None:
+    parecer = (
+        b"CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;TP_RELAT_AUD;TP_PARECER_DECL;NUM_ITEM_PARECER_DECL;TXT_PARECER_DECL\r\n"
+    )
+    parecer += b"1;2023-12-31;1;CIA;x;y;1;assinado por Fulano\r\n"
+    bpa = b"CNPJ_CIA;CD_CONTA;DS_CONTA;VL_CONTA\r\n1;1;Ativo Total;10\r\n"
+    original = _zip({"dfp_cia_aberta_BPA_con_2023.csv": bpa, "dfp_cia_aberta_parecer_2023.csv": parecer})
+    novo, relato = sn.sem_nomes("dfp_cia_aberta_2023.zip", original)
+    assert sn.sem_nomes("dfp_cia_aberta_2023.zip", original)[0] == novo  # determinística
+    assert relato == {"dfp_cia_aberta_parecer": {"TXT_PARECER_DECL": 1}}
+    with zipfile.ZipFile(io.BytesIO(original)) as a, zipfile.ZipFile(io.BytesIO(novo)) as b:
+        assert [(i.filename, i.date_time, i.compress_type) for i in a.infolist()] == [
+            (i.filename, i.date_time, i.compress_type) for i in b.infolist()]  # fmt: skip
+        assert b.read("dfp_cia_aberta_BPA_con_2023.csv") == bpa
+        assert b.read("dfp_cia_aberta_parecer_2023.csv").endswith(b";1;CIA;x;y;1;\r\n")
+    tabelas = sn.confere("dfp_cia_aberta_2023.zip", original, novo)
+    assert tabelas["dfp_cia_aberta_parecer"]["vazias"] == ["TXT_PARECER_DECL"]
+
+
+def test_confere_para_se_uma_coluna_fora_da_regra_mudar() -> None:
+    bruto = _cad([["1", "CIA A", "10", "ATIVO", "Energia", "RUA X 1", "Fulano", "a@b.c", ""]])
+    errado = _cad([["1", "CIA A", "11", "ATIVO", "Energia", "", "", "", ""]])
+    with pytest.raises(AssertionError, match="fora da regra"):
+        sn.confere("cad_cia_aberta.csv", bruto, errado)
+    with pytest.raises(sn.ArquivoForaDoFormato):
+        sn.sem_nomes("fre_cia_aberta_2020.zip", b"")  # o FRE não tem versão sem nomes
+
+
+def test_o_que_tem_pessoa_e_onde_fica() -> None:
+    assert sn.com_pessoa("brutos/2026-11-23/fre_cia_aberta_2020.zip")
+    assert sn.com_pessoa("cvm/enet/textos/2026-12-21/enet_5157_relatorio.txt")
+    assert sn.com_pessoa("brutos/2026-12-14/resol080consolid.docx")
+    assert not sn.com_pessoa("brutos/2026-11-23/fca_cia_aberta.zip")  # o dicionário do FCA
+    assert not sn.com_pessoa("brutos/2026-11-23/meta_cad_cia_aberta.txt")
+    assert not sn.com_pessoa("brutos/2026-11-23/enet/4728_con.csv")
+    assert (
+        sn.no_privado("brutos/2026-11-23/cad_cia_aberta.csv")
+        == "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"
+    )
+    assert sn.no_privado("brutos/2026-12-15/enet_112049_relatorio.txt") == (
+        "cvm/enet-textos/2026-12-15/enet_112049_relatorio.txt")  # fmt: skip
+    assert sn.no_privado("brutos/2026-12-14/resol080consolid.docx") == "cvm/legislacao/2026-12-14/resol080consolid.docx"
+    assert sn.caminho_sem_nomes("dfp_cia_aberta_2010.zip", "2026-12-22") == (
+        "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2010.zip")  # fmt: skip
+
+
+def _git(pasta: Path, *args: str) -> str:
+    return subprocess.run(["git", "-C", str(pasta), *args], capture_output=True, text=True, check=True).stdout
+
+
+def test_guardar_e_apagar_num_branch_sintetico(tmp_path: Path) -> None:
+    """guardar copia para o privado (SHA-256 conferido) e gera a versão sem nomes; apagar só tira do branch o que já
+    está no privado, com git rm, sem commit e sem tocar no resto."""
+    db, priv = tmp_path / "dados-brutos", tmp_path / "privados"
+    db.mkdir()
+    priv.mkdir()
+    cad = _cad([["1", "CIA A", "10", "ATIVO", "Energia", "RUA X 1", "Fulano", "a@b.c", ""]])
+    arquivos = {"brutos/2026-11-23/cad_cia_aberta.csv": cad, "brutos/2026-11-23/fre_cia_aberta_2020.zip": b"fre",
+                "brutos/2026-11-23/meta_cad_cia_aberta.txt": b"meta"}  # fmt: skip
+    linhas = []
+    for caminho, b in arquivos.items():
+        (db / caminho).parent.mkdir(parents=True, exist_ok=True)
+        (db / caminho).write_bytes(b)
+        linhas.append({"caminho": caminho, "arquivo": Path(caminho).name, "url": "u", "baixado_em_utc": "t",
+                       "bytes": len(b), "sha256": sn.sha256(b), "onde": "dados-brutos"})  # fmt: skip
+    with (db / "manifesto.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(sn.COLUNAS_DO_MANIFESTO), lineterminator="\n")
+        w.writeheader()
+        w.writerows(linhas)
+    _git(db, "init", "-q")
+    _git(db, "add", "-A")
+    _git(db, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")
+    entradas = [{"arquivo": "cad_cia_aberta.csv", "caminho": "brutos/2026-11-23/cad_cia_aberta.csv",
+                 "sha256": sn.sha256(cad)}]  # fmt: skip
+    with pytest.raises(SystemExit, match="sem a linha do privado"):
+        sn.apagar(db, priv)  # nada sai antes da cópia no privado
+    with pytest.raises(SystemExit, match="do dia em que é gerada"):
+        sn.guardar(db, priv, "2026-12-21", entradas, agora="2026-12-22T10:00:00Z")
+    c = sn.guardar(db, priv, "2026-12-22", entradas, agora="2026-12-22T10:00:00Z")
+    assert sorted(x["privado"] for x in c["copiados"]) == [
+        "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv",
+        "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip",
+    ]
+    assert (priv / "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip").read_bytes() == b"fre"
+    [elo] = c["cadeia"]
+    novo = (db / "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv").read_bytes()
+    assert elo["sem_nomes"]["sha256"] == sn.sha256(novo) and b"Fulano" not in novo
+    assert elo["original"] == {"sha256": sn.sha256(cad), "bytes": len(cad),
+                               "dados_brutos": "brutos/2026-11-23/cad_cia_aberta.csv",
+                               "privado": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"}  # fmt: skip
+    assert c["script"] == sn.script()
+    n = len(sn._manifesto(db))
+    assert (
+        sn.guardar(db, priv, "2026-12-22", entradas, agora="2026-12-22T11:00:00Z")["cadeia"] == c["cadeia"]
+    )  # de novo: nada repetido
+    assert len(sn._manifesto(db)) == n == 3 + 2 + 1
+    saem = sn.apagar(db, priv)
+    assert sorted(s["caminho"] for s in saem) == ["brutos/2026-11-23/cad_cia_aberta.csv",
+                                                 "brutos/2026-11-23/fre_cia_aberta_2020.zip"]  # fmt: skip
+    assert not (db / "brutos/2026-11-23/fre_cia_aberta_2020.zip").exists()
+    assert (db / "brutos/2026-11-23/meta_cad_cia_aberta.txt").exists()
+    assert "D  brutos/2026-11-23/fre_cia_aberta_2020.zip" in _git(db, "status", "--porcelain")
+
+
+def test_a_cadeia_do_inventario_fecha() -> None:
+    """Cada versão sem nomes do inventário: o original é a entrada registrada do estudo 1, o script é este (pelo
+    SHA-256) e a versão sem nomes está no manifesto do dados-brutos com o mesmo SHA-256."""
+    inv = inv_mod.le_inventario()
+    if "sem_nomes" not in inv:
+        pytest.skip("a cadeia ainda não está no inventário")
+    sem = inv["sem_nomes"]
+    # o script da geração: o de agora ou, se mudou depois, um que está no histórico do repositório
+    assert sem["script"] == sn.script() or sem["script"]["sha256"] in inv_mod.historico()
+    entradas = json.loads((RAIZ / sn.ESTUDO_1).read_text(encoding="utf-8"))["entradas"]
+    assert [e["arquivo"] for e in sem["cadeia"]] == [e["arquivo"] for e in entradas]
+    no_branch = {(r["caminho"], r["sha256"]) for r in inv_mod.manifesto_dados_brutos() if r["onde"] == "dados-brutos"}
+    for elo, e in zip(sem["cadeia"], entradas, strict=True):
+        assert elo["original"]["sha256"] == e["sha256"] and elo["original"]["dados_brutos"] == e["caminho"]
+        assert elo["original"]["privado"] == sn.no_privado(e["caminho"])
+        assert elo["sem_nomes"]["caminho"] == sn.caminho_sem_nomes(e["arquivo"], sem["data"])
+        assert (elo["sem_nomes"]["caminho"], elo["sem_nomes"]["sha256"]) in no_branch
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_br19_registra_a_parte_1_com_os_numeros_dos_json(lang: str) -> None:
+    """O bloco do BR-19 (PT e EN) com o que a cadeia e a conferência do estudo 1 gravaram."""
+    inv = inv_mod.le_inventario()
+    if "sem_nomes" not in inv:
+        pytest.skip("a cadeia ainda não está no inventário")
+    sem = inv["sem_nomes"]
+    rep = json.loads((RAIZ / sn.ESTUDO_1).read_text(encoding="utf-8"))["sem_nomes"]
+    registro = {"pt": "docs/auditoria/registro-de-achados.md", "en": "docs/en/audit/findings-register.md"}[lang]
+    texto = (RAIZ / registro).read_text(encoding="utf-8")
+    i = texto.index("### BR-19 ·")
+    bloco = texto[i : texto.index("\n## ", i)]
+    n = (lambda x: f"{x:,}".replace(",", ".")) if lang == "pt" else (lambda x: f"{x:,}")
+    comp = rep["comparacao"]
+    assert rep["bate"] and comp["comparadas"] == comp["iguais"] and inv["sem_nomes"]["estudo_1"] == {
+        "comparacao": comp, "saida_sha256": rep["saida_sha256"]}  # fmt: skip
+    if lang == "pt":
+        frases = [f"as {len(sem['cadeia'])} versões sem nomes", f"os {len(sem['copiados'])} originais",
+                  f"{n(comp['iguais'])} de {n(comp['comparadas'])} folhas iguais"]  # fmt: skip
+    else:
+        frases = [f"the {len(sem['cadeia'])} name-free versions", f"the {len(sem['copiados'])} originals",
+                  f"{n(comp['iguais'])} of {n(comp['comparadas'])} leaves equal"]  # fmt: skip
+    for f in frases:
+        assert f in bloco, f

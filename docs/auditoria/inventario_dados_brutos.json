@@ -2,9 +2,9 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "af7578bdef941ba2d0ad7e7390d4a13d6e3575f1",
-  "arquivos": 537,
-  "bytes": 370902597,
+  "commit": "cc37cce1ea8525bf6475edf88f163a1964e6af57",
+  "arquivos": 566,
+  "bytes": 497780870,
   "maior": {
    "caminho": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
    "bytes": 13563575
@@ -16,16 +16,17 @@
    "2026-12-08": 5,
    "2026-12-14": 1,
    "2026-12-15": 211,
-   "2026-12-21": 95
+   "2026-12-21": 95,
+   "2026-12-22": 29
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "dde0c53c49c43ab8ce304cd9efb65418def6527d",
-  "arquivos": 170,
-  "bytes": 5574553457
+  "commit": "5444c68749e134a300cd7dac94cf653b52fe6517",
+  "arquivos": 337,
+  "bytes": 5934197793
  },
  "sec": {
   "arquivos": 69,
@@ -541,6 +542,2235 @@
    }
   ],
   "nao_bateram": []
+ },
+ "sem_nomes": {
+  "data": "2026-12-22",
+  "script": {
+   "caminho": "chiocca/sem_nomes.py",
+   "sha256": "566d49ea09f309501eeb6c068a9d275dc46331db91b384433c1cc87bb214a1a0"
+  },
+  "cadeia": [
+   {
+    "arquivo": "dfp_cia_aberta_2010.zip",
+    "original": {
+     "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+     "bytes": 8900829,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2010.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2010.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2010.zip",
+     "sha256": "027ae68cb918372542f8990e7b05c4c7803c2fa4ec4ce1e6bbbcf779c7612db6",
+     "bytes": 7788693
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2366
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2011.zip",
+    "original": {
+     "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+     "bytes": 9225478,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2011.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2011.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2011.zip",
+     "sha256": "4b23633b6d68fb9ab14cdebc81e92a7d86cc5b9af41576016a39b288b9d2049b",
+     "bytes": 8075632
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2447
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2012.zip",
+    "original": {
+     "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+     "bytes": 9201737,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2012.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2012.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2012.zip",
+     "sha256": "5eb1a919dba56c3017440dfafdd495bc560c71ba3627d6a72208d01adb6d1ea7",
+     "bytes": 8005310
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2433
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2013.zip",
+    "original": {
+     "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+     "bytes": 9171449,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2013.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2013.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2013.zip",
+     "sha256": "f275f99a0ef3ade8cc8e2ac52902935a607ccd7ac58191f11c07f7c980ca80b0",
+     "bytes": 8009125
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2382
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2014.zip",
+    "original": {
+     "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+     "bytes": 9079931,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2014.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2014.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2014.zip",
+     "sha256": "f5a8b8bbecfffc7a9ad88160c62cfde723cca33bfc1ce5a709a8a976f804e3d6",
+     "bytes": 7980814
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2353
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2015.zip",
+    "original": {
+     "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+     "bytes": 8987623,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2015.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2015.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2015.zip",
+     "sha256": "965c92db6547df8f9f5a5beb94d4eb051b87b64ca5522553c05a12ae56db2231",
+     "bytes": 7898573
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 2289
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2016.zip",
+    "original": {
+     "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+     "bytes": 9832691,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2016.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2016.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2016.zip",
+     "sha256": "4e14875349d03015490a2b7e7dd5376a39916cf49a5338e92a7839d289cfba26",
+     "bytes": 7889311
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 3150
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2017.zip",
+    "original": {
+     "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+     "bytes": 10150935,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2017.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2017.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2017.zip",
+     "sha256": "c5414df8c3d4a5d388f127be43c87234f78d3786d9b912a7345d0abe3ca01b95",
+     "bytes": 7959597
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 3482
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2018.zip",
+    "original": {
+     "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+     "bytes": 10237924,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2018.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2018.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2018.zip",
+     "sha256": "d112a86b70c022db0f4452c911ef2ca6884ec8e8f374c5ed94bafba07e0fd040",
+     "bytes": 8025922
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 3503
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2019.zip",
+    "original": {
+     "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+     "bytes": 11185526,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2019.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2019.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2019.zip",
+     "sha256": "c8cbd68b169d7d01a73c6a248e6ee00a7b14ce87c290977fd091696613f4835d",
+     "bytes": 8781427
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 3722
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2020.zip",
+    "original": {
+     "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+     "bytes": 12637854,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2020.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2020.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2020.zip",
+     "sha256": "cf66cf71e40ff26441b48824aa46ead11ee2d7635453e2a03901be6c0c51d884",
+     "bytes": 9899935
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 4094
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2021.zip",
+    "original": {
+     "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+     "bytes": 13283026,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2021.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2021.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2021.zip",
+     "sha256": "b1ccf49b4fcb0e9b00eb5a779fd45847d17a9f1b3e2d953ca8a8416ee4ee490c",
+     "bytes": 10423095
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 4182
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2022.zip",
+    "original": {
+     "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+     "bytes": 13449826,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2022.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2022.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2022.zip",
+     "sha256": "679cf1ede2814967c677093ad1b1ed93636a45c5362db6139e2fe4fba46ed7f3",
+     "bytes": 10568904
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 4057
+     }
+    }
+   },
+   {
+    "arquivo": "dfp_cia_aberta_2023.zip",
+    "original": {
+     "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+     "bytes": 13563506,
+     "dados_brutos": "brutos/2026-11-23/dfp_cia_aberta_2023.zip",
+     "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2023.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
+     "sha256": "2459f73c76a82b7b0fa0e7d2ab2ce94a4a28269ad40e57cacebb45ecbbea61a2",
+     "bytes": 10753195
+    },
+    "esvaziados": {
+     "dfp_cia_aberta_parecer": {
+      "TXT_PARECER_DECL": 4005
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2010.zip",
+    "original": {
+     "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+     "bytes": 337720,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2010.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2010.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2010.zip",
+     "sha256": "6123ed811365406358dad6024a7e44cf4b8e78086747354f4f477866e69d93bb",
+     "bytes": 237559
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 647,
+      "CPF_CNPJ_Auditor": 647,
+      "Responsavel_Tecnico": 647,
+      "CPF_Responsavel_Tecnico": 647
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1362
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 555,
+      "Logradouro": 542,
+      "Complemento": 489,
+      "Bairro": 542,
+      "CEP": 539,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 537,
+      "Telefone": 537,
+      "DDI_Fax": 0,
+      "DDD_Fax": 533,
+      "Fax": 532,
+      "Email": 537
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 643,
+      "CPF_Responsavel": 643,
+      "Logradouro": 643,
+      "Complemento": 589,
+      "Bairro": 643,
+      "CEP": 642,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 638,
+      "Telefone": 638,
+      "DDI_Fax": 0,
+      "DDD_Fax": 635,
+      "Fax": 635,
+      "Email": 633
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1287,
+      "Email": 1241
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 426,
+      "Email": 382
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 527
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2011.zip",
+    "original": {
+     "sha256": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+     "bytes": 381161,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2011.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2011.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2011.zip",
+     "sha256": "237765938fc869a756b0691bba0dae47ec7d091c996db81f9984792c0aa4d503",
+     "bytes": 268473
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 822,
+      "CPF_CNPJ_Auditor": 809,
+      "Responsavel_Tecnico": 822,
+      "CPF_Responsavel_Tecnico": 809
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1451
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 540,
+      "Logradouro": 534,
+      "Complemento": 491,
+      "Bairro": 534,
+      "CEP": 533,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 532,
+      "Telefone": 532,
+      "DDI_Fax": 0,
+      "DDD_Fax": 528,
+      "Fax": 528,
+      "Email": 532
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 770,
+      "CPF_Responsavel": 770,
+      "Logradouro": 768,
+      "Complemento": 690,
+      "Bairro": 767,
+      "CEP": 767,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 763,
+      "Telefone": 763,
+      "DDI_Fax": 0,
+      "DDD_Fax": 753,
+      "Fax": 753,
+      "Email": 767
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1373,
+      "Email": 1347
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 471,
+      "Email": 433
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 582
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2012.zip",
+    "original": {
+     "sha256": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+     "bytes": 381058,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2012.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2012.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2012.zip",
+     "sha256": "96fdd24a074f61e03a8426d083f3c64ff73532c34115dd996598cc8821a3f25b",
+     "bytes": 269958
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 806,
+      "CPF_CNPJ_Auditor": 793,
+      "Responsavel_Tecnico": 806,
+      "CPF_Responsavel_Tecnico": 793
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1398
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 526,
+      "Logradouro": 523,
+      "Complemento": 481,
+      "Bairro": 523,
+      "CEP": 522,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 522,
+      "Telefone": 522,
+      "DDI_Fax": 0,
+      "DDD_Fax": 510,
+      "Fax": 510,
+      "Email": 515
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 749,
+      "CPF_Responsavel": 749,
+      "Logradouro": 749,
+      "Complemento": 669,
+      "Bairro": 749,
+      "CEP": 748,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 749,
+      "Telefone": 749,
+      "DDI_Fax": 0,
+      "DDD_Fax": 736,
+      "Fax": 736,
+      "Email": 748
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1356,
+      "Email": 1347
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 474,
+      "Email": 437
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 625
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2013.zip",
+    "original": {
+     "sha256": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+     "bytes": 373007,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2013.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2013.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2013.zip",
+     "sha256": "9e3554ea4e2e69601416cdb48b9be62c51ac859e3bc018728b19d1fc8ca03ae3",
+     "bytes": 261890
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 766,
+      "CPF_CNPJ_Auditor": 754,
+      "Responsavel_Tecnico": 766,
+      "CPF_Responsavel_Tecnico": 754
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1383
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 527,
+      "Logradouro": 524,
+      "Complemento": 482,
+      "Bairro": 524,
+      "CEP": 523,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 522,
+      "Telefone": 522,
+      "DDI_Fax": 0,
+      "DDD_Fax": 514,
+      "Fax": 514,
+      "Email": 517
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 763,
+      "CPF_Responsavel": 763,
+      "Logradouro": 763,
+      "Complemento": 692,
+      "Bairro": 763,
+      "CEP": 763,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 762,
+      "Telefone": 762,
+      "DDI_Fax": 0,
+      "DDD_Fax": 749,
+      "Fax": 749,
+      "Email": 760
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1334,
+      "Email": 1325
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 472,
+      "Email": 437
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 626
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2014.zip",
+    "original": {
+     "sha256": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+     "bytes": 384748,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2014.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2014.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2014.zip",
+     "sha256": "314febd8f2327a0e159b7fe070622474e639539b8960cdb3010849f9a8cdb875",
+     "bytes": 273265
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 754,
+      "CPF_CNPJ_Auditor": 742,
+      "Responsavel_Tecnico": 754,
+      "CPF_Responsavel_Tecnico": 742
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1520
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 527,
+      "Logradouro": 526,
+      "Complemento": 492,
+      "Bairro": 526,
+      "CEP": 526,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 525,
+      "Telefone": 525,
+      "DDI_Fax": 0,
+      "DDD_Fax": 512,
+      "Fax": 512,
+      "Email": 520
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 742,
+      "CPF_Responsavel": 742,
+      "Logradouro": 741,
+      "Complemento": 674,
+      "Bairro": 741,
+      "CEP": 740,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 741,
+      "Telefone": 741,
+      "DDI_Fax": 0,
+      "DDD_Fax": 723,
+      "Fax": 723,
+      "Email": 739
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1338,
+      "Email": 1329
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 472,
+      "Email": 443
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 626
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2015.zip",
+    "original": {
+     "sha256": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+     "bytes": 380898,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2015.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2015.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2015.zip",
+     "sha256": "da91366f5dfec5de658c6ad1a5e5d4dfe8d24a19b7088f65c69d5067b4c6d2b5",
+     "bytes": 268260
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 760,
+      "CPF_CNPJ_Auditor": 746,
+      "Responsavel_Tecnico": 760,
+      "CPF_Responsavel_Tecnico": 746
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1534
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 516,
+      "Logradouro": 515,
+      "Complemento": 477,
+      "Bairro": 515,
+      "CEP": 515,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 514,
+      "Telefone": 514,
+      "DDI_Fax": 0,
+      "DDD_Fax": 490,
+      "Fax": 490,
+      "Email": 508
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 762,
+      "CPF_Responsavel": 762,
+      "Logradouro": 762,
+      "Complemento": 693,
+      "Bairro": 760,
+      "CEP": 761,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 762,
+      "Telefone": 762,
+      "DDI_Fax": 0,
+      "DDD_Fax": 725,
+      "Fax": 725,
+      "Email": 757
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1317,
+      "Email": 1310
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 467,
+      "Email": 440
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 619
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2016.zip",
+    "original": {
+     "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+     "bytes": 376154,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2016.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2016.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2016.zip",
+     "sha256": "67efaa6feb46c0e857c107726716a2aefea33ae3f398b56545e1489083baaa46",
+     "bytes": 262879
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 745,
+      "CPF_CNPJ_Auditor": 732,
+      "Responsavel_Tecnico": 745,
+      "CPF_Responsavel_Tecnico": 732
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1495
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 514,
+      "Logradouro": 514,
+      "Complemento": 473,
+      "Bairro": 514,
+      "CEP": 514,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 513,
+      "Telefone": 513,
+      "DDI_Fax": 0,
+      "DDD_Fax": 483,
+      "Fax": 483,
+      "Email": 509
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 748,
+      "CPF_Responsavel": 748,
+      "Logradouro": 747,
+      "Complemento": 678,
+      "Bairro": 746,
+      "CEP": 746,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 747,
+      "Telefone": 747,
+      "DDI_Fax": 0,
+      "DDD_Fax": 697,
+      "Fax": 697,
+      "Email": 746
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1300,
+      "Email": 1295
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 458,
+      "Email": 434
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 615
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2017.zip",
+    "original": {
+     "sha256": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+     "bytes": 375132,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2017.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2017.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2017.zip",
+     "sha256": "92b906aee8a554e4c517df411ea0cb93e050a8a3bdde97b87d6bc61342e3c9f0",
+     "bytes": 262868
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 793,
+      "CPF_CNPJ_Auditor": 781,
+      "Responsavel_Tecnico": 793,
+      "CPF_Responsavel_Tecnico": 781
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1484
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 513,
+      "Logradouro": 513,
+      "Complemento": 472,
+      "Bairro": 513,
+      "CEP": 513,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 512,
+      "Telefone": 512,
+      "DDI_Fax": 0,
+      "DDD_Fax": 472,
+      "Fax": 470,
+      "Email": 510
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 731,
+      "CPF_Responsavel": 731,
+      "Logradouro": 731,
+      "Complemento": 663,
+      "Bairro": 731,
+      "CEP": 730,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 731,
+      "Telefone": 731,
+      "DDI_Fax": 0,
+      "DDD_Fax": 676,
+      "Fax": 672,
+      "Email": 729
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1281,
+      "Email": 1277
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 445,
+      "Email": 422
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 605
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2018.zip",
+    "original": {
+     "sha256": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+     "bytes": 381642,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2018.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2018.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2018.zip",
+     "sha256": "e5d1fea518920ebbfc4d01d73cc77a736eb8648fc764da307a5272bf79431c0f",
+     "bytes": 267431
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 759,
+      "CPF_CNPJ_Auditor": 749,
+      "Responsavel_Tecnico": 759,
+      "CPF_Responsavel_Tecnico": 749
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1512
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 528,
+      "Logradouro": 528,
+      "Complemento": 491,
+      "Bairro": 528,
+      "CEP": 528,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 525,
+      "Telefone": 525,
+      "DDI_Fax": 0,
+      "DDD_Fax": 457,
+      "Fax": 455,
+      "Email": 526
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 742,
+      "CPF_Responsavel": 742,
+      "Logradouro": 742,
+      "Complemento": 683,
+      "Bairro": 741,
+      "CEP": 741,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 739,
+      "Telefone": 738,
+      "DDI_Fax": 0,
+      "DDD_Fax": 653,
+      "Fax": 648,
+      "Email": 742
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1304,
+      "Email": 1300
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 451,
+      "Email": 427
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 619
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2019.zip",
+    "original": {
+     "sha256": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+     "bytes": 371770,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2019.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2019.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2019.zip",
+     "sha256": "a56d650acd68152a74d5205d51a456e981de503b9024723fb817ab7fffad3d89",
+     "bytes": 259268
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 677,
+      "CPF_CNPJ_Auditor": 672,
+      "Responsavel_Tecnico": 677,
+      "CPF_Responsavel_Tecnico": 672
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1508
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 527,
+      "Logradouro": 526,
+      "Complemento": 490,
+      "Bairro": 526,
+      "CEP": 526,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 525,
+      "Telefone": 525,
+      "DDI_Fax": 0,
+      "DDD_Fax": 446,
+      "Fax": 446,
+      "Email": 524
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 730,
+      "CPF_Responsavel": 730,
+      "Logradouro": 729,
+      "Complemento": 687,
+      "Bairro": 728,
+      "CEP": 729,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 727,
+      "Telefone": 727,
+      "DDI_Fax": 0,
+      "DDD_Fax": 643,
+      "Fax": 640,
+      "Email": 729
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1271,
+      "Email": 1270
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 438,
+      "Email": 420
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 601
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2020.zip",
+    "original": {
+     "sha256": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+     "bytes": 405892,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2020.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2020.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2020.zip",
+     "sha256": "70a4f25d2416d681bf430f9c6b3cc1328b68c3e01d4ad44c9eeef8d407f48ff6",
+     "bytes": 280751
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 767,
+      "CPF_CNPJ_Auditor": 762,
+      "Responsavel_Tecnico": 767,
+      "CPF_Responsavel_Tecnico": 762
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1636
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 577,
+      "Logradouro": 576,
+      "Complemento": 540,
+      "Bairro": 576,
+      "CEP": 576,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 576,
+      "Telefone": 576,
+      "DDI_Fax": 0,
+      "DDD_Fax": 439,
+      "Fax": 434,
+      "Email": 574
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 842,
+      "CPF_Responsavel": 842,
+      "Logradouro": 841,
+      "Complemento": 793,
+      "Bairro": 840,
+      "CEP": 841,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 838,
+      "Telefone": 838,
+      "DDI_Fax": 0,
+      "DDD_Fax": 660,
+      "Fax": 652,
+      "Email": 841
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1371,
+      "Email": 1370
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 497,
+      "Email": 474
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 641
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2021.zip",
+    "original": {
+     "sha256": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+     "bytes": 465704,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2021.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2021.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2021.zip",
+     "sha256": "0a4c473085d70457fa2cab3f224187a14ff35825460a4658ee9a28bd0686074c",
+     "bytes": 320769
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 952,
+      "CPF_CNPJ_Auditor": 948,
+      "Responsavel_Tecnico": 952,
+      "CPF_Responsavel_Tecnico": 861
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1777
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 710,
+      "Logradouro": 708,
+      "Complemento": 665,
+      "Bairro": 708,
+      "CEP": 708,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 705,
+      "Telefone": 705,
+      "DDI_Fax": 0,
+      "DDD_Fax": 460,
+      "Fax": 449,
+      "Email": 707
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 1082,
+      "CPF_Responsavel": 1082,
+      "Logradouro": 1082,
+      "Complemento": 1009,
+      "Bairro": 1082,
+      "CEP": 1082,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 1079,
+      "Telefone": 1079,
+      "DDI_Fax": 0,
+      "DDD_Fax": 743,
+      "Fax": 726,
+      "Email": 1082
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1533,
+      "Email": 1533
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 554,
+      "Email": 524
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 715
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2022.zip",
+    "original": {
+     "sha256": "653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd",
+     "bytes": 458295,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2022.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2022.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2022.zip",
+     "sha256": "048158330be963dd4ac1a4cc2a140804c1594eb9e9df47c1f05ac1eb1de4668b",
+     "bytes": 316989
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 1018,
+      "CPF_CNPJ_Auditor": 1016,
+      "Responsavel_Tecnico": 1018,
+      "CPF_Responsavel_Tecnico": 669
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1509
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 721,
+      "Logradouro": 721,
+      "Complemento": 660,
+      "Bairro": 721,
+      "CEP": 721,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 719,
+      "Telefone": 719,
+      "DDI_Fax": 0,
+      "DDD_Fax": 399,
+      "Fax": 391,
+      "Email": 721
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 998,
+      "CPF_Responsavel": 998,
+      "Logradouro": 998,
+      "Complemento": 901,
+      "Bairro": 998,
+      "CEP": 998,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 995,
+      "Telefone": 995,
+      "DDI_Fax": 0,
+      "DDD_Fax": 576,
+      "Fax": 568,
+      "Email": 998
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1543,
+      "Email": 1541
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 537,
+      "Email": 511
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 721
+     }
+    }
+   },
+   {
+    "arquivo": "fca_cia_aberta_2023.zip",
+    "original": {
+     "sha256": "35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57",
+     "bytes": 434052,
+     "dados_brutos": "brutos/2026-11-23/fca_cia_aberta_2023.zip",
+     "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2023.zip"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/fca/2026-12-22/fca_cia_aberta_2023.zip",
+     "sha256": "7c0c3f633a0e2a7a91435c58a2b68c0e82626ce0086f2234a3deb53937d59907",
+     "bytes": 303113
+    },
+    "esvaziados": {
+     "fca_cia_aberta_auditor": {
+      "Auditor": 1005,
+      "CPF_CNPJ_Auditor": 1003,
+      "Responsavel_Tecnico": 1005,
+      "CPF_Responsavel_Tecnico": 473
+     },
+     "fca_cia_aberta_canal_divulgacao": {
+      "Canal_Divulgacao": 1417
+     },
+     "fca_cia_aberta_departamento_acionistas": {
+      "Contato": 546,
+      "Logradouro": 546,
+      "Complemento": 485,
+      "Bairro": 546,
+      "CEP": 546,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 545,
+      "Telefone": 545,
+      "DDI_Fax": 0,
+      "DDD_Fax": 262,
+      "Fax": 256,
+      "Email": 546
+     },
+     "fca_cia_aberta_dri": {
+      "Responsavel": 979,
+      "CPF_Responsavel": 979,
+      "Logradouro": 979,
+      "Complemento": 846,
+      "Bairro": 979,
+      "CEP": 979,
+      "DDI_Telefone": 0,
+      "DDD_Telefone": 978,
+      "Telefone": 978,
+      "DDI_Fax": 0,
+      "DDD_Fax": 370,
+      "Fax": 365,
+      "Email": 979
+     },
+     "fca_cia_aberta_endereco": {
+      "Logradouro": 1468,
+      "Email": 1467
+     },
+     "fca_cia_aberta_escriturador": {
+      "Logradouro": 557,
+      "Email": 535
+     },
+     "fca_cia_aberta_geral": {
+      "Pagina_Web": 707
+     }
+    }
+   },
+   {
+    "arquivo": "cad_cia_aberta.csv",
+    "original": {
+     "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+     "bytes": 1495351,
+     "dados_brutos": "brutos/2026-11-23/cad_cia_aberta.csv",
+     "privado": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"
+    },
+    "sem_nomes": {
+     "caminho": "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv",
+     "sha256": "3e04eabf16b9cc117b22df748d5a65536869e6863c2a96a72dd9097cc3b13c03",
+     "bytes": 965267
+    },
+    "esvaziados": {
+     "cad_cia_aberta": {
+      "LOGRADOURO": 2679,
+      "EMAIL": 1788,
+      "RESP": 2610,
+      "LOGRADOURO_RESP": 2607,
+      "COMPL_RESP": 1406,
+      "BAIRRO_RESP": 1912,
+      "CEP_RESP": 2608,
+      "DDD_TEL_RESP": 2606,
+      "TEL_RESP": 2605,
+      "DDD_FAX_RESP": 1756,
+      "FAX_RESP": 1217,
+      "EMAIL_RESP": 1792,
+      "CNPJ_AUDITOR": 2580,
+      "AUDITOR": 2580
+     }
+    }
+   }
+  ],
+  "copiados": [
+   {
+    "caminho": "brutos/2026-11-23/cad_cia_aberta.csv",
+    "privado": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv",
+    "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+    "bytes": 1495351
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2010.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2010.zip",
+    "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+    "bytes": 8900829
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2011.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2011.zip",
+    "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+    "bytes": 9225478
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2012.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2012.zip",
+    "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+    "bytes": 9201737
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2013.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2013.zip",
+    "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+    "bytes": 9171449
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2014.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2014.zip",
+    "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+    "bytes": 9079931
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2015.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2015.zip",
+    "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+    "bytes": 8987623
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2016.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2016.zip",
+    "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+    "bytes": 9832691
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2017.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2017.zip",
+    "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+    "bytes": 10150935
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2018.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2018.zip",
+    "sha256": "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f",
+    "bytes": 10237924
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2019.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2019.zip",
+    "sha256": "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d",
+    "bytes": 11185526
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2020.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2020.zip",
+    "sha256": "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e",
+    "bytes": 12637854
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2021.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2021.zip",
+    "sha256": "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4",
+    "bytes": 13283026
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2022.zip",
+    "sha256": "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d",
+    "bytes": 13449826
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2023.zip",
+    "sha256": "504b124cb4073ff9e156ffca977565f10cd62589dbf9b1a716d433cddfc6651d",
+    "bytes": 13563506
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2024.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2024.zip",
+    "sha256": "bbe832918cc3bf3bbfeea1feb1acc9126e398f8e69ada5193bf70b17a0352d2a",
+    "bytes": 13397597
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2025.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2025.zip",
+    "sha256": "d0364bf186449b89b4f91ad4fb2947dcfc6403926cbbbfc80dbc2d45b544ff6b",
+    "bytes": 12898422
+   },
+   {
+    "caminho": "brutos/2026-11-23/dfp_cia_aberta_2026.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-11-23/dfp_cia_aberta_2026.zip",
+    "sha256": "83fd5169daa0acc930c0a75cd49bdff1a615a66fec26d373be2be42862b6ae52",
+    "bytes": 243348
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2010.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2010.zip",
+    "sha256": "9a9b933fa02c96f7cf632dbb1f7b004bb78696c81c989792b1eb60f70b001021",
+    "bytes": 337720
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2011.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2011.zip",
+    "sha256": "f5c7aaa2a4464b4232a05d77c288d33bca5474edd72199a9295d6fa2a34012e8",
+    "bytes": 381161
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2012.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2012.zip",
+    "sha256": "ba68b8e8c12b74fc56bf76a75ae582aa53e5adef1d61d940d5191c55b9be2e06",
+    "bytes": 381058
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2013.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2013.zip",
+    "sha256": "d62ef489d8c1208ef3d41cfd25a093b8fcb5f6b47640e59288aece45d4962cce",
+    "bytes": 373007
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2014.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2014.zip",
+    "sha256": "1f70b5e3a544535affb47b04a0c60a618bef872bc783e6909940d2e7dad89e3f",
+    "bytes": 384748
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2015.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2015.zip",
+    "sha256": "74326a566c405d703b56af257c9fade687f112f372ae68b8624719becc8215f2",
+    "bytes": 380898
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2016.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2016.zip",
+    "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
+    "bytes": 376154
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2017.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2017.zip",
+    "sha256": "48127cf15d8baf4d31b9544b266f9511962db158d591fc9803e335a8ab081d45",
+    "bytes": 375132
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2018.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2018.zip",
+    "sha256": "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd",
+    "bytes": 381642
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2019.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2019.zip",
+    "sha256": "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97",
+    "bytes": 371770
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2020.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2020.zip",
+    "sha256": "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20",
+    "bytes": 405892
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2021.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2021.zip",
+    "sha256": "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999",
+    "bytes": 465704
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2022.zip",
+    "sha256": "653e2e4c5dfe58a10a6d0d9de8c690688b24981fe51e1076815b45a012f520dd",
+    "bytes": 458295
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2023.zip",
+    "sha256": "35f134a03febcb16755deeaed720dadd3d30b45edaf367ef4edebd02eaab5d57",
+    "bytes": 434052
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2024.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2024.zip",
+    "sha256": "f4d062b1ba699786c31b0abea2c20430697596a345c35112306326e5cdf5ac3b",
+    "bytes": 391984
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2025.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2025.zip",
+    "sha256": "abf16e0c8517579ccd9f29c12b749ad2be548b37d69405d5633172f797a58bf4",
+    "bytes": 383613
+   },
+   {
+    "caminho": "brutos/2026-11-23/fca_cia_aberta_2026.zip",
+    "privado": "cvm/dados-abertos/fca/2026-11-23/fca_cia_aberta_2026.zip",
+    "sha256": "1aef05b3ca5cae888fc431b4e72b6a13e71a60fe8ffc5dbc22ae31ebef16faef",
+    "bytes": 364798
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2010.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2010.zip",
+    "sha256": "a83d0dd42ed2fc57d83245ef75561585179eaff68351454a9c804dac2611970b",
+    "bytes": 6327657
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2011.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2011.zip",
+    "sha256": "7ef45a3f8fa9d62f396cc11a692566e9d16137cc6d0ffccaaff8d8d507b4cad8",
+    "bytes": 7050662
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2012.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2012.zip",
+    "sha256": "cd48dd32bab6d410dc523a3de0d27ca3bb7ebd8c403e6fa1de647b1454fbd069",
+    "bytes": 7427318
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2013.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2013.zip",
+    "sha256": "2c746f2cf0636236972a06be1d4e15dabaac15281e88753505acae9385a76f79",
+    "bytes": 7741288
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2014.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2014.zip",
+    "sha256": "8797e5b66f4c126d9266746ab704bdb0d787ed5d92dca917ceffa2749b150a50",
+    "bytes": 7929118
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2015.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2015.zip",
+    "sha256": "21be79d408fcc08e9edafcee941f02a339c5664e96b3ad83afd84f27ed838d60",
+    "bytes": 7853370
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2016.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2016.zip",
+    "sha256": "bfd0513d903cb3e5a43360dcb1673b3c9ac1f23396974726cca764df64d481cc",
+    "bytes": 7583877
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2017.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2017.zip",
+    "sha256": "cb90963d1e7d6b2416265eb7aa0a463b98d067ade096f47b724467184273b0ab",
+    "bytes": 7605478
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2018.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2018.zip",
+    "sha256": "7a349acbce124fdb0846c371b3e68e5ff06781ead4b8713d6080eabf6737d082",
+    "bytes": 7824065
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2019.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2019.zip",
+    "sha256": "30f461d5d3b3cdbab84faac20c158c6a41cea1ee0223c40d988db9845e2c6a51",
+    "bytes": 7935765
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2020.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip",
+    "sha256": "17d2d911201f64dc8ff501104ce8fe343cd4ab3bdb41ea03eb6bfc2c4f6b80ab",
+    "bytes": 9233986
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2021.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2021.zip",
+    "sha256": "882e4c19c0719b7ac75f8e906c264fdd69b899cf0a2942ad00c4eb14a1b855bd",
+    "bytes": 10494738
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2022.zip",
+    "sha256": "4e0f7ef48ec8785ba43f35d250dd24f73f240314648fbe8c373ba36e56653e56",
+    "bytes": 10756391
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2023.zip",
+    "sha256": "b4a26fffd69c933eb1c30348e9b1c72141d1661c2a7ce520837b484865e17513",
+    "bytes": 8133482
+   },
+   {
+    "caminho": "brutos/2026-11-23/fre_cia_aberta_2024.zip",
+    "privado": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2024.zip",
+    "sha256": "2a18357545e0a807544e769e9c3385d94bafe6540a559a314eef75fd0de98065",
+    "bytes": 8410518
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2010.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2010.zip",
+    "sha256": "5a59cfe177e36263fe7ba2e722cf45f2f82b5453e516d15d30871e65cfa58be8",
+    "bytes": 861086
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2011.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2011.zip",
+    "sha256": "d499177fb7ac34708db372582d6a885f11d264cb8add760da2f930958b9cf63d",
+    "bytes": 872355
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2012.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2012.zip",
+    "sha256": "0118951a04a1eb90b58914e133fd0bef7e98350c1df49d502e10455011a70b80",
+    "bytes": 933518
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2013.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2013.zip",
+    "sha256": "369ed51fbb1bccf3d4820dc63882b8aad09762aaab084658cd5de9462a874fcd",
+    "bytes": 924455
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2014.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2014.zip",
+    "sha256": "ec6ac4b2ef19cf69058a4a16fc64efd14bca6c40b50d1ae63ce5647c2ed208bd",
+    "bytes": 957778
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2015.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2015.zip",
+    "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
+    "bytes": 1322946
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2016.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2016.zip",
+    "sha256": "b216fc82aa83206d8c7ded8f7841f1ca70572f0d2b10f0655971854ceab179d7",
+    "bytes": 1468371
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2017.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2017.zip",
+    "sha256": "5bdcc18b2c1ef7c5d593633a50d7737e35c22b610fe170dc16384c2d20a1a16b",
+    "bytes": 1597274
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2018.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2018.zip",
+    "sha256": "8bc30f64ec4e2b2ec6805de1fa97afd10d8790d2334a6350b71221661ccdf9ea",
+    "bytes": 1738051
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2019.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2019.zip",
+    "sha256": "1ece808881dc17f09dfaaa5cd81ee5ff9f96cb705f23787f269ebce24450ee55",
+    "bytes": 1847419
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2020.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2020.zip",
+    "sha256": "757704676e462302d7c5234bd48f8ea5fa7a4b2dda7f15b1f882f3025429b910",
+    "bytes": 1873161
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2021.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2021.zip",
+    "sha256": "b5ad4dcc2c0376027a23ed372469feaea11bf0dfd7ac75e2bbe99fd6b8f78ee7",
+    "bytes": 2258012
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2022.zip",
+    "sha256": "44e4a5bf88efa6696b9150f4b7fde3693cbf7ec79d511b65a62c0135ac674c5d",
+    "bytes": 2132181
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2023.zip",
+    "sha256": "ef1093983df55399b8ec02255eaa822d941ea797f881d00b8f61f23fb63fb1b0",
+    "bytes": 2152474
+   },
+   {
+    "caminho": "brutos/2026-11-23/ipe_cia_aberta_2024.zip",
+    "privado": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2024.zip",
+    "sha256": "65878657e487ba86b717e93f112a11cf08faf0356ae245ef6e0e72b0fbac80e2",
+    "bytes": 2179005
+   },
+   {
+    "caminho": "brutos/2026-12-08/cad_cia_aberta.csv",
+    "privado": "cvm/dados-abertos/cadastro/2026-12-08/cad_cia_aberta.csv",
+    "sha256": "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80",
+    "bytes": 1496680
+   },
+   {
+    "caminho": "brutos/2026-12-08/dfp_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2022.zip",
+    "sha256": "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626",
+    "bytes": 13449811
+   },
+   {
+    "caminho": "brutos/2026-12-08/dfp_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2023.zip",
+    "sha256": "8a1d3fcbe713bb6ea7dbb028605f9a83ee2a94e4157d3b198e04732ad22705ec",
+    "bytes": 13563575
+   },
+   {
+    "caminho": "brutos/2026-12-08/fca_cia_aberta_2022.zip",
+    "privado": "cvm/dados-abertos/fca/2026-12-08/fca_cia_aberta_2022.zip",
+    "sha256": "fedf73afd737811009403f7dac6e4023a6824b1ac78b4bfe825bf239b92b34cc",
+    "bytes": 458295
+   },
+   {
+    "caminho": "brutos/2026-12-08/fca_cia_aberta_2023.zip",
+    "privado": "cvm/dados-abertos/fca/2026-12-08/fca_cia_aberta_2023.zip",
+    "sha256": "d6baba0e4daa8ad720500e74e53d131075f7326448d3c090a8df21e32268332f",
+    "bytes": 434052
+   },
+   {
+    "caminho": "brutos/2026-12-14/resol080consolid.docx",
+    "privado": "cvm/legislacao/2026-12-14/resol080consolid.docx",
+    "sha256": "fe12399cd1b8cdc667c87a9a65b2f319b714d87178b1170ca3acf1f5fad76824",
+    "bytes": 306577
+   },
+   {
+    "caminho": "brutos/2026-12-15/enet_112049_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-15/enet_112049_relatorio.txt",
+    "sha256": "aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787",
+    "bytes": 24277
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_5157_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_5157_relatorio.txt",
+    "sha256": "e3e433ad9cd6f134abd68c1d34377e73fc3259760a2bafe1a1d002d391ec04c6",
+    "bytes": 5127
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_5169_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_5169_relatorio.txt",
+    "sha256": "82edf46ad424d8c3281d17780acb61745fe359ba993599f629dc394cf5740d2a",
+    "bytes": 5560
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_5416_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_5416_relatorio.txt",
+    "sha256": "c32301d27b13fd980b7459adae75b529ec0b0ace69d7bf98d5e1c57418b07e8d",
+    "bytes": 3999
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_5600_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_5600_relatorio.txt",
+    "sha256": "fd3fa9eb018cd4d66ed9f27ca046a2a7425af08b399b3f4c58397cc72b18f508",
+    "bytes": 3835
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_5808_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_5808_relatorio.txt",
+    "sha256": "f6b410ddbed491caa8be88155c72ea8bdbc11073cb10bf96ebbe5f58dfa080b7",
+    "bytes": 6786
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_6085_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_6085_relatorio.txt",
+    "sha256": "c645e25c6119d0051f64c3562e2333ddc51dc411135c1ac7ddb3c62cfcbc01bc",
+    "bytes": 4264
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_6160_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_6160_relatorio.txt",
+    "sha256": "37377258aee0f67aef5efadcc5edb0ec01297ed60ad4af3154757efda07fef9b",
+    "bytes": 4819
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_6315_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_6315_relatorio.txt",
+    "sha256": "a774a2ae8bfdef47e4cba7a5e2efaf2ffdd5f81c33a61e9028d6218652731d0a",
+    "bytes": 7782
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_6725_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_6725_relatorio.txt",
+    "sha256": "e4453901e4d9e7222bd604e9c284e81b969221f7901f00f045c83b8ca51263d2",
+    "bytes": 6627
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_10177_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_10177_relatorio.txt",
+    "sha256": "10496c7d411164f2b53c8da2967ef3a525b38a3a0a284c9c5673f09a58f36dfa",
+    "bytes": 21122
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_14307_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_14307_relatorio.txt",
+    "sha256": "1b0969884ed7b6c994f343e09bc692749abed639b278ec4a742dc65413c6823e",
+    "bytes": 5932
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15069_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15069_relatorio.txt",
+    "sha256": "0010ec3e3fb6cff559b2dbaacea22e6347a001264982c896443520cc0a0816e3",
+    "bytes": 4869
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15174_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15174_relatorio.txt",
+    "sha256": "fb6ad0f8d189a9d6d69fc1cb763f401172511cdb59216706cc1cc31998d33863",
+    "bytes": 4716
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15279_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15279_relatorio.txt",
+    "sha256": "14c63b318d8dd4ac2ff49c5eeac9ee4cfe577461c187b78acf268fd750e9a116",
+    "bytes": 4915
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15473_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15473_relatorio.txt",
+    "sha256": "63d38a0d36269a1e72115666dc5fe30962d83da7c12fc5cf9a576555dd5258be",
+    "bytes": 5488
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15697_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15697_relatorio.txt",
+    "sha256": "04c96a20c1cc658d2c1bf075c133fee67b75ff924ea6d1a478d1e95c71360f73",
+    "bytes": 8572
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15727_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15727_relatorio.txt",
+    "sha256": "6752080cc653a2783a83732ee724adfb4e398086a92836766a792b6b79c88502",
+    "bytes": 9242
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15754_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15754_relatorio.txt",
+    "sha256": "367956182ab9921813b6bfcb0fc0dcf8304feda6e3e09585497c4c950d559534",
+    "bytes": 4079
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15808_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15808_relatorio.txt",
+    "sha256": "108e52a2acc43400ddc83a0e04b5c9d3c51e7362a4f34410fc0ab53af15498ad",
+    "bytes": 5624
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15814_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15814_relatorio.txt",
+    "sha256": "b19a8336b4cfc4418698577dcbdaf21ffe28a38d0b61e69f695467d23ad0b9c4",
+    "bytes": 6606
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_15877_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_15877_relatorio.txt",
+    "sha256": "f8a7fc7e03bd2505b2b8d150fd48cc484eb53d04073ec2386a0fbd6f159afc26",
+    "bytes": 5083
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_16053_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_16053_relatorio.txt",
+    "sha256": "45f5f0d79ee6290775a438347c1f744772b849539053941b1ff5665a40b628fe",
+    "bytes": 11631
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_16056_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_16056_relatorio.txt",
+    "sha256": "eaa1b1d35adc70af6d3829d8b1f3424dea8e8a75575137ead29906e9adcab9b0",
+    "bytes": 7995
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_16196_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_16196_relatorio.txt",
+    "sha256": "162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b",
+    "bytes": 7073
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_16513_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_16513_relatorio.txt",
+    "sha256": "4d945b8fe94b4d77b244300945d4c4228daa9e58f11c570d7e136a4dbc817827",
+    "bytes": 7697
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_16538_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_16538_relatorio.txt",
+    "sha256": "dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72",
+    "bytes": 5564
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_21889_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_21889_relatorio.txt",
+    "sha256": "dca95f6f0a05270b385343b87a30124de463c436c53cd0322b2cb61aaf6afb72",
+    "bytes": 5564
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_22372_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_22372_relatorio.txt",
+    "sha256": "952c4f42a8a118f942da26893fa27aa7554bf101829d1eecc0fd8982a9b9e2b8",
+    "bytes": 4444
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_24066_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_24066_relatorio.txt",
+    "sha256": "6521dcd81ab049365724df62e74cadeeb61143e6df17daa2beefebd3bfa26190",
+    "bytes": 6558
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_24409_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_24409_relatorio.txt",
+    "sha256": "423221afd4f80274234c767804cf43c9cf0262293e5bb1d7277d68448039a298",
+    "bytes": 5302
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25284_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25284_relatorio.txt",
+    "sha256": "8f6541dd5c82598a6977740b4d6d6f5bca06d42bc820c02668c7a0a93c5f8f7d",
+    "bytes": 4697
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25645_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25645_relatorio.txt",
+    "sha256": "52bb59e1783153b033629cbe8e6400bfb7ef11dda2d88d477025a97046c45511",
+    "bytes": 10211
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25650_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25650_relatorio.txt",
+    "sha256": "29f25587ac79f57db1e725188fdbc5fd48d2c1f8f87cce58dc8195d56963ec0a",
+    "bytes": 10548
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25665_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25665_relatorio.txt",
+    "sha256": "cf874219a251ae3f711107db74bf1ca9ad5a10c9a601827be4eb535bd7ff09f1",
+    "bytes": 4053
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25668_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25668_relatorio.txt",
+    "sha256": "559725a42f460b56515da0aea4147dd54503fef7c2649901b367d461090e77f7",
+    "bytes": 10739
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25807_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25807_relatorio.txt",
+    "sha256": "3e286cb9328177ca8e748e793d4e5a11ef4963a33ebe583033e01fa449cda9a8",
+    "bytes": 4770
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25920_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25920_relatorio.txt",
+    "sha256": "62c790c76bbe5e5d8759d5016688e62c38fdfecf547dcb329bd2ca701f608f23",
+    "bytes": 7972
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25967_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25967_relatorio.txt",
+    "sha256": "b13ea53fa23fb6fbb24995e6f49ee2fc6a991760e81d74276954f75a22040572",
+    "bytes": 6551
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_25981_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_25981_relatorio.txt",
+    "sha256": "f278c24b2f8b7eab953785a861c561be8f20ee2177fa744175a2b055210940ad",
+    "bytes": 7051
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_26020_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_26020_relatorio.txt",
+    "sha256": "b2a9c90e90e5db330289c28da00be6f2edb126ceec4241f4cfd0d2f5ecb2cb44",
+    "bytes": 28039
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_26028_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_26028_relatorio.txt",
+    "sha256": "9205fb1c32c3c0adbcbf71e34cc24cd3b0f51f1c59160d85416d574e5a1ca277",
+    "bytes": 8911
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_26082_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_26082_relatorio.txt",
+    "sha256": "6299fb3bc55bb8c2fe094ca9c6bfdca500fabd098a44e77adef6825f05e43057",
+    "bytes": 9876
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_26274_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_26274_relatorio.txt",
+    "sha256": "112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc",
+    "bytes": 8001
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_26284_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_26284_relatorio.txt",
+    "sha256": "d5d4620df88d0a91d90b963c9d5bfe61a1cb1c169a0d5324cc0a054b29736f75",
+    "bytes": 5980
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_27153_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_27153_relatorio.txt",
+    "sha256": "dd83bb899dc254cc49b086cb02a06e6a520b2fdb6e7c7b46dafb25c22ece3a1d",
+    "bytes": 4092
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_29213_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_29213_relatorio.txt",
+    "sha256": "d1985a57281f86829bbb0b10b8ec6ea13f0530e136269ddcb429cbd8838e6d03",
+    "bytes": 8477
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_33260_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_33260_relatorio.txt",
+    "sha256": "162fb68225a33fbdc539f6d105d35b43d85af32374003769aab1d5b71bbfb25b",
+    "bytes": 7073
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_33276_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_33276_relatorio.txt",
+    "sha256": "112a96391ccd9d321f05b61a0237cf121c211691ec430ac3ac282fb49b7441bc",
+    "bytes": 8001
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35534_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35534_relatorio.txt",
+    "sha256": "b7105ccf05b8d6b4f0483c4bd09891ac54e7defeae49c437a5c2f20c4d4417aa",
+    "bytes": 6731
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35706_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35706_relatorio.txt",
+    "sha256": "5ed35f4f0ef6f3d7aeab60f4b10377046cf013f589bf1e67f7a7113fc745c7e1",
+    "bytes": 5671
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35813_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35813_relatorio.txt",
+    "sha256": "e0eee2aa140ec98594c0512bd87333398cce65226f1fe4b0031333680861b944",
+    "bytes": 7232
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35841_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35841_relatorio.txt",
+    "sha256": "45a20c35a536a82cddeb6de31d212202ee4aa0145ad8a1d96df69f3374c1ea05",
+    "bytes": 12816
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35859_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35859_relatorio.txt",
+    "sha256": "20dd766151b37bf6975f4b17f1a8fb87069b5f5617fa62d6e12b1043e21acf83",
+    "bytes": 28245
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35913_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35913_relatorio.txt",
+    "sha256": "69ffd333d812fb6d38682334398ae1904e50070cb95f17a97543a29b300e87bb",
+    "bytes": 7102
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35930_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35930_relatorio.txt",
+    "sha256": "cef636c77d0379d0ca35484a8339965ccbc519b797eacc70fb2b43957e073c26",
+    "bytes": 16726
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35966_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35966_relatorio.txt",
+    "sha256": "2f08bf0bc3f7533f496ee90adf3d8f48a87846f7d7f0f5b45f785da04e9a10a7",
+    "bytes": 5283
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_35994_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_35994_relatorio.txt",
+    "sha256": "83d022d28131e6225a666ed1a49d7c8b0b6611d63350a76b61335eecc48f7dad",
+    "bytes": 10492
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_36011_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_36011_relatorio.txt",
+    "sha256": "a951f3748f999b0721dcde7f86dc15d046c5c6989e333b127fd67b815db8585b",
+    "bytes": 7820
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_36045_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_36045_relatorio.txt",
+    "sha256": "78d94dfeea443addc1c2fe545884a1f62be0f9a1cbaf03bb71e4540f6210894e",
+    "bytes": 5405
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_36134_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_36134_relatorio.txt",
+    "sha256": "e8ae2feb6ea09c465510fa8b32c7195286224660235ddb55cb02b130e3456389",
+    "bytes": 5446
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_36136_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_36136_relatorio.txt",
+    "sha256": "94e0c14d503f6ecb318e068a64b7749ff6a0c808d19c2ca33be98d0842106d22",
+    "bytes": 6746
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_36323_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_36323_relatorio.txt",
+    "sha256": "582f1da2a3c3df7ea7b6a09732616e8f9acf99484744b98c91a0a9cd6ca7fb59",
+    "bytes": 6022
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_38385_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_38385_relatorio.txt",
+    "sha256": "432d190516bb73a2d19ef3aa3c7d0b727ed1cd828dd2f3a63a50894ec99d0830",
+    "bytes": 13194
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_41332_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_41332_relatorio.txt",
+    "sha256": "b6b17eda54da0d291a26e1d254aea83dc8c4b584322a4ee9bd37474aa0f1eb93",
+    "bytes": 14887
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_43791_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_43791_relatorio.txt",
+    "sha256": "a9fe2cb860a7ad736265684a9d7bdf0f44fe2a7b1a35945545095901c1197622",
+    "bytes": 27158
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45480_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45480_relatorio.txt",
+    "sha256": "ed8ab321e994a057c0b794b3de8327f3bbfbae0ddfb3cc30faedf7beb6a62e7a",
+    "bytes": 3754
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45481_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45481_relatorio.txt",
+    "sha256": "c0c3fc2b96d6bc404532eb923da24bc7071b485e7b01ea5961e9dd767fa7019b",
+    "bytes": 6505
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45553_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45553_relatorio.txt",
+    "sha256": "8781c472e40500aaae1bb07a3e6b511b9e98b7977d3b026a43b431977ea34514",
+    "bytes": 13734
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45555_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45555_relatorio.txt",
+    "sha256": "6d02c34ee786314b0793945edb232ee20705f4c892f0828984677d4b3e245971",
+    "bytes": 5476
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45632_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45632_relatorio.txt",
+    "sha256": "b312792dfaedcd711f827a420fa6a49cfea8b5b9fef680e97b8c4782f94bb94d",
+    "bytes": 5404
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_45728_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_45728_relatorio.txt",
+    "sha256": "b3c2af9c8ebbc1271a377c800c46c21e7c1e48e6725d1d2811f02999e99a520c",
+    "bytes": 7488
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_46142_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_46142_relatorio.txt",
+    "sha256": "4c1dc7f33d04dd68668f03606e21d01dee49962266417b13b59a70e5af046cdb",
+    "bytes": 15592
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_46281_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_46281_relatorio.txt",
+    "sha256": "a927fd79058c61ee67bcd0cbac5280a317ac91d941b892b3a1abd127ff65f9fc",
+    "bytes": 9024
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_46282_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_46282_relatorio.txt",
+    "sha256": "a409d988d64fe42e221ded0a16da5f4236a30eccc16345f4e4b2c60362267a7c",
+    "bytes": 9870
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_48877_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_48877_relatorio.txt",
+    "sha256": "e10af9d01d35a9bb54ccb2e7fd448686bd38e1e006b694bde7f5f7e3b0dfb887",
+    "bytes": 7203
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_54269_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_54269_relatorio.txt",
+    "sha256": "68b63c45e53ea16679febfea404cece197890842421a0bb0ef74de9b5e767c70",
+    "bytes": 4248
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_54553_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_54553_relatorio.txt",
+    "sha256": "9e9be8928e3b4e60edb3611e162e32c6aee6ccf0cc0f695b1aef73e550bba972",
+    "bytes": 6933
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_54871_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_54871_relatorio.txt",
+    "sha256": "b5ede6650179e9018be3f0e4b9c5d9c7108f483cf1429b1885b39d5349f514f8",
+    "bytes": 5366
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_55204_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_55204_relatorio.txt",
+    "sha256": "85b3d6eb147232f783d5aa2fbb2e5a07c20fa568fbf798f971a903f4deb7b2c4",
+    "bytes": 7280
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_55604_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_55604_relatorio.txt",
+    "sha256": "68e95be75be1de9516e50182a9e422c8bf14d5e9a3cfc16311c1ccbe4fa8b372",
+    "bytes": 7163
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_59130_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_59130_relatorio.txt",
+    "sha256": "4aeadfa92831f1a3784bc25d1e1e158a09d613f5c52507c8b1af9830ec40d773",
+    "bytes": 6833
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_59479_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_59479_relatorio.txt",
+    "sha256": "0c5766f1089990ededc846db32758c3b51c493ed42931ea66b72ebb4c4b259ab",
+    "bytes": 11234
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_59480_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_59480_relatorio.txt",
+    "sha256": "e8a69949efb9b1080f817981f813d5e3f2395029003d660c16426cd66d5eddb9",
+    "bytes": 10546
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_59482_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_59482_relatorio.txt",
+    "sha256": "86c3e57883363b518ac906398b758baa107f5d3b48c73f9b09057e301c072945",
+    "bytes": 10333
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_63592_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_63592_relatorio.txt",
+    "sha256": "a41aa7f942fc969f458f38bdb7ced0bb8c6c6a7fc30b65e82a7ee093af9f0ed5",
+    "bytes": 12871
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_64391_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_64391_relatorio.txt",
+    "sha256": "90e21f0c56055c0dd22070aab13fd8ac9fce680dce7cb68417115b9b009b01f1",
+    "bytes": 18528
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_72876_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_72876_relatorio.txt",
+    "sha256": "1769bbe07c34f153093787b602699fc6cf281413592c3ecb0617c4b657f30776",
+    "bytes": 14515
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_73094_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_73094_relatorio.txt",
+    "sha256": "90ce062fcdb682ff68d3931f43b91cfa14e9a9caffa5c61d9ddb0549a89f4e8c",
+    "bytes": 11615
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_81090_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_81090_relatorio.txt",
+    "sha256": "c1f5f6d1a1a9d5f6ee199cfeeb5bb1f572ac6aa539fe8a1bacd30cef8d1ad1a6",
+    "bytes": 17855
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_81559_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_81559_relatorio.txt",
+    "sha256": "cb8f364237860ff0a76ac75c85e4a3afd679cbb76d0bfccd8d36f5f3118c0a3e",
+    "bytes": 14163
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_91057_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_91057_relatorio.txt",
+    "sha256": "0b0cecf8be207d04c313a17422e4f725592fa750f52f2ac26d7cd340a2eba40a",
+    "bytes": 17676
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_100271_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_100271_relatorio.txt",
+    "sha256": "132c8b379b8af80af8209ceaca751f794f98c4a8cae4cd6ac5516b7f414b67f1",
+    "bytes": 18447
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_100690_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_100690_relatorio.txt",
+    "sha256": "75c5721c2c69e00ac00e95cf7a510ac746a6d61e507026b02637c744b867b9f2",
+    "bytes": 18780
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_133795_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_133795_relatorio.txt",
+    "sha256": "3f5b84994c22929bb4be94cc2440184331bcf91cf1643205698b6a1040e02951",
+    "bytes": 34678
+   },
+   {
+    "caminho": "cvm/enet/textos/2026-12-21/enet_135112_relatorio.txt",
+    "privado": "cvm/enet-textos/2026-12-21/enet_135112_relatorio.txt",
+    "sha256": "fbc1f94354ac01927321a82495d489989742c05a33e404c31ff3a3b9fa10b863",
+    "bytes": 22582
+   }
+  ],
+  "estudo_1": {
+   "comparacao": {
+    "comparadas": 3884,
+    "iguais": 3884,
+    "diferentes": []
+   },
+   "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+  }
  },
  "itens": [
   {

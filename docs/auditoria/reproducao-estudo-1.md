@@ -96,3 +96,10 @@ A primeira execução parou no ENET, como a regra manda. A emenda foi escrita e 
 - A montagem pediu 364 versões do ENET; todas estavam no `dados-brutos` e foram copiadas com o SHA-256 conferido (a lista está no JSON). Depois da segunda montagem, nada ficou pendente.
 - **Bateu em tudo:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, com o mesmo tipo e o mesmo valor, inclusive os acertos com o gabarito do estudo 1.
 - O resultado empresa a empresa regerado (`resultados/sinais_empresa_ano.csv`, 9.474 linhas, 3.771.882 bytes, SHA-256 `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`) está guardado no repositório privado `chiocca-dados-privados`, em `estudo-1/2026-12-15/sinais_empresa_ano.csv`, no commit `f006e91`.
+
+## As versões sem nomes (BR-19, opção A)
+
+Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite: os originais das entradas têm dado de pessoa física e ficam só no `chiocca-dados-privados`; no `dados-brutos` fica a versão sem nomes de cada um, com as colunas de pessoa, de contato e de texto livre esvaziadas, no mesmo formato (`chiocca/sem_nomes.py`). A checagem mensal aceita a versão sem nomes pela cadeia de `docs/auditoria/inventario_dados_brutos.json` (o SHA-256 do original, o script e o SHA-256 da versão sem nomes). Antes de apagar qualquer original do `dados-brutos`, a checagem rodou uma vez com todas as entradas pela versão sem nomes (`python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`), sem nenhuma outra mudança.
+
+- Rodou em 22/12/2026, de `2026-12-22T00:52:56+00:00` a `2026-12-22T01:03:07+00:00`, com as 29 entradas pela versão sem nomes.
+- **Tudo bateu:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída empresa a empresa saiu com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`). Nenhum número depende das colunas esvaziadas.

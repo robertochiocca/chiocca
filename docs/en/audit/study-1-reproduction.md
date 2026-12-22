@@ -96,3 +96,10 @@ The first run stopped at ENET, as the rule requires. The amendment was written a
 - The build asked for 364 ENET versions; all of them were in `dados-brutos` and were copied with the SHA-256 checked (the list is in the JSON). After the second build, nothing was left pending.
 - **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, with the same type and the same value, including the hits against study 1's answer key.
 - The regenerated company-by-company result (`resultados/sinais_empresa_ano.csv`, 9,474 rows, 3,771,882 bytes, SHA-256 `c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`) is kept in the private repository `chiocca-dados-privados`, at `estudo-1/2026-12-15/sinais_empresa_ano.csv`, in commit `f006e91`.
+
+## The name-free versions (BR-19, option A)
+
+Roberto's decision in reply to the report of 2026-12-21, evening: the originals of the inputs contain personal data and stay only in `chiocca-dados-privados`; `dados-brutos` keeps the name-free version of each one, with the personal, contact and free-text columns emptied, in the same format (`chiocca/sem_nomes.py`). The monthly check accepts the name-free version through the chain in `docs/auditoria/inventario_dados_brutos.json` (the SHA-256 of the original, the script and the SHA-256 of the name-free version). Before deleting any original from `dados-brutos`, the check ran once with every input through its name-free version (`python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`), with no other change.
+
+- Ran on 2026-12-22, from `2026-12-22T00:52:56+00:00` to `2026-12-22T01:03:07+00:00`, with the 29 inputs through the name-free version.
+- **Everything matched:** the 3,884 compared leaves of `docs/resultados_numeros.json` came out the same, and the company-by-company output came out with the same SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`). No number depends on the emptied columns.

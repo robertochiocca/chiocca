@@ -572,6 +572,22 @@ TEXTO: dict[str, dict[str, Any]] = {
             "vez: os iguais ficaram regeráveis; os outros foram guardados pela exceção única daquele dia, aprovada por "
             "Roberto, com o SHA-256 do inventário garantindo que os bytes são os mesmos."
         ),
+        "sem_nomes": "## As versões sem nomes (BR-19, opção A)",
+        "sem_nomes_intro": (
+            "Decisão de Roberto em resposta ao relatório de 21/12/2026, à noite (opção A do achado BR-19): o "
+            "`dados-brutos` fica só com uma versão sem nomes dos arquivos que o estudo 1 lê (a DFP e o FCA de 2010 a "
+            "2023 e o cadastro), com as colunas de pessoa, de contato e de texto livre achadas pela varredura dos "
+            "nomes esvaziadas, inclusive as linhas indeterminadas e os logradouros, no mesmo formato. Os originais e "
+            "os outros arquivos com dado de pessoa (o FRE, o IPE, os textos dos relatórios do ENET e a resolução em "
+            ".docx) ficam só no `chiocca-dados-privados`. A cadeia: o SHA-256 do original (no privado), o script "
+            "(`{script}`, SHA-256 `{script_sha}`) e o SHA-256 da versão sem nomes (no `dados-brutos`, em "
+            "`cvm/sem-nomes/<conjunto>/{data}/`). Em {data_br}: {n} versões sem nomes geradas e {copiados} originais "
+            "copiados para o privado, cada um com o SHA-256 conferido. A conferência do estudo 1 aceita a versão sem "
+            "nomes pela cadeia; com as versões sem nomes, o estudo 1 saiu com {iguais} de {comparadas} folhas iguais "
+            "e a saída empresa a empresa com o mesmo SHA-256 (`{saida}`)."
+        ),
+        "sem_nomes_detalhes": "A cadeia: {n} arquivos",
+        "cab_sem_nomes": ["Arquivo", "Original (SHA-256)", "Sem nomes (SHA-256)", "Colunas esvaziadas"],
         "guarda_privado": (
             "Desde a mudança d do mapa dos arquivos (decisão de Roberto de 15/12/2026), o que os comandos congelados "
             "gravam no ambiente é guardado no mesmo dia pelo `python -m chiocca.guarda_privado`, que copia para a "
@@ -729,6 +745,22 @@ TEXTO: dict[str, dict[str, Any]] = {
             "others were kept under that day's one-off exception, approved by Roberto, with the inventory's SHA-256 "
             "guaranteeing that the bytes are the same."
         ),
+        "sem_nomes": "## The name-free versions (BR-19, option A)",
+        "sem_nomes_intro": (
+            "Roberto's decision in reply to the report of 2026-12-21, evening (option A of finding BR-19): "
+            "`dados-brutos` keeps only a name-free version of the files study 1 reads (the DFP and FCA from 2010 to "
+            "2023 and the register), with the personal, contact and free-text columns found by the name scan emptied, "
+            "including the undetermined rows and the street addresses, in the same format. The originals and the "
+            "other files with personal data (the FRE, the IPE, the ENET report texts and the resolution in .docx) stay "
+            "only in `chiocca-dados-privados`. The chain: the SHA-256 of the original (in the private repository), the "
+            "script (`{script}`, SHA-256 `{script_sha}`) and the SHA-256 of the name-free version (in `dados-brutos`, "
+            "under `cvm/sem-nomes/<conjunto>/{data}/`). On {data_br}: {n} name-free versions generated and {copiados} "
+            "originals copied to the private repository, each with its SHA-256 checked. The study 1 check accepts the "
+            "name-free version through the chain; with the name-free versions, study 1 came out with {iguais} of "
+            "{comparadas} leaves equal and the company-by-company output with the same SHA-256 (`{saida}`)."
+        ),
+        "sem_nomes_detalhes": "The chain: {n} files",
+        "cab_sem_nomes": ["File", "Original (SHA-256)", "Name-free (SHA-256)", "Emptied columns"],
         "guarda_privado": (
             "Since change d of the file map (Roberto's decision of 2026-12-15), what the frozen commands write to the "
             "environment is kept on the same day by `python -m chiocca.guarda_privado`, which copies it to the "
@@ -863,6 +895,7 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
     for i in gerados:
         linhas.append(f"| `{i['arquivo']}` | {r[i['situacao']]} | `{i['sha256']}` | {i['afeta'][lang]}"
                       f"{_conferencia(i, lang)} |")  # fmt: skip
+    linhas += _sem_nomes(inv, lang)
     linhas += ["", t["guarda_privado"]]
     linhas += ["", t["trava"], "", t["trava_texto"].format(excecoes=_n(len(inv["excecoes"]), lang)), "",
                t["trava_enet"], ""]  # fmt: skip
@@ -879,6 +912,27 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
             linhas += _tabela(grupo, lang, afeta=False)
         linhas += ["", "</details>", ""]
     return "\n".join(linhas).rstrip("\n") + "\n"
+
+
+def _sem_nomes(inv: Mapping[str, Any], lang: str) -> list[str]:
+    """A seção das versões sem nomes (BR-19, opção A), se a cadeia estiver no inventário."""
+    sn = inv.get("sem_nomes")
+    if not sn:
+        return []
+    t = TEXTO[lang]
+    comp = sn["estudo_1"]["comparacao"]
+    linhas = ["", t["sem_nomes"], "", t["sem_nomes_intro"].format(
+        script=sn["script"]["caminho"], script_sha=sn["script"]["sha256"], data=sn["data"],
+        data_br=_d(sn["data"], lang),
+        n=_n(len(sn["cadeia"]), lang), copiados=_n(len(sn["copiados"]), lang), iguais=_n(comp["iguais"], lang),
+        comparadas=_n(comp["comparadas"], lang), saida=sn["estudo_1"]["saida_sha256"],
+    ), ""]  # fmt: skip
+    linhas += ["<details>", f"<summary>{t['sem_nomes_detalhes'].format(n=_n(len(sn['cadeia']), lang))}</summary>", ""]
+    linhas += ["| " + " | ".join(t["cab_sem_nomes"]) + " |", "| --- | --- | --- | --- |"]
+    for e in sn["cadeia"]:
+        colunas = ", ".join(f"`{c}`" for tab in sorted(e["esvaziados"]) for c in e["esvaziados"][tab])
+        linhas.append(f"| `{e['arquivo']}` | `{e['original']['sha256']}` | `{e['sem_nomes']['sha256']}` | {colunas} |")
+    return [*linhas, "", "</details>"]
 
 
 def _leitor(inv: Mapping[str, Any], lang: str) -> list[str]:

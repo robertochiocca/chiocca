@@ -5182,5 +5182,20 @@
     }
    }
   }
+ },
+ "sem_nomes": {
+  "decisao": "resposta de Roberto ao relatório de 21/12/2026, à noite (BR-19, opção A)",
+  "cadeia": "docs/auditoria/inventario_dados_brutos.json",
+  "inicio": "2026-12-22T00:52:56+00:00",
+  "fim": "2026-12-22T01:03:07+00:00",
+  "entradas_sem_nomes": 29,
+  "comparacao": {
+   "comparadas": 3884,
+   "iguais": 3884,
+   "diferentes": []
+  },
+  "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "saida_igual": true,
+  "bate": true
  }
 }

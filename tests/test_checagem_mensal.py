@@ -3,6 +3,7 @@ repositório privado, sem gravar em branch e sem publicar nada; e o resumo da ch
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any
 
@@ -108,3 +109,75 @@ def test_a_documentacao_da_checagem_mensal() -> None:
     assert "decisão de Roberto de 21/12/2026" in texto
     for doc in ("docs/como-reproduzir.md", "docs/en/how-to-reproduce.md"):  # PT e EN
         assert ".github/workflows/checagem-mensal.yml" in (RAIZ / doc).read_text(encoding="utf-8")
+
+
+def test_o_resumo_conta_as_entradas_pela_versao_sem_nomes() -> None:
+    texto, ok = r1.resumo_da_checagem(19, 29, 364, _comparacao([]), True, 29)
+    assert ok and "  das quais na versão sem nomes, pela cadeia do inventário: 29" in texto
+
+
+def test_a_entrada_vem_da_versao_sem_nomes_pela_cadeia(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Com o original na cadeia do inventário, copia a versão sem nomes (com o SHA-256 dela); sem, o original."""
+    feitas: list[tuple[str, str]] = []
+    monkeypatch.setattr(r1, "copia_do_branch", lambda raiz, caminho, sha, destino: feitas.append((caminho, sha)))
+    cadeia = {"a" * 64: {"caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2010.zip", "sha256": "b" * 64}}
+    e1 = {
+        "arquivo": "dfp_cia_aberta_2010.zip",
+        "caminho": "brutos/2026-11-23/dfp_cia_aberta_2010.zip",
+        "sha256": "a" * 64,
+    }
+    e2 = {
+        "arquivo": "dfp_cia_aberta_2011.zip",
+        "caminho": "brutos/2026-11-23/dfp_cia_aberta_2011.zip",
+        "sha256": "c" * 64,
+    }
+    assert r1.copia_da_entrada(tmp_path, e1, cadeia, tmp_path / "x") is True
+    assert r1.copia_da_entrada(tmp_path, e2, cadeia, tmp_path / "y") is False
+    assert feitas == [("cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2010.zip", "b" * 64),
+                      ("brutos/2026-11-23/dfp_cia_aberta_2011.zip", "c" * 64)]  # fmt: skip
+
+
+def test_a_cadeia_do_inventario_e_lida_pelo_sha_do_original(tmp_path: Path) -> None:
+    assert r1.cadeia_sem_nomes(tmp_path) == {}
+    (tmp_path / "docs/auditoria").mkdir(parents=True)
+    elo = {
+        "arquivo": "cad_cia_aberta.csv",
+        "original": {"sha256": "a" * 64},
+        "sem_nomes": {"caminho": "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv", "sha256": "b" * 64},
+    }
+    (tmp_path / r1.INVENTARIO).write_text(json.dumps({"sem_nomes": {"cadeia": [elo]}}), encoding="utf-8")
+    assert r1.cadeia_sem_nomes(tmp_path) == {"a" * 64: elo["sem_nomes"]}
+
+
+def test_as_linhas_do_privado_e_as_versoes_sem_nomes_nao_viram_entrada(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(r1, "nomes_das_entradas", lambda: ["cad_cia_aberta.csv"])
+    linha = {"arquivo": "cad_cia_aberta.csv", "sha256": "a" * 64}
+    db = [{**linha, "caminho": "brutos/2026-11-23/cad_cia_aberta.csv"}, {**linha, "caminho": ""},
+          {**linha, "caminho": "cvm/sem-nomes/cadastro/2026-12-22/cad_cia_aberta.csv", "sha256": "b" * 64}]  # fmt: skip
+    [e] = r1.entradas(db, {"cad_cia_aberta.csv": "a" * 64})
+    assert e["caminho"] == "brutos/2026-11-23/cad_cia_aberta.csv"
+
+
+def test_o_resultado_sem_nomes_so_e_gravado_uma_vez(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    dados = json.loads((RAIZ / r1.JSON).read_text(encoding="utf-8"))
+    (tmp_path / r1.JSON).parent.mkdir(parents=True)
+    for doc in r1.DOCUMENTOS.values():
+        (tmp_path / doc).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / r1.JSON).write_text(json.dumps({**dados, "sem_nomes": {}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="já está gravado"):
+        r1.conferir_sem_nomes(tmp_path / "pasta", tmp_path)
+    dados.pop("sem_nomes", None)
+    (tmp_path / r1.JSON).write_text(json.dumps(dados), encoding="utf-8")
+    n = len(dados["entradas"])
+    volta = {"arquivos_registrados": 19, "entradas": n, "sem_nomes": n - 1, "enet": 364,
+             "comparacao": _comparacao([]), "saida_sha256": "c" * 64, "saida_igual": True}  # fmt: skip
+    monkeypatch.setattr(r1, "_confere", lambda pasta, raiz: volta)
+    with pytest.raises(SystemExit, match=f"só {n - 1} das {n} entradas"):
+        r1.conferir_sem_nomes(tmp_path / "pasta", tmp_path)
+    volta["sem_nomes"] = n
+    texto, ok = r1.conferir_sem_nomes(tmp_path / "pasta", tmp_path)
+    gravado = json.loads((tmp_path / r1.JSON).read_text(encoding="utf-8"))["sem_nomes"]
+    assert ok and gravado["bate"] and gravado["comparacao"] == {"comparadas": 8, "iguais": 8, "diferentes": []}
+    for lang, doc in r1.DOCUMENTOS.items():
+        texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
+        assert r1.SN[lang]["titulo"] in texto_doc and "c" * 64 in texto_doc

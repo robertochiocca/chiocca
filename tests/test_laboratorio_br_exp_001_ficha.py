@@ -152,8 +152,9 @@ def test_a_emenda_de_15_12_troca_as_cinco_entradas_por_copias_ja_guardadas() -> 
     assert {k: v["registro"] for k, v in e["entradas"].items()} == {
         "dfp_2022": ficha_br.CONTAGEM_BR14_BR15, "dfp_2023": ficha_br.CONTAGEM_BR14_BR15,
         "fca_2022": None, "fca_2023": None, "cad_cia_aberta": ficha_br.MANIFESTO_ESTUDO_2}  # fmt: skip
-    # cada cópia já está no dados-brutos, na pasta da data do download, e não é a de 07/11 (essa está perdida)
-    guardado = {r["sha256"]: r for r in inventario_dados_brutos.manifesto_dados_brutos()}
+    # cada cópia já está no dados-brutos, na pasta da data do download, e não é a de 07/11 (essa está perdida); só as
+    # linhas do próprio dados-brutos, porque as cópias no privado (BR-19) repetem o SHA-256
+    guardado = {r["sha256"]: r for r in inventario_dados_brutos.manifesto_dados_brutos() if r["onde"] == "dados-brutos"}
     perdidos = {i["sha256"] for i in inventario_dados_brutos.le_inventario()["itens"] if i["situacao"] == "perdida"}
     for k, v in e["entradas"].items():
         r = guardado[v["sha256"]]

@@ -25,8 +25,8 @@ def dados() -> dict[str, Any]:
 
 @pytest.fixture(scope="module")
 def primeira(dados: dict[str, Any]) -> dict[str, Any]:
-    """O JSON sem a emenda: a regra e o resultado da primeira execução."""
-    return {k: v for k, v in dados.items() if k != "emenda"}
+    """O JSON sem a emenda nem as versões sem nomes (BR-19): a regra e o resultado da primeira execução."""
+    return {k: v for k, v in dados.items() if k not in ("emenda", "sem_nomes")}
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])
@@ -41,7 +41,7 @@ def test_o_par_esta_na_lista_dos_documentos_em_pt_e_en() -> None:
 def test_a_regra_do_json_e_a_que_o_codigo_calcula(dados: dict[str, Any]) -> None:
     """O que foi escrito antes de rodar confere com o registro, os manifestos e o JSON dos números."""
     esperado = rep.regra()
-    sem = {k: v for k, v in dados.items() if k not in ("resultado", "emenda")}
+    sem = {k: v for k, v in dados.items() if k not in ("resultado", "emenda", "sem_nomes")}
     assert sem == {k: v for k, v in esperado.items() if k != "resultado"}
 
 
