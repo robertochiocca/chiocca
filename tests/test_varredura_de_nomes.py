@@ -276,3 +276,86 @@ def test_aproveita_a_varredura_anterior_e_refaz_o_que_a_regra_libera(tmp_path: P
     texto = json.dumps(d, ensure_ascii=False) + vn.documento(d, "pt") + vn.documento(d, "en")
     for proibido in (NOME, "ZULMIRA", CPF):
         assert proibido not in texto
+
+
+REGISTROS = {"pt": Path("docs/auditoria/registro-de-achados.md"), "en": Path("docs/en/audit/findings-register.md")}
+
+
+def _bloco_br19(lang: str) -> str:
+    texto = (vn.RAIZ / REGISTROS[lang]).read_text(encoding="utf-8")
+    i = texto.index("### BR-19 ·")
+    return texto[i : texto.index("\n## ", i)]
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_o_achado_br19_tem_os_numeros_da_varredura(lang: str) -> None:
+    """O BR-19 (decisão de Roberto de 21/12/2026) com os números do JSON da varredura, sem nome, CPF nem e-mail."""
+    d = json.loads((vn.RAIZ / vn.JSON).read_text(encoding="utf-8"))
+    bloco = _bloco_br19(lang)
+    db = [x for x in d["dados_cvm"] if x["local"] == "dados-brutos"]
+    conj: dict[str, int] = {}
+    for x in db:
+        if x["situacao"] != "lacrado":
+            k = x["arquivo"].rsplit("/", 1)[-1].split("_")[0]
+            conj[k] = conj.get(k, 0) + 1
+    com_nome = [x for x in d["textos"] if x["local"] == "dados-brutos" and x["nome_conhecido"]]
+    enet = sum(1 for x in com_nome if x["arquivo"].startswith("cvm/enet/textos/2026-12-21/"))
+    lugares: dict[str, set[str]] = {}
+    for x in d["textos"]:
+        if x["nome_conhecido"]:
+            lugares.setdefault(x["arquivo"], set()).add(x["local"])
+
+    def tipos(arq: str) -> tuple[int, int, int]:
+        ls = lugares[arq]
+        return len(ls), sum(d["tipos"][x] == "tag" for x in ls), sum(d["tipos"][x] == "branch" for x in ls)
+
+    gab, rec = tipos("data/gabarito_casos.csv"), tipos("docs/reconhecimento.md")
+    assert tipos("docs/en/reconnaissance.md") == rec
+    e2d = [x for x in d["dados_cvm"] if x["local"] == "estudo-2-dados"]
+    no_main = [loc for loc, h in d["historico"].items() if h["no_historico_do_main"] and loc != "main"]
+    tags = [loc for loc, t in d["tipos"].items() if t == "tag"]
+    n = {
+        "cvm": d["resumo"]["dados-brutos"]["arquivos_da_cvm_com_pessoa"],
+        "lac_db": sum(x["situacao"] == "lacrado" for x in db),
+        "lac_e2d": sum(x["situacao"] == "lacrado" for x in e2d),
+        "branches": sum(t == "branch" for t in d["tipos"].values()),
+    }
+    assert n["cvm"] == sum(conj.values()) == d["resumo"]["dados-brutos"]["arquivos_da_cvm_varridos"]
+    assert d["resumo"]["estudo-2-dados"]["arquivos_da_cvm_com_pessoa"] == 2 and set(tags) <= set(no_main)
+    assert {"congelamento-v2", "congelamento-v8", "estudo-1-final", "claude/new-session-jviosu"} <= set(no_main)
+    anexos = sum(len(r["anexos"]) for r in d["releases"])
+    if lang == "pt":
+        frases = [
+            f"os {n['cvm']} arquivos da CVM varridos têm coluna de pessoa preenchida ({conj['fca']} do FCA, "
+            f"{conj['dfp']} da DFP, {conj['fre']} do FRE, {conj['ipe']} do IPE e {conj['cad']} do cadastro)",
+            f"Mais {len(com_nome)} outros arquivos com nome conhecido: {enet} textos do relatório do auditor do ENET",
+            f"Os {n['lac_db']} zips lacrados do branch",
+            f"Os {n['lac_e2d']} zips lacrados",
+            f"está em {gab[0]} lugares (as {gab[1]} tags e {gab[2]} branches)",
+            f"em {rec[0]} ({rec[1]} tags e {rec[2]} branches)",
+            f"em todos os {n['branches']} branches e {len(tags)} tags do repositório remoto",
+            f"cada uma das {len(d['releases'])} releases",
+            f"Os {anexos} anexos",
+            "**Gravidade: ALTA (decisão de Roberto de 21/12/2026).**",
+            "o histórico dos branches, as tags, as releases e os PRs continuam com os nomes, porque reescrever "
+            "é proibido",
+        ]
+    else:
+        frases = [
+            f"the {n['cvm']} scanned CVM files have a filled person column ({conj['fca']} FCA, {conj['dfp']} DFP, "
+            f"{conj['fre']} FRE, {conj['ipe']} IPE and {conj['cad']} registry files)",
+            f"Plus {len(com_nome)} other files with a known name: {enet} texts of ENET auditor reports",
+            f"The branch's {n['lac_db']} sealed zips",
+            f"The {n['lac_e2d']} sealed zips",
+            f"is in {gab[0]} places (the {gab[1]} tags and {gab[2]} branches)",
+            f"in {rec[0]} ({rec[1]} tags and {rec[2]} branches)",
+            f"over all {n['branches']} branches and {len(tags)} tags of the remote repository",
+            f"each of the {len(d['releases'])} releases",
+            f"The {anexos} attachments",
+            "**Severity: HIGH (Roberto's decision of 2026-12-21).**",
+            "the history of the branches, the tags, the releases and the PRs keep the names, because rewriting "
+            "is forbidden",
+        ]
+    for f in frases:
+        assert f in bloco, f
+    assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}|@", bloco)
