@@ -624,7 +624,7 @@ Pela seção 5 e pelas emendas 3, 5 e 8, para cada caso com data válida na aná
 
 São 13 linhas, com as colunas do gabarito mais `motivo_observacao`:
 - **Oi, DFs de 2015 e 2016** (PAS 19957.004207/2021-15): sem decisão final, com pedido de vista em 25/08/2026. `data_publica` = abertura do processo na base da CVM (17/05/2021).
-- **As 12 companhias do grupo de fronteira**, todas ligadas a Alexandre Azambuja e inspecionadas a partir do processo RJ2013/9741. As acusações são por livros sociais, escrituração contábil (art. 177, caput) e informação falsa no registro (art. 14 da ICVM 480), sem acusação sobre o conteúdo das DFs.
+- **As 12 companhias do grupo de fronteira**, todas ligadas a uma mesma pessoa física e inspecionadas a partir do processo RJ2013/9741. As acusações são por livros sociais, escrituração contábil (art. 177, caput) e informação falsa no registro (art. 14 da ICVM 480), sem acusação sobre o conteúdo das DFs.
   - Nenhuma decisão dá exercícios, então o período ficou vazio.
   - Sem data do termo, a `data_publica` é a do julgamento.
 
@@ -643,9 +643,9 @@ São 13 linhas, com as colunas do gabarito mais `motivo_observacao`:
 
   Os documentos vêm do ENET, pelo `Link_Download` de cada linha. Petrobras: protocolos 442523 (14/10/2014), 446273 (13/11/2014), 453469 (28/01/2015), 465027 (13/04/2015) e 466117 (22/04/2015). Via Varejo: 721260, 726118, 746616 e 748459.
 - **J.B. Duarte:** https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-aplica-advertencia-por-alienacoes-de-acoes-em-periodo-de-opa
-- **Fibam, relatório:** https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220620_PAS_CVM_19957_009140_2018_18_relatorio_diretor_alexandre_rangel.pdf
+- **Fibam, relatório:** PAS CVM SEI 19957.009140/2018-18, julgado em 21/06/2022 (endereço só no README do repositório privado, porque traz nome de pessoa)
 - **Taurus, extrato e decisão completa:** https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2020/RJ201413977.pdf
-- **Brasil Brokers:** notícia da CVM e relatório. https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-julga-acusados-de-descumprimento-de-normas-contabeis-em-demonstracoes-financeiras-de-companhia e https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210315_PAS_CVM_19957_0094152019_96_SP2019_617_relatorio_presidente_marcelo_barbosa.pdf
+- **Brasil Brokers:** notícia da CVM e relatório. https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-julga-acusados-de-descumprimento-de-normas-contabeis-em-demonstracoes-financeiras-de-companhia e o relatório do PAS CVM 19957.009415/2019-96, julgado em 16/03/2021 (endereço só no README do repositório privado, porque traz nome de pessoa)
 - **Grupo de fronteira:** os 12 extratos no portal de processos sancionadores. Os links estão em `data/casos_em_observacao.csv`.
 - **OCR:** Tesseract 5 (português), só para ler datas nos PDFs digitalizados de Docas de Imbituba e Taurus.
 

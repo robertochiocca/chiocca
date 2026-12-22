@@ -89,7 +89,7 @@ Consulta em 05/11/2026. Cada caso do arquivo traz a sua fonte principal e, quand
 | --- | --- | --- |
 | Banco Panamericano | Extrato, PAS CVM 01/2011 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/012011_Banco_Panamericanocx.pdf |
 | Via Varejo | Fato relevante de 12/12/2019 | https://api.mziq.com/mzfilemanager/v2/d/ce9bff9f-fb19-49b9-9588-c4c6b7052c9c/ff43ced3-e5c7-a49a-f33d-57fa4a9fdb4c?origin=1 |
-| Taurus | Voto, PAS CVM RJ2014/13977 | https://conteudo.cvm.gov.br/export/sites/cvm/noticias/anexos/2020/20200130_PAS_CVM_RJ2014_13977_voto_diretor_gustavo_gonzalez.pdf |
+| Taurus | Voto, PAS CVM RJ2014/13977 | julgado em 28/01/2020; endereço só no README do repositório privado, porque traz nome de pessoa |
 | OGX | Extrato e decisão, PAS CVM RJ2014/12838 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ201412838__COMPLETO.pdf |
 | OSX | Extrato e decisão, PAS CVM RJ2015/1421 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/20190625_PAS_RJ20151421.pdf |
 | Metalúrgica Duque | Extrato e decisão, PAS CVM RJ2014/4077 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ20144077__COMPLETO.pdf |
@@ -99,10 +99,10 @@ Consulta em 05/11/2026. Cada caso do arquivo traz a sua fonte principal e, quand
 | IGB Eletrônica | Extrato, PAS CVM RJ2015/6280 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ20156280_IGB_Eletronica_.pdf |
 | Tecnosolo | Extrato, PAS CVM RJ2015/2651 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20152651_Tecnosolo_vf.pdf |
 | Schlosser | Extrato, PAS CVM RJ2014/12056 | http://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ201412056_Cia_Industrial_Schlosser.pdf |
-| Brasil Brokers | Voto, PAS CVM 19957.009415/2019-96 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210316_PAS_CVM_19957_0094152019_96_SP2019_617_voto_presidente_marcelo_barbosa.pdf |
+| Brasil Brokers | Voto, PAS CVM 19957.009415/2019-96 | julgado em 16/03/2021; endereço só no README do repositório privado, porque traz nome de pessoa |
 | Oi (DFs de 2014) | Extrato, PAS CVM 19957.004416/2016-00 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2023/SEI_19957004416_2016_00_1.pdf |
-| Oi (DFs de 2015 e 2016), não incluído | Relatório, PAS CVM 19957.004207/2021-15 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2026/20260825-pas-cvm-19957-004207-2021-15-relatorio-diretora-marina-copola.pdf |
-| IRB (contabilidade de 2019), caso existente | Voto do relator, PAS CVM 19957.003588/2023-87 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2026/20261006-pas-cvm-19957-003588-2023-87-diretor-igor-muniz-voto.pdf |
+| Oi (DFs de 2015 e 2016), não incluído | Relatório, PAS CVM 19957.004207/2021-15 | relatório de 25/08/2026; endereço só no README do repositório privado, porque traz nome de pessoa |
+| IRB (contabilidade de 2019), caso existente | Voto do relator, PAS CVM 19957.003588/2023-87 | voto de 06/10/2026; endereço só no README do repositório privado, porque traz nome de pessoa |
 
 Processos lidos e descartados por não tratarem do conteúdo das DFs ou por tratarem só de atraso: RJ2014/5099 (WLM), 19957.003052/2018-02 (GPC Participações), 19957.003549/2018-12 (J&F), 19957.008462/2019-12, 19957.001933/2021-86 (Intrader DTVM), 19957.010135/2018-40 (Companhia Aurífera Brasileira), RJ2016/5786 (relatório de J.B. Duarte, sem a decisão) e a decisão 1510/19 sobre o FIDC ligado ao Banco Cruzeiro do Sul, todos no portal de processos sancionadores e decisões da CVM (`conteudo.cvm.gov.br`).
 
@@ -134,7 +134,7 @@ Fonte principal de cada linha nova ou corrigida. Em todos os casos li o extrato 
 | `springer` | PAS CVM SEI 19957.010686/2017-22 (RJ2017/5122) | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2020/SEI_19957010686_2017_22.pdf |
 | `brazal` | PAS CVM RJ2015/13326 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ201513326COMPLETO.pdf |
 | `ceb` | PAS CVM SEI 19957.009292/2017-21 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2021/SEI_19957009292_2017_21.pdf |
-| `fibam` | PAS CVM SEI 19957.009140/2018-18 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220621_PAS_CVM_19957_009140_2018_18_voto_diretor_alexandre_rangel.pdf |
+| `fibam` | PAS CVM SEI 19957.009140/2018-18 | julgado em 21/06/2022; endereço só no README do repositório privado, porque traz nome de pessoa |
 | `marina_iracema` | PAS CVM RJ2014/918 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20141104_PAS_RJ2014918.pdf |
 | `metalgrafica_iguacu` | PAS CVM RJ2012/15235 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2016/20160322_PAS_RJ201215235.pdf |
 | `sultepa_2013` | PAS CVM RJ2015/1823 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2016/20160802_PAS_RJ20151823.pdf |
@@ -142,7 +142,7 @@ Fonte principal de cada linha nova ou corrigida. Em todos os casos li o extrato 
 | `comercial_quintella` | PAS CVM RJ2015/4456 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20154456_Comercial_Quintella.pdf |
 | `cobrasma` | PAS CVM RJ2016/2159 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20162159_Cobrasma.pdf |
 | `bahema` | PAS CVM SP2017/493 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/SP2017-493.pdf |
-| `jb_duarte` | PAS CVM SEI 19957.003864/2016-88 (RJ2016/5786) | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210622_PAS_CVM_SEI_19957_003864_2016_88_voto_diretor_alexandre_rangel.pdf |
+| `jb_duarte` | PAS CVM SEI 19957.003864/2016-88 (RJ2016/5786) | julgado em 22/06/2021; endereço só no README do repositório privado, porque traz nome de pessoa |
 | `brasil_telecom` | PAS CVM 03/2011 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/03-2011.pdf |
 | `sanepar` | PAS CVM 08/2012 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20141216_PAS_082012.pdf |
 | `jc_barretto` | PAS CVM RJ2013/1402 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20140722_PAS_RJ20131402.pdf |
@@ -153,8 +153,8 @@ Fonte principal de cada linha nova ou corrigida. Em todos os casos li o extrato 
 
 Outras fontes usadas:
 - Petrobras, resultado final (só 2010): https://istoedinheiro.com.br/cvm-condena-ex-diretores-da-petrobras-nos-casos-da-refinaria-abreu-lima-e-comperj
-- Fibam: https://www.gov.br/cvm/pt-br/assuntos/noticias/2022/cvm-julga-processos-envolvendo-fibam-companhia-industrial e a manifestação de voto da diretora Flávia Perlingeiro (https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220621_PAS_CVM_19957_009140_2018_18_manifestacao_de_voto_diretora_flavia_perlingeiro.pdf).
-- J.B. Duarte, relatório: https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210622_PAS_CVM_SEI_19957_003864_2016_88_relatorio_diretor_alexandre_rangel.pdf
+- Fibam: https://www.gov.br/cvm/pt-br/assuntos/noticias/2022/cvm-julga-processos-envolvendo-fibam-companhia-industrial e a manifestação de voto de uma diretora da CVM no mesmo julgamento (PAS CVM SEI 19957.009140/2018-18, julgado em 21/06/2022; endereço só no README do repositório privado, porque traz nome de pessoa).
+- J.B. Duarte, relatório: PAS CVM SEI 19957.003864/2016-88, julgado em 22/06/2021 (endereço só no README do repositório privado, porque traz nome de pessoa)
 - Verolme-Ishibrás, descartado: https://conteudo.cvm.gov.br/sancionadores/sancionador/2019/20191105-PAS-13-2014.html
 - Código CVM e CNPJ vieram do cadastro de companhias abertas. A J.B. Duarte (hoje Blue Tech Solutions EQI S.A.) veio do FCA de 2012, 2015 e 2016 e do cadastro. A J. C. Barretto Fertilizantes não foi achada no cadastro nem no FCA.
 

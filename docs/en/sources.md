@@ -91,7 +91,7 @@ Consulted on 2026-11-05. Each case in the file carries its main source and, wher
 | --- | --- | --- |
 | Banco Panamericano | Decision extract, PAS CVM 01/2011 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/012011_Banco_Panamericanocx.pdf |
 | Via Varejo | Material fact notice of 2019-12-12 | https://api.mziq.com/mzfilemanager/v2/d/ce9bff9f-fb19-49b9-9588-c4c6b7052c9c/ff43ced3-e5c7-a49a-f33d-57fa4a9fdb4c?origin=1 |
-| Taurus | Vote, PAS CVM RJ2014/13977 | https://conteudo.cvm.gov.br/export/sites/cvm/noticias/anexos/2020/20200130_PAS_CVM_RJ2014_13977_voto_diretor_gustavo_gonzalez.pdf |
+| Taurus | Vote, PAS CVM RJ2014/13977 | decided on 2020-01-28; address only in the private repository's README, because it carries a person's name |
 | OGX | Decision extract, PAS CVM RJ2014/12838 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ201412838__COMPLETO.pdf |
 | OSX | Decision extract, PAS CVM RJ2015/1421 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/20190625_PAS_RJ20151421.pdf |
 | Metalúrgica Duque | Decision extract, PAS CVM RJ2014/4077 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ20144077__COMPLETO.pdf |
@@ -101,10 +101,10 @@ Consulted on 2026-11-05. Each case in the file carries its main source and, wher
 | IGB Eletrônica | Decision extract, PAS CVM RJ2015/6280 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ20156280_IGB_Eletronica_.pdf |
 | Tecnosolo | Decision extract, PAS CVM RJ2015/2651 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20152651_Tecnosolo_vf.pdf |
 | Schlosser | Decision extract, PAS CVM RJ2014/12056 | http://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ201412056_Cia_Industrial_Schlosser.pdf |
-| Brasil Brokers | Vote, PAS CVM 19957.009415/2019-96 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210316_PAS_CVM_19957_0094152019_96_SP2019_617_voto_presidente_marcelo_barbosa.pdf |
+| Brasil Brokers | Vote, PAS CVM 19957.009415/2019-96 | decided on 2021-03-16; address only in the private repository's README, because it carries a person's name |
 | Oi (2014 financial statements) | Decision extract, PAS CVM 19957.004416/2016-00 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2023/SEI_19957004416_2016_00_1.pdf |
-| Oi (2015 and 2016 financial statements), not included | Report, PAS CVM 19957.004207/2021-15 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2026/20260825-pas-cvm-19957-004207-2021-15-relatorio-diretora-marina-copola.pdf |
-| IRB (2019 accounts), existing case | Rapporteur's vote, PAS CVM 19957.003588/2023-87 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2026/20261006-pas-cvm-19957-003588-2023-87-diretor-igor-muniz-voto.pdf |
+| Oi (2015 and 2016 financial statements), not included | Report, PAS CVM 19957.004207/2021-15 | report of 2026-08-25; address only in the private repository's README, because it carries a person's name |
+| IRB (2019 accounts), existing case | Rapporteur's vote, PAS CVM 19957.003588/2023-87 | vote of 2026-10-06; address only in the private repository's README, because it carries a person's name |
 
 Proceedings read and set aside because they do not concern the content of the financial statements or concern only late filing: RJ2014/5099 (WLM), 19957.003052/2018-02 (GPC Participações), 19957.003549/2018-12 (J&F), 19957.008462/2019-12, 19957.001933/2021-86 (Intrader DTVM), 19957.010135/2018-40 (Companhia Aurífera Brasileira), RJ2016/5786 (J.B. Duarte report, without the decision) and decision 1510/19 on the receivables fund linked to Banco Cruzeiro do Sul, all on CVM's sanctioning-proceedings and decisions portal (`conteudo.cvm.gov.br`).
 
@@ -136,7 +136,7 @@ Main source of each new or corrected row. In every case I read the session summa
 | `springer` | CVM proceeding SEI 19957.010686/2017-22 (RJ2017/5122) | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2020/SEI_19957010686_2017_22.pdf |
 | `brazal` | CVM proceeding RJ2015/13326 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/RJ201513326COMPLETO.pdf |
 | `ceb` | CVM proceeding SEI 19957.009292/2017-21 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2021/SEI_19957009292_2017_21.pdf |
-| `fibam` | CVM proceeding SEI 19957.009140/2018-18 | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220621_PAS_CVM_19957_009140_2018_18_voto_diretor_alexandre_rangel.pdf |
+| `fibam` | CVM proceeding SEI 19957.009140/2018-18 | decided on 2022-06-21; address only in the private repository's README, because it carries a person's name |
 | `marina_iracema` | CVM proceeding RJ2014/918 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20141104_PAS_RJ2014918.pdf |
 | `metalgrafica_iguacu` | CVM proceeding RJ2012/15235 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2016/20160322_PAS_RJ201215235.pdf |
 | `sultepa_2013` | CVM proceeding RJ2015/1823 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2016/20160802_PAS_RJ20151823.pdf |
@@ -144,7 +144,7 @@ Main source of each new or corrected row. In every case I read the session summa
 | `comercial_quintella` | CVM proceeding RJ2015/4456 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20154456_Comercial_Quintella.pdf |
 | `cobrasma` | CVM proceeding RJ2016/2159 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2017/RJ20162159_Cobrasma.pdf |
 | `bahema` | CVM proceeding SP2017/493 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/SP2017-493.pdf |
-| `jb_duarte` | CVM proceeding SEI 19957.003864/2016-88 (RJ2016/5786) | https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210622_PAS_CVM_SEI_19957_003864_2016_88_voto_diretor_alexandre_rangel.pdf |
+| `jb_duarte` | CVM proceeding SEI 19957.003864/2016-88 (RJ2016/5786) | decided on 2021-06-22; address only in the private repository's README, because it carries a person's name |
 | `brasil_telecom` | CVM proceeding 03/2011 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2018/03-2011.pdf |
 | `sanepar` | CVM proceeding 08/2012 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20141216_PAS_082012.pdf |
 | `jc_barretto` | CVM proceeding RJ2013/1402 | https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2014/20140722_PAS_RJ20131402.pdf |
@@ -155,8 +155,8 @@ Main source of each new or corrected row. In every case I read the session summa
 
 Other sources used:
 - Petrobras, final outcome (2010 only): https://istoedinheiro.com.br/cvm-condena-ex-diretores-da-petrobras-nos-casos-da-refinaria-abreu-lima-e-comperj
-- Fibam: https://www.gov.br/cvm/pt-br/assuntos/noticias/2022/cvm-julga-processos-envolvendo-fibam-companhia-industrial and commissioner Flávia Perlingeiro's separate vote (https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220621_PAS_CVM_19957_009140_2018_18_manifestacao_de_voto_diretora_flavia_perlingeiro.pdf).
-- J.B. Duarte, report: https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210622_PAS_CVM_SEI_19957_003864_2016_88_relatorio_diretor_alexandre_rangel.pdf
+- Fibam: https://www.gov.br/cvm/pt-br/assuntos/noticias/2022/cvm-julga-processos-envolvendo-fibam-companhia-industrial and a CVM commissioner's separate vote in the same decision (CVM proceeding SEI 19957.009140/2018-18, decided on 2022-06-21; address only in the private repository's README, because it carries a person's name).
+- J.B. Duarte, report: CVM proceeding SEI 19957.003864/2016-88, decided on 2021-06-22 (address only in the private repository's README, because it carries a person's name)
 - Verolme-Ishibrás, set aside: https://conteudo.cvm.gov.br/sancionadores/sancionador/2019/20191105-PAS-13-2014.html
 - CVM codes and CNPJs came from the listed-company registry. J.B. Duarte (now Blue Tech Solutions EQI S.A.) came from the 2012, 2015 and 2016 FCA and the registry. J. C. Barretto Fertilizantes was not found in the registry or the FCA.
 
