@@ -5306,5 +5306,51 @@
   "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
   "saida_igual": true,
   "bate": true
+ },
+ "gabarito_citacoes": {
+  "decisao": "exceção decidida por Roberto, item 2 da resposta ao relatório de 22/12/2026, à noite (BR-19)",
+  "arquivos": {
+   "data/gabarito_casos.csv": {
+    "sha256_antes": "8842e2b42ba8edf4aa9ecc64932705231cc7402f7e6da261cc26ea887be0d03c",
+    "sha256_depois": "f6a5d04d460c950e69341b020195ead24fc6b50d5cc1e374e56dadfd14b22df2",
+    "campos": [
+     [
+      26,
+      "fonte_principal_url"
+     ],
+     [
+      34,
+      "fonte_principal_url"
+     ]
+    ]
+   },
+   "data/gabarito_candidatos.csv": {
+    "sha256_antes": "0332ee32734b52840898ef2ad90b0c400014999cd15d03e85fdabfb61a2d06fa",
+    "sha256_depois": "7f454cf8c2958a0be2d1a3d62dc905a2fb1ad1655b43c122a6209fb382e7c38e",
+    "campos": [
+     [
+      24,
+      "fonte_principal_url"
+     ],
+     [
+      32,
+      "fonte_principal_url"
+     ]
+    ]
+   }
+  },
+  "lido_pelo_estudo_1": "data/gabarito_casos.csv",
+  "sha256_lido": "f6a5d04d460c950e69341b020195ead24fc6b50d5cc1e374e56dadfd14b22df2",
+  "inicio": "2026-12-23T12:24:09+00:00",
+  "fim": "2026-12-23T12:44:56+00:00",
+  "entradas_sem_nomes": 29,
+  "comparacao": {
+   "comparadas": 3884,
+   "iguais": 3884,
+   "diferentes": []
+  },
+  "saida_sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "saida_igual": true,
+  "bate": true
  }
 }

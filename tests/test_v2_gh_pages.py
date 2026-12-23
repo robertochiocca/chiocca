@@ -5,9 +5,9 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
 import shutil
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -191,8 +191,8 @@ def test_fontes_citadas_so_trocam_a_fonte_do_indice(tmp_path: Path, monkeypatch:
         {"cd_cvm": "21", "casos": [{"caso_id": "a", "fonte": "https://x/a"}, {"caso_id": "b", "fonte": "https://x/b"}]},
         {"cd_cvm": "22", "casos": [{"caso_id": "c", "fonte": None}, {"caso_id": "d", "fonte": "https://x/d"}]},
     ]}  # fmt: skip
-    citacao = "PAS CVM 19957.000000/2000-00 (voto, julgado em 01/01/2020)"
-    fontes = {"a": citacao, "b": "https://x/b", "c": "PAS CVM 2 (voto)", "d": "https://x/outro"}
+    citacao = "PAS CVM 19957.000000/2000-00, julgado em 01/01/2020"
+    fontes = {"a": citacao, "b": "https://x/b", "c": "PAS CVM 2, julgado em 02/02/2020", "d": "https://x/outro"}
     monkeypatch.setattr(gh_pages, "fontes_do_gabarito", lambda: fontes)
     site, destino = _site(tmp_path), tmp_path / "gh-pages"
     (site / "demo" / "indice.json").write_bytes(gh_pages._json_da_demo(indice))
@@ -231,7 +231,7 @@ def test_fontes_citadas_so_trocam_a_fonte_do_indice(tmp_path: Path, monkeypatch:
     (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 teste")
     m = gh_pages.montar(site, destino, origem, "2026-12-23T00:00:00+00:00", VARREDURA, publicada="d" * 40,
                         fontes_citadas=True)  # fmt: skip
-    assert m["comandos"] == gh_pages.COMANDOS_FONTES
+    assert m["comandos"] == gh_pages.COMANDOS_FONTES == gh_pages.comandos_da_rota(True, fontes_citadas=True)
     citadas = m["demonstracao_publicada"]["fontes_citadas"]
     assert citadas["casos"] == ["a"]
     assert citadas["indice_sha256_antes"] == hashlib.sha256(gh_pages._json_da_demo(indice)).hexdigest()
@@ -240,6 +240,77 @@ def test_fontes_citadas_so_trocam_a_fonte_do_indice(tmp_path: Path, monkeypatch:
     publicado = json.loads((destino / "demo" / "indice.json").read_text(encoding="utf-8"))
     assert [c["fonte"] for e in publicado["empresas"] for c in e["casos"]] == [citacao, "https://x/b", None,
                                                                                "https://x/d"]  # fmt: skip
+
+
+def test_a_citacao_antiga_publicada_troca_e_a_fora_do_formato_recusa(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A citação só com o processo e a data (decisão de Roberto de 23/12/2026): uma citação publicada que não
+    é a do gabarito (a antiga, com a nota interna) troca pela do gabarito; a igual não troca; um caso sem fonte
+    publicada não ganha fonte; e uma citação do gabarito fora do formato `CITACAO` recusa, antes de qualquer troca."""
+    antiga = "PAS CVM 1 (voto, julgado em 01/01/2020; nota interna)"
+    nova = "PAS CVM 1, julgado em 01/01/2020"
+    casos = [{"caso_id": "a", "fonte": antiga}, {"caso_id": "b", "fonte": nova}, {"caso_id": "c", "fonte": None}]
+    indice: dict[str, Any] = {"empresas": [{"cd_cvm": "21", "casos": casos}]}
+    fontes: dict[str, str | None] = {"a": nova, "b": nova, "c": nova}
+    novo, trocados = gh_pages.com_fontes_citadas(indice, fontes)
+    assert trocados == ["a"]
+    assert [c["fonte"] for c in novo["empresas"][0]["casos"]] == [nova, nova, None]
+    assert indice["empresas"][0]["casos"][0]["fonte"] == antiga  # o índice de entrada não muda
+    with pytest.raises(SystemExit, match="não está no formato"):
+        gh_pages.com_fontes_citadas(indice, {"b": antiga})
+
+
+def test_total_corrigido_so_troca_o_total_do_manifesto_da_demo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Com --total-corrigido (decisão de Roberto de 23/12/2026), o `demo/manifesto.json` só pode mudar no total
+    de bytes, que tem de ser a soma dos outros arquivos de `demo/` do site novo, como o gerador conta; junto com as
+    fontes citadas, o total conta o índice novo. Qualquer outra mudança no manifesto recusa, antes da troca."""
+    indice = {"ordem": "alfabetica", "empresas": [{"cd_cvm": "21", "casos": [{"caso_id": "a", "fonte": "https://x/a"}]},
+                                                  {"cd_cvm": "22", "casos": []}]}  # fmt: skip
+    monkeypatch.setattr(gh_pages, "fontes_do_gabarito", lambda: {"a": "PAS CVM 1, julgado em 01/01/2020"})
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "indice.json").write_bytes(gh_pages._json_da_demo(indice))
+    manifesto_demo = {**DEMO, "bytes": 1}  # o total publicado, desatualizado
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo(manifesto_demo))
+    _mapa(site)
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    origem = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}
+    with pytest.raises(SystemExit, match="só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, total_corrigido=True)
+    with pytest.raises(SystemExit, match="só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, pdfs_regerados=True,
+                        total_corrigido=True)  # fmt: skip
+    with pytest.raises(SystemExit, match="só o total de bytes"):  # o manifesto sem a correção
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, total_corrigido=True)
+    gh_pages.citar_fontes(site / "demo")
+    certo = sum(p.stat().st_size for p in (site / "demo").rglob("*") if p.is_file() and p.name != "manifesto.json")
+    assert gh_pages.corrigir_total(site / "demo") == {"bytes_antes": 1, "bytes_depois": certo}
+    corrigido = (site / "demo" / "manifesto.json").read_bytes()
+    assert json.loads(corrigido) == {**DEMO, "bytes": certo}
+    _mapa(site)
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a rota, o manifesto diferente recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, fontes_citadas=True)
+    outro = {**json.loads(corrigido), "segundos": 2.0}  # outra mudança no manifesto recusa
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo(outro))
+    with pytest.raises(SystemExit, match="só o total de bytes"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, fontes_citadas=True,
+                        total_corrigido=True)  # fmt: skip
+    assert (destino / "demo" / "manifesto.json").read_bytes() == gh_pages._json_da_demo(manifesto_demo)  # nada trocado
+    (site / "demo" / "manifesto.json").write_bytes(corrigido)
+    m = gh_pages.montar(site, destino, origem, "2026-12-23T00:00:00+00:00", VARREDURA, publicada="d" * 40,
+                        fontes_citadas=True, total_corrigido=True)  # fmt: skip
+    pub = m["demonstracao_publicada"]
+    assert pub["total_corrigido"] == {"bytes_antes": 1, "bytes_depois": certo}
+    assert pub["fontes_citadas"]["casos"] == ["a"]
+    assert pub["arquivos_identicos"] == 1  # só o PDF
+    assert m["comandos"] == gh_pages.comandos_da_rota(True, fontes_citadas=True, total_corrigido=True)
+    assert m["comandos"][1:3] == [gh_pages.CITAR_FONTES, gh_pages.CORRIGIR_TOTAL]
+    assert m["comandos"][-1].endswith("--demonstracao-publicada --fontes-citadas --total-corrigido")
+    assert (destino / "demo" / "manifesto.json").read_bytes() == corrigido
+    assert gh_pages.comandos_da_rota(False) == gh_pages.COMANDOS
+    assert gh_pages.comandos_da_rota(True) == gh_pages.COMANDOS_PUBLICADA
+    assert gh_pages.comandos_da_rota(True, pdfs_regerados=True) == gh_pages.COMANDOS_PDFS
 
 
 def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
@@ -251,6 +322,9 @@ def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
     fontes = gh_pages.fontes_do_gabarito()
     citadas = {c: f for c, f in fontes.items() if f is not None and not gh_pages.eh_endereco(f)}
     assert sorted(citadas) == ["fibam", "jb_duarte"]  # o processo pelo número e pela data
-    assert all(re.match(r"PAS CVM .*julgado em \d{2}/\d{2}/\d{4}", f) for f in citadas.values())
+    # só o processo e a data, sem a nota interna (decisão de Roberto de 23/12/2026)
+    assert all(gh_pages.CITACAO.fullmatch(f) for f in citadas.values())
+    assert not any("endereço" in f or "voto" in f or ";" in f for f in citadas.values())
     web = (gh_pages.base.RAIZ / "web" / "lib" / "fonte.mjs").read_text(encoding="utf-8")
     assert "/^" + gh_pages.ENDERECO.pattern.replace("/", "\\/") + "$/.test(fonte)" in web  # a mesma regra no site
+    assert "/^" + gh_pages.CITACAO.pattern.replace("/", "\\/") + "$/.exec(fonte)" in web

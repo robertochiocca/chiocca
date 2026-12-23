@@ -4,7 +4,8 @@ Os anexos da CVM com o nome de quem assina (voto, relatório ou manifestação d
 passam a ser citados pelo número do processo e pela data; o endereço fica só no README do repositório privado. O
 gabarito do estudo 1 ficou de fora no item 2 e entrou na resposta ao relatório de 22/12/2026, à tarde (item 1, exceção
 decidida por Roberto pela mesma regra de 21/12/2026): nenhum registro de congelamento, pré-registro ou carimbo traz o
-SHA-256 dele. Agora não há exceção.
+SHA-256 dele. Agora não há exceção. Na resposta ao relatório de 22/12/2026, à noite (item 2), a fonte principal dos
+dois casos que o site mostra passou a trazer só o processo e a data, sem a nota.
 """
 
 from __future__ import annotations
@@ -30,8 +31,11 @@ CITACAO = {
         2,
     ),
     "data/casos_em_observacao.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 1),
-    "data/gabarito_casos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 5),
-    "data/gabarito_candidatos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 5),
+    # No gabarito, a nota ficou só nas 3 fontes secundárias de cada arquivo: a fonte principal de `fibam` e de
+    # `jb_duarte`, que o site mostra, passou a trazer só o processo e a data (BR-19, exceção decidida por Roberto no
+    # item 2 da resposta ao relatório de 22/12/2026, à noite), e a nota fica nos documentos do BR-19.
+    "data/gabarito_casos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 3),
+    "data/gabarito_candidatos.csv": ("endereço só no README do repositório privado, porque traz nome de pessoa", 3),
 }
 
 

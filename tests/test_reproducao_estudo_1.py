@@ -22,6 +22,10 @@ from tests.test_v2_docs import PARES, numeros
 RAIZ = Path(__file__).resolve().parents[1]
 
 
+# O que entrou no JSON depois da primeira execução: a emenda, as versões sem nomes e as três correções do gabarito.
+CORRECOES = ("emenda", "sem_nomes", "gabarito", "gabarito_trocas", "gabarito_citacoes")
+
+
 @pytest.fixture(scope="module")
 def dados() -> dict[str, Any]:
     return rep.le()
@@ -31,7 +35,7 @@ def dados() -> dict[str, Any]:
 def primeira(dados: dict[str, Any]) -> dict[str, Any]:
     """O JSON sem a emenda, as versões sem nomes nem a correção do gabarito (BR-19): a regra e o resultado da primeira
     execução."""
-    return {k: v for k, v in dados.items() if k not in ("emenda", "sem_nomes", "gabarito", "gabarito_trocas")}
+    return {k: v for k, v in dados.items() if k not in CORRECOES}
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])
@@ -46,9 +50,7 @@ def test_o_par_esta_na_lista_dos_documentos_em_pt_e_en() -> None:
 def test_a_regra_do_json_e_a_que_o_codigo_calcula(dados: dict[str, Any]) -> None:
     """O que foi escrito antes de rodar confere com o registro, os manifestos e o JSON dos números."""
     esperado = rep.regra()
-    sem = {
-        k: v for k, v in dados.items() if k not in ("resultado", "emenda", "sem_nomes", "gabarito", "gabarito_trocas")
-    }
+    sem = {k: v for k, v in dados.items() if k not in ("resultado", *CORRECOES)}
     assert sem == {k: v for k, v in esperado.items() if k != "resultado"}
 
 
@@ -342,11 +344,13 @@ CITACAO = "endereço só no README do repositório privado, porque traz nome de 
 def test_a_segunda_correcao_so_mudou_os_campos_das_trocas(dados: dict[str, Any]) -> None:
     """A exceção decidida por Roberto (item 1 da resposta ao relatório de 22/12/2026, à tarde; BR-19): desde a primeira
     correção, só os endereços com o nome de quem assina e o nome de um diretor nas notas, nos dois arquivos, com o
-    SHA-256 antes e depois no JSON e a checagem com o gabarito do ramo gravada (as 3.884 folhas e a mesma saída)."""
+    SHA-256 antes e depois no JSON e a checagem com o gabarito do ramo gravada (as 3.884 folhas e a mesma saída). O
+    depois é o gabarito do commit da segunda correção; a terceira (abaixo) parte dele."""
     g = dados["gabarito_trocas"]
     assert set(g["arquivos"]) == set(rep.TROCAS_DO_GABARITO) == {rep.GABARITO, rep.GABARITO_CANDIDATOS}
     for arquivo, esperadas in rep.TROCAS_DO_GABARITO.items():
-        antes, depois = rep.gabarito_da_primeira_correcao(RAIZ, arquivo), (RAIZ / arquivo).read_bytes()
+        antes = rep.gabarito_da_primeira_correcao(RAIZ, arquivo)
+        depois = rep.gabarito_da_segunda_correcao(RAIZ, arquivo)
         assert rep.colunas_mudadas(antes, depois) == esperadas
         a = g["arquivos"][arquivo]
         assert a["sha256_antes"] == hashlib.sha256(antes).hexdigest()
@@ -368,9 +372,47 @@ def test_a_segunda_correcao_so_mudou_os_campos_das_trocas(dados: dict[str, Any])
     assert g["comparacao"]["comparadas"] == g["comparacao"]["iguais"] == dados["sem_nomes"]["comparacao"]["comparadas"]
     assert g["saida_sha256"] == dados["emenda"]["resultado"]["saida"]["sha256"]
     assert g["entradas_sem_nomes"] == len(dados["entradas"])
-    # desde o commit da execução, só as duas correções
-    juntas = sorted(rep.NOTAS_DO_GABARITO + rep.TROCAS_DO_GABARITO[rep.GABARITO])
+    # desde o commit da execução, só as três correções (os campos da terceira são campos da segunda)
+    juntas = sorted(
+        {*rep.NOTAS_DO_GABARITO, *rep.TROCAS_DO_GABARITO[rep.GABARITO], *rep.CITACOES_DO_GABARITO[rep.GABARITO]}
+    )
+    assert set(rep.CITACOES_DO_GABARITO[rep.GABARITO]) <= set(rep.TROCAS_DO_GABARITO[rep.GABARITO])
     assert rep.colunas_mudadas(rep.gabarito_do_commit(), (RAIZ / rep.GABARITO).read_bytes()) == juntas
+
+
+def test_a_terceira_correcao_so_mudou_a_citacao_publica(dados: dict[str, Any]) -> None:
+    """A exceção decidida por Roberto (item 2 da resposta ao relatório de 22/12/2026, à noite; BR-19): desde a segunda
+    correção, só a fonte principal dos dois casos cuja fonte o site mostra como citação, nos dois arquivos, que passou
+    a trazer só o processo pelo número e a data, sem a nota interna; com o SHA-256 antes e depois no JSON e a checagem
+    com o gabarito do ramo gravada (as 3.884 folhas e a mesma saída)."""
+    g = dados["gabarito_citacoes"]
+    assert set(g["arquivos"]) == set(rep.CITACOES_DO_GABARITO) == {rep.GABARITO, rep.GABARITO_CANDIDATOS}
+    for arquivo, esperadas in rep.CITACOES_DO_GABARITO.items():
+        antes, depois = rep.gabarito_da_segunda_correcao(RAIZ, arquivo), (RAIZ / arquivo).read_bytes()
+        assert rep.colunas_mudadas(antes, depois) == esperadas
+        a = g["arquivos"][arquivo]
+        assert a["sha256_antes"] == hashlib.sha256(antes).hexdigest() == dados["gabarito_trocas"]["arquivos"][arquivo][
+            "sha256_depois"]  # fmt: skip
+        assert a["sha256_depois"] == hashlib.sha256(depois).hexdigest()
+        assert [tuple(x) for x in a["campos"]] == esperadas
+        velhas, novas = (list(csv.reader(io.StringIO(b.decode("utf-8")))) for b in (antes, depois))
+        cab = novas[0]
+        for linha, coluna in esperadas:
+            velho, novo = velhas[linha - 1][cab.index(coluna)], novas[linha - 1][cab.index(coluna)]
+            assert novas[linha - 1][0] in ("fibam", "jb_duarte")
+            assert CITACAO in velho and CITACAO not in novo
+            assert re.fullmatch(r"PAS CVM .+, julgado em \d{2}/\d{2}/\d{4}", novo), novo
+            assert novo.split(",")[0].split(" (")[0] == velho.split(" (")[0]  # o mesmo processo
+            data = re.search(r"julgado em (\d{2}/\d{2}/\d{4})", velho)
+            assert data is not None and novo[-10:] == data.group(1)  # a mesma data
+        for i, linha_ in enumerate(novas):  # as fontes secundárias ficaram como estavam
+            assert linha_[cab.index("fonte_secundaria_url")] == velhas[i][cab.index("fonte_secundaria_url")]
+    assert g["lido_pelo_estudo_1"] == rep.GABARITO
+    assert g["sha256_lido"] == g["arquivos"][rep.GABARITO]["sha256_depois"]
+    assert g["bate"] and g["saida_igual"] and not g["comparacao"]["diferentes"]
+    assert g["comparacao"]["comparadas"] == g["comparacao"]["iguais"] == dados["sem_nomes"]["comparacao"]["comparadas"]
+    assert g["saida_sha256"] == dados["emenda"]["resultado"]["saida"]["sha256"]
+    assert g["entradas_sem_nomes"] == len(dados["entradas"])
 
 
 def test_quem_le_as_colunas_trocadas_do_gabarito() -> None:
@@ -413,6 +455,11 @@ def test_o_br19_e_os_documentos_registram_a_correcao_do_gabarito(dados: dict[str
         for f in (a["sha256_antes"], a["sha256_depois"]):
             assert f in bloco and f in doc, f
     assert rep.TROCAS[lang]["titulo"] in doc
+    for a in dados["gabarito_citacoes"]["arquivos"].values():  # a terceira (resposta ao relatório de 22/12, à noite)
+        for f in (a["sha256_antes"], a["sha256_depois"]):
+            assert f in bloco and f in doc, f
+    assert rep.CITACOES[lang]["titulo"] in doc
+    assert CITACAO in bloco  # a nota interna fica nos documentos do BR-19
     reconhecimento = {"pt": "docs/reconhecimento.md", "en": "docs/en/reconnaissance.md"}[lang]
     cargo = {
         "pt": "O então vice-presidente executivo, financeiro e de relações com investidores é absolvido",

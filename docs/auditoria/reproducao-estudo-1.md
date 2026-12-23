@@ -122,3 +122,14 @@ Quem lê as colunas que mudaram: `fonte_principal_url` só é lida por `chiocca/
 - `data/gabarito_candidatos.csv`: SHA-256 antes `5e6401099fd89b31a8d83c8bd8f8db6547d5092e6a5f40f91abfc3d3351009df` (o do merge do PR 25), depois `0332ee32734b52840898ef2ad90b0c400014999cd15d03e85fdabfb61a2d06fa`; 7 campos mudaram, nas linhas 3, 14, 20, 24, 32.
 - Rodou em 22/12/2026, de `2026-12-22T21:22:57+00:00` a `2026-12-22T21:36:28+00:00`; o gabarito lido na cópia era o corrigido: sim.
 - **Tudo bateu:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída empresa a empresa saiu com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
+
+## A terceira correção do gabarito: a citação pública (BR-19)
+
+Por exceção decidida por Roberto (item 2 da resposta ao relatório de 22/12/2026, à noite), pela mesma exceção mecânica de 21/12/2026, só mudou, em `data/gabarito_casos.csv` e `data/gabarito_candidatos.csv`, a fonte principal dos dois casos cuja fonte o site mostra como citação (`fibam` e `jb_duarte`): a citação passou a trazer só o processo pelo número e a data do julgamento, sem o tipo do documento e sem a nota interna sobre o endereço, que fica nos documentos do BR-19. Nenhum outro campo nem caso mudou; as fontes secundárias trocadas em 22/12/2026 ficaram como estavam. É uma correção de texto, sem efeito em nenhum número. Nenhum registro de congelamento, pré-registro ou carimbo traz o SHA-256 do gabarito.
+
+Quem lê a coluna que mudou: `fonte_principal_url` só é lida por `chiocca/v2/demonstracao.py` (a fonte do caso no `demo/indice.json` do site, também pela rota das fontes citadas do gh-pages) e pelo servidor do teste de tela (`web/tests/tela/servidor.mjs`, só a linha `americanas`, que não mudou). O código do estudo 1 não a lê e só lê `data/gabarito_casos.csv`, da cópia do commit da execução; a checagem rodou uma vez com o gabarito do ramo posto nessa cópia antes do envio (`python -m chiocca.reproducao_estudo_1 conferir-citacoes-do-gabarito PASTA`), com as entradas pela versão sem nomes.
+
+- `data/gabarito_casos.csv`: SHA-256 antes `8842e2b42ba8edf4aa9ecc64932705231cc7402f7e6da261cc26ea887be0d03c` (o da segunda correção, commit 4944ba0), depois `f6a5d04d460c950e69341b020195ead24fc6b50d5cc1e374e56dadfd14b22df2`; 2 campos mudaram, nas linhas 26, 34.
+- `data/gabarito_candidatos.csv`: SHA-256 antes `0332ee32734b52840898ef2ad90b0c400014999cd15d03e85fdabfb61a2d06fa` (o da segunda correção, commit 4944ba0), depois `7f454cf8c2958a0be2d1a3d62dc905a2fb1ad1655b43c122a6209fb382e7c38e`; 2 campos mudaram, nas linhas 24, 32.
+- Rodou em 23/12/2026, de `2026-12-23T12:24:09+00:00` a `2026-12-23T12:44:56+00:00`; o gabarito lido na cópia era o corrigido: sim.
+- **Tudo bateu:** as 3.884 folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída empresa a empresa saiu com o mesmo SHA-256 (`c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1`).
