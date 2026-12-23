@@ -7,6 +7,7 @@
 // "Como o motor foi testado"; nada é escrito à mão.
 import Link from "next/link";
 import { data as fdata, decimal, inteiro, pct, periodo } from "@/lib/formato";
+import { ehEndereco } from "@/lib/fonte.mjs";
 import { useIdioma } from "@/lib/idioma";
 import { PRIMEIRO_EXERCICIO } from "@/lib/limites.mjs";
 import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
@@ -50,11 +51,16 @@ export function CartaoCaso({ casos, exercicio }: { casos: CasoDoGabarito[]; exer
               </p>
             )}
             {c.periodo_afetado && exercicio !== undefined && <p>{fmt(dentro ? t.caso_dentro : t.caso_fora, { ex: exercicio })}</p>}
-            {c.fonte && (
+            {c.fonte && ehEndereco(c.fonte) && (
               <p>
                 <a href={c.fonte} rel="noopener noreferrer" target="_blank">
                   {t.caso_fonte}
                 </a>
+              </p>
+            )}
+            {c.fonte && !ehEndereco(c.fonte) && (
+              <p className="caso-fonte-citacao">
+                {t.caso_fonte_citacao}: {c.fonte}
               </p>
             )}
           </div>

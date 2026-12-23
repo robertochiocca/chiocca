@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -180,3 +181,76 @@ def test_pdfs_regerados_do_json_com_o_resto_identico(tmp_path: Path, monkeypatch
     assert m["demonstracao_publicada"]["pdfs_regerados"] == {"pdfs": 1, "mudaram": 1}
     assert m["demonstracao_publicada"]["arquivos_identicos"] == 3  # o manifesto da demo, o índice e o JSON
     assert (destino / "demo" / "investigacoes" / "pt.pdf").read_bytes() == b'%PDF-1.4 {"a": 1}'
+
+
+def test_fontes_citadas_so_trocam_a_fonte_do_indice(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Com --fontes-citadas (decisão de Roberto de 22/12/2026, opção a do BR-19), o `indice.json` só pode mudar na fonte
+    dos casos em que a publicada é um endereço e a do gabarito é uma citação; qualquer outra mudança no índice ou em
+    outro arquivo de demo/ recusa a montagem, antes da troca."""
+    indice = {"ordem": "alfabetica", "empresas": [
+        {"cd_cvm": "21", "casos": [{"caso_id": "a", "fonte": "https://x/a"}, {"caso_id": "b", "fonte": "https://x/b"}]},
+        {"cd_cvm": "22", "casos": [{"caso_id": "c", "fonte": None}, {"caso_id": "d", "fonte": "https://x/d"}]},
+    ]}  # fmt: skip
+    citacao = "PAS CVM 19957.000000/2000-00 (voto, julgado em 01/01/2020)"
+    fontes = {"a": citacao, "b": "https://x/b", "c": "PAS CVM 2 (voto)", "d": "https://x/outro"}
+    monkeypatch.setattr(gh_pages, "fontes_do_gabarito", lambda: fontes)
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "indice.json").write_bytes(gh_pages._json_da_demo(indice))
+    _mapa(site)
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    origem = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}
+    with pytest.raises(SystemExit, match="só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, fontes_citadas=True)
+    with pytest.raises(SystemExit, match="só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, pdfs_regerados=True,
+                        fontes_citadas=True)  # fmt: skip
+    with pytest.raises(SystemExit, match="só as fontes citadas"):  # o índice sem a troca
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, fontes_citadas=True)
+    # só "a" troca: "b" e "d" continuam endereço no gabarito, e "c" não tinha endereço publicado
+    assert gh_pages.citar_fontes(site / "demo")["casos"] == ["a"]
+    assert gh_pages.citar_fontes(site / "demo")["casos"] == []  # a segunda vez não troca nada
+    trocado = (site / "demo" / "indice.json").read_bytes()
+    _mapa(site)
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a rota, o índice diferente recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40)
+    outro = json.loads(trocado)
+    outro["ordem"] = "outra"  # outra mudança no índice recusa
+    (site / "demo" / "indice.json").write_bytes(gh_pages._json_da_demo(outro))
+    _mapa(site)
+    with pytest.raises(SystemExit, match="só as fontes citadas"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, fontes_citadas=True)
+    (site / "demo" / "indice.json").write_bytes(trocado)
+    _mapa(site)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 outro")  # outro arquivo diferente recusa
+    with pytest.raises(SystemExit, match="não é a publicada"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada="d" * 40, fontes_citadas=True)
+    assert (destino / "demo" / "indice.json").read_bytes() == gh_pages._json_da_demo(indice)  # nada foi trocado
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 teste")
+    m = gh_pages.montar(site, destino, origem, "2026-12-23T00:00:00+00:00", VARREDURA, publicada="d" * 40,
+                        fontes_citadas=True)  # fmt: skip
+    assert m["comandos"] == gh_pages.COMANDOS_FONTES
+    citadas = m["demonstracao_publicada"]["fontes_citadas"]
+    assert citadas["casos"] == ["a"]
+    assert citadas["indice_sha256_antes"] == hashlib.sha256(gh_pages._json_da_demo(indice)).hexdigest()
+    assert citadas["indice_sha256_depois"] == hashlib.sha256(trocado).hexdigest()
+    assert m["demonstracao_publicada"]["arquivos_identicos"] == 2  # o manifesto da demo e o PDF
+    publicado = json.loads((destino / "demo" / "indice.json").read_text(encoding="utf-8"))
+    assert [c["fonte"] for e in publicado["empresas"] for c in e["casos"]] == [citacao, "https://x/b", None,
+                                                                               "https://x/d"]  # fmt: skip
+
+
+def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
+    """O mesmo teste de endereço de `web/lib/fonte.mjs`; no gabarito, só a fonte principal de `fibam` e de
+    `jb_duarte` é uma citação (BR-19), o processo pelo número e pela data."""
+    assert gh_pages.eh_endereco("https://conteudo.cvm.gov.br/x.pdf") and gh_pages.eh_endereco("http://a.b/c?d=1")
+    for x in ("PAS CVM 1 (voto)", "", " https://x", "https://a b", None, 3):
+        assert not gh_pages.eh_endereco(x)
+    fontes = gh_pages.fontes_do_gabarito()
+    citadas = {c: f for c, f in fontes.items() if f is not None and not gh_pages.eh_endereco(f)}
+    assert sorted(citadas) == ["fibam", "jb_duarte"]  # o processo pelo número e pela data
+    assert all(re.match(r"PAS CVM .*julgado em \d{2}/\d{2}/\d{4}", f) for f in citadas.values())
+    web = (gh_pages.base.RAIZ / "web" / "lib" / "fonte.mjs").read_text(encoding="utf-8")
+    assert "/^" + gh_pages.ENDERECO.pattern.replace("/", "\\/") + "$/.test(fonte)" in web  # a mesma regra no site
