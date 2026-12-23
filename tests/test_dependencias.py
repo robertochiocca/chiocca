@@ -3,6 +3,8 @@ transitivas. Pedido de 09/11/2026: o estudo 1 foi gerado com pandas 3.0.5 e nump
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import tomllib
 from importlib.metadata import PackageNotFoundError, version
@@ -41,3 +43,35 @@ def test_pacotes_instalados_nas_versoes_do_lock() -> None:
         except PackageNotFoundError:
             continue
     assert conferidos >= 8
+
+
+def test_a_auditoria_de_dependencias_ignora_so_a_vulnerabilidade_do_br20() -> None:
+    """BR-20 (decisão de Roberto de 22/12/2026): o pypdf 6.21.4 fica, porque o SHA-256 do lock está nos três registros
+    de congelamento; o pip-audit ignora só a CVE-2026-150312, pelo identificador, e qualquer outra derruba o job."""
+    ci = (RAIZ / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    auditoria = [linha.strip() for linha in ci.splitlines() if linha.strip().startswith("run: pip-audit")]
+    assert auditoria == [
+        "run: pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off"
+        " --ignore-vuln CVE-2026-150312"
+    ]
+    assert (
+        ci.count("--ignore-vuln") == 1
+        and "continue-on-error" not in ci.split("auditoria-python:")[1].split("\n  web:")[0]
+    )
+    assert _lock()["pypdf"] == "6.21.4"
+    lock = hashlib.sha256((RAIZ / "requirements-lock.txt").read_bytes()).hexdigest()
+    for registro in ("estudo_2_codigo_congelado.json", "eua_codigo_congelado.json", "motor_v2_codigo_congelado.json"):
+        assert json.loads((RAIZ / "docs" / registro).read_text(encoding="utf-8"))["requirements_lock_sha256"] == lock
+    for caminho, frases in (
+        ("docs/auditoria/registro-de-achados.md",
+         ("### BR-20 ·", "--ignore-vuln CVE-2026-150312", "GHSA-vxwm-8m4v-3m2w", "fixed: 7.2.0",
+          "This requires loading the cmaps of the file", "Por que não atualizar (decisão de Roberto de 22/12/2026)",
+          "até 31/03/2027", "Roberto não decidiu a gravidade", lock)),
+        ("docs/en/audit/findings-register.md",
+         ("### BR-20 ·", "--ignore-vuln CVE-2026-150312", "GHSA-vxwm-8m4v-3m2w", "fixed: 7.2.0",
+          "This requires loading the cmaps of the file", "Why not update (Roberto's decision of 2026-12-22)",
+          "by 2027-03-31", "Roberto has not decided the severity", lock)),
+    ):  # fmt: skip
+        texto = (RAIZ / caminho).read_text(encoding="utf-8")
+        for frase in frases:
+            assert frase in texto, (caminho, frase)

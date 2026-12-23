@@ -57,8 +57,10 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install pip-audit==2.10.1
+      # Uma exceção só, pelo identificador (BR-20, decisão de Roberto de 22/12/2026): o pypdf 6.21.4 fica, porque o lock
+      # está nos registros de congelamento; qualquer outra vulnerabilidade continua derrubando o job.
       - name: pip-audit
-        run: pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off
+        run: pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off --ignore-vuln CVE-2026-150312
 
   # Interface (Fase E): checagem de tipos, testes de contrato com a API (sem rede: os exemplos guardados e as respostas
   # da API geradas pelos testes do Python), build, build da demonstração estática com teste de tela num navegador de

@@ -454,6 +454,29 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
 - **Situação:** corrigido em 14/12/2026, no commit deste registro: o leitor está no código, com teste, e a regra está no docstring dele e neste achado.
 - **Estudos congelados afetados:** nenhum arquivo muda.
 
+### BR-20 · Vulnerabilidade conhecida no pypdf 6.21.4, mantido pelo lock registrado
+
+- **Classificação:** ENGINEERING WEAKNESS (dependência com vulnerabilidade conhecida), sem efeito em número.
+- **Onde:** `requirements-lock.txt` e `pyproject.toml` (`pypdf==6.21.4`, decisão de 11/11/2026). O job `auditoria-python` do CI (`.github/workflows/ci.yml`) falhou nos commits `4944ba0` e `d386d2b`, de 22/12/2026, com "pypdf 6.21.4 CVE-2026-150312 7.2.0"; os outros quatro jobs passaram.
+- **O texto oficial:** o pip-audit 2.10.1 consulta a API JSON do PyPI (`https://pypi.org/pypi/pypdf/6.21.4/json`), que traz o aviso `GHSA-vxwm-8m4v-3m2w`, com o identificador CVE-2026-150312, e aponta para o registro do OSV (`https://osv.dev/vulnerability/GHSA-vxwm-8m4v-3m2w`). Lidos em 23/12/2026, às 01:39 UTC; as respostas não foram guardadas (nenhum número depende delas, e a do PyPI traz nomes e contatos de mantenedores do pacote). Copiado sem tradução:
+  - Tipo (OSV): "pypdf allows excessive memory use through crafted CMap entries"; CWE-400 e CWE-789; gravidade "HIGH"; CVSS 3.1 `AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H`.
+  - Impacto (PyPI): "An attacker who uses this vulnerability can craft a PDF which leads to large memory usage. This requires loading the cmaps of the file, where too large entries were only rejected after already splitting the input."
+  - Versões afetadas (OSV): todas antes da 7.2.0 (`introduced: 0`, `fixed: 7.2.0`), a 6.21.4 entre elas.
+  - Versão corrigida (PyPI): "This has been fixed in pypdf==7.2.0." (`fixed_in: 7.2.0`).
+- **Onde o pypdf roda:**
+  - No ambiente do agente: no leitor (`chiocca/v2/leitor/texto.py` e `chiocca/v2/leitor/enet_documentos.py`), sobre os documentos da CVM baixados do ENET (o cache só serve um PDF cujo SHA-256 bate com o gravado no download, e as cópias guardadas no privado têm o SHA-256 na lista do inventário, `documentos_do_leitor`); e na varredura de nomes (`chiocca/varredura_de_nomes.py`), sobre os PDFs dos branches do repositório (os do site e os exemplos, gerados pelo projeto).
+  - No CI, nos dois jobs `python` de cada envio: os testes do leitor extraem o texto de PDFs que o próprio projeto gera dos casos de teste (`pdf_simples`); o teste com os documentos reais é pulado, porque o CI não tem o cache.
+  - No job manual (`.github/workflows/reproducao-manual.yml`, só por acionamento manual): ele baixa do ENET os documentos do leitor e os abre no pypdf só para contar as páginas, antes de conferir o SHA-256; depois da conferência, os testes extraem o texto deles.
+  - O site é estático e não usa o pypdf; a API não está publicada (BR-06).
+- **Se o código usa a parte afetada:** sim, pelo que o texto oficial diz ("This requires loading the cmaps of the file"). O leitor e a varredura de nomes chamam `extract_text`, que no pypdf 6.21.4 carrega os cmaps das fontes de cada página (`Font.from_font_resource`, `get_encoding` e `_parse_to_unicode`, em `pypdf/_page.py`, `pypdf/generic/_font.py` e `pypdf/_cmap.py`). A conferência de integridade do download (`confere_pdf`) só conta as páginas e não carrega cmaps. Pelo CVSS, o efeito possível é só de disponibilidade (`C:N/I:N/A:H`): um PDF feito para isso consumiria muita memória e derrubaria o processo. Nenhum número muda.
+- **Por que não atualizar (decisão de Roberto de 22/12/2026):** o `requirements-lock.txt` tem o SHA-256 registrado em `docs/estudo_2_codigo_congelado.json`, `docs/eua_codigo_congelado.json` e `docs/motor_v2_codigo_congelado.json` (`86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148`), igual ao atual. Trocar o pypdf mudaria um arquivo registrado.
+- **Correção (decisão de Roberto de 22/12/2026):** o pypdf não é atualizado. O job `auditoria-python` passa a ignorar só esta vulnerabilidade, pelo identificador (`--ignore-vuln CVE-2026-150312`; o pip-audit compara com o identificador e com os apelidos de cada aviso). Qualquer outra vulnerabilidade continua derrubando o CI.
+- **Revisão:** no congelamento da confirmação dos EUA (até 31/03/2027) e a cada nova vulnerabilidade do pypdf.
+- **Gravidade:** BAIXA, pela definição deste registro (engenharia, sem efeito em resultado). É a proposta do agente; Roberto não decidiu a gravidade.
+- **Como verificar:** `pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off --ignore-vuln CVE-2026-150312` diz "No known vulnerabilities found, 1 ignored"; sem a exceção, aponta esta vulnerabilidade. `python -m pytest tests/test_dependencias.py`.
+- **Situação:** aberto, com a exceção documentada.
+- **Estudos congelados afetados:** nenhum arquivo muda.
+
 ## Sem achado (passada 2)
 
 - **BR-07 · Leitura de 2024 em diante:** além de BR-01 e do script do estudo 2 (com o bloco do lacre, registrado), os caminhos conferidos respeitam o lacre ou leem só metadados autorizados. NO ISSUE IDENTIFIED.
