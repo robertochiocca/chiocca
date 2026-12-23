@@ -66,11 +66,11 @@ def test_a_auditoria_de_dependencias_ignora_so_a_vulnerabilidade_do_br20() -> No
         ("docs/auditoria/registro-de-achados.md",
          ("### BR-20 ·", "--ignore-vuln CVE-2026-150312", "GHSA-vxwm-8m4v-3m2w", "fixed: 7.2.0",
           "This requires loading the cmaps of the file", "Por que não atualizar (decisão de Roberto de 22/12/2026)",
-          "até 31/03/2027", "Roberto não decidiu a gravidade", lock)),
+          "até 31/03/2027", "**Gravidade: BAIXA (decisão de Roberto de 23/12/2026).**", lock)),
         ("docs/en/audit/findings-register.md",
          ("### BR-20 ·", "--ignore-vuln CVE-2026-150312", "GHSA-vxwm-8m4v-3m2w", "fixed: 7.2.0",
           "This requires loading the cmaps of the file", "Why not update (Roberto's decision of 2026-12-22)",
-          "by 2027-03-31", "Roberto has not decided the severity", lock)),
+          "by 2027-03-31", "**Severity: LOW (Roberto's decision of 2026-12-23).**", lock)),
     ):  # fmt: skip
         texto = (RAIZ / caminho).read_text(encoding="utf-8")
         for frase in frases:
