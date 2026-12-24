@@ -367,6 +367,46 @@ export interface ComoTestado {
   aviso: Aviso;
 }
 
+/** O selo de cada regra (decisões de Roberto de 24/12/2026, política de sinais, seção 4). */
+export type SeloDeProva = "em_teste" | "exploratorio" | "testado";
+
+export interface RegraComSelo extends RegraDoEstudo1 {
+  selo: SeloDeProva;
+  gera_alerta: boolean;
+}
+
+export interface DataDoEstado {
+  id: string;
+  data: string;
+  pt: { documento: string; secao: string; trecho: string };
+  en: { documento: string; secao: string; trecho: string };
+}
+
+/** A rota /estado-do-chiocca (na demonstração estática, demo/estado-do-chiocca.json): os números da página "Estado do
+ * Chiocca", as datas e o selo de cada regra, todos dos JSON versionados (chiocca/v2/estado.py). */
+export interface EstadoDoChiocca {
+  invariante: { data: string; empresa_anos_iguais: number; empresa_anos: number };
+  reproducao_do_estudo_1: { data: string; comparados: number; iguais: number };
+  estudo_1: {
+    primeiro_exercicio: number;
+    ultimo_exercicio: number;
+    acertados: number;
+    acertaveis: number;
+    esperado_ao_acaso: number;
+    p_ao_acaso: number;
+    taxa_de_alerta_nao_financeiras: number;
+    alarmes_por_acerto_nf: number;
+    regra_boba: { percentil_superior: number; acertados: number; alarmes_por_acerto: number };
+  };
+  estudo_2: { exercicios: number[]; ano_das_demonstracoes_seguintes: number; lista_lacrada_em: string };
+  regras: RegraComSelo[];
+  datas: DataDoEstado[];
+  selos: SeloDeProva[];
+  documentos: Record<Idioma, Record<string, string>>;
+  fontes: Record<string, string>;
+  aviso: Aviso;
+}
+
 export interface Saude {
   status: "ok";
   ultimo_exercicio_liberado: number;

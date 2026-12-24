@@ -6,11 +6,12 @@ import {
   validaComoTestado,
   validaDemonstracao,
   validaEmpresa,
+  validaEstado,
   validaInvestigacao,
   validaSaude,
 } from "./contrato.mjs";
 import { DATA_MAXIMA } from "./limites.mjs";
-import type { Busca, ComoTestado, Demonstracao, EmpresaNaData, ErroApi, Idioma, Investigacao, Saude } from "./tipos";
+import type { Busca, ComoTestado, Demonstracao, EmpresaNaData, ErroApi, EstadoDoChiocca, Idioma, Investigacao, Saude } from "./tipos";
 
 /** Demonstração estática: ligada no build por NEXT_PUBLIC_MODO_ESTATICO=1 (sem API rodando). */
 export const MODO_ESTATICO = process.env.NEXT_PUBLIC_MODO_ESTATICO === "1";
@@ -19,6 +20,10 @@ const BASE = "/api/v1";
 // Os dados da demonstração: por padrão, em <prefixo>/demo. A prévia da proposta de UX (NEXT_PUBLIC_PREVIA=1, publicada
 // em /chiocca/previa/) lê os dados da demonstração oficial (NEXT_PUBLIC_DEMO_PATH=/chiocca/demo), sem cópia.
 const DEMO = process.env.NEXT_PUBLIC_DEMO_PATH ?? `${PREFIXO}/demo`;
+// O arquivo do selo e da página "Estado do Chiocca" (decisão de Roberto de 24/12/2026: arquivo próprio): por padrão, na
+// pasta da demonstração; uma prévia que lê a demonstração oficial, onde o arquivo ainda não existe, aponta para a cópia
+// dela com NEXT_PUBLIC_ESTADO_PATH.
+const ESTADO = process.env.NEXT_PUBLIC_ESTADO_PATH ?? `${DEMO}/estado-do-chiocca.json`;
 
 export class FalhaApi extends Error {
   constructor(
@@ -129,6 +134,12 @@ export const api = {
     MODO_ESTATICO
       ? pegarDemo<ComoTestado>("como-o-motor-foi-testado.json", validaComoTestado, SEM_ARQUIVO)
       : pegar<ComoTestado>(`${BASE}/como-o-motor-foi-testado`, validaComoTestado),
+  estado: () =>
+    MODO_ESTATICO
+      ? pegar<EstadoDoChiocca>(ESTADO, validaEstado).catch((e) => {
+          throw e instanceof FalhaApi && e.status === 404 ? new FalhaApi(404, "fora_da_demonstracao", SEM_ARQUIVO) : e;
+        })
+      : pegar<EstadoDoChiocca>(`${BASE}/estado-do-chiocca`, validaEstado),
   pdf: (cd: string, exercicio: number, data: string, idioma: Idioma) =>
     MODO_ESTATICO
       ? `${DEMO}/investigacoes/${cd}/${exercicio}/${data}/${idioma}.pdf`

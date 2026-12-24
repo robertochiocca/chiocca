@@ -104,6 +104,9 @@ function Barra() {
             <Link href="/como-o-motor-foi-testado" aria-current={caminho?.startsWith("/como") ? "page" : undefined}>
               {t.nav_testado}
             </Link>
+            <Link href="/estado-do-chiocca" aria-current={caminho?.startsWith("/estado") ? "page" : undefined}>
+              {t.nav_estado}
+            </Link>
             <a href={ficha} rel="noopener noreferrer" target="_blank">
               {t.nav_ficha} ↗
             </a>
@@ -169,6 +172,9 @@ function Barra() {
             </Link>
             <Link href="/como-o-motor-foi-testado" onClick={() => fechar()}>
               {t.nav_testado}
+            </Link>
+            <Link href="/estado-do-chiocca" onClick={() => fechar()}>
+              {t.nav_estado}
             </Link>
             <a href={ficha} rel="noopener noreferrer" target="_blank" onClick={() => fechar()}>
               {t.nav_ficha} ↗

@@ -13,7 +13,7 @@ from fastapi.testclient import TestClient
 
 from chiocca import base
 from chiocca.cvm import Fontes
-from chiocca.v2 import api, armazem, demonstracao, demonstracao_estatica, pdf_investigacao, reproducao_manual
+from chiocca.v2 import api, armazem, demonstracao, demonstracao_estatica, gh_pages, pdf_investigacao, reproducao_manual
 from chiocca.v2.linhagem import Localizador
 from tests.test_base import mundo  # noqa: F401  (fixture)
 from tests.test_v2_api import sem_rede  # noqa: F401  (fixture)
@@ -72,6 +72,12 @@ def test_arquivos_estaticos_iguais_a_saida_da_api(
                     assert (pasta / f"{lang}.pdf").read_bytes() == pdf_investigacao.gerar(arquivo)  # o PDF sai do JSON
         testado = json.loads((demo / "como-o-motor-foi-testado.json").read_text(encoding="utf-8"))
         assert testado == c.get("/api/v1/como-o-motor-foi-testado").json()
+        # o selo e a página Estado do Chiocca: arquivo próprio, a própria saída da rota (decisão 5 de 24/12/2026)
+        estado = json.loads((demo / "estado-do-chiocca.json").read_text(encoding="utf-8"))
+        assert estado == c.get("/api/v1/estado-do-chiocca").json()
+        # byte a byte, o mesmo que `gh_pages acrescentar-estado` grava na demonstração publicada
+        assert (demo / "estado-do-chiocca.json").read_bytes() == gh_pages.conteudo_do_estado()
+        assert {r["sinal"]: r["selo"] for r in estado["regras"]}["peso_nao_recorrente"] == "exploratorio"
     (e,) = indice["empresas"]
     assert e["rotulos_datas"] == {"2021-04-30": "exercicio_anterior", "2022-04-30": "periodo_afetado",
                                   "2024-12-31": "depois_da_revelacao"}  # fmt: skip

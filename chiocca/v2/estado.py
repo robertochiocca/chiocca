@@ -1,0 +1,130 @@
+"""Estado do Chiocca (decisões de Roberto de 24/12/2026): os números da página, o selo de cada regra e as datas.
+
+Os números saem dos JSON versionados, os mesmos da proposta (`docs/estado-do-chiocca-proposta.md`, seção a):
+`docs/invariante_numeros.json`, `docs/auditoria/reproducao_estudo_1.json`, `docs/resultados_numeros.json` (pela
+ficha do motor, `chiocca.v2.ficha_do_motor`) e `docs/estudo_2_lista_lacrada.json`. As datas que não estavam em JSON
+ficam em `docs/estado_do_chiocca_datas.json`, com o documento, a seção e o trecho literal de cada uma; o teste
+`tests/test_v2_estado.py` confere cada trecho no documento.
+
+O selo de cada regra do estudo 1 segue a política de sinais, seção 4: as três regras das não financeiras estão na
+avaliação secundária do estudo 2 ("em teste"); a regra das financeiras não está em nenhum teste pré-registrado com
+critério ("exploratório") e não gera alerta. Os 534 JSON das investigações não mudam (decisão 5): o selo fica nesta
+rota e no arquivo próprio da demonstração (`demo/estado-do-chiocca.json`).
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from chiocca.base import RAIZ
+
+DOCS = RAIZ / "docs"
+DATAS = DOCS / "estado_do_chiocca_datas.json"
+INVARIANTE = DOCS / "invariante_numeros.json"
+REPRODUCAO = DOCS / "auditoria" / "reproducao_estudo_1.json"
+RESULTADOS = DOCS / "resultados_numeros.json"
+LISTA_LACRADA = DOCS / "estudo_2_lista_lacrada.json"
+
+# A política de sinais, seção 4: o selo de cada grupo do estudo 1. "testado" fica para depois da avaliação secundária
+# do estudo 2, se as duas conclusões saírem juntas (decisão 3); em outro resultado, o v1 fica sem selo (decisão 4).
+SELO_POR_GRUPO = {"nao_financeira": "em_teste", "financeira": "exploratorio"}
+SELOS = ("em_teste", "exploratorio", "testado")
+SELOS_QUE_GERAM_ALERTA = ("em_teste", "testado")
+
+DOCUMENTOS = {
+    "pt": {"pagina": "docs/estado-do-chiocca-proposta.md", "politica": "docs/politica-de-sinais.md",
+           "pre_registro_estudo_2": "docs/pre-registro-estudo-2.md", "datas": "docs/estado_do_chiocca_datas.json"},
+    "en": {"pagina": "docs/en/state-of-chiocca-proposal.md", "politica": "docs/en/signal-policy.md",
+           "pre_registro_estudo_2": "docs/en/study-2-preregistration.md", "datas": "docs/estado_do_chiocca_datas.json"},
+}  # fmt: skip
+
+FONTES = {
+    "invariante": "docs/invariante_numeros.json (exercicios.*.empresa_anos_iguais e empresa_anos_estudo)",
+    "reproducao_do_estudo_1": "docs/auditoria/reproducao_estudo_1.json (emenda.resultado)",
+    "estudo_1": "docs/resultados_numeros.json, pela ficha do motor (chiocca.v2.ficha_do_motor)",
+    "estudo_1.regra_boba.percentil_superior": "chiocca/sinais_amostra.py (PERCENTIL)",
+    "estudo_2.exercicios": "docs/estudo_2_lista_lacrada.json (exercicios)",
+    "estudo_2.lista_lacrada_em": "docs/estudo_2_lista_lacrada.json (calculada_em)",
+    "datas": "docs/estado_do_chiocca_datas.json",
+}
+
+
+def _json(caminho: Path) -> Any:
+    return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def selo_da_regra(sinal: str) -> str | None:
+    """O selo de uma regra do estudo 1 pelo nome do sinal; None para o que não tem regra (componentes do M-score,
+    lucro sem caixa, contexto)."""
+    from chiocca.v2.investigacao import REGRAS_DO_ESTUDO_1
+
+    grupos = {s: g for s, g in REGRAS_DO_ESTUDO_1}
+    return SELO_POR_GRUPO[grupos[sinal]] if sinal in grupos else None
+
+
+def gera_alerta(sinal: str) -> bool:
+    """Se a regra do sinal pode gerar alerta no produto: só as que estão num teste pré-registrado com critério."""
+    return selo_da_regra(sinal) in SELOS_QUE_GERAM_ALERTA
+
+
+def regras() -> list[dict[str, Any]]:
+    """As quatro regras do estudo 1 com o selo e se geram alerta (os mesmos rótulos e textos da investigação)."""
+    from chiocca.v2.investigacao import regras_do_estudo_1
+
+    return [r | {"selo": selo, "gera_alerta": selo in SELOS_QUE_GERAM_ALERTA}
+            for r in regras_do_estudo_1() for selo in [SELO_POR_GRUPO[r["grupo"]]]]  # fmt: skip
+
+
+def datas(caminho: Path = DATAS) -> list[dict[str, Any]]:
+    """As datas da página, com o documento, a seção e o trecho de cada uma, nas duas línguas."""
+    lista: list[dict[str, Any]] = _json(caminho)["datas"]
+    return lista
+
+
+def numeros() -> dict[str, Any]:
+    """Os números da página Estado do Chiocca, todos lidos dos JSON versionados e das constantes que os testes já
+    conferem contra os pré-registros."""
+    from chiocca.sinais_amostra import PERCENTIL
+    from chiocca.v2 import ficha_do_motor
+
+    inv = _json(INVARIANTE)["exercicios"]
+    rep = _json(REPRODUCAO)["emenda"]["resultado"]
+    res = _json(RESULTADOS)
+    ficha = ficha_do_motor.numeros()
+    por_id = {d["id"]: d["data"] for d in datas()}
+    anos = sorted(int(a) for a in res["taxa"]["nf"])
+    # Os exercícios do estudo 2 saem do registro da lista lacrada, não da constante da abertura, que só o script do
+    # estudo usa (tests/test_v2_estudo2_script.py).
+    lacrada = _json(LISTA_LACRADA)
+    return {
+        "invariante": {"data": por_id["invariante"],
+                       "empresa_anos_iguais": sum(v["empresa_anos_iguais"] for v in inv.values()),
+                       "empresa_anos": sum(v["empresa_anos_estudo"] for v in inv.values())},
+        "reproducao_do_estudo_1": {"data": rep["inicio_utc"][:10], "comparados": rep["comparacao"]["comparadas"],
+                                   "iguais": rep["comparacao"]["iguais"]},
+        "estudo_1": {
+            "primeiro_exercicio": anos[0], "ultimo_exercicio": anos[-1],
+            "acertados": ficha["acerto"]["acertados"], "acertaveis": ficha["acerto"]["acertaveis"],
+            "esperado_ao_acaso": ficha["acaso"]["esperado_sem_independencia"],
+            "p_ao_acaso": ficha["acaso"]["p_sem_independencia"],
+            "taxa_de_alerta_nao_financeiras": ficha["taxa_de_alerta"]["nao_financeiras"],
+            "alarmes_por_acerto_nf": ficha["alarmes_por_acerto_nf"]["periodo_inteiro"],
+            "regra_boba": {"percentil_superior": round(1 - PERCENTIL, 10),
+                           "acertados": ficha["acerto"]["acertados_boba"],
+                           "alarmes_por_acerto": res["alarmes"]["nf_boba"]["inteiro"]["alarmes_por_acerto"]},
+        },
+        "estudo_2": {"exercicios": list(lacrada["exercicios"]),
+                     "ano_das_demonstracoes_seguintes": lacrada["exercicios"][-1] + 1,
+                     "lista_lacrada_em": lacrada["calculada_em"]},
+        "regras": regras(),
+        "datas": datas(),
+    }  # fmt: skip
+
+
+def dados_da_rota() -> dict[str, Any]:
+    """O JSON da rota `/api/v1/estado-do-chiocca` e do arquivo `demo/estado-do-chiocca.json`."""
+    from chiocca.v2.investigacao import AVISO
+
+    return numeros() | {"selos": list(SELOS), "documentos": DOCUMENTOS, "fontes": FONTES, "aviso": AVISO}

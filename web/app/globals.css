@@ -247,6 +247,17 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .selo-sem_alerta{background:var(--card);color:var(--ink-2);border-color:var(--cinza-texto)}
 .selo-contexto{background:var(--brand-soft);color:var(--ink);border-color:var(--line)}
 .selo-nao_calculavel{background:transparent;color:var(--ink-2);border:1px dashed var(--cinza-texto)}
+.selo-descricao{background:transparent;color:var(--ink);border:1px dotted var(--ink-2)}
+.selo-prova-envolto{display:inline}
+/* o botão tem a área de toque de 44 px, como o "?" da ajuda; o contorno visível fica no span de dentro */
+.selo-prova{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px 0;padding:0 2px;
+  border:0;background:transparent;font:inherit;cursor:pointer;vertical-align:middle}
+.selo-prova span{display:inline-flex;align-items:center;min-height:24px;font-size:.78rem;font-weight:600;padding:2px 8px;
+  border:1px solid var(--ink);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+.selo-prova-exploratorio span{border-style:dashed}
+.selo-prova-testado span{border-width:2px}
+.selo-prova:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.linha-pdf{margin:6px 0 0;font-size:.9rem}
 .linha-selo{display:flex;align-items:center;gap:4px}
 
 /* cartões dos sinais */

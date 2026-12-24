@@ -513,6 +513,34 @@ class ComoOMotorFoiTestadoApi(Modelo):
     aviso: dict[Idioma, str]
 
 
+class RegraComSelo(RegraDoEstudo1):
+    selo: Literal["em_teste", "exploratorio", "testado"]
+    gera_alerta: bool
+
+
+class DataDoEstado(Modelo):
+    id: str
+    data: str
+    pt: dict[str, str]
+    en: dict[str, str]
+
+
+class EstadoDoChioccaApi(Modelo):
+    """Os números da página "Estado do Chiocca" e o selo de cada regra do estudo 1 (decisões de Roberto de
+    24/12/2026), todos dos JSON versionados (`chiocca.v2.estado`)."""
+
+    invariante: dict[str, str | int]
+    reproducao_do_estudo_1: dict[str, str | int]
+    estudo_1: dict[str, Any]
+    estudo_2: dict[str, Any]
+    regras: list[RegraComSelo]
+    datas: list[DataDoEstado]
+    selos: list[Literal["em_teste", "exploratorio", "testado"]]
+    documentos: dict[Idioma, dict[str, str]]
+    fontes: dict[str, str]
+    aviso: dict[Idioma, str]
+
+
 class BuscaEmpresas(ComData):
     busca: str
     criterio: Literal["nome", "cd_cvm", "cnpj"]

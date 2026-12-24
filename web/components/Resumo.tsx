@@ -10,9 +10,11 @@ import { data as fdata, decimal, inteiro, pct, periodo } from "@/lib/formato";
 import { ehEndereco, partesDaCitacao } from "@/lib/fonte.mjs";
 import { useIdioma } from "@/lib/idioma";
 import { PRIMEIRO_EXERCICIO } from "@/lib/limites.mjs";
+import { geraAlerta, seloDaRegra } from "@/lib/selo.mjs";
 import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
 import type { Achado, CasoDoGabarito, ComoTestado, Idioma, Investigacao } from "@/lib/tipos";
 import { Selo, type EstadoSelo } from "./Pecas";
+import SeloDeProva from "./SeloDeProva";
 import { temRegra } from "./Sinais";
 
 /** A citação do gabarito na língua da página: o processo, "julgado em" ou "decided on" e a data no formato do site. */
@@ -79,12 +81,24 @@ export function CartaoCaso({ casos, exercicio }: { casos: CasoDoGabarito[]; exer
 export default function Resumo({ inv, casos, testado }: { inv: Investigacao; casos: CasoDoGabarito[] | null; testado: ComoTestado | null }) {
   const { idioma, t } = useIdioma();
   const manip = inv.achados.possivel_manipulacao ?? [];
-  const regras = manip.filter(temRegra);
+  // Só as regras que estão num teste pré-registrado dão o estado do cartão; a das financeiras (selo "exploratório")
+  // aparece como descrição e nunca como "Em alerta" (decisões de Roberto de 24/12/2026).
+  const todas = manip.filter(temRegra);
+  const regras = todas.filter((a) => geraAlerta(a.sinal));
+  const exploratorias = todas.filter((a) => !geraAlerta(a.sinal));
   const nome = (a: Achado) => a.rotulo ?? a.sinal;
   const disparou = regras.filter((a) => a.alerta_v1 === true);
   const abaixo = regras.filter((a) => a.alerta_v1 === false);
   const semValor = regras.filter((a) => a.alerta_v1 === null);
-  const estadoManip: EstadoSelo = disparou.length ? "alerta" : abaixo.length ? "sem_alerta" : "nao_calculavel";
+  const soExploratorias = regras.length === 0 && exploratorias.length > 0;
+  const estadoManip: EstadoSelo = disparou.length
+    ? "alerta"
+    : abaixo.length
+      ? "sem_alerta"
+      : soExploratorias
+        ? "descricao"
+        : "nao_calculavel";
+  const selos = [...new Set(todas.map((a) => seloDaRegra(a.sinal)).filter((x) => x !== null))];
   const z = inv.achados.risco_financeiro?.[0];
   const f = inv.achados.qualidade_financeira?.[0];
   const mt = inv.como_o_motor_foi_testado;
@@ -101,13 +115,24 @@ export default function Resumo({ inv, casos, testado }: { inv: Investigacao; cas
             {t.sec_manipulacao}
           </h3>
           <p>
-            <Selo estado={estadoManip} />
+            <Selo estado={estadoManip} />{" "}
+            {selos.map((x) => (
+              <SeloDeProva key={x} selo={x} />
+            ))}
           </p>
-          <p>
-            {disparou.length ? fmt(t.resumo_disparou, { s: lista(disparou.map(nome)) }) : t.resumo_nenhum}{" "}
-            {abaixo.length > 0 && fmt(t.resumo_abaixo, { s: lista(abaixo.map(nome)) })}{" "}
-            {semValor.length > 0 && fmt(t.resumo_nc, { s: lista(semValor.map(nome)) })}
-          </p>
+          {!soExploratorias && (
+            <p>
+              {disparou.length ? fmt(t.resumo_disparou, { s: lista(disparou.map(nome)) }) : t.resumo_nenhum}{" "}
+              {abaixo.length > 0 && fmt(t.resumo_abaixo, { s: lista(abaixo.map(nome)) })}{" "}
+              {semValor.length > 0 && fmt(t.resumo_nc, { s: lista(semValor.map(nome)) })}
+            </p>
+          )}
+          {exploratorias.length > 0 && (
+            <p>
+              {fmt(t.resumo_exploratoria, { s: lista(exploratorias.map(nome)) })}{" "}
+              {exploratorias.some((a) => a.alerta_v1 === true) && t.resumo_exploratoria_acima}
+            </p>
+          )}
           <p>
             <a href="#manipulacao">{t.sec_manipulacao} ↓</a>
           </p>

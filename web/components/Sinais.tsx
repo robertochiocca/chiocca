@@ -10,12 +10,14 @@ import { textoDoComponente, textoDoSinal } from "@/lib/catalogo";
 import { comUnidade, decimal, inteiro } from "@/lib/formato";
 import type { ChaveGlossario } from "@/lib/glossario";
 import { useIdioma } from "@/lib/idioma";
+import { geraAlerta, seloDaRegra } from "@/lib/selo.mjs";
 import type { Achado as TipoAchado, Evidencia, Idioma, Percentil } from "@/lib/tipos";
 import Ajuda from "./Ajuda";
 import Evidencias from "./Evidencias";
 import Histograma from "./Histograma";
 import LinhaDoTempo from "./LinhaDoTempo";
 import { BarraPercentil, Selo, type EstadoSelo } from "./Pecas";
+import SeloDeProva from "./SeloDeProva";
 import TextoComLinks from "./TextoComLinks";
 
 export type Anos = { a: number; b: number } | undefined;
@@ -38,8 +40,11 @@ export function temRegra(a: TipoAchado): boolean {
   return a.familia === "possivel_manipulacao" && !a.componente_de && a.regra !== null;
 }
 
+/** O estado do sinal na tela. A regra que não está num teste pré-registrado (a das financeiras, selo "exploratório")
+ * é sempre "Descrição", acima ou abaixo do corte: nunca "Em alerta" (decisões de Roberto de 24/12/2026). */
 export function estadoDoSinal(a: TipoAchado): EstadoSelo {
   if (!temRegra(a)) return "contexto";
+  if (!geraAlerta(a.sinal)) return "descricao";
   if (a.alerta_v1 === true) return "alerta";
   if (a.alerta_v1 === false) return "sem_alerta";
   return "nao_calculavel";
@@ -64,10 +69,11 @@ function ajudaDoTitulo(a: TipoAchado): ChaveGlossario {
 function Cabeca({ a, anos }: { a: TipoAchado; anos: Anos }) {
   const { idioma, t } = useIdioma();
   const cat = textoDoSinal(a.sinal, idioma);
+  const selo = temRegra(a) ? seloDaRegra(a.sinal) : null;
   return (
     <>
       <h3 className="titulo-sinal">
-        <span>{a.rotulo}</span> <Ajuda chave={ajudaDoTitulo(a)} anos={anos} />
+        <span>{a.rotulo}</span> {selo && <SeloDeProva selo={selo} />} <Ajuda chave={ajudaDoTitulo(a)} anos={anos} />
       </h3>
       {cat && (
         <dl className="explica">
@@ -97,6 +103,7 @@ function ValorERegra({ a, anos }: { a: TipoAchado; anos: Anos }) {
       <p className="linha-selo">
         <Selo estado={estado} />
         {estado === "sem_alerta" && <Ajuda chave="sem_alerta" />}
+        {estado === "descricao" && a.alerta_v1 === true && <span className="discreto"> {t.acima_do_corte_exploratoria}</span>}
       </p>
     </>
   );

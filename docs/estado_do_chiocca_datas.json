@@ -1,0 +1,38 @@
+{
+ "descricao": {
+  "pt": "As datas da página Estado do Chiocca que não estavam em outro JSON, com o documento, a seção e o trecho literal de onde cada uma sai (decisão de Roberto de 24/12/2026). O teste tests/test_v2_estado.py confere cada trecho no documento e na seção indicados.",
+  "en": "The dates on the State of Chiocca page that were not in another JSON, with the document, the section and the literal excerpt each one comes from (Roberto's decision of 2026-12-24). The test tests/test_v2_estado.py checks each excerpt in the document and section given."
+ },
+ "datas": [
+  {
+   "id": "invariante",
+   "data": "2026-11-09",
+   "pt": {"documento": "README.md", "secao": "### Correção do software", "trecho": "Na execução de 09/11/2026, o invariante reproduziu o estudo 1"},
+   "en": {"documento": "README.en.md", "secao": "### Software correctness", "trecho": "In the run of 2026-11-09, the invariant reproduced study 1"}
+  },
+  {
+   "id": "corte_das_demonstracoes_de_2026",
+   "data": "2027-04-30",
+   "pt": {"documento": "docs/pre-registro-estudo-2.md", "secao": "### 4.2 Secundário: republicação relevante", "trecho": "30/04/2027 para t = 2025"},
+   "en": {"documento": "docs/en/study-2-preregistration.md", "secao": "### 4.2 Secondary: material restatement", "trecho": "2027-04-30 for t = 2025"}
+  },
+  {
+   "id": "avaliacao_secundaria",
+   "data": "2027-05-31",
+   "pt": {"documento": "docs/pre-registro-estudo-2.md", "secao": "## 6. Datas", "trecho": "| Avaliação secundária, única | numa sessão a partir de 31/05/2027"},
+   "en": {"documento": "docs/en/study-2-preregistration.md", "secao": "## 6. Dates", "trecho": "| Secondary evaluation, single | in a session from 2027-05-31"}
+  },
+  {
+   "id": "ultimo_dia_dos_casos",
+   "data": "2029-12-31",
+   "pt": {"documento": "docs/pre-registro-estudo-2.md", "secao": "## 6. Datas", "trecho": "| Avaliação primária | depois da parte 2, com os casos públicos até 31/12/2029 |"},
+   "en": {"documento": "docs/en/study-2-preregistration.md", "secao": "## 6. Dates", "trecho": "| Primary evaluation | after part 2, with the cases public by 2029-12-31 |"}
+  },
+  {
+   "id": "gabarito_parte_2",
+   "data": "2030-01-01",
+   "pt": {"documento": "docs/pre-registro-estudo-2.md", "secao": "## 6. Datas", "trecho": "| Gabarito da parte 2 congelado | a partir de 01/01/2030 |"},
+   "en": {"documento": "docs/en/study-2-preregistration.md", "secao": "## 6. Dates", "trecho": "| Part 2 of the ground truth frozen | from 2030-01-01 |"}
+  }
+ ]
+}

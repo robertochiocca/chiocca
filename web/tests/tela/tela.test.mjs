@@ -31,6 +31,7 @@ const INV_2024 = "/investigacao/?cd=20990&ex=2021&data=2024-12-31";
 const INV_2022 = "/investigacao/?cd=20990&ex=2021&data=2022-04-30";
 const EMPRESA = "/empresa/?cd=20990";
 const TESTADO = "/como-o-motor-foi-testado/";
+const ESTADO = "/estado-do-chiocca/";
 const METODO = "/metodo/";
 const REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/main/";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -248,7 +249,10 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(await r30.evaluate((n) => n.nextElementSibling?.className), "datas-e-acoes");
     assert.equal(
       await texto(r30.locator(".resumo-30-frase")),
-      pt ? "Em alerta 1 dos 3 sinais com limite escrito antes passou do limite." : "Alert 1 of the 3 signals with a limit written beforehand crossed its limit.",
+      // o selo da prova da regra ("Em teste") vem ao lado do selo do estado (decisões de Roberto de 24/12/2026)
+      pt
+        ? "Em alerta Em teste 1 dos 3 sinais com limite escrito antes passou do limite."
+        : "Alert Under test 1 of the 3 signals with a limit written beforehand crossed its limit.",
     );
     assert.deepEqual(
       (await r30.locator(".regua-sinal").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
@@ -612,6 +616,84 @@ for (const idioma of ["pt", "en"]) {
     await contexto.close();
   });
 
+  test(`"Estado do Chiocca": números do JSON, selos por grupo, próximas datas, menu e sem violação séria (${idioma})`, async () => {
+    const { p, contexto, erros } = await pagina(idioma);
+    await abrir(p, ESTADO, "table");
+    assert.equal(await texto(p.locator("main h1")), pt ? "Estado do Chiocca" : "State of Chiocca");
+    assert.equal(await texto(p.locator('nav.nav-principal a[aria-current="page"]')), pt ? "Estado do Chiocca" : "State of Chiocca");
+    const main = await texto(p.locator("main"));
+    assert.match(main, pt ? /9\.474 de 9\.474/ : /9,474 of 9,474/);
+    assert.match(main, pt ? /3\.884/ : /3,884/);
+    assert.match(main, pt ? /o motor acertou 7 de 13/ : /the engine detected 7 of 13/);
+    assert.match(main, pt ? /69,3%/ : /69\.3%/);
+    assert.doesNotMatch(main, /fraude|fraud|\{[a-z]\}/i);
+    // os selos: a regra das financeiras é "Exploratório", nunca "Em teste"; "Testado" em nenhum alerta, hoje
+    const selos = (await p.locator("table").first().locator("tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
+    assert.equal(selos.length, 3);
+    assert.match(selos[0], pt ? /^Em teste .*não financeiras/ : /^Under test .*non-financial/);
+    assert.match(selos[1], pt ? /^Exploratório .*financeiras/ : /^Exploratory .*financial/);
+    assert.doesNotMatch(selos[1], pt ? /não financeiras/ : /non-financial/);
+    assert.match(selos[2], pt ? /^Testado Nenhum alerta, hoje/ : /^Tested No alert, today/);
+    const datas = await p.locator("table").nth(1).locator("tbody tr").allInnerTexts();
+    assert.equal(datas.length, 4);
+    assert.match(datas[1], pt ? /31\/05\/2027/ : /2027-05-31/);
+    assert.ok(await p.locator('main a[href$="/como-o-motor-foi-testado/"], main a[href$="/como-o-motor-foi-testado"]').count());
+    assert.ok(await p.locator('footer a[href$="/estado-do-chiocca/"], footer a[href$="/estado-do-chiocca"]').count());
+    assert.deepEqual(await violacoesSerias(p, ESTADO), []);
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  });
+
+  test(`a regra das financeiras acima do corte nunca aparece como "Em alerta": selo "Exploratório" e "Descrição" (${idioma})`, async () => {
+    // Nenhuma financeira da demonstração publicada está acima do corte; a tela recebe uma investigação feita para o
+    // teste (a do exemplo, com o grupo e o achado trocados), servida no lugar do arquivo da demonstração.
+    const { p, contexto, erros } = await pagina(idioma, CELULAR);
+    const inv = JSON.parse(readFileSync(join(RAIZ, "docs", "exemplos", `americanas_2021_em_2024-12-31_${idioma}.json`), "utf-8"));
+    const base = inv.achados.possivel_manipulacao.find((a) => a.sinal === "mscore");
+    inv.empresa.grupo = "financeira";
+    inv.achados.possivel_manipulacao = [
+      {
+        ...base,
+        id: "teste-financeira",
+        sinal: "peso_nao_recorrente",
+        rotulo: pt ? "Peso não recorrente (financeiras)" : "Non-recurring weight (financial companies)",
+        valor: { valor: 4.2, status: "ok", motivo: null, codigo: null },
+        unidade: pt ? "índice" : "index",
+        regra: pt
+          ? "peso não recorrente no decil superior do ano entre as financeiras (≥ percentil 90 dos calculáveis na data: 3,460)"
+          : "non-recurring weight in the top decile of the year among financial companies (≥ 90th percentile of those computable on the date: 3.460)",
+        alerta_v1: true,
+        componente_de: null,
+      },
+    ];
+    await p.route(`**/investigacoes/20990/2021/2024-12-31/${idioma}.json`, (r) =>
+      r.fulfill({ contentType: "application/json", body: JSON.stringify(inv) }),
+    );
+    await abrir(p, INV_2024, ".resumo-30");
+    await abrirTudo(p);
+    assert.equal(await p.locator(".selo-alerta").count(), 0, "a regra das financeiras apareceu como \"Em alerta\"");
+    assert.ok((await p.locator(".selo-descricao").count()) >= 1);
+    assert.ok((await p.locator(".selo-prova-exploratorio").count()) >= 1);
+    assert.equal(await p.locator(".selo-prova-em_teste").count(), 0);
+    assert.match(
+      await texto(p.locator(".resumo-30 .resumo-30-frase")),
+      pt ? /A regra das financeiras não gera alerta/ : /The financial companies' rule raises no alert/,
+    );
+    const main = await texto(p.locator("main"));
+    assert.match(main, pt ? /acima do corte da regra exploratória/ : /above the exploratory rule's cut-off/);
+    assert.doesNotMatch(main, pt ? /passou do limite/ : /crossed its limit/);
+    // o selo, aberto (abrirTudo), mostra a frase aprovada, com o link para a página "Estado do Chiocca"
+    const nota = p.locator(".resumo-30 .selo-prova-envolto [role=note]").first();
+    assert.ok(await nota.locator('a[href$="/estado-do-chiocca"], a[href$="/estado-do-chiocca/"]').count());
+    assert.match(
+      await texto(nota),
+      pt ? /^Exploratório: nenhum teste pré-registrado cobre esta regra\./ : /^Exploratory: no pre-registered test covers this rule\./,
+    );
+    assert.deepEqual(await violacoesSerias(p, "financeira"), []);
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  });
+
   test(`Método: o resultado honesto primeiro e seis destinos; "Como o motor foi testado" sem caminho na primeira linha (${idioma})`, async () => {
     const { p, contexto } = await pagina(idioma);
     await abrir(p, METODO, ".destinos");
@@ -658,7 +740,9 @@ for (const idioma of ["pt", "en"]) {
     const itens = (await menu.locator(".menu-celular-itens a").allInnerTexts()).map((x) => x.replace(" ↗", "").trim());
     assert.deepEqual(
       itens,
-      pt ? ["Buscar", "Método", "Como o motor foi testado", "Ficha do motor"] : ["Search", "Method", "How the engine was tested", "Engine card"],
+      pt
+        ? ["Buscar", "Método", "Como o motor foi testado", "Estado do Chiocca", "Ficha do motor"]
+        : ["Search", "Method", "How the engine was tested", "State of Chiocca", "Engine card"],
     );
     assert.match(await texto(menu.locator(".aviso-menu")), pt ? /Não é acusação/ : /Not an accusation/);
     // idioma e tema como seletores lado a lado, com aria-pressed
