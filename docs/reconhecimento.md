@@ -402,7 +402,7 @@ Nas partes 1.6 e 2, o leiaute antigo dos bancos aparecia com 474 empresa-anos; o
 - **Como coletei:** buscas na web por decisões da CVM e fatos relevantes, em 05/11/2026, e leitura do texto dos extratos e votos da CVM (PDF) e dos fatos relevantes. Nenhum valor de DFP foi aberto. Código CVM e CNPJ vieram do cadastro.
 - **Resultado:** 18 linhas, de 16 empresas (Mundial e Inepar têm dois processos cada).
   - Decisão da CVM lida na fonte primária (14): Banco Panamericano, Taurus, OGX, OSX, Metalúrgica Duque, Mundial (dois processos), Hércules, Teka, IGB Eletrônica, Tecnosolo, Schlosser, Brasil Brokers e Oi (DFs de 2014).
-  - Fraude confirmada pela própria companhia em fato relevante (1): Via Varejo.
+  - Irregularidade admitida pela companhia em fato relevante (1): Via Varejo (fato relevante de 25/03/2020, entregue em 26/03/2020, que informa que a investigação independente encontrou evidências de irregularidade contábil; a fonte está nas notas do caso em `data/gabarito_casos.csv`).
   - Só fonte secundária, a conferir (3): Inepar (dois processos) e Companhia Docas de Imbituba.
 - **Pontos de atenção**
   - `data_publica` está preenchida em 6 casos. Nos outros 12, a data exata não estava nos documentos lidos; a nota de cada um traz o ano de instauração, tirado do número do processo.
@@ -411,11 +411,11 @@ Nas partes 1.6 e 2, o leiaute antigo dos bancos aparecia com 474 empresa-anos; o
   - Mundial (processo de 2016): o período vai de 2009 a 2011, em parte fora da janela da Emenda 6.
   - Valores novos nos campos: `tipo_evento` = "processo_cvm"; `como_veio_a_publico` = "regulador_cvm" ou "regulador_bc".
 - **Não entraram**
-  - Sem decisão final: Oi, DFs de 2015 e 2016 (PAS 19957.004207/2021-15; o julgamento começou em 25/08/2026 e teve pedido de vista); CVC Brasil (a companhia falou em erros contábeis, não em fraude, e a acusação da CVM foi revelada em 30/01/2026, sem julgamento); Indústrias J.B. Duarte (PAS RJ2016/5786, DFs de 2013 a 2015, pautado para 22/06/2021; resultado não encontrado).
+  - Sem decisão final: Oi, DFs de 2015 e 2016 (PAS 19957.004207/2021-15; o julgamento começou em 25/08/2026 e teve pedido de vista); CVC Brasil (a companhia falou em erros contábeis, e a acusação da CVM foi revelada em 30/01/2026, sem julgamento); Indústrias J.B. Duarte (PAS RJ2016/5786, DFs de 2013 a 2015, pautado para 22/06/2021; resultado não encontrado).
   - Fatos anteriores a 2010: Brasil Telecom (DFs de 2006 a 2008, julgado em 2019) e Indústrias Verolme-Ishibrás (DFs de 2008 e 2009, segundo a busca).
   - Condenação que não trata do conteúdo das DFs: WLM (remuneração), GPC Participações e Eucatex (voto na aprovação das próprias contas), CSN (fato relevante), J&F (derivativos) e Recrusul (aumento de capital).
   - Só atraso ou falta de entrega das DFs: Companhia Aurífera Brasileira (2021), Advanced Digital Health (2023), processo 19957.008462/2019-12 (2023), Inncorp (2020) e Longdis (2022). A Emenda 6 fala em "irregularidade na elaboração ou divulgação". Tratei atraso e falta de entrega como fora; se você entender que entram, a lista cresce bastante.
-  - Outros: Banco Cruzeiro do Sul (só multas por manipulação de preço; o documento de 2023 trata de um FIDC), Intrader DTVM (não é companhia aberta), Petrobras (as condenações sobre as DFs foram de auditores, não da companhia nem de seus administradores), Paranapanema (sem fraude nem condenação encontradas) e Laep (divulgação de informações e falta de entrega).
+  - Outros: Banco Cruzeiro do Sul (só multas por manipulação de preço; o documento de 2023 trata de um FIDC), Intrader DTVM (não é companhia aberta), Petrobras (as condenações sobre as DFs foram de auditores, não da companhia nem de seus administradores), Paranapanema (sem admissão de erro pela companhia nem condenação encontradas) e Laep (divulgação de informações e falta de entrega).
 - **Limite:** a busca não foi exaustiva. Uma varredura completa exige percorrer, ano a ano desde 2010, a lista de processos sancionadores julgados no site da CVM. Posso fazer isso antes da sua revisão, se você quiser.
 - **IRB, caso existente, não alterado:** no processo sobre a contabilidade de 2019 (PAS 19957.003588/2023-87), o voto do relator, de 06/10/2026, é pela absolvição de todos os acusados. O então vice-presidente executivo, financeiro e de relações com investidores é absolvido porque a conduta já foi punida em outro processo. Não conferi a decisão final do Colegiado. A nota do IRB no gabarito ("ainda precisa ser conferido") fica como está até você decidir.
 
@@ -470,7 +470,7 @@ Feito depois do commit `76d72e9b559f4bf3a188b9bab69f9bbbb3053407` (Emenda 7), ap
 - **Excluídos depois da leitura**
   - **Todos absolvidos da acusação sobre as DFs:** CCX (RJ2015/1954) e COPEL (19957.009104/2019-27).
   - **Condenação que não trata do conteúdo das DFs:**
-    - Iguaçu Café Solúvel (08/2014: diligência diante de indícios de fraude);
+    - Iguaçu Café Solúvel (08/2014: diligência diante de indícios de irregularidade);
     - WLM (remuneração);
     - GPC Participações e Eucatex (voto na aprovação das próprias contas);
     - Rima (reservas);
@@ -653,7 +653,7 @@ São 13 linhas, com as colunas do gabarito mais `motivo_observacao`:
 
 A emenda 9 foi acrescentada ao pré-registro no mesmo commit desta parte, antes de qualquer sinal. Nenhum valor foi lido.
 
-- **Fraude admitida (critério b):** a emenda confirma o que a parte 8.2 já tinha feito. Americanas, Via Varejo e Petrobras 2014 usam o fato relevante como `data_publica`. Nenhuma data mudou.
+- **Irregularidade admitida pela companhia (critério b):** a emenda confirma o que a parte 8.2 já tinha feito. Americanas, Via Varejo e Petrobras 2014 usam o fato relevante como `data_publica`. Nenhuma data mudou. As fontes públicas da admissão, com data, estão nas notas de cada caso em `data/gabarito_casos.csv`: Americanas, fato relevante de 11/01/2023; Via Varejo, fato relevante de 25/03/2020; Petrobras, fato relevante de 27/01/2015, entregue em 28/01/2015.
 - **Coluna nova `parte_secundaria`** em [`data/gabarito_casos.csv`](../data/gabarito_casos.csv), preenchida só nos 17 casos que a emenda 8 manda para a análise secundária:
   - **2a, data pública documentada anterior ao julgamento (4):** Taurus (fato relevante de 14/08/2013), OGX e OSX (fatos relevantes de 01/07/2013) e Oi 2014 (abertura do processo na base da CVM, 30/06/2016).
   - **2b, só a data do julgamento (13):** Mundial 2016, Teka, IGB, Schlosser, Brasil Brokers, Inepar 2013, Docas de Imbituba, Petrobras 2010, Recrusul, Springer, BRAZAL, Marina de Iracema Park e Bahema. Pela emenda 9, a 2b é reportada como teto otimista.
