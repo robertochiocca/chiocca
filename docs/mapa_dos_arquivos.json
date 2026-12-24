@@ -84,16 +84,16 @@
   {
    "id": "cvm-documentos",
    "funcao": {
-    "pt": "CVM, documentos do IPE e do ENET (PDF)",
-    "en": "CVM, IPE and ENET documents (PDF)"
+    "pt": "CVM, documentos do IPE e do ENET e votos de processos sancionadores (PDF)",
+    "en": "CVM, IPE and ENET documents and votes in sanctioning proceedings (PDF)"
    },
    "onde": {
-    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; cada um com uma linha no manifesto do `dados-brutos` que diz onde está",
-    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; each with a row in the `dados-brutos` manifest that says where it is"
+    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; os votos de processos sancionadores, desde 22/12/2026, em `cvm/processos-sancionadores/<data do download>/`, com o manifesto da pasta sem o endereço (que traz nome de pessoa e fica só no README do privado); cada um com uma linha no manifesto do `dados-brutos` que diz onde está (a dos votos também sem o endereço)",
+    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; the votes in sanctioning proceedings, since 2026-12-22, in `cvm/processos-sancionadores/<data do download>/`, with the folder manifest without the address (which carries a person's name and is only in the private repository's README); each with a row in the `dados-brutos` manifest that says where it is (the votes' row also without the address)"
    },
    "quem_escreve": {
-    "pt": "`chiocca.enet_guardado` (as notas do ENET) e `chiocca.recuperacao` (o que bate, com `--dados-brutos` e `--privados`), direto nas pastas novas desde a mudança e; o job manual do BR-03 baixa os documentos do leitor no runner, sem guardar (não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados em 21/12/2026); se algum não bater, o job para",
-    "en": "`chiocca.enet_guardado` (the ENET notes) and `chiocca.recuperacao` (what matches, with `--dados-brutos` and `--privados`), directly in the new folders since change e; the BR-03 manual job downloads the reader documents on the runner, without keeping them (they cannot go to the public repository, and the job does not read the private one), and checks each one against the SHA-256 of the inventory's list (the bytes of 2026-11-11, kept on 2026-12-21); if one does not match, the job stops"
+    "pt": "`chiocca.enet_guardado` (as notas do ENET) e `chiocca.recuperacao` (o que bate, com `--dados-brutos` e `--privados`), direto nas pastas novas desde a mudança e; o job manual do BR-03 baixa os documentos do leitor no runner, sem guardar (não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados em 21/12/2026); se algum não bater, o job para; os votos de processos sancionadores, à parte, no dia do download (o primeiro, o voto do relator de um processo de 2023, baixado e guardado em 22/12/2026)",
+    "en": "`chiocca.enet_guardado` (the ENET notes) and `chiocca.recuperacao` (what matches, with `--dados-brutos` and `--privados`), directly in the new folders since change e; the BR-03 manual job downloads the reader documents on the runner, without keeping them (they cannot go to the public repository, and the job does not read the private one), and checks each one against the SHA-256 of the inventory's list (the bytes of 2026-11-11, kept on 2026-12-21); if one does not match, the job stops; the votes in sanctioning proceedings, separately, on the day of the download (the first one, the rapporteur's vote in a 2023 proceeding, downloaded and kept on 2026-12-22)"
    },
    "protege": {
     "pt": "SHA-256 na linha do manifesto; o privado sem force push",
@@ -203,12 +203,12 @@
     "en": "Study 2 inputs"
    },
    "onde": {
-    "pt": "branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/` e `estudo_2_manifesto.csv`)",
-    "en": "the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/` and `estudo_2_manifesto.csv`)"
+    "pt": "branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` e, desde a emenda 6, `sem-nomes/`)",
+    "en": "the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` and, since amendment 6, `sem-nomes/`)"
    },
    "quem_escreve": {
-    "pt": "ninguém: não muda",
-    "en": "nobody: it does not change"
+    "pt": "ninguém: só muda por emenda ao pré-registro do estudo 2 (a emenda 6, em 22/12/2026)",
+    "en": "nobody: it changes only by an amendment to the study 2 pre-registration (amendment 6, on 2026-12-22)"
    },
    "protege": {
     "pt": "o manifesto do estudo 2 citado pelas listas lacradas e pelos carimbos",
@@ -551,6 +551,16 @@
     "nota": {
      "pt": "PDF",
      "en": "PDF"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "cvm/processos-sancionadores/<data do download>/",
+     "en": "cvm/processos-sancionadores/<download date>/"
+    },
+    "nota": {
+     "pt": "PDF dos votos de processos sancionadores, desde 22/12/2026; o manifesto da pasta sem o endereço",
+     "en": "PDF of the votes in sanctioning proceedings, since 2026-12-22; the folder manifest without the address"
     }
    },
    {
@@ -907,6 +917,14 @@
    }
   },
   {
+   "conjunto": "processos-sancionadores",
+   "funcao": "cvm-documentos",
+   "nome": {
+    "pt": "votos de processos sancionadores (PDF)",
+    "en": "votes in sanctioning proceedings (PDF)"
+   }
+  },
+  {
    "conjunto": "legislacao",
    "funcao": "cvm-legislacao",
    "nome": {
@@ -968,6 +986,14 @@
    "nome": {
     "pt": "contingência do ENET de 07/11/2026",
     "en": "ENET contingency of 2026-11-07"
+   }
+  },
+  {
+   "conjunto": "estudo-2-sem-nomes",
+   "funcao": "estudo-2",
+   "nome": {
+    "pt": "cadastro sem nomes (emenda 6)",
+    "en": "name-free register (amendment 6)"
    }
   },
   {
@@ -1217,6 +1243,12 @@
    "caminho": "cvm/enet-documentos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_notas\\.pdf"
   },
   {
+   "funcao": "cvm-documentos",
+   "conjunto": "processos-sancionadores",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/processos-sancionadores/[0-9]{4}-[0-9]{2}-[0-9]{2}/pas_[0-9]{5}-[0-9]{6}-[0-9]{4}-[0-9]{2}_voto_[a-z]+\\.pdf"
+  },
+  {
    "funcao": "cvm-legislacao",
    "conjunto": "legislacao",
    "repositorio": "chiocca-dados-privados",
@@ -1293,6 +1325,12 @@
    "conjunto": "estudo-2-contingencia",
    "repositorio": "estudo-2-dados",
    "caminho": "contingencia/enet-2026-11-07/[0-9]+_con\\.csv"
+  },
+  {
+   "funcao": "estudo-2",
+   "conjunto": "estudo-2-sem-nomes",
+   "repositorio": "estudo-2-dados",
+   "caminho": "sem-nomes/(cad_cia_aberta|cadeia)\\.csv"
   }
  ],
  "pastas_intro": {

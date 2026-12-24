@@ -42,10 +42,26 @@ A correção de privacidade do gabarito (BR-19, exceção decidida por Roberto n
 nota cita. O código do estudo 1 lê o gabarito da cópia do commit da execução; `conferir-gabarito` roda a checagem uma
 vez com o gabarito do `main` posto nessa cópia e grava o resultado em `gabarito` no JSON (só contagens e SHA-256).
 
+A segunda correção de privacidade do gabarito (BR-19, exceção decidida por Roberto no item 1 da resposta ao relatório
+de 22/12/2026, à tarde, pela mesma regra): em `data/gabarito_casos.csv` e `data/gabarito_candidatos.csv`, os endereços
+com o nome de quem assina passaram a citar o processo pelo número e pela data, e o nome de um diretor nas notas passou
+ao cargo que a própria nota cita (`TROCAS_DO_GABARITO`). `conferir-trocas-do-gabarito` confere que só esses campos
+mudaram desde a primeira correção, roda a checagem uma vez com o gabarito do ramo posto na cópia do commit e grava o
+resultado em `gabarito_trocas` no JSON (só contagens e SHA-256).
+
+A terceira correção do gabarito, a citação pública (BR-19, exceção decidida por Roberto no item 2 da resposta ao
+relatório de 22/12/2026, à noite, pela mesma exceção mecânica): só a fonte principal dos dois casos cuja fonte o site
+mostra como citação, nos dois arquivos, passou a trazer só o processo pelo número e a data (`CITACOES_DO_GABARITO`).
+`conferir-citacoes-do-gabarito` confere que só esses campos mudaram desde a segunda correção, roda a checagem uma vez
+com o gabarito do ramo posto na cópia do commit e grava o resultado em `gabarito_citacoes` no JSON.
+
 Uso: `python -m chiocca.reproducao_estudo_1 rodar PASTA`, `python -m chiocca.reproducao_estudo_1 emenda`,
 `python -m chiocca.reproducao_estudo_1 conferir PASTA`,
 `python -m chiocca.reproducao_estudo_1 conferir-sem-nomes PASTA`,
-`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA` e `python -m chiocca.reproducao_estudo_1 --documentos`
+`python -m chiocca.reproducao_estudo_1 conferir-gabarito PASTA`,
+`python -m chiocca.reproducao_estudo_1 conferir-trocas-do-gabarito PASTA`,
+`python -m chiocca.reproducao_estudo_1 conferir-citacoes-do-gabarito PASTA` e
+`python -m chiocca.reproducao_estudo_1 --documentos`
 (regera os documentos PT e EN a partir do JSON).
 """
 
@@ -80,6 +96,25 @@ MANIFESTO_DO_ENET = "data/enet_manifesto.csv"  # o SHA-256 de cada download guar
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"  # a cadeia das versões sem nomes (`sem_nomes`)
 GABARITO = "data/gabarito_casos.csv"  # lido pelo código do estudo 1 na cópia do commit da execução
 NOTAS_DO_GABARITO = [(3, "notas"), (3, "notas_en")]  # a correção de privacidade (BR-19): linha do arquivo e coluna
+GABARITO_CANDIDATOS = "data/gabarito_candidatos.csv"  # não é lido pelo código do estudo 1
+# A segunda correção de privacidade (BR-19, exceção decidida por Roberto no item 1 da resposta ao relatório de
+# 22/12/2026, à tarde): os endereços com o nome de quem assina e o nome de um diretor nas notas (PT e EN), a partir dos
+# arquivos do commit abaixo (o merge do PR 25, com a primeira correção); linha do arquivo e coluna de cada campo.
+COMMIT_DA_PRIMEIRA_CORRECAO = "d092d7f997a15a2c40f8f5f4d1f957d461e518fe"
+TROCAS_DO_GABARITO = {
+    GABARITO: [(5, "fonte_secundaria_url"), (16, "fonte_secundaria_url"), (22, "notas"), (22, "notas_en"),
+               (26, "fonte_principal_url"), (26, "fonte_secundaria_url"), (34, "fonte_principal_url")],
+    GABARITO_CANDIDATOS: [(3, "fonte_secundaria_url"), (14, "fonte_secundaria_url"), (20, "notas"), (20, "notas_en"),
+                          (24, "fonte_principal_url"), (24, "fonte_secundaria_url"), (32, "fonte_principal_url")],
+}  # fmt: skip
+# A terceira correção (BR-19, exceção decidida por Roberto no item 2 da resposta ao relatório de 22/12/2026, à noite):
+# a fonte principal de `fibam` e de `jb_duarte`, a partir dos arquivos do commit da segunda correção, passou a trazer só
+# o processo pelo número e a data, sem a nota interna; linha do arquivo e coluna de cada campo.
+COMMIT_DA_SEGUNDA_CORRECAO = "4944ba0f4b1c677ec07bb1da5e641406b46494b0"
+CITACOES_DO_GABARITO = {
+    GABARITO: [(26, "fonte_principal_url"), (34, "fonte_principal_url")],
+    GABARITO_CANDIDATOS: [(24, "fonte_principal_url"), (32, "fonte_principal_url")],
+}
 PASTA_SEM_NOMES = "cvm/sem-nomes"  # as versões sem nomes no `dados-brutos` (chiocca/sem_nomes.py)
 # As palavras de Roberto na emenda (PT, como ele escreveu; EN, a tradução, com as datas em dia/mês como no original).
 PALAVRAS_DA_EMENDA = {
@@ -550,6 +585,100 @@ def conferir_gabarito(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
                               r["sem_nomes"])  # fmt: skip
 
 
+def gabarito_da_primeira_correcao(raiz: Path, arquivo: str) -> bytes:
+    """O arquivo do gabarito como estava depois da primeira correção (o do merge do PR 25)."""
+    return _git(raiz, "show", f"{COMMIT_DA_PRIMEIRA_CORRECAO}:{arquivo}")
+
+
+def conferir_trocas_do_gabarito(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """Uma vez, depois da segunda correção de privacidade do gabarito (BR-19, exceção decidida por Roberto no item 1 da
+    resposta ao relatório de 22/12/2026, à tarde): confere que, desde a primeira correção, só os campos de
+    `TROCAS_DO_GABARITO` mudaram nos dois arquivos, roda a checagem mensal com o gabarito do ramo posto na cópia do
+    commit da execução e grava o resultado em `gabarito_trocas` no JSON (só contagens e SHA-256, nenhum valor)."""
+    dados = le(raiz)
+    if "gabarito_trocas" in dados:
+        raise SystemExit("gabarito: o resultado da segunda correção já está gravado")
+    if "gabarito" not in dados:
+        raise SystemExit("gabarito: a primeira correção não está gravada")
+    arquivos = {}
+    for arquivo, esperadas in TROCAS_DO_GABARITO.items():
+        antes, depois = gabarito_da_primeira_correcao(raiz, arquivo), (raiz / arquivo).read_bytes()
+        mudou = colunas_mudadas(antes, depois)
+        if mudou != esperadas:
+            raise SystemExit(
+                f"gabarito: a exceção só cobre os campos da segunda correção, e em {arquivo} mudou {mudou}"
+            )
+        arquivos[arquivo] = {"sha256_antes": _sha(antes), "sha256_depois": _sha(depois),
+                             "campos": [[linha, coluna] for linha, coluna in mudou]}  # fmt: skip
+    if arquivos[GABARITO]["sha256_antes"] != dados["gabarito"]["sha256_depois"]:
+        raise SystemExit("gabarito: o ponto de partida não é o gabarito da primeira correção")
+    depois = (raiz / GABARITO).read_bytes()
+    inicio = _agora()
+    r = _confere(pasta, raiz, gabarito=depois)
+    comp = r["comparacao"]
+    dados = dict(dados)
+    dados["gabarito_trocas"] = {
+        "decisao": "exceção decidida por Roberto, item 1 da resposta ao relatório de 22/12/2026, à tarde (BR-19)",
+        "arquivos": arquivos, "lido_pelo_estudo_1": GABARITO, "sha256_lido": r["gabarito_sha256"],
+        "inicio": inicio, "fim": _agora(), "entradas_sem_nomes": r["sem_nomes"],
+        "comparacao": {"comparadas": comp["comparadas"], "iguais": comp["iguais"],
+                       "diferentes": [".".join(map(str, d["caminho"])) for d in comp["diferentes"]]},
+        "saida_sha256": r["saida_sha256"], "saida_igual": r["saida_igual"],
+        "bate": not comp["diferentes"] and r["saida_igual"] and r["gabarito_sha256"] == _sha(depois),
+    }  # fmt: skip
+    grava(dados, raiz)
+    grava_documentos(raiz)
+    return resumo_da_checagem(r["arquivos_registrados"], r["entradas"], r["enet"], comp, r["saida_igual"],
+                              r["sem_nomes"])  # fmt: skip
+
+
+def gabarito_da_segunda_correcao(raiz: Path, arquivo: str) -> bytes:
+    """O arquivo do gabarito como estava depois da segunda correção (commit 4944ba0)."""
+    return _git(raiz, "show", f"{COMMIT_DA_SEGUNDA_CORRECAO}:{arquivo}")
+
+
+def conferir_citacoes_do_gabarito(pasta: Path, raiz: Path = RAIZ) -> tuple[str, bool]:
+    """Uma vez, depois da terceira correção do gabarito, a citação pública (BR-19, exceção decidida por Roberto no item
+    2 da resposta ao relatório de 22/12/2026, à noite): confere que, desde a segunda correção, só os campos de
+    `CITACOES_DO_GABARITO` mudaram nos dois arquivos, roda a checagem mensal com o gabarito do ramo posto na cópia do
+    commit da execução e grava o resultado em `gabarito_citacoes` no JSON (só contagens e SHA-256, nenhum valor)."""
+    dados = le(raiz)
+    if "gabarito_citacoes" in dados:
+        raise SystemExit("gabarito: o resultado da terceira correção já está gravado")
+    if "gabarito_trocas" not in dados:
+        raise SystemExit("gabarito: a segunda correção não está gravada")
+    arquivos = {}
+    for arquivo, esperadas in CITACOES_DO_GABARITO.items():
+        antes, depois = gabarito_da_segunda_correcao(raiz, arquivo), (raiz / arquivo).read_bytes()
+        mudou = colunas_mudadas(antes, depois)
+        if mudou != esperadas:
+            raise SystemExit(
+                f"gabarito: a exceção só cobre os campos da terceira correção, e em {arquivo} mudou {mudou}"
+            )
+        if _sha(antes) != dados["gabarito_trocas"]["arquivos"][arquivo]["sha256_depois"]:
+            raise SystemExit("gabarito: o ponto de partida não é o gabarito da segunda correção")
+        arquivos[arquivo] = {"sha256_antes": _sha(antes), "sha256_depois": _sha(depois),
+                             "campos": [[linha, coluna] for linha, coluna in mudou]}  # fmt: skip
+    depois = (raiz / GABARITO).read_bytes()
+    inicio = _agora()
+    r = _confere(pasta, raiz, gabarito=depois)
+    comp = r["comparacao"]
+    dados = dict(dados)
+    dados["gabarito_citacoes"] = {
+        "decisao": "exceção decidida por Roberto, item 2 da resposta ao relatório de 22/12/2026, à noite (BR-19)",
+        "arquivos": arquivos, "lido_pelo_estudo_1": GABARITO, "sha256_lido": r["gabarito_sha256"],
+        "inicio": inicio, "fim": _agora(), "entradas_sem_nomes": r["sem_nomes"],
+        "comparacao": {"comparadas": comp["comparadas"], "iguais": comp["iguais"],
+                       "diferentes": [".".join(map(str, d["caminho"])) for d in comp["diferentes"]]},
+        "saida_sha256": r["saida_sha256"], "saida_igual": r["saida_igual"],
+        "bate": not comp["diferentes"] and r["saida_igual"] and r["gabarito_sha256"] == _sha(depois),
+    }  # fmt: skip
+    grava(dados, raiz)
+    grava_documentos(raiz)
+    return resumo_da_checagem(r["arquivos_registrados"], r["entradas"], r["enet"], comp, r["saida_igual"],
+                              r["sem_nomes"])  # fmt: skip
+
+
 def grava(dados: Mapping[str, Any], raiz: Path = RAIZ) -> None:
     (raiz / JSON).write_text(json.dumps(dados, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -873,6 +1002,10 @@ def documento(dados: Mapping[str, Any], lang: str) -> str:
         linhas += ["", *_sem_nomes(dados["sem_nomes"], lang)]
     if "gabarito" in dados:
         linhas += ["", *_gabarito(dados["gabarito"], lang)]
+    if "gabarito_trocas" in dados:
+        linhas += ["", *_trocas(dados["gabarito_trocas"], lang)]
+    if "gabarito_citacoes" in dados:
+        linhas += ["", *_trocas(dados["gabarito_citacoes"], lang, CITACOES)]
     return "\n".join(linhas) + "\n"
 
 
@@ -901,6 +1034,104 @@ def _gabarito(g: Mapping[str, Any], lang: str) -> list[str]:
         out.append(t["nao_bate"].format(d=len(comp["diferentes"]), n=_n(comp["comparadas"], lang),
                                         saida=t["sim"] if g["saida_igual"] else t["nao"]))  # fmt: skip
     return out
+
+
+def _trocas(g: Mapping[str, Any], lang: str, textos: Mapping[str, Mapping[str, str]] | None = None) -> list[str]:
+    t, comp = (textos or TROCAS)[lang], g["comparacao"]
+    depois = g["arquivos"][g["lido_pelo_estudo_1"]]["sha256_depois"]
+    out = [t["titulo"], "", t["texto"], "", t["leitores"], ""]
+    for arquivo, a in g["arquivos"].items():
+        linhas = sorted({linha for linha, _ in a["campos"]})
+        out.append(t["sha"].format(arquivo=arquivo, antes=a["sha256_antes"], depois=a["sha256_depois"],
+                                   n=len(a["campos"]), linhas=", ".join(map(str, linhas))))  # fmt: skip
+    out.append(t["rodou"].format(data=_d(g["inicio"][:10], lang), inicio=g["inicio"], fim=g["fim"],
+                                 lido=t["sim"] if g["sha256_lido"] == depois else t["nao"]))  # fmt: skip
+    if g["bate"]:
+        out.append(t["bate"].format(n=_n(comp["comparadas"], lang), sha=g["saida_sha256"]))
+    else:
+        out.append(t["nao_bate"].format(d=len(comp["diferentes"]), n=_n(comp["comparadas"], lang),
+                                        saida=t["sim"] if g["saida_igual"] else t["nao"]))  # fmt: skip
+    return out
+
+
+TROCAS: dict[str, dict[str, str]] = {
+    "pt": {
+        "titulo": "## A segunda correção de privacidade do gabarito (BR-19)",
+        "texto": (
+            "Por exceção decidida por Roberto (item 1 da resposta ao relatório de 22/12/2026, à tarde), pela mesma "
+            "regra de 21/12/2026, só mudaram, em `data/gabarito_casos.csv` e `data/gabarito_candidatos.csv`, os "
+            "endereços com o nome de quem assina, que passaram a citar o processo pelo número e pela data (o endereço "
+            "fica só no README do `chiocca-dados-privados`), e o nome de um diretor nas notas (PT e EN), que passou ao "
+            "cargo que a própria nota cita. Nenhum outro campo nem caso mudou. É uma correção de privacidade, sem "
+            "efeito em nenhum número. Nenhum registro de congelamento, pré-registro ou carimbo traz o SHA-256 do "
+            "gabarito."
+        ),
+        "leitores": (
+            "Quem lê as colunas que mudaram: `fonte_principal_url` só é lida por `chiocca/v2/demonstracao.py` (a fonte "
+            "do caso na rota da demonstração e no `demo/indice.json` do site) e pelo servidor do teste de tela "
+            "(`web/tests/tela/servidor.mjs`, só a linha `americanas`, que não mudou); `fonte_secundaria_url`, `notas` "
+            "e `notas_en` não são lidas por nenhum código. O código do estudo 1 não lê nenhuma delas e só lê "
+            "`data/gabarito_casos.csv`, da cópia do commit da execução; a checagem rodou uma vez com o gabarito do "
+            "ramo posto nessa cópia antes de qualquer passo "
+            "(`python -m chiocca.reproducao_estudo_1 conferir-trocas-do-gabarito PASTA`), com as entradas pela versão "
+            "sem nomes."
+        ),
+        "sha": (
+            "- `{arquivo}`: SHA-256 antes `{antes}` (o do merge do PR 25), depois `{depois}`; {n} campos mudaram, nas "
+            "linhas {linhas}."
+        ),
+        "rodou": "- Rodou em {data}, de `{inicio}` a `{fim}`; o gabarito lido na cópia era o corrigido: {lido}.",
+        "bate": (
+            "- **Tudo bateu:** as {n} folhas comparadas de `docs/resultados_numeros.json` saíram iguais, e a saída "
+            "empresa a empresa saiu com o mesmo SHA-256 (`{sha}`)."
+        ),
+        "nao_bate": (
+            "- **Não bateu:** {d} das {n} folhas comparadas saíram diferentes; saída com o mesmo SHA-256: {saida}."
+        ),
+        "sim": "sim",
+        "nao": "não",
+    },
+    "en": {
+        "titulo": "## The second privacy correction of the ground truth (BR-19)",
+        "texto": (
+            "As an exception decided by Roberto (item 1 of the reply to the report of 2026-12-22, afternoon), under "
+            "the same rule of 2026-12-21, the only changes in `data/gabarito_casos.csv` and "
+            "`data/gabarito_candidatos.csv` were the addresses carrying the signer's name, which now cite the "
+            "proceeding by number and date (the address is only in the README of `chiocca-dados-privados`), and a "
+            "commissioner's name in the notes (PT and EN), which gave way to the role the note itself cites. No other "
+            "field or case changed. It is a privacy correction, with no effect on any number. No freeze record, "
+            "pre-registration or timestamp carries the SHA-256 of the ground truth."
+        ),
+        "leitores": (
+            "Who reads the changed columns: `fonte_principal_url` is read only by `chiocca/v2/demonstracao.py` (the "
+            "case source in the demonstration route and in the site's `demo/indice.json`) and by the screen-test "
+            "server (`web/tests/tela/servidor.mjs`, only the `americanas` row, which did not change); "
+            "`fonte_secundaria_url`, `notas` and `notas_en` are read by no code. The study 1 code reads none of them "
+            "and reads only `data/gabarito_casos.csv`, from the copy of the run commit; the check ran once with the "
+            "branch's ground truth placed in that copy before any step "
+            "(`python -m chiocca.reproducao_estudo_1 conferir-trocas-do-gabarito PASTA`), with the inputs through the "
+            "name-free versions."
+        ),
+        "sha": (
+            "- `{arquivo}`: SHA-256 before `{antes}` (PR 25's merge), after `{depois}`; {n} fields changed, on lines "
+            "{linhas}."
+        ),
+        "rodou": (
+            "- Ran on {data}, from `{inicio}` to `{fim}`; the ground truth read in the copy was the corrected one: "
+            "{lido}."
+        ),
+        "bate": (
+            "- **Everything matched:** the {n} compared leaves of `docs/resultados_numeros.json` came out the same, "
+            "and the company-by-company output came out with the same SHA-256 (`{sha}`)."
+        ),
+        "nao_bate": (
+            "- **Did not match:** {d} of the {n} compared leaves came out different; output with the same SHA-256: "
+            "{saida}."
+        ),
+        "sim": "yes",
+        "nao": "no",
+    },
+}
 
 
 GAB: dict[str, dict[str, str]] = {
@@ -1191,6 +1422,64 @@ def grava_documentos(raiz: Path = RAIZ) -> None:
         (raiz / caminho).write_text(documento(dados, lang), encoding="utf-8")
 
 
+# A terceira correção, a citação pública: o resto dos textos é o da segunda.
+CITACOES: dict[str, dict[str, str]] = {
+    "pt": {
+        **TROCAS["pt"],
+        "titulo": "## A terceira correção do gabarito: a citação pública (BR-19)",
+        "texto": (
+            "Por exceção decidida por Roberto (item 2 da resposta ao relatório de 22/12/2026, à noite), pela mesma "
+            "exceção mecânica de 21/12/2026, só mudou, em `data/gabarito_casos.csv` e `data/gabarito_candidatos.csv`, "
+            "a fonte principal dos dois casos cuja fonte o site mostra como citação (`fibam` e `jb_duarte`): a "
+            "citação passou a trazer só o processo pelo número e a data do julgamento, sem o tipo do documento e sem "
+            "a nota interna sobre o endereço, que fica nos documentos do BR-19. Nenhum outro campo nem caso mudou; as "
+            "fontes secundárias trocadas em 22/12/2026 ficaram como estavam. É uma correção de texto, sem efeito em "
+            "nenhum número. Nenhum registro de congelamento, pré-registro ou carimbo traz o SHA-256 do gabarito."
+        ),
+        "leitores": (
+            "Quem lê a coluna que mudou: `fonte_principal_url` só é lida por `chiocca/v2/demonstracao.py` (a fonte do "
+            "caso no `demo/indice.json` do site, também pela rota das fontes citadas do gh-pages) e pelo servidor do "
+            "teste de tela (`web/tests/tela/servidor.mjs`, só a linha `americanas`, que não mudou). O código do "
+            "estudo 1 não a lê e só lê `data/gabarito_casos.csv`, da cópia do commit da execução; a checagem rodou "
+            "uma vez com o gabarito do ramo posto nessa cópia antes do envio "
+            "(`python -m chiocca.reproducao_estudo_1 conferir-citacoes-do-gabarito PASTA`), com as entradas pela "
+            "versão sem nomes."
+        ),
+        "sha": (
+            "- `{arquivo}`: SHA-256 antes `{antes}` (o da segunda correção, commit 4944ba0), depois `{depois}`; {n} "
+            "campos mudaram, nas linhas {linhas}."
+        ),
+    },
+    "en": {
+        **TROCAS["en"],
+        "titulo": "## The third correction of the ground truth: the public citation (BR-19)",
+        "texto": (
+            "As an exception decided by Roberto (item 2 of the reply to the report of 2026-12-22, evening), under the "
+            "same mechanical exception of 2026-12-21, the only change in `data/gabarito_casos.csv` and "
+            "`data/gabarito_candidatos.csv` was the main source of the two cases whose source the site shows as a "
+            "citation (`fibam` and `jb_duarte`): the citation now carries only the proceeding by number and the date "
+            "of the judgment, without the document type and without the internal note about the address, which stays "
+            "in the BR-19 documents. No other field or case changed; the secondary sources swapped on 2026-12-22 "
+            "stayed as they were. It is a text correction, with no effect on any number. No freeze record, "
+            "pre-registration or timestamp carries the SHA-256 of the ground truth."
+        ),
+        "leitores": (
+            "Who reads the changed column: `fonte_principal_url` is read only by `chiocca/v2/demonstracao.py` (the "
+            "case source in the site's `demo/indice.json`, also through the gh-pages cited-sources route) and by the "
+            "screen-test server (`web/tests/tela/servidor.mjs`, only the `americanas` row, which did not change). The "
+            "study 1 code does not read it and reads only `data/gabarito_casos.csv`, from the copy of the run commit; "
+            "the check ran once with the branch's ground truth placed in that copy before sending "
+            "(`python -m chiocca.reproducao_estudo_1 conferir-citacoes-do-gabarito PASTA`), with the inputs through "
+            "the name-free versions."
+        ),
+        "sha": (
+            "- `{arquivo}`: SHA-256 before `{antes}` (the second correction's, commit 4944ba0), after `{depois}`; {n} "
+            "fields changed, on lines {linhas}."
+        ),
+    },
+}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="python -m chiocca.reproducao_estudo_1")
     p.add_argument("--documentos", action="store_true", help="regera os documentos PT e EN a partir do JSON")
@@ -1204,7 +1493,23 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("pasta", type=Path)
     g = sub.add_parser("conferir-gabarito", help="a checagem com o gabarito corrigido (BR-19), gravada uma vez no JSON")
     g.add_argument("pasta", type=Path)
+    tg = sub.add_parser(
+        "conferir-trocas-do-gabarito", help="a checagem com a segunda correção do gabarito (BR-19), gravada uma vez"
+    )
+    tg.add_argument("pasta", type=Path)
+    cg = sub.add_parser(
+        "conferir-citacoes-do-gabarito", help="a checagem com a terceira correção do gabarito (BR-19), gravada uma vez"
+    )
+    cg.add_argument("pasta", type=Path)
     a = p.parse_args(argv)
+    if a.comando == "conferir-citacoes-do-gabarito":
+        texto, ok = conferir_citacoes_do_gabarito(a.pasta.resolve())
+        print(texto)
+        return 0 if ok else 1
+    if a.comando == "conferir-trocas-do-gabarito":
+        texto, ok = conferir_trocas_do_gabarito(a.pasta.resolve())
+        print(texto)
+        return 0 if ok else 1
     if a.comando == "conferir-gabarito":
         texto, ok = conferir_gabarito(a.pasta.resolve())
         print(texto)

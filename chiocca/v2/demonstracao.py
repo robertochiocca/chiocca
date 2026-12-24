@@ -50,6 +50,12 @@ def casos_da_empresa(gab: pd.DataFrame, cd: str) -> list[dict[str, Any]]:
     return sorted(casos, key=lambda x: (x["data_publica"] is None, x["data_publica"] or "", x["caso_id"]))
 
 
+def fontes_dos_casos(gab: pd.DataFrame) -> dict[str, str | None]:
+    """A fonte de cada caso do gabarito, como `casos_da_empresa` a põe no índice (a rota das fontes citadas do
+    gh-pages, `chiocca.v2.gh_pages.citar_fontes`, decisão de Roberto de 22/12/2026)."""
+    return {str(c.caso_id): _texto(c.fonte_principal_url) for c in gab.itertuples(index=False)}
+
+
 def _exercicio_de_cada_data(fontes: Any, cd: str, anos: set[int]) -> dict[str, int]:
     """Para cada exercício, a data de corte (a mesma conta do plano da demonstração estática)."""
     from chiocca.v2.demonstracao_estatica import _fim_do_exercicio

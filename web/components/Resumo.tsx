@@ -7,12 +7,19 @@
 // "Como o motor foi testado"; nada é escrito à mão.
 import Link from "next/link";
 import { data as fdata, decimal, inteiro, pct, periodo } from "@/lib/formato";
+import { ehEndereco, partesDaCitacao } from "@/lib/fonte.mjs";
 import { useIdioma } from "@/lib/idioma";
 import { PRIMEIRO_EXERCICIO } from "@/lib/limites.mjs";
 import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
-import type { Achado, CasoDoGabarito, ComoTestado, Investigacao } from "@/lib/tipos";
+import type { Achado, CasoDoGabarito, ComoTestado, Idioma, Investigacao } from "@/lib/tipos";
 import { Selo, type EstadoSelo } from "./Pecas";
 import { temRegra } from "./Sinais";
+
+/** A citação do gabarito na língua da página: o processo, "julgado em" ou "decided on" e a data no formato do site. */
+function citacaoNaLingua(fonte: string, julgado: string, idioma: Idioma): string {
+  const partes = partesDaCitacao(fonte);
+  return partes ? `${partes.processo}, ${julgado} ${fdata(partes.data, idioma)}` : fonte;
+}
 
 function lista(xs: (string | null)[]): string {
   return xs.filter(Boolean).join("; ");
@@ -50,11 +57,16 @@ export function CartaoCaso({ casos, exercicio }: { casos: CasoDoGabarito[]; exer
               </p>
             )}
             {c.periodo_afetado && exercicio !== undefined && <p>{fmt(dentro ? t.caso_dentro : t.caso_fora, { ex: exercicio })}</p>}
-            {c.fonte && (
+            {c.fonte && ehEndereco(c.fonte) && (
               <p>
                 <a href={c.fonte} rel="noopener noreferrer" target="_blank">
                   {t.caso_fonte}
                 </a>
+              </p>
+            )}
+            {c.fonte && !ehEndereco(c.fonte) && (
+              <p className="caso-fonte-citacao">
+                {t.caso_fonte_citacao}: {citacaoNaLingua(c.fonte, t.caso_fonte_julgado, idioma)}
               </p>
             )}
           </div>

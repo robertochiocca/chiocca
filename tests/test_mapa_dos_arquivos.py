@@ -43,7 +43,12 @@ def test_o_indice_tem_cada_arquivo_guardado_uma_vez_sob_uma_funcao() -> None:
     privado = {x["pasta"] + a for x in linhas if x["repositorio"] == "chiocca-dados-privados" for a in x["arquivos"]}
     assert {"estudo-1/2026-12-15/sinais_empresa_ano.csv", "eua/2026-11-29/empresa_anos.csv.gz",
             "eua/2026-11-29/submissions.zip"} <= privado  # fmt: skip
-    assert sum(len(x["arquivos"]) for x in linhas if x["funcao"] == "estudo-2") == 57
+    # o estudo 2: 57 arquivos até 22/12/2026; pela emenda 6, o cadastro original saiu da vista do estudo-2-dados (a
+    # cópia que vale é a do privado) e entraram a versão sem nomes e a cadeia, em sem-nomes/
+    estudo_2 = {(x["repositorio"], x["pasta"] + a) for x in linhas if x["funcao"] == "estudo-2" for a in x["arquivos"]}
+    assert len(estudo_2) == 58 and ("estudo-2-dados", "brutos/cad_cia_aberta.csv") not in estudo_2
+    assert {("estudo-2-dados", "sem-nomes/cad_cia_aberta.csv"), ("estudo-2-dados", "sem-nomes/cadeia.csv")} <= estudo_2
+    assert "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv" in privado
 
 
 def test_classifica_para_sem_regra_ou_com_duas() -> None:

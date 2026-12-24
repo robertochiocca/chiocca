@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+  "commit": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
   "arquivos": 399,
   "bytes": 138136534,
   "maior": {
@@ -21,9 +21,9 @@
   "iguais_ao_registro": 52
  },
  "privados": {
-  "commit": "5444c68749e134a300cd7dac94cf653b52fe6517",
-  "arquivos": 337,
-  "bytes": 5934197793
+  "commit": "30f2d4513016d6bdee4e83134a9cbbac32267085",
+  "arquivos": 338,
+  "bytes": 5935021264
  },
  "sec": {
   "arquivos": 69,
@@ -2773,6 +2773,27 @@
    "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
    "arquivos": 167,
    "itens_no_privado": 63
+  },
+  "estudo_2_dados": {
+   "data": "2026-12-22",
+   "commit": "aaf1cfa7b997050c9f9e719cc737a640d5b52b7e",
+   "emenda": "emenda 6 ao pré-registro do estudo 2",
+   "fora_da_vista": [
+    {
+     "caminho": "brutos/cad_cia_aberta.csv",
+     "sha256": "bfa32041402a430b8cc1e5237d377554035369f511d0c9c2169a0182b4105d8c",
+     "privado": "cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv"
+    }
+   ],
+   "entraram": [
+    {
+     "caminho": "sem-nomes/cad_cia_aberta.csv",
+     "sha256": "3e04eabf16b9cc117b22df748d5a65536869e6863c2a96a72dd9097cc3b13c03"
+    },
+    {
+     "caminho": "sem-nomes/cadeia.csv"
+    }
+   ]
   }
  },
  "itens": [

@@ -225,3 +225,129 @@ def test_o_resultado_com_o_gabarito_corrigido_so_e_gravado_uma_vez(
     for lang, doc in r1.DOCUMENTOS.items():
         texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
         assert r1.GAB[lang]["titulo"] in texto_doc and sha in texto_doc
+
+
+def test_o_resultado_da_segunda_correcao_do_gabarito_so_e_gravado_uma_vez(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`conferir_trocas_do_gabarito` (BR-19, item 1 da resposta ao relatório de 22/12/2026, à tarde): recusa o que já
+    foi gravado, a falta da primeira correção e qualquer campo fora das trocas, e grava o SHA-256 antes e depois de cada
+    arquivo, com a checagem feita com o gabarito do ramo posto na cópia do commit."""
+    dados = json.loads((RAIZ / r1.JSON).read_text(encoding="utf-8"))
+    dados.pop("gabarito_trocas", None)
+    (tmp_path / r1.JSON).parent.mkdir(parents=True)
+    for doc in r1.DOCUMENTOS.values():
+        (tmp_path / doc).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / r1.JSON).write_text(json.dumps({**dados, "gabarito_trocas": {}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="já está gravado"):
+        r1.conferir_trocas_do_gabarito(tmp_path / "pasta", tmp_path)
+    sem_primeira = {k: v for k, v in dados.items() if k != "gabarito"}
+    (tmp_path / r1.JSON).write_text(json.dumps(sem_primeira), encoding="utf-8")
+    with pytest.raises(SystemExit, match="a primeira correção não está gravada"):
+        r1.conferir_trocas_do_gabarito(tmp_path / "pasta", tmp_path)
+    cab = "caso_id,fonte_principal_url,notas,notas_en\n"
+    antes = {r1.GABARITO: (cab + "a,https://x/anexo-1,n,m\nb,https://y,o,p\n").encode(),
+             r1.GABARITO_CANDIDATOS: (cab + "a,https://x/anexo-1,n,m\n").encode()}  # fmt: skip
+    trocas = {r1.GABARITO: [(2, "fonte_principal_url")], r1.GABARITO_CANDIDATOS: [(2, "fonte_principal_url")]}
+    monkeypatch.setattr(r1, "TROCAS_DO_GABARITO", trocas)
+    monkeypatch.setattr(r1, "gabarito_da_primeira_correcao", lambda raiz, arquivo: antes[arquivo])
+    dados["gabarito"] = {**dados["gabarito"], "sha256_depois": hashlib.sha256(antes[r1.GABARITO]).hexdigest()}
+    (tmp_path / r1.JSON).write_text(json.dumps(dados), encoding="utf-8")
+    (tmp_path / "data").mkdir()
+    citacao = '"PAS CVM 1 (voto, julgado em 01/01/2020; endereço só no README)"'
+    depois = {r1.GABARITO: (cab + f"a,{citacao},n,m\nb,https://y,o,p\n").encode(),
+              r1.GABARITO_CANDIDATOS: (cab + f"a,{citacao},n,m\n").encode()}  # fmt: skip
+    (tmp_path / r1.GABARITO_CANDIDATOS).write_bytes(depois[r1.GABARITO_CANDIDATOS])
+    (tmp_path / r1.GABARITO).write_bytes((cab + f"a,{citacao},n,m\nb,https://y,o,outra\n").encode())
+    with pytest.raises(SystemExit, match="só cobre os campos da segunda correção"):
+        r1.conferir_trocas_do_gabarito(tmp_path / "pasta", tmp_path)
+    (tmp_path / r1.GABARITO).write_bytes(depois[r1.GABARITO])
+    sha = hashlib.sha256(depois[r1.GABARITO]).hexdigest()
+    n = len(dados["entradas"])
+    volta = {"arquivos_registrados": 19, "entradas": n, "sem_nomes": n, "enet": 364, "comparacao": _comparacao([]),
+             "saida_sha256": "c" * 64, "saida_igual": True, "gabarito_sha256": sha}  # fmt: skip
+    recebido: list[bytes | None] = []
+
+    def confere(pasta: Path, raiz: Path, gabarito: bytes | None = None) -> dict[str, Any]:
+        recebido.append(gabarito)
+        return volta
+
+    monkeypatch.setattr(r1, "_confere", confere)
+    texto, ok = r1.conferir_trocas_do_gabarito(tmp_path / "pasta", tmp_path)
+    gravado = json.loads((tmp_path / r1.JSON).read_text(encoding="utf-8"))["gabarito_trocas"]
+    assert ok and recebido == [depois[r1.GABARITO]] and gravado["bate"] and gravado["sha256_lido"] == sha
+    for arquivo in trocas:
+        a = gravado["arquivos"][arquivo]
+        assert a["sha256_antes"] == hashlib.sha256(antes[arquivo]).hexdigest()
+        assert a["sha256_depois"] == hashlib.sha256(depois[arquivo]).hexdigest()
+        assert a["campos"] == [[2, "fonte_principal_url"]]
+    for lang, doc in r1.DOCUMENTOS.items():
+        texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
+        assert r1.TROCAS[lang]["titulo"] in texto_doc and sha in texto_doc
+
+
+def test_o_resultado_da_terceira_correcao_do_gabarito_so_e_gravado_uma_vez(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`conferir_citacoes_do_gabarito` (BR-19, item 2 da resposta ao relatório de 22/12/2026, à noite): recusa o que já
+    foi gravado, a falta da segunda correção, um ponto de partida que não é o da segunda correção e qualquer campo fora
+    das citações, e grava o SHA-256 antes e depois de cada arquivo, com a checagem feita com o gabarito do ramo posto na
+    cópia do commit."""
+    dados = json.loads((RAIZ / r1.JSON).read_text(encoding="utf-8"))
+    dados.pop("gabarito_citacoes", None)
+    (tmp_path / r1.JSON).parent.mkdir(parents=True)
+    for doc in r1.DOCUMENTOS.values():
+        (tmp_path / doc).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / r1.JSON).write_text(json.dumps({**dados, "gabarito_citacoes": {}}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="já está gravado"):
+        r1.conferir_citacoes_do_gabarito(tmp_path / "pasta", tmp_path)
+    sem_segunda = {k: v for k, v in dados.items() if k != "gabarito_trocas"}
+    (tmp_path / r1.JSON).write_text(json.dumps(sem_segunda), encoding="utf-8")
+    with pytest.raises(SystemExit, match="a segunda correção não está gravada"):
+        r1.conferir_citacoes_do_gabarito(tmp_path / "pasta", tmp_path)
+    cab = "caso_id,fonte_principal_url,notas\n"
+    velha = '"PAS CVM 1 (voto, julgado em 01/01/2020; endereço só no README)"'
+    antes = {r1.GABARITO: (cab + f"a,{velha},n\nb,https://y,o\n").encode(),
+             r1.GABARITO_CANDIDATOS: (cab + f"a,{velha},n\n").encode()}  # fmt: skip
+    citacoes = {r1.GABARITO: [(2, "fonte_principal_url")], r1.GABARITO_CANDIDATOS: [(2, "fonte_principal_url")]}
+    monkeypatch.setattr(r1, "CITACOES_DO_GABARITO", citacoes)
+    monkeypatch.setattr(r1, "gabarito_da_segunda_correcao", lambda raiz, arquivo: antes[arquivo])
+    nova = '"PAS CVM 1, julgado em 01/01/2020"'
+    depois = {r1.GABARITO: (cab + f"a,{nova},n\nb,https://y,o\n").encode(),
+              r1.GABARITO_CANDIDATOS: (cab + f"a,{nova},n\n").encode()}  # fmt: skip
+    (tmp_path / "data").mkdir()
+    (tmp_path / r1.GABARITO_CANDIDATOS).write_bytes(depois[r1.GABARITO_CANDIDATOS])
+    (tmp_path / r1.GABARITO).write_bytes(depois[r1.GABARITO])
+    (tmp_path / r1.JSON).write_text(json.dumps(dados), encoding="utf-8")  # a segunda gravada com outro SHA-256
+    with pytest.raises(SystemExit, match="não é o gabarito da segunda correção"):
+        r1.conferir_citacoes_do_gabarito(tmp_path / "pasta", tmp_path)
+    trocas = dados["gabarito_trocas"]
+    trocas["arquivos"] = {a: {**trocas["arquivos"][a], "sha256_depois": hashlib.sha256(antes[a]).hexdigest()}
+                          for a in antes}  # fmt: skip
+    (tmp_path / r1.JSON).write_text(json.dumps(dados), encoding="utf-8")
+    (tmp_path / r1.GABARITO).write_bytes((cab + f"a,{nova},n\nb,https://y,outra\n").encode())
+    with pytest.raises(SystemExit, match="só cobre os campos da terceira correção"):
+        r1.conferir_citacoes_do_gabarito(tmp_path / "pasta", tmp_path)
+    (tmp_path / r1.GABARITO).write_bytes(depois[r1.GABARITO])
+    sha = hashlib.sha256(depois[r1.GABARITO]).hexdigest()
+    n = len(dados["entradas"])
+    volta = {"arquivos_registrados": 19, "entradas": n, "sem_nomes": n, "enet": 364, "comparacao": _comparacao([]),
+             "saida_sha256": "c" * 64, "saida_igual": True, "gabarito_sha256": sha}  # fmt: skip
+    recebido: list[bytes | None] = []
+
+    def confere(pasta: Path, raiz: Path, gabarito: bytes | None = None) -> dict[str, Any]:
+        recebido.append(gabarito)
+        return volta
+
+    monkeypatch.setattr(r1, "_confere", confere)
+    texto, ok = r1.conferir_citacoes_do_gabarito(tmp_path / "pasta", tmp_path)
+    gravado = json.loads((tmp_path / r1.JSON).read_text(encoding="utf-8"))["gabarito_citacoes"]
+    assert ok and recebido == [depois[r1.GABARITO]] and gravado["bate"] and gravado["sha256_lido"] == sha
+    for arquivo in citacoes:
+        a = gravado["arquivos"][arquivo]
+        assert a["sha256_antes"] == hashlib.sha256(antes[arquivo]).hexdigest()
+        assert a["sha256_depois"] == hashlib.sha256(depois[arquivo]).hexdigest()
+        assert a["campos"] == [[2, "fonte_principal_url"]]
+    for lang, doc in r1.DOCUMENTOS.items():
+        texto_doc = (tmp_path / doc).read_text(encoding="utf-8")
+        assert r1.CITACOES[lang]["titulo"] in texto_doc and sha in texto_doc

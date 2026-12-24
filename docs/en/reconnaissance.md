@@ -626,7 +626,7 @@ Under section 5 and amendments 3, 5 and 8, for each case with a valid main-analy
 
 There are 13 rows, with the ground-truth columns plus `motivo_observacao`:
 - **Oi, 2015 and 2016 statements** (PAS 19957.004207/2021-15): no final decision; a commissioner asked for more time on 2026-08-25. `data_publica` = opening of the proceeding in the CVM dataset (2021-05-17).
-- **The 12 companies of the borderline group**, all linked to Alexandre Azambuja and inspected under proceeding RJ2013/9741. The charges are over corporate books, bookkeeping (art. 177, caput) and false registration information (art. 14 of ICVM 480), with no charge on the content of the statements.
+- **The 12 companies of the borderline group**, all linked to the same individual and inspected under proceeding RJ2013/9741. The charges are over corporate books, bookkeeping (art. 177, caput) and false registration information (art. 14 of ICVM 480), with no charge on the content of the statements.
   - No decision gives fiscal years, so the period is empty.
   - With no charge date, `data_publica` is the decision date.
 
@@ -645,9 +645,9 @@ There are 13 rows, with the ground-truth columns plus `motivo_observacao`:
 
   The documents come from ENET, through each row's `Link_Download`. Petrobras: protocols 442523 (2014-10-14), 446273 (2014-11-13), 453469 (2015-01-28), 465027 (2015-04-13) and 466117 (2015-04-22). Via Varejo: 721260, 726118, 746616 and 748459.
 - **J.B. Duarte:** https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-aplica-advertencia-por-alienacoes-de-acoes-em-periodo-de-opa
-- **Fibam, report:** https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2022/20220620_PAS_CVM_19957_009140_2018_18_relatorio_diretor_alexandre_rangel.pdf
+- **Fibam, report:** CVM proceeding SEI 19957.009140/2018-18, decided on 2022-06-21 (address only in the private repository's README, because it carries a person's name)
 - **Taurus, session summary and full decision:** https://conteudo.cvm.gov.br/export/sites/cvm/sancionadores/sancionador/anexos/2020/RJ201413977.pdf
-- **Brasil Brokers:** CVM release and report. https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-julga-acusados-de-descumprimento-de-normas-contabeis-em-demonstracoes-financeiras-de-companhia and https://www.gov.br/cvm/pt-br/assuntos/noticias/anexos/2021/20210315_PAS_CVM_19957_0094152019_96_SP2019_617_relatorio_presidente_marcelo_barbosa.pdf
+- **Brasil Brokers:** CVM release and report. https://www.gov.br/cvm/pt-br/assuntos/noticias/2021/cvm-julga-acusados-de-descumprimento-de-normas-contabeis-em-demonstracoes-financeiras-de-companhia and the report of CVM proceeding 19957.009415/2019-96, decided on 2021-03-16 (address only in the private repository's README, because it carries a person's name)
 - **Borderline group:** the 12 session summaries on the sanctioning-proceedings portal. The links are in `data/casos_em_observacao.csv`.
 - **OCR:** Tesseract 5 (Portuguese), only to read dates in the scanned PDFs of Docas de Imbituba and Taurus.
 

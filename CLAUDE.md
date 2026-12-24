@@ -71,15 +71,24 @@ E mais:
 
 ## Conteúdo
 
-- Nenhum nome, CPF nem contato de pessoa física em nada público (texto, site, PDF, grafo, URL, log, JSON, resultado e
-  arquivos guardados em branch público). Administradores só por cargo e período; auditor pessoa física sem nome;
-  auditores como firmas. Arquivos com nomes só no `chiocca-dados-privados`. O tratamento segue a LGPD.
+- A regra dos nomes (decisão de Roberto de 22/12/2026):
+  - Protegida é qualquer pessoa física ligada a companhias, casos, processos (acusados ou absolvidos), dados ou
+    decisões de reguladores. Ela aparece só pelo cargo (administradores, pelo cargo e pelo período), nunca pelo nome,
+    CPF ou contato, porque qualquer companhia pode ter um alerta e qualquer nome ao lado dela pode parecer acusação.
+  - Vale para tudo o que é público: texto, site, PDF, grafo, URL e nome de arquivo, log, JSON, resultado e arquivos
+    guardados em branch público. Auditor pessoa física sem nome; auditores como firmas.
+  - A única exceção: autores citados como referência acadêmica (por exemplo, Beneish, Bao et al., Kothari, Leone e
+    Wasley, Gow e Ding) podem ser citados pelo nome, e o endereço do repositório público de um deles fica.
+  - Os casos de teste do leitor ficam como estão, com os nomes inventados pela regra do pré-registro do leitor.
+  - Arquivos com nomes só no `chiocca-dados-privados`. O tratamento segue a LGPD.
 - Nenhum ranking nem lista de companhias por alerta.
 - Nunca "fraude" em texto nosso ("irregularidade admitida pela companhia"), e "irregularidade admitida pela
   companhia" só com fonte pública citada, com data.
 - Alerta, não acusação.
 - Nenhuma recomendação de investimento.
 - Frases como "decisão de Roberto" ou "revisão de Roberto" têm de ser literalmente verdadeiras.
+- O e-mail: a regra vale para os arquivos e os logs do projeto; os metadados dos merges feitos por Roberto são
+  assunto dele e não precisam ser levantados de novo (decisão de Roberto de 22/12/2026).
 
 ## Método
 

@@ -1,11 +1,12 @@
 """O código congelado do estudo 2 (a lista e a avaliação secundária do v1 e o braço do v2) não lê nenhuma coluna de
-pessoa do cadastro de companhias abertas (BR-19; rascunho da emenda ao pré-registro do estudo 2, item 6 da resposta de
-Roberto ao relatório de 21/12/2026, à noite). Do cadastro, ele usa só `CD_CVM`, `SIT` e `SETOR_ATIV`, e o SHA-256 do
+pessoa do cadastro de companhias abertas (BR-19; emenda 6 ao pré-registro do estudo 2, registrada em 22/12/2026 com a
+opção (b), decisão de Roberto). Do cadastro, ele usa só `CD_CVM`, `SIT` e `SETOR_ATIV`, e o SHA-256 do
 arquivo inteiro, que vai para o cabeçalho da lista. Dados sintéticos; nenhum arquivo do código congelado muda."""
 
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 from datetime import date
@@ -105,7 +106,7 @@ def test_o_mesmo_resultado_com_o_original_a_versao_sem_nomes_e_so_as_tres_coluna
 
 def test_o_sha256_do_cadastro_vai_para_o_cabecalho_da_lista() -> None:
     """O SHA-256 do arquivo inteiro do cadastro entra no cabeçalho da lista do v1 e da do v2 (`# entrada:`): com a
-    versão sem nomes, esse SHA-256 é outro, e o arquivo da lista também (ponto aberto do rascunho da emenda)."""
+    versão sem nomes, esse SHA-256 é outro, e o arquivo da lista também (por isso a prova (b) da emenda 6)."""
     v1 = (RAIZ / "chiocca/v2/estudo2/lista.py").read_text(encoding="utf-8")
     v2 = (RAIZ / "chiocca/v2/motor_v2/lista.py").read_text(encoding="utf-8")
     assert 'out.append(("cad_cia_aberta.csv", sha256(fontes.pasta / "cad_cia_aberta.csv")))' in v1
@@ -113,21 +114,48 @@ def test_o_sha256_do_cadastro_vai_para_o_cabecalho_da_lista() -> None:
     assert "lista_v1.entradas(fontes, anos, lista)" in v2
 
 
+# O pré-registro do estudo 2 inteiro (PT e EN) antes da emenda 6, no commit 1464068: a emenda só acrescenta.
+ANTES_DA_EMENDA_6 = {
+    "pt": ("docs/pre-registro-estudo-2.md", "\n### Emenda 6 · 22/12/2026 ·",
+           "1225a408f0d511fd39b3f359e7d3724b05c95507fc107178baf1156aef275e5c"),
+    "en": ("docs/en/study-2-preregistration.md", "\n### Amendment 6 · 2026-12-22 ·",
+           "d645e83bcaf5f4101f470795df4549f0402021e6891e1b1280bf3f8ed9243093"),
+}  # fmt: skip
+COMMIT_ESTUDO_2_DADOS = "aaf1cfa7b997050c9f9e719cc737a640d5b52b7e"  # o commit do estudo-2-dados da emenda 6, item 3
+
+
+def _emenda_6(lang: str) -> str:
+    caminho, cabecalho, _ = ANTES_DA_EMENDA_6[lang]
+    return cabecalho + (RAIZ / caminho).read_text(encoding="utf-8").split(cabecalho, 1)[1]
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_a_emenda_6_registrada_sem_mudar_o_resto_do_estudo_2(lang: str) -> None:
+    """Registro de 22/12/2026 (decisão de Roberto, opção (b)): a emenda 6 entra no fim da seção 13, depois da emenda
+    5, e o texto anterior a ela fica igual, byte a byte, ao arquivo de antes do registro."""
+    caminho, cabecalho, sha = ANTES_DA_EMENDA_6[lang]
+    texto = (RAIZ / caminho).read_text(encoding="utf-8")
+    antes = texto.split(cabecalho, 1)[0]
+    assert hashlib.sha256(antes.encode("utf-8")).hexdigest() == sha
+    assert texto.count(cabecalho) == 1 and texto.index(cabecalho) > texto.index("\n## 13. ")
+
+
 @pytest.mark.parametrize(
-    "caminho,frases",
+    "lang,frases",
     [
-        ("docs/estudo-2-emenda-6-rascunho.md",
-         ("**Situação: rascunho, não registrado.**", "Nada mudou", "`CD_CVM`", "`SIT`", "`SETOR_ATIV`",
-          "vale a cópia privada", "ficam como estão")),
-        ("docs/en/study-2-amendment-6-draft.md",
-         ("**Status: draft, not registered.**", "Nothing changed", "`CD_CVM`", "`SIT`", "`SETOR_ATIV`",
-          "the private copy prevails", "stay as they are")),
+        ("pt", ("decisão de Roberto de 22/12/2026", "com a opção (b)", "`CD_CVM`", "`SIT`", "`SETOR_ATIV`",
+                "(a), a prova principal", "(b), a conferência pública", "vale a cópia privada", "ficam como estão",
+                "sem reescrever o histórico e sem force push", "O `estudo_2_manifesto.csv` não muda")),
+        ("en", ("Roberto's decision of 2026-12-22", "with option (b)", "`CD_CVM`", "`SIT`", "`SETOR_ATIV`",
+                "(a), the main proof", "(b), the public check", "the private copy prevails", "stay as they are",
+                "without rewriting history and without force push", "`estudo_2_manifesto.csv` does not change")),
     ],
 )  # fmt: skip
-def test_o_rascunho_da_emenda_cita_os_sha256_do_manifesto_e_da_cadeia(caminho: str, frases: tuple[str, ...]) -> None:
-    """Os SHA-256 do rascunho saem do manifesto do estudo 2 (o original) e da cadeia do inventário (a versão sem nomes
-    e o script); o rascunho diz que nada foi registrado e quais colunas o código lê."""
-    texto = (RAIZ / caminho).read_text(encoding="utf-8")
+def test_a_emenda_6_cita_os_sha256_do_manifesto_e_da_cadeia(lang: str, frases: tuple[str, ...]) -> None:
+    """Os SHA-256 da emenda 6 saem do manifesto do estudo 2 (o original) e da cadeia do inventário (a versão sem
+    nomes e o script); a emenda traz as duas provas e o commit do `estudo-2-dados`, e o aviso do rascunho aponta para
+    a seção 13."""
+    texto = _emenda_6(lang)
     with (RAIZ / "data/estudo_2_manifesto.csv").open(encoding="utf-8") as f:
         original = next(r["sha256"] for r in csv.DictReader(f) if r["arquivo"] == "cad_cia_aberta.csv")
     inv = json.loads((RAIZ / "docs/auditoria/inventario_dados_brutos.json").read_text(encoding="utf-8"))["sem_nomes"]
@@ -135,5 +163,29 @@ def test_o_rascunho_da_emenda_cita_os_sha256_do_manifesto_e_da_cadeia(caminho: s
     for sha in (original, elo["sem_nomes"]["sha256"], inv["script"]["sha256"]):
         assert f"`{sha}`" in texto
     assert elo["original"]["privado"] in texto and elo["sem_nomes"]["caminho"] in texto
+    assert f"`{COMMIT_ESTUDO_2_DADOS}`" in texto and inv["estudo_2_dados"]["commit"] == COMMIT_ESTUDO_2_DADOS
     for frase in frases:
         assert frase in texto, frase
+    aviso = RAIZ / ("docs/estudo-2-emenda-6-rascunho.md" if lang == "pt" else "docs/en/study-2-amendment-6-draft.md")
+    nota = aviso.read_text(encoding="utf-8")
+    assert ("seção 13" if lang == "pt" else "section 13") in nota and "(b)" in nota
+    assert ("rascunho, não registrado" if lang == "pt" else "draft, not registered") not in nota
+
+
+def test_a_conferencia_publica_troca_so_a_linha_do_cadastro() -> None:
+    """Emenda 6, item 4 (b), com dados sintéticos: a lista calculada com a versão sem nomes só difere na linha do
+    SHA-256 do cadastro; trocada essa linha pela do original, os bytes são os mesmos."""
+    from chiocca.v2.estudo2 import lista as lista_v1
+
+    original, sem = "1" * 64, "2" * 64
+    vazia = pd.DataFrame({"status": [], "num_doc": [], "versao": []})
+    entradas = [("dfp_cia_aberta_2024.zip", "a" * 64), ("cad_cia_aberta.csv", original), ("enet/1_con.csv", "b" * 64)]
+    com_original = lista_v1.texto(vazia, "0" * 40, "3.13", "c" * 64, entradas)
+    com_sem = lista_v1.texto(vazia, "0" * 40, "3.13", "c" * 64,
+                             [(n, sem if n == "cad_cia_aberta.csv" else h) for n, h in entradas])  # fmt: skip
+    assert com_sem != com_original
+    linhas = com_sem.decode("utf-8").split("\n")
+    alvo = [i for i, x in enumerate(linhas) if x == f"# entrada: cad_cia_aberta.csv {sem}"]
+    assert len(alvo) == 1
+    linhas[alvo[0]] = f"# entrada: cad_cia_aberta.csv {original}"
+    assert "\n".join(linhas).encode("utf-8") == com_original
