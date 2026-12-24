@@ -28,6 +28,7 @@ PARES = [
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
     ("docs/politica-de-sinais.md", "docs/en/signal-policy.md"),
+    ("docs/estado-do-chiocca-proposta.md", "docs/en/state-of-chiocca-proposal.md"),
     ("docs/funcionarios-nos-dados-da-cvm.md", "docs/en/employees-in-cvm-data.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
