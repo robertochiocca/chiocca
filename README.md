@@ -10,7 +10,7 @@ Antes chamado Chiocca System.
 
 </div>
 
-> **Alerta, não acusação.** Projeto de estudo e portfólio: o sistema emite alertas estatísticos a partir de demonstrações públicas e não é recomendação de investimento. Um alerta diz onde olhar, não que houve fraude.
+> **Alerta, não acusação.** Projeto de estudo e portfólio: o sistema emite alertas estatísticos a partir de demonstrações públicas e não é recomendação de investimento. Um alerta diz onde olhar, não que houve irregularidade.
 
 ## Em 30 segundos
 
@@ -30,7 +30,7 @@ Para uma companhia e uma data, o produto mostra a investigação como era naquel
 
 ## O problema
 
-A base de dados abertos da CVM é atualizada quando uma empresa reapresenta suas demonstrações. Quem baixa hoje o balanço de 2021 da Americanas recebe o número corrigido: o lucro de R$ 544 milhões virou prejuízo de R$ 6,2 bilhões na reapresentação. Testar um detector com o número corrigido é "prever" a fraude olhando a resposta. Aqui, cada cálculo usa só a versão que era pública na data de corte, e a pergunta é: sinais simples teriam alertado para casos reais antes de eles virem a público, e a que custo em alarmes falsos?
+A base de dados abertos da CVM é atualizada quando uma empresa reapresenta suas demonstrações. Quem baixa hoje o balanço de 2021 da Americanas recebe o número corrigido: o lucro de R$ 544 milhões virou prejuízo de R$ 6,2 bilhões na reapresentação. Testar um detector com o número corrigido é acertar olhando a resposta. Aqui, cada cálculo usa só a versão que era pública na data de corte, e a pergunta é: sinais simples teriam alertado para casos reais antes de eles virem a público, e a que custo em alarmes falsos?
 
 ## Demonstração
 

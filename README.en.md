@@ -10,7 +10,7 @@ Formerly called Chiocca System.
 
 </div>
 
-> **Alert, not accusation.** Study and portfolio project: the system issues statistical alerts from public financial statements and is not investment advice. An alert says where to look, not that fraud occurred.
+> **Alert, not accusation.** Study and portfolio project: the system issues statistical alerts from public financial statements and is not investment advice. An alert says where to look, not that any irregularity occurred.
 
 ## In 30 seconds
 
@@ -30,7 +30,7 @@ For a company and a date, the product shows the investigation as it was on that 
 
 ## The problem
 
-The CVM (Brazil's securities regulator) updates its open-data base when a company restates its financial statements. Downloading Americanas' 2021 balance sheet today returns the corrected figure: the R$544 million profit became a R$6.2 billion loss in the restatement. Testing a detector on restated numbers means "predicting" the fraud with the answer in hand. Here, every calculation uses only the version that was public at the cut-off date, and the question is: would simple signals have flagged real cases before they came to light, and at what cost in false alarms?
+The CVM (Brazil's securities regulator) updates its open-data base when a company restates its financial statements. Downloading Americanas' 2021 balance sheet today returns the corrected figure: the R$544 million profit became a R$6.2 billion loss in the restatement. Testing a detector on restated numbers is getting it right by looking at the answer. Here, every calculation uses only the version that was public at the cut-off date, and the question is: would simple signals have flagged real cases before they came to light, and at what cost in false alarms?
 
 ## Demo
 
