@@ -1,6 +1,6 @@
 # State of Chiocca: proposal for the page and the badge
 
-> **Draft for Roberto to review, written on 2026-12-24.** Nothing here is approved or implemented. It answers Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. Documents only: no product code and nothing on the site. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
+> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here.** His eight decisions, of the same date, are in section e. He brought forward the badge code, which the policy left for January; the official publication still depends on his approval. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
 
 ## a) The page text
 
@@ -22,7 +22,7 @@ Chiocca computes accounting manipulation signals for Brazilian listed companies,
 
 - It is not an accusation: an alert does not say that any irregularity occurred.
 - It is not investment advice.
-- It is not a ranking: Chiocca publishes no list of companies ordered by alert.
+- It is not a ranking: Chiocca publishes no ranking and no list of companies in alert. The demo only shows companies from cases that are already public.
 
 #### What is shown
 
@@ -44,9 +44,9 @@ The rules, the cases, the lead time and the limits are in "How the engine was te
 
 #### What is under test
 
-Study 2 tests the same engine (v1), without any change, going forward, on fiscal years 2024 and 2025. The list of alerts was sealed on 2026-11-21, and only its SHA-256 is public.
+Study 2 tests the same engine (v1), without any change, on fiscal years 2024 and 2025, which were left out of study 1. The list of alerts was sealed on 2026-11-21, and only its SHA-256 is public. The 2024 restatements were already public on that date, but, under the pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those of 2025 only appear in the 2026 financial statements.
 
-The test that decides what the product shows is study 2's secondary evaluation, from 2027-05-31. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule.
+The test that decides what the product shows is study 2's secondary evaluation, from 2027-05-31. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule. The test has a limit known from the start: few restatements are expected, and a small difference may not show up in the result.
 
 - If the result has both conclusions together, "positive association" and "the engine separates better than the naive rule", v1 stays as an alert, with the test's numbers alongside.
 - In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule."
@@ -57,15 +57,15 @@ The primary evaluation, which is descriptive, comes after 2030-01-01, with the c
 
 | Badge | Where it is today | What it means |
 | --- | --- | --- |
-| Under test | Engine v1's alert for non-financial companies | It is in study 2, which says whether it stays as an alert |
+| Under test | Engine v1's alert for non-financial companies | It is in study 2, with the criterion written beforehand; the result says whether it stays as an alert |
 | Exploratory | The financial companies' rule (weight of non-recurring gains) | No pre-registered test covers it; it shows as description and raises no alert |
-| Tested | No alert, today | It passed a pre-registered test, done going forward |
+| Tested | No alert, today | It passed a test with the criterion written beforehand, on data left out of its development |
 
 #### Next dates
 
 | Date | What happens |
 | --- | --- |
-| 2027-04-30 | Cut-off for the 2026 financial statements, which carry the 2025 comparative |
+| 2027-04-30 | Cut-off date for the 2026 financial statements, which show whether the 2025 numbers changed |
 | From 2027-05-31 | Study 2's secondary evaluation, in a single session |
 | 2029-12-31 | Last day for a public case to enter study 2 |
 | From 2030-01-01 | Second part of study 2's ground truth frozen; after it, the primary evaluation |
@@ -89,13 +89,17 @@ An alert, not an accusation. Not investment advice.
 | 6 and 26.8 | `docs/resultados_numeros.json`: `acerto.acertados_boba` and `alarmes.nf_boba.inteiro.alarmes_por_acerto` |
 | 2026-11-21 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
 
-**Those not in JSON:**
+**The dates that were not in JSON** go into a JSON of their own, `docs/estado_do_chiocca_datas.json`, with each one's document, section and literal excerpt (Roberto's decision of 2026-12-24), and a test checks each excerpt in its document:
 
-- 2026-11-09, the date of the invariant run: it is in the README and in [temporal storage](temporal-storage.md), not in the invariant's JSON.
-- The naive rule's 10%: the constant `PERCENTIL` in `chiocca/sinais_amostra.py` (0.9), which a test checks against study 1's pre-registration.
-- 2024 and 2025: [study 2's pre-registration](study-2-preregistration.md), section 2, and the constant `ESTUDO_2_EXERCICIOS` in `chiocca/v2/lacre.py`.
-- 2027-05-31: study 2's pre-registration, section 6, and the constant `DATA_MINIMA` of the secondary evaluation script; the product does not import the script, and a test already checks the README's date against it.
-- 2027-04-30, 2029-12-31 and 2030-01-01: only in study 2's pre-registration, sections 4.2 and 6.
+- 2026-11-09, the date of the invariant run: in the README, section "Software correctness"; the test also checks the constant `DATA_DO_INVARIANTE` in `chiocca/v2/textos_readme.py`, which another test already checks against Git;
+- 2027-05-31: in [study 2's pre-registration](study-2-preregistration.md), section 6; the test also checks the constant `DATA_MINIMA` of the secondary evaluation script (the product does not import the script);
+- 2027-04-30: in study 2's pre-registration, section 4.2;
+- 2029-12-31 and 2030-01-01: in study 2's pre-registration, section 6.
+
+**Those that stay outside JSON**, as constants the tests already check:
+
+- The naive rule's 10%: the constant `PERCENTIL` in `chiocca/sinais_amostra.py` (0.9), checked against study 1's pre-registration;
+- 2024 and 2025 (and 2026, the year after 2025): the constant `ESTUDO_2_EXERCICIOS` in `chiocca/v2/lacre.py`, checked against study 2's pre-registration, section 2.
 
 ## b) The badge on each of today's alerts
 
@@ -118,9 +122,9 @@ The badge does not appear in the rules table of "How the engine was tested", whi
 
 **The sentence that explains each badge** (on hovering over or tapping the badge, and on the page):
 
-- **Under test:** "Under test: this rule is in study 2, which tests going forward whether the alerts separate better than a simple leverage rule. The result comes out from 2027-05-31."
+- **Under test:** "Under test: this rule is in study 2, with the criterion written beforehand. The result comes out from 2027-05-31."
 - **Exploratory:** "Exploratory: no pre-registered test covers this rule. It shows as description and raises no alert."
-- **Tested** (for when there is one): "Tested: this rule passed a pre-registered test, done going forward. The numbers are on the State of Chiocca page."
+- **Tested** (for when there is one): "Tested: this rule passed a test with the criterion written beforehand, on data left out of its development. The numbers are on the State of Chiocca page."
 
 ## c) What changes for financial companies
 
@@ -143,7 +147,7 @@ The badge does not appear in the rules table of "How the engine was tested", whi
 | B. The "exploratory" badge in the financial companies' PDF | The 12 PDFs of financial companies; the other 522 come out equal | The financial companies' PDF matches the screen | Changes published PDFs; needs Roberto's decision, like the regeneration of 2026-12-01 |
 | C. The badge in both groups | The 12 of financial companies and the 424 of non-financial companies with v1's rules, 436 in all; and the 4 examples in `docs/exemplos/` | PDF and screen match in everything | Changes most published PDFs and the versioned examples |
 
-**Recommendation, without deciding: option A'.** No published PDF changes, the registered generator does not change, and a new PDF never calls the financial companies' rule an alert. On the screen, next to the PDF link, one line says: "The PDF records study 1's rules and does not carry the badge; see State of Chiocca."
+**Roberto's decision of 2026-12-24: option A'.** No published PDF changes, the registered generator does not change, and a new PDF never calls the financial companies' rule an alert. On the screen, next to the PDF link, one line says: "The PDF records study 1's rules and does not carry the badge; see State of Chiocca."
 
 ## d) The page text after the secondary evaluation
 
@@ -161,6 +165,8 @@ Written now, before any result. The fields in braces come from `docs/estudo_2_se
 >
 > The primary evaluation, which is descriptive, comes after 2030-01-01, with the cases public by 2029-12-31.
 
+In this case, v1's badge becomes "tested" (Roberto's decision of 2026-12-24). In the badge table, v1 moves to the "Tested" row, and the "Under test" row reads "No alert, today".
+
 ### In any other result
 
 > **What was tested**
@@ -175,16 +181,19 @@ Written now, before any result. The fields in braces come from `docs/estudo_2_se
 >
 > The primary evaluation, which is descriptive, comes after 2030-01-01, with the cases public by 2029-12-31.
 
-The sentence "It was not shown that the engine separates better than a simple leverage rule." is the policy's, section 3, unchanged. In this case, the badge table leaves the page, because the product has no alert left; v1's signals show as description, with the sentence in place of the badge.
+The sentence "It was not shown that the engine separates better than a simple leverage rule." is the policy's, section 3. In the edge case, when "the engine separates better than the naive rule" comes out without "positive association", it would contradict the result; so, in that case, the sentence in the text above becomes "It was not shown that the companies in alert restate their financial statements more than the others." (Roberto's decision of 2026-12-24, recorded in the policy, section 3). The exit criterion does not change: v1 stops being an alert all the same.
 
-## e) The implementation plan for January
+In this case, v1's signals show as description, with no badge, only with the sentence (Roberto's decision of 2026-12-24: "exploratory" means that no test covers the rule, and that would not be true). The badge table stays on the page, without v1's row, because the financial companies' rule remains "exploratory".
 
-Only after Roberto's approval and in the order he sets. Nothing is published on the site without his approval.
+## e) The implementation plan
+
+Roberto brought forward to 2026-12-24 the badge code, which the policy left for January. Nothing is published on the official site without his approval; the code first goes to a preview, outside the official site.
 
 **Files that change (none registered):**
 
 - New:
   - `chiocca/v2/estado.py`: the page data, read from the JSON files of section a, and each rule's badge;
+  - `docs/estado_do_chiocca_datas.json`: the page's dates with each one's document, section and excerpt (decision 6);
   - `web/app/estado-do-chiocca/page.tsx`: the page;
   - `web/components/SeloDeProva.tsx`: the badge.
 - Changed:
@@ -197,23 +206,24 @@ Only after Roberto's approval and in the order he sets. Nothing is published on 
   - `web/components/Topo.tsx` and `Rodape.tsx`: the page link;
   - `web/app/como-o-motor-foi-testado/page.tsx`: only the line with the link; the rules table does not change;
   - `docs/contratos.md` and `docs/en/contracts.md`: sections 3, 6 and 7.
+- Left for the official publication round (decisions 7 and 8): the links to the page and to the policy in the README and the update of sections 4 and 6 of the policy.
 
 **Tests:**
 
-- A new test (`tests/test_v2_estado.py`): each number on the page equals the one in its source JSON; the dates match study 2's pre-registration and the script's constant; each rule's badge matches the policy table, section 4; the financial companies' rule never shows as "Alert"; the page does not use the forbidden word and does not mention the US front; PT and EN have the same numbers.
+- A new test (`tests/test_v2_estado.py`): each number on the page equals the one in its source JSON; each date in the dates JSON is, with its excerpt, in the stated document and section, and study 2's dates match the pre-registration and the script's constant; each rule's badge matches the policy table, section 4; the financial companies' rule never shows as "Alert"; the page does not use the forbidden word and does not mention the US front; PT and EN have the same numbers.
 - The API, site contract and static demo tests get the new route and file.
 - On the site, the tests of the badge and of the "Description" state (`node --test`) and the screen test of the new page, in PT and EN.
 - In option A', the route that regenerates the PDFs from the published JSON checks that all 534 come out equal (changed: 0).
 
 **No registered file changes.** These do not change: the freeze records (`docs/*_congelado.json`) and the files they register, among them the engine (`chiocca/sinais/`, `chiocca/sinais_amostra.py`), the study 2 script (`chiocca/v2/estudo2/`), the seal (`chiocca/v2/lacre.py`) and the PDF generator (`chiocca/v2/pdf_simples.py`); the pre-registrations and the amendments; the timestamps; the records of the sealed lists; study 1 (`docs/resultados_numeros.json` and the ground truth). This is confirmed by the existing freeze tests and by each session's automatic report.
 
-**What depends on Roberto's decision:**
+**Roberto's decisions of 2026-12-24:**
 
-1. Approve the page text and the badge sentences, or change them.
-2. The PDF option: A, A' (the recommended one), B or C.
-3. Whether v1's badge becomes "tested" when both conclusions come out together.
-4. In the other result, whether v1's signals carry no badge, with the policy's sentence (as in this draft), or the "exploratory" badge.
-5. Whether the badge goes on its own route and file (as in this draft, without changing the investigations' JSON) or in a new field of each signal, which would change the 534 JSON files and require regenerating the demo.
-6. Whether the dates of section a, which are not in JSON, stay as constants checked by tests or go into a JSON of their own.
-7. Whether the README gets the page's link and the signal policy's link in January (today a test forbids the policy's link in the README).
-8. Whether sections 4 and 6 of the policy, which speak of the badge in the future, are updated when it comes in.
+1. The page text and the badge sentences: approved, with the changes of item 1 of his reply to the report of 2026-12-24.
+2. The PDF: option A'.
+3. v1's badge becomes "tested" if both conclusions come out together.
+4. In another result, v1's signals carry no badge, only the sentence. "Exploratory" means that no test covers the rule, and that would not be true.
+5. The badge goes on its own route and file, without changing the 534 JSON files.
+6. The dates go into a JSON of their own, with each one's document and section and a test against the pre-registration.
+7. The README gets the links to the page and to the policy, only in the official publication round.
+8. Sections 4 and 6 of the policy are updated in the same round.

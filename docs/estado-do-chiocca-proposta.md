@@ -1,6 +1,6 @@
 # Estado do Chiocca: proposta da página e do selo
 
-> **Rascunho para Roberto revisar, escrito em 24/12/2026.** Nada aqui está aprovado nem implementado. Atende ao pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. Só documento: nenhum código do produto e nada no site. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
+> **Escrita em 24/12/2026 como rascunho, a pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. O texto da página e as frases dos selos foram aprovados por Roberto em 24/12/2026, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026, já feitas aqui.** As oito decisões dele, da mesma data, estão na seção e. Ele antecipou o código do selo, que a política deixava para janeiro; a publicação oficial continua dependendo da aprovação dele. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
 
 ## a) O texto da página
 
@@ -22,7 +22,7 @@ O Chiocca calcula sinais de manipulação contábil para as companhias abertas b
 
 - Não é acusação: um alerta não diz que houve irregularidade.
 - Não é recomendação de investimento.
-- Não é ranking: o Chiocca não publica lista de companhias ordenada por alerta.
+- Não é ranking: o Chiocca não publica ranking nem lista de companhias em alerta. A demonstração só mostra companhias de casos que já são públicos.
 
 #### O que está comprovado
 
@@ -44,9 +44,9 @@ As regras, os casos, a antecedência e os limites estão em "Como o motor foi te
 
 #### O que está em teste
 
-O estudo 2 testa o mesmo motor (v1), sem nenhuma mudança, para frente, nos exercícios de 2024 e 2025. A lista de alertas foi lacrada em 21/11/2026, e só o SHA-256 dela é público.
+O estudo 2 testa o mesmo motor (v1), sem nenhuma mudança, nos exercícios de 2024 e 2025, que ficaram fora do estudo 1. A lista de alertas foi lacrada em 21/11/2026, e só o SHA-256 dela é público. As republicações de 2024 já eram públicas nessa data, mas, pela regra do pré-registro, ninguém do projeto as calcula nem olha antes da avaliação. As de 2025 só aparecem nas demonstrações de 2026.
 
-O teste que decide o que o produto mostra é a avaliação secundária do estudo 2, a partir de 31/05/2027. Ela compara as empresas em alerta e as fora de alerta pela chance de republicar as demonstrações do ano com diferença relevante no patrimônio líquido ou no lucro, e faz a mesma conta com a regra boba.
+O teste que decide o que o produto mostra é a avaliação secundária do estudo 2, a partir de 31/05/2027. Ela compara as empresas em alerta e as fora de alerta pela chance de republicar as demonstrações do ano com diferença relevante no patrimônio líquido ou no lucro, e faz a mesma conta com a regra boba. O teste tem um limite conhecido desde o começo: são poucas republicações esperadas, e uma diferença pequena pode não aparecer no resultado.
 
 - Se o resultado tiver as duas conclusões juntas, "associação positiva" e "o motor separa melhor que a regra boba", o v1 continua como alerta, com os números do teste ao lado.
 - Em qualquer outro resultado, o v1 deixa de ser alerta quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento."
@@ -57,15 +57,15 @@ A avaliação primária, descritiva, vem depois de 01/01/2030, com os casos púb
 
 | Selo | Onde está hoje | O que quer dizer |
 | --- | --- | --- |
-| Em teste | O alerta do motor v1 nas não financeiras | Está no estudo 2, que diz se ele continua como alerta |
+| Em teste | O alerta do motor v1 nas não financeiras | Está no estudo 2, com o critério escrito antes; o resultado diz se ele continua como alerta |
 | Exploratório | A regra das financeiras (peso de ganhos não recorrentes) | Nenhum teste pré-registrado a cobre; aparece como descrição e não gera alerta |
-| Testado | Nenhum alerta, hoje | Passou num teste pré-registrado, feito para frente |
+| Testado | Nenhum alerta, hoje | Passou num teste com o critério escrito antes, em dados que ficaram fora do desenvolvimento dele |
 
 #### Próximas datas
 
 | Data | O que acontece |
 | --- | --- |
-| 30/04/2027 | Corte para as demonstrações de 2026, que trazem o comparativo de 2025 |
+| 30/04/2027 | Data de corte das demonstrações de 2026, que mostram se os números de 2025 mudaram |
 | A partir de 31/05/2027 | Avaliação secundária do estudo 2, numa sessão só |
 | 31/12/2029 | Último dia para um caso público entrar no estudo 2 |
 | A partir de 01/01/2030 | Segunda parte do gabarito do estudo 2 congelada; depois dela, a avaliação primária |
@@ -89,13 +89,17 @@ Alerta, não acusação. Não é recomendação de investimento.
 | 6 e 26,8 | `docs/resultados_numeros.json`: `acerto.acertados_boba` e `alarmes.nf_boba.inteiro.alarmes_por_acerto` |
 | 21/11/2026 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
 
-**Os que não estão em JSON:**
+**As datas que não estavam em JSON** vão para um JSON próprio, `docs/estado_do_chiocca_datas.json`, com o documento, a seção e o trecho literal de cada uma (decisão de Roberto de 24/12/2026), e um teste confere cada trecho no documento:
 
-- 09/11/2026, a data da execução do invariante: está no README e em [armazenamento temporal](armazenamento-temporal.md), não no JSON do invariante.
-- 10% da regra boba: a constante `PERCENTIL` de `chiocca/sinais_amostra.py` (0,9), que um teste confere contra o pré-registro do estudo 1.
-- 2024 e 2025: o [pré-registro do estudo 2](pre-registro-estudo-2.md), seção 2, e a constante `ESTUDO_2_EXERCICIOS` de `chiocca/v2/lacre.py`.
-- 31/05/2027: o pré-registro do estudo 2, seção 6, e a constante `DATA_MINIMA` do script da avaliação secundária; o produto não importa o script, e um teste já confere a data do README contra ela.
-- 30/04/2027, 31/12/2029 e 01/01/2030: só no pré-registro do estudo 2, seções 4.2 e 6.
+- 09/11/2026, a data da execução do invariante: no README, seção "Correção do software"; o teste confere também a constante `DATA_DO_INVARIANTE` de `chiocca/v2/textos_readme.py`, que outro teste já confere contra o Git;
+- 31/05/2027: no [pré-registro do estudo 2](pre-registro-estudo-2.md), seção 6; o teste confere também a constante `DATA_MINIMA` do script da avaliação secundária (o produto não importa o script);
+- 30/04/2027: no pré-registro do estudo 2, seção 4.2;
+- 31/12/2029 e 01/01/2030: no pré-registro do estudo 2, seção 6.
+
+**Os que continuam fora de JSON**, como constantes que os testes já conferem:
+
+- 10% da regra boba: a constante `PERCENTIL` de `chiocca/sinais_amostra.py` (0,9), conferida contra o pré-registro do estudo 1;
+- 2024 e 2025 (e 2026, o ano seguinte a 2025): a constante `ESTUDO_2_EXERCICIOS` de `chiocca/v2/lacre.py`, conferida contra o pré-registro do estudo 2, seção 2.
 
 ## b) O selo de cada alerta de hoje
 
@@ -118,9 +122,9 @@ O selo não aparece na tabela das regras de "Como o motor foi testado", que cont
 
 **A frase que explica cada selo** (ao passar o mouse ou tocar no selo, e na página):
 
-- **Em teste:** "Em teste: esta regra está no estudo 2, que testa para frente se os alertas separam melhor que uma regra simples de endividamento. O resultado sai a partir de 31/05/2027."
+- **Em teste:** "Em teste: esta regra está no estudo 2, com o critério escrito antes. O resultado sai a partir de 31/05/2027."
 - **Exploratório:** "Exploratório: nenhum teste pré-registrado cobre esta regra. Ela aparece como descrição e não gera alerta."
-- **Testado** (para quando houver): "Testado: esta regra passou num teste pré-registrado, feito para frente. Os números estão na página Estado do Chiocca."
+- **Testado** (para quando houver): "Testado: esta regra passou num teste com o critério escrito antes, em dados que ficaram fora do desenvolvimento dela. Os números estão na página Estado do Chiocca."
 
 ## c) O que muda com as financeiras
 
@@ -143,7 +147,7 @@ O selo não aparece na tabela das regras de "Como o motor foi testado", que cont
 | B. O selo "exploratório" no PDF das financeiras | Os 12 PDFs das financeiras; os outros 522 saem iguais | O PDF das financeiras fica igual à tela | Muda PDFs publicados; precisa de decisão de Roberto, como a regeração de 01/12/2026 |
 | C. O selo nos dois grupos | Os 12 das financeiras e os 424 das não financeiras com as regras do v1, 436 ao todo; e os 4 exemplos de `docs/exemplos/` | PDF e tela iguais em tudo | Muda a maior parte dos PDFs publicados e os exemplos versionados |
 
-**Recomendação, sem decidir: a opção A'.** Nenhum PDF publicado muda, o gerador registrado não muda, e um PDF novo nunca chama de alerta a regra das financeiras. Na tela, ao lado do link do PDF, uma linha diz: "O PDF registra as regras do estudo 1 e não traz o selo; veja Estado do Chiocca."
+**Decisão de Roberto de 24/12/2026: a opção A'.** Nenhum PDF publicado muda, o gerador registrado não muda, e um PDF novo nunca chama de alerta a regra das financeiras. Na tela, ao lado do link do PDF, uma linha diz: "O PDF registra as regras do estudo 1 e não traz o selo; veja Estado do Chiocca."
 
 ## d) O texto da página depois da avaliação secundária
 
@@ -161,6 +165,8 @@ Escrito agora, antes de qualquer resultado. Os campos entre chaves saem de `docs
 >
 > A avaliação primária, descritiva, vem depois de 01/01/2030, com os casos públicos até 31/12/2029.
 
+Neste caso, o selo do v1 passa a "testado" (decisão de Roberto de 24/12/2026). Na tabela dos selos, o v1 vai para a linha "Testado", e a linha "Em teste" fica com "Nenhum alerta, hoje".
+
 ### Em qualquer outro resultado
 
 > **O que foi testado**
@@ -175,16 +181,19 @@ Escrito agora, antes de qualquer resultado. Os campos entre chaves saem de `docs
 >
 > A avaliação primária, descritiva, vem depois de 01/01/2030, com os casos públicos até 31/12/2029.
 
-A frase "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento." é a da política, seção 3, sem mudança. Neste caso, a tabela dos selos sai da página, porque o produto fica sem alerta; os sinais do v1 aparecem como descrição, com a frase no lugar do selo.
+A frase "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento." é a da política, seção 3. No caso de borda, quando sai "o motor separa melhor que a regra boba" sem "associação positiva", ela contradiria o resultado; por isso, nesse caso, a frase no texto acima passa a ser "Não foi comprovado que as empresas em alerta republicam as demonstrações mais que as outras." (decisão de Roberto de 24/12/2026, registrada na política, seção 3). O critério de saída não muda: o v1 deixa de ser alerta do mesmo jeito.
 
-## e) O plano da implementação em janeiro
+Neste caso, os sinais do v1 aparecem como descrição, sem selo, só com a frase (decisão de Roberto de 24/12/2026: "exploratório" quer dizer que nenhum teste cobre a regra, e isso não seria verdade). A tabela dos selos continua na página, sem a linha do v1, porque a regra das financeiras segue como "exploratório".
 
-Só depois da aprovação de Roberto e na ordem dele. Nada é publicado no site sem a aprovação dele.
+## e) O plano da implementação
+
+Roberto antecipou para 24/12/2026 o código do selo, que a política deixava para janeiro. Nada é publicado no site oficial sem a aprovação dele; o código vai antes para uma prévia, fora do site oficial.
 
 **Arquivos que mudam (nenhum registrado):**
 
 - Novos:
   - `chiocca/v2/estado.py`: os dados da página, lidos dos JSON da seção a, e o selo de cada regra;
+  - `docs/estado_do_chiocca_datas.json`: as datas da página com o documento, a seção e o trecho de cada uma (decisão 6);
   - `web/app/estado-do-chiocca/page.tsx`: a página;
   - `web/components/SeloDeProva.tsx`: o selo.
 - Mudam:
@@ -197,23 +206,24 @@ Só depois da aprovação de Roberto e na ordem dele. Nada é publicado no site 
   - `web/components/Topo.tsx` e `Rodape.tsx`: o link da página;
   - `web/app/como-o-motor-foi-testado/page.tsx`: só a linha com o link; a tabela das regras não muda;
   - `docs/contratos.md` e `docs/en/contracts.md`: seções 3, 6 e 7.
+- Ficam para a rodada da publicação oficial (decisões 7 e 8): os links da página e da política no README e a atualização das seções 4 e 6 da política.
 
 **Testes:**
 
-- Um teste novo (`tests/test_v2_estado.py`): cada número da página é igual ao do JSON de origem; as datas batem com o pré-registro do estudo 2 e com a constante do script; o selo de cada regra bate com a tabela da política, seção 4; a regra das financeiras nunca sai como "Em alerta"; a página não usa a palavra proibida e não fala da frente dos EUA; o PT e o EN têm os mesmos números.
+- Um teste novo (`tests/test_v2_estado.py`): cada número da página é igual ao do JSON de origem; cada data do JSON das datas está, com o trecho, no documento e na seção indicados, e as do estudo 2 batem com o pré-registro e com a constante do script; o selo de cada regra bate com a tabela da política, seção 4; a regra das financeiras nunca sai como "Em alerta"; a página não usa a palavra proibida e não fala da frente dos EUA; o PT e o EN têm os mesmos números.
 - Os testes da API, do contrato do site e da demonstração estática ganham a rota e o arquivo novos.
 - No site, os testes do selo e do estado "Descrição" (`node --test`) e o teste de tela da página nova, em PT e EN.
 - Na opção A', a rota que regera os PDFs dos JSON publicados confere que os 534 saem iguais (mudaram: 0).
 
 **Nenhum arquivo registrado muda.** Não mudam: os registros de congelamento (`docs/*_congelado.json`) nem os arquivos que eles registram, entre eles o motor (`chiocca/sinais/`, `chiocca/sinais_amostra.py`), o script do estudo 2 (`chiocca/v2/estudo2/`), o lacre (`chiocca/v2/lacre.py`) e o gerador de PDF (`chiocca/v2/pdf_simples.py`); os pré-registros e as emendas; os carimbos; os registros das listas lacradas; o estudo 1 (`docs/resultados_numeros.json` e o gabarito). A confirmação é feita pelos testes de congelamento que já existem e pelo relatório automático de cada sessão.
 
-**O que depende de decisão de Roberto:**
+**As decisões de Roberto de 24/12/2026:**
 
-1. Aprovar o texto da página e as frases dos selos, ou mudar.
-2. A opção do PDF: A, A' (a recomendada), B ou C.
-3. Se o selo do v1 passa a "testado" quando as duas conclusões saírem juntas.
-4. No outro resultado, se os sinais do v1 ficam sem selo, com a frase da política (como neste rascunho), ou com o selo "exploratório".
-5. Se o selo vai numa rota e num arquivo próprios (como neste rascunho, sem mudar os JSON das investigações) ou num campo novo de cada sinal, o que mudaria os 534 JSON e exigiria regerar a demonstração.
-6. Se as datas da seção a, que não estão em JSON, ficam como constantes conferidas por teste ou vão para um JSON próprio.
-7. Se o README ganha o link da página e o da política de sinais em janeiro (hoje um teste proíbe o link da política no README).
-8. Se as seções 4 e 6 da política, que falam do selo no futuro, são atualizadas quando ele entrar.
+1. O texto da página e as frases dos selos: aprovados, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026.
+2. O PDF: opção A'.
+3. O selo do v1 passa a "testado" se as duas conclusões saírem juntas.
+4. Em outro resultado, os sinais do v1 ficam sem selo, só com a frase. "Exploratório" quer dizer que nenhum teste cobre a regra, e isso não seria verdade.
+5. O selo fica em rota e arquivo próprios, sem mudar os 534 JSON.
+6. As datas vão para um JSON próprio, com o documento e a seção de cada uma e um teste contra o pré-registro.
+7. O README ganha os links da página e da política, só na rodada da publicação oficial.
+8. As seções 4 e 6 da política são atualizadas na mesma rodada.
