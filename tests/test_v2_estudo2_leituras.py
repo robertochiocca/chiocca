@@ -8,6 +8,7 @@ import subprocess
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import numpy as np
@@ -221,12 +222,21 @@ def test_so_roda_com_o_resultado_gravado_num_commit(tmp_path: Path) -> None:
         le.commit_do_resultado(arquivo, tmp_path)
 
 
-def test_nao_roda_antes_de_2027_nem_sem_o_resultado(monkeypatch: pytest.MonkeyPatch) -> None:
+def _no_python(monkeypatch: pytest.MonkeyPatch, *versao: int) -> None:
+    """O script como se rodasse nessa versão do Python: a suíte também roda no 3.12, e o estudo só aceita o 3.13."""
+    monkeypatch.setattr(le, "sys", SimpleNamespace(version_info=versao))
+
+
+def test_nao_roda_antes_de_2027_nem_em_outro_python_nem_sem_o_resultado(monkeypatch: pytest.MonkeyPatch) -> None:
     assert le.hoje() == date.today() and not le.SAIDA.exists()
     monkeypatch.setattr(le, "hoje", lambda: date(2027, 5, 30))
     with pytest.raises(SystemExit, match="2027-05-31"):
         le.main([])
     monkeypatch.setattr(le, "hoje", lambda: date(2027, 5, 31))
+    _no_python(monkeypatch, 3, 12)
+    with pytest.raises(SystemExit, match="Python 3.13"):
+        le.main([])
+    _no_python(monkeypatch, 3, 13)
     assert not secundaria.SAIDA.exists()  # a avaliação secundária ainda não rodou
     with pytest.raises(SystemExit, match="gravado num commit"):
         le.main([])
@@ -250,6 +260,7 @@ def test_a_execucao_inteira_com_dados_ficticios(
     for nome, r in resultados.items():
         (tmp_path / f"{nome}.json").write_text(json.dumps(r), encoding="utf-8")
     monkeypatch.setattr(le, "hoje", lambda: date(2027, 6, 1))
+    _no_python(monkeypatch, 3, 13)
     monkeypatch.setattr(le, "RESULTADOS", {n: tmp_path / f"{n}.json" for n in ("v1", "v2")})
     monkeypatch.setattr(le, "commit_do_resultado", lambda arquivo: "a" * 40)
     monkeypatch.setattr(le.lista_v1, "ler", lambda conteudo: lista_1)
@@ -272,7 +283,7 @@ def test_a_execucao_inteira_com_dados_ficticios(
 
 def test_o_script_esta_registrado_e_o_que_ele_importa_ja_estava_congelado() -> None:
     gravado = json.loads(le.REGISTRO.read_text(encoding="utf-8"))
-    assert gravado == le.registro_do_script()
+    assert gravado == le.registro_do_script() | {"python": "3.13"}  # a suíte também roda no 3.12
     assert gravado["congelado_em"] == "2026-12-25" and date.fromisoformat(gravado["congelado_em"]) < date(2027, 5, 31)
     congelados: dict[str, str] = {}
     for nome in ("estudo_2_codigo_congelado.json", "motor_v2_codigo_congelado.json"):
