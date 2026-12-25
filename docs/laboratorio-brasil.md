@@ -8,6 +8,7 @@
 - Dados: exercícios brasileiros até 2023 e versões entregues até 31/12/2024, sempre pelos leitores versionados, também nas explorações (achado BR-17 do [registro de achados](auditoria/registro-de-achados.md)). Nenhum dado reservado é lido.
 - Nenhuma célula com menos de 5 companhias, e nenhuma lista nem ordem de companhias por alerta.
 - Cada experimento tem uma ficha, em `docs/laboratorio/brasil/` (PT) e `docs/en/lab/brazil/` (EN), gerada de um JSON por `python -m chiocca.laboratorio.ficha_br --documentos`. Nada roda antes da aprovação de Roberto.
+- **As fichas vêm em pacote** (decisão de Roberto de 25/12/2026): várias podem esperar a aprovação ao mesmo tempo. Elas rodam uma por vez, na ordem da fila: uma ficha só roda depois do resultado e do relatório curto das aprovadas antes dela.
 
 ## Na fila
 
@@ -17,6 +18,10 @@
   - **Reage, mas não se sabe se é seletivo:** com a taxa antes perto de 50% (49,88% no universo; 58,51%, 49,80% e 45,57% nas elegíveis da despesa, da receita e da margem), o resultado diz que o alerta do v1 brasileiro reage à manipulação, mas não que ele seja seletivo. Fica como observação para a próxima versão, sem mudar nada agora.
   - **A margem:** a receita fictícia é 11,9 vezes o lucro injetado na mediana. Os números da margem não se comparam com os da receita no mesmo tamanho, como o relatório diz.
   - **O universo:** as 6.710 linhas, contra as 6.704 empresa-anos do estudo 1 (6 pares de companhia e exercício com duas datas de referência), ficam registradas como estão no relatório.
+- **BR-EXP-003 · Três candidatas para o v3, com 10% de alertas por exercício** ([ficha v1](laboratorio/brasil/BR-EXP-003-v1.md)): escrita em 25/12/2026, antes de o BR-EXP-002 rodar, para ninguém escolher sinal depois de ver resultado. Espera a aprovação de Roberto; não rodou.
+- **BR-EXP-002 · O alerta do v1 contra as republicações de 2010 a 2022** ([ficha v1](laboratorio/brasil/BR-EXP-002-v1.md)): desenho aprovado por Roberto em 25/12/2026, com as palavras dele na ficha. O que o desenho não diz está escrito nela: cada forma de contar é calculada, e a leitura só vale se for a mesma em todas. Rodou em 25/12/2026, duas vezes, com a mesma semente, porque a saída da primeira deixava deduzir duas contagens de 1 a 4: o [resultado](laboratorio/brasil/resultados/BR-EXP-002-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-002-v1.md). Não ligado: dentro dos decis de alavancagem, as companhias em alerta do v1 não têm mais quedas que as outras, além do erro da conta (z de 1,32, contra o 1,645 pedido). Pela leitura escrita antes, o v3 precisa de outros sinais. A decisão sobre o resultado é de Roberto.
+- **BR-EXP-004 · A dívida escondida e o atraso a fornecedor, injetados por nós** ([ficha v1](laboratorio/brasil/BR-EXP-004-v1.md)): desenho aprovado por Roberto em 25/12/2026, com as palavras dele na ficha. É só injeção sintética, sem cruzar com nenhum caso nem republicação, e mostra o que cada sinal do v1 enxerga. Rodou em 25/12/2026, depois de o BR-EXP-002 terminar: o [resultado](laboratorio/brasil/resultados/BR-EXP-004-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-004-v1.md). O juro implícito vê pouco a dívida escondida por um ano (com 40% dela escondidos, 24% das empresa-anos que não disparavam passam a disparar) e mais a escondida por dois anos seguidos (53%). A decisão sobre o resultado é de Roberto.
+- **BR-EXP-005 · O crescimento forte e o alerta repetido, contra as quedas de 2011 a 2016** ([ficha v1](laboratorio/brasil/BR-EXP-005-v1.md)): escrita em 25/12/2026, depois do resultado do BR-EXP-002, nos moldes do US-EXP-009, para procurar de onde vêm os alarmes falsos do v1. Não mede nenhuma candidata do BR-EXP-003 e não usa os exercícios de 2018 a 2022. Espera a aprovação de Roberto; não rodou.
 
 ## Parado, sem ficha
 
@@ -28,3 +33,9 @@
   - pela regra dos dados, só 65 companhias têm o número em dois exercícios seguidos;
   - a data da contagem não é conhecida.
 - **Quando volta a ser considerado:** só quando a regra dos dados permitir pelo menos três exercícios seguidos com o número e a data da contagem tiver sido conferida nos próprios formulários.
+
+### Parecer do auditor
+
+- **A ideia:** usar o parecer do auditor (ressalva, abstenção, parecer adverso ou ênfase) como sinal.
+- **Decisão de Roberto de 25/12/2026:** o parecer só poderá ser testado em exercícios novos. Na revisão externa daquele dia, ele foi cruzado com a republicação sem ficha aprovada (achado BR-21 do [registro de achados](auditoria/registro-de-achados.md)).
+- **Quando volta a ser considerado:** com exercícios que a revisão não cobriu, e com uma ficha aprovada antes. Quais foram os exercícios da revisão ainda precisa ser escrito.

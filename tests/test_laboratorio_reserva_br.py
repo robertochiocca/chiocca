@@ -145,6 +145,44 @@ def test_o_resultado_do_estudo_1_so_de_2010_a_2023_e_recusado_se_falta(
         reserva_br.le_sinais_do_estudo_1(tmp_path / "sinais_empresa_ano.csv.nao")
 
 
+def test_o_alerta_do_v2_so_de_2010_a_2023_e_recusado_se_falta(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """O BR-EXP-002 (25/12/2026) lê o alerta do v2 de um arquivo guardado: o laboratório não importa o código do v2."""
+    assert reserva_br.ALERTAS_DO_V2 == RAIZ / "resultados" / "motor_v2_por_empresa_ano.csv"
+    caminho = tmp_path / "motor_v2_por_empresa_ano.csv"
+    pd.DataFrame({"exercicio": [2009, 2010, 2023, 2024], "cd_cvm": ["001", "002", "003", "004"],
+                  "em_alerta": [True, False, True, True]}).to_csv(caminho, index=False)  # fmt: skip
+    abertos = _registra_leituras(monkeypatch)
+    t = reserva_br.le_alertas_do_v2(caminho)
+    assert list(t.exercicio) == [2010, 2023] and list(t.cd_cvm) == ["002", "003"]
+    assert list(t.em_alerta) == [False, True] and abertos == ["motor_v2_por_empresa_ano.csv"]
+    with pytest.raises(SystemExit, match="falta nao_ha.csv"):
+        reserva_br.le_alertas_do_v2(tmp_path / "nao_ha.csv")
+
+
+def test_a_republicacao_so_com_a_dfp_seguinte_dentro_do_lacre(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A contagem versionada (`republicacoes.empresa_anos`) recebe só as empresa-anos do lacre; um exercício de 2023 em
+    diante, cuja DFP seguinte é lacrada, é recusado antes de abrir qualquer arquivo."""
+    base = _base(tmp_path)
+    abertos = _registra_leituras(monkeypatch)
+    colunas = ["exercicio", "cd_cvm", "dt_refer"]
+    for ano in (2009, 2023, 2024):
+        with pytest.raises(SystemExit, match="sem a DFP seguinte dentro do lacre"):
+            reserva_br.le_republicacoes(pd.DataFrame([(ano, "100", f"{ano}-12-31")], columns=colunas), base)
+    assert abertos == []
+    recebido: dict[str, Any] = {}
+
+    def conta(avaliadas: pd.DataFrame, tabela: pd.DataFrame, pasta: Path) -> pd.DataFrame:
+        recebido.update(avaliadas=avaliadas, tabela=tabela, pasta=pasta)
+        return avaliadas.assign(situacao="ok")
+
+    monkeypatch.setattr(reserva_br.republicacoes, "empresa_anos", conta)
+    dada = pd.DataFrame([(2022, "100", "2022-12-31")], columns=colunas)
+    assert list(reserva_br.le_republicacoes(dada, base).situacao) == ["ok"]
+    assert recebido["avaliadas"] is dada and recebido["pasta"] == base
+    assert sorted(recebido["tabela"].exercicio) == [2011, 2023] and "200" not in set(recebido["tabela"].cd_cvm)
+    assert abertos == ["empresa_ano.csv"]
+
+
 def _nomes(caminho: Path) -> tuple[set[str], set[str], set[str]]:
     """Os módulos importados; os nomes usados (com os atributos qualificados, como `sinais_amostra.calcula`); e os
     textos."""
@@ -166,7 +204,10 @@ def _nomes(caminho: Path) -> tuple[set[str], set[str], set[str]]:
     return importados, usados, textos
 
 
-EXPERIMENTO = [RAIZ / "chiocca" / "laboratorio" / "brasil" / n for n in ("br_exp_001.py", "br_exp_001_textos.py")]
+PASTA = RAIZ / "chiocca" / "laboratorio" / "brasil"
+EXPERIMENTO = [PASTA / n for n in ("br_exp_001.py", "br_exp_001_textos.py")]
+EXPERIMENTO_2 = [PASTA / n for n in ("br_exp_002.py", "br_exp_002_textos.py")]
+EXPERIMENTO_4 = [PASTA / n for n in ("br_exp_004.py", "br_exp_004_textos.py")]
 
 
 def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
@@ -175,7 +216,7 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     proibidos = {"read_csv", "read_parquet", "read_table", "read_json", "ZipFile", "sinais_amostra.calcula",
                  "sinais_amostra.main", "sinais_amostra.BASE", "monta", "BASE", "BRUTOS", "Fontes", "armazem",
                  "tabelas_cvm", "montar_base", "montar_base_ate_2023", "como_era"}  # fmt: skip
-    for p in EXPERIMENTO:
+    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4]:
         importados, usados, textos = _nomes(p)
         assert not usados & proibidos, (p.name, usados & proibidos)
         assert "zipfile" not in importados and not any("data/base" in x or "brutos" in x for x in textos), p.name
@@ -184,11 +225,19 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     _, usados, _ = _nomes(EXPERIMENTO[0])
     assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
             "reserva_br.sha_da_base", "reserva_br.le_sinais_do_estudo_1"} <= usados  # fmt: skip
+    _, usados, _ = _nomes(EXPERIMENTO_2[0])
+    assert {"reserva_br.confere_entradas", "reserva_br.le_sinais_do_estudo_1", "reserva_br.le_alertas_do_v2",
+            "reserva_br.le_republicacoes"} <= usados  # fmt: skip
+    _, usados, _ = _nomes(EXPERIMENTO_4[0])
+    assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
+            "reserva_br.le_sinais_do_estudo_1"} <= usados  # fmt: skip
+    assert "reserva_br.le_republicacoes" not in usados  # só injeção: sem cruzar com nenhum caso nem republicação
 
 
 def test_o_experimento_nao_importa_o_estudo_2_nem_o_motor_v2() -> None:
     """Ficha, decisão 1: o módulo do experimento não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2."""
-    for p in [*EXPERIMENTO, RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"]:
+    reserva = RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"
+    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, reserva]:
         importados, _, _ = _nomes(p)
         assert not [m for m in importados if "estudo2" in m or "motor_v2" in m or m.startswith("chiocca.eua")], p.name
 

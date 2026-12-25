@@ -333,6 +333,10 @@ def test_copiar_sem_dado_de_pessoa_no_actions_e_com_os_originais_no_ambiente_do_
     assert r.sem_os_originais(brutos)
     assert json.loads((brutos / r.MARCA_SEM_NOMES).read_text(encoding="utf-8")) == {
         "sem_nomes": ["cad_cia_aberta.csv"], "fora": ["fre_cia_aberta_2020.zip"]}  # fmt: skip
+    # o passo seguinte do job, com o que o copiar deixou (os dois em sequência, como a execução de 25/12/2026 pedia)
+    assert r.conferir(brutos, registro) == {"iguais_ao_manifesto": 1, "diferentes_do_manifesto": [],
+                                            "sem_linha_no_manifesto": [], "versoes_sem_nomes": 1,
+                                            "so_no_ambiente_do_agente": 1}  # fmt: skip
     priv = tmp_path / "privados"
     for n, b in (("cvm/dados-abertos/cadastro/2026-11-23/cad_cia_aberta.csv", b"CAD"),
                  ("cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip", b"FRE")):  # fmt: skip
@@ -341,9 +345,41 @@ def test_copiar_sem_dado_de_pessoa_no_actions_e_com_os_originais_no_ambiente_do_
     c = r.copiar(db, brutos, registro, privados=priv, cadeia=cadeia)
     assert (c["arquivos"], c["sem_nomes"], c["do_privado"], c["so_no_ambiente_do_agente"]) == (3, 0, 2, 0)
     assert (brutos / "cad_cia_aberta.csv").read_bytes() == b"CAD" and not r.sem_os_originais(brutos)
+    assert r.conferir(brutos, registro)["iguais_ao_manifesto"] == 3
     (priv / "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2020.zip").write_bytes(b"outro")
     with pytest.raises(SystemExit, match=r"fre_cia_aberta_2020\.zip: a cópia \(privado\) não confere"):
         r.copiar(db, tmp_path / "outra", registro, privados=priv, cadeia=cadeia)
+
+
+def test_conferir_sem_os_originais_conta_a_parte_o_que_o_copiar_declarou(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A falha da execução de 25/12/2026: sem os originais (BR-19), o FRE e o IPE não entram no job, e o `conferir`
+    pedia os dois. O que a marca do `copiar` declara sai à parte; o que falta sem estar na marca ainda para o passo."""
+    nomes = ["cad_cia_aberta.csv", "fre_cia_aberta_2010.zip", "meta_cad_cia_aberta.txt", "meta_dfp_cia_aberta_txt.zip"]
+    monkeypatch.setattr(r, "urls", lambda: [f"https://x/{n}" for n in nomes])
+    brutos, manifesto = tmp_path / "brutos", tmp_path / "manifesto_brutos.csv"
+    brutos.mkdir()
+    for n, b in ((nomes[0], b"SEM"), (nomes[2], b"META"), (nomes[3], b"OUTRO")):
+        (brutos / n).write_bytes(b)
+    sha = [hashlib.sha256(b).hexdigest() for b in (b"CAD", b"FRE", b"META", b"DFP")]
+    linhas = [f"{n},{s}\n" for n, s in zip(nomes, sha, strict=True)]
+    manifesto.write_text("arquivo,sha256\n" + "".join(linhas), encoding="utf-8")
+    marca = brutos / r.MARCA_SEM_NOMES
+    marca.write_text(json.dumps({"sem_nomes": nomes[:1], "fora": nomes[1:2]}), encoding="utf-8")
+    esperado = {"iguais_ao_manifesto": 1, "diferentes_do_manifesto": nomes[3:], "sem_linha_no_manifesto": [],
+                "versoes_sem_nomes": 1, "so_no_ambiente_do_agente": 1}  # fmt: skip
+    assert r.conferir(brutos, manifesto) == esperado
+    # o que falta sem estar na marca para o passo, com o nome e sem traceback
+    marca.write_text(json.dumps({"sem_nomes": nomes[:1], "fora": []}), encoding="utf-8")
+    with pytest.raises(SystemExit, match=r"fre_cia_aberta_2010\.zip"):
+        r.conferir(brutos, manifesto)
+    # com os originais (sem a marca), tudo é comparado, como antes
+    marca.unlink()
+    (brutos / nomes[1]).write_bytes(b"FRE")
+    c = r.conferir(brutos, manifesto)
+    assert (c["iguais_ao_manifesto"], c["diferentes_do_manifesto"]) == (2, [nomes[0], nomes[3]])
+    assert (c["versoes_sem_nomes"], c["so_no_ambiente_do_agente"]) == (0, 0)
 
 
 def test_o_diagnostico_dos_exemplos_so_roda_com_os_originais(

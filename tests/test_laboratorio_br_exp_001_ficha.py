@@ -68,7 +68,7 @@ def _texto(f: dict[str, Any], lingua: str) -> str:
 def test_a_ficha_aprovada_com_os_dois_ajustes_e_sem_o_desfecho() -> None:
     f = _ficha()
     assert ficha_br.problemas_da_ficha(f, FICHA.name) == []
-    assert [p.name for p, _ in ficha_br.fichas()] == [FICHA.name]
+    assert [p.name for p, _ in ficha_br.fichas()][0] == FICHA.name  # a primeira da fila
     assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-001", 1, 1)
     assert f["exercicios"] == {"de": 2010, "ate": lacre.ULTIMO_EXERCICIO_LIBERADO} == {"de": 2010, "ate": 2023}
     assert f["usa_desfecho"] is False and f["usa_aaer"] is False
@@ -90,7 +90,7 @@ def test_a_ficha_aprovada_com_os_dois_ajustes_e_sem_o_desfecho() -> None:
     assert f["entradas"] == {k: ficha_br.sha_registrado(k) for k in ficha_br.ENTRADAS}
     # depois da aprovação, o módulo e o comando do Brasil; nada do Brasil no comando dos EUA
     assert not any(k.startswith("BR-") for k in eua.EXPERIMENTOS)
-    assert brasil.EXPERIMENTOS == {"BR-EXP-001": "br_exp_001"}
+    assert brasil.EXPERIMENTOS["BR-EXP-001"] == "br_exp_001"
     assert sorted(p.name for p in (RAIZ / "chiocca" / "laboratorio").rglob("br_exp_001*.py")) == [
         "br_exp_001.py", "br_exp_001_diagnostico.py", "br_exp_001_textos.py"]  # fmt: skip
 

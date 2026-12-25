@@ -11,7 +11,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from chiocca.formato import data
-from chiocca.v2 import leitura_exibicao
+from chiocca.v2 import estado, leitura_exibicao
 from chiocca.v2.contexto import ROTULOS_F
 from chiocca.v2.exibicao import com_sinal_de_menos, decimal, inteiro, pct
 from chiocca.v2.pdf_simples import gerar_pdf, paginar
@@ -28,6 +28,7 @@ T: dict[str, dict[str, Any]] = {
         "risco": "# Risco financeiro (só contexto)", "qualidade": "# Qualidade financeira (só contexto)",
         "valor": "Valor", "alerta": "Alerta pela regra do estudo 1", "regra": "Regra",
         "sim": "sim", "nao": "não", "nao_dispara": "não dispara alerta",
+        "exploratoria": "acima do corte da regra exploratória (não gera alerta)",
         "pct_setor": "Percentil no setor e ano", "pct_grupo": "Percentil no grupo e ano",
         "historico": "Histórico da própria empresa", "confianca": "Confiança nos dados",
         "alternativas": "Explicações alternativas", "no_produto": "No produto",
@@ -76,6 +77,7 @@ T: dict[str, dict[str, Any]] = {
         "risco": "# Financial risk (context only)", "qualidade": "# Financial quality (context only)",
         "valor": "Value", "alerta": "Alert by the study 1 rule", "regra": "Rule",
         "sim": "yes", "nao": "no", "nao_dispara": "does not trigger alerts",
+        "exploratoria": "above the exploratory rule's cut-off (raises no alert)",
         "pct_setor": "Percentile in sector and year", "pct_grupo": "Percentile in group and year",
         "historico": "The company's own history", "confianca": "Confidence in the data",
         "alternativas": "Alternative explanations", "no_produto": "In the product",
@@ -197,6 +199,8 @@ def linhas(inv: dict[str, Any]) -> list[str]:
     out += ["", t["manipulacao"]]
     for a in ach.get("possivel_manipulacao", []):
         alerta = t["nao_dispara"] if a["alerta_v1"] is None else t["sim"] if a["alerta_v1"] else t["nao"]
+        if a["alerta_v1"] and not estado.gera_alerta(a["sinal"]):  # opção A' (decisão de Roberto de 24/12/2026)
+            alerta = t["exploratoria"]
         u = a["unidade"]
         out += ["", f"{a['rotulo']}", f"  {t['valor']}: {_valor(a['valor'], lang, u)}"]  # o rótulo, sem o código
         if a.get("componente_de"):  # componente do M-score: não tem regra nem alerta próprios

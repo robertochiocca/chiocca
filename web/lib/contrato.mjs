@@ -164,6 +164,28 @@ export function validaComoTestado(c) {
   return problemas;
 }
 
+/** Estado do Chiocca (decisões de Roberto de 24/12/2026): os números da página, as datas e o selo de cada regra do
+ * estudo 1. A regra que não está num teste pré-registrado (selo "exploratorio") nunca gera alerta. */
+export function validaEstado(e) {
+  const problemas = [];
+  if (!tem(e, ["invariante", "reproducao_do_estudo_1", "estudo_1", "estudo_2", "regras", "datas", "selos", "aviso"],
+    "estado", problemas)) return problemas;
+  tem(e.estudo_1, ["acertados", "acertaveis", "esperado_ao_acaso", "p_ao_acaso", "taxa_de_alerta_nao_financeiras",
+    "alarmes_por_acerto_nf", "regra_boba"], "estado.estudo_1", problemas);
+  tem(e.estudo_2, ["exercicios", "ano_das_demonstracoes_seguintes", "lista_lacrada_em"], "estado.estudo_2", problemas);
+  if (!Array.isArray(e.regras) || e.regras.length !== 4) problemas.push("estado: as quatro regras do estudo 1");
+  else
+    for (const r of e.regras) {
+      if (!["em_teste", "exploratorio", "testado"].includes(r.selo)) problemas.push(`estado: selo desconhecido em ${r.sinal}`);
+      if (r.gera_alerta !== (r.selo === "em_teste" || r.selo === "testado"))
+        problemas.push(`estado: ${r.sinal} com selo ${r.selo} e gera_alerta ${r.gera_alerta}`);
+    }
+  if (!Array.isArray(e.datas) || e.datas.some((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d.data ?? "")))
+    problemas.push("estado: datas fora do formato");
+  avisoOk(e.aviso, problemas, "estado");
+  return problemas;
+}
+
 /** Normaliza para a ordem alfabética (como chiocca/v2/busca.py): sem acento, minúsculas, espaços simples. */
 function chaveAlfabetica(s) {
   return String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();

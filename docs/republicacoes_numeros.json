@@ -1,0 +1,405 @@
+{
+ "gerado_por": "python -m chiocca.v2.republicacoes",
+ "o_que_e": "as republicações de 2010 a 2022 nas não financeiras avaliadas pelo v1, pela regra da seção 7.2 do pré-registro do estudo 2, e o poder do teste de 2027; nada cruza alerta com republicação",
+ "pedido": "decisão de Roberto de 25/12/2026, item 5",
+ "entradas": {
+  "data/base/empresa_ano.csv": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "data/base/contas_2010.csv.gz": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "data/base/contas_2011.csv.gz": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "data/base/contas_2012.csv.gz": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "data/base/contas_2013.csv.gz": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "data/base/contas_2014.csv.gz": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "data/base/contas_2015.csv.gz": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "data/base/contas_2016.csv.gz": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "data/base/contas_2017.csv.gz": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "data/base/contas_2018.csv.gz": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+  "data/base/contas_2019.csv.gz": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+  "data/base/contas_2020.csv.gz": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+  "data/base/contas_2021.csv.gz": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+  "data/base/contas_2022.csv.gz": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+  "data/base/contas_2023.csv.gz": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+  "resultados/sinais_empresa_ano.csv": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ },
+ "referencia_da_revisao_externa": {
+  "comparadas": 5623,
+  "republicacoes": 275,
+  "erro_de_escala": 40,
+  "queda": 166,
+  "so_aumento": 69
+ },
+ "contagem": {
+  "avaliadas_pelo_v1": 6108,
+  "sem_a_dfp_seguinte_comparavel": 485,
+  "companhias": 807,
+  "companhias_com_republicacao": 207,
+  "regra_larga": 1012,
+  "de_2010_a_2022": {
+   "exercicios": [
+    2010,
+    2022
+   ],
+   "comparadas": 5623,
+   "republicacoes": 275,
+   "grupos": {
+    "erro_de_escala": 35,
+    "queda": 169,
+    "so_aumento": 71
+   },
+   "taxas": {
+    "todas": 0.04890627778765783,
+    "sem_erro_de_escala": 0.04268184243286502,
+    "queda": 0.03005513071314245
+   }
+  },
+  "de_2013_a_2022": {
+   "exercicios": [
+    2013,
+    2022
+   ],
+   "comparadas": 4487,
+   "republicacoes": 169,
+   "grupos": {
+    "erro_de_escala": 25,
+    "queda": 101,
+    "so_aumento": 43
+   },
+   "taxas": {
+    "todas": 0.03766436371740584,
+    "sem_erro_de_escala": 0.03209271227991977,
+    "queda": 0.022509471807443726
+   }
+  },
+  "por_exercicio": {
+   "2010": {
+    "comparadas": 361,
+    "republicacoes": 23
+   },
+   "2011": {
+    "comparadas": 381,
+    "republicacoes": 23
+   },
+   "2012": {
+    "comparadas": 394,
+    "republicacoes": 60
+   },
+   "2013": {
+    "comparadas": 403,
+    "republicacoes": 11
+   },
+   "2014": {
+    "comparadas": 401,
+    "republicacoes": 12
+   },
+   "2015": {
+    "comparadas": 407,
+    "republicacoes": 11
+   },
+   "2016": {
+    "comparadas": 407,
+    "republicacoes": 16
+   },
+   "2017": {
+    "comparadas": 414,
+    "republicacoes": 16
+   },
+   "2018": {
+    "comparadas": 409,
+    "republicacoes": 22
+   },
+   "2019": {
+    "comparadas": 426,
+    "republicacoes": 25
+   },
+   "2020": {
+    "comparadas": 512,
+    "republicacoes": 21
+   },
+   "2021": {
+    "comparadas": 549,
+    "republicacoes": 18
+   },
+   "2022": {
+    "comparadas": 559,
+    "republicacoes": 17
+   }
+  },
+  "outras_leituras_do_erro_de_escala": {
+   "todas_as_contas_das_demonstracoes": {
+    "erro_de_escala": 8,
+    "queda": 186,
+    "so_aumento": 81
+   },
+   "todas_as_contas_destacadas": {
+    "erro_de_escala": 24,
+    "queda": 175,
+    "so_aumento": 76
+   },
+   "patrimonio_e_lucro_com_folga_de_0,5%": {
+    "erro_de_escala": 40,
+    "queda": 166,
+    "so_aumento": 69
+   }
+  },
+  "persistencia": {
+   "pares": 4676,
+   "republicada_antes": 237,
+   "nos_dois": 28,
+   "taxa_se_republicada_antes": 0.11814345991561181,
+   "taxa_se_nao_republicada_antes": 0.04325298490651047
+  }
+ },
+ "poder": {
+  "escrito_no_pre_registro": {
+   "taxa": 0.047,
+   "empresa_anos": 1200,
+   "taxa_media": 0.047,
+   "por_razao": {
+    "1.5": {
+     "taxa_fora_de_alerta": 0.037,
+     "taxa_em_alerta": 0.056,
+     "poder": 0.45
+    },
+    "2.0": {
+     "taxa_fora_de_alerta": 0.031,
+     "taxa_em_alerta": 0.062,
+     "poder": 0.82
+    }
+   }
+  },
+  "mesma_conta_com_a_taxa_refeita": {
+   "todas": {
+    "empresa_anos": 1200,
+    "taxa_media": 0.038,
+    "por_razao": {
+     "1.5": {
+      "taxa_fora_de_alerta": 0.03,
+      "taxa_em_alerta": 0.045,
+      "poder": 0.39
+     },
+     "2.0": {
+      "taxa_fora_de_alerta": 0.025,
+      "taxa_em_alerta": 0.05,
+      "poder": 0.74
+     }
+    }
+   },
+   "sem_erro_de_escala": {
+    "empresa_anos": 1200,
+    "taxa_media": 0.032,
+    "por_razao": {
+     "1.5": {
+      "taxa_fora_de_alerta": 0.026,
+      "taxa_em_alerta": 0.039,
+      "poder": 0.35
+     },
+     "2.0": {
+      "taxa_fora_de_alerta": 0.021,
+      "taxa_em_alerta": 0.043,
+      "poder": 0.68
+     }
+    }
+   },
+   "queda": {
+    "empresa_anos": 1200,
+    "taxa_media": 0.023,
+    "por_razao": {
+     "1.5": {
+      "taxa_fora_de_alerta": 0.018,
+      "taxa_em_alerta": 0.027,
+      "poder": 0.28
+     },
+     "2.0": {
+      "taxa_fora_de_alerta": 0.015,
+      "taxa_em_alerta": 0.03,
+      "poder": 0.54
+     }
+    }
+   }
+  },
+  "simulacao": {
+   "exercicios": [
+    2021,
+    2022
+   ],
+   "empresa_anos": 1108,
+   "companhias": 597,
+   "em_alerta_do_v1": 642,
+   "na_regra_boba": 112,
+   "em_alerta_do_v1_entre_as_da_regra_boba": 0.6964285714285714,
+   "em_alerta_do_v1_entre_as_outras": 0.5662650602409639,
+   "simulacoes": 4000,
+   "reamostragens": 2000,
+   "semente": 20261225,
+   "resultados": [
+    {
+     "taxa": "todas",
+     "razao": 1.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.06,
+     "separa_melhor_que_a_regra_boba": 0.086,
+     "as_duas_juntas": 0.017
+    },
+    {
+     "taxa": "todas",
+     "razao": 1.5,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.374,
+     "separa_melhor_que_a_regra_boba": 0.193,
+     "as_duas_juntas": 0.109
+    },
+    {
+     "taxa": "todas",
+     "razao": 1.5,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.401,
+     "separa_melhor_que_a_regra_boba": 0.05,
+     "as_duas_juntas": 0.032
+    },
+    {
+     "taxa": "todas",
+     "razao": 2.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.71,
+     "separa_melhor_que_a_regra_boba": 0.292,
+     "as_duas_juntas": 0.244
+    },
+    {
+     "taxa": "todas",
+     "razao": 2.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.751,
+     "separa_melhor_que_a_regra_boba": 0.025,
+     "as_duas_juntas": 0.023
+    },
+    {
+     "taxa": "todas",
+     "razao": 3.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.954,
+     "separa_melhor_que_a_regra_boba": 0.436,
+     "as_duas_juntas": 0.428
+    },
+    {
+     "taxa": "todas",
+     "razao": 3.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.97,
+     "separa_melhor_que_a_regra_boba": 0.007,
+     "as_duas_juntas": 0.007
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 1.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.057,
+     "separa_melhor_que_a_regra_boba": 0.087,
+     "as_duas_juntas": 0.018
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 1.5,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.339,
+     "separa_melhor_que_a_regra_boba": 0.185,
+     "as_duas_juntas": 0.097
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 1.5,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.366,
+     "separa_melhor_que_a_regra_boba": 0.056,
+     "as_duas_juntas": 0.032
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 2.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.647,
+     "separa_melhor_que_a_regra_boba": 0.273,
+     "as_duas_juntas": 0.215
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 2.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.688,
+     "separa_melhor_que_a_regra_boba": 0.03,
+     "as_duas_juntas": 0.025
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 3.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.925,
+     "separa_melhor_que_a_regra_boba": 0.396,
+     "as_duas_juntas": 0.382
+    },
+    {
+     "taxa": "sem_erro_de_escala",
+     "razao": 3.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.944,
+     "separa_melhor_que_a_regra_boba": 0.006,
+     "as_duas_juntas": 0.006
+    },
+    {
+     "taxa": "queda",
+     "razao": 1.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.056,
+     "separa_melhor_que_a_regra_boba": 0.101,
+     "as_duas_juntas": 0.018
+    },
+    {
+     "taxa": "queda",
+     "razao": 1.5,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.272,
+     "separa_melhor_que_a_regra_boba": 0.181,
+     "as_duas_juntas": 0.08
+    },
+    {
+     "taxa": "queda",
+     "razao": 1.5,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.286,
+     "separa_melhor_que_a_regra_boba": 0.075,
+     "as_duas_juntas": 0.036
+    },
+    {
+     "taxa": "queda",
+     "razao": 2.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.529,
+     "separa_melhor_que_a_regra_boba": 0.248,
+     "as_duas_juntas": 0.172
+    },
+    {
+     "taxa": "queda",
+     "razao": 2.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.552,
+     "separa_melhor_que_a_regra_boba": 0.046,
+     "as_duas_juntas": 0.034
+    },
+    {
+     "taxa": "queda",
+     "razao": 3.0,
+     "regra_boba": "sem_efeito_proprio",
+     "associacao_positiva": 0.819,
+     "separa_melhor_que_a_regra_boba": 0.339,
+     "as_duas_juntas": 0.305
+    },
+    {
+     "taxa": "queda",
+     "razao": 3.0,
+     "regra_boba": "com_o_mesmo_efeito_do_motor",
+     "associacao_positiva": 0.863,
+     "separa_melhor_que_a_regra_boba": 0.012,
+     "as_duas_juntas": 0.011
+    }
+   ]
+  }
+ }
+}

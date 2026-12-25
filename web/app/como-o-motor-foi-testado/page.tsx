@@ -6,6 +6,7 @@
 // resumo (docs/resultados_numeros.json), os mesmos da ficha do motor; nada é escrito à mão. A primeira linha diz o que a
 // página traz, em linguagem simples; a fonte dos números fica no fim, nos documentos (mudança 4 da proposta de UX).
 import { useEffect, useState } from "react";
+import { FraseComLink } from "@/components/Pecas";
 import TextoComLinks from "@/components/TextoComLinks";
 import { api, FalhaApi } from "@/lib/api";
 import { data, decimal, inteiro, pct } from "@/lib/formato";
@@ -67,6 +68,9 @@ export default function PaginaComoTestado() {
             </tbody>
           </table>
         </div>
+        <p>
+          <FraseComLink texto={t.estado_link_testado} href="/estado-do-chiocca" rotulo={t.nav_estado} />
+        </p>
       </section>
 
       <section className="secao" aria-labelledby="titulo-resultados">

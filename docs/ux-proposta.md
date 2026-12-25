@@ -45,7 +45,7 @@ Os cinco pontos em que uma pessoa leiga se perde:
 
 ## d) Regras que não mudam
 
-- Alerta, não acusação; nenhum texto exibido diz "fraude".
+- Alerta, não acusação; nenhum texto exibido diz "fraude". Mudou pela decisão de Roberto de 25/12/2026: a palavra pode aparecer no site só como tema do projeto, em frases listadas uma a uma, e continua fora das saídas do produto ([contratos](contratos.md), seção 0).
 - Nenhum ranking nem lista de companhias por alerta.
 - O aviso de sempre, em toda página.
 - Nenhuma recomendação de investimento.

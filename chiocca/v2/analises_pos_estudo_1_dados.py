@@ -15,6 +15,8 @@ Definições:
   a fração que também estava em alerta no ano anterior;
 - variante: para cada caso acertável, a chance ao acaso é a fração das empresas do mesmo grupo avaliadas em todos
   os anos do período afetado que tiveram pelo menos um alerta nesses anos;
+- variante da regra boba (decisão de Roberto de 25/12/2026, item 5d): a mesma conta, com o alerta da regra boba no
+  lugar do do v1 e "avaliada" como na taxa dela no estudo 1 (alavancagem calculável);
 - zero tratado como valor: o sinal tem valor no estudo 1 e pelo menos uma conta de balanço que ele usa, na coluna
   com ativo total zero, vale zero;
 - sem as afetadas: taxa de alerta e alarmes por acerto das não financeiras recalculados pelas funções do estudo 1
@@ -59,7 +61,9 @@ def _verdade(serie: pd.Series) -> pd.Series:
     return serie.astype(str).str.lower().eq("true")
 
 
-def empresa_ano(s: pd.DataFrame) -> pd.DataFrame:
+def empresa_ano(s: pd.DataFrame, regra_boba: bool = False) -> pd.DataFrame:
+    if regra_boba:
+        s = s.assign(avaliada=s.alavancagem.notna(), em_alerta=s.alerta_regra_boba)
     a = s[s.amostra.isin(AMOSTRAS)].assign(
         avaliada=lambda d: _verdade(d.avaliada), em_alerta=lambda d: _verdade(d.em_alerta)
     )
@@ -68,9 +72,9 @@ def empresa_ano(s: pd.DataFrame) -> pd.DataFrame:
     )
 
 
-def confere_taxas(ea: pd.DataFrame, n: dict[str, Any]) -> None:
+def confere_taxas(ea: pd.DataFrame, n: dict[str, Any], sufixo: str = "") -> None:
     """As empresa-anos daqui são as mesmas das taxas de alerta do estudo 1 (senão, para)."""
-    for amostra, chave in AMOSTRAS.items():
+    for amostra, chave in ((a, c + sufixo) for a, c in AMOSTRAS.items()):
         g = ea[(ea.amostra == amostra) & ea.avaliada]
         esperado = (sum(v["avaliadas"] for v in n["taxa"][chave].values()),
                     sum(v["em_alerta"] for v in n["taxa"][chave].values()))  # fmt: skip
@@ -276,14 +280,16 @@ def sem_as_afetadas(
 def calcula(
     meta: pd.DataFrame, s: pd.DataFrame, n: dict[str, Any], gab: pd.DataFrame, obs: pd.DataFrame, base: Path = BASE
 ) -> tuple[dict[str, Any], pd.DataFrame]:
-    ea = empresa_ano(s)
+    ea, boba = empresa_ano(s), empresa_ano(s, regra_boba=True)
     confere_taxas(ea, n)
+    confere_taxas(boba, n, "_boba")
     np_, lista = nao_preenchidas(colunas_nao_preenchidas(meta, base), s, n)
     np_["sem_as_afetadas"] = sem_as_afetadas(s, lista, gab, obs, n)
     out = {
         "gerado_por": "python -m chiocca.v2.analises_pos_estudo_1_dados",
         "persistencia": persistencia(ea),
         "variante": variante(n, ea),
+        "variante_da_regra_boba": variante(n, boba),
         "nao_preenchidas": np_,
     }
     return out, lista

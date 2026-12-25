@@ -1,69 +1,75 @@
-# Roadmap: ideias fora desta etapa
+# Roadmap: o plano até o fim de 2027
 
-Anotadas para depois, sem compromisso. Nada aqui entra no produto v2 sem autorização, e nada muda o estudo 1.
+O plano é de Roberto, de 25/12/2026, e entrou no lugar do que estava vencido aqui. As ideias sem data ficam na segunda parte, sem compromisso. Nada disto entra no produto sem passar pela [política de sinais](politica-de-sinais.md), e nada muda o estudo 1.
 
-## Estudo 2 (com os exercícios de 2024 em diante, hoje lacrados)
+## A direção
 
-- **Estado (22/11/2026):** o motor v1 sem mudança calculou a lista dos exercícios lacrados, lacrada em 21/11/2026. O [pré-registro do motor v2](pre-registro-motor-v2.md) (DEPI pela DVA, Benford padronizado e alerta pelo escore) e a emenda 5 ao estudo 2, que acrescenta o v2 como braço da avaliação secundária, foram registrados em 22/11/2026 (commit `313c52db5df2f11b0a4f9d7920e486e688a9f381`; hash anotado no commit `29e472b130a61f1358b97694eddbeaba6e9bbb88`; carimbo OpenTimestamps no commit `13564a22074aca81a7b96dcdf9c8cda4fe3a9c81`). O código do v2 começa depois, numa rodada separada. O v2 foi congelado em 23/11/2026 (commit `320ec04bdd378938a192e5f93636a44febdc6a29`, [registro de SHA-256](motor_v2_codigo_congelado.json)), depois do exemplo à mão e do invariante (9.474 de 9.474 empresa-anos iguais ao v1 com as mudanças desligadas); a [descrição dentro da amostra](motor-v2-dentro-da-amostra.md) vem com o rótulo "dentro da amostra de desenvolvimento, não é teste".
-- Rodar o motor v1 sem mudança nos exercícios lacrados, como teste limpo, antes de qualquer melhoria.
-- DEPI sem linha de depreciação na DFC: a DVA tem uma conta fixa "Depreciação, Amortização e Exaustão" (reconhecimento, parte 1.7), que pode resolver os casos de DFC pelo método direto. Exige novo pré-registro.
+O Chiocca existe para achar fraude contábil. Daqui para a frente: frenético na busca, duro na prova.
+
+- Toda sessão de trabalho tem de ter pelo menos um item que melhore a busca ou a prova.
+- As fichas do laboratório vêm em pacote: Roberto aprova várias de uma vez, e elas rodam em fila, uma por vez.
+- Regra nova só por erro que já aconteceu. Documento novo só se servir a um experimento, a uma autópsia ou substituir um antigo.
+- O que não muda: nenhum teste é afrouxado para passar, nenhum resultado é escondido, e nenhuma companhia que só tem alerta é chamada de fraudulenta. O estudo 1, o v1, o v2, os registros, os carimbos e o lacre ficam como estão.
+
+## Os problemas e as soluções
+
+| | O problema | A solução | Em 25/12/2026 |
+| --- | --- | --- | --- |
+| 1 | O v1 não se separa do acaso: 7 de 13 casos, contra 7,37 esperados. | Testá-lo já nas republicações de 2010 a 2022 e construir o v3. | Testado: não apareceu ligação do alerta com as quedas ([BR-EXP-002](laboratorio/brasil/relatorios/BR-EXP-002-v1.md)). Pela leitura escrita antes, o v3 precisa de outros sinais. |
+| 2 | Metade das empresa-anos fica em alerta, e 59,8% desses alertas vêm só do juro implícito. | Orçamento fixo por ano e sinais medidos em dinheiro sobre o ativo. | Na ficha do [BR-EXP-003](laboratorio/brasil/BR-EXP-003-v1.md), à espera da aprovação de Roberto. |
+| 3 | O teste de 2027 é mais fraco do que o escrito: a taxa de 4,7% foi contada em todas as companhias e com a última versão. | Refazer a taxa e o poder e registrar por emenda. | Refeitos. A emenda 7 é um [rascunho](estudo-2-emenda-7-rascunho.md), à espera da aprovação de Roberto. |
+| 4 | O desfecho está sujo: há republicação que é só erro de escala, com o patrimônio mudando exatamente mil vezes. | Separar erro de escala, quedas e aumentos, e avisar no produto. | Feito. |
+| 5 | O site dizia "Condenação da CVM" sem a decisão final conferida. | "Processo da CVM" agora, e uma tabela conferida por Roberto depois. | O rótulo novo está no ar. A tabela está em branco, para Roberto preencher. |
+| 6 | Havia nomes de pessoas no histórico do `dados-brutos`. | Limpar o histórico. | Limpo. Falta o suporte do GitHub apagar os commits antigos. |
+| 7 | Quem é de fora não repetia os testes. | Testes presos ao commit do inventário. | Feito. |
+| 8 | A prova das listas lacradas depende de um ambiente Python que não estava guardado. | Guardar o ambiente e ensaiar com o estudo 1. | Guardado no repositório privado e ensaiado: 3.884 de 3.884 números do estudo 1 iguais, só com essas cópias ([inventário](auditoria/inventario-dados-brutos.md)). |
+| 9 | Há processo demais e ninguém de fora usando. | Menos documento, autópsias de casos públicos e leitores de fora. | A primeira autópsia está em rascunho, à espera da aprovação de Roberto. |
+
+A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
+
+## As fases
+
+- **Fase 0, até 05/01/2027:** consertar o que é público. Sai dela: o site corrigido, o histórico limpo, o README e o PR 27.
+- **Fase 1, até 20/01/2027:** medir o que já temos. Sai dela: o BR-EXP-002, o poder corrigido, a regra boba ao lado do acaso e o rascunho da emenda 7.
+- **Fase 2, até 28/02/2027:** caçar sinais. Sai dela: o BR-EXP-003, o 004 e o 005. O [004](laboratorio/brasil/relatorios/BR-EXP-004-v1.md) rodou em 25/12/2026.
+- **Fase 3, uma por mês a partir de janeiro de 2027:** autópsias de casos públicos, começando pela Americanas. É texto com o que o produto já mostra, não é a metamorfose forense.
+- **Fase 4:** a confirmação dos EUA (o [resultado do primeiro estudo](eua-resultado.md) é de 29/11/2026). Roberto lê até 15/03/2027; congelamento e carimbo até 31/03/2027.
+- **Fase 5, de março a 15/05/2027:** o motor v3 e o pré-registro do estudo 3, carimbado antes de 31/05/2027.
+- **Fase 6, a partir de 31/05/2027:** a avaliação secundária do estudo 2, publicada como sair, com a regra de saída aplicada.
+- **Fase 7, de junho a dezembro de 2027:** a lista lacrada do exercício de 2026 e a conferência do portão A da metamorfose.
+- **De 2028 em diante:** uma lista lacrada e uma leitura por ano.
+
+## Ideias sem data
+
+Para o motor, sempre com pré-registro:
+
 - Juro implícito: separar da despesa financeira a variação cambial e os juros de arrendamento, pelas notas explicativas, antes de comparar com o CDI.
-- Dados trimestrais (ITR), para casos como o do IRB.
-- Teste de retorno das ações, com `data.py`, `metrics.py` e `ratios.py` da Calahonda.
-- F-score de Dechow e outros (2011), que já está no catálogo como sinal da fase 2.
-- Validar no Brasil os indicadores de contexto (Altman Z'' e Piotroski F) antes de qualquer uso como alerta.
-- Aprendizado supervisionado só exploratório: 13 casos acertáveis não bastam para treinar e validar um modelo, e nenhum texto do projeto afirma que machine learning ganha do logit. Qualquer modelo (Isolation Forest, XGBoost) só com base rotulada confiável, validação fora da amostra e comparação contra o motor v1 e a regra boba.
-- Cortes por setor ou recalibrados para o Brasil, sempre com pré-registro.
-
-Registrado em 08/11/2026, para o pré-registro novo do estudo 2, antes de abrir os exercícios de 2024 em diante:
-
 - Accruals discricionários por setor e ano, pelo Jones modificado e pelo modelo de margem, com pelo menos 10 empresas por setor-ano (Peasnell, Pope e Young 2000, pp. 11 e 15). O Quadro 03 de Paulo (2007, p. 168) serve de lista de conferência.
 - Dechow e Dichev (2002) só com defasagem, porque o modelo usa o caixa de t+1.
+- F-score de Dechow e outros (2011).
 - Lucro logo acima de zero ou do lucro do ano anterior (Martinez 2001, pp. 72-80).
-- Métricas de ranking: precisão no topo de 1%, 5% e 10% e NDCG@k, reimplementadas em Python a partir das definições de Bao et al. (2020, Tabela 3, p. 21) e conferidas contra o `evaluate.m` do JarFraud/FraudDetection, sem copiar código (o repositório não tem arquivo de licença), com testes que reproduzem um exemplo pequeno calculado à mão (correção de 09/11/2026).
-- Lift no topo da lista, junto com a precisão no topo e o NDCG@k (09/11/2026).
-- Intervalos de confiança por bootstrap pareado: motor e regra boba comparados nas mesmas reamostragens, com reamostragem por empresa, porque os alertas se repetem (73,8% das empresa-anos não financeiras em alerta também estavam em alerta no ano anterior; [análises](analises-pos-estudo-1.md), seção 2). Adaptado da função `bootstrap` de `src/fraudshield/training/evaluate.py` do FraudShield (ARMAND-cod-eng/fraud-detection-ensemble, MIT), por volta da linha 142 (caminho informado por Roberto em 10/11/2026), com cabeçalho de origem e registro em [`docs/origem-do-codigo.md`](origem-do-codigo.md); o commit exato fica para a hora de adaptar.
-- Antecedência do alerta como métrica pré-registrada: no estudo 1 ela só existe como análise descritiva depois do resultado ([análises](analises-pos-estudo-1.md), seção 5) (09/11/2026).
+- Parecer do auditor como sinal: só em exercícios novos (BR-21 do [registro de achados](auditoria/registro-de-achados.md)).
+- Cortes por setor ou recalibrados para o Brasil.
 - Intervalo de 24 meses entre o período de calibração e o de teste.
-- Regra no pré-registro para casos que se estendem por vários anos, com teste automático para ano de dados faltando e para identificador de caso trocado: foi o erro que Walker apontou em 2021 em Bao et al. (2020) e que o erratum de 2022 reconheceu.
+- Regra para casos que se estendem por vários anos, com teste automático para ano de dados faltando e para identificador de caso trocado: foi o erro que Walker apontou em 2021 em Bao et al. (2020) e que o erratum de 2022 reconheceu.
+- Dados trimestrais (ITR), para casos como o do IRB.
+- Teste de retorno das ações, com `data.py`, `metrics.py` e `ratios.py` da Calahonda.
+- Aprendizado supervisionado só exploratório: 13 casos acertáveis não bastam para treinar e validar um modelo, e nenhum texto do projeto afirma que machine learning ganha do logit. Qualquer modelo (Isolation Forest, XGBoost) só com base rotulada confiável, validação fora da amostra e comparação contra o motor v1 e a regra boba.
 
-## Estudo dos EUA (fora do produto)
+Já saíram daqui para um pré-registro: o v1 sem mudança nos exercícios lacrados, as métricas de ranking, o lift, o bootstrap pareado e a antecedência do alerta (no [do estudo 2](pre-registro-estudo-2.md)) e o DEPI pela DVA (no [do motor v2](pre-registro-motor-v2.md)).
 
-- **Estado (24/11/2026):** a [Fase 0](eua-fase-0.md) contou os dados da SEC e os rótulos, e o [pré-registro do estudo dos EUA](pre-registro-eua.md) foi registrado em 24/11/2026 (commit `a527b9eca9ab0f087b04f1c97ed737bc63188456`; hash anotado no commit `14b78c5897083ee47cc962704230b55db47d7e55`; carimbo OpenTimestamps no commit `7c45d5344acc60f871d1f59747968938a386923b`), antes de qualquer sinal americano. Desfecho principal: o 8-K com o item 4.02, por episódio; os AAERs de 2009 a 2014 só como descrição. Depois, na ordem registrada e no mesmo dia, o exemplo calculado à mão, o código do estudo, testado só em dados sintéticos e no exemplo, e o congelamento, antes da meta de 15/01/2027 (commit `dd9b662e1f2d52355722b6fe102d7e5515782115`; registro de SHA-256 em [`docs/eua_codigo_congelado.json`](eua_codigo_congelado.json); [notas de procedimento](eua-notas-de-procedimento.md), em que nenhum valor dos arquivos da SEC foi lido). Nenhum sinal americano foi calculado. Próximos passos: o cálculo único, só com a autorização de Roberto, depois do PR e da release do congelamento (meta de 31/01/2027), e o relatório (meta de 28/02/2027). Nada dos EUA entra no README nem no produto antes do cálculo único e da fase "EUA no produto", no [plano](plano-v2.md).
-- **Resultado (29/11/2026):** o cálculo único rodou uma vez (resultado no commit `9be6a9777f6994826f4aaeb38ae1c55e9d0733e8`, carimbo no `00e67f091668d54a80b11fa1c1db58e2d282ef48`); o [relatório](eua-resultado.md) traz as DRs do v1, do v2 e da regra boba, as comparações pareadas e a marcação das previsões. A frente dos EUA continua fora do README, do site e da API.
+Para o produto, só como contexto, sem alerta:
 
-## Produto: indicadores de contexto (registrado em 08/11/2026)
-
-Só contexto, sem alerta, e só depois de especificados no plano:
-
+- Validar no Brasil o Altman Z'' e o Piotroski F antes de qualquer uso como alerta.
 - Accruals ÷ ativo médio, com percentil (Sloan 1996, p. 6).
 - SMTH1 = −σ(lucro ÷ AT) ÷ σ(CFO ÷ AT) em 5 anos, exigindo 5 DFPs públicas na data de referência (Gonçalves et al. 2024, pp. 10-11).
-
-## Fase F: leitor de partes relacionadas (registrado em 08/11/2026)
-
-- Campos do item 18 do CPC 05 (R1), organizados pelas categorias do item 19.
-- Ler também a nota da controladora, porque a consolidação elimina as transações dentro do grupo (Gonçalves et al. 2024, p. 9).
-- A frase "em condições de mercado" é registrada como fato, sem prova (item 23).
-- Antes de começar a Fase F: verificar se os dados abertos do Formulário de Referência têm uma tabela estruturada de transações com partes relacionadas. Só verificar e relatar.
-  - Verificado em 11/11/2026: têm (`fre_cia_aberta_transacao_parte_relacionada_<ano>.csv`), só com a última versão de cada companhia no ano. Usada na Fase F1.
-
-## Fora da Fase F (registrado em 11/11/2026)
-
-- LLM: fora da Fase F, por decisão de Roberto. O leitor é só extrativo. Se voltar, cada citação passa pela mesma conferência literal.
-- Versões anteriores do Formulário de Referência (só no ENET; os dados abertos têm a última).
-- Reconhecimento de texto em PDF sem camada de texto e notas explicativas de ITR.
+- Comparação de versões de notas explicativas entre exercícios; versões anteriores do Formulário de Referência (só no ENET); reconhecimento de texto em PDF sem camada de texto; notas explicativas de ITR.
+- Monte Carlo e cenários de stress só como teste de robustez dos indicadores, nunca como detector.
+- LLM no leitor: fora, por decisão de Roberto. O leitor é só extrativo. Se voltar, cada citação passa pela mesma conferência literal.
+- Docker e deploy com observabilidade.
+- Os testes da API usam o `TestClient` com o httpx, e o Starlette avisa que essa combinação está obsoleta. Revisar quando o Starlette mudar.
 
 ## Não fazer
 
 - Não copiar o CSV do JarFraud/FraudDetection para o repositório: é derivado da Compustat.
 - Não usar as zonas do Z' no Z'' nem os coeficientes de 1979 como régua.
-
-## Revisar quando o Starlette mudar (registrado em 09/11/2026)
-
-- Os testes da API usam o `TestClient` com o httpx, e o Starlette avisa que essa combinação está obsoleta e sugere o `httpx2`. O aviso fica como está; revisar quando o Starlette mudar (nova versão fixada no lock ou fim do suporte ao httpx).
-
-## Produto, depois da Fase F
-
-- Docker e deploy com observabilidade.
-- Comparação de versões de notas explicativas entre exercícios.
-- Monte Carlo e cenários de stress só como teste de robustez dos indicadores, nunca como detector.

@@ -108,8 +108,21 @@ def _git(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
     return r.stdout if r.returncode == 0 else None
 
 
+class BranchAusente(SystemExit):
+    """O branch de dados não está neste clone (por exemplo, `git clone --single-branch`)."""
+
+
+# Branch de dados -> o commit em que ele é lido neste repositório, no lugar da ponta. A trava lê a ponta; os testes
+# (tests/conftest.py) prendem o `dados-brutos` ao commit que o inventário registra, para um commit antigo ou uma tag
+# continuarem passando depois que o branch andar (decisão de Roberto de 25/12/2026).
+PRESOS: dict[str, str] = {}
+
+
 def refs_do_branch(raiz: Path, branch: str) -> list[str]:
-    """A ordem em que um branch de dados é lido: o local primeiro quando ele contém o remoto (igual ou à frente)."""
+    """A ordem em que um branch de dados é lido: o local primeiro quando ele contém o remoto (igual ou à frente). Se o
+    branch está preso a um commit, só ele."""
+    if raiz == RAIZ and branch in PRESOS:
+        return [PRESOS[branch]]
     refs = [f"origin/{branch}", branch]
     if _git(raiz, "merge-base", "--is-ancestor", f"origin/{branch}", branch) is not None:
         refs.reverse()
@@ -122,7 +135,7 @@ def arquivos_do_branch(raiz: Path, branch: str) -> set[str]:
         b = _git(raiz, "ls-tree", "-r", "--name-only", ref)
         if b is not None:
             return set(b.decode("utf-8").splitlines())
-    raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+    raise BranchAusente(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
 
 
 def do_branch(raiz: Path, branch: str, caminho: str) -> str:
@@ -133,7 +146,7 @@ def do_branch(raiz: Path, branch: str, caminho: str) -> str:
         b = _git(raiz, "show", f"{ref}:{caminho}")
         if b is not None:
             return b.decode("utf-8")
-    raise SystemExit(f"inventário: o branch {branch} não está neste clone (falta {caminho}); clone o histórico todo")
+    raise BranchAusente(f"inventário: o branch {branch} não está neste clone (falta {caminho}); clone o histórico todo")
 
 
 def manifesto_dados_brutos(raiz: Path = RAIZ) -> list[dict[str, str]]:
@@ -382,13 +395,13 @@ def le_manifesto_do_enet(raiz: Path = RAIZ) -> list[dict[str, str]]:
 
 
 def entradas_no_branch(raiz: Path = RAIZ, branch: str = "dados-brutos") -> dict[str, str]:
-    """Caminho -> data UTC do commit que trouxe o arquivo para o branch (o remoto, se houver; senão o local)."""
-    for ref in (f"origin/{branch}", branch):
+    """Caminho -> data UTC do commit que trouxe o arquivo para o branch (a mesma ref de `do_branch`)."""
+    for ref in refs_do_branch(raiz, branch):
         b = _git(raiz, "log", "--format=@%ct", "--name-only", "--diff-filter=A", ref)
         if b is not None:
             break
     else:
-        raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+        raise BranchAusente(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
     out: dict[str, str] = {}
     data = ""
     for linha in b.decode().splitlines():
@@ -546,15 +559,24 @@ TEXTO: dict[str, dict[str, Any]] = {
         "arquivo": "## O arquivo dos dados brutos",
         "branch": (
             "- **Branch órfão `dados-brutos`** (commit `{commit}`): só se acrescenta, nada é substituído nem apagado, "
-            "e o envio é sem force push. Os arquivos guardados até 15/12/2026 ficam em `brutos/<data do "
-            "download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do [mapa dos "
-            "arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em `cvm/dados-abertos/<conjunto>/<data do "
-            "download>/` e as tabelas e os textos do ENET em `cvm/enet/tabelas/<data do download>/` e "
-            "`cvm/enet/textos/<data do download>/`, cada pasta de conjunto com o seu manifesto. O manifesto da raiz "
-            "(`manifesto.csv`: nome, endereço, data e hora do download, tamanho, SHA-256, onde está e onde já está "
-            "registrado) é o índice de tudo. Tem {arquivos} arquivos, {bytes} bytes; o maior é `{maior}`, com "
-            "{maior_bytes} bytes. Na primeira entrada, de {data}, todos foram copiados sem abrir, com o SHA-256 "
-            "conferido depois da cópia; os exercícios lacrados foram guardados sem abrir."
+            "e o envio é sem force push (a única exceção é a do item seguinte). Os arquivos guardados até 15/12/2026 "
+            "ficam em `brutos/<data do download>/<nome>`; os de agora em diante, na estrutura por fonte e conjunto do "
+            "[mapa dos arquivos](../mapa-dos-arquivos.md): os dados abertos da CVM em "
+            "`cvm/dados-abertos/<conjunto>/<data do download>/` e as tabelas e os textos do ENET em "
+            "`cvm/enet/tabelas/<data do download>/` e `cvm/enet/textos/<data do download>/`, cada pasta de conjunto "
+            "com o seu manifesto. O manifesto da raiz (`manifesto.csv`: nome, endereço, data e hora do download, "
+            "tamanho, SHA-256, onde está e onde já está registrado) é o índice de tudo. Tem {arquivos} arquivos, "
+            "{bytes} bytes; o maior é `{maior}`, com {maior_bytes} bytes. Na primeira entrada, de {data}, todos foram "
+            "copiados sem abrir, com o SHA-256 conferido depois da cópia; os exercícios lacrados foram guardados sem "
+            "abrir."
+        ),
+        "reescrita": (
+            "- **A reescrita do histórico de {data}:** por exceção de Roberto à regra de nunca reescrever, só para "
+            "este branch e só daquela vez, os {n} commits do `dados-brutos` foram refeitos sem os {fora} originais com "
+            "dado de pessoa que já tinham saído da ponta em 22/12/2026, com as mesmas mensagens e datas. A árvore da "
+            "ponta saiu idêntica. A cópia completa de antes está no `chiocca-dados-privados` (`{copia}`, SHA-256 "
+            "`{sha}`). A tabela do commit antigo para o novo está no BR-19 do [registro de "
+            "achados](registro-de-achados.md)."
         ),
         "por_data": "- Por data do download: {lista}.",
         "gerados_db": (
@@ -571,6 +593,14 @@ TEXTO: dict[str, dict[str, Any]] = {
             "({bytes} bytes) com linha no manifesto do `dados-brutos`, os PDFs da Resolução CVM 80, os recuperados "
             "(seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit "
             "`{commit}`), e o manifesto diz onde."
+        ),
+        "ambiente": (
+            "- **O ambiente Python**: por decisão de Roberto de 25/12/2026, o Python {python} e os {pacotes} pacotes "
+            "do `requirements-lock.txt` (SHA-256 `{lock}`) estão no `chiocca-dados-privados`, em `{pasta}`: {arquivos} "
+            "arquivos, {bytes} bytes, já contados acima. No mesmo dia, num ambiente novo montado só com essas cópias, "
+            "`{comando}` refez o estudo 1: {iguais} de {comparadas} folhas comparadas iguais, e o resultado por "
+            "companhia com o SHA-256 registrado ([registro do ensaio](ensaio-ambiente-python-2026-12-25.log)). Nenhuma "
+            "lista lacrada foi refeita."
         ),
         "sec": (
             "- **Dados da SEC**: no `chiocca-dados-privados`, pelo Git LFS, por decisão de Roberto. São {arquivos} "
@@ -658,8 +688,9 @@ TEXTO: dict[str, dict[str, Any]] = {
         ),
         "sem_nomes_apagados": (
             "Em {data_br}, depois de conferido o SHA-256 de cada cópia no privado, os {n} originais saíram do "
-            "`dados-brutos` num commit novo (`{commit}`), sem reescrever o histórico e sem force push; o manifesto "
-            "continua com as linhas antigas (só acréscimos), e o histórico do branch continua com os arquivos. Os "
+            "`dados-brutos` num commit novo (`{commit}`, que antes da reescrita era o `{antigo}`), naquele dia sem "
+            "reescrever o histórico e sem force push; o manifesto continua com as linhas antigas (só acréscimos). Em "
+            "{reescrita}, o histórico do branch foi reescrito sem eles (o item da reescrita, no começo). Os "
             '{itens} itens cuja cópia guardada era a do `dados-brutos` passaram a "no `chiocca-dados-privados`".'
         ),
         "sem_nomes_estudo_2": (
@@ -730,7 +761,8 @@ TEXTO: dict[str, dict[str, Any]] = {
         "arquivo": "## The raw data archive",
         "branch": (
             "- **Orphan branch `dados-brutos`** (commit `{commit}`): append only, nothing is replaced or deleted, and "
-            "it is pushed without force push. The files kept up to 2026-12-15 are in `brutos/<download date>/<name>`; "
+            "it is pushed without force push (the only exception is the one in the next item). The files kept up to "
+            "2026-12-15 are in `brutos/<download date>/<name>`; "
             "those from now on, in the structure by source and set of the [file map](../file-map.md): the CVM open "
             "data in `cvm/dados-abertos/<conjunto>/<download date>/` and the ENET tables and texts in "
             "`cvm/enet/tabelas/<download date>/` and `cvm/enet/textos/<download date>/`, each set folder with its own "
@@ -739,6 +771,14 @@ TEXTO: dict[str, dict[str, Any]] = {
             "{bytes} bytes; the largest is `{maior}`, with {maior_bytes} bytes. In the first entry, of {data}, all "
             "were copied without opening, with the SHA-256 checked after copying; the sealed fiscal years were kept "
             "without opening."
+        ),
+        "reescrita": (
+            "- **The history rewrite of {data}:** as Roberto's exception to the never-rewrite rule, for this branch "
+            "only and that time only, the {n} commits of `dados-brutos` were remade without the {fora} originals with "
+            "personal data that had already left the tip on 2026-12-22, with the same messages and dates. The tree of "
+            "the tip came out identical. The full copy from before is in `chiocca-dados-privados` (`{copia}`, SHA-256 "
+            "`{sha}`). The table from old to new commit is in BR-19 of the [findings "
+            "register](findings-register.md)."
         ),
         "por_data": "- By download date: {lista}.",
         "gerados_db": (
@@ -755,6 +795,14 @@ TEXTO: dict[str, dict[str, Any]] = {
             "({bytes} bytes) with a line in the `dados-brutos` manifest, the CVM Resolution 80 PDFs, the recovered "
             "ones (section below) and the SEC data (below), are in the private repository `chiocca-dados-privados` "
             "(commit `{commit}`), and the manifest says where."
+        ),
+        "ambiente": (
+            "- **The Python environment**: by Roberto's decision of 2026-12-25, Python {python} and the {pacotes} "
+            "packages of `requirements-lock.txt` (SHA-256 `{lock}`) are in `chiocca-dados-privados`, in `{pasta}`: "
+            "{arquivos} files, {bytes} bytes, already counted above. On the same day, in a new environment built only "
+            "from these copies, `{comando}` redid study 1: {iguais} of {comparadas} compared leaves equal, and the "
+            "per-company result with the registered SHA-256 ([rehearsal log]"
+            "(../../auditoria/ensaio-ambiente-python-2026-12-25.log), in Portuguese). No sealed list was redone."
         ),
         "sec": (
             "- **SEC data**: in `chiocca-dados-privados`, through Git LFS, by Roberto's decision. They are {arquivos} "
@@ -843,8 +891,9 @@ TEXTO: dict[str, dict[str, Any]] = {
         ),
         "sem_nomes_apagados": (
             "On {data_br}, after the SHA-256 of each private copy was checked, the {n} originals left `dados-brutos` "
-            "in a new commit (`{commit}`), without rewriting history and without force push; the manifest keeps the "
-            "old rows (append only), and the branch history still has the files. The {itens} items whose kept copy "
+            "in a new commit (`{commit}`, which before the rewrite was `{antigo}`), on that day without rewriting "
+            "history and without force push; the manifest keeps the old rows (append only). On {reescrita}, the branch "
+            "history was rewritten without them (the rewrite item, at the top). The {itens} items whose kept copy "
             'was the `dados-brutos` one moved to "in `chiocca-dados-privados`".'
         ),
         "sem_nomes_estudo_2": (
@@ -919,7 +968,7 @@ def _conferencia(item: Mapping[str, Any], lang: str) -> str:
 
 def documento(inv: Mapping[str, Any], lang: str) -> str:
     t, r = TEXTO[lang], ROTULOS[lang]
-    db, pv, sec = inv["dados_brutos"], inv["privados"], inv["sec"]
+    db, pv, amb, sec = inv["dados_brutos"], inv["privados"], inv["ambiente"], inv["sec"]
     itens = list(inv["itens"])
     por = {s: [i for i in itens if i["situacao"] == s] for s in SITUACOES}
     linhas = [t["titulo"].format(data=_d(inv["data"], lang)), "",
@@ -935,10 +984,28 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
             maior=db["maior"]["caminho"],
             maior_bytes=_n(db["maior"]["bytes"], lang),
         ),
+        t["reescrita"].format(
+            data=_d(db["reescrita"]["data"], lang),
+            n=_n(len(db["reescrita"]["commits"]), lang),
+            fora=_n(db["reescrita"]["originais_fora"], lang),
+            copia=db["reescrita"]["copia"]["caminho"],
+            sha=db["reescrita"]["copia"]["sha256"],
+        ),
         t["por_data"].format(lista=datas),
         t["gerados_db"].format(n=_n(db["gerados"], lang)),
         t["iguais"].format(total=_n(copias, lang), iguais=_n(iguais, lang), diferentes=_n(copias - iguais, lang)),
         t["privados"].format(arquivos=_n(pv["arquivos"], lang), bytes=_n(pv["bytes"], lang), commit=pv["commit"]),
+        t["ambiente"].format(
+            python=amb["python"],
+            pacotes=_n(amb["pacotes"], lang),
+            lock=amb["requirements_lock_sha256"],
+            pasta=amb["pasta"],
+            arquivos=_n(amb["arquivos"], lang),
+            bytes=_n(amb["bytes"], lang),
+            comando=amb["ensaio"]["comando"],
+            iguais=_n(amb["ensaio"]["iguais"], lang),
+            comparadas=_n(amb["ensaio"]["comparadas"], lang),
+        ),
         t["sec"].format(
             arquivos=_n(sec["arquivos"], lang),
             bytes=_n(sec["bytes"], lang),
@@ -1024,6 +1091,7 @@ def _sem_nomes(inv: Mapping[str, Any], lang: str) -> list[str]:
     if ap := sn.get("apagados"):
         linhas += [t["sem_nomes_apagados"].format(
             data_br=_d(ap["data"], lang), n=_n(ap["arquivos"], lang), commit=ap["commit"][:7],
+            antigo=ap["commit_antes_da_reescrita"][:7], reescrita=_d(inv["dados_brutos"]["reescrita"]["data"], lang),
             itens=_n(ap["itens_no_privado"], lang),
         ), ""]  # fmt: skip
     if e2 := sn.get("estudo_2_dados"):

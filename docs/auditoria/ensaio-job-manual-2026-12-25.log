@@ -1,0 +1,155 @@
+Ensaio do job manual de reprodução (BR-03; .github/workflows/reproducao-manual.yml, modo reproducao), depois do
+conserto de 25/12/2026, no ambiente do agente: num clone novo, na ordem do workflow, só com cópias guardadas e com a
+rede desligada pelo sistema (unshare -n). O passo do leitor usou os documentos já guardados, em vez de baixá-los.
+O commit do ensaio (de5b5f5) só existiu no ambiente. O código dele é o do commit que traz este registro: depois dele
+só mudaram textos, em docs/ e numa frase que o chiocca/inventario_dados_brutos.py escreve na página do inventário.
+
+commit de5b5f5ba27bfa078caa1094b4aad78e90fc7466 · dados-brutos bc22675b51a6c7222d1b3c405ce5f704c96593ba · 400 arquivos na cópia parcial · 7 padrões
+rede desligada: URLError
+
+== 05_guarda · 10:38:55
+pedido conferido: exercícios de 2010 a 2023; entregas até 2024-12-31
+-- 05_guarda: código 0 · 10:38:56
+
+== 07_copiar · 10:38:56
+cópias guardadas, conferidas e copiadas: {"arquivos": 32, "bytes": 126900267, "com_os_bytes_de_07_11": 25, "de_2026_11_23": 7, "sem_nomes": 29, "do_privado": 0, "so_no_ambiente_do_agente": 30}
+-- 07_copiar: código 0 · 10:38:56
+
+== 08_conferir · 10:38:56
+{
+ "iguais_ao_manifesto": 1,
+ "diferentes_do_manifesto": [
+  "meta_dfp_cia_aberta_txt.zip",
+  "fca_cia_aberta.zip"
+ ],
+ "sem_linha_no_manifesto": [],
+ "versoes_sem_nomes": 29,
+ "so_no_ambiente_do_agente": 30
+}
+-- 08_conferir: código 0 · 10:38:57
+
+== 09_montar · 10:38:57
+passo montar: ok
+status     nao_calculavel_conta_repetida   ok  sem_versao_ate_corte  versao_da_epoca_indisponivel_individual  versao_da_epoca_pendente_enet
+exercicio
+2010                                   0  523                    69                                       18                             53
+2011                                   0  562                    59                                       21                             42
+2012                                   0  573                    48                                       18                             23
+2013                                   0  582                    36                                       13                             21
+2014                                   0  574                    51                                       14                             13
+2015                                   0  568                    33                                       11                             21
+2016                                   0  552                    40                                       12                             22
+2017                                   0  567                    38                                        7                             20
+2018                                   0  558                    38                                       17                             18
+2019                                   1  541                   104                                        6                             19
+2020                                   0  636                    72                                       10                             15
+2021                                   0  706                    37                                        6                             22
+2022                                   1  648                    29                                        7                             46
+2023                                   3  663                    31                                        7                             29
+-- 09_montar: código 0 · 10:41:26
+
+== 10_enet · 10:41:26
+passo enet: ok
+versões da época pedidas ao ENET: 364
+pedidas 364; já guardadas 364; guardadas agora 0; falhas 0; não guardadas 0; copiadas para o cache 364
+-- 10_enet: código 0 · 10:41:28
+
+== 11_montar · 10:41:28
+passo montar: ok
+status     nao_calculavel_conta_repetida   ok  sem_versao_ate_corte  versao_da_epoca_indisponivel_individual
+exercicio
+2010                                   0  569                    69                                       25
+2011                                   0  603                    59                                       22
+2012                                   0  595                    48                                       19
+2013                                   0  602                    36                                       14
+2014                                   0  586                    51                                       15
+2015                                   0  589                    33                                       11
+2016                                   0  572                    40                                       14
+2017                                   0  586                    38                                        8
+2018                                   0  576                    38                                       17
+2019                                   1  557                   104                                        9
+2020                                   0  650                    72                                       11
+2021                                   0  727                    37                                        7
+2022                                   1  692                    29                                        9
+2023                                   3  690                    31                                        9
+-- 11_montar: código 0 · 10:43:47
+
+== 12_sinais · 10:43:47
+passo sinais: ok
+amostra    financeira  fora_sem_receita  fora_sem_versao_da_epoca  nao_financeira
+exercicio
+2010               33               102                        94             434
+2011               40               118                        81             445
+2012               42               113                        67             440
+2013               42                96                        50             464
+2014               42                90                        66             454
+2015               41                91                        44             457
+2016               38                83                        54             451
+2017               38                77                        46             471
+2018               37                70                        55             469
+2019               33                59                       114             465
+2020               33                61                        83             556
+2021               34                76                        44             617
+2022               34                53                        39             605
+2023               30                50                        43             610
+-- 12_sinais: código 0 · 10:45:42
+
+== 13_armazem · 10:45:42
+passo armazem: ok
+-- 13_armazem: código 0 · 10:47:00
+
+== 14_buscar_enet · 10:47:00
+passo buscar_enet: ok
+-- 14_buscar_enet: código 0 · 10:49:17
+
+== 17_demonstracao · 10:49:18
+demonstração pública copiada e conferida: {"arquivos": 1300, "investigacoes": 267}
+-- 17_demonstracao: código 0 · 10:49:18
+
+== 18_leitor · 10:49:19
+passo leitor: ok
+{"documentos": 96, "notas": 96, "relatorio": 96, "sem_notas": 0, "sem_relatorio": 0, "falhas": 0}
+-- 18_leitor: código 0 · 10:49:20
+
+== 19_conferir_leitor · 10:49:20
+documentos do leitor com o SHA-256 do inventário: 192
+-- 19_conferir_leitor: código 0 · 10:49:21
+
+== 20_guarda_arquivos · 10:49:21
+arquivos de 2024 nos brutos: []
+nada fora do lacre
+-- 20_guarda_arquivos: código 0 · 10:49:21
+
+== 21_diagnostico · 10:49:21
+diagnóstico dos exemplos: só no ambiente do agente (lê o parecer, o auditor, o assunto do IPE e o FRE, que não estão nas versões sem nomes; BR-19)
+-- 21_diagnostico: código 0 · 10:49:21
+
+== 22_br12 · 10:49:21
+{
+ "candidatas_ao_depi_pela_dva": 1272,
+ "com_a_dva_em_t_e_t1": 1252,
+ "com_contas_diferentes_em_t_e_t1": 0,
+ "diferentes_por_exercicio": {}
+}
+-- 22_br12: código 0 · 10:49:28
+
+== 23_testes, em três partes ao mesmo tempo (pytest -p no:cacheprovider -q -rA)
+arquivos de teste: [45, 45, 45] de 135
+parte 0: código 0 · 10:51:07
+parte 1: código 0 · 10:51:25
+parte 2: código 0 · 10:54:15
+PASSED 1773
+FAILED 0
+ERROR 0
+SKIPPED 14
+SKIPPED [1] tests/test_confirmacao_eua_baixar.py:234: sem os arquivos já baixados (fora do CI)
+SKIPPED [1] tests/test_confirmacao_eua_reserva.py:113: o submissions.zip do cálculo único fica fora do CI
+SKIPPED [1] tests/test_eua_depois_do_resultado.py:58: sem a tabela de resultados/eua/ ou o arquivo do era-py (fora do Git)
+SKIPPED [1] tests/test_referencia.py:99: dividendos_sem_caixa: sinal da fase 2, fora desta tarefa (PROMPT.md)
+SKIPPED [1] tests/test_referencia.py:99: fscore_dechow: sinal da fase 2, fora desta tarefa (PROMPT.md)
+SKIPPED [1] tests/test_referencia.py:99: rendimento_caixa: sinal da fase 2, fora desta tarefa (PROMPT.md)
+SKIPPED [1] tests/test_referencia.py:99: tata_versao_balanco: sinal da fase 2, fora desta tarefa (PROMPT.md)
+SKIPPED [1] tests/test_v2_catalogo_web.py:27: could not import 'yaml': No module named 'yaml'
+SKIPPED [1] tests/test_v2_demonstracao_estatica.py:129: precisa da demonstração gerada (web/public/demo), de data/armazem (fora do git) e dos originais com o parecer, o IPE e o FRE (só no ambiente do agente, BR-19)
+SKIPPED [1] tests/test_v2_leitor_f1_2.py:420: sem os arquivos do IPE (data/brutos, fora do git)
+SKIPPED [4] tests/test_v2_investigacao.py:96: precisa de data/armazem (fora do git) e dos originais com o parecer, o IPE e o FRE (só no ambiente do agente, BR-19)

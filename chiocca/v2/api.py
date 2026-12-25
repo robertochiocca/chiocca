@@ -8,7 +8,8 @@ Rotas (todas GET, todas com a data de referência e o aviso fixo):
 - `/investigacoes/{cd_cvm}/{exercicio}`: a investigação (o mesmo JSON de `chiocca.v2.investigacao.gerar`);
 - `/investigacoes/{cd_cvm}/{exercicio}/pdf`: o PDF gerado só desse JSON;
 - `/investigacoes/{cd_cvm}/{exercicio}/linhagem/{sinal}`: a linhagem de um número, com as evidências;
-- `/como-o-motor-foi-testado`: os números do estudo 1, do mesmo JSON do resumo (`chiocca.v2.ficha_do_motor`).
+- `/como-o-motor-foi-testado`: os números do estudo 1, do mesmo JSON do resumo (`chiocca.v2.ficha_do_motor`);
+- `/estado-do-chiocca`: os números da página "Estado do Chiocca" e o selo de cada regra (`chiocca.v2.estado`).
 
 Modo demonstração (Fase E, ligado por `CHIOCCA_MODO_DEMONSTRACAO=1` ou por `criar_app(modo_demonstracao=True)`):
 a busca e as rotas por empresa só aceitam as companhias dos casos do gabarito (`data/gabarito_casos.csv`, todos com
@@ -41,6 +42,7 @@ from fastapi.responses import JSONResponse, Response
 from chiocca import base
 from chiocca.v2 import busca, ficha_do_motor, investigacao, limites, modelos, na_data, pdf_investigacao
 from chiocca.v2 import demonstracao as dados_da_demonstracao
+from chiocca.v2 import estado as pagina_do_estado
 from chiocca.v2.lacre import (
     DATA_REFERENCIA_MAXIMA,
     DATA_REFERENCIA_MINIMA,
@@ -337,6 +339,11 @@ def criar_app(
             "aviso": investigacao.AVISO,
         }  # fmt: skip
         return modelos.ComoOMotorFoiTestadoApi.model_validate(out).model_dump(mode="json")
+
+    @app.get(f"{PREFIXO}/estado-do-chiocca", response_model=modelos.EstadoDoChioccaApi)
+    def estado_do_chiocca() -> dict[str, Any]:
+        """Os números da página "Estado do Chiocca" e o selo de cada regra do estudo 1, dos JSON versionados."""
+        return modelos.EstadoDoChioccaApi.model_validate(pagina_do_estado.dados_da_rota()).model_dump(mode="json")
 
     return app
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import posixpath
 import re
@@ -28,6 +29,7 @@ PARES = [
     ("docs/eua-resultado.md", "docs/en/us-results.md"),
     ("docs/eua-depois-do-resultado.md", "docs/en/us-after-the-result.md"),
     ("docs/politica-de-sinais.md", "docs/en/signal-policy.md"),
+    ("docs/estado-do-chiocca-proposta.md", "docs/en/state-of-chiocca-proposal.md"),
     ("docs/funcionarios-nos-dados-da-cvm.md", "docs/en/employees-in-cvm-data.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
@@ -48,6 +50,7 @@ PARES = [
     ("docs/pre-registro-motor-v2.md", "docs/en/engine-v2-preregistration.md"),
     ("docs/estudo-2-emenda-5-rascunho.md", "docs/en/study-2-amendment-5-draft.md"),
     ("docs/estudo-2-emenda-6-rascunho.md", "docs/en/study-2-amendment-6-draft.md"),
+    ("docs/estudo-2-emenda-7-rascunho.md", "docs/en/study-2-amendment-7-draft.md"),
     ("docs/auditoria/correcoes-propostas.md", "docs/en/audit/proposed-corrections.md"),
     ("docs/auditoria/protecao-dos-estudos-congelados.md", "docs/en/audit/frozen-studies-protection.md"),
     ("docs/auditoria/mapa-literatura-engenharia.md", "docs/en/audit/literature-engineering-map.md"),
@@ -120,22 +123,45 @@ def test_limites_nos_contratos_iguais_ao_texto_do_produto(lang: str, caminho: st
         assert f"  - {paragrafo}" in texto
 
 
+def test_sinal_nao_e_acusacao_vale_para_as_saidas_do_produto() -> None:
+    """Decisão de Roberto de 25/12/2026: a palavra é tema do projeto e nunca aparece nas saídas do produto."""
+    casos = (
+        (
+            "docs/contratos.md",
+            "- **Sinal não é acusação.** ",
+            "Nas saídas do produto (a investigação, os alertas, os selos, os PDFs e a API), nenhum campo, rótulo ou "
+            'texto diz "fraude"',
+            "um alerta não prova fraude",
+        ),
+        (
+            "docs/en/contracts.md",
+            "- **A signal is not an accusation.** ",
+            "In the product's outputs (the investigation, the alerts, the badges, the PDFs and the API), no field, "
+            'label or text says "fraud"',
+            "an alert does not prove fraud",
+        ),
+    )
+    for caminho, inicio, saidas, prova in casos:
+        linhas = [x for x in (RAIZ / caminho).read_text(encoding="utf-8").splitlines() if x.startswith(inicio)]
+        assert len(linhas) == 1 and linhas[0].startswith(inicio + saidas) and prova in linhas[0], caminho
+
+
 def test_nao_fazer_no_roadmap() -> None:
     texto = (RAIZ / "docs/roadmap.md").read_text(encoding="utf-8")
     assert "Não copiar o CSV do JarFraud/FraudDetection para o repositório: é derivado da Compustat." in texto
     assert "Não usar as zonas do Z' no Z'' nem os coeficientes de 1979 como régua." in texto
 
 
-def test_readme_invariante_e_testes_pulados_no_ci() -> None:
-    """Os números da frase do README saem do invariante e da contagem dos testes que o CI pula (09/11/2026)."""
+def test_readme_invariante_reproducao_e_testes_pulados() -> None:
+    """Os números da frase do README saem do invariante e da conferência do estudo 1 só com as cópias guardadas. A
+    frase dos testes pulados não traz mais a contagem: a de 09/11/2026 (9) ficou velha sem o teste notar, porque somava
+    só dois grupos, e o CI de 25/12/2026 pulou 20. Ela diz que cada um tem o motivo escrito, e isso é conferido aqui."""
     from chiocca.formato import inteiro
-    from chiocca.v2 import exemplos
-    from tests.test_referencia import FASE_2
 
     n = json.loads((RAIZ / "docs" / "invariante_numeros.json").read_text(encoding="utf-8"))
     iguais = sum(v["empresa_anos_iguais"] for v in n["exercicios"].values())
     estudo = sum(v["empresa_anos_estudo"] for v in n["exercicios"].values())
-    armazem = len(exemplos.PARES) + 1  # a regeneração dos exemplos e o invariante de 2021
+    rep = json.loads((RAIZ / "docs" / "auditoria" / "reproducao_estudo_1.json").read_text(encoding="utf-8"))
     pt = (RAIZ / README["pt"]).read_text(encoding="utf-8")
     en = (RAIZ / README["en"]).read_text(encoding="utf-8")
     for lang, readme, frase in (
@@ -143,12 +169,36 @@ def test_readme_invariante_e_testes_pulados_no_ci() -> None:
         ("en", en, "The study 1 invariant ({i} of {e} company-years equal to the study) runs locally"),
     ):
         assert frase.format(i=inteiro(iguais, lang), e=inteiro(estudo, lang)) in readme
-    total = armazem + len(FASE_2)
-    assert (
-        f"pula {total} testes: {armazem} dependem do armazém" in pt and f"e {len(FASE_2)} são valores da fase 2" in pt
-    )
-    assert f"skips {total} tests: {armazem} depend on the store" in en and f"and {len(FASE_2)} are phase 2 values" in en
-    assert len(exemplos.PARES) == 4 and "regeneração dos 4 exemplos" in pt and "regeneration of the 4 examples" in en
+    # a conferência com as versões sem nomes, as que estão no público (BR-19), e a de 15/12/2026
+    for r in (rep["emenda"]["resultado"]["comparacao"], rep["sem_nomes"]["comparacao"]):
+        assert r["iguais"] == r["comparadas"]
+        for lang, readme, frase in (
+            ("pt", pt, "Só com as cópias guardadas, o estudo 1 também saiu igual: {i} de {c} números comparados"),
+            ("en", en, "From the kept copies alone, study 1 also came out equal: {i} of {c} compared numbers"),
+        ):
+            assert frase.format(i=inteiro(r["iguais"], lang), c=inteiro(r["comparadas"], lang)) in readme
+    assert "os testes que dependem deles são pulados, com o motivo escrito." in pt
+    assert "the tests that depend on them are skipped, with the reason written." in en
+    assert "BR-18" not in pt and "BR-18" not in en  # o achado fechou em 21/12/2026
+
+
+def test_todo_teste_pulado_tem_o_motivo_escrito() -> None:
+    """Cada `pytest.skip` e cada `skipif` dos testes traz o motivo, como o README diz."""
+    achados = 0
+    for p in sorted((RAIZ / "tests").glob("*.py")):
+        for no in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+            if not isinstance(no, ast.Call) or not isinstance(no.func, ast.Attribute):
+                continue
+            nome = ast.unparse(no.func)
+            if nome == "pytest.skip":
+                motivo = no.args[0] if no.args else None
+            elif nome == "pytest.mark.skipif":
+                motivo = next((k.value for k in no.keywords if k.arg == "reason"), None)
+            else:
+                continue
+            achados += 1
+            assert motivo is not None and ast.unparse(motivo).strip("'\"f "), f"{p.name}:{no.lineno}: sem o motivo"
+    assert achados >= 40
 
 
 def test_readme_demonstracao_com_o_numero_de_companhias_do_modo_demonstracao() -> None:
@@ -264,3 +314,35 @@ def test_readme_lucro_sem_caixa_sem_alerta_sozinho() -> None:
     assert "O lucro que não vira caixa aparece na ficha, mas não dispara alerta sozinho" in pt
     assert "Earnings not backed by cash appear on the alert sheet but do not trigger an alert on their own" in en
     assert all("](docs/pre-registro.md), section 4" in x or "](docs/pre-registro.md), seção 4" in x for x in (pt, en))
+
+
+def test_numeros_do_plano_no_roadmap() -> None:
+    """Os números do plano de Roberto de 25/12/2026 no roadmap saem dos JSON versionados e das páginas que já os leem
+    de lá: o v1 e a regra boba no estudo 1, os alertas só do juro implícito, a taxa do teste de 2027 e o ensaio."""
+    from chiocca import formato
+    from chiocca.v2 import estado
+
+    n = estado.numeros()["estudo_1"]
+    ensaio = json.loads((RAIZ / "docs/auditoria/inventario_dados_brutos.json").read_text(encoding="utf-8"))["ambiente"][
+        "ensaio"
+    ]
+    rep = json.loads((RAIZ / "docs/estudo_2_numeros.json").read_text(encoding="utf-8"))["republicacoes"]
+    anos = [rep["por_exercicio"][str(a)] for a in range(2013, 2023)]
+    taxa = sum(a["pl_ou_lucro"] for a in anos) / sum(a["comparadas"] for a in anos)
+    for lang, caminho, ficha, de in (
+        ("pt", "docs/roadmap.md", "docs/ficha-do-motor.md", "de"),
+        ("en", "docs/en/roadmap.md", "docs/en/engine-card.md", "of"),
+    ):
+        texto = (RAIZ / caminho).read_text(encoding="utf-8")
+        iguais, comparadas = (formato.inteiro(ensaio[k], lang) for k in ("iguais", "comparadas"))
+        for numero in (
+            f"{n['acertados']} {de} {n['acertaveis']} ",
+            formato.decimal(n["esperado_ao_acaso"], lang, 2),
+            formato.decimal(n["regra_boba"]["alarmes_por_acerto"], lang, 1),
+            formato.decimal(n["alarmes_por_acerto_nf"], lang, 1),
+            formato.pct(taxa, lang),
+            f"{iguais} {de} {comparadas}",
+        ):
+            assert numero in texto, (numero, caminho)
+        juro = "59,8%" if lang == "pt" else "59.8%"
+        assert juro in texto and juro in (RAIZ / ficha).read_text(encoding="utf-8"), caminho

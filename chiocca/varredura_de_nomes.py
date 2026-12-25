@@ -974,6 +974,25 @@ TEXTO: dict[str, dict[str, Any]] = {
             "estão no histórico do `main`."
         ),
         "cab_historico": "| Branch | Commit | No histórico do main | PRs que saíram dele |\n| --- | --- | --- | --- |",
+        "novo": "## O histórico novo do `dados-brutos` ({data})",
+        "novo_intro": (
+            "Por exceção de Roberto à regra de nunca reescrever, só para este branch e só daquela vez, o histórico do "
+            "`dados-brutos` foi refeito em {data} sem os {fora} originais com dado de pessoa (BR-19, no [registro de "
+            "achados](registro-de-achados.md)). Antes do envio, a mesma varredura rodou nos {n} commits novos "
+            "inteiros, arquivo por arquivo, e nas mensagens deles, com os {nomes} nomes conhecidos: nenhuma coluna de "
+            "pessoa preenchida e nenhum nome conhecido, CPF, e-mail ou telefone. Os arquivos com CRC são tabelas do "
+            'ENET com a conta "Repasse CRC ao Governo", que não é registro de contador. O nome possível é um teto e '
+            "marca nomes de contas."
+        ),
+        "novo_lugar": (
+            "O `dados-brutos` da tabela dos lugares foi varrido no commit `{antigo}`, de antes da reescrita, que não "
+            "está mais no branch; no lugar dele ficou o `{novo}`."
+        ),
+        "cab_novo": (
+            "| Commit antigo | Commit novo | Arquivos antes | Arquivos depois | CVM varridos | CVM com pessoa | "
+            "Nome conhecido | Nome possível | CPF | E-mail | Telefone | CRC | Sinais na mensagem |\n"
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+        ),
         "citacoes": "## Quem cita os lugares com dado de pessoa",
         "citacoes_intro": (
             "Para cada lugar com dado de pessoa: os registros (congelamentos, listas lacradas, carimbos, pré-registros "
@@ -1098,6 +1117,25 @@ TEXTO: dict[str, dict[str, Any]] = {
             "`main`'s history."
         ),
         "cab_historico": "| Branch | Commit | In main's history | PRs from it |\n| --- | --- | --- | --- |",
+        "novo": "## The new history of `dados-brutos` ({data})",
+        "novo_intro": (
+            "As Roberto's exception to the never-rewrite rule, for this branch only and that time only, the history "
+            "of `dados-brutos` was remade on {data} without the {fora} originals with personal data (BR-19, in the "
+            "[findings register](findings-register.md)). Before the push, the same scan ran over the {n} new commits "
+            "in full, file by file, and over their messages, with the {nomes} known names: no filled person column "
+            "and no known name, CPF, e-mail or phone. The files with CRC are ENET tables with the account "
+            '"Repasse CRC ao Governo" (a transfer to the state government), which is not an accountant\'s '
+            "registration. The possible name is a ceiling and marks account names."
+        ),
+        "novo_lugar": (
+            "The `dados-brutos` in the table of places was scanned at commit `{antigo}`, from before the rewrite, "
+            "which is no longer in the branch; `{novo}` took its place."
+        ),
+        "cab_novo": (
+            "| Old commit | New commit | Files before | Files after | CVM scanned | CVM with person | Known name | "
+            "Possible name | CPF | E-mail | Phone | CRC | Signals in the message |\n"
+            "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"
+        ),
         "citacoes": "## Who cites the places with person data",
         "citacoes_intro": (
             "For each place with person data: the registries (freezes, sealed lists, timestamps, pre-registrations and "
@@ -1218,6 +1256,20 @@ def documento(d: Mapping[str, Any], lang: str) -> str:
                 prs = ", ".join(f"#{n}" for n in h[loc]["prs"]) or "—"
                 sim = t["sim"].strip("*") if h[loc]["no_historico_do_main"] else t["nao"]
                 out.append(f"| {loc} | `{d['commits'][loc][:7]}` | {sim} | {prs} |")
+    if hn := d.get("historico_novo"):  # a reescrita do histórico do dados-brutos (exceção de Roberto de 25/12/2026)
+        out += ["", t["novo"].format(data=_data(hn["data"], lang)), "", t["novo_intro"].format(
+            data=_data(hn["data"], lang), fora=_n(hn["originais_fora"], lang), n=_n(len(hn["commits"]), lang),
+            nomes=_n(hn["nomes_conhecidos"], lang),
+        )]  # fmt: skip
+        antigo = d["commits"].get(hn["branch"], "")
+        if novo := {c["antigo"]: c["novo"] for c in hn["commits"]}.get(antigo):
+            out += ["", t["novo_lugar"].format(antigo=antigo[:7], novo=novo[:7])]
+        out += ["", t["cab_novo"]]
+        for c in hn["commits"]:
+            vals = [c["arquivos_antes"], c["arquivos_depois"], c["arquivos_da_cvm_varridos"],
+                    c["arquivos_da_cvm_com_pessoa"]]  # fmt: skip
+            vals += [c["arquivos_de_texto_com"][s] for s in SINAIS] + [c["sinais_na_mensagem"]]
+            out.append(f"| `{c['antigo'][:7]}` | `{c['novo'][:7]}` | " + " | ".join(_n(v, lang) for v in vals) + " |")
     out += ["", t["citacoes"], "", t["citacoes_intro"], "", t["cab_citacoes"]]
     grupos: dict[tuple[Any, ...], list[str]] = {}
     for loc, c in d["citacoes"].items():
@@ -1245,6 +1297,8 @@ def main(argv: list[str] | None = None) -> int:
         anterior = le() if (RAIZ / JSON).exists() else None
         d = varrer(log=lambda s: print(s, file=sys.stderr), anterior=anterior, releases=releases_do_github())
         d["historico"] = historico_dos_lugares(RAIZ, d["commits"], prs_do_github())
+        if anterior and "historico_novo" in anterior:  # a varredura do histórico reescrito, feita uma vez
+            d["historico_novo"] = anterior["historico_novo"]
         grava(d)
     if a.comando == "citacoes":  # só as citações, sobre os lugares já varridos (cada um no commit em que foi varrido)
         d = le()

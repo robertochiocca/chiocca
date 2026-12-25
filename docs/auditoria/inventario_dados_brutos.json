@@ -2,9 +2,9 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
-  "arquivos": 399,
-  "bytes": 138136534,
+  "commit": "bc22675b51a6c7222d1b3c405ce5f704c96593ba",
+  "arquivos": 401,
+  "bytes": 138172199,
   "maior": {
    "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
    "bytes": 10753195
@@ -14,16 +14,116 @@
    "2026-11-23": 120,
    "2026-11-24": 37,
    "2026-12-15": 210,
-   "2026-12-22": 29
+   "2026-12-22": 29,
+   "2026-12-25": 2
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
-  "iguais_ao_registro": 52
+  "iguais_ao_registro": 52,
+  "reescrita": {
+   "data": "2026-12-25",
+   "decisao": "Roberto, 25/12/2026",
+   "originais_fora": 167,
+   "ponta_antiga": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
+   "ponta_nova": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
+   "arvore_da_ponta": "f0471eb436f7d730eb0061d3d521eb8784a7f153",
+   "copia": {
+    "caminho": "historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle",
+    "sha256": "8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25",
+    "bytes": 457645253
+   },
+   "commits": [
+    {
+     "antigo": "939c2fbb68fbe6d626aaf5f5c0db5e81b279347b",
+     "novo": "2334bbf0873fe674bf29a99e6b9caa31ce2550dd",
+     "arquivos_antes": 231,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "a3837c1af3c889a276d895a57dd74bc3ca80a8ce",
+     "novo": "fd5714eda0bac49daf7ec19ca089b8872729bfa7",
+     "arquivos_antes": 232,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "c7eb794cd5b7f74efd99f187dea86af5f27ca038",
+     "novo": "5fec1e823fc654fa9b1b8dce999f80c91c8a1d6c",
+     "arquivos_antes": 232,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "ebda3ff363849bfb015ea72d031d7ed5991a236a",
+     "novo": "a119a3b667ea11132e1ed1c7913b406ff4736346",
+     "arquivos_antes": 442,
+     "arquivos_depois": 370
+    },
+    {
+     "antigo": "f3753697cc1572868c07ebbbf1082322065c7a7c",
+     "novo": "180fa65e57c88730d3b072d08a7969cde1c70511",
+     "arquivos_antes": 442,
+     "arquivos_depois": 370
+    },
+    {
+     "antigo": "c03ff57d1b3f2907a679ebf60c63171df0661c69",
+     "novo": "4f9cf01df88411b7ed8d5593bca2b0a731283d85",
+     "arquivos_antes": 444,
+     "arquivos_depois": 372
+    },
+    {
+     "antigo": "d3cf4a643be544ce0f4faf01f7e6f338c5971f3d",
+     "novo": "350c7a74d07e630100b4c485ae179d312019cf82",
+     "arquivos_antes": 540,
+     "arquivos_depois": 373
+    },
+    {
+     "antigo": "af7578bdef941ba2d0ad7e7390d4a13d6e3575f1",
+     "novo": "c670ef6fa0c28cafebec640547f03230d8ff48be",
+     "arquivos_antes": 542,
+     "arquivos_depois": 375
+    },
+    {
+     "antigo": "cc37cce1ea8525bf6475edf88f163a1964e6af57",
+     "novo": "da2b2abe01ff6b98da2b9ac2caed92541779efd3",
+     "arquivos_antes": 571,
+     "arquivos_depois": 404
+    },
+    {
+     "antigo": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+     "novo": "610a93836df45ed9597d7f826631a8a46a0f9acc",
+     "arquivos_antes": 404,
+     "arquivos_depois": 404
+    },
+    {
+     "antigo": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
+     "novo": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
+     "arquivos_antes": 404,
+     "arquivos_depois": 404
+    }
+   ]
+  }
  },
  "privados": {
-  "commit": "30f2d4513016d6bdee4e83134a9cbbac32267085",
-  "arquivos": 338,
-  "bytes": 5935021264
+  "commit": "8d400c24e5896e3a4a5afdffb5cdf2e0047bb06a",
+  "arquivos": 384,
+  "bytes": 6137359718
+ },
+ "ambiente": {
+  "data": "2026-12-25",
+  "decisao": "Roberto, 25/12/2026",
+  "pasta": "ferramentas/2026-12-25/",
+  "python": "3.13.18",
+  "requirements_lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "pacotes": 38,
+  "arquivos": 42,
+  "bytes": 201789326,
+  "ensaio": {
+   "comando": "python -m chiocca.reproducao_estudo_1 conferir",
+   "inicio_utc": "2026-12-25T07:25:07+00:00",
+   "fim_utc": "2026-12-25T07:37:44+00:00",
+   "comparadas": 3884,
+   "iguais": 3884,
+   "resultado_por_companhia_com_o_sha256_registrado": true
+  }
  },
  "sec": {
   "arquivos": 69,
@@ -2770,7 +2870,8 @@
   },
   "apagados": {
    "data": "2026-12-22",
-   "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+   "commit": "610a93836df45ed9597d7f826631a8a46a0f9acc",
+   "commit_antes_da_reescrita": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
    "arquivos": 167,
    "itens_no_privado": 63
   },
@@ -3225,6 +3326,18 @@
    "guardado_em": "eua/2026-11-29/fsds/2011q2.zip"
   },
   {
+   "sha256": "10bf4e621bc25d2dd1e9c36f13a97080aad811cf6a73f6fba0b6b695b360c1f9",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-004-v1/2026-12-25/BR-EXP-004-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-004: cada sinal e o alerta do v1 antes e depois das 35 injeções, em cada empresa-ano de 2010 a 2023",
+    "en": "the company-year table of BR-EXP-004: each signal and the v1 alert before and after the 35 injections, in each company-year from 2010 to 2023"
+   }
+  },
+  {
    "sha256": "1133176e9570b1f5aa18ac091027785b38c45e3161370179c8f5d8a02488f1cc",
    "citado_em": [
     "docs/leitor_medida_f1_2.json"
@@ -3653,6 +3766,18 @@
    "arquivo": "brutos/2026-11-23/fre_cia_aberta_2015.zip",
    "baixado_em": "2026-11-23",
    "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2015.zip"
+  },
+  {
+   "sha256": "2263cf2d377e36dc45277b1f94ba218ff87888e3e4d054f3d421352ff57360bd",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varre_historico_novo.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script que roda a varredura de nomes (`chiocca/varredura_de_nomes.py`) nos 11 commits novos do `dados-brutos` (25/12/2026).",
+    "en": "The script that runs the name sweep (`chiocca/varredura_de_nomes.py`) on the 11 new commits of `dados-brutos` (2026-12-25)."
+   }
   },
   {
    "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
@@ -4218,6 +4343,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "38e83cc2a3177d81738985dbed947f774b33467eb58add2707c5605ac114ceab",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varredura_do_historico_novo.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O resultado da varredura de nomes nos 11 commits novos do `dados-brutos` (25/12/2026): só contagens, sem nenhum nome.",
+    "en": "The result of the name sweep on the 11 new commits of `dados-brutos` (2026-12-25): counts only, without any name."
+   }
+  },
+  {
    "sha256": "399ad6356833045b3687152e80a87055131a65addbb91099a66bec926fb5e044",
    "citado_em": [
     "docs/eua_fase0_numeros.json"
@@ -4337,6 +4474,18 @@
    "arquivo": "brutos/2026-12-08/dfp_cia_aberta_2022.zip",
    "baixado_em": "2026-12-08",
    "guardado_em": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2022.zip"
+  },
+  {
+   "sha256": "3d78f128ba1cf3f24aa40ccb0f9047204f83c2893eb443ef06d74c8c558bf318",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_primeira_execucao.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a saída da primeira execução do BR-EXP-002 (25/12/2026, 06:44 UTC), que deixava deduzir duas contagens de 1 a 4 e por isso não foi publicada; a segunda, com a mesma semente, só mudou a máscara",
+    "en": "the output of the first run of BR-EXP-002 (2026-12-25, 06:44 UTC), which let one deduce two counts of 1 to 4 and so was not published; the second, with the same seed, only changed the mask"
+   }
   },
   {
    "sha256": "3dc43a8559cba9e1a9bb5a283a99e1fdfd2b0eaa7a9460887d5b4c70d69cef63",
@@ -5758,6 +5907,18 @@
    "guardado_em": "eua/2026-11-29/fsds/2013q4.zip"
   },
   {
+   "sha256": "78360c438e1c17c7d4cc067eae20e9f81c550531be9a4fdbdf4166f9d3a8a444",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-002: o alerta do v1, do v2 e da regra boba e o grupo da republicação de cada empresa-ano de 2010 a 2022",
+    "en": "the company-year table of BR-EXP-002: the alert of v1, of v2 and of the naive rule and the restatement group of each company-year from 2010 to 2022"
+   }
+  },
+  {
    "sha256": "78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329",
    "citado_em": [
     "docs/en/us-confirmation-preregistration-draft.md",
@@ -6243,6 +6404,18 @@
    "baixado_em": "2026-11-20"
   },
   {
+   "sha256": "8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Cópia completa do branch `dados-brutos` (git bundle, 457.645.253 bytes), com os 11 commits e os 618 objetos de antes da reescrita do histórico que Roberto decidiu em 25/12/2026 (BR-19). Tem os 167 originais com dado de pessoa. Restaurada por `git clone` em 25/12/2026: a mesma ponta (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), a mesma árvore e os mesmos objetos. Guardada no mesmo dia, antes da reescrita, pelo Git LFS.",
+    "en": "Full copy of the `dados-brutos` branch (git bundle, 457,645,253 bytes), with the 11 commits and the 618 objects from before the history rewrite Roberto decided on 2026-12-25 (BR-19). It has the 167 originals with personal data. Restored with `git clone` on 2026-12-25: the same tip (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), the same tree and the same objects. Kept on the same day, before the rewrite, through Git LFS."
+   }
+  },
+  {
    "sha256": "8ea21b09c714a23c32d884684d9cda5fa06ef6ede47628468ebad5a28e7c39b2",
    "citado_em": [],
    "situacao": "regeravel",
@@ -6498,6 +6671,18 @@
    "excecao": {
     "gerado_em": "2026-12-15",
     "guardado_em": "2026-12-21"
+   }
+  },
+  {
+   "sha256": "9948e8b3ca7268aa84d07ddc80914cea2439652c523e77d9c4890f9dd4dff11a",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/reescrita.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "A tabela do commit antigo para o novo do `dados-brutos`, saída do script da reescrita (25/12/2026).",
+    "en": "The old-to-new commit table of `dados-brutos`, output of the rewrite script (2026-12-25)."
    }
   },
   {
@@ -6783,6 +6968,18 @@
    "tipo": "versionado",
    "arquivo": "tests/leitor/casos/desenvolvimento/d06_hifenizacao.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "a3f9256d50efeefd0c13927b2e275b32622fbd2f961679c0dba1e0b28d12a1d2",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/reescreve_dados_brutos.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script de uma vez só que reescreveu o histórico do `dados-brutos` em 25/12/2026: os mesmos 11 commits, sem os 167 originais.",
+    "en": "The one-off script that rewrote the `dados-brutos` history on 2026-12-25: the same 11 commits, without the 167 originals."
+   }
   },
   {
    "sha256": "a57182a515438c4c0c8a850e47b0fcb2b06950ba485d198ece372e96a7ec26de",
@@ -7146,6 +7343,18 @@
    "tipo": "versionado",
    "arquivo": "chiocca/v2/leitor/avaliar.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "b1894eeb81ea88219110150854cb92fd8b1e573069b164e706aeff091de4c235",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motor-v2/2026-12-25/motor_v2_por_empresa_ano.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "o alerta do motor v2 congelado em cada empresa-ano de 2010 a 2023, a entrada do BR-EXP-002: só a identificação, se foi avaliada e se ficou em alerta; as taxas por exercício e por número de sinais são as de docs/motor_v2_dentro_da_amostra.json, e uma segunda execução deu o mesmo SHA-256 (python -m chiocca.v2.motor_v2_por_empresa_ano)",
+    "en": "the alert of the frozen v2 engine in each company-year from 2010 to 2023, the input of BR-EXP-002: only the identification, whether it was evaluated and whether it was in alert; the rates per fiscal year and per number of signals are those of docs/motor_v2_dentro_da_amostra.json, and a second run gave the same SHA-256 (python -m chiocca.v2.motor_v2_por_empresa_ano)"
+   }
   },
   {
    "sha256": "b1d925b08b0a92aab0760d2999270b806766aac1c95323f548ea3a30c5b5b40a",
@@ -7573,6 +7782,18 @@
    "excecao": {
     "gerado_em": "2026-12-15",
     "guardado_em": "2026-12-21"
+   }
+  },
+  {
+   "sha256": "c2c76feaf6a2784e3f4f6696e9c2ce7cc8e56cb063700cb8cffa31838a322f05",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varre_mensagens.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script que roda a mesma varredura nas mensagens dos 11 commits novos do `dados-brutos` (25/12/2026).",
+    "en": "The script that runs the same sweep on the messages of the 11 new commits of `dados-brutos` (2026-12-25)."
    }
   },
   {

@@ -1,6 +1,6 @@
 """A política de sinais do produto (decisão de Roberto de 14/12/2026): uma página em PT e EN. As datas e os critérios
 citados batem com o pré-registro do estudo 2 (registrado; aqui só lido), e as datas das listas lacradas, com os
-registros delas. A página não fala da frente dos EUA, não usa a palavra proibida e não tem link no README."""
+registros delas. A página não fala da frente dos EUA, não usa a palavra proibida e tem link no README (25/12/2026)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from datetime import date
 from chiocca.base import RAIZ
 
 PAGINA = {"pt": RAIZ / "docs" / "politica-de-sinais.md", "en": RAIZ / "docs" / "en" / "signal-policy.md"}
+PAGINA_NO_SITE = "https://robertochiocca.github.io/chiocca/estado-do-chiocca/"  # publicada em 25/12/2026
 PRE_REGISTRO = {
     "pt": RAIZ / "docs" / "pre-registro-estudo-2.md",
     "en": RAIZ / "docs" / "en" / "study-2-preregistration.md",
@@ -42,6 +43,8 @@ CITACOES = {
         _igual("peso de ganhos não recorrentes no decil superior", "## 3. "),
         ("a secundária avalia só as não financeiras (seção 2", "**Desfecho secundário:** só as não", "## 2. "),
         ("Braço do estudo 2 (emenda 5)", "### Emenda 5 · 22/11/2026 · braço do motor v2 na avaliação", "## 13. "),
+        ("ninguém do projeto as calcula nem olha antes da avaliação",
+         "nenhuma conta do secundário antes da avaliação única", "## 6. "),
     ],
     "en": [
         ("from 2027-05-31", "| Secondary evaluation, single | in a session from 2027-05-31", "## 6. "),
@@ -62,6 +65,8 @@ CITACOES = {
         ("the secondary evaluates only non-financial companies (section 2",
          "**Secondary outcome:** non-financial companies only", "## 2. "),
         ("Study 2 arm (amendment 5)", "### Amendment 5 · 2026-11-22 · engine v2 arm in the secondary", "## 13. "),
+        ("no one on the project computes or looks at them before the evaluation",
+         "no computation of the secondary one before the single evaluation", "## 6. "),
     ],
 }  # fmt: skip
 
@@ -115,16 +120,26 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             "borda",
             "| Nenhum teste pré-registrado com critério cobre este alerta, e nenhum está previsto (decisão de "
             "Roberto de 14/12/2026).",
-            'Quando o selo entrar, em janeiro de 2027, ele passa a ser descrição, com o selo "exploratório"; volta a '
-            "ser alerta só se passar num teste pré-registrado. |",
+            'Com o selo no site oficial, desde 25/12/2026, ele é descrição, com o selo "exploratório", e não gera '
+            "alerta; volta a ser alerta só se passar num teste pré-registrado. |",
             "o v1 deixa de ser alerta no produto quando o resultado for publicado",
             '"Não foi comprovado que o motor separa melhor que uma regra simples de endividamento."',
+            'No caso de borda, a frase é outra: "Não foi comprovado que as empresas em alerta republicam as '
+            'demonstrações mais que as outras." (decisão de Roberto de 24/12/2026, porque a frase antiga '
+            "contradiria o resultado).",
+            "O critério de saída não muda: no caso de borda, o v1 deixa de ser alerta do mesmo jeito.",
+            "lista lacrada em 21/11/2026. As republicações de 2024 já eram públicas nessa data, mas, pela regra do "
+            "pré-registro, ninguém do projeto as calcula nem olha antes da avaliação. As de 2025 só aparecem nas "
+            "demonstrações de 2026.",
             "Não comprovado não quer dizer inútil, e o texto não diz que o v1 falhou.",
             "não muda o pré-registro do estudo 2, a lista lacrada nem a avaliação",
             "Hoje, o produto mostra um alerta só, o do motor v1",
             "inclusive o que não passou",
             '"testado", "em teste" ou "exploratório"',
-            'O selo entra em janeiro de 2027, com a página "Estado do Chiocca"; nada de código agora.',
+            "(https://robertochiocca.github.io/chiocca/estado-do-chiocca/) estão no site oficial desde 25/12/2026",
+            'as três regras do v1 nas não financeiras levam o selo "em teste", e a das financeiras, o '
+            '"exploratório"; nenhuma leva o "testado".',
+            '"Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1."',
             '"irregularidade admitida pela companhia"',
             "alerta, não acusação",
         ),
@@ -141,16 +156,27 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             "is the edge case",
             "| No pre-registered test with a criterion covers this alert, and none is planned (Roberto's decision of "
             "2026-12-14).",
-            'When the badge comes in, in January 2027, it becomes description, with the "exploratory" badge; it '
-            "becomes an alert again only if it passes a pre-registered test. |",
+            'With the badge on the official site, since 2026-12-25, it is description, with the "exploratory" badge, '
+            "and raises no alert; it becomes an alert again only if it passes a pre-registered test. |",
             "v1 stops being an alert in the product when the result is published",
             '"It was not shown that the engine separates better than a simple leverage rule."',
+            'In the edge case, the sentence is different: "It was not shown that the companies in alert restate '
+            "their financial statements more than the others.\" (Roberto's decision of 2026-12-24, because the old "
+            "sentence would contradict the result).",
+            "The exit criterion does not change: in the edge case, v1 stops being an alert all the same.",
+            "list sealed on 2026-11-21. The 2024 restatements were already public on that date, but, under the "
+            "pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those "
+            "of 2025 only appear in the 2026 financial statements.",
             "Not shown does not mean useless, and the text does not say that v1 failed.",
             "it does not change study 2's pre-registration, the sealed list or the evaluation",
             "Today, the product shows a single alert, engine v1's",
             "including what did not pass",
             '"tested", "under test" or "exploratory"',
-            'The badge comes in January 2027, with the "State of Chiocca" page; no code now.',
+            "(https://robertochiocca.github.io/chiocca/estado-do-chiocca/) page have been on the official site since "
+            "2026-12-25",
+            'v1\'s three rules for non-financial companies carry the "under test" badge, and the financial '
+            'companies\' rule, "exploratory"; none carries "tested".',
+            '"About half of the evaluated companies are in alert, and the engine did not beat chance in study 1."',
             '"irregularity admitted by the company"',
             "an alert, not an accusation",
         ),
@@ -161,15 +187,17 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
         assert "a decidir por Roberto" not in pagina and "for Roberto to decide" not in pagina
 
 
-def test_sem_eua_sem_a_palavra_proibida_sem_readme_e_com_os_links_existentes() -> None:
+def test_sem_eua_sem_a_palavra_proibida_com_o_readme_e_com_os_links_existentes() -> None:
     for lingua, (pagina, _) in _textos().items():
         assert not re.search(r"fraud", pagina, re.I)
         assert not re.search(r"\bEUA\b|\bUS\b|United States|Estados Unidos|SEC\b|10-K", pagina)
         for destino in re.findall(r"\]\(([^)\s]+)\)", pagina):
-            assert (PAGINA[lingua].parent / destino).resolve().is_file(), (lingua, destino)
-    for readme in ("README.md", "README.en.md"):
+            if destino != PAGINA_NO_SITE:
+                assert (PAGINA[lingua].parent / destino).resolve().is_file(), (lingua, destino)
+    # o README leva à política e à página Estado do Chiocca (decisão de Roberto de 25/12/2026, item 4)
+    for readme, politica in (("README.md", "docs/politica-de-sinais.md"), ("README.en.md", "docs/en/signal-policy.md")):
         texto = (RAIZ / readme).read_text(encoding="utf-8")
-        assert "politica-de-sinais" not in texto and "signal-policy" not in texto  # o link fica para janeiro
+        assert f"]({politica})" in texto and f"]({PAGINA_NO_SITE})" in texto
 
 
 def test_uma_pagina() -> None:

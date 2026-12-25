@@ -32,8 +32,12 @@ def test_o_indice_tem_cada_arquivo_guardado_uma_vez_sob_uma_funcao() -> None:
     assert sorted(listados) == sorted(arquivos) and len(set(listados)) == len(listados)
     # os antigos, em brutos/<data>/, estão lá, inclusive as 364 tabelas do ENET e os dados abertos de 23/11/2026
     enet = [x for x in linhas if x["conjunto"] == "enet-tabelas"]
-    assert sum(len(x["arquivos"]) for x in enet) == 364
-    assert {x["pasta"] for x in enet} == {f"brutos/{d}/enet/" for d in ("2026-11-23", "2026-11-24", "2026-12-15")}
+    antigos = [x for x in enet if x["pasta"].startswith("brutos/")]
+    assert sum(len(x["arquivos"]) for x in antigos) == 364
+    assert {x["pasta"] for x in antigos} == {f"brutos/{d}/enet/" for d in ("2026-11-23", "2026-11-24", "2026-12-15")}
+    # os novos, na pasta do conjunto: a versão que faltava ao job do BR-03, com a escala da página (25/12/2026)
+    assert {x["pasta"]: x["arquivos"] for x in enet if x not in antigos} == {
+        "cvm/enet/tabelas/2026-12-25/": ["139514_con.csv", "139514_escala.json"]}  # fmt: skip
     # desde 22/12/2026 (BR-19, opção A), os dados abertos de 23/11/2026 com dado de pessoa estão só no privado, na
     # pasta do conjunto; no dados-brutos, em brutos/2026-11-23/, ficam os metadados
     assert any(x["pasta"] == "cvm/dados-abertos/dfp/2026-11-23/" and x["repositorio"] == "chiocca-dados-privados"

@@ -110,8 +110,16 @@ html.menu-aberto{overflow:hidden}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--dead);font-size:.88rem;margin-top:40px}
 .aviso-rodape{color:var(--ink-2);margin-top:0;margin-bottom:6px}
 .aviso-rodape strong{color:var(--warn)}
+.rodape-licenca{margin-top:0;margin-bottom:6px}
 .rodape{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .rodape a{display:inline-flex;align-items:center;min-height:44px}
+
+/* no tablet, o topo em duas linhas: a marca e os controles na primeira, a navegação inteira na segunda (25/12/2026) */
+@media (min-width:761px) and (max-width:1040px){
+  .topo-in{row-gap:0;padding-top:6px}
+  .controles{margin-left:auto}
+  .nav-principal{order:3;flex-basis:100%;margin-left:-10px}
+}
 
 @media (max-width:760px){
   .nav-principal,.controles{display:none}
@@ -163,6 +171,7 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .grafico-ou-tabela .botao-tabela{margin:4px 0 0;font-size:.88rem}
 .grafico-ou-tabela table{margin-top:6px}
 .grade>.cartao:has(.evidencias-abertas){grid-column:1/-1}
+.aviso-escala{font-weight:600}
 .aviso-topo{background:var(--brand-soft);border:1px solid var(--brand);border-radius:var(--radius);padding:10px 14px;margin:10px 0 12px}
 .hoje{border:1px dashed var(--dead);border-radius:var(--radius);padding:14px 18px;margin-top:30px;background:transparent}
 .hoje h2{margin-top:0}
@@ -247,6 +256,17 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .selo-sem_alerta{background:var(--card);color:var(--ink-2);border-color:var(--cinza-texto)}
 .selo-contexto{background:var(--brand-soft);color:var(--ink);border-color:var(--line)}
 .selo-nao_calculavel{background:transparent;color:var(--ink-2);border:1px dashed var(--cinza-texto)}
+.selo-descricao{background:transparent;color:var(--ink);border:1px dotted var(--ink-2)}
+.selo-prova-envolto{display:inline}
+/* o botão tem a área de toque de 44 px, como o "?" da ajuda; o contorno visível fica no span de dentro */
+.selo-prova{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:-10px 0;padding:0 2px;
+  border:0;background:transparent;font:inherit;cursor:pointer;vertical-align:middle}
+.selo-prova span{display:inline-flex;align-items:center;min-height:24px;font-size:.78rem;font-weight:600;padding:2px 8px;
+  border:1px solid var(--ink);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+.selo-prova-exploratorio span{border-style:dashed}
+.selo-prova-testado span{border-width:2px}
+.selo-prova:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.linha-pdf{margin:6px 0 0;font-size:.9rem}
 .linha-selo{display:flex;align-items:center;gap:4px}
 
 /* cartões dos sinais */

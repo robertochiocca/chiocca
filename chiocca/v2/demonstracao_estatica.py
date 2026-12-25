@@ -8,7 +8,8 @@ cada um desses exercícios cuja DFP já tinha sido entregue até ela. Companhia 
 2010 a 2023 (ou não está informado) entra só com 31/12/2024 e o último exercício entregue até essa data.
 
 Os arquivos são a própria saída da API (`chiocca.v2.api`, chamada em processo, com o modo demonstração ligado), nas
-duas línguas: a investigação em JSON e em PDF, a empresa na data e "como o motor foi testado". O `indice.json` é a
+duas línguas: a investigação em JSON e em PDF, a empresa na data, "como o motor foi testado" e, num arquivo próprio,
+o selo de cada regra e os números da página "Estado do Chiocca" (`estado-do-chiocca.json`). O `indice.json` é a
 rota /api/v1/demonstracao (`chiocca.v2.demonstracao`): em ordem alfabética, as companhias com o caso do gabarito,
 os nomes conhecidos até 31/12/2024 (para a busca por nome), as datas com o rótulo de cada uma e os destaques da
 página inicial; o plano da geração sai dela.
@@ -43,6 +44,7 @@ from chiocca.v2.lacre import DATA_REFERENCIA_MAXIMA, DATA_REFERENCIA_MINIMA, ULT
 
 DESTINO = base.RAIZ / "web" / "public" / "demo"
 LINGUAS = ("pt", "en")
+ESTADO = "estado-do-chiocca.json"  # o arquivo próprio do selo e da página Estado do Chiocca (decisão 5 de 24/12/2026)
 PRIMEIRO = 2010
 Plano = dict[str, dict[str, list[int]]]  # cd_cvm -> data -> exercícios
 
@@ -170,6 +172,10 @@ def gerar(destino: Path = DESTINO, processos: int = 1, fabrica: Callable[[], Any
                 escritos.append((caminho, _grava(destino, caminho, _json(r))))
     testado = _json(c.get("/api/v1/como-o-motor-foi-testado"))
     escritos.append(("como-o-motor-foi-testado.json", _grava(destino, "como-o-motor-foi-testado.json", testado)))
+    # o selo de cada regra e os números da página "Estado do Chiocca" (decisão de Roberto de 24/12/2026: arquivo
+    # próprio, sem mudar os JSON das investigações)
+    estado = _json(c.get("/api/v1/estado-do-chiocca"))
+    escritos.append((ESTADO, _grava(destino, ESTADO, estado)))
     # investigações, agrupadas por exercício e data
     grupos: dict[tuple[str, int], list[str]] = defaultdict(list)
     for cd, datas in plano_pronto.items():

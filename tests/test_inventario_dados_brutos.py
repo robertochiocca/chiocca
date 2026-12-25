@@ -3,8 +3,13 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -72,6 +77,29 @@ def test_totais_do_dados_brutos_conferem_com_o_manifesto_do_branch(inv: dict) ->
     assert db["bytes"] <= 10**9
 
 
+def test_o_ambiente_guardado_e_o_das_listas_lacradas(inv: dict) -> None:
+    """Decisão de Roberto de 25/12/2026: o Python e os pacotes guardados são os que as duas listas lacradas
+    registraram, um arquivo por pacote da trava, e o ensaio refez o estudo 1 inteiro."""
+    amb = inv["ambiente"]
+    for nome in ("estudo_2_lista_lacrada", "motor_v2_lista_lacrada"):
+        lista = json.loads((inv_mod.RAIZ / "docs" / f"{nome}.json").read_text(encoding="utf-8"))
+        assert lista["python"] == amb["python"], nome
+        assert lista["requirements_lock_sha256"] == amb["requirements_lock_sha256"], nome
+    guardados = [r for r in inv_mod.manifesto_dados_brutos() if f": {amb['pasta']}" in r["onde"]]
+    assert len(guardados) == amb["arquivos"] and sum(int(r["bytes"]) for r in guardados) == amb["bytes"]
+    pacotes = [r["arquivo"] for r in guardados if f": {amb['pasta']}pacotes/" in r["onde"]]
+    assert len(pacotes) == amb["pacotes"]
+    assert any(f"-{amb['python']}+" in r["arquivo"] for r in guardados)
+    lock = inv_mod.RAIZ / "requirements-lock.txt"
+    if hashlib.sha256(lock.read_bytes()).hexdigest() == amb["requirements_lock_sha256"]:  # a trava pode mudar depois
+        travados = re.findall(r"^([A-Za-z0-9_.-]+)==(\S+)", lock.read_text(encoding="utf-8"), re.M)
+        esperados = {(re.sub(r"[-_.]+", "_", n).lower(), v) for n, v in travados}
+        achados = {(re.sub(r"[-_.]+", "_", p.split("-")[0]).lower(), p.split("-")[1]) for p in pacotes}
+        assert achados == esperados and len(travados) == amb["pacotes"]
+    ensaio = amb["ensaio"]
+    assert ensaio["iguais"] == ensaio["comparadas"] and ensaio["resultado_por_companhia_com_o_sha256_registrado"]
+
+
 def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
     texto = inv_mod.do_branch(inv_mod.RAIZ, "dados-brutos", "manifesto.csv")
     colunas = next(csv.reader(io.StringIO(texto)))
@@ -94,6 +122,122 @@ def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
             ]
             assert any(re.match(x, r["caminho"]) for x in inicios), r["caminho"]
             assert r["caminho"].endswith(f"/{r['arquivo']}"), r["caminho"]
+
+
+def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
+    """A exceção de Roberto de 25/12/2026: o histórico do `dados-brutos` sem os originais com dado de pessoa. A tabela
+    do commit antigo para o novo confere com o branch, commit a commit, e a cópia de antes está no privado."""
+    db = inv["dados_brutos"]
+    r = db["reescrita"]
+    novos = [c["novo"] for c in r["commits"]]
+    antigos = [c["antigo"] for c in r["commits"]]
+    assert r["ponta_nova"] == novos[-1] and r["ponta_antiga"] == antigos[-1]
+    assert len(set(novos) | set(antigos)) == 2 * len(r["commits"])
+    # a ponta já não tinha os originais; nos commits de antes, a diferença é só deles
+    assert r["commits"][-1]["arquivos_antes"] == r["commits"][-1]["arquivos_depois"]
+    assert max(c["arquivos_antes"] - c["arquivos_depois"] for c in r["commits"]) == r["originais_fora"]
+    ap = inv["sem_nomes"]["apagados"]
+    assert r["originais_fora"] == ap["arquivos"]
+    assert {c["antigo"]: c["novo"] for c in r["commits"]}[ap["commit_antes_da_reescrita"]] == ap["commit"]
+    [copia] = [i for i in inv["itens"] if i["sha256"] == r["copia"]["sha256"]]
+    assert copia["situacao"] == "chiocca-dados-privados" and copia["arquivo"] == r["copia"]["caminho"]
+    # no branch deste clone: os mesmos commits, com o mesmo número de arquivos, e nenhum dos antigos
+    inv_mod.manifesto_dados_brutos()  # sem o branch no clone, o teste é pulado aqui, com o motivo
+    ponta = inv_mod.refs_do_branch(inv_mod.RAIZ, "dados-brutos")[0]
+    log = inv_mod._git(inv_mod.RAIZ, "rev-list", "--reverse", ponta)
+    assert log is not None
+    commits = log.decode().split()
+    # o branch voltou a só receber acréscimos: o commit do inventário vem depois da ponta da reescrita, ou é ela
+    assert commits[: len(novos)] == novos and commits[-1] == db["commit"] and not set(commits) & set(antigos)
+    arvore = inv_mod._git(inv_mod.RAIZ, "rev-parse", f"{r['ponta_nova']}^{{tree}}")
+    assert arvore is not None and arvore.decode().strip() == r["arvore_da_ponta"]
+    for c in r["commits"]:
+        nomes = inv_mod._git(inv_mod.RAIZ, "ls-tree", "-r", "--name-only", c["novo"])
+        assert nomes is not None and len(nomes.decode().splitlines()) == c["arquivos_depois"], c["novo"]
+
+
+def test_os_testes_leem_o_dados_brutos_no_commit_do_inventario(inv: dict, tmp_path: Path) -> None:
+    """Decisão de Roberto de 25/12/2026: os testes leem o branch no commit do inventário, não na ponta; a trava, na
+    ponta. Preso, o commit antigo continua lido depois que o branch anda; noutro repositório, nada muda."""
+    assert inv_mod.PRESOS == {"dados-brutos": inv["dados_brutos"]["commit"]}
+    assert inv_mod.refs_do_branch(inv_mod.RAIZ, "dados-brutos") == [inv["dados_brutos"]["commit"]]
+    assert inv_mod.refs_do_branch(inv_mod.RAIZ, "estudo-2-dados")[0].endswith("estudo-2-dados")
+    assert inv_mod.refs_do_branch(tmp_path, "dados-brutos") == ["origin/dados-brutos", "dados-brutos"]
+    # o comando da trava, noutro processo, não tem branch preso: ele confere a ponta
+    codigo = "from chiocca import inventario_dados_brutos as i; print(i.PRESOS)"
+    r = subprocess.run([sys.executable, "-c", codigo], cwd=inv_mod.RAIZ, capture_output=True, text=True, check=True)
+    assert r.stdout.strip() == "{}"
+
+
+def test_preso_a_um_commit_o_branch_pode_andar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def git(*args: str) -> str:
+        base = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false"]
+        return subprocess.run([*base, *args], cwd=tmp_path, capture_output=True, text=True, check=True).stdout.strip()
+
+    git("init", "-q", "-b", "dados-brutos")
+    (tmp_path / "manifesto.csv").write_text("caminho\num\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "um")
+    primeiro = git("rev-parse", "HEAD")
+    (tmp_path / "manifesto.csv").write_text("caminho\num\ndois\n", encoding="utf-8")
+    (tmp_path / "novo.txt").write_text("x", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "dois")
+    monkeypatch.setattr(inv_mod, "RAIZ", tmp_path)
+    monkeypatch.setattr(inv_mod, "PRESOS", {})
+    assert len(inv_mod.manifesto_dados_brutos(tmp_path)) == 2  # na ponta
+    monkeypatch.setattr(inv_mod, "PRESOS", {"dados-brutos": primeiro})
+    assert [r["caminho"] for r in inv_mod.manifesto_dados_brutos(tmp_path)] == ["um"]
+    assert inv_mod.arquivos_do_branch(tmp_path, "dados-brutos") == {"manifesto.csv"}
+    assert set(inv_mod.entradas_no_branch(tmp_path)) == {"manifesto.csv"}
+
+
+def test_a_trava_ve_o_commit_do_dados_brutos_que_o_envio_ainda_vai_mandar(tmp_path: Path) -> None:
+    """O scripts/envia.sh roda a trava antes de enviar o commit pendente do `dados-brutos` (decisão de Roberto de
+    21/12/2026): o dia em que cada arquivo entrou sai da mesma ponta que o manifesto. Antes, saía só do remoto, e um
+    download novo do ENET era recusado ("entrou em None"). Com o local atrás do remoto, vale o remoto."""
+    env = {**os.environ, "GIT_COMMITTER_DATE": "2026-12-25T10:36:00Z", "GIT_AUTHOR_DATE": "2026-12-25T10:36:00Z"}
+
+    def git(*args: str) -> None:
+        base = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false"]
+        subprocess.run([*base, *args], cwd=tmp_path, env=env, capture_output=True, check=True)
+
+    git("init", "-q", "-b", "dados-brutos")
+    for i, nome in enumerate(("manifesto.csv", "novo_con.csv")):
+        (tmp_path / nome).write_text("caminho\n", encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", nome)
+        if i == 0:
+            git("update-ref", "refs/remotes/origin/dados-brutos", "HEAD")
+    assert inv_mod.arquivos_do_branch(tmp_path, "dados-brutos") == {"manifesto.csv", "novo_con.csv"}
+    assert inv_mod.entradas_no_branch(tmp_path) == {"manifesto.csv": "2026-12-25", "novo_con.csv": "2026-12-25"}
+    git("update-ref", "refs/remotes/origin/dados-brutos", "HEAD")
+    git("reset", "-q", "--hard", "HEAD~1")
+    assert set(inv_mod.entradas_no_branch(tmp_path)) == {"manifesto.csv", "novo_con.csv"}
+
+
+def test_sem_o_branch_o_teste_e_pulado_com_o_motivo_e_no_ci_e_erro(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tests.conftest import pula_sem_o_branch
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(inv_mod, "RAIZ", tmp_path)
+    monkeypatch.setattr(inv_mod, "PRESOS", {"dados-brutos": "0" * 40})
+    leituras = (
+        lambda: inv_mod.manifesto_dados_brutos(tmp_path),
+        lambda: inv_mod.arquivos_do_branch(tmp_path, "dados-brutos"),
+        lambda: inv_mod.entradas_no_branch(tmp_path),
+        lambda: inv_mod.do_branch(tmp_path, "estudo-2-dados", "estudo_2_manifesto.csv"),
+    )
+    for le in leituras:
+        with pytest.raises(inv_mod.BranchAusente) as erro:
+            le()
+        assert "não está neste clone" in str(erro.value)
+        with pytest.raises(pytest.skip.Exception, match="não está neste clone"):
+            pula_sem_o_branch(erro.value, no_ci=False)
+        pula_sem_o_branch(erro.value, no_ci=True)  # no CI não pula: o erro do teste aparece
+    pula_sem_o_branch(SystemExit("outro erro"), no_ci=False)  # só a falta do branch pula
 
 
 def test_perdidos_tem_o_que_afetam_em_pt_e_en(inv: dict) -> None:

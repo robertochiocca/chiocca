@@ -82,8 +82,12 @@ E mais:
   - Os casos de teste do leitor ficam como estão, com os nomes inventados pela regra do pré-registro do leitor.
   - Arquivos com nomes só no `chiocca-dados-privados`. O tratamento segue a LGPD.
 - Nenhum ranking nem lista de companhias por alerta.
-- Nunca "fraude" em texto nosso ("irregularidade admitida pela companhia"), e "irregularidade admitida pela
-  companhia" só com fonte pública citada, com data.
+- A palavra "fraude" (decisão de Roberto de 25/12/2026):
+  - Pode, como tema do projeto: "detecção de fraude contábil", no README, no site e nos documentos.
+  - Num caso público, só a palavra que a própria fonte usou, em citação literal, com documento e data. Sem isso,
+    "processo da CVM" ou "irregularidade admitida pela companhia", com fonte e data.
+  - Nunca ao lado de uma companhia que só tem alerta, nem em investigação, alerta, selo, PDF ou API, nem sobre pessoa.
+  - Um alerta não prova fraude.
 - Alerta, não acusação.
 - Nenhuma recomendação de investimento.
 - Frases como "decisão de Roberto" ou "revisão de Roberto" têm de ser literalmente verdadeiras.

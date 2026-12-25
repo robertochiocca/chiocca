@@ -176,24 +176,47 @@
   {
    "id": "ferramentas",
    "funcao": {
-    "pt": "Ferramentas de terceiros guardadas (pacotes Python)",
-    "en": "Kept third-party tools (Python packages)"
+    "pt": "Ferramentas de terceiros guardadas (o interpretador e os pacotes Python)",
+    "en": "Kept third-party tools (the Python interpreter and packages)"
    },
    "onde": {
-    "pt": "privado, em `eua/2026-11-23/era_py/`, pelo Git LFS; uma linha no manifesto do `dados-brutos`",
-    "en": "private, in `eua/2026-11-23/era_py/`, through Git LFS; a row in the `dados-brutos` manifest"
+    "pt": "privado, em `eua/2026-11-23/era_py/` e, desde 25/12/2026, em `ferramentas/<data do download>/` (o Python 3.13.18 e os pacotes do `requirements-lock.txt`), pelo Git LFS; uma linha por arquivo no manifesto do `dados-brutos`",
+    "en": "private, in `eua/2026-11-23/era_py/` and, since 2026-12-25, in `ferramentas/<download date>/` (Python 3.13.18 and the packages of `requirements-lock.txt`), through Git LFS; one row per file in the `dados-brutos` manifest"
    },
    "quem_escreve": {
     "pt": "a cópia para o privado foi feita à parte",
     "en": "the copy to the private repository was made separately"
    },
    "protege": {
-    "pt": "SHA-256 no manifesto do `dados-brutos` e no manifesto dos EUA (`data/eua_manifesto.csv`)",
-    "en": "SHA-256 in the `dados-brutos` manifest and in the US manifest (`data/eua_manifesto.csv`)"
+    "pt": "SHA-256 no manifesto da pasta, no do `dados-brutos` e, para o era_py, no dos EUA (`data/eua_manifesto.csv`)",
+    "en": "SHA-256 in the folder manifest, in the `dados-brutos` one and, for era_py, in the US one (`data/eua_manifesto.csv`)"
    },
    "quem_le": {
     "pt": "Roberto e quem ele autorizar",
     "en": "Roberto and whoever he authorizes"
+   }
+  },
+  {
+   "id": "historico-guardado",
+   "funcao": {
+    "pt": "Cópias guardadas do histórico de um branch (git bundle)",
+    "en": "Kept copies of a branch's history (git bundle)"
+   },
+   "onde": {
+    "pt": "privado, pelo Git LFS, em `historico/<branch>/<data da cópia>/`, com o manifesto da pasta: a cópia completa do `dados-brutos`, com o histórico de antes da reescrita de 25/12/2026, e o que a reescrita gerou",
+    "en": "private, through Git LFS, in `historico/<branch>/<copy date>/`, with the folder manifest: the full copy of `dados-brutos`, with the history from before the rewrite of 2026-12-25, and what the rewrite generated"
+   },
+   "quem_escreve": {
+    "pt": "a cópia foi feita à parte, uma vez, antes da reescrita do histórico que Roberto decidiu em 25/12/2026, só para o `dados-brutos` (BR-19)",
+    "en": "the copy was made separately, once, before the history rewrite Roberto decided on 2026-12-25, for `dados-brutos` only (BR-19)"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto da pasta e no inventário; restaurada por `git clone`, com a mesma ponta e os mesmos objetos",
+    "en": "SHA-256 in the folder manifest and in the inventory; restored with `git clone`, with the same tip and the same objects"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem Roberto autorizar; nunca no público (tem dado de pessoa)",
+    "en": "Roberto and whoever Roberto authorizes; never in the public repository (it has personal data)"
    }
   },
   {
@@ -619,8 +642,28 @@
      "en": "ferramentas/<download date>/"
     },
     "nota": {
-     "pt": "pacotes de terceiros guardados, como o era_py",
-     "en": "third-party packages kept, like era_py"
+     "pt": "o interpretador e os pacotes Python guardados, desde 25/12/2026",
+     "en": "the Python interpreter and packages kept, since 2026-12-25"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "historico/<branch>/<data da cópia>/",
+     "en": "historico/<branch>/<copy date>/"
+    },
+    "nota": {
+     "pt": "a cópia completa de um branch, com o histórico (git bundle), pelo Git LFS, desde 25/12/2026",
+     "en": "the full copy of a branch, with its history (git bundle), through Git LFS, since 2026-12-25"
+    }
+   },
+   {
+    "pasta": {
+     "pt": "rascunhos/<assunto>/",
+     "en": "rascunhos/<subject>/"
+    },
+    "nota": {
+     "pt": "textos à espera da aprovação de Roberto que ainda não podem ser públicos, desde 25/12/2026",
+     "en": "texts waiting for Roberto's approval that cannot be public yet, since 2026-12-25"
     }
    }
   ]
@@ -965,6 +1008,22 @@
    }
   },
   {
+   "conjunto": "python",
+   "funcao": "ferramentas",
+   "nome": {
+    "pt": "interpretador Python",
+    "en": "Python interpreter"
+   }
+  },
+  {
+   "conjunto": "copia-do-dados-brutos",
+   "funcao": "historico-guardado",
+   "nome": {
+    "pt": "cópia completa do `dados-brutos`, com o histórico de antes da reescrita, e o que a reescrita gerou",
+    "en": "full copy of `dados-brutos`, with the history from before the rewrite, and what the rewrite generated"
+   }
+  },
+  {
    "conjunto": "estudo-2-brutos",
    "funcao": "estudo-2",
    "nome": {
@@ -1273,6 +1332,18 @@
    "caminho": "eua/[0-9]{4}-[0-9]{2}-[0-9]{2}/era_py/[^/]+\\.whl"
   },
   {
+   "funcao": "ferramentas",
+   "conjunto": "pacotes",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "ferramentas/[0-9]{4}-[0-9]{2}-[0-9]{2}/pacotes/[^/]+\\.whl"
+  },
+  {
+   "funcao": "ferramentas",
+   "conjunto": "python",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "ferramentas/[0-9]{4}-[0-9]{2}-[0-9]{2}/python/[^/]+"
+  },
+  {
    "funcao": "resultados-por-companhia",
    "conjunto": "resultado-estudo-1",
    "repositorio": "chiocca-dados-privados",
@@ -1307,6 +1378,12 @@
    "conjunto": "gerados-por-companhia",
    "repositorio": "chiocca-dados-privados",
    "caminho": "resultados/(base|armazem-mudanca5)/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "historico-guardado",
+   "conjunto": "copia-do-dados-brutos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "historico/dados-brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
    "funcao": "estudo-2",
@@ -1643,6 +1720,14 @@
     "pt": "a estrutura nova das ferramentas de terceiros (seção 2)",
     "en": "the new structure of third-party tools (section 2)"
    }
+  },
+  {
+   "padrao": "historico/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "a cópia completa de um branch, com o histórico (git bundle)",
+    "en": "the full copy of a branch, with its history (git bundle)"
+   }
   }
  ],
  "escritores": [
@@ -1714,9 +1799,11 @@
   "chiocca/v2/motor_v2_dentro_da_amostra.py",
   "chiocca/v2/motor_v2_descricoes.py",
   "chiocca/v2/motor_v2_invariante.py",
+  "chiocca/v2/motor_v2_por_empresa_ano.py",
   "chiocca/v2/na_data.py",
   "chiocca/v2/relatorio_conferencias.py",
   "chiocca/v2/reproducao_manual.py",
+  "chiocca/v2/republicacoes.py",
   "chiocca/varredura_de_nomes.py",
   "scripts/fase0/baixar.py",
   "scripts/fase0/varredura_pas.py",

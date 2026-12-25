@@ -1,0 +1,215 @@
+{
+ "id": "BR-EXP-004",
+ "versao": 1,
+ "sequencia": 4,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "a dívida escondida e o atraso a fornecedor, injetados por nós",
+  "en": "hidden debt and delay to suppliers, injected by us"
+ },
+ "objetivo": {
+  "pt": "Ver o que cada sinal do v1 enxerga quando uma companhia esconde dívida ou atrasa fornecedor (decisão de Roberto de 25/12/2026, item 7). As injeções do BR-EXP-001 mexem no resultado e, por construção, não tocam o juro implícito nem o salto do DPO. Esta ficha injeta o que esses dois procuram: a dívida fora da linha de empréstimos e o pagamento atrasado. É só injeção sintética, sem cruzar com nenhum caso nem republicação. O resultado não escolhe, não descarta e não muda sinal nenhum.",
+  "en": "To see what each of v1's signals sees when a company hides debt or delays suppliers (Roberto's decision of 2026-12-25, item 7). The injections of BR-EXP-001 move earnings and, by construction, do not touch the implied interest or the DPO jump. This card injects what those two look for: debt outside the borrowings line and late payment. It is synthetic injection only, not crossed with any case or restatement. The result does not choose, discard or change any signal."
+ },
+ "hipotese": {
+  "pt": "A do desenho aprovado, escrita antes de rodar: o juro implícito só reage quando a parte escondida é grande. O agente não acrescenta outra, e não há expectativa numérica.",
+  "en": "That of the approved design, written before running: the implied interest only reacts when the hidden part is large. The agent adds no other, and there is no numeric expectation."
+ },
+ "universo": {
+  "pt": "O do BR-EXP-001: as empresa-anos não financeiras avaliadas pelo v1 de 2010 a 2023 no estudo 1 (3.345 em alerta de 6.704 avaliadas; docs/resultados_numeros.json, taxa.nf), nas versões da época, entregues até a data de corte, no máximo 30/04/2024. São 6.710 linhas, porque 6 pares de companhia e exercício têm duas datas de referência. A dívida escondida vale nas que têm dívida em t e em t−1, para as mesmas empresa-anos receberem a injeção de um e a de dois anos. O atraso vale nas que têm fornecedores e custo em t. As outras são contadas por motivo.",
+  "en": "That of BR-EXP-001: the non-financial company-years evaluated by v1 from 2010 to 2023 in study 1 (3,345 in alert out of 6,704 evaluated; docs/resultados_numeros.json, taxa.nf), in the versions of the time, delivered by the cutoff date, at most 2024-04-30. They are 6,710 rows, because 6 pairs of company and fiscal year have two reference dates. The hidden debt applies to those with debt at t and at t−1, so that the same company-years receive the one-year and the two-year injection. The delay applies to those with payables and cost at t. The others are counted by reason."
+ },
+ "usa_desfecho": false,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2010,
+  "ate": 2023
+ },
+ "linhas_de_base": [
+  {
+   "pt": "Os sinais antes da injeção, nas mesmas empresa-anos: só conta quem não disparava e passa a disparar, ou disparava e deixa.",
+   "en": "The signals before the injection, in the same company-years: only those that did not fire and start to, or fired and stop, count."
+  },
+  {
+   "pt": "A injeção de zero, como conferência: tem de devolver cada sinal e cada alerta, exatamente.",
+   "en": "The injection of zero, as a check: it has to give back each signal and each alert, exactly."
+  },
+  {
+   "pt": "Os controles negativos, o que não pode mudar por construção. Na dívida escondida: o juro implícito entre os três destinos, o DPO quando o destino não é fornecedores e o M-score quando o destino não é o não circulante. No atraso: o juro implícito. E, no atraso, o salto do DPO tem de subir exatamente os dias injetados.",
+   "en": "The negative controls, what cannot change by construction. In the hidden debt: the implied interest across the three destinations, the DPO when the destination is not payables and the M-score when the destination is not the non-current liabilities. In the delay: the implied interest. And, in the delay, the DPO jump has to rise by exactly the days injected."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Em cada injeção e para cada sinal (o juro implícito, o DPO, o M-score e o v1): quantas empresa-anos passam a disparar, quantas deixam de disparar e a fração das que não disparavam que passa, com o intervalo de 95% (os percentis 2,5 e 97,5 das reamostragens).",
+   "en": "In each injection and for each signal (the implied interest, the DPO, the M-score and v1): how many company-years start to fire, how many stop firing and the fraction of those that did not fire that starts to, with the 95% interval (the 2.5 and 97.5 percentiles of the resamples)."
+  },
+  {
+   "pt": "Para a hipótese: a menor parte escondida, entre as cinco testadas, em que 1 em cada 10, 1 em cada 4 e metade das que não disparavam o juro implícito passam a disparar, por um ano e por dois.",
+   "en": "For the hypothesis: the smallest hidden part, among the five tested, at which 1 in 10, 1 in 4 and half of those that did not fire the implied interest start to fire it, for one year and for two."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Dívida escondida: 10%, 20%, 40%, 60% e 80% da dívida declarada (os empréstimos de curto prazo, 2.01.04, mais os de longo prazo, 2.02.01) passam para outro passivo. O passivo total, o ativo, o patrimônio, o resultado e a despesa financeira (3.06.02) não mudam.",
+   "en": "Hidden debt: 10%, 20%, 40%, 60% and 80% of the declared debt (the short-term borrowings, 2.01.04, plus the long-term ones, 2.02.01) move to another liability. Total liabilities, assets, equity, earnings and the financial expense (3.06.02) do not change."
+  },
+  {
+   "pt": "Por um ano: só na coluna de t. Por dois anos seguidos: nas colunas de t−1 e de t da mesma DFP, e o alerta é o do segundo ano. As duas linhas de empréstimos têm de existir nos dois anos, sem valor negativo, e nenhum saldo pode ficar negativo na maior parte, como no BR-EXP-001.",
+   "en": "For one year: only in the column of t. For two years in a row: in the columns of t−1 and t of the same DFP, and the alert is that of the second year. Both borrowings lines have to exist in both years, with no negative value, and no balance may become negative at the largest part, as in BR-EXP-001."
+  },
+  {
+   "pt": "Atraso a fornecedor: 5, 10, 20, 30 e 60 dias × |custo das vendas em t| ÷ 365, só em t. Fornecedores (2.01.02) e o passivo circulante (2.01) sobem esse valor; o caixa (1.01.01), o ativo circulante (1.01), o ativo total (1) e o caixa operacional (6.01) sobem o mesmo. O custo e o resultado não mudam. O custo não pode ser zero nem fornecedores ser negativo.",
+   "en": "Delay to suppliers: 5, 10, 20, 30 and 60 days × |cost of sales at t| ÷ 365, only at t. Payables (2.01.02) and current liabilities (2.01) rise by this amount; cash (1.01.01), current assets (1.01), total assets (1) and operating cash flow (6.01) rise by the same. Cost and earnings do not change. The cost cannot be zero and payables cannot be negative."
+  },
+  {
+   "pt": "Limites da população sem injeção, como no BR-EXP-001: o M-score acima de −1,78, o salto do DPO no percentil 90 do exercício ou acima e o juro implícito acima do CDI médio do ano mais 10 p.p.",
+   "en": "Limits of the population without injection, as in BR-EXP-001: the M-score above −1.78, the DPO jump at the 90th percentile of the fiscal year or above and the implied interest above the year's average CDI plus 10 pp."
+  },
+  {
+   "pt": "Bootstrap: por companhia, com todas as empresa-anos dela, 10.000 reamostragens, semente 20261225.",
+   "en": "Bootstrap: by company, with all of its company-years, 10,000 resamples, seed 20261225."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\", e a fração que as revelaria não sai.",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\", and the fraction that would reveal them does not come out."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Mostra o que cada sinal enxerga nestas injeções, e não quantas manipulações de verdade ele encontra: a mecânica é escolhida por nós.",
+   "en": "It shows what each signal sees in these injections, not how many real manipulations it finds: the mechanics are chosen by us."
+  },
+  {
+   "pt": "A despesa financeira fica igual por desenho. Quem esconde a dívida e também o juro dela não aparece aqui.",
+   "en": "The financial expense stays the same by design. Whoever hides the debt and also its interest does not appear here."
+  },
+  {
+   "pt": "Os números de antes são os entregues: algumas empresa-anos já podem ter dívida fora da linha ou fornecedor atrasado.",
+   "en": "The numbers before are those delivered: some company-years may already have debt outside the line or late suppliers."
+  },
+  {
+   "pt": "Cada empresa-ano recebe a injeção sozinha, com os limites fixos. Se muitas atrasassem ao mesmo tempo, o percentil 90 do DPO subiria, e menos disparariam.",
+   "en": "Each company-year receives the injection alone, with fixed limits. If many delayed at the same time, the 90th percentile of the DPO would rise, and fewer would fire."
+  },
+  {
+   "pt": "São muitas medidas, sem correção para comparações múltiplas: os intervalos são descrição.",
+   "en": "There are many measures, with no correction for multiple comparisons: the intervals are description."
+  },
+  {
+   "pt": "Companhias abertas brasileiras não financeiras, pela DFP anual. Um alerta não é acusação.",
+   "en": "Brazilian non-financial listed companies, by the annual DFP. An alert is not an accusation."
+  }
+ ],
+ "semente": 20261225,
+ "reamostragens": 10000,
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2010": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "base_contas_2017": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "base_contas_2018": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+  "base_contas_2019": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+  "base_contas_2020": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+  "base_contas_2021": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+  "base_contas_2022": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+  "base_contas_2023": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "cdi_sgs4389": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "O que o desenho não diz",
+    "en": "What the design does not say"
+   },
+   "decisao": {
+    "pt": "Pela regra do item 6c, que também vale aqui, a ficha não roda se faltar no desenho uma escolha que possa mudar o resultado. O desenho deixa dois pontos em aberto, e o agente não escolhe em nenhum. (1) Qual é o outro passivo: ele não muda o juro implícito, mas muda os outros sinais. Saem lado a lado o não circulante, o circulante e fornecedores, como no risco sacado. O M-score só vê o que vai para o não circulante, e o DPO, o que vai para fornecedores; por isso não importa de qual linha de empréstimos a parte sai. (2) O que é reagir e o que é uma parte grande. Saem as três marcas, com todos os números. Na leitura da hipótese, grande é 40% ou mais, o meio dos cinco tamanhos do desenho, e a menor parte de cada marca é publicada, para quem quiser outro limite.",
+    "en": "By the rule of item 6c, which also holds here, the card does not run if the design lacks a choice that could change the result. The design leaves two points open, and the agent chooses in neither. (1) Which is the other liability: it does not change the implied interest, but it changes the other signals. The non-current liabilities, the current ones and payables, as in supply chain financing, come out side by side. The M-score only sees what goes to the non-current liabilities, and the DPO what goes to payables; so it does not matter which borrowings line the part leaves. (2) What reacting is and what a large part is. The three marks come out, with all the numbers. In the reading of the hypothesis, large is 40% or more, the middle of the design's five sizes, and the smallest part of each mark is published, for whoever wants another limit."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que o caixa operacional sobe no atraso",
+    "en": "Why operating cash flow rises in the delay"
+   },
+   "decisao": {
+    "pt": "Não é uma escolha: o caixa sobe porque o fornecedor não foi pago, e pagar a fornecedor é uma saída operacional. Se só o saldo do caixa subisse, o balanço e o fluxo de caixa não bateriam.",
+    "en": "It is not a choice: cash rises because the supplier was not paid, and paying suppliers is an operating outflow. If only the cash balance rose, the balance sheet and the cash flow statement would not match."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As funções e as conferências antes de medir",
+    "en": "The functions and the checks before measuring"
+   },
+   "decisao": {
+    "pt": "Os sinais vêm das funções congeladas do v1, chamadas sem mudar nenhuma linha, e as conferências são as do BR-EXP-001: as entradas pelo SHA-256; a execução limpa contra o estudo 1, em cada exercício e empresa-ano por empresa-ano; os sinais refeitos contra ela; a injeção de zero; e os controles negativos. Se uma não bater, nada é medido, e vai a Roberto. O que é igual por construção mas passa por uma soma é comparado com tolerância de `1e-9`, em proporção ao valor, e volta ao valor sem injeção, como na emenda de 15/12/2026 daquela ficha.",
+    "en": "The signals come from v1's frozen functions, called without changing any line, and the checks are those of BR-EXP-001: the inputs by SHA-256; the clean run against study 1, in each fiscal year and company-year by company-year; the recomputed signals against it; the injection of zero; and the negative controls. If one does not match, nothing is measured, and it goes to Roberto. What is equal by construction but goes through a sum is compared with a tolerance of `1e-9`, in proportion to the value, and goes back to the value without injection, as in that card's amendment of 2026-12-15."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura escrita antes",
+    "en": "Reading written beforehand"
+   },
+   "decisao": {
+    "pt": "O resultado mostra o que cada sinal enxerga: as contagens e as frações de cada injeção. Não escolhe, não descarta e não muda sinal nenhum. Para a hipótese, em cada marca e em cada duração: ela vale se a marca só é atingida com 40% da dívida escondida ou mais, ou nem com 80%. Se vale em todas, a hipótese se sustenta. Se não vale em nenhuma, não se sustenta. Senão, depende do que se chama de reagir.",
+    "en": "The result shows what each signal sees: the counts and the fractions of each injection. It does not choose, discard or change any signal. For the hypothesis, at each mark and for each duration: it holds if the mark is only reached with 40% of the debt hidden or more, or not even with 80%. If it holds at all of them, the hypothesis holds. If it holds at none, it does not hold. Otherwise, it depends on what is called reacting."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que já se sabia nesta data",
+    "en": "What was already known on this date"
+   },
+   "decisao": {
+    "pt": "No BR-EXP-001, o juro implícito e o salto do DPO ficaram iguais em todas as injeções, por construção. No estudo 1, mais da metade dos alertas do v1 vinha só do juro implícito. O módulo foi testado com dados inventados: nenhuma injeção foi feita nos números de verdade antes desta ficha.",
+    "en": "In BR-EXP-001, the implied interest and the DPO jump stayed the same in all the injections, by construction. In study 1, more than half of v1's alerts came only from the implied interest. The module was tested with invented data: no injection was made on the real numbers before this card."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que não é lido",
+    "en": "What is not read"
+   },
+   "decisao": {
+    "pt": "As republicações, o gabarito, os casos em observação e as listas lacradas do estudo 2 não são lidos, nem nenhuma DFP de 2024 em diante.",
+    "en": "The restatements, the ground truth, the cases under observation and the sealed lists of study 2 are not read, nor is any DFP from 2024 on."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda e o que sai",
+    "en": "When it runs and what comes out"
+   },
+   "decisao": {
+    "pt": "Nesta sessão, depois de o BR-EXP-002 terminar e de a ficha ser enviada. Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.",
+    "en": "In this session, after BR-EXP-002 finishes and the card is sent. Only aggregates come out, in PT and EN, with a short report; the company-year table goes to the private repository on the same day."
+   }
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-12-25",
+  "mensagem": {
+   "pt": "o desenho, com estas palavras: \"Só injeção sintética, sem cruzar com nenhum caso nem republicação. Aprovo este desenho, e ela roda depois do BR-EXP-002 terminar e a ficha ser enviada: - o mesmo universo e as mesmas conferências do BR-EXP-001; - dívida escondida: 10%, 20%, 40%, 60% e 80% da dívida declarada saem da linha de empréstimos para outro passivo, com a despesa financeira igual, por um ano e por dois anos seguidos; - atraso a fornecedor: fornecedores sobem o equivalente a 5, 10, 20, 30 e 60 dias de custo, com o caixa subindo o mesmo valor; - medida: quantas empresa-anos passam a disparar o juro implícito, o DPO, o M-score e o v1, em cada tamanho; - hipótese escrita antes: o juro implícito só reage quando a parte escondida é grande; - leitura: mostra o que cada sinal enxerga. Não escolhe, não descarta e não muda sinal nenhum. Vale a mesma regra do item 6c.\"",
+   "en": "the design, in these words (translated): \"Synthetic injection only, not crossed with any case or restatement. I approve this design, and it runs after BR-EXP-002 finishes and the card is sent: - the same universe and the same checks as BR-EXP-001; - hidden debt: 10%, 20%, 40%, 60% and 80% of the declared debt leave the borrowings line for another liability, with the same financial expense, for one year and for two years in a row; - delay to suppliers: payables rise by the equivalent of 5, 10, 20, 30 and 60 days of cost, with cash rising by the same amount; - measure: how many company-years start to fire the implied interest, the DPO, the M-score and v1, at each size; - hypothesis written beforehand: the implied interest only reacts when the hidden part is large; - reading: it shows what each signal sees. It does not choose, discard or change any signal. The same rule of item 6c holds.\""
+  }
+ }
+}

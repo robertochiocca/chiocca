@@ -1,6 +1,7 @@
 "use client";
 
-// Página inicial (Fase E2, com a mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026): o título; a busca
+// Página inicial (Fase E2, com a mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026): o título, com a
+// frase do tema do projeto (decisão de Roberto de 25/12/2026); a busca
 // (só por nome, código CVM ou CNPJ, em ordem alfabética, sem nenhum sinal), com a nota da demonstração; "O que é um
 // alerta, em 30 segundos", em três passos; "Comece por aqui", com um exemplo em um clique, a investigação na época, o
 // resultado do motor e o caminho para o método; e as companhias da demonstração em ordem alfabética pelo nome do caso
@@ -79,6 +80,7 @@ export default function PaginaInicial() {
     <>
       <section className="abertura">
         <h1>{t.busca_titulo}</h1>
+        <p>{t.busca_tema}</p>
       </section>
 
       <section className="cartao cartao-busca" aria-labelledby="titulo-busca">
@@ -194,6 +196,7 @@ export default function PaginaInicial() {
       {empresas.length > 0 && (
         <section aria-labelledby="titulo-lista">
           <h2 id="titulo-lista">{t.lista_titulo}</h2>
+          <p>{fmt(t.lista_escolha, { n: inteiro(empresas.length, idioma) })}</p>
           <p className="discreto">{t.lista_nota}</p>
           <ul id="lista-companhias" className="lista cartao lista-companhias">
             {visiveis.map((e) => (

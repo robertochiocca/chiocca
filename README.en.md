@@ -2,7 +2,7 @@
 
 # Chiocca
 
-**Accounting-manipulation alerts for Brazilian listed companies, computed only from what was public at the time.**
+**Research on accounting fraud detection: manipulation alerts for Brazilian listed companies, computed only from what was public at the time.**
 
 Formerly called Chiocca System.
 
@@ -10,27 +10,27 @@ Formerly called Chiocca System.
 
 </div>
 
-> **Alert, not accusation.** Study and portfolio project: the system issues statistical alerts from public financial statements and is not investment advice. An alert says where to look, not that fraud occurred.
+> **Alert, not accusation.** Study and portfolio project: the system issues statistical alerts from public financial statements and is not investment advice. An alert says where to look; it does not prove fraud.
 
 ## In 30 seconds
 
-Chiocca computes accounting-manipulation signals (the Beneish M-score and Brazil-specific signals) for Brazilian listed companies, from CVM open data.
-Every calculation uses only the filing version that was public on the date, and the alert rules were fixed before looking at the data.
-For a company and a date, the product shows the investigation as it was on that date, with the source of every figure.
+Financial statements can be corrected years after they are published. Chiocca goes back to the time they came out and asks: did the numbers available then already show something worth a closer look?
+
+It computes the Beneish M-score and Brazil-specific signals and shows a company's investigation as it was on the date, with the source of every figure.
 
 <p><img src="docs/imagens/demonstracao-computador-en.png" alt="Americanas investigation in the demo, on a computer" width="620"> <img src="docs/imagens/demonstracao-celular-en.png" alt="The same investigation on a phone" width="200"></p>
 
 **Study 1 (2010 to 2023), with the rules fixed before the data:** the engine detected 7 of 13 detectable cases, which does not beat chance (7.37 expected, in a calculation made after the result); it flagged 49.9% of evaluated non-financial company-years; and, over the whole period, it produced 108.3 false alarms per detected case, against 26.8 for the naive comparison rule (flag the 10% most indebted firms each year, within each group), which detected 6 ([results](docs/en/results.md)).
 
-**Study 2 (2024 and 2025):** the same engine, unchanged, tested going forward. The list was sealed on 2026-11-21, and only its SHA-256 is public, timestamped on Bitcoin through OpenTimestamps; secondary evaluation from 2027-05-31 and primary from 2030-01-01 ([pre-registration](docs/en/study-2-preregistration.md)).
+**Study 2 (2024 and 2025):** the same engine, unchanged, tested on fiscal years left out of study 1. The list was sealed on 2026-11-21, when the 2024 restatements were already public, and only its SHA-256 is public, timestamped on Bitcoin through OpenTimestamps; secondary evaluation from 2027-05-31 and primary from 2030-01-01 ([pre-registration](docs/en/study-2-preregistration.md)).
 
-**Stack:** Python 3.12+ (pandas, DuckDB over Parquet, FastAPI), Next.js with TypeScript and GitHub Actions; open data from the CVM and Banco Central.
+**Stack:** Python 3.12+ (pandas, DuckDB over Parquet, FastAPI), Next.js with TypeScript and GitHub Actions; open data from the CVM, under the [ODbL](https://opendatacommons.org/licenses/odbl/) license, and from Banco Central.
 
-**Demo:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/).
+**Demo:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/). **What is tested and what is not:** the [State of Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) page and the [signal policy](docs/en/signal-policy.md).
 
 ## The problem
 
-The CVM (Brazil's securities regulator) updates its open-data base when a company restates its financial statements. Downloading Americanas' 2021 balance sheet today returns the corrected figure: the R$544 million profit became a R$6.2 billion loss in the restatement. Testing a detector on restated numbers means "predicting" the fraud with the answer in hand. Here, every calculation uses only the version that was public at the cut-off date, and the question is: would simple signals have flagged real cases before they came to light, and at what cost in false alarms?
+The CVM (Brazil's securities regulator) updates its open-data base when a company restates its financial statements. Downloading Americanas' 2021 balance sheet today returns the corrected figure: the R$544 million profit became a R$6.2 billion loss in the restatement. Testing a detector on restated numbers is getting it right by looking at the answer. Here, every calculation uses only the version that was public at the cut-off date.
 
 ## Demo
 
@@ -48,30 +48,31 @@ The automated tests (pytest) run in CI on Python 3.12 and 3.13. In the run of 20
 
 ### Detection effectiveness
 
-In study 1, the engine detected 7 of 13 detectable cases, with 108.3 false alarms per detected case over the whole period and an alert rate of 49.9% of evaluated non-financial company-years ([summary](docs/summary.md)). The [engine card](docs/en/engine-card.md) brings these figures together with the test against chance, the intended use and what is out of scope.
+Study 1's result is at the top and in the [summary](docs/summary.md). The [engine card](docs/en/engine-card.md) brings together the figures, the test against chance, the intended use and what is out of scope.
 
 **After the result (descriptive analysis, not pre-registered).** With independent years, chance would produce 8.56 detections on average, and 7 or more with a probability of 90.0%. Since alerts repeat at the same company (73.8% of non-financial company-years in alert were also in alert in the previous year, against an alert rate of 49.9% of evaluated non-financial company-years), this number is a ceiling. With each case's chance measured on companies in the same group, without assuming independent years, chance would produce 7.37 detections, and 7 or more with a probability of 69.3%. Details in [`docs/en/post-study-1-analyses.md`](docs/en/post-study-1-analyses.md).
 
-One does not prove the other: correct software does not make the alerts right, and a detection does not show that the calculation is correct. Correctness is checked by the tests; effectiveness only by the study, with a ground truth and a pre-registration.
+One does not prove the other: correctness is checked by the tests; effectiveness, only by the study, with a ground truth and a pre-registration.
 
-The product (v2) and the history of the phases, from study 1 to study 2's sealed list, are in [`docs/en/history.md`](docs/en/history.md).
+The product (v2) and the history of the phases are in [`docs/en/history.md`](docs/en/history.md).
 
 ## Limitations
 
-Study 1's limitations are in the [summary](docs/summary.md) and the [results](docs/en/results.md). The main ones:
+The main ones, from study 1's [summary](docs/summary.md) and [results](docs/en/results.md):
 
 - The implied interest rate alone accounts for 59.8% of non-financial company-years in alert (2,001 of 3,345): finance costs (3.06.02) include exchange differences, lease interest and other items that are not interest on borrowings ([summary](docs/summary.md)).
 - The M-score had no value in 1,548 of 6,938 company-years; in 1,306, DEPI was missing. The most common reason is a cash flow statement with no depreciation line in section 6.01.01 (1,135 company-years); when depreciation is combined with amortization in the same line, the total is used and DEPI is computed ([results](docs/en/results.md)).
 - The M-score cut-off of -1.78 comes from Beneish (1999), estimated with US companies, and was not recalibrated for Brazil ([summary](docs/summary.md)).
 - IRB cannot be detected with annual DFPs (amendment 3); catching it would require quarterly data (ITR) ([summary](docs/summary.md)).
 - Few cases: 13 detectable out of 42 in the ground truth, none of them financial ([summary](docs/summary.md)).
+- The ground truth only includes cases with a CVM conviction or admitted by the company itself in a material fact notice. If there were cases never discovered, they do not appear as possible hits, and the company in alert counts as a false alarm. Known cases may also differ from those nobody discovered. The study does not measure the size of this effect, and it is no justification for the false alarms ([pre-registration](docs/pre-registro.md), amendments, in Portuguese).
 - The number of detections did not beat chance in the descriptive test done after the result: 7 detections, against 7.37 expected without assuming independent years (8.56 assuming independent years) ([analysis](docs/en/post-study-1-analyses.md)).
 - Old versions recovered from ENET exist only for consolidated statements: from 2010 to 2023, 190 company-years whose point-in-time version had individual statements only were left out (amendment 8) ([temporal storage](docs/en/temporal-storage.md)).
 - After the result, the data checks found 57 company-years in which an unfilled balance sheet entered the calculation as zero; 29 alerts depend on it. No ground-truth case was affected. Details in the [later note](docs/en/post-study-1-analyses.md), section 4.
 
 ## Principles
 
-Point-in-time (no calculation uses information published after the cut-off date); pre-registration signed before the data ([`docs/pre-registro.md`](docs/pre-registro.md)); no hand-typed numbers; no list of flagged companies is released, only aggregate figures and the ground-truth cases, which are already public; a bad result is still a result; PT and EN with the same numbers, tested.
+Point-in-time; pre-registration signed before the data ([`docs/pre-registro.md`](docs/pre-registro.md)); no hand-typed numbers; no list of flagged companies is released, only aggregate figures and the ground-truth cases, which are already public; a bad result is still a result; PT and EN with the same numbers, tested.
 
 ## How to run
 
@@ -80,11 +81,11 @@ python -m pip install -r requirements-lock.txt && python -m pip install -e . --n
 python -m pytest                      # offline tests
 ```
 
-To see the demo on your computer, `make demo` (Node.js 22 or later): it serves the interface at `http://127.0.0.1:3000/` with the versioned examples in `docs/exemplos/` (Americanas, fiscal year 2021, on 2022-04-30 and 2024-12-31), without downloading anything from the CVM and with no API. The full demo is at the link at the top.
+To see the demo on your computer, `make demo` (Node.js 22 or later): it serves the interface at `http://127.0.0.1:3000/` with the versioned examples in `docs/exemplos/` (Americanas, fiscal year 2021, on 2022-04-30 and 2024-12-31), without downloading anything from the CVM and with no API.
 
-The study 1 invariant (9,474 of 9,474 company-years equal to the study) runs locally with the day's CVM data, the redone result and the store ([how to reproduce](docs/en/how-to-reproduce.md)); from the kept copies alone, not yet (audit finding BR-18). CI does not have that data and skips 9 tests: 5 depend on the store (the 2021 invariant and the regeneration of the 4 examples in `docs/exemplos/`) and 4 are phase 2 values of the reference test, left for later.
+The study 1 invariant (9,474 of 9,474 company-years equal to the study) runs locally, with the store and the redone result. From the kept copies alone, study 1 also came out equal: 3,884 of 3,884 compared numbers ([check](docs/en/audit/study-1-reproduction.md)). CI does not have the downloaded data, and a code-only clone does not have the data branches: the tests that depend on them are skipped, with the reason written.
 
-The full commands (CVM download, base, signals, API, interface and static demo) and the repository structure are in [`docs/en/how-to-reproduce.md`](docs/en/how-to-reproduce.md). Besides the development branch, there are the generated branches `gh-pages` (the demo site) and `estudo-2-dados` (the CVM files used in study 2); to clone only the code, `git clone --single-branch --branch main <repository address>`.
+The full commands (CVM download, base, signals, API, interface and static demo) and the repository structure are in [`docs/en/how-to-reproduce.md`](docs/en/how-to-reproduce.md). Besides the development branch, there are `gh-pages` (the site), `dados-brutos` (the kept copies of the data) and `estudo-2-dados` (the CVM files used in study 2); to clone only the code, `git clone --single-branch --branch main <repository address>`.
 
 ## How this project was built
 

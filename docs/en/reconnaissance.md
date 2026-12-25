@@ -404,7 +404,7 @@ In parts 1.6 and 2, the banks' old layout appeared with 474 company-years; the c
 - **How I collected them:** web searches for CVM decisions and material fact notices, on 2026-11-05, and reading the text of CVM decision extracts and votes (PDF) and of the material fact notices. No DFP value was opened. CVM codes and CNPJs came from the registry.
 - **Result:** 18 rows, from 16 companies (Mundial and Inepar have two proceedings each).
   - CVM decision read in the primary source (14): Banco Panamericano, Taurus, OGX, OSX, Metalúrgica Duque, Mundial (two proceedings), Hércules, Teka, IGB Eletrônica, Tecnosolo, Schlosser, Brasil Brokers and Oi (2014 financial statements).
-  - Fraud confirmed by the company itself in a material fact notice (1): Via Varejo.
+  - Irregularity admitted by the company in a material fact notice (1): Via Varejo (material fact notice of 2020-03-25, filed on 2020-03-26, which reports that the independent investigation found evidence of an accounting irregularity; the source is in the case notes in `data/gabarito_casos.csv`).
   - Secondary source only, to be checked (3): Inepar (two proceedings) and Companhia Docas de Imbituba.
 - **Points of attention**
   - `data_publica` is filled in 6 cases. In the other 12, the exact date was not in the documents read; each one's note gives the year the proceeding was opened, taken from the case number.
@@ -413,11 +413,11 @@ In parts 1.6 and 2, the banks' old layout appeared with 474 company-years; the c
   - Mundial (2016 proceeding): the period runs from 2009 to 2011, partly outside Amendment 6's window.
   - New field values: `tipo_evento` = "processo_cvm"; `como_veio_a_publico` = "regulador_cvm" or "regulador_bc".
 - **Not included**
-  - No final decision: Oi, 2015 and 2016 financial statements (PAS 19957.004207/2021-15; the judgment began on 2026-08-25 and a director asked for more time); CVC Brasil (the company spoke of accounting errors, not fraud, and the CVM charge was made public on 2026-01-30, with no judgment); Indústrias J.B. Duarte (PAS RJ2016/5786, 2013 to 2015 financial statements, scheduled for 2021-06-22; outcome not found).
+  - No final decision: Oi, 2015 and 2016 financial statements (PAS 19957.004207/2021-15; the judgment began on 2026-08-25 and a director asked for more time); CVC Brasil (the company spoke of accounting errors, and the CVM charge was made public on 2026-01-30, with no judgment); Indústrias J.B. Duarte (PAS RJ2016/5786, 2013 to 2015 financial statements, scheduled for 2021-06-22; outcome not found).
   - Facts before 2010: Brasil Telecom (2006 to 2008 financial statements, decided in 2019) and Indústrias Verolme-Ishibrás (2008 and 2009 financial statements, according to the search).
   - Sanction not about the content of the financial statements: WLM (executive pay), GPC Participações and Eucatex (voting to approve their own accounts), CSN (material fact notice), J&F (derivatives) and Recrusul (capital increase).
   - Only late filing or failure to file financial statements: Companhia Aurífera Brasileira (2021), Advanced Digital Health (2023), proceeding 19957.008462/2019-12 (2023), Inncorp (2020) and Longdis (2022). Amendment 6 speaks of "irregularidade na elaboração ou divulgação" (irregularity in preparing or disclosing). I treated late filing and failure to file as outside; if you think they belong, the list grows considerably.
-  - Others: Banco Cruzeiro do Sul (only fines for price manipulation; the 2023 document concerns a receivables fund), Intrader DTVM (not a listed company), Petrobras (the sanctions over the financial statements were on auditors, not on the company or its officers), Paranapanema (no fraud or sanction found) and Laep (information disclosure and failure to file).
+  - Others: Banco Cruzeiro do Sul (only fines for price manipulation; the 2023 document concerns a receivables fund), Intrader DTVM (not a listed company), Petrobras (the sanctions over the financial statements were on auditors, not on the company or its officers), Paranapanema (no admission of error by the company or sanction found) and Laep (information disclosure and failure to file).
 - **Limit:** the search was not exhaustive. A complete sweep requires going through CVM's list of decided sanctioning proceedings, year by year since 2010. I can do that before your review, if you want.
 - **IRB, existing case, not changed:** in the proceeding on the 2019 accounts (PAS 19957.003588/2023-87), the rapporteur's vote of 2026-10-06 is to acquit all defendants. The then executive vice president for finance and investor relations is acquitted because the conduct was already sanctioned in another proceeding. I did not check the Board's final decision. IRB's note in the ground truth ("ainda precisa ser conferido") stays as it is until you decide.
 
@@ -472,7 +472,7 @@ Done after commit `76d72e9b559f4bf3a188b9bab69f9bbbb3053407` (Amendment 7), whic
 - **Excluded after reading**
   - **All acquitted on the financial-statement charge:** CCX (RJ2015/1954) and COPEL (19957.009104/2019-27).
   - **Sanction not about the content of the financial statements:**
-    - Iguaçu Café Solúvel (08/2014: diligence in the face of signs of fraud);
+    - Iguaçu Café Solúvel (08/2014: diligence in the face of signs of irregularity);
     - WLM (executive pay);
     - GPC Participações and Eucatex (voting on their own accounts);
     - Rima (reserves);
@@ -655,7 +655,7 @@ There are 13 rows, with the ground-truth columns plus `motivo_observacao`:
 
 Amendment 9 was appended to the pre-registration in the same commit as this part, before any signal. No value was read.
 
-- **Admitted fraud (criterion b):** the amendment confirms what part 8.2 had already done. Americanas, Via Varejo and Petrobras 2014 use the material fact notice as `data_publica`. No date changed.
+- **Irregularity admitted by the company (criterion b):** the amendment confirms what part 8.2 had already done. Americanas, Via Varejo and Petrobras 2014 use the material fact notice as `data_publica`. No date changed. The public sources of the admission, with dates, are in each case's notes in `data/gabarito_casos.csv`: Americanas, material fact notice of 2023-01-11; Via Varejo, material fact notice of 2020-03-25; Petrobras, material fact notice of 2015-01-27, filed on 2015-01-28.
 - **New column `parte_secundaria`** in [`data/gabarito_casos.csv`](../../data/gabarito_casos.csv), filled only for the 17 cases that amendment 8 sends to the secondary analysis:
   - **2a, a documented public date before the decision (4):** Taurus (material fact notice of 2013-08-14), OGX and OSX (material fact notices of 2013-07-01) and Oi 2014 (opening of the proceeding in the CVM dataset, 2016-06-30).
   - **2b, only the decision date (13):** Mundial 2016, Teka, IGB, Schlosser, Brasil Brokers, Inepar 2013, Docas de Imbituba, Petrobras 2010, Recrusul, Springer, BRAZAL, Marina de Iracema Park and Bahema. Under amendment 9, 2b is reported as an optimistic ceiling.

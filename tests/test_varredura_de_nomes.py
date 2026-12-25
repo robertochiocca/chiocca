@@ -359,3 +359,39 @@ def test_o_achado_br19_tem_os_numeros_da_varredura(lang: str) -> None:
     for f in frases:
         assert f in bloco, f
     assert not re.search(r"\d{3}\.\d{3}\.\d{3}-\d{2}|@", bloco)
+
+
+def test_o_historico_novo_do_dados_brutos_deu_zero() -> None:
+    """A varredura que rodou nos commits novos antes do envio (exceção de Roberto de 25/12/2026): nenhuma coluna de
+    pessoa, nenhum nome conhecido, CPF, e-mail nem telefone, nos arquivos e nas mensagens."""
+    hn = vn.le()["historico_novo"]
+    reescrita = json.loads((vn.RAIZ / "docs/auditoria/inventario_dados_brutos.json").read_text(encoding="utf-8"))[
+        "dados_brutos"
+    ]["reescrita"]
+    campos = ("antigo", "novo", "arquivos_antes", "arquivos_depois")
+    assert [{k: c[k] for k in campos} for c in hn["commits"]] == reescrita["commits"]
+    assert hn["originais_fora"] == reescrita["originais_fora"] and hn["data"] == reescrita["data"]
+    assert hn["nomes_conhecidos"] == vn.le()["varreduras"][-1]["nomes_conhecidos"]
+    for c in hn["commits"]:
+        assert c["arquivos_da_cvm_com_pessoa"] == 0 == c["sinais_na_mensagem"], c["novo"]
+        assert not [k for k in ("nome_conhecido", "cpf", "email", "telefone") if c["arquivos_de_texto_com"][k]]
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_a_tabela_do_commit_antigo_para_o_novo_esta_no_br19(lang: str) -> None:
+    hn = vn.le()["historico_novo"]
+    bloco = _bloco_br19(lang)
+    linhas = [
+        f"| `{c['antigo'][:7]}` | `{c['novo'][:7]}` | {c['arquivos_antes']} | {c['arquivos_depois']} |"
+        for c in hn["commits"]
+    ]
+    achadas = [x.strip() for x in bloco.splitlines() if re.match(r"\s*\| `[0-9a-f]{7}` \|", x)]
+    assert achadas == linhas
+    # um commit antigo citado em qualquer outro lugar do registro diz que é o de antes da reescrita
+    texto = (vn.RAIZ / REGISTROS[lang]).read_text(encoding="utf-8")
+    antes = {"pt": "antes da reescrita", "en": "before the rewrite"}[lang]
+    for linha in texto.splitlines():
+        if linha.strip() in linhas:
+            continue
+        citados = [c["antigo"][:7] for c in hn["commits"] if f"`{c['antigo'][:7]}`" in linha]
+        assert not citados or antes in linha, (lang, citados)

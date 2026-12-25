@@ -8,14 +8,30 @@ import { data as fdata, decimal } from "@/lib/formato";
 import { useIdioma } from "@/lib/idioma";
 import { fmt } from "@/lib/textos";
 
-export type EstadoSelo = "alerta" | "sem_alerta" | "contexto" | "nao_calculavel";
+export type EstadoSelo = "alerta" | "sem_alerta" | "contexto" | "nao_calculavel" | "descricao";
 
 export function Selo({ estado }: { estado: EstadoSelo }) {
   const { t } = useIdioma();
-  const texto = { alerta: t.selo_alerta, sem_alerta: t.selo_sem_alerta, contexto: t.selo_contexto, nao_calculavel: t.selo_nao_calculavel }[
-    estado
-  ];
+  const texto = {
+    alerta: t.selo_alerta,
+    sem_alerta: t.selo_sem_alerta,
+    contexto: t.selo_contexto,
+    nao_calculavel: t.selo_nao_calculavel,
+    descricao: t.selo_descricao, // a regra exploratória (financeiras): nunca "Em alerta" (decisão de 24/12/2026)
+  }[estado];
   return <span className={`selo selo-${estado}`}>{texto}</span>;
+}
+
+/** Uma frase dos textos com "{link}" no lugar do nome de outra página: o nome vira o link para ela. */
+export function FraseComLink({ texto, href, rotulo }: { texto: string; href: string; rotulo: string }) {
+  const [antes, depois = ""] = texto.split("{link}");
+  return (
+    <>
+      {antes}
+      <Link href={href}>{rotulo}</Link>
+      {depois}
+    </>
+  );
 }
 
 export function Migalhas({ itens }: { itens: { rotulo: string; href?: string }[] }) {

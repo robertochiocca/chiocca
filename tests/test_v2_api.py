@@ -191,6 +191,21 @@ def test_como_o_motor_foi_testado_vem_do_json_do_resumo(cliente: TestClient) -> 
     assert r["documentos"]["pt"]["ficha_do_motor"] == "docs/ficha-do-motor.md" and r["aviso"] == investigacao.AVISO
 
 
+def test_estado_do_chiocca_vem_dos_json_e_tem_o_selo_de_cada_regra(cliente: TestClient) -> None:
+    """A rota da página "Estado do Chiocca" (decisões de Roberto de 24/12/2026): os números do módulo do estado, o selo
+    de cada regra pela política de sinais, seção 4, e a regra das financeiras sem gerar alerta."""
+    from chiocca.v2 import estado
+
+    r = cliente.get(f"{V1}/estado-do-chiocca")
+    assert r.status_code == 200
+    x = r.json()
+    assert x == modelos.EstadoDoChioccaApi.model_validate(estado.dados_da_rota()).model_dump(mode="json")
+    assert {g["sinal"]: (g["selo"], g["gera_alerta"]) for g in x["regras"]} == {
+        "mscore": ("em_teste", True), "dpo": ("em_teste", True), "juro": ("em_teste", True),
+        "peso_nao_recorrente": ("exploratorio", False)}  # fmt: skip
+    assert x["aviso"] == investigacao.AVISO and "ranking" not in json.dumps(x)
+
+
 def test_modo_demonstracao(
     mundo_c1: tuple[Fontes, armazem.FontesArmazem], sem_rede: None, monkeypatch: pytest.MonkeyPatch  # noqa: F811
 ) -> None:

@@ -13,7 +13,7 @@ import { comPonto } from "@/lib/trechos.mjs";
 import { MODO_ESTATICO } from "@/lib/api";
 import { fmt } from "@/lib/textos";
 import type { Empresa } from "@/lib/tipos";
-import { BotoesDatas, Migalhas } from "./Pecas";
+import { BotoesDatas, FraseComLink, Migalhas } from "./Pecas";
 import SeletorData from "./SeletorData";
 
 export function HistoricoDeNome({ empresa }: { empresa: Empresa }) {
@@ -82,6 +82,11 @@ export default function CabecalhoEmpresa({
           </div>
         )}
       </div>
+      {pdf && (
+        <p className="linha-pdf discreto">
+          <FraseComLink texto={t.estado_pdf} href="/estado-do-chiocca" rotulo={t.nav_estado} />
+        </p>
+      )}
       {!MODO_ESTATICO && (
         <details className="outra-data">
           <summary>{t.outra_data}</summary>

@@ -295,6 +295,26 @@ Se o commit de cada branch está no histórico do `main` (então apagar o branch
 | estudo-1-final | `8c9a823` | sim | — |
 | main | `ceb4f92` | sim | — |
 
+## O histórico novo do `dados-brutos` (25/12/2026)
+
+Por exceção de Roberto à regra de nunca reescrever, só para este branch e só daquela vez, o histórico do `dados-brutos` foi refeito em 25/12/2026 sem os 167 originais com dado de pessoa (BR-19, no [registro de achados](registro-de-achados.md)). Antes do envio, a mesma varredura rodou nos 11 commits novos inteiros, arquivo por arquivo, e nas mensagens deles, com os 31.319 nomes conhecidos: nenhuma coluna de pessoa preenchida e nenhum nome conhecido, CPF, e-mail ou telefone. Os arquivos com CRC são tabelas do ENET com a conta "Repasse CRC ao Governo", que não é registro de contador. O nome possível é um teto e marca nomes de contas.
+
+O `dados-brutos` da tabela dos lugares foi varrido no commit `af7578b`, de antes da reescrita, que não está mais no branch; no lugar dele ficou o `c670ef6`.
+
+| Commit antigo | Commit novo | Arquivos antes | Arquivos depois | CVM varridos | CVM com pessoa | Nome conhecido | Nome possível | CPF | E-mail | Telefone | CRC | Sinais na mensagem |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `939c2fb` | `2334bbf` | 231 | 160 | 0 | 0 | 0 | 141 | 0 | 0 | 0 | 1 | 0 |
+| `a3837c1` | `fd5714e` | 232 | 160 | 0 | 0 | 0 | 141 | 0 | 0 | 0 | 1 | 0 |
+| `c7eb794` | `5fec1e8` | 232 | 160 | 0 | 0 | 0 | 142 | 0 | 0 | 0 | 1 | 0 |
+| `ebda3ff` | `a119a3b` | 442 | 370 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `f375369` | `180fa65` | 442 | 370 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `c03ff57` | `4f9cf01` | 444 | 372 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `d3cf4a6` | `350c7a7` | 540 | 373 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `af7578b` | `c670ef6` | 542 | 375 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `cc37cce` | `da2b2ab` | 571 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `35cf354` | `610a938` | 404 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `deb3bf7` | `2aa2ebc` | 404 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+
 ## Quem cita os lugares com dado de pessoa
 
 Para cada lugar com dado de pessoa: os registros (congelamentos, listas lacradas, carimbos, pré-registros e emendas, no ramo de trabalho) e as releases que citam o nome do lugar, os caminhos dos arquivos com dado de pessoa ou só o SHA-256 deles. Para o SHA-256 contam também os arquivos de dados e documentos que esses registros citam pelo caminho (como o manifesto do estudo 2, registrado pela lista lacrada). O nome é procurado como palavra: "main" conta também quando o texto usa a palavra inglesa. Uma linha junta os lugares com as mesmas citações.

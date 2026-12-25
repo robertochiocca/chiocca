@@ -14,6 +14,7 @@ import {
   validaDistribuicao,
   validaEmpresa,
   validaErro,
+  validaEstado,
   validaFatos,
   validaInvestigacao,
   validaLeitura,
@@ -36,6 +37,7 @@ test("as respostas da API geradas pelo Python seguem o contrato da interface", (
   assert.deepEqual(validaEmpresa(ler("contrato", "empresa.json")), []);
   assert.deepEqual(validaInvestigacao(ler("contrato", "investigacao.json")), []);
   assert.deepEqual(validaComoTestado(ler("contrato", "como_testado.json")), []);
+  assert.deepEqual(validaEstado(ler("contrato", "estado.json")), []);
   assert.deepEqual(validaDemonstracao(ler("contrato", "demonstracao.json")), []);
   for (const e of ["erro_lacre", "erro_data"]) assert.deepEqual(validaErro(ler("contrato", `${e}.json`)), [], e);
   assert.equal(ler("contrato", "erro_lacre.json").erro, "exercicio_lacrado");

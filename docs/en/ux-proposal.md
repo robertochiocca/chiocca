@@ -45,7 +45,7 @@ The five points where a lay person gets lost:
 
 ## d) Rules that do not change
 
-- Alert, not accusation; no displayed text says "fraud".
+- Alert, not accusation; no displayed text says "fraud". Changed by Roberto's decision of 2026-12-25: the word may appear on the site only as the project's theme, in sentences listed one by one, and stays out of the product's outputs ([contracts](contracts.md), section 0).
 - No ranking or list of companies by alert.
 - The usual notice, on every page.
 - No investment recommendation.

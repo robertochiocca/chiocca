@@ -795,7 +795,8 @@ def test_a_execucao_confere_as_entradas_vigentes_da_emenda(
 
 
 def test_o_comando_do_brasil_recusa_ficha_sem_modulo_ou_inexistente(capsys: pytest.CaptureFixture[str]) -> None:
-    assert brasil.EXPERIMENTOS == {"BR-EXP-001": "br_exp_001"}
+    aprovadas = {f["id"] for _, f in ficha_br.fichas() if f["aprovacao"] is not None}
+    assert set(brasil.EXPERIMENTOS) == aprovadas  # o módulo, só depois da aprovação da ficha
     assert brasil.main(["BR-EXP-999"]) == 1
     saida_ = capsys.readouterr().out
     assert "não há a ficha BR-EXP-999-v1.json" in saida_ and "não tem módulo" in saida_
@@ -817,7 +818,7 @@ def test_pode_rodar_no_brasil_e_a_regra_de_um_por_vez_nas_duas_filas(tmp_path: P
     (tmp_path / "BR-EXP-001-v1.json").write_text("{}", encoding="utf-8")
     assert ficha_br.pode_rodar("BR-EXP-001", 1, resultados=tmp_path, git=limpo, andamento_eua=lambda: nada) == [
         "o resultado já existe; uma nova versão exige uma ficha nova"]  # fmt: skip
-    assert ficha_br.pode_rodar("BR-EXP-002", 1, git=limpo) == ["não há a ficha BR-EXP-002-v1.json"]
+    assert ficha_br.pode_rodar("BR-EXP-999", 1, git=limpo) == ["não há a ficha BR-EXP-999-v1.json"]
 
 
 def test_o_comando_dos_eua_recusa_com_um_experimento_em_andamento_no_brasil(
@@ -834,11 +835,12 @@ def test_o_comando_dos_eua_recusa_com_um_experimento_em_andamento_no_brasil(
 def test_em_andamento_so_as_aprovadas_sem_resultado_ou_sem_relatorio(tmp_path: Path) -> None:
     fichas = ficha_br.fichas()
     assert [p.name for p, _ in fichas][:1] == ["BR-EXP-001-v1.json"]
+    outras = [p.name for p, f in fichas[1:] if f["aprovacao"] is not None]
     vazia = tmp_path / "vazia"
     vazia.mkdir()
-    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == ["BR-EXP-001-v1.json"]
-    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia, exceto="BR-EXP-001-v1.json") == []
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == ["BR-EXP-001-v1.json", *outras]
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia, exceto="BR-EXP-001-v1.json") == outras
     f = fichas[0][1]
     for caminho in (ficha_br.resultado_de(f, vazia), *ficha_br.relatorios_de(f, vazia, vazia)):
         caminho.write_text("{}", encoding="utf-8")
-    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == []
+    assert ficha_br.em_andamento(ficha_br.PASTA, vazia, vazia, vazia) == outras
