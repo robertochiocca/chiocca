@@ -96,6 +96,36 @@ def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
             assert r["caminho"].endswith(f"/{r['arquivo']}"), r["caminho"]
 
 
+def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
+    """A exceção de Roberto de 25/12/2026: o histórico do `dados-brutos` sem os originais com dado de pessoa. A tabela
+    do commit antigo para o novo confere com o branch, commit a commit, e a cópia de antes está no privado."""
+    db = inv["dados_brutos"]
+    r = db["reescrita"]
+    novos = [c["novo"] for c in r["commits"]]
+    antigos = [c["antigo"] for c in r["commits"]]
+    assert db["commit"] == r["ponta_nova"] == novos[-1] and r["ponta_antiga"] == antigos[-1]
+    assert len(set(novos) | set(antigos)) == 2 * len(r["commits"])
+    # a ponta já não tinha os originais; nos commits de antes, a diferença é só deles
+    assert r["commits"][-1]["arquivos_antes"] == r["commits"][-1]["arquivos_depois"]
+    assert max(c["arquivos_antes"] - c["arquivos_depois"] for c in r["commits"]) == r["originais_fora"]
+    ap = inv["sem_nomes"]["apagados"]
+    assert r["originais_fora"] == ap["arquivos"]
+    assert {c["antigo"]: c["novo"] for c in r["commits"]}[ap["commit_antes_da_reescrita"]] == ap["commit"]
+    [copia] = [i for i in inv["itens"] if i["sha256"] == r["copia"]["sha256"]]
+    assert copia["situacao"] == "chiocca-dados-privados" and copia["arquivo"] == r["copia"]["caminho"]
+    # no branch deste clone: os mesmos commits, com o mesmo número de arquivos, e nenhum dos antigos
+    ponta = inv_mod.refs_do_branch(inv_mod.RAIZ, "dados-brutos")[0]
+    log = inv_mod._git(inv_mod.RAIZ, "rev-list", "--reverse", ponta)
+    assert log is not None
+    commits = log.decode().split()
+    assert commits[: len(novos)] == novos and not set(commits) & set(antigos)
+    arvore = inv_mod._git(inv_mod.RAIZ, "rev-parse", f"{r['ponta_nova']}^{{tree}}")
+    assert arvore is not None and arvore.decode().strip() == r["arvore_da_ponta"]
+    for c in r["commits"]:
+        nomes = inv_mod._git(inv_mod.RAIZ, "ls-tree", "-r", "--name-only", c["novo"])
+        assert nomes is not None and len(nomes.decode().splitlines()) == c["arquivos_depois"], c["novo"]
+
+
 def test_perdidos_tem_o_que_afetam_em_pt_e_en(inv: dict) -> None:
     perdidos = [i for i in inv["itens"] if i["situacao"] == "perdida"]
     assert perdidos

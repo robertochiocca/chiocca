@@ -295,6 +295,26 @@ Whether each branch's commit is in `main`'s history (so deleting the branch remo
 | estudo-1-final | `8c9a823` | yes | — |
 | main | `ceb4f92` | yes | — |
 
+## The new history of `dados-brutos` (2026-12-25)
+
+As Roberto's exception to the never-rewrite rule, for this branch only and that time only, the history of `dados-brutos` was remade on 2026-12-25 without the 167 originals with personal data (BR-19, in the [findings register](findings-register.md)). Before the push, the same scan ran over the 11 new commits in full, file by file, and over their messages, with the 31,319 known names: no filled person column and no known name, CPF, e-mail or phone. The files with CRC are ENET tables with the account "Repasse CRC ao Governo" (a transfer to the state government), which is not an accountant's registration. The possible name is a ceiling and marks account names.
+
+The `dados-brutos` in the table of places was scanned at commit `af7578b`, from before the rewrite, which is no longer in the branch; `c670ef6` took its place.
+
+| Old commit | New commit | Files before | Files after | CVM scanned | CVM with person | Known name | Possible name | CPF | E-mail | Phone | CRC | Signals in the message |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `939c2fb` | `2334bbf` | 231 | 160 | 0 | 0 | 0 | 141 | 0 | 0 | 0 | 1 | 0 |
+| `a3837c1` | `fd5714e` | 232 | 160 | 0 | 0 | 0 | 141 | 0 | 0 | 0 | 1 | 0 |
+| `c7eb794` | `5fec1e8` | 232 | 160 | 0 | 0 | 0 | 142 | 0 | 0 | 0 | 1 | 0 |
+| `ebda3ff` | `a119a3b` | 442 | 370 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `f375369` | `180fa65` | 442 | 370 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `c03ff57` | `4f9cf01` | 444 | 372 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `d3cf4a6` | `350c7a7` | 540 | 373 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `af7578b` | `c670ef6` | 542 | 375 | 0 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `cc37cce` | `da2b2ab` | 571 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `35cf354` | `610a938` | 404 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+| `deb3bf7` | `2aa2ebc` | 404 | 404 | 29 | 0 | 0 | 344 | 0 | 0 | 0 | 3 | 0 |
+
 ## Who cites the places with person data
 
 For each place with person data: the registries (freezes, sealed lists, timestamps, pre-registrations and amendments, in the working branch) and the releases that cite the place's name, the paths of the files with person data or only their SHA-256. For the SHA-256, the data files and documents those registries cite by path (such as the study 2 manifest, registered by the sealed list) also count. The name is searched as a word: "main" also counts when the text uses the English word. One row joins the places with the same citations.

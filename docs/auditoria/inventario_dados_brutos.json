@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
+  "commit": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
   "arquivos": 399,
   "bytes": 138136534,
   "maior": {
@@ -18,7 +18,88 @@
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
-  "iguais_ao_registro": 52
+  "iguais_ao_registro": 52,
+  "reescrita": {
+   "data": "2026-12-25",
+   "decisao": "Roberto, 25/12/2026",
+   "originais_fora": 167,
+   "ponta_antiga": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
+   "ponta_nova": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
+   "arvore_da_ponta": "f0471eb436f7d730eb0061d3d521eb8784a7f153",
+   "copia": {
+    "caminho": "historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle",
+    "sha256": "8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25",
+    "bytes": 457645253
+   },
+   "commits": [
+    {
+     "antigo": "939c2fbb68fbe6d626aaf5f5c0db5e81b279347b",
+     "novo": "2334bbf0873fe674bf29a99e6b9caa31ce2550dd",
+     "arquivos_antes": 231,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "a3837c1af3c889a276d895a57dd74bc3ca80a8ce",
+     "novo": "fd5714eda0bac49daf7ec19ca089b8872729bfa7",
+     "arquivos_antes": 232,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "c7eb794cd5b7f74efd99f187dea86af5f27ca038",
+     "novo": "5fec1e823fc654fa9b1b8dce999f80c91c8a1d6c",
+     "arquivos_antes": 232,
+     "arquivos_depois": 160
+    },
+    {
+     "antigo": "ebda3ff363849bfb015ea72d031d7ed5991a236a",
+     "novo": "a119a3b667ea11132e1ed1c7913b406ff4736346",
+     "arquivos_antes": 442,
+     "arquivos_depois": 370
+    },
+    {
+     "antigo": "f3753697cc1572868c07ebbbf1082322065c7a7c",
+     "novo": "180fa65e57c88730d3b072d08a7969cde1c70511",
+     "arquivos_antes": 442,
+     "arquivos_depois": 370
+    },
+    {
+     "antigo": "c03ff57d1b3f2907a679ebf60c63171df0661c69",
+     "novo": "4f9cf01df88411b7ed8d5593bca2b0a731283d85",
+     "arquivos_antes": 444,
+     "arquivos_depois": 372
+    },
+    {
+     "antigo": "d3cf4a643be544ce0f4faf01f7e6f338c5971f3d",
+     "novo": "350c7a74d07e630100b4c485ae179d312019cf82",
+     "arquivos_antes": 540,
+     "arquivos_depois": 373
+    },
+    {
+     "antigo": "af7578bdef941ba2d0ad7e7390d4a13d6e3575f1",
+     "novo": "c670ef6fa0c28cafebec640547f03230d8ff48be",
+     "arquivos_antes": 542,
+     "arquivos_depois": 375
+    },
+    {
+     "antigo": "cc37cce1ea8525bf6475edf88f163a1964e6af57",
+     "novo": "da2b2abe01ff6b98da2b9ac2caed92541779efd3",
+     "arquivos_antes": 571,
+     "arquivos_depois": 404
+    },
+    {
+     "antigo": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+     "novo": "610a93836df45ed9597d7f826631a8a46a0f9acc",
+     "arquivos_antes": 404,
+     "arquivos_depois": 404
+    },
+    {
+     "antigo": "deb3bf7e0e134ac707c1a738d7c1736ae35bda7e",
+     "novo": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
+     "arquivos_antes": 404,
+     "arquivos_depois": 404
+    }
+   ]
+  }
  },
  "privados": {
   "commit": "30f2d4513016d6bdee4e83134a9cbbac32267085",
@@ -2770,7 +2851,8 @@
   },
   "apagados": {
    "data": "2026-12-22",
-   "commit": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
+   "commit": "610a93836df45ed9597d7f826631a8a46a0f9acc",
+   "commit_antes_da_reescrita": "35cf3547e60e67049014f6b1d4debe87beb81a6f",
    "arquivos": 167,
    "itens_no_privado": 63
   },
