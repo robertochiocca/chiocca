@@ -33,6 +33,7 @@ export default function PaginaEstado() {
   const d = (iso: string) => fdata(iso, idioma);
   const quando = Object.fromEntries(e.datas.map((x) => [x.id, x.data]));
   const e1 = e.estudo_1;
+  const teste = e.teste_exploratorio;
   const [a2, b2] = [e.estudo_2.exercicios[0], e.estudo_2.exercicios[e.estudo_2.exercicios.length - 1]];
   const c2 = e.estudo_2.ano_das_demonstracoes_seguintes;
   // Onde está cada selo hoje: as regras com ele, pelo grupo; nenhuma, "Nenhum alerta, hoje".
@@ -103,16 +104,33 @@ export default function PaginaEstado() {
         <p>
           <FraseComLink texto={t.estado_nc_fecho} href="/como-o-motor-foi-testado" rotulo={t.nav_testado} />
         </p>
+        <p>
+          {fmt(t.estado_nc_teste, {
+            d: d(teste.data),
+            n: i(teste.empresa_anos),
+            a: teste.primeiro_exercicio,
+            b: teste.ultimo_exercicio,
+          })}
+        </p>
       </section>
 
       <section className="secao" aria-labelledby="titulo-em-teste">
         <h2 id="titulo-em-teste">{t.estado_h_em_teste}</h2>
-        <p>{fmt(t.estado_et_1, { a: a2, b: b2, c: c2, d: d(e.estudo_2.lista_lacrada_em) })}</p>
+        <p>
+          {fmt(t.estado_et_1, {
+            a: a2,
+            b: b2,
+            c: c2,
+            d: d(e.estudo_2.lista_lacrada_em),
+            v: e.estudo_2.republicacoes_vistas_antes_do_lacre.por_extenso[idioma],
+          })}
+        </p>
         <p>{fmt(t.estado_et_2, { d: d(quando.avaliacao_secundaria) })}</p>
         <ul>
           <li>{t.estado_et_3}</li>
           <li>{t.estado_et_4}</li>
         </ul>
+        <p>{fmt(t.estado_et_sim, { p: pct(e.estudo_2.simulacao.as_duas_conclusoes_juntas, idioma, 0) })}</p>
         <p>{fmt(t.estado_et_5, { d: d(quando.gabarito_parte_2), f: d(quando.ultimo_dia_dos_casos) })}</p>
       </section>
 

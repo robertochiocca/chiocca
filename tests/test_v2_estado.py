@@ -48,8 +48,40 @@ def test_numeros_iguais_aos_json_versionados() -> None:
     assert formato.pct(e1["taxa_de_alerta_nao_financeiras"], lang) == "49,9%"
     assert formato.decimal(e1["alarmes_por_acerto_nf"], lang, 1) == "108,3"
     assert formato.decimal(e1["regra_boba"]["alarmes_por_acerto"], lang, 1) == "26,8"
-    assert n["estudo_2"] == {"exercicios": [2024, 2025], "ano_das_demonstracoes_seguintes": 2026,
-                             "lista_lacrada_em": _json(estado.LISTA_LACRADA)["calculada_em"]}  # fmt: skip
+    assert n["estudo_2"] == {
+        "exercicios": [2024, 2025], "ano_das_demonstracoes_seguintes": 2026,
+        "lista_lacrada_em": _json(estado.LISTA_LACRADA)["calculada_em"],
+        "republicacoes_vistas_antes_do_lacre": {"quantas": 2, "por_extenso": {"pt": "Duas", "en": "Two"}},
+        "simulacao": {"razao_das_taxas": 2.0, "as_duas_conclusoes_juntas": 0.244},
+    }  # fmt: skip
+
+
+def test_o_teste_exploratorio_e_a_simulacao_saem_dos_json_registrados() -> None:
+    """As frases novas de 25/12/2026: "não apareceu ligação" é a leitura do BR-EXP-002; "um efeito grande" é o menor
+    efeito que ele veria; "o dobro" e 24% são da simulação do teste, com a taxa refeita e a regra boba sem efeito."""
+    br, n = _json(estado.BR_EXP_002), estado.numeros()
+    assert n["teste_exploratorio"] == {"data": "2026-12-25", "empresa_anos": 5623, "primeiro_exercicio": 2010,
+                                       "ultimo_exercicio": 2022}  # fmt: skip
+    assert br["execucao"]["fim"][:10] == "2026-12-25" and br["exercicios"] == [2010, 2022]
+    assert br["universo"]["empresa_anos"] == 5623
+    assert br["leitura"]["principal"] == "nao_ligado"  # o código da ficha para "não apareceu ligação"
+    assert br["calibracao_sem_efeito"]["menor_efeito_visto_em_8_de_10"]["razao"] > 1.5
+    casos = [r for r in _json(estado.REPUBLICACOES)["poder"]["simulacao"]["resultados"]
+             if (r["taxa"], r["razao"], r["regra_boba"]) == ("todas", 2.0, "sem_efeito_proprio")]  # fmt: skip
+    assert [r["as_duas_juntas"] for r in casos] == [0.244]
+    assert formato.pct(n["estudo_2"]["simulacao"]["as_duas_conclusoes_juntas"], "pt", 0) == "24%"
+    for lang, dobro in (("pt", "o dobro das outras"), ("en", "twice as often as the others")):
+        assert dobro in _textos(lang)["estado_et_sim"]
+    assert n["estudo_2"]["simulacao"]["razao_das_taxas"] == 2
+
+
+def test_as_republicacoes_vistas_antes_do_lacre_estao_na_emenda_7() -> None:
+    vistas = _json(estado.DATAS)["republicacoes_vistas_antes_do_lacre"]
+    assert vistas["quantas"] == 2
+    for lang, palavra in (("pt", "duas"), ("en", "two")):
+        ref = vistas[lang]
+        assert ref["trecho"] in _secao((RAIZ / ref["documento"]).read_text(encoding="utf-8"), ref["secao"])
+        assert f" {palavra} " in ref["trecho"] and ref["por_extenso"].lower() == palavra
 
 
 def _secao(texto: str, titulo: str) -> str:
@@ -160,7 +192,7 @@ def _textos(lang: str) -> dict[str, str]:
 def _valores(lang: str) -> dict[str, dict[str, Any]]:
     """Os números de cada texto, como a página os preenche (web/app/estado-do-chiocca/page.tsx)."""
     n = estado.numeros()
-    e1, e2 = n["estudo_1"], n["estudo_2"]
+    e1, e2, lab = n["estudo_1"], n["estudo_2"], n["teste_exploratorio"]
     q = {d["id"]: d["data"] for d in n["datas"]}
 
     def i(v: int) -> str:
@@ -183,8 +215,12 @@ def _valores(lang: str) -> dict[str, dict[str, Any]]:
                         "q": formato.pct(e1["regra_boba"]["percentil_superior"], lang, 0),
                         "b": i(e1["regra_boba"]["acertados"]),
                         "y": formato.decimal(e1["regra_boba"]["alarmes_por_acerto"], lang, 1)},
+        "estado_nc_teste": {"d": d(lab["data"]), "n": i(lab["empresa_anos"]), "a": lab["primeiro_exercicio"],
+                          "b": lab["ultimo_exercicio"]},
         "estado_et_1": {"a": e2["exercicios"][0], "b": e2["exercicios"][-1], "c": e2["ano_das_demonstracoes_seguintes"],
-                        "d": d(e2["lista_lacrada_em"])},
+                        "d": d(e2["lista_lacrada_em"]),
+                        "v": e2["republicacoes_vistas_antes_do_lacre"]["por_extenso"][lang]},
+        "estado_et_sim": {"p": formato.pct(e2["simulacao"]["as_duas_conclusoes_juntas"], lang, 0)},
         "estado_et_2": {"d": d(q["avaliacao_secundaria"])},
         "estado_et_5": {"d": d(q["gabarito_parte_2"]), "f": d(q["ultimo_dia_dos_casos"])},
         "selo_prova_frase.em_teste": {"d": d(q["avaliacao_secundaria"])},
@@ -241,3 +277,38 @@ def test_textos_da_pagina_com_fraude_so_nas_frases_do_tema_sem_eua_sem_data_escr
         assert not re.search(r"\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}", juntos), "data escrita à mão"
     for chave in pt:
         assert re.findall(r"\d+", pt[chave]) == re.findall(r"\d+", en[chave]), chave
+
+
+def test_as_frases_de_roberto_de_25_12_2026_estao_na_pagina() -> None:
+    """As três frases do item 2 da resposta de Roberto de 25/12/2026, com os números, na proposta e no site."""
+    frases = {
+        "pt": (
+            "As republicações de 2024 já eram públicas nessa data. Duas delas foram vistas em documentos públicos "
+            "durante a busca de casos, antes do lacre, e nenhuma foi calculada. As de 2025 só aparecem nas "
+            "demonstrações de 2026.",
+            "Num teste exploratório de 25/12/2026, com 5.623 empresa-anos de 2010 a 2022, não apareceu ligação entre "
+            "o alerta e as republicações que diminuem o patrimônio ou o lucro. O teste só veria um efeito grande.",
+            "Pela simulação feita depois do pré-registro, mesmo que as empresas em alerta republiquem o dobro das "
+            "outras, a chance de as duas conclusões saírem juntas é de 24%. O mais provável é o v1 deixar de ser "
+            "alerta.",
+        ),
+        "en": (
+            "The 2024 restatements were already public on that date. Two of them were seen in public documents during "
+            "the search for cases, before the sealing, and none was computed. Those of 2025 only appear in the 2026 "
+            "financial statements.",
+            "In an exploratory test of 2026-12-25, with 5,623 company-years from 2010 to 2022, no link appeared "
+            "between the alert and the restatements that reduce equity or net income. The test would only see a large "
+            "effect.",
+            "By the simulation made after the pre-registration, even if the companies in alert restate twice as often "
+            "as the others, the chance that the two conclusions come out together is 24%. The most likely outcome is "
+            "that v1 stops being an alert.",
+        ),
+    }
+    for lang in ("pt", "en"):
+        doc = PROPOSTA[lang].read_text(encoding="utf-8")
+        textos, valores = _textos(lang), _valores(lang)
+        for chave, frase in zip(("estado_et_1", "estado_nc_teste", "estado_et_sim"), frases[lang], strict=True):
+            texto = textos[chave]
+            for a, b in valores[chave].items():
+                texto = texto.replace("{" + a + "}", str(b))
+            assert frase in texto and frase in doc, (lang, chave)

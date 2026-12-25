@@ -36,7 +36,7 @@ Tudo fica registrado, inclusive o que não passou:
 | Sinal ou regra | Teste | Resultado | Documento |
 | --- | --- | --- | --- |
 | Motor v1 | Estudo 1, exercícios de 2010 a 2023, com as regras fixadas antes dos dados | Não superou o acaso num teste descritivo feito depois do resultado e deu mais alarmes por acerto que a regra boba | [Resultados do estudo 1](resultados.md); [análises depois do estudo 1](analises-pos-estudo-1.md) |
-| Motor v1 | Estudo 2, exercícios de 2024 e 2025, para frente; lista lacrada em 21/11/2026. As republicações de 2024 já eram públicas nessa data, mas, pela regra do pré-registro, ninguém do projeto as calcula nem olha antes da avaliação. As de 2025 só aparecem nas demonstrações de 2026. | Em teste | [Pré-registro do estudo 2](pre-registro-estudo-2.md) |
+| Motor v1 | Estudo 2, exercícios de 2024 e 2025, para frente; lista lacrada em 21/11/2026. As republicações de 2024 já eram públicas nessa data. Duas delas foram vistas em documentos públicos durante a busca de casos, antes do lacre, e nenhuma foi calculada. As de 2025 só aparecem nas demonstrações de 2026. | Em teste | [Pré-registro do estudo 2](pre-registro-estudo-2.md) |
 | Motor v2 (fora do produto) | Braço do estudo 2 (emenda 5); lista lacrada em 23/11/2026 | Em teste; os números dentro da amostra de desenvolvimento não são teste | [Pré-registro do motor v2](pre-registro-motor-v2.md); [dentro da amostra](motor-v2-dentro-da-amostra.md) |
 
 ## 6. O selo de prova

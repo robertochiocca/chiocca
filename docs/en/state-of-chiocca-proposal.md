@@ -1,6 +1,6 @@
 # State of Chiocca: proposal for the page and the badge
 
-> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
+> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f). In the next reply, also of 2026-12-25, he gave three new sentences for the page and approved publishing them (section g).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
 
 ## a) The page text
 
@@ -46,14 +46,18 @@ It is not shown that the alerts do better than chance, nor that they do better t
 
 The rules, the cases, the lead time and the limits are in "How the engine was tested".
 
+In an exploratory test of 2026-12-25, with 5,623 company-years from 2010 to 2022, no link appeared between the alert and the restatements that reduce equity or net income. The test would only see a large effect.
+
 #### What is under test
 
-Study 2 tests the same engine (v1), without any change, on fiscal years 2024 and 2025, which were left out of study 1. The list of alerts was sealed on 2026-11-21, and only its SHA-256 is public. The 2024 restatements were already public on that date, but, under the pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those of 2025 only appear in the 2026 financial statements.
+Study 2 tests the same engine (v1), without any change, on fiscal years 2024 and 2025, which were left out of study 1. The list of alerts was sealed on 2026-11-21, and only its SHA-256 is public. The 2024 restatements were already public on that date. Two of them were seen in public documents during the search for cases, before the sealing, and none was computed. Those of 2025 only appear in the 2026 financial statements.
 
 The test that decides what the product shows is study 2's secondary evaluation, from 2027-05-31. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule. The test has a limit known from the start: few restatements are expected, and a small difference may not show up in the result.
 
 - If the result has both conclusions together, "positive association" and "the engine separates better than the naive rule", v1 stays as an alert, with the test's numbers alongside.
 - In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule." There is an edge case: if the result is "the engine separates better than the naive rule" without "positive association", the sentence is different: "It was not shown that the companies in alert restate their financial statements more than the others."
+
+By the simulation made after the pre-registration, even if the companies in alert restate twice as often as the others, the chance that the two conclusions come out together is 24%. The most likely outcome is that v1 stops being an alert.
 
 The primary evaluation, which is descriptive, comes after 2030-01-01, with the cases public by 2029-12-31, and does not change this rule. Study 2 also tests, separately, a second version of the engine (v2), which is not in the product.
 
@@ -92,6 +96,9 @@ An alert, not an accusation. Not investment advice.
 | 108.3 | `docs/resultados_numeros.json`: `alarmes.nf.inteiro.alarmes_por_acerto` |
 | 6 and 26.8 | `docs/resultados_numeros.json`: `acerto.acertados_boba` and `alarmes.nf_boba.inteiro.alarmes_por_acerto` |
 | 2026-11-21 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
+| 2026-12-25, 5,623 and 2010 to 2022 (the exploratory test) | `docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`: `execucao.fim`, `universo.empresa_anos` and `exercicios` |
+| twice and 24% | `docs/republicacoes_numeros.json`: `poder.simulacao.resultados`, `razao` and `as_duas_juntas`, in the row of the corrected rate of all restatements, with the naive rule without an effect of its own (the same as in item 1 of amendment 7) |
+| Two (2024 restatements seen) | `docs/estado_do_chiocca_datas.json`: `republicacoes_vistas_antes_do_lacre`, with the excerpt from amendment 7 of study 2's pre-registration |
 
 **The dates that were not in JSON** go into a JSON of their own, `docs/estado_do_chiocca_datas.json`, with each one's document, section and literal excerpt (Roberto's decision of 2026-12-24), and a test checks each excerpt in its document:
 
@@ -245,3 +252,13 @@ By Roberto's decision of 2026-12-25, the page and the badge go to the official s
 - the notice of a probable scale error by the company, computed on the screen, when all the accounts highlighted in the comparative change exactly a thousand times;
 - in the footer, the data license and the request to report errors;
 - fixes: the sentence for a single signal, the acronym CVM in capitals in the middle of the sentence, and the header on two lines on tablets.
+
+## g) The three new sentences of 2026-12-25
+
+By Roberto's decision in the reply to the report of 2026-12-25, with the text given by Roberto:
+
+- in "What is under test", the sentence on the 2024 restatements says how many were seen before the sealing and that none was computed, in place of "no one on the project computes or looks at them before the evaluation"; the [signal policy](signal-policy.md), section 5, has the same text;
+- in "What is not shown", the exploratory test [BR-EXP-002](lab/brazil/results/BR-EXP-002-v1.md);
+- in "What is under test", the chance that the two conclusions come out together, by the simulation of `python -m chiocca.v2.republicacoes`.
+
+Nothing else changes on the site with this publication.

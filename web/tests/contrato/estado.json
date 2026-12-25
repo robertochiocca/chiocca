@@ -30,7 +30,24 @@
    2025
   ],
   "ano_das_demonstracoes_seguintes": 2026,
-  "lista_lacrada_em": "2026-11-21"
+  "lista_lacrada_em": "2026-11-21",
+  "republicacoes_vistas_antes_do_lacre": {
+   "quantas": 2,
+   "por_extenso": {
+    "pt": "Duas",
+    "en": "Two"
+   }
+  },
+  "simulacao": {
+   "razao_das_taxas": 2.0,
+   "as_duas_conclusoes_juntas": 0.244
+  }
+ },
+ "teste_exploratorio": {
+  "data": "2026-12-25",
+  "empresa_anos": 5623,
+  "primeiro_exercicio": 2010,
+  "ultimo_exercicio": 2022
  },
  "regras": [
   {
@@ -188,6 +205,9 @@
   "estudo_1.regra_boba.percentil_superior": "chiocca/sinais_amostra.py (PERCENTIL)",
   "estudo_2.exercicios": "docs/estudo_2_lista_lacrada.json (exercicios)",
   "estudo_2.lista_lacrada_em": "docs/estudo_2_lista_lacrada.json (calculada_em)",
+  "estudo_2.republicacoes_vistas_antes_do_lacre": "docs/estado_do_chiocca_datas.json",
+  "estudo_2.simulacao": "docs/republicacoes_numeros.json (poder.simulacao.resultados: taxa todas, razao 2,0, regra_boba sem_efeito_proprio)",
+  "teste_exploratorio": "docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json (execucao.fim, universo.empresa_anos e exercicios)",
   "datas": "docs/estado_do_chiocca_datas.json"
  },
  "aviso": {

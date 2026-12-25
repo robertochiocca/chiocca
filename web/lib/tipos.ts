@@ -398,7 +398,14 @@ export interface EstadoDoChiocca {
     alarmes_por_acerto_nf: number;
     regra_boba: { percentil_superior: number; acertados: number; alarmes_por_acerto: number };
   };
-  estudo_2: { exercicios: number[]; ano_das_demonstracoes_seguintes: number; lista_lacrada_em: string };
+  estudo_2: {
+    exercicios: number[];
+    ano_das_demonstracoes_seguintes: number;
+    lista_lacrada_em: string;
+    republicacoes_vistas_antes_do_lacre: { quantas: number; por_extenso: Record<Idioma, string> };
+    simulacao: { razao_das_taxas: number; as_duas_conclusoes_juntas: number };
+  };
+  teste_exploratorio: { data: string; empresa_anos: number; primeiro_exercicio: number; ultimo_exercicio: number };
   regras: RegraComSelo[];
   datas: DataDoEstado[];
   selos: SeloDeProva[];

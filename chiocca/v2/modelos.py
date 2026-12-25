@@ -533,6 +533,7 @@ class EstadoDoChioccaApi(Modelo):
     reproducao_do_estudo_1: dict[str, str | int]
     estudo_1: dict[str, Any]
     estudo_2: dict[str, Any]
+    teste_exploratorio: dict[str, str | int]
     regras: list[RegraComSelo]
     datas: list[DataDoEstado]
     selos: list[Literal["em_teste", "exploratorio", "testado"]]

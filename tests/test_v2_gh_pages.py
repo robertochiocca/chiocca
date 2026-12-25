@@ -374,6 +374,73 @@ def test_estado_novo_so_acrescenta_o_arquivo_da_rota_e_a_contagem(tmp_path: Path
     assert (destino / "demo" / "manifesto.json").read_bytes() == contado
 
 
+def test_estado_trocado_so_troca_o_arquivo_da_rota_e_o_total(tmp_path: Path) -> None:
+    """Com --estado-trocado (os números novos da página, 25/12/2026), o `estado-do-chiocca.json` já publicado passa a
+    ser o que a rota devolve agora e o `demo/manifesto.json` muda só no total de bytes; qualquer outra mudança recusa,
+    antes da troca."""
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo(DEMO))
+    with pytest.raises(SystemExit, match="ainda não tem o estado"):
+        gh_pages.trocar_estado(site / "demo")
+    publicado = site / "demo" / "estado-do-chiocca.json"
+    publicado.write_text('{"de": "antes"}', encoding="utf-8")
+    antigo = hashlib.sha256(publicado.read_bytes()).hexdigest()
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    shutil.copytree(site / "mapa", destino / "mapa")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    origem, pub = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}, "d" * 40
+    with pytest.raises(SystemExit, match="--estado-trocado só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, estado_trocado=True)
+    with pytest.raises(SystemExit, match="--estado-trocado só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_novo=True, estado_trocado=True)
+    with pytest.raises(SystemExit, match="não mudou"):  # sem a troca, a opção não vale
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    r = gh_pages.trocar_estado(site / "demo")
+    total = sum(p.stat().st_size for p in (site / "demo").rglob("*") if p.is_file() and p.name != "manifesto.json")
+    assert publicado.read_bytes() == gh_pages.conteudo_do_estado()
+    assert r == {"arquivo": "demo/estado-do-chiocca.json", "sha256_antes": antigo,
+                 "sha256_depois": hashlib.sha256(publicado.read_bytes()).hexdigest(),
+                 "bytes_antes": 100, "bytes_depois": total}  # fmt: skip
+    contado = (site / "demo" / "manifesto.json").read_bytes()
+    assert json.loads(contado) == {**DEMO, "bytes": total}
+    with pytest.raises(SystemExit, match="já é o da rota"):
+        gh_pages.trocar_estado(site / "demo")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a opção, o arquivo trocado recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub)
+    bom = publicado.read_bytes()
+    publicado.write_bytes(b"{}\n")
+    with pytest.raises(SystemExit, match="não é o que a rota"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    publicado.write_bytes(bom)
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo({**json.loads(contado), "segundos": 2.0}))
+    with pytest.raises(SystemExit, match="só o total de bytes"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    (site / "demo" / "manifesto.json").write_bytes(contado)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 outro")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # outro arquivo mudado recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 teste")
+    mapa_publicado = destino / "mapa" / "manifesto.json"
+    igual = mapa_publicado.read_bytes()
+    mapa_publicado.write_bytes(igual + b"\n")
+    with pytest.raises(SystemExit, match="o mapa do dinheiro não é o publicado"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    mapa_publicado.write_bytes(igual)
+    m = gh_pages.montar(site, destino, origem, "2026-12-25T00:00:00+00:00", VARREDURA, publicada=pub,
+                        estado_trocado=True)  # fmt: skip
+    resumo = m["demonstracao_publicada"]
+    assert resumo["estado_trocado"] == r
+    assert resumo["arquivos_identicos"] == 2  # o índice e o PDF
+    assert m["comandos"] == gh_pages.comandos_da_rota(True, estado_trocado=True)
+    assert m["comandos"][:2] == ["cp -a DESTINO/demo DESTINO/mapa web/public/", gh_pages.TROCAR_ESTADO]
+    assert not any("mapa_do_dinheiro" in c for c in m["comandos"])
+    assert m["comandos"][-1].endswith("--demonstracao-publicada --estado-trocado")
+    assert (destino / "demo" / "estado-do-chiocca.json").read_bytes() == bom
+    assert (destino / "demo" / "manifesto.json").read_bytes() == contado
+
+
 def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
     """O mesmo teste de endereço de `web/lib/fonte.mjs`; no gabarito, só a fonte principal de `fibam` e de
     `jb_duarte` é uma citação (BR-19), o processo pelo número e pela data."""

@@ -43,8 +43,9 @@ CITACOES = {
         _igual("peso de ganhos não recorrentes no decil superior", "## 3. "),
         ("a secundária avalia só as não financeiras (seção 2", "**Desfecho secundário:** só as não", "## 2. "),
         ("Braço do estudo 2 (emenda 5)", "### Emenda 5 · 22/11/2026 · braço do motor v2 na avaliação", "## 13. "),
-        ("ninguém do projeto as calcula nem olha antes da avaliação",
-         "nenhuma conta do secundário antes da avaliação única", "## 6. "),
+        ("Duas delas foram vistas em documentos públicos durante a busca de casos, antes do lacre",
+         "mostra duas companhias que reapresentaram números de 2024", "## 13. "),
+        ("e nenhuma foi calculada", "**No ambiente do agente, nenhuma foi calculada.**", "## 13. "),
     ],
     "en": [
         ("from 2027-05-31", "| Secondary evaluation, single | in a session from 2027-05-31", "## 6. "),
@@ -65,8 +66,9 @@ CITACOES = {
         ("the secondary evaluates only non-financial companies (section 2",
          "**Secondary outcome:** non-financial companies only", "## 2. "),
         ("Study 2 arm (amendment 5)", "### Amendment 5 · 2026-11-22 · engine v2 arm in the secondary", "## 13. "),
-        ("no one on the project computes or looks at them before the evaluation",
-         "no computation of the secondary one before the single evaluation", "## 6. "),
+        ("Two of them were seen in public documents during the search for cases, before the sealing",
+         "shows two companies that restated 2024 numbers", "## 13. "),
+        ("and none was computed", "**In the agent's environment, none was computed.**", "## 13. "),
     ],
 }  # fmt: skip
 
@@ -128,9 +130,9 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             'demonstrações mais que as outras." (decisão de Roberto de 24/12/2026, porque a frase antiga '
             "contradiria o resultado).",
             "O critério de saída não muda: no caso de borda, o v1 deixa de ser alerta do mesmo jeito.",
-            "lista lacrada em 21/11/2026. As republicações de 2024 já eram públicas nessa data, mas, pela regra do "
-            "pré-registro, ninguém do projeto as calcula nem olha antes da avaliação. As de 2025 só aparecem nas "
-            "demonstrações de 2026.",
+            "lista lacrada em 21/11/2026. As republicações de 2024 já eram públicas nessa data. Duas delas foram "
+            "vistas em documentos públicos durante a busca de casos, antes do lacre, e nenhuma foi calculada. As de "
+            "2025 só aparecem nas demonstrações de 2026.",
             "Não comprovado não quer dizer inútil, e o texto não diz que o v1 falhou.",
             "não muda o pré-registro do estudo 2, a lista lacrada nem a avaliação",
             "Hoje, o produto mostra um alerta só, o do motor v1",
@@ -164,9 +166,9 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
             "their financial statements more than the others.\" (Roberto's decision of 2026-12-24, because the old "
             "sentence would contradict the result).",
             "The exit criterion does not change: in the edge case, v1 stops being an alert all the same.",
-            "list sealed on 2026-11-21. The 2024 restatements were already public on that date, but, under the "
-            "pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those "
-            "of 2025 only appear in the 2026 financial statements.",
+            "list sealed on 2026-11-21. The 2024 restatements were already public on that date. Two of them were seen "
+            "in public documents during the search for cases, before the sealing, and none was computed. Those of 2025 "
+            "only appear in the 2026 financial statements.",
             "Not shown does not mean useless, and the text does not say that v1 failed.",
             "it does not change study 2's pre-registration, the sealed list or the evaluation",
             "Today, the product shows a single alert, engine v1's",
