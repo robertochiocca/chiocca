@@ -10,14 +10,16 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+from typing import Any
 
 import pandas as pd
 import pytest
 
-from chiocca import sem_nomes
+from chiocca import enet_guardado, sem_nomes
 from chiocca.base import RAIZ
 from chiocca.v2 import motor_v2_br12
 from chiocca.v2 import reproducao_manual as r
+from chiocca.v2.leitor import enet_documentos
 
 WORKFLOW = RAIZ / ".github" / "workflows" / "reproducao-manual.yml"
 
@@ -455,7 +457,108 @@ def test_documentos_do_leitor_conferidos_pela_lista_do_inventario(tmp_path: Path
         "documento 40 (notas): sem SHA-256 no inventário",
         "documento 40 (relatorio): sem SHA-256 no inventário"])  # fmt: skip
     (cache / "10" / "notas.json").unlink()
-    assert "documento 10 (notas): não baixado" in r.conferir_leitor(demo, cache, raiz)[1]
+    nao_veio = "documento 10 (notas): não baixado"
+    assert f"{nao_veio} (o passo do leitor não guardou o motivo)" in r.conferir_leitor(demo, cache, raiz)[1]
+    r.grava_falhas({("10", "notas"): "o site da CVM recusou o pedido (HTTP 403)"}, cache)
+    assert f"{nao_veio} (o site da CVM recusou o pedido (HTTP 403))" in r.conferir_leitor(demo, cache, raiz)[1]
+    r.grava_falhas({}, cache)  # nada falhou: o motivo de uma execução antiga não fica
+    assert not r.falhas_do_leitor(cache)
+
+
+class _LeitorSintetico:
+    """As duas funções do leitor registrado, sem rede: recusa cada arquivo nas primeiras vezes pedidas, e só vale dentro
+    da conexão única (`enet_guardado.uma_conexao_por_sessao`)."""
+
+    def __init__(self, recusas: dict[tuple[str, str], list[Exception]], sem_grupo: tuple[tuple[str, str], ...] = ()):
+        self.recusas, self.sem_grupo, self.original = recusas, sem_grupo, enet_documentos._abre
+        self.pedidos: list[tuple[str, str]] = []
+
+    def pede(self, tipo: str) -> Any:
+        def f(num: str, pasta: Path) -> tuple[bytes | None, dict[str, Any]]:
+            assert enet_documentos._abre is not self.original, "o documento foi pedido fora da conexão única"
+            self.pedidos.append((num, tipo))
+            if self.recusas.get((num, tipo)):
+                raise self.recusas[num, tipo].pop(0)
+            _no_cache(pasta, num, tipo, None if (num, tipo) in self.sem_grupo else f"{tipo}{num}".encode())
+            return (None if (num, tipo) in self.sem_grupo else b"x"), {}
+
+        return f
+
+
+def _demo_com(tmp_path: Path, *nums: str) -> Path:
+    for i, num in enumerate(nums, start=1):
+        _investigacao(tmp_path / "demo", str(i), num, "h", "h")
+    return tmp_path / "demo"
+
+
+def test_cada_documento_do_leitor_por_uma_conexao_so_com_pausa_e_novas_tentativas(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Item 1a da resposta de Roberto de 25/12/2026: como as 100 notas explicativas; o que o site recusa volta no fim da
+    lista, até `VOLTAS` passadas, e o que não vier fica com o motivo. O leitor registrado não muda."""
+    recusa = enet_documentos.FalhaDocumento
+    leitor = _LeitorSintetico(
+        {("10", "relatorio"): [recusa("HTTP 403")], ("20", "notas"): [recusa("HTTP 403")] * 99,
+         ("20", "relatorio"): [OSError("a companhia tal"), recusa("página do documento sem o menu (sessão reduzida)")]},
+        sem_grupo=(("30", "relatorio"),),
+    )  # fmt: skip
+    monkeypatch.setattr(enet_documentos, "notas", leitor.pede("notas"))
+    monkeypatch.setattr(enet_documentos, "relatorio_do_auditor", leitor.pede("relatorio"))
+    demo, cache, pausas = _demo_com(tmp_path, "10", "20", "30"), tmp_path / "cache", []  # type: ignore[var-annotated]
+    contas = r.baixar_leitor(demo, cache, espera=pausas.append)
+    primeira = [(n, t) for n in ("10", "20", "30") for t in ("notas", "relatorio")]
+    assert leitor.pedidos == [*primeira, ("10", "relatorio"), ("20", "notas"), ("20", "relatorio"), ("20", "notas"),
+                              ("20", "relatorio")]  # fmt: skip
+    assert contas == {"documentos": 3, "notas": 2, "relatorio": 2, "sem_notas": 0, "sem_relatorio": 1, "falhas": 1,
+                      "passadas": 3, "motivos": {"o site da CVM recusou o pedido (HTTP 403)": 1}}  # fmt: skip
+    assert pausas.count(enet_guardado.PAUSA_DA_RECUSA) == 6 and pausas.count(enet_guardado.PAUSA_DAS_NOTAS) == 5
+    assert r.falhas_do_leitor(cache) == {("20", "notas"): "o site da CVM recusou o pedido (HTTP 403)"}
+    assert enet_documentos._abre is leitor.original
+
+
+def test_o_motivo_da_falha_nao_leva_texto_de_fora(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """O log é público: o motivo é o do leitor registrado, numa linha só; de um erro de outro lugar, só o tipo."""
+    recusa = enet_documentos.FalhaDocumento
+    assert r.motivo_da_falha(recusa("HTTP 403")) == "o site da CVM recusou o pedido (HTTP 403)"
+    assert r.motivo_da_falha(recusa("download incompleto: 10 de 20 bytes")) == "download incompleto: 10 de 20 bytes"
+    assert r.motivo_da_falha(recusa("a\tb\nc" + "x" * 400)) == ("a b c" + "x" * 400)[: r.MAIOR_MOTIVO]
+    assert r.motivo_da_falha(ValueError("companhia tal")) == "erro do programa (ValueError)"
+
+
+def test_o_passo_do_leitor_para_antes_do_limite_do_job(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Se o site recusar tudo, o passo termina sozinho e o log diz o que nem chegou a ser pedido (o job tem 6 horas)."""
+    leitor = _LeitorSintetico({("10", "notas"): [enet_documentos.FalhaDocumento("HTTP 403")] * 9})
+    monkeypatch.setattr(enet_documentos, "notas", leitor.pede("notas"))
+    monkeypatch.setattr(enet_documentos, "relatorio_do_auditor", leitor.pede("relatorio"))
+    demo, cache = _demo_com(tmp_path, "10", "20"), tmp_path / "cache"
+    pausas: list[float] = []  # o relógio do teste anda duas horas e meia em cada pausa
+    contas = r.baixar_leitor(demo, cache, espera=pausas.append, relogio=lambda: 9000.0 * len(pausas))
+    assert leitor.pedidos == [("10", "notas"), ("10", "relatorio")]
+    nao_pedido = "não chegou a ser pedido: o passo passou do limite de 4 horas"
+    assert r.falhas_do_leitor(cache) == {
+        ("10", "notas"): "o site da CVM recusou o pedido (HTTP 403)",
+        ("20", "notas"): nao_pedido,
+        ("20", "relatorio"): nao_pedido,
+    }
+    assert contas["falhas"] == 3 and contas["passadas"] == 1
+    minutos = int(re.findall(r"timeout-minutes: (\d+)", WORKFLOW.read_text(encoding="utf-8"))[0])
+    assert r.LIMITE_DO_LEITOR == 4 * 3600 < 60 * minutos
+
+
+def test_o_passo_do_job_baixa_pela_conexao_unica_e_os_textos_dizem() -> None:
+    assert r.PASSOS["leitor"] == ["-m", "chiocca.v2.reproducao_manual", "baixar-leitor"]
+    docs, horas, voltas = RAIZ / "docs", int(r.LIMITE_DO_LEITOR / 3600), {3: ("três", "three")}[enet_guardado.VOLTAS]
+    assert "cada um por uma conexão só, com pausa e novas tentativas" in WORKFLOW.read_text(encoding="utf-8")
+    for reproduzir, achados, frases in (
+        (docs / "como-reproduzir.md", docs / "auditoria" / "registro-de-achados.md",
+         ("por uma conexão só, com pausa e novas tentativas", f"até {voltas[0]} passadas", f"depois de {horas} horas")),
+        (docs / "en" / "how-to-reproduce.md", docs / "en" / "audit" / "findings-register.md",
+         ("over a single connection, with pauses and new attempts", f"up to {voltas[1]} passes",
+          f"after {horas} hours")),
+    ):  # fmt: skip
+        assert frases[0] in reproduzir.read_text(encoding="utf-8")
+        br_03 = achados.read_text(encoding="utf-8").split("### BR-03 · ")[1].split("\n### ")[0]
+        assert all(x in br_03 for x in frases[1:]) and "`baixar_leitor`" in br_03
 
 
 def test_a_lista_do_inventario_tem_os_documentos_guardados() -> None:

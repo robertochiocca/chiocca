@@ -23,9 +23,10 @@
 #   (copiar ... --privados <clone do privado>): aqui, o diagnóstico dos exemplos diz que só roda lá, e os testes que
 #   comparam a demonstração e os exemplos com a API são pulados;
 # - os documentos do leitor não podem ir para o Git público e nenhum workflow lê o repositório privado: o job os baixa
-#   do ENET e confere o SHA-256 de cada um com a lista do inventário (documentos_do_leitor em
+#   do ENET, cada um por uma conexão só, com pausa e novas tentativas (decisão de Roberto de 25/12/2026; o leitor
+#   registrado não muda), e confere o SHA-256 de cada um com a lista do inventário (documentos_do_leitor em
 #   docs/auditoria/inventario_dados_brutos.json, decisão de Roberto de 21/12/2026: os bytes de 11/11/2026, guardados);
-#   se algum não bater ou não estiver na lista, o passo para e diz qual (número e tipo);
+#   se algum não vier, não bater ou não estiver na lista, o passo para e diz qual (número e tipo) e por quê;
 # - modo à parte "dados-do-dia": só baixa os arquivos do dia da CVM (os mesmos, pelo lacre), calcula o SHA-256 em
 #   memória e diz quais mudaram em relação às cópias guardadas, sem gravar os arquivos e sem calcular nada com eles.
 # Não usa segredos nem faz deploy.
@@ -112,9 +113,9 @@ jobs:
           persist-credentials: false
       - name: Demonstração conferida pelo manifesto do gh-pages e copiada para web/public/demo
         run: python -m chiocca.v2.reproducao_manual demonstracao gh-pages-demo/demo && rm -rf gh-pages-demo
-      - name: Documentos do leitor usados pela demonstração
+      - name: Documentos do leitor usados pela demonstração (cada um por uma conexão só, com pausa e novas tentativas)
         run: python -m chiocca.v2.reproducao_manual passo leitor
-        continue-on-error: true  # a conferência seguinte diz quais documentos faltam ou não batem
+        continue-on-error: true  # a conferência seguinte diz quais documentos faltam, por que, e quais não batem
       - name: Documentos do leitor conferidos pelo SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados)
         run: python -m chiocca.v2.reproducao_manual conferir-leitor
       - name: Guarda do lacre (nada fora dele)
