@@ -53,6 +53,7 @@ python -m chiocca.v2.armazem          # temporal store in data/armazem (not in g
 python -m chiocca.v2.buscar_enet 2024-12-31 --dados-brutos ../dados-brutos   # fetches from ENET the versions the date needs (separate command); keeps each one (the table and the page scale) in dados-brutos and only then copies it to the cache
 python -m chiocca.v2.invariante       # study 1 invariant and cross-section on the maximum date
 python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos --privados ../chiocca-dados-privados   # IPE indexes from 2010 to 2024 (material facts and notices; metadata only), only in the private repository (data on natural persons, BR-19)
+python -m chiocca.dados baixar-itr --dados-brutos ../dados-brutos --privados ../chiocca-dados-privados   # ITR from 2011 to 2023 (the new data of 2026-12-25): the original in the private repository and the name-free version in dados-brutos
 python -m chiocca.v2.monitor verificar   # CVM monitor: DFP, ITR and IPE novelties in a review queue (only lists)
 python -m chiocca.v2.investigacao 20990 2021 2022-04-30 en   # investigation as JSON (with --pdf, as PDF)
 python -m chiocca.v2.exemplos         # reference examples in docs/exemplos/

@@ -15,6 +15,7 @@ from chiocca import enet
 from chiocca import enet_guardado as g
 from chiocca import inventario_dados_brutos as inv_mod
 from chiocca import mapa_dos_arquivos as mapa
+from chiocca.v2.leitor import enet_documentos
 
 CABECALHO_DB = ",".join(g.COLUNAS_DADOS_BRUTOS) + "\n"
 HORA = datetime(2026, 12, 15, 14, 30, 5, tzinfo=timezone.utc)
@@ -197,6 +198,39 @@ def test_documentos_pdf_e_texto_do_relatorio_no_privado(tmp_path: Path) -> None:
     assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [
         ("notas", "chiocca-dados-privados"), ("relatorio", "chiocca-dados-privados")]  # fmt: skip
     assert g.guarda_documento("778", "notas", db, priv, raiz, leitor=_Leitor(None, None)) is None
+
+
+class _Recusa(_Leitor):
+    """Um ENET sintético: recusa alguns documentos nas primeiras vezes e não tem as notas de outros."""
+
+    def __init__(self, recusas: dict[str, int], sem_grupo: tuple[str, ...] = ()) -> None:
+        super().__init__(None, None)
+        self.recusas, self.sem_grupo, self.pedidos = dict(recusas), sem_grupo, []  # type: ignore[var-annotated]
+
+    def notas(self, num_doc: str, pasta: Path, rede: bool) -> tuple[bytes | None, dict[str, Any]]:
+        self.pedidos.append(num_doc)
+        if self.recusas.get(num_doc, 0) > 0:
+            self.recusas[num_doc] -= 1
+            raise enet_documentos.FalhaDocumento("HTTP 403")
+        return (None if num_doc in self.sem_grupo else b"%PDF-" + num_doc.encode()), self._meta()
+
+
+def test_as_notas_de_uma_lista_com_pausa_e_o_recusado_so_no_fim(tmp_path: Path) -> None:
+    """Só as notas (o relatório do auditor não é pedido, BR-21); o que já está no privado não é baixado de novo; a
+    recusa não para a lista: o documento volta no fim, com uma pausa maior, até o número de passadas."""
+    db, raiz, priv = _pastas(tmp_path)
+    antiga = priv / "cvm/2026-12-14/enet_1_notas.pdf"
+    antiga.parent.mkdir(parents=True)
+    antiga.write_bytes(b"%PDF-antiga")
+    leitor, pausas = _Recusa({"3": 1, "5": 99}, sem_grupo=("4",)), []  # type: ignore[var-annotated]
+    r = g.guarda_notas(["1", "2", "3", "4", "5", "2"], db, priv, raiz, leitor=leitor, espera=pausas.append)
+    assert leitor.pedidos == ["2", "3", "4", "5", "3", "5", "5"] and leitor.chamadas == []
+    assert r == {"pedidas": 5, "ja_guardadas": ["1"], "novas": ["2", "3"], "sem_o_grupo": ["4"],
+                 "recusadas": [{"num_doc": "5", "erro": "HTTP 403"}]}  # fmt: skip
+    assert pausas.count(g.PAUSA_DA_RECUSA) == 4 and pausas.count(g.PAUSA_DAS_NOTAS) == 3
+    assert g.notas_guardadas(priv) == {"1": antiga, "2": priv / "cvm/enet-documentos/2026-12-15/enet_2_notas.pdf",
+                                       "3": priv / "cvm/enet-documentos/2026-12-15/enet_3_notas.pdf"}  # fmt: skip
+    assert [x["num_doc"] for x in _csv(raiz / g.MANIFESTO)] == ["2", "3"]
 
 
 def test_tabelas_guardadas_nas_duas_estruturas(tmp_path: Path) -> None:

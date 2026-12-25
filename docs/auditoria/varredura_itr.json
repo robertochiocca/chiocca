@@ -1,0 +1,433 @@
+{
+ "o_que_e": "a varredura de nomes nos zips do ITR, antes de a versão sem nomes ir para o público: só contagens de linhas, dos documentos entregues até 31/12/2024",
+ "gerado_por": "python -I chiocca/varredura_itr.py",
+ "data": "2026-12-25",
+ "nomes_conhecidos": 31319,
+ "linhas": 40152100,
+ "arquivos": [
+  {
+   "arquivo": "itr_cia_aberta_2011.zip",
+   "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2012.zip",
+   "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2013.zip",
+   "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2014.zip",
+   "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2015.zip",
+   "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2016.zip",
+   "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2017.zip",
+   "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2018.zip",
+   "sha256": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2019.zip",
+   "sha256": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2020.zip",
+   "sha256": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2021.zip",
+   "sha256": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2022.zip",
+   "sha256": "67a20d85e2dd00f23e438a1c33f100dfc73e4db599393d913b6dd7e58ffb0001"
+  },
+  {
+   "arquivo": "itr_cia_aberta_2023.zip",
+   "sha256": "e2083e923a050243688955ad13f6a08b25216e806da76fe24cc5a9c0eda523c5"
+  }
+ ],
+ "colunas": [
+  {
+   "tabela": "itr_cia_aberta_BPA_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 614899,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 162
+  },
+  {
+   "tabela": "itr_cia_aberta_BPA_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 1853154,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_BPA_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 1116596,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 310
+  },
+  {
+   "tabela": "itr_cia_aberta_BPA_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 3326890,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_BPP_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 1299353,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 80
+  },
+  {
+   "tabela": "itr_cia_aberta_BPP_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 3158134,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_BPP_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 4,
+   "nome_possivel": 2283872,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 78
+  },
+  {
+   "tabela": "itr_cia_aberta_BPP_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 5490272,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MD_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 5702,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MD_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 16195,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MD_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 9383,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MD_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 23196,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MI_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 357978,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 140
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MI_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 1240294,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MI_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 573258,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 160
+  },
+  {
+   "tabela": "itr_cia_aberta_DFC_MI_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 1817220,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_con",
+   "coluna": "COLUNA_DF",
+   "nome_conhecido": 0,
+   "nome_possivel": 3206448,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 4233733,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 16
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 6417638,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_ind",
+   "coluna": "COLUNA_DF",
+   "nome_conhecido": 0,
+   "nome_possivel": 5509720,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 5495520,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 12
+  },
+  {
+   "tabela": "itr_cia_aberta_DMPL_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 8330877,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRA_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 169858,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRA_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 309594,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRA_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 205894,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRA_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 346518,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRE_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 784499,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRE_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 1669379,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRE_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 1293785,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DRE_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 2755631,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DVA_con",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 471784,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DVA_con",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 1200198,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DVA_ind",
+   "coluna": "DS_CONTA",
+   "nome_conhecido": 0,
+   "nome_possivel": 792550,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_DVA_ind",
+   "coluna": "GRUPO_DFP",
+   "nome_conhecido": 0,
+   "nome_possivel": 2082726,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_parecer",
+   "coluna": "TP_PARECER_DECL",
+   "nome_conhecido": 0,
+   "nome_possivel": 75925,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_parecer",
+   "coluna": "TP_RELAT_ESP",
+   "nome_conhecido": 0,
+   "nome_possivel": 691,
+   "cpf": 0,
+   "email": 0,
+   "telefone": 0,
+   "crc": 0
+  },
+  {
+   "tabela": "itr_cia_aberta_parecer",
+   "coluna": "TXT_PARECER_DECL",
+   "nome_conhecido": 18450,
+   "nome_possivel": 68775,
+   "cpf": 2043,
+   "email": 43,
+   "telefone": 446,
+   "crc": 24137
+  }
+ ]
+}

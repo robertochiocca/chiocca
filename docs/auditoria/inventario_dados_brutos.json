@@ -2,12 +2,12 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "bc22675b51a6c7222d1b3c405ce5f704c96593ba",
-  "arquivos": 401,
-  "bytes": 138172199,
+  "commit": "dd2493154258f1152b4d10c3850f28fad18753d2",
+  "arquivos": 414,
+  "bytes": 425047394,
   "maior": {
-   "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
-   "bytes": 10753195
+   "caminho": "cvm/sem-nomes/itr/2026-12-25/itr_cia_aberta_2023.zip",
+   "bytes": 26937055
   },
   "por_data": {
    "2026-11-07": 1,
@@ -15,7 +15,7 @@
    "2026-11-24": 37,
    "2026-12-15": 210,
    "2026-12-22": 29,
-   "2026-12-25": 2
+   "2026-12-25": 15
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
@@ -103,9 +103,9 @@
   }
  },
  "privados": {
-  "commit": "8d400c24e5896e3a4a5afdffb5cdf2e0047bb06a",
-  "arquivos": 384,
-  "bytes": 6137359718
+  "commit": "d3292c2618495ec5cd44bb6194b5777dac3ece7a",
+  "arquivos": 399,
+  "bytes": 6496130816
  },
  "ambiente": {
   "data": "2026-12-25",

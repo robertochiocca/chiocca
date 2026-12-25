@@ -53,6 +53,7 @@ python -m chiocca.v2.armazem          # armazém temporal em data/armazem (fora 
 python -m chiocca.v2.buscar_enet 2024-12-31 --dados-brutos ../dados-brutos   # busca no ENET as versões que a data precisa (comando separado); guarda cada uma (a tabela e a escala da página) no dados-brutos e só depois copia para o cache
 python -m chiocca.v2.invariante       # invariante do estudo 1 e corte na data máxima
 python -m chiocca.dados baixar-ipe --dados-brutos ../dados-brutos --privados ../chiocca-dados-privados   # índices do IPE de 2010 a 2024 (fatos relevantes e comunicados; só metadados), só no privado (dado de pessoa física, BR-19)
+python -m chiocca.dados baixar-itr --dados-brutos ../dados-brutos --privados ../chiocca-dados-privados   # ITR de 2011 a 2023 (os dados novos de 25/12/2026): o original no privado e a versão sem nomes no dados-brutos
 python -m chiocca.v2.monitor verificar   # monitor da CVM: novidades de DFP, ITR e IPE numa fila de revisão (só lista)
 python -m chiocca.v2.investigacao 20990 2021 2022-04-30 pt   # investigação em JSON (com --pdf, em PDF)
 python -m chiocca.v2.exemplos         # exemplos de referência em docs/exemplos/

@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import re
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -72,12 +74,13 @@ def test_cada_endereco_vai_para_o_conjunto_dele_no_mapa() -> None:
     esperado = {"meta_dfp_cia_aberta_txt.zip": "metadados", "fca_cia_aberta.zip": "metadados",
                 "cad_cia_aberta.csv": "cadastro", "meta_cad_cia_aberta.txt": "metadados",
                 "dfp_cia_aberta_2010.zip": "dfp", "fca_cia_aberta_2026.zip": "fca", "fre_cia_aberta_2024.zip": "fre",
-                "ipe_cia_aberta_2010.zip": "ipe"}  # fmt: skip
-    todos = {u.rsplit("/", 1)[1]: dados.conjunto(u) for u in dados.urls() + dados.urls_fre() + dados.urls_ipe()}
+                "ipe_cia_aberta_2010.zip": "ipe", "itr_cia_aberta_2023.zip": "itr"}  # fmt: skip
+    listas = dados.urls() + dados.urls_fre() + dados.urls_ipe() + dados.urls_itr()
+    todos = {u.rsplit("/", 1)[1]: dados.conjunto(u) for u in listas}
     assert {k: todos[k] for k in esperado} == esperado
     assert set(todos.values()) == set(dados.CONJUNTOS)
     with pytest.raises(SystemExit, match="fora dos conjuntos"):
-        dados.conjunto(f"{dados.BASE}/DOC/ITR/DADOS/itr_cia_aberta_2023.zip")
+        dados.conjunto(f"{dados.BASE}/DOC/VLMO/DADOS/vlmo_cia_aberta_2023.zip")
 
 
 def test_baixar_guarda_antes_do_uso_com_os_dois_manifestos(tmp_path: Path) -> None:
@@ -160,6 +163,42 @@ def test_o_que_tem_pessoa_so_vai_com_o_privado_e_o_lacre_nao_abre(tmp_path: Path
         dados.sem_nomes.gerar = original  # type: ignore[assignment]
     assert g["onde"] == "chiocca-dados-privados" and "sem_nomes" not in g and abertos == []
     assert (priv / g["caminho"]).exists() and not (db / g["caminho"]).exists()
+
+
+def _itr(assinatura: str) -> bytes:
+    """Um zip sintético do ITR: uma tabela de contas e a do relatório do auditor, com um nome inventado."""
+    parecer = "CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;TP_RELAT_ESP;TP_PARECER_DECL;NUM_ITEM_PARECER_DECL;TXT_PARECER_DECL"
+    contas = ["CNPJ_CIA;CD_CONTA;DS_CONTA;VL_CONTA;ST_CONTA_FIXA", "1;2.03;Patrimonio;10;S", "1;2.02.09;AFAC X;3;N"]
+    membros = {"itr_cia_aberta_BPP_con_2023.csv": "\r\n".join(contas) + "\r\n",
+               "itr_cia_aberta_parecer_2023.csv": f"{parecer}\r\n1;2023-03-31;1;CIA;x;y;1;{assinatura}\r\n",
+               }  # fmt: skip
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
+        for nome, texto in membros.items():
+            z.writestr(zipfile.ZipInfo(nome, date_time=(2024, 5, 6, 7, 8, 10)), texto.encode("latin1"))
+    return b.getvalue()
+
+
+def test_o_itr_vai_de_2011_a_2023_com_o_original_no_privado_e_a_versao_sem_nomes_no_publico(tmp_path: Path) -> None:
+    """Decisão de Roberto de 25/12/2026 (item 5): só os exercícios dentro do lacre; o de 2024 em diante nem é pedido."""
+    nomes = [u.rsplit("/", 1)[1] for u in dados.urls_itr()]
+    assert nomes == [f"itr_cia_aberta_{a}.zip" for a in range(2011, 2024)]
+    assert dados.tem_versao_sem_nomes("itr_cia_aberta_2023.zip")
+    assert not dados.tem_versao_sem_nomes("itr_cia_aberta_2024.zip")
+    db, priv = _dados_brutos(tmp_path / "dados-brutos"), tmp_path / "privados"
+    bruto = _itr("assinado por PESSOA FICTICIA")
+    with pytest.raises(SystemExit, match="vai só para o chiocca-dados-privados"):
+        dados.guarda(dados.urls_itr()[-1], db, baixa=lambda u: bruto, agora=lambda: HORA)
+    g = dados.guarda(dados.urls_itr()[-1], db, baixa=lambda u: bruto, agora=lambda: HORA, privados=priv)
+    assert (g["onde"], g["caminho"]) == (
+        "chiocca-dados-privados", "cvm/dados-abertos/itr/2026-12-20/itr_cia_aberta_2023.zip")  # fmt: skip
+    assert g["sem_nomes"] == "cvm/sem-nomes/itr/2026-12-20/itr_cia_aberta_2023.zip"
+    assert (priv / g["caminho"]).read_bytes() == bruto and not (db / g["caminho"]).exists()
+    with zipfile.ZipFile(db / g["sem_nomes"]) as z:
+        assert z.read("itr_cia_aberta_parecer_2023.csv").endswith(b";1;CIA;x;y;1;\r\n")
+        assert z.read("itr_cia_aberta_BPP_con_2023.csv").endswith(b"1;2.03;Patrimonio;10;S\r\n1;2.02.09;;3;N\r\n")
+    onde = [("chiocca-dados-privados", g["caminho"]), ("dados-brutos", g["sem_nomes"])]
+    assert [x["conjunto"] for x in mapa.classifica(onde, mapa.le()["regras"])] == ["itr", "itr"]
 
 
 def test_baixar_so_copia_para_o_uso_depois_de_guardar_tudo(tmp_path: Path) -> None:

@@ -76,6 +76,10 @@ TABELA = re.compile(
 ESCALA = re.compile(r"cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/([0-9]+)_escala\.json")  # a escala da página (c)
 PRIVADOS = "chiocca-dados-privados"
 TENTATIVAS = 3
+NOTAS = re.compile(r"enet_([0-9]+)_notas\.pdf")
+VOLTAS = 3  # passadas por uma lista de notas: o que o ENET recusar é pedido de novo só no fim dela
+PAUSA_DAS_NOTAS = 5.0  # segundos entre um documento e o seguinte, além do intervalo do leitor
+PAUSA_DA_RECUSA = 60.0  # segundos depois de uma recusa
 
 
 class JaGuardado(Exception):
@@ -330,6 +334,48 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     return _registra(dados_brutos, raiz, num_doc=num_doc, versao="", conteudo=nome, caminho=caminho, onde=onde,
                      arquivo=arquivo, url=str(meta.get("url") or PAGINA.format(num_doc)), b=b, hora=hora,
                      privados=privados, nota=nota)  # fmt: skip
+
+
+def notas_guardadas(privados: Path) -> dict[str, Path]:
+    """NumeroSequencialDocumento -> o PDF das notas já guardado no privado (o mais antigo, se houver dois)."""
+    out: dict[str, Path] = {}
+    for p in sorted((privados / "cvm").glob("**/enet_*_notas.pdf")):
+        m = NOTAS.fullmatch(p.name)
+        if m:
+            out.setdefault(m.group(1), p)
+    return out
+
+
+def guarda_notas(numeros: Sequence[str], dados_brutos: Path, privados: Path, raiz: Path = RAIZ, leitor: Any = None,
+                 espera: Callable[[float], None] = time.sleep, voltas: int = VOLTAS) -> dict[str, Any]:  # fmt: skip
+    """Guarda só as notas explicativas de uma lista de documentos (o relatório do auditor não é pedido). O que já está
+    no privado não é baixado de novo. Uma recusa do ENET não para a lista: o documento é pedido de novo no fim dela,
+    até `voltas` vezes, com uma pausa maior."""
+    from chiocca.v2.leitor import enet_documentos
+
+    lista = list(dict.fromkeys(numeros))
+    antes = set(notas_guardadas(privados))
+    novas: list[str] = []
+    sem_o_grupo: list[str] = []
+    faltam = [n for n in lista if n not in antes]
+    recusadas: dict[str, str] = {}
+    for _ in range(voltas):
+        recusadas = {}
+        for num in faltam:
+            try:
+                r = guarda_documento(num, "notas", dados_brutos, privados, raiz, leitor)
+            except enet_documentos.FalhaDocumento as e:
+                recusadas[num] = str(e)
+                espera(PAUSA_DA_RECUSA)
+                continue
+            (sem_o_grupo if r is None else novas).append(num)
+            espera(PAUSA_DAS_NOTAS)
+        faltam = list(recusadas)
+        if not faltam:
+            break
+    return {"pedidas": len(lista), "ja_guardadas": [n for n in lista if n in antes], "novas": novas,
+            "sem_o_grupo": sem_o_grupo,
+            "recusadas": [{"num_doc": n, "erro": e} for n, e in recusadas.items()]}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
