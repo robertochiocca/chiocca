@@ -2,9 +2,9 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "bac1654721dce581ed5796ea5e3e03ba04120339",
-  "arquivos": 399,
-  "bytes": 138136534,
+  "commit": "bc22675b51a6c7222d1b3c405ce5f704c96593ba",
+  "arquivos": 401,
+  "bytes": 138172199,
   "maior": {
    "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
    "bytes": 10753195
@@ -14,7 +14,8 @@
    "2026-11-23": 120,
    "2026-11-24": 37,
    "2026-12-15": 210,
-   "2026-12-22": 29
+   "2026-12-22": 29,
+   "2026-12-25": 2
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,

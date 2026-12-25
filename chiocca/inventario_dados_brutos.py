@@ -395,9 +395,8 @@ def le_manifesto_do_enet(raiz: Path = RAIZ) -> list[dict[str, str]]:
 
 
 def entradas_no_branch(raiz: Path = RAIZ, branch: str = "dados-brutos") -> dict[str, str]:
-    """Caminho -> data UTC do commit que trouxe o arquivo para o branch (o remoto, se houver; senão o local)."""
-    preso = raiz == RAIZ and branch in PRESOS
-    for ref in refs_do_branch(raiz, branch) if preso else (f"origin/{branch}", branch):
+    """Caminho -> data UTC do commit que trouxe o arquivo para o branch (a mesma ref de `do_branch`)."""
+    for ref in refs_do_branch(raiz, branch):
         b = _git(raiz, "log", "--format=@%ct", "--name-only", "--diff-filter=A", ref)
         if b is not None:
             break
@@ -600,7 +599,8 @@ TEXTO: dict[str, dict[str, Any]] = {
             "do `requirements-lock.txt` (SHA-256 `{lock}`) estão no `chiocca-dados-privados`, em `{pasta}`: {arquivos} "
             "arquivos, {bytes} bytes, já contados acima. No mesmo dia, num ambiente novo montado só com essas cópias, "
             "`{comando}` refez o estudo 1: {iguais} de {comparadas} folhas comparadas iguais, e o resultado por "
-            "companhia com o SHA-256 registrado. Nenhuma lista lacrada foi refeita."
+            "companhia com o SHA-256 registrado ([registro do ensaio](ensaio-ambiente-python-2026-12-25.log)). Nenhuma "
+            "lista lacrada foi refeita."
         ),
         "sec": (
             "- **Dados da SEC**: no `chiocca-dados-privados`, pelo Git LFS, por decisão de Roberto. São {arquivos} "
@@ -801,7 +801,8 @@ TEXTO: dict[str, dict[str, Any]] = {
             "packages of `requirements-lock.txt` (SHA-256 `{lock}`) are in `chiocca-dados-privados`, in `{pasta}`: "
             "{arquivos} files, {bytes} bytes, already counted above. On the same day, in a new environment built only "
             "from these copies, `{comando}` redid study 1: {iguais} of {comparadas} compared leaves equal, and the "
-            "per-company result with the registered SHA-256. No sealed list was redone."
+            "per-company result with the registered SHA-256 ([rehearsal log]"
+            "(../../auditoria/ensaio-ambiente-python-2026-12-25.log), in Portuguese). No sealed list was redone."
         ),
         "sec": (
             "- **SEC data**: in `chiocca-dados-privados`, through Git LFS, by Roberto's decision. They are {arquivos} "

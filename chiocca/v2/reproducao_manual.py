@@ -257,19 +257,34 @@ def dados_do_dia(
 
 
 def conferir(pasta: Path = dados.BRUTOS, manifesto: Path = dados.MANIFESTO) -> dict[str, Any]:
-    """Os arquivos baixados contra o manifesto versionado (a CVM regera os arquivos: um hash pode ter mudado)."""
+    """Os arquivos dos brutos contra o manifesto versionado (a CVM regera os arquivos: um hash pode ter mudado). Sem os
+    originais (BR-19), o que a marca do `copiar` declara sai à parte: a versão sem nomes tem outro SHA-256, o da cadeia
+    do inventário, já conferido na cópia, e o FRE e o IPE não entram no job. O que falta sem estar na marca para o
+    passo."""
     with manifesto.open(encoding="utf-8", newline="") as f:
         linhas = {x["arquivo"]: x["sha256"] for x in csv.DictReader(f)}
-    iguais, diferentes, sem_linha = 0, [], []
-    for url in urls():
-        nome = url.rsplit("/", 1)[1]
-        if nome not in linhas:
+    marca = pasta / MARCA_SEM_NOMES
+    declarados = json.loads(marca.read_text(encoding="utf-8")) if marca.exists() else {}
+    derivados, fora = set(declarados.get("sem_nomes", [])), set(declarados.get("fora", []))
+    iguais, sem_nomes_, de_fora, diferentes, sem_linha, faltam = 0, 0, 0, [], [], []
+    for nome in nomes():
+        if not (pasta / nome).is_file():
+            if nome in fora:
+                de_fora += 1
+            else:
+                faltam.append(nome)
+        elif nome in derivados:
+            sem_nomes_ += 1
+        elif nome not in linhas:
             sem_linha.append(nome)
         elif dados.sha256(pasta / nome) == linhas[nome]:
             iguais += 1
         else:
             diferentes.append(nome)
-    return {"iguais_ao_manifesto": iguais, "diferentes_do_manifesto": diferentes, "sem_linha_no_manifesto": sem_linha}
+    if faltam:
+        raise SystemExit("conferência: falta nos brutos, sem estar na marca do copiar: " + ", ".join(faltam))
+    return {"iguais_ao_manifesto": iguais, "diferentes_do_manifesto": diferentes, "sem_linha_no_manifesto": sem_linha,
+            "versoes_sem_nomes": sem_nomes_, "so_no_ambiente_do_agente": de_fora}  # fmt: skip
 
 
 def _csv_do_zip(caminho: Path, escolhe: Any) -> list[dict[str, str]]:

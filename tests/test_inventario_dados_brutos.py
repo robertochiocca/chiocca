@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -189,6 +190,30 @@ def test_preso_a_um_commit_o_branch_pode_andar(tmp_path: Path, monkeypatch: pyte
     assert [r["caminho"] for r in inv_mod.manifesto_dados_brutos(tmp_path)] == ["um"]
     assert inv_mod.arquivos_do_branch(tmp_path, "dados-brutos") == {"manifesto.csv"}
     assert set(inv_mod.entradas_no_branch(tmp_path)) == {"manifesto.csv"}
+
+
+def test_a_trava_ve_o_commit_do_dados_brutos_que_o_envio_ainda_vai_mandar(tmp_path: Path) -> None:
+    """O scripts/envia.sh roda a trava antes de enviar o commit pendente do `dados-brutos` (decisão de Roberto de
+    21/12/2026): o dia em que cada arquivo entrou sai da mesma ponta que o manifesto. Antes, saía só do remoto, e um
+    download novo do ENET era recusado ("entrou em None"). Com o local atrás do remoto, vale o remoto."""
+    env = {**os.environ, "GIT_COMMITTER_DATE": "2026-12-25T10:36:00Z", "GIT_AUTHOR_DATE": "2026-12-25T10:36:00Z"}
+
+    def git(*args: str) -> None:
+        base = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false"]
+        subprocess.run([*base, *args], cwd=tmp_path, env=env, capture_output=True, check=True)
+
+    git("init", "-q", "-b", "dados-brutos")
+    for i, nome in enumerate(("manifesto.csv", "novo_con.csv")):
+        (tmp_path / nome).write_text("caminho\n", encoding="utf-8")
+        git("add", "-A")
+        git("commit", "-q", "-m", nome)
+        if i == 0:
+            git("update-ref", "refs/remotes/origin/dados-brutos", "HEAD")
+    assert inv_mod.arquivos_do_branch(tmp_path, "dados-brutos") == {"manifesto.csv", "novo_con.csv"}
+    assert inv_mod.entradas_no_branch(tmp_path) == {"manifesto.csv": "2026-12-25", "novo_con.csv": "2026-12-25"}
+    git("update-ref", "refs/remotes/origin/dados-brutos", "HEAD")
+    git("reset", "-q", "--hard", "HEAD~1")
+    assert set(inv_mod.entradas_no_branch(tmp_path)) == {"manifesto.csv", "novo_con.csv"}
 
 
 def test_sem_o_branch_o_teste_e_pulado_com_o_motivo_e_no_ci_e_erro(
