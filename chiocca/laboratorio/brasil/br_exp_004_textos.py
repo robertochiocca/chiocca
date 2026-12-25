@@ -347,3 +347,178 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     ]  # fmt: skip
     comparadas = _i(res["conferencias"]["nao_financeiras_comparadas_com_o_estudo_1"], lang)
     return "\n".join(linhas).replace("{n}", comparadas)
+
+
+# ---- o relatório curto, escrito depois do resultado: os números saem do JSON, e cada afirmação é conferida nele ----
+
+
+def _inteiros(x: float) -> str:
+    """Uma fração em porcentagem sem casas, como o relatório curto a escreve; o documento tem as casas."""
+    return f"{round(100 * x)}%"
+
+
+def _celulas(res: Mapping[str, Any]) -> dict[tuple[str, int, float, str], Mapping[str, Any]]:
+    return {(c["destino"], c["anos"], c["tamanho"], c["sinal"]): c for c in res["medidas"]["celulas"]}
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números; a lista das que não valem no resultado."""
+    por = _celulas(res)
+    partes = sorted({k[2] for k in por if k[0]})
+    dias = sorted({k[2] for k in por if not k[0]})
+
+    def fracoes(destino: str, anos: int, sinal: str) -> list[float]:
+        return [por[destino, anos, p, sinal]["fracao"] or 0.0 for p in partes]
+
+    um, dois = (fracoes("outro_nao_circulante", a, "juro") for a in (1, 2))
+    menor = {(m["anos"], m["marca"]): m["menor_parte"] for m in res["leitura"]["marcas"]}
+    m1, m2 = (fracoes("outro_nao_circulante", a, "mscore") for a in (1, 2))
+    outros = [por[d, a, p, "mscore"][k] for d in ("outro_circulante", "fornecedores") for a in (1, 2) for p in partes
+              for k in ("passam_a_disparar", "deixam_de_disparar")]  # fmt: skip
+    d1, d2 = (fracoes("fornecedores", a, "dpo") for a in (1, 2))
+    atraso = {d: {s: por["", 1, d, s] for s in ("dpo", "mscore", "juro")} for d in dias}
+    provas = {
+        "a hipótese depende da marca": res["leitura"]["hipotese"] == "depende_da_marca",
+        "por um ano, com 80% escondidos, mais de 4 em 10 continuam sem disparar o juro": um[-1] < 0.6,
+        "por dois anos, o juro vê mais do que por um, em cada parte": all(b > a for a, b in zip(um, dois, strict=True)),
+        "1 em cada 10 chega com menos de 40% nos dois casos, e metade só com 40% ou mais": all(
+            menor[a, 0.1] < 0.4 <= menor[a, 0.5] for a in (1, 2)
+        )
+        and menor[1, 0.1] == menor[2, 0.1],
+        "em fornecedores, o DPO vê o primeiro ano mais do que o segundo, em cada parte": all(
+            a > b for a, b in zip(d1, d2, strict=True)
+        ),
+        "o melhor caso do M-score é o de 80% no não circulante por um ano, e fica abaixo de 5%": m1[-1]
+        == max(*m1, *m2)
+        and m1[-1] < 0.05,
+        "no circulante e em fornecedores, o M-score não muda": set(outros) == {0},
+        "no atraso, o juro não muda e o M-score nunca passa a disparar": all(
+            c["juro"]["passam_a_disparar"] == c["juro"]["deixam_de_disparar"] == c["mscore"]["passam_a_disparar"] == 0
+            for c in atraso.values()
+        ),
+        "no atraso, o DPO sobe com os dias: menos de 1 em 10 com 10 dias e mais de 8 em 10 com 60": atraso[10]["dpo"][
+            "fracao"
+        ]
+        < 0.1
+        and atraso[60]["dpo"]["fracao"] > 0.8,
+        "o v1 já disparava em perto de metade": abs(res["universo"]["em_alerta"]["v1"] / res["universo"]["empresa_anos"]
+                                                    - 0.5) < 0.02,
+    }  # fmt: skip
+    return [k for k, vale in provas.items() if not vale]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    por, u = _celulas(res), res["universo"]
+    menor = {(m["anos"], m["marca"]): m["menor_parte"] for m in res["leitura"]["marcas"]}
+    juro = {(a, p): por["outro_nao_circulante", a, p, "juro"] for a in (1, 2) for p in (0.2, 0.4, 0.8)}
+    pior, m60 = juro[1, 0.8], por["", 1, 60, "mscore"]
+    n = {
+        "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{res['execucao']['commit'][:7]}`",
+        "de": res["exercicios"][0], "ate": res["exercicios"][1],
+        **{f"j{a}_{_t(p)[:-1]}": _inteiros(c["fracao"]) for (a, p), c in juro.items()},
+        "calam": _i(pior["nao_disparavam"] - pior["passam_a_disparar"], lang), "n0": _i(pior["nao_disparavam"], lang),
+        "m_10": _t(menor[1, 0.1]), "m1_50": _t(menor[1, 0.5]), "m2_50": _t(menor[2, 0.5]),
+        **{f"d{a}_10": _inteiros(por["fornecedores", a, 0.1, "dpo"]["fracao"]) for a in (1, 2)},
+        "m1_80": _inteiros(por["outro_nao_circulante", 1, 0.8, "mscore"]["fracao"]),
+        **{f"a{d}": _inteiros(por["", 1, d, "dpo"]["fracao"]) for d in (10, 30, 60)},
+        "m60": _i(m60["deixam_de_disparar"], lang),
+        "m_antes": _i(m60["empresa_anos"] - m60["nao_disparavam"], lang),
+        "v1": _i(u["em_alerta"]["v1"], lang), "n": _i(u["empresa_anos"], lang),
+    }  # fmt: skip
+    r = RELATORIO[lang]
+    return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
+                      *("- " + x.format(**n) for x in r["pontos"]), ""])  # fmt: skip
+
+
+RELATORIO: dict[str, dict[str, Any]] = {
+    "pt": {
+        "titulo": "Relatório curto do {id}, versão {v}",
+        "aviso": "**exploratório, não registrado.** Gerado por `python -m chiocca.laboratorio.brasil.br_exp_004 "
+        "--documentos` a partir do resultado ([`BR-EXP-004-v1.json`](../resultados/BR-EXP-004-v1.json); "
+        "[documento](../resultados/BR-EXP-004-v1.md)), pela [ficha](../BR-EXP-004-v1.md) com o desenho aprovado por "
+        "Roberto em 25/12/2026. Não muda o v1, o v2, o estudo 2, a política de sinais nem o produto. Só agregados, "
+        "sem nenhuma lista de companhias. Um alerta não é acusação.",
+        "pontos": [
+            "**A pergunta:** quanto uma companhia precisa esconder de dívida, ou atrasar a fornecedor, para cada sinal "
+            "do v1 disparar? As injeções são nossas, nos números entregues de {de} a {ate}. Nenhum caso e nenhuma "
+            "republicação entram na conta.",
+            "**Conferências antes de medir** (execução no commit {commit}): as entradas têm os SHA-256 da ficha; a "
+            "execução limpa é a do estudo 1, empresa-ano por empresa-ano; a injeção de zero devolve cada sinal e cada "
+            "alerta; e o que não podia mudar não mudou.",
+            "**Dívida escondida por um ano: o juro implícito vê pouco.** Com 20% da dívida fora das linhas de "
+            "empréstimos, {j1_20} das empresa-anos que não disparavam passam a disparar; com 40%, {j1_40}; com 80%, "
+            "{j1_80}. Mesmo com 80% escondidos, {calam} de {n0} continuam sem disparar.",
+            "**Por dois anos seguidos, ele vê mais:** {j2_20} com 20%, {j2_40} com 40% e {j2_80} com 80%. A razão é a "
+            "conta: ela divide a despesa financeira pela média da dívida do começo e do fim do ano, e no primeiro ano "
+            "a dívida do começo ainda está inteira.",
+            "**A hipótese depende do que se chama de reagir.** Ela dizia que o juro implícito só reage quando a parte "
+            "escondida é grande (aqui, 40% da dívida ou mais). Se reagir é disparar em 1 de cada 10, bastam {m_10} "
+            "escondidos, e ela cai. Se é disparar em metade, são precisos {m1_50} por um ano ou {m2_50} por dois, e "
+            "ela se sustenta. O desenho não disse a marca, e a ficha deixou as três lado a lado.",
+            "**Para onde a dívida vai decide quem a vê.** Posta em fornecedores, como no risco sacado, ela aparece no "
+            "DPO logo no primeiro ano: com 10% escondidos, {d1_10} das que não disparavam o DPO passam a disparar. No "
+            "segundo ano, com a mesma parte escondida, são {d2_10}, porque o DPO compara com o ano anterior, que já "
+            "tem a injeção. Ele vê o ano em que a manobra começa, não o ano em que ela continua.",
+            "**O M-score quase não vê dívida escondida.** No melhor caso (80% no passivo não circulante, por um ano), "
+            "{m1_80} das que não disparavam passam a disparar. Com a dívida no passivo circulante ou em fornecedores, "
+            "nenhuma.",
+            "**Atraso a fornecedor: o DPO vê, se o atraso for grande.** Com 10 dias de custo a mais, {a10} das que não "
+            "disparavam passam a disparar; com 30, {a30}; com 60, {a60}. O juro implícito não muda. O M-score anda "
+            "para o lado errado, porque o caixa operacional sobe: nenhuma empresa-ano passa a disparar e, com 60 "
+            "dias, {m60} das {m_antes} que disparavam deixam de disparar.",
+            "**Ver não é distinguir.** Antes de qualquer injeção, o v1 já disparava em {v1} das {n} empresa-anos. "
+            "Estas contas mostram o que cada sinal enxerga, não quantos alarmes falsos vêm junto.",
+            "**O que isto não diz:** quantas manipulações de verdade cada sinal encontra. As injeções são simples, "
+            "entram uma de cada vez, e a despesa financeira fica igual por desenho: quem também esconde o juro não "
+            "aparece aqui. O resultado não escolhe, não descarta e não muda sinal nenhum. Nada disto vale "
+            "automaticamente para os EUA.",
+            "**Para Roberto:** a decisão sobre este resultado é de Roberto.",
+        ],
+    },
+    "en": {
+        "titulo": "Short report of {id}, version {v}",
+        "aviso": "**exploratory, not registered.** Generated by `python -m chiocca.laboratorio.brasil.br_exp_004 "
+        "--documentos` from the result "
+        "([`BR-EXP-004-v1.json`](../../../../laboratorio/brasil/resultados/BR-EXP-004-v1.json); "
+        "[document](../results/BR-EXP-004-v1.md)), under the [card](../BR-EXP-004-v1.md) with the design approved by "
+        "Roberto on 2026-12-25. It does not change v1, v2, study 2, the signal policy or the product. Only "
+        "aggregates, with no list of companies. An alert is not an accusation.",
+        "pontos": [
+            "**The question:** how much debt does a company have to hide, or how long does it have to delay suppliers, "
+            "for each v1 signal to fire? The injections are ours, on the numbers delivered from {de} to {ate}. No case "
+            "and no restatement enters the calculation.",
+            "**Checks before measuring** (run at commit {commit}): the inputs have the card's SHA-256; the clean run "
+            "is that of study 1, company-year by company-year; the injection of zero gives back each signal and each "
+            "alert; and what could not change did not change.",
+            "**Debt hidden for one year: the implied interest sees little.** With 20% of the debt out of the "
+            "borrowings lines, {j1_20} of the company-years that did not fire start to fire; with 40%, {j1_40}; with "
+            "80%, {j1_80}. Even with 80% hidden, {calam} of {n0} still do not fire.",
+            "**For two years in a row, it sees more:** {j2_20} with 20%, {j2_40} with 40% and {j2_80} with 80%. The "
+            "reason is the calculation: it divides the financial expense by the average of the debt at the start and "
+            "at the end of the year, and in the first year the debt at the start is still whole.",
+            "**The hypothesis depends on what is called reacting.** It said that the implied interest only reacts when "
+            "the hidden part is large (here, 40% of the debt or more). If reacting is firing in 1 of every 10, {m_10} "
+            "hidden is enough, and it falls. If it is firing in half, it takes {m1_50} for one year or {m2_50} for "
+            "two, and it holds. The design did not state the mark, and the card left the three side by side.",
+            "**Where the debt goes decides who sees it.** Put into payables, as in supply chain financing, it shows in "
+            "the DPO in the very first year: with 10% hidden, {d1_10} of those that did not fire the DPO start to "
+            "fire. In the second year, with the same part hidden, it is {d2_10}, because the DPO compares with the "
+            "year before, which already has the injection. It sees the year in which the manoeuvre starts, not the "
+            "year in which it goes on.",
+            "**The M-score hardly sees hidden debt.** In the best case (80% in the non-current liabilities, for one "
+            "year), {m1_80} of those that did not fire start to fire. With the debt in the current liabilities or in "
+            "payables, none.",
+            "**Delay to suppliers: the DPO sees it, if the delay is large.** With 10 more days of cost, {a10} of those "
+            "that did not fire start to fire; with 30, {a30}; with 60, {a60}. The implied interest does not change. "
+            "The M-score moves the wrong way, because operating cash flow rises: no company-year starts to fire and, "
+            "with 60 days, {m60} of the {m_antes} that fired stop firing.",
+            "**Seeing is not telling apart.** Before any injection, v1 already fired in {v1} of the {n} company-years. "
+            "These calculations show what each signal sees, not how many false alarms come with it.",
+            "**What this does not say:** how many real manipulations each signal finds. The injections are simple, go "
+            "in one at a time, and the financial expense stays the same by design: whoever also hides the interest "
+            "does not appear here. The result does not choose, discard or change any signal. None of this "
+            "automatically holds for the US.",
+            "**For Roberto:** the decision on this result is Roberto's.",
+        ],
+    },
+}

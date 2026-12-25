@@ -7,6 +7,7 @@ nada é medido. Só dados sintéticos: nada da base real é lido."""
 from __future__ import annotations
 
 import copy
+import json
 import math
 import re
 from pathlib import Path
@@ -413,3 +414,54 @@ def test_a_execucao_para_se_uma_entrada_nao_e_a_da_ficha(
     ficha = ficha_br.PASTA / f"{x.ID}-v{x.VERSAO}.json"
     assert x.rodar(ficha) == 1 and "nada é lido" in capsys.readouterr().out
     assert pedidas == [ficha_br.entradas_vigentes(x.registro.le(ficha))]
+
+
+# ---- o resultado de 25/12/2026 e o relatório curto ----
+
+
+def _resultado() -> dict[str, Any]:
+    res: dict[str, Any] = json.loads((ficha_br.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json").read_text(encoding="utf-8"))
+    return res
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    res = _resultado()
+    assert saida.problemas(res) == [] and res["usa_desfecho"] is False
+    assert res["execucao"]["commit"] == "05d0d70fe3cc1217b3bd441380be842d092d1506"
+    assert (res["execucao"]["semente"], res["execucao"]["reamostragens"]) == (20261225, 10000)
+    assert set(res["conferencias"].values()) == {"bate", 6938}
+    for gera, destinos in ((x.documento, x.DOCUMENTOS), (x.relatorio, x.RELATORIOS)):
+        for lang, destino in destinos.items():
+            assert destino.read_text(encoding="utf-8") == gera(res, lang), destino.name
+        assert numeros(gera(res, "pt"), "pt") == numeros(gera(res, "en"), "en")
+    for texto in (x.relatorio(res, "pt"), x.relatorio(res, "en")):
+        assert not re.search("fraud", texto, re.IGNORECASE) and "Roberto" in texto and "cd_cvm" not in texto
+    # uma contagem escondida sai sem a fração e sem o intervalo que a revelariam
+    escondidas = [c for c in res["medidas"]["celulas"] if c["passam_a_disparar"] == "menos de 5"]
+    assert escondidas and all(c["fracao"] is None and c["intervalo_95"] is None for c in escondidas)
+    # a fila, em PT e EN, com as frações do juro implícito com 40% escondidos, por um ano e por dois
+    por = {(c["destino"], c["anos"], c["tamanho"], c["sinal"]): c for c in res["medidas"]["celulas"]}
+    um, dois = (f"{round(100 * por[x.NAO_CIRCULANTE, a, 0.4, 'juro']['fracao'])}%" for a in (1, 2))
+    for doc, frases in (
+        ("laboratorio-brasil.md", (f"com 40% dela escondidos, {um} das", f"por dois anos seguidos ({dois})")),
+        ("en/brazil-lab.md", (f"with 40% of it hidden, {um} of the", f"for two years in a row ({dois})")),
+    ):
+        texto = (ficha_br.RAIZ / "docs" / doc).read_text(encoding="utf-8")
+        assert all(f in texto for f in frases), doc
+
+
+def test_o_relatorio_so_sai_se_as_afirmacoes_valerem_no_resultado() -> None:
+    """O relatório foi escrito para este resultado: uma afirmação que deixa de valer impede que ele seja gerado."""
+    res = _resultado()
+    assert textos.premissas_da_leitura(res) == []
+    outro = copy.deepcopy(res)
+    c = next(c for c in outro["medidas"]["celulas"]
+             if (c["destino"], c["anos"], c["tamanho"], c["sinal"]) == (x.FORNECEDORES, 2, 0.1, "dpo"))  # fmt: skip
+    c["fracao"] = 0.9
+    falha = "em fornecedores, o DPO vê o primeiro ano mais do que o segundo, em cada parte"
+    assert textos.premissas_da_leitura(outro) == [falha]
+    with pytest.raises(ValueError, match="o DPO vê o primeiro ano"):
+        x.relatorio(outro, "pt")
+    sustenta = copy.deepcopy(res)
+    sustenta["leitura"]["hipotese"] = "se_sustenta"
+    assert textos.premissas_da_leitura(sustenta) == ["a hipótese depende da marca"]

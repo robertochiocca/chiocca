@@ -19,13 +19,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 173 |
+| no `chiocca-dados-privados` | 174 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **452** |
+| **Total** | **453** |
 
 ## Os perdidos
 
@@ -275,6 +275,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `lista_motor_v2.csv` | com Roberto (lista lacrada) | `0af834468287c89b5187f400b616baf2fab60cfbaa20a089c3a7b6bacc8eca7e` | Lista lacrada do motor v2: fica com Roberto, e a cópia do ambiente foi apagada. |
 | `data/armazem_mudanca5/auditores.parquet` | regerável, refeito com o mesmo SHA-256 | `0d0a80fa5e95098cb3916c4a2a05eb56e71c9d054cee8b3e5929b810a2395602` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/US-EXP-005-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `0d6d77a407eaebb0ed1f1e540e29c936c055a43f663d8a4c4e05cb05eb5a0ab1` | Tabela por empresa-ano do US-EXP-005 v1, gerada pelo laboratório dos EUA na execução de 2026-11-30 (commit e664e85); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
+| `resultados/laboratorio/BR-EXP-004-v1/2026-12-25/BR-EXP-004-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `10bf4e621bc25d2dd1e9c36f13a97080aad811cf6a73f6fba0b6b695b360c1f9` | a tabela por empresa-ano do BR-EXP-004: cada sinal e o alerta do v1 antes e depois das 35 injeções, em cada empresa-ano de 2010 a 2023 |
 | `resultados/laboratorio/US-EXP-008-v1/2026-11-30/US-EXP-008-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `131df1e69db1e24b9f945b8fb0e92b50a1c0369d334774f11ea8c8e05197a0cf` | Tabela por empresa-ano do US-EXP-008 v1, gerada pelo laboratório dos EUA na execução de 2026-11-30 (commit ed70cc4); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 | `lista dos arquivos do IPE usados pelo leitor` | não guardada (gerada pelo código) | `135f6c092550559b85d1274b5cbf1abc15a8822d74416b493adf743424b0f234` | SHA-256 da lista dos arquivos do IPE usados pelo leitor (nome e SHA-256 de cada um), no cabeçalho de `data/leitor/maiusculas_assuntos.txt`; a lista não foi guardada como arquivo. |
 | `amostra de textos do assunto da auditoria` | não guardada (gerada pelo código) | `165dc53d53a7fc75bae452fa261d90e356966896e664dbf3f86b4485121f6003` | SHA-256 da amostra de textos de `docs/assunto_auditoria.json`, gerada pelo código; não foi guardada como arquivo. |

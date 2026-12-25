@@ -3307,6 +3307,18 @@
    "guardado_em": "eua/2026-11-29/fsds/2011q2.zip"
   },
   {
+   "sha256": "10bf4e621bc25d2dd1e9c36f13a97080aad811cf6a73f6fba0b6b695b360c1f9",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-004-v1/2026-12-25/BR-EXP-004-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-004: cada sinal e o alerta do v1 antes e depois das 35 injeções, em cada empresa-ano de 2010 a 2023",
+    "en": "the company-year table of BR-EXP-004: each signal and the v1 alert before and after the 35 injections, in each company-year from 2010 to 2023"
+   }
+  },
+  {
    "sha256": "1133176e9570b1f5aa18ac091027785b38c45e3161370179c8f5d8a02488f1cc",
    "citado_em": [
     "docs/leitor_medida_f1_2.json"
