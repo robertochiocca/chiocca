@@ -157,6 +157,23 @@ Implementado na C2, segunda parte (`chiocca/v2/investigacao.py`, JSON; `chiocca/
 | `limitacoes` | Gerais e do caso |
 | `motor`, `gerado_em`, `aviso` | Versão do motor, data e hora, aviso fixo |
 
+### ProcessoPublicado
+
+A tabela dos processos publicados pela CVM, em `data/processos_publicados.csv` (decisão de Roberto de 25/12/2026, item 8c). Está em branco: Roberto escolhe, preenche e confere as linhas, e o agente não escreve nenhuma. É uma linha por processo. Nada no produto lê a tabela ainda: enquanto ela não estiver conferida, o site diz só "Processo da CVM".
+
+| Campo | Tipo | O que entra |
+| --- | --- | --- |
+| `cd_cvm` | texto | O código CVM da companhia |
+| `processo` | texto | O número do processo, como a CVM publica |
+| `cargo_condenado` | texto | O cargo de cada pessoa condenada, no período dos fatos, ou a firma, separados por ponto e vírgula. Nunca o nome. `ninguém`, se o processo terminou sem condenação |
+| `assunto` | texto | O assunto, curto, com as palavras da decisão |
+| `data_julgamento` | data (`AAAA-MM-DD`) | O dia do julgamento pela CVM. Vazio, se ainda não houve |
+| `recurso` | `sem_recurso`, `em_recurso`, `mantida`, `reformada` ou `nao_se_aplica` | O que houve com a decisão depois do julgamento |
+| `data_conferencia` | data (`AAAA-MM-DD`) | O dia em que Roberto conferiu a linha na fonte |
+| `fonte` | endereço | A página oficial da decisão. Se o endereço traz nome de pessoa, fica vazio |
+
+`cd_cvm`, `processo` e `fonte` são acréscimo do agente aos campos pedidos, para a linha dizer de que processo fala e onde foi conferida.
+
 ## 3. Famílias de sinais, sem soma entre elas
 
 | Família | Sinais | Papel | Fonte | Gera alerta? |

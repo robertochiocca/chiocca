@@ -157,6 +157,23 @@ Implemented in C2, second part (`chiocca/v2/investigacao.py`, JSON; `chiocca/v2/
 | `limitacoes` | General and case-specific |
 | `motor`, `gerado_em`, `aviso` | Engine version, date and time, fixed notice |
 
+### ProcessoPublicado (published proceeding)
+
+The table of the proceedings published by the CVM, in `data/processos_publicados.csv` (Roberto's decision of 2026-12-25, item 8c). It is blank: Roberto chooses, fills in and checks the rows, and the agent writes none. It is one row per proceeding. Nothing in the product reads the table yet: until it is checked, the site only says "CVM proceeding".
+
+| Field | Type | What goes in |
+| --- | --- | --- |
+| `cd_cvm` | text | The company's CVM code |
+| `processo` | text | The number of the proceeding, as the CVM publishes it |
+| `cargo_condenado` | text | The role of each convicted person, at the time of the facts, or the firm, separated by semicolons. Never the name. `ninguém` (nobody), if the proceeding ended without a conviction |
+| `assunto` | text | The subject, short, in the decision's own words |
+| `data_julgamento` | date (`YYYY-MM-DD`) | The day of the judgment by the CVM. Empty, if there has been none yet |
+| `recurso` | `sem_recurso` (no appeal), `em_recurso` (under appeal), `mantida` (upheld), `reformada` (changed) or `nao_se_aplica` (not applicable) | What happened to the decision after the judgment |
+| `data_conferencia` | date (`YYYY-MM-DD`) | The day Roberto checked the row at the source |
+| `fonte` | address | The official page of the decision. If the address carries a person's name, it stays empty |
+
+`cd_cvm`, `processo` and `fonte` are the agent's addition to the requested fields, so that the row says which proceeding it is about and where it was checked.
+
 ## 3. Signal families, never summed together
 
 | Family | Signals | Role | Source | Alerts? |

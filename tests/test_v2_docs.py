@@ -50,6 +50,7 @@ PARES = [
     ("docs/pre-registro-motor-v2.md", "docs/en/engine-v2-preregistration.md"),
     ("docs/estudo-2-emenda-5-rascunho.md", "docs/en/study-2-amendment-5-draft.md"),
     ("docs/estudo-2-emenda-6-rascunho.md", "docs/en/study-2-amendment-6-draft.md"),
+    ("docs/estudo-2-emenda-7-rascunho.md", "docs/en/study-2-amendment-7-draft.md"),
     ("docs/auditoria/correcoes-propostas.md", "docs/en/audit/proposed-corrections.md"),
     ("docs/auditoria/protecao-dos-estudos-congelados.md", "docs/en/audit/frozen-studies-protection.md"),
     ("docs/auditoria/mapa-literatura-engenharia.md", "docs/en/audit/literature-engineering-map.md"),

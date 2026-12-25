@@ -1,0 +1,241 @@
+{
+ "id": "BR-EXP-005",
+ "versao": 1,
+ "sequencia": 5,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "o crescimento forte e o alerta repetido, contra as quedas de 2011 a 2016",
+  "en": "strong growth and the repeated alert, against the falls of 2011 to 2016"
+ },
+ "objetivo": {
+  "pt": "Procurar de onde vêm os alarmes falsos do v1 (decisão de Roberto de 25/12/2026, item 8a). São dois suspeitos: a companhia que cresce muito, porque o crescimento das vendas entra no M-score, e o alerta que se repete de um ano para o outro. Pergunta A: o crescimento forte se liga às quedas, e a ligação do alerta do v1 muda quando se comparam só companhias de crescimento parecido? Pergunta B: entre as que estão em alerta, as de alerta repetido têm mais ou menos quedas que as de alerta novo? É descrição, nos moldes do US-EXP-009: nenhum sinal é escolhido. Usa só 2011 a 2016, e a medida única de 2018 a 2022, que é do BR-EXP-003, continua inteira.",
+  "en": "To look for where v1's false alarms come from (Roberto's decision of 2026-12-25, item 8a). There are two suspects: the company that grows a lot, because sales growth enters the M-score, and the alert that repeats from one year to the next. Question A: is strong growth linked to falls, and does the link of v1's alert change when only companies of similar growth are compared? Question B: among those in alert, do the ones with a repeated alert have more or fewer falls than the ones with a new alert? It is description, in the mold of US-EXP-009: no signal is chosen. It uses only 2011 to 2016, and the single measurement of 2018 to 2022, which belongs to BR-EXP-003, stays whole."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente, escrita antes de rodar e à espera da aprovação de Roberto: (1) o crescimento forte tem mais quedas, porque a companhia que cresce muito tem mais pressão por resultado (Beneish, 1999); (2) dentro dos decis de crescimento, a ligação do alerta do v1 fica parecida com a de dentro dos decis de alavancagem; (3) o alerta repetido tem menos quedas que o novo, porque o juro implícito, que sozinho responde por mais da metade dos alertas, tende a se repetir enquanto a dívida da companhia não muda. Como são poucos eventos, esperamos que a maioria dos intervalos inclua o zero. Não há expectativa numérica.",
+  "en": "The agent's hypothesis, written before running and awaiting Roberto's approval: (1) strong growth has more falls, because the company that grows a lot is under more pressure for results (Beneish, 1999); (2) within growth deciles, the link of v1's alert stays similar to the one within leverage deciles; (3) the repeated alert has fewer falls than the new one, because the implied interest, which alone accounts for more than half of the alerts, tends to repeat while the company's debt does not change. As there are few events, we expect most of the intervals to include zero. There is no numerical expectation."
+ },
+ "universo": {
+  "pt": "As empresa-anos não financeiras avaliadas pelo v1 no estudo 1, de 2011 a 2016, com a DFP seguinte comparável, como no BR-EXP-002 e no docs/republicacoes_numeros.json: 2.393, com 133 republicações dos três grupos (queda, só aumento e erro de escala). O exercício de 2010 entra só para dizer quem já estava em alerta no ano anterior, e a DFP de 2017, só para ver a republicação de 2016. A pergunta A é medida na amostra comum, as que têm o crescimento das vendas e a alavancagem, para que entre as colunas só mude a variável dos decis. A pergunta B, nas que estão em alerta em t e foram avaliadas também em t−1. As que ficam fora são contadas, por motivo.",
+  "en": "The non-financial company-years evaluated by v1 in study 1, from 2011 to 2016, with a comparable next DFP, as in BR-EXP-002 and docs/republicacoes_numeros.json: 2,393, with 133 restatements of the three groups (fall, only-increase and scale error). The fiscal year 2010 enters only to say who was already in alert in the year before, and the DFP of 2017 only to see the restatement of 2016. Question A is measured on the common sample, those that have sales growth and leverage, so that only the decile variable changes between the columns. Question B, on those in alert at t that were also evaluated at t−1. Those left out are counted, by reason."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2011,
+  "ate": 2016
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A alavancagem, a comparação, como no US-EXP-009 e no BR-EXP-002: as mesmas medidas dentro dos 10 decis de alavancagem de cada exercício, na mesma amostra.",
+   "en": "Leverage, the comparison, as in US-EXP-009 and BR-EXP-002: the same measures within the 10 leverage deciles of each fiscal year, on the same sample."
+  },
+  {
+   "pt": "O sorteio: a taxa de base, as quedas ÷ as empresa-anos da mesma amostra, ao lado de cada número, sem semente.",
+   "en": "The draw: the base rate, falls ÷ company-years of the same sample, beside each number, with no seed."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "O desfecho: a queda, como no BR-EXP-002. A DFP de t+1 muda o patrimônio ou o lucro de t acima da tolerância e de 1% do ativo total, e pelo menos um dos dois diminui. O erro de escala e o só aumento contam como sem queda.",
+   "en": "The outcome: the fall, as in BR-EXP-002. The DFP of t+1 changes the equity or the net income of t by more than the tolerance and 1% of total assets, and at least one of the two falls. The scale error and the only-increase count as no fall."
+  },
+  {
+   "pt": "Pergunta A, o crescimento forte: a DR = P(queda | crescimento forte) − P(queda | as outras), dentro dos decis de alavancagem.",
+   "en": "Question A, strong growth: the DR = P(fall | strong growth) − P(fall | the others), within leverage deciles."
+  },
+  {
+   "pt": "Pergunta A, o alerta do v1: a DR = P(queda | em alerta) − P(queda | fora de alerta), de três jeitos na mesma amostra: sem estratificar, dentro dos decis de alavancagem e dentro dos decis de crescimento das vendas.",
+   "en": "Question A, v1's alert: the DR = P(fall | in alert) − P(fall | out of alert), in three ways on the same sample: unstratified, within leverage deciles and within sales growth deciles."
+  },
+  {
+   "pt": "Pergunta B: entre as que estão em alerta, a DR = P(queda | alerta repetido) − P(queda | alerta novo), dentro dos decis de alavancagem.",
+   "en": "Question B: among those in alert, the DR = P(fall | repeated alert) − P(fall | new alert), within leverage deciles."
+  },
+  {
+   "pt": "Cada DR com o erro do bootstrap por companhia que refaz os decis, pela conta do BR-EXP-002, e com o intervalo DR ± 1,96 × erro, como no US-EXP-009.",
+   "en": "Each DR with the error of the company bootstrap that recomputes the deciles, by BR-EXP-002's calculation, and with the interval DR ± 1.96 × error, as in US-EXP-009."
+  },
+  {
+   "pt": "Como descrição, sem decidir nada: as mesmas medidas nas quedas e aumentos juntos; e a DR do alerta repetido e a do novo, cada uma contra as que estão fora de alerta.",
+   "en": "As description, deciding nothing: the same measures on falls and increases together; and the DR of the repeated alert and that of the new one, each against those out of alert."
+  },
+  {
+   "pt": "Sem o desfecho: em cada decil de crescimento, a parte em alerta e por qual sinal; quantos alertas são repetidos, por sinal; e há quantos exercícios seguidos cada companhia está em alerta.",
+   "en": "Without the outcome: in each growth decile, the share in alert and by which signal; how many alerts are repeated, by signal; and for how many consecutive fiscal years each company has been in alert."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Crescimento das vendas, a definição do US-EXP-009: (receita em t − receita em t−1) ÷ receita em t−1, com a receita do mapa congelado (`receita_liquida`) nas colunas de t e de t−1 da mesma DFP, na versão pública no corte. Sem a conta, ou com a receita em t−1 igual a zero ou negativa, sem valor.",
+   "en": "Sales growth, US-EXP-009's definition: (revenue at t − revenue at t−1) ÷ revenue at t−1, with the revenue of the frozen map (`receita_liquida`) in the columns of t and t−1 of the same DFP, in the version public at the cutoff. Without the account, or with revenue at t−1 equal to zero or negative, no value."
+  },
+  {
+   "pt": "Crescimento forte: as ⌈10% × n⌉ de maior crescimento em cada exercício, com n = as avaliadas do exercício; no empate, o menor código da CVM; sem valor, nunca.",
+   "en": "Strong growth: the ⌈10% × n⌉ with the highest growth in each fiscal year, with n = those evaluated in the fiscal year; in a tie, the smallest CVM code; without a value, never."
+  },
+  {
+   "pt": "Alerta repetido: em alerta pelo v1 em t e em t−1, cada um pelo que era público no corte do seu exercício. Alerta novo: em alerta em t, e avaliada sem alerta em t−1. Sem avaliação em t−1, fica fora da pergunta B.",
+   "en": "Repeated alert: in v1 alert at t and at t−1, each by what was public at its own fiscal year's cutoff. New alert: in alert at t, and evaluated without an alert at t−1. Without an evaluation at t−1, it is left out of question B."
+  },
+  {
+   "pt": "Decis: 10 por variável, dentro de cada exercício, refeitos em cada amostra e em cada reamostragem; sem o valor, fora dos decis.",
+   "en": "Deciles: 10 per variable, within each fiscal year, recomputed on each sample and in each resample; without the value, out of the deciles."
+  },
+  {
+   "pt": "Bootstrap: por companhia, com todas as empresa-anos dela, 10.000 reamostragens, semente 20261225. O alerta e o crescimento forte são os da época e não mudam na reamostragem.",
+   "en": "Bootstrap: by company, with all of its company-years, 10,000 resamples, seed 20261225. The alert and strong growth are those of the time and do not change in the resample."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\", e o número que as revelaria não sai.",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\", and the number that would reveal them does not come out."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Republicar não prova irregularidade: pode ser correção de erro, mudança de política contábil ou exigência do regulador ou do auditor. Um alerta não é acusação.",
+   "en": "A restatement does not prove an irregularity: it can be the correction of an error, a change in accounting policy or a demand from the regulator or the auditor. An alert is not an accusation."
+  },
+  {
+   "pt": "São poucos eventos: 133 republicações dos três grupos, e 60 delas são do exercício de 2012, que pesa sozinho. Numa conta aproximada, com a taxa de quedas de 2010 a 2022 (3,0%), só aparece 8 vezes em 10 uma diferença de 2,0 p.p. no alerta do v1, de 3,3 p.p. no crescimento forte e, com metade dos alertas repetida, de 2,8 p.p. na pergunta B. Não aparecer não prova que não existe.",
+   "en": "There are few events: 133 restatements of the three groups, and 60 of them are of the fiscal year 2012, which weighs by itself. In an approximate calculation, with the rate of falls of 2010 to 2022 (3.0%), what shows 8 times in 10 is a difference of 2.0 p.p. in v1's alert, of 3.3 p.p. in strong growth and, with half of the alerts repeated, of 2.8 p.p. in question B. Not showing does not prove that it does not exist."
+  },
+  {
+   "pt": "Os exercícios de 2011 a 2016 já foram vistos: o estudo 1 e o BR-EXP-002 os usaram, e o BR-EXP-003 escolhe neles. É descrição, não teste.",
+   "en": "The fiscal years 2011 to 2016 have already been seen: study 1 and BR-EXP-002 used them, and BR-EXP-003 chooses in them. It is description, not a test."
+  },
+  {
+   "pt": "Quem inflou o resultado e nunca corrigiu conta como alarme falso, e o resultado não mede o tamanho desse efeito.",
+   "en": "Whoever inflated earnings and never corrected them counts as a false alarm, and the result does not measure the size of this effect."
+  },
+  {
+   "pt": "O crescimento das vendas inclui as aquisições e a inflação. A posição dentro do exercício tira a inflação comum a todas, mas não as aquisições.",
+   "en": "Sales growth includes acquisitions and inflation. The position within the fiscal year takes out the inflation common to all, but not the acquisitions."
+  },
+  {
+   "pt": "São muitas medidas, sem correção para comparações múltiplas: os intervalos são descrição e não servem para escolher.",
+   "en": "There are many measures, without correction for multiple comparisons: the intervals are description and do not serve to choose."
+  },
+  {
+   "pt": "Companhias abertas brasileiras não financeiras; não vale automaticamente para os EUA.",
+   "en": "Brazilian non-financial listed companies; it does not automatically hold for the US."
+  }
+ ],
+ "semente": 20261225,
+ "reamostragens": 10000,
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "base_contas_2017": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "O que o pedido não diz, e o agente propõe",
+    "en": "What the request does not say, and the agent proposes"
+   },
+   "decisao": {
+    "pt": "Quatro escolhas são propostas do agente, e Roberto pode trocar qualquer uma antes de aprovar: o crescimento forte são os 10% que mais crescem no exercício, o mesmo orçamento do BR-EXP-003; o alerta repetido é o de dois exercícios seguidos; o desfecho é a queda, como no BR-EXP-002; e o ROA, que o US-EXP-009 também usou, fica fora, porque o pedido é o crescimento e cada variável a mais é mais uma medida com poucos eventos.",
+    "en": "Four choices are the agent's proposals, and Roberto can change any of them before approving: strong growth is the 10% that grow the most in the fiscal year, the same budget as BR-EXP-003; the repeated alert is that of two consecutive fiscal years; the outcome is the fall, as in BR-EXP-002; and ROA, which US-EXP-009 also used, is left out, because the request is about growth and each extra variable is one more measure with few events."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que só 2011 a 2016",
+    "en": "Why only 2011 to 2016"
+   },
+   "decisao": {
+    "pt": "A medida única de 2018 a 2022 é da candidata que o BR-EXP-003 escolher. Medir ali o crescimento ou o alerta repetido gastaria esses exercícios com outra pergunta. O de 2017 é o intervalo, como no BR-EXP-003, e o de 2010 não tem o ano anterior avaliado.",
+    "en": "The single measurement of 2018 to 2022 belongs to the candidate that BR-EXP-003 chooses. Measuring growth or the repeated alert there would spend those fiscal years on another question. That of 2017 is the gap, as in BR-EXP-003, and that of 2010 has no evaluated previous year."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que já se sabia nesta data",
+    "en": "What was already known on this date"
+   },
+   "decisao": {
+    "pt": "Esta ficha foi escrita depois do resultado do BR-EXP-002: nas quedas de 2010 a 2022 juntas, dentro dos decis de alavancagem, o alerta do v1 saiu como não ligado. Ele não mediu nenhum período separado, nem o crescimento, nem o alerta repetido. Também já se sabia que quem republicou um exercício republica mais o seguinte (11,8% contra 4,3%). Nos EUA, no US-EXP-009, a ligação do R2a e da C1 não sumiu dentro dos decis de crescimento.",
+    "en": "This card was written after the result of BR-EXP-002: on the falls of 2010 to 2022 together, within leverage deciles, v1's alert came out as not linked. It measured no separate period, nor growth, nor the repeated alert. It was also already known that whoever restated one fiscal year restates the next one more (11.8% against 4.3%). In the US, in US-EXP-009, the link of R2a and C1 did not disappear within growth deciles."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Nenhuma candidata do BR-EXP-003",
+    "en": "No candidate of BR-EXP-003"
+   },
+   "decisao": {
+    "pt": "A C1, o R2a e a medida em dinheiro não são medidos aqui. A escolha entre eles é do BR-EXP-003, nesses mesmos exercícios, e esta ficha não pode adiantar o resultado dela.",
+    "en": "C1, R2a and the money measure are not measured here. The choice among them belongs to BR-EXP-003, in these same fiscal years, and this card cannot give away its result."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura da pergunta A, escrita antes",
+    "en": "Reading of question A, written beforehand"
+   },
+   "decisao": {
+    "pt": "O crescimento forte: com o intervalo de 95% acima de zero, tem mais quedas; abaixo de zero, menos quedas; com o zero dentro, sem evidência. O alerta do v1, na amostra comum: (1) o intervalo acima de zero dentro dos decis de alavancagem e dentro dos de crescimento: a ligação não é só crescimento; (2) acima de zero só dentro dos de alavancagem: artefato de crescimento, se a DR dentro dos decis de crescimento for no máximo a metade da outra, e, se não for, inconclusivo por poder, como no US-EXP-009; (3) acima de zero só dentro dos de crescimento: o crescimento escondia a ligação; (4) em nenhum dos dois: a amostra não distingue.",
+    "en": "Strong growth: with the 95% interval above zero, it has more falls; below zero, fewer falls; with zero inside, no evidence. v1's alert, on the common sample: (1) the interval above zero within leverage deciles and within growth deciles: the link is not only growth; (2) above zero only within the leverage ones: growth artifact, if the DR within growth deciles is at most half of the other, and, if it is not, inconclusive for lack of power, as in US-EXP-009; (3) above zero only within the growth ones: growth was hiding the link; (4) in neither: the sample does not distinguish."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura da pergunta B, escrita antes",
+    "en": "Reading of question B, written beforehand"
+   },
+   "decisao": {
+    "pt": "Com o intervalo de 95% acima de zero, o alerta repetido diz mais que o novo; abaixo de zero, o novo diz mais que o repetido; com o zero dentro, a amostra não distingue.",
+    "en": "With the 95% interval above zero, the repeated alert says more than the new one; below zero, the new one says more than the repeated one; with zero inside, the sample does not distinguish."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que a leitura muda",
+    "en": "What the reading changes"
+   },
+   "decisao": {
+    "pt": "Nada no v1, no v2, no estudo 2, na política de sinais nem no produto. Uma leitura daqui só vira regra do v3 por decisão de Roberto, e essa regra só pode ser testada em exercícios novos.",
+    "en": "Nothing in v1, v2, study 2, the signal policy or the product. A reading from here only becomes a v3 rule by Roberto's decision, and that rule can only be tested in new fiscal years."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que não é lido",
+    "en": "What is not read"
+   },
+   "decisao": {
+    "pt": "Nenhuma DFP de 2018 em diante. A DFP de 2017 entra só como a DFP seguinte de 2016. O gabarito, os casos em observação e as listas lacradas do estudo 2 não são lidos.",
+    "en": "No DFP from 2018 on. The DFP of 2017 enters only as the next DFP of 2016. The ground truth, the cases under observation and the sealed lists of study 2 are not read."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda e o que sai",
+    "en": "When it runs and what comes out"
+   },
+   "decisao": {
+    "pt": "Só depois da aprovação de Roberto, gravada nesta ficha, na ordem da fila e com a ficha já enviada. O módulo é escrito depois da aprovação. Saem só agregados, em PT e EN, com um relatório curto; os valores por empresa-ano vão para o repositório privado no mesmo dia.",
+    "en": "Only after Roberto's approval, recorded in this card, in queue order and with the card already sent. The module is written after the approval. Only aggregates come out, in PT and EN, with a short report; the company-year values go to the private repository on the same day."
+   }
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": null
+}
