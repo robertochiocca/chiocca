@@ -558,3 +558,41 @@ def test_diagnostico_da_amostra_da_demonstracao_sem_valores_nem_companhia(tmp_pa
     assert linhas[3] == "amostra da demonstração 2/3 en: não gerada (ValueError)"
     texto = "\n".join(linhas)
     assert not any(x in texto for x in ("111", "222", "999", "h1", "h2", "t1", "t2"))
+
+
+def _tabelas(log: str) -> list[list[str]]:
+    """As linhas por exercício das tabelas de montagem e de sinais, na ordem em que o job as imprime."""
+    blocos = [b.split("\n== ")[0].split("\n-- ")[0] for b in re.split(r"passo (?:montar|sinais): ok", log)[1:]]
+    return [[" ".join(x.split()) for x in b.splitlines() if re.match(r"20\d\d +\d", x)] for b in blocos]
+
+
+def test_a_execucao_de_25_12_2026_esta_no_achado_como_no_log() -> None:
+    """A 6ª execução do job (run 19) parou porque o site da CVM não entregou parte dos documentos do leitor: o BR-03 e o
+    "como reproduzir" contam isso com os números do log guardado, e as tabelas do estudo 1 são as do ensaio."""
+    auditoria = RAIZ / "docs" / "auditoria"
+    log = (auditoria / "job-manual-2026-12-25.log").read_text(encoding="utf-8")
+    [vieram] = map(int, re.findall(r"SHA-256 do inventário: (\d+)", log))
+    faltaram = re.findall(r"^documento (\d+) \((?:notas|relatorio)\): não baixado$", log, re.M)
+    resumo = json.loads(next(x for x in log.splitlines() if x.startswith('{"documentos"')))
+    assert (resumo["notas"] + resumo["relatorio"], resumo["falhas"]) == (vieram, len(faltaram))
+    todos = 2 * resumo["documentos"]
+    assert vieram + len(faltaram) == todos
+    tabelas = _tabelas(log)
+    assert [len(t) for t in tabelas] == [14, 14, 14]
+    assert tabelas == _tabelas((auditoria / "ensaio-job-manual-2026-12-25.log").read_text(encoding="utf-8"))
+    sinais = [[int(x) for x in linha.split()] for linha in tabelas[2]]
+    assert (sum(x[-1] for x in sinais), sum(x[1] for x in sinais)) == (6938, 517)
+    falta, dfps = len(faltaram), len(set(faltaram))
+    frases = {
+        "pt": (auditoria / "registro-de-achados.md", f"dos {todos} arquivos, vieram {vieram}, todos com o SHA-256 da "
+               f"lista, e faltaram {falta}, de {dfps} DFPs", RAIZ / "docs" / "como-reproduzir.md",
+               f"{falta} dos {todos} documentos do leitor não vieram do site da CVM"),
+        "en": (RAIZ / "docs" / "en" / "audit" / "findings-register.md", f"of the {todos} files, {vieram} came, all "
+               f"with the SHA-256 of the list, and {falta} were missing, from {dfps} annual filings",
+               RAIZ / "docs" / "en" / "how-to-reproduce.md",
+               f"{falta} of the {todos} reader documents did not come from the CVM site"),
+    }  # fmt: skip
+    for achados, no_achado, reproduzir, no_reproduzir in frases.values():
+        br_03 = achados.read_text(encoding="utf-8").split("### BR-03 · ")[1].split("\n### ")[0]
+        assert no_achado in br_03 and "job-manual-2026-12-25.log" in br_03
+        assert no_reproduzir in reproduzir.read_text(encoding="utf-8")

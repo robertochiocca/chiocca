@@ -1,0 +1,168 @@
+Log da 6ª execução do job manual de reprodução (BR-03; .github/workflows/reproducao-manual.yml, modo reproducao): run 19,
+no main (bbd526e), acionada uma vez em 25/12/2026, às 17:12 UTC, por decisão de Roberto.
+https://github.com/robertochiocca/chiocca/actions/runs/51820045667
+Recorte do log do GitHub: só o que os passos do projeto imprimiram, com a hora em UTC. Ficaram fora a instalação dos
+pacotes, as cópias do Git, as variáveis do ambiente e a limpeza do fim. O passo 19 parou o job; os passos 20 a 23
+não rodaram.
+
+== 5 Pedido (só até o exercício de 2023) · 17:13:27 a 17:13:28 · success
+$ python -m chiocca.v2.reproducao_manual guarda "$ULTIMO_EXERCICIO"
+pedido conferido: exercícios de 2010 a 2023; entregas até 2024-12-31
+
+== 7 Dados da CVM pelo lacre, das cópias guardadas (DFP e FCA até 2023 e cadastro, nas versões sem nomes) · 17:13:36 a 17:13:36 · success
+$ python -m chiocca.v2.reproducao_manual copiar dados-brutos
+cópias guardadas, conferidas e copiadas: {"arquivos": 32, "bytes": 126900267, "com_os_bytes_de_07_11": 25, "de_2026_11_23": 7, "sem_nomes": 29, "do_privado": 0, "so_no_ambiente_do_agente": 30}
+
+== 8 Conferência com o manifesto de 07/11/2026 (quantas cópias têm os bytes de 07/11) · 17:13:36 a 17:13:37 · success
+$ python -m chiocca.v2.reproducao_manual conferir
+{
+ "iguais_ao_manifesto": 1,
+ "diferentes_do_manifesto": [
+  "meta_dfp_cia_aberta_txt.zip",
+  "fca_cia_aberta.zip"
+ ],
+ "sem_linha_no_manifesto": [],
+ "versoes_sem_nomes": 29,
+ "so_no_ambiente_do_agente": 30
+}
+
+== 9 Base de 2010 a 2023 · 17:13:37 a 17:15:16 · success
+$ python -m chiocca.v2.reproducao_manual passo montar
+passo montar: ok
+status     nao_calculavel_conta_repetida   ok  sem_versao_ate_corte  versao_da_epoca_indisponivel_individual  versao_da_epoca_pendente_enet
+exercicio
+2010                                   0  523                    69                                       18                             53
+2011                                   0  562                    59                                       21                             42
+2012                                   0  573                    48                                       18                             23
+2013                                   0  582                    36                                       13                             21
+2014                                   0  574                    51                                       14                             13
+2015                                   0  568                    33                                       11                             21
+2016                                   0  552                    40                                       12                             22
+2017                                   0  567                    38                                        7                             20
+2018                                   0  558                    38                                       17                             18
+2019                                   1  541                   104                                        6                             19
+2020                                   0  636                    72                                       10                             15
+2021                                   0  706                    37                                        6                             22
+2022                                   1  648                    29                                        7                             46
+2023                                   3  663                    31                                        7                             29
+
+== 10 Versões da época no ENET (só consolidado, das cópias guardadas) · 17:15:16 a 17:15:18 · success
+$ python -m chiocca.v2.reproducao_manual passo enet
+passo enet: ok
+versões da época pedidas ao ENET: 364
+pedidas 364; já guardadas 364; guardadas agora 0; falhas 0; não guardadas 0; copiadas para o cache 364
+
+== 11 Base de novo, com as versões do ENET · 17:15:18 a 17:16:58 · success
+$ python -m chiocca.v2.reproducao_manual passo montar
+passo montar: ok
+status     nao_calculavel_conta_repetida   ok  sem_versao_ate_corte  versao_da_epoca_indisponivel_individual
+exercicio
+2010                                   0  569                    69                                       25
+2011                                   0  603                    59                                       22
+2012                                   0  595                    48                                       19
+2013                                   0  602                    36                                       14
+2014                                   0  586                    51                                       15
+2015                                   0  589                    33                                       11
+2016                                   0  572                    40                                       14
+2017                                   0  586                    38                                        8
+2018                                   0  576                    38                                       17
+2019                                   1  557                   104                                        9
+2020                                   0  650                    72                                       11
+2021                                   0  727                    37                                        7
+2022                                   1  692                    29                                        9
+2023                                   3  690                    31                                        9
+
+== 12 Sinais do estudo 1 · 17:16:58 a 17:18:06 · success
+$ python -m chiocca.v2.reproducao_manual passo sinais
+passo sinais: ok
+amostra    financeira  fora_sem_receita  fora_sem_versao_da_epoca  nao_financeira
+exercicio
+2010               33               102                        94             434
+2011               40               118                        81             445
+2012               42               113                        67             440
+2013               42                96                        50             464
+2014               42                90                        66             454
+2015               41                91                        44             457
+2016               38                83                        54             451
+2017               38                77                        46             471
+2018               37                70                        55             469
+2019               33                59                       114             465
+2020               33                61                        83             556
+2021               34                76                        44             617
+2022               34                53                        39             605
+2023               30                50                        43             610
+
+== 13 Armazém temporal · 17:18:06 a 17:18:59 · success
+$ python -m chiocca.v2.reproducao_manual passo armazem
+passo armazem: ok
+
+== 14 Versões que a data máxima do produto precisa (exercícios até 2023, das cópias guardadas) · 17:18:59 a 17:20:45 · success
+$ python -m chiocca.v2.reproducao_manual passo buscar_enet
+passo buscar_enet: ok
+
+== 17 Demonstração conferida pelo manifesto do gh-pages e copiada para web/public/demo · 17:20:47 a 17:20:47 · success
+$ python -m chiocca.v2.reproducao_manual demonstracao gh-pages-demo/demo && rm -rf gh-pages-demo
+demonstração pública copiada e conferida: {"arquivos": 1300, "investigacoes": 267}
+
+== 18 Documentos do leitor usados pela demonstração · 17:20:47 a 19:02:23 · success
+$ python -m chiocca.v2.reproducao_manual passo leitor
+passo leitor: ok
+{"documentos": 96, "notas": 75, "relatorio": 70, "sem_notas": 0, "sem_relatorio": 0, "falhas": 47}
+
+== 19 Documentos do leitor conferidos pelo SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados) · 19:02:23 a 19:02:23 · failure
+$ python -m chiocca.v2.reproducao_manual conferir-leitor
+documentos do leitor com o SHA-256 do inventário: 145
+não conferem (o passo para):
+documento 6725 (relatorio): não baixado
+documento 14307 (relatorio): não baixado
+documento 16196 (relatorio): não baixado
+documento 16538 (notas): não baixado
+documento 25284 (notas): não baixado
+documento 25284 (relatorio): não baixado
+documento 25650 (notas): não baixado
+documento 25668 (relatorio): não baixado
+documento 25807 (relatorio): não baixado
+documento 25920 (notas): não baixado
+documento 25920 (relatorio): não baixado
+documento 25967 (notas): não baixado
+documento 25967 (relatorio): não baixado
+documento 25981 (notas): não baixado
+documento 26082 (notas): não baixado
+documento 26082 (relatorio): não baixado
+documento 26274 (relatorio): não baixado
+documento 27153 (relatorio): não baixado
+documento 29213 (relatorio): não baixado
+documento 35534 (notas): não baixado
+documento 36045 (notas): não baixado
+documento 36045 (relatorio): não baixado
+documento 36136 (notas): não baixado
+documento 36136 (relatorio): não baixado
+documento 38385 (notas): não baixado
+documento 41332 (relatorio): não baixado
+documento 45480 (relatorio): não baixado
+documento 45481 (notas): não baixado
+documento 45553 (relatorio): não baixado
+documento 45555 (notas): não baixado
+documento 45728 (notas): não baixado
+documento 45728 (relatorio): não baixado
+documento 46142 (notas): não baixado
+documento 46142 (relatorio): não baixado
+documento 46281 (relatorio): não baixado
+documento 48877 (relatorio): não baixado
+documento 54871 (notas): não baixado
+documento 54871 (relatorio): não baixado
+documento 55204 (notas): não baixado
+documento 59130 (notas): não baixado
+documento 59130 (relatorio): não baixado
+documento 59482 (notas): não baixado
+documento 63592 (relatorio): não baixado
+documento 100271 (relatorio): não baixado
+documento 112049 (notas): não baixado
+documento 133795 (relatorio): não baixado
+documento 135112 (notas): não baixado
+##[error]Process completed with exit code 1.
+
+== 20 Guarda do lacre (nada fora dele) · skipped
+== 21 Diagnóstico dos exemplos e da amostra da demonstração (só no ambiente do agente; aqui, só o aviso) · skipped
+== 22 Contagem do BR-12 (só a contagem, sem rótulo e sem desfecho) · skipped
+== 23 Testes, teste por teste, sem traceback (os que leem o parecer, o IPE ou o FRE são pulados aqui) · skipped
