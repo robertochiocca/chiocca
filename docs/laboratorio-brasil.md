@@ -8,6 +8,7 @@
 - Dados: exercícios brasileiros até 2023 e versões entregues até 31/12/2024, sempre pelos leitores versionados, também nas explorações (achado BR-17 do [registro de achados](auditoria/registro-de-achados.md)). Nenhum dado reservado é lido.
 - Nenhuma célula com menos de 5 companhias, e nenhuma lista nem ordem de companhias por alerta.
 - Cada experimento tem uma ficha, em `docs/laboratorio/brasil/` (PT) e `docs/en/lab/brazil/` (EN), gerada de um JSON por `python -m chiocca.laboratorio.ficha_br --documentos`. Nada roda antes da aprovação de Roberto.
+- **As fichas vêm em pacote** (decisão de Roberto de 25/12/2026): várias podem esperar a aprovação ao mesmo tempo. Elas rodam uma por vez, na ordem da fila: uma ficha só roda depois do resultado e do relatório curto das aprovadas antes dela.
 
 ## Na fila
 
@@ -17,6 +18,7 @@
   - **Reage, mas não se sabe se é seletivo:** com a taxa antes perto de 50% (49,88% no universo; 58,51%, 49,80% e 45,57% nas elegíveis da despesa, da receita e da margem), o resultado diz que o alerta do v1 brasileiro reage à manipulação, mas não que ele seja seletivo. Fica como observação para a próxima versão, sem mudar nada agora.
   - **A margem:** a receita fictícia é 11,9 vezes o lucro injetado na mediana. Os números da margem não se comparam com os da receita no mesmo tamanho, como o relatório diz.
   - **O universo:** as 6.710 linhas, contra as 6.704 empresa-anos do estudo 1 (6 pares de companhia e exercício com duas datas de referência), ficam registradas como estão no relatório.
+- **BR-EXP-003 · Três candidatas para o v3, com 10% de alertas por exercício** ([ficha v1](laboratorio/brasil/BR-EXP-003-v1.md)): escrita em 25/12/2026, antes de o BR-EXP-002 rodar, para ninguém escolher sinal depois de ver resultado. Espera a aprovação de Roberto; não rodou.
 
 ## Parado, sem ficha
 

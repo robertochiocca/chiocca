@@ -4,11 +4,15 @@
 
 A fila dos EUA confere as entradas e os exercícios pela reserva dos EUA (FSDS, 2011 a 2024); aqui, as entradas são os
 arquivos que a montagem da base lê (a DFP e o FCA de 2010 a 2023 e o cadastro, do manifesto versionado
-data/manifesto_brutos.csv) e a série do CDI, e os exercícios ficam dentro do lacre do produto (`chiocca.v2.lacre`, até
-2023). A regra de um experimento por vez vale para as duas filas juntas: `pode_rodar` recusa rodar uma ficha do Brasil
-enquanto houver uma ficha aprovada sem o resultado e o relatório curto em qualquer das duas filas (`em_andamento`), e o
-comando dos EUA recusa rodar enquanto houver uma do Brasil. Este módulo só valida e gera os documentos das fichas: não
-roda nada (o comando é `python -m chiocca.laboratorio.brasil`).
+data/manifesto_brutos.csv), a série do CDI e os gerados já guardados no repositório privado (`reserva_br.GUARDADAS`: a
+base e o resultado do estudo 1), e os exercícios ficam dentro do lacre do produto (`chiocca.v2.lacre`, até 2023).
+
+As fichas vêm em pacote (decisão de Roberto de 25/12/2026): várias podem esperar a aprovação ao mesmo tempo, e a
+sequência é a ordem de entrada na fila. Elas rodam uma por vez: `pode_rodar` recusa uma ficha enquanto uma aprovada
+antes dela na fila não tiver o resultado e o relatório curto, ou enquanto outra já tiver o resultado e não o relatório.
+A regra de um experimento por vez vale para as duas filas juntas: enquanto houver uma ficha aprovada sem o resultado e
+o relatório curto na fila dos EUA, nenhuma do Brasil roda, e o contrário (`em_andamento`). Este módulo só valida e gera
+os documentos das fichas: não roda nada (o comando é `python -m chiocca.laboratorio.brasil`).
 
 Uso:
   python -m chiocca.laboratorio.ficha_br --documentos   (gera os documentos das fichas)
@@ -25,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from chiocca.base import RAIZ
-from chiocca.laboratorio import procedencia, registro, saida
+from chiocca.laboratorio import procedencia, registro, reserva_br, saida
 from chiocca.v2 import lacre
 
 PASTA = RAIZ / "docs" / "laboratorio" / "brasil"
@@ -40,6 +44,8 @@ CDI = "data/cdi_sgs4389.csv"
 PRIMEIRO_EXERCICIO = 2010
 ANOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 ENTRADAS = (*(f"dfp_{a}" for a in ANOS), *(f"fca_{a}" for a in ANOS), "cad_cia_aberta", "cdi_sgs4389")
+GUARDADAS = tuple(reserva_br.GUARDADAS)  # os gerados já guardados no privado (25/12/2026)
+INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
     "da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas).",
@@ -86,8 +92,12 @@ EMENDA = {
 
 
 def sha_registrado(entrada: str) -> str:
-    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA e cadastro) ou o do registro congelado do estudo 2
-    (CDI)."""
+    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA e cadastro), o do registro congelado do estudo 2
+    (CDI) ou o da cópia guardada, pelo inventário (os gerados)."""
+    if entrada in GUARDADAS:
+        itens = json.loads((RAIZ / INVENTARIO).read_text(encoding="utf-8"))["itens"]
+        (sha,) = [str(i["sha256"]) for i in itens if i["arquivo"] == reserva_br.GUARDADAS[entrada][1]]
+        return sha
     if entrada == "cdi_sgs4389":
         congelado = json.loads((RAIZ / "docs" / "estudo_2_codigo_congelado.json").read_text(encoding="utf-8"))
         return str(congelado["entradas_versionadas"][CDI])
@@ -210,10 +220,10 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     ):
         out.append(f"exercícios fora de {PRIMEIRO_EXERCICIO} a {lacre.ULTIMO_EXERCICIO_LIBERADO} (lacre do produto)")
     ent = f["entradas"]
-    if not isinstance(ent, Mapping) or not ent or any(k not in ENTRADAS for k in ent):
-        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {ENTRADAS}")
+    if not isinstance(ent, Mapping) or not ent or any(k not in (*ENTRADAS, *GUARDADAS) for k in ent):
+        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {(*ENTRADAS, *GUARDADAS)}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
-        out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado")
+        out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
     return out + problemas_das_emendas(f)
 
 
@@ -229,31 +239,39 @@ def relatorios_de(f: Mapping[str, Any], pt: Path = RELATORIOS, en: Path = RELATO
     return registro.relatorios_de(f, pt, en)
 
 
-def problemas_da_fila(
-    pasta: Path = PASTA,
-    resultados: Path = RESULTADOS,
-    relatorios: Path = RELATORIOS,
-    relatorios_en: Path = RELATORIOS_EN,
-) -> list[str]:
-    """A fila do Brasil, com as regras da dos EUA (`registro.problemas_da_fila`): as sequências de 1 a n; cada ficha
-    antes da última aprovada, com o resultado e o relatório curto (PT e EN); resultado só de ficha aprovada."""
+def problemas_da_fila(pasta: Path = PASTA, resultados: Path = RESULTADOS) -> list[str]:
+    """A fila do Brasil, com as fichas em pacote (decisão de Roberto de 25/12/2026): as sequências de 1 a n, na ordem de
+    entrada; várias fichas podem esperar a aprovação; resultado só de ficha aprovada. A ordem de rodar é conferida em
+    `pode_rodar`."""
     lidas = fichas(pasta)
     out = [f"{p.name}: {x}" for p, f in lidas for x in problemas_da_ficha(f, p.name)]
     if out:
         return out
     if [f["sequencia"] for _, f in lidas] != list(range(1, len(lidas) + 1)):
         out.append("as sequências das fichas não são 1, 2, ..., n")
-    for i, (p, f) in enumerate(lidas):
+    for p, f in lidas:
         if resultado_de(f, resultados).exists() and f["aprovacao"] is None:
             out.append(f"{p.name}: resultado sem a aprovação de Roberto")
-        if i < len(lidas) - 1:
-            faltam = [
-                x.name
-                for x in (resultado_de(f, resultados), *relatorios_de(f, relatorios, relatorios_en))
-                if not x.exists()
-            ]
-            if faltam or f["aprovacao"] is None:
-                out.append(f"{p.name}: a próxima ficha só depois da aprovação, do resultado e do relatório ({faltam})")
+    return out
+
+
+def na_frente(
+    ficha: Mapping[str, Any],
+    pasta: Path = PASTA,
+    resultados: Path = RESULTADOS,
+    relatorios: Path = RELATORIOS,
+    relatorios_en: Path = RELATORIOS_EN,
+) -> list[str]:
+    """As fichas aprovadas que impedem esta de rodar agora: as de antes na fila sem o resultado ou sem o relatório curto
+    (PT e EN), e qualquer outra que já tenha o resultado e ainda não o relatório (em andamento)."""
+    out = []
+    for p, f in fichas(pasta):
+        if f["aprovacao"] is None or f["sequencia"] == ficha["sequencia"]:
+            continue
+        resultado = resultado_de(f, resultados).exists()
+        completa = resultado and all(x.exists() for x in relatorios_de(f, relatorios, relatorios_en))
+        if not completa and (f["sequencia"] < ficha["sequencia"] or resultado):
+            out.append(p.name)
     return out
 
 
@@ -291,12 +309,14 @@ def pode_rodar(
     git: registro.Git = registro._git,
     lock: Path = LOCK,
     andamento_eua: Callable[[], list[str]] = em_andamento_nos_eua,
+    relatorios: Path = RELATORIOS,
+    relatorios_en: Path = RELATORIOS_EN,
 ) -> list[str]:
     """Por que a ficha do Brasil ainda não pode rodar (lista vazia: pode), como `registro.pode_rodar`: a ficha
-    aprovada e commitada, a árvore limpa, a fila do Brasil sem problema, nenhum experimento em andamento na fila dos
-    EUA (a regra de um por vez vale para as duas), sem resultado anterior, o lock da ficha e as entradas da ficha
-    iguais às do manifesto versionado e do registro do CDI. Os SHA-256 dos arquivos locais são conferidos na execução
-    (`reserva_br.confere_entradas`), antes de ler a base."""
+    aprovada e commitada, a árvore limpa, a fila do Brasil sem problema e sem outra ficha na frente (`na_frente`),
+    nenhum experimento em andamento na fila dos EUA (a regra de um por vez vale para as duas), sem resultado anterior,
+    o lock da ficha e as entradas da ficha iguais às do manifesto versionado, do registro do CDI e do inventário. Os
+    SHA-256 dos arquivos locais são conferidos na execução (`reserva_br.confere_entradas`), antes de ler a base."""
     caminho = pasta / f"{id_}-v{versao}.json"
     if not caminho.exists():
         return [f"não há a ficha {caminho.name}"]
@@ -311,6 +331,8 @@ def pode_rodar(
     if f["aprovacao"] is None:
         out.append("a ficha não tem a aprovação de Roberto registrada")
     out += [x for x in problemas_da_fila(pasta, resultados) if not x.startswith(caminho.name)]
+    out += [f"antes desta, falta o resultado ou o relatório curto de {x}"
+            for x in na_frente(f, pasta, resultados, relatorios, relatorios_en)]  # fmt: skip
     out += [f"um experimento em andamento na fila dos EUA: {x}" for x in andamento_eua()]
     if resultado_de(f, resultados).exists():
         out.append("o resultado já existe; uma nova versão exige uma ficha nova")

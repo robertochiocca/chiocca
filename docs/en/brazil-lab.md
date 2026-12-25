@@ -8,6 +8,7 @@
 - Data: Brazilian fiscal years up to 2023 and versions delivered by 2024-12-31, always through the versioned readers, also in explorations (finding BR-17 in the [findings register](audit/findings-register.md)). No reserved data is read.
 - No cell with fewer than 5 companies, and no list or ordering of companies by alert.
 - Each experiment has a card, in `docs/laboratorio/brasil/` (PT) and `docs/en/lab/brazil/` (EN), generated from a JSON by `python -m chiocca.laboratorio.ficha_br --documentos`. Nothing runs before Roberto's approval.
+- **Cards come in packages** (Roberto's decision of 2026-12-25): several can await approval at the same time. They run one at a time, in queue order: a card only runs after the result and the short report of the approved ones before it.
 
 ## In the queue
 
@@ -17,6 +18,7 @@
   - **It reacts, but whether it is selective is not known:** with the rate before close to 50% (49.88% in the universe; 58.51%, 49.80% and 45.57% among the expense, revenue and margin eligibles), the result says that the Brazilian v1 alert reacts to manipulation, but not that it is selective. This stays as an observation for the next version, with nothing changed now.
   - **The margin:** the fictitious revenue is 11.9 times the injected profit at the median. The margin's numbers are not comparable with the revenue's at the same size, as the report says.
   - **The universe:** the 6,710 rows, against study 1's 6,704 company-years (6 pairs of company and fiscal year with two reference dates), are recorded as they are in the report.
+- **BR-EXP-003 · Three candidates for v3, with 10% of alerts per fiscal year** ([card v1](lab/brazil/BR-EXP-003-v1.md)): written on 2026-12-25, before BR-EXP-002 ran, so that nobody picks a signal after seeing a result. It awaits Roberto's approval; it has not run.
 
 ## Parked, without a card
 

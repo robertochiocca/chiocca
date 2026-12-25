@@ -8,8 +8,9 @@ O laboratório do Brasil só lê:
 - o resultado do estudo 1 (`resultados/sinais_empresa_ano.csv`, saída de `python -m chiocca.sinais_amostra`, fora do
   Git), para a conferência empresa-ano por empresa-ano da emenda de 15/12/2026 à ficha do BR-EXP-001: só os exercícios
   de 2010 a 2023;
-- para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro) e a série
-  do CDI, sem abrir o conteúdo.
+- para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro), a série
+  do CDI e os gerados já guardados no repositório privado (`GUARDADAS`: a base e o resultado do estudo 1), sem abrir o
+  conteúdo.
 
 O pedido de um exercício fora de 2010 a 2023 é recusado antes de abrir qualquer arquivo: `contas_2024.csv.gz` nunca é
 aberto. As linhas da tabela das empresa-anos de exercício fora da janela ou de versão entregue depois de 31/12/2024
@@ -36,6 +37,14 @@ SINAIS_DO_ESTUDO_1 = RAIZ / "resultados" / "sinais_empresa_ano.csv"
 PRIMEIRO_EXERCICIO = 2010
 EXERCICIOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()  # 2024-12-31
+# Os gerados que uma ficha pode ter como entrada (25/12/2026): o arquivo no ambiente e o da cópia guardada, pelo
+# inventário, com o SHA-256 dela. O BR-EXP-001 registrou os arquivos brutos; as fichas novas, a base guardada.
+GUARDADAS = {
+    "base_empresa_ano": ("data/base/empresa_ano.csv", "resultados/base/2026-12-15/empresa_ano.csv"),
+    **{f"base_contas_{a}": (f"data/base/contas_{a}.csv.gz", f"resultados/base/2026-12-15/contas_{a}.csv.gz")
+       for a in EXERCICIOS},
+    "sinais_do_estudo_1": ("resultados/sinais_empresa_ano.csv", "estudo-1/2026-12-15/sinais_empresa_ano.csv"),
+}  # fmt: skip
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main
 TIPOS_DAS_CONTAS = {"cd_cvm": str, "cd_conta": str, "ds_conta": str}  # como em sinais_amostra.calcula
 
@@ -96,9 +105,12 @@ def le_sinais_do_estudo_1(caminho: Path = SINAIS_DO_ESTUDO_1) -> pd.DataFrame:
 
 
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:
-    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro e a série do CDI; recusa outro."""
+    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI e os gerados já
+    guardados; recusa outro."""
     if entrada == "cdi_sgs4389":
         return cdi
+    if entrada in GUARDADAS:
+        return RAIZ / GUARDADAS[entrada][0]
     if entrada == "cad_cia_aberta":
         return brutos / "cad_cia_aberta.csv"
     prefixo, _, ano = entrada.partition("_")
