@@ -88,6 +88,29 @@ def test_os_acertos_esperados_a_mao(res: Any) -> None:
     )
 
 
+def test_as_limitacoes_achadas_depois_do_resultado(res: Any) -> None:
+    """Decisões de Roberto de 25/12/2026: o estoque comprado a prazo entra duas vezes na D1, e 2012 concentra as
+    republicações. A ficha aprovada e o resultado não mudam."""
+    # R$ 100 a mais de estoque, comprados a prazo: fornecedores + 100, com o mesmo lucro, caixa e custo
+    partes = textos.estoque_a_prazo()
+    assert partes == {"J": 0.0, "F": 100.0, "R": 0.0, "L": 100.0} and sum(partes.values()) == 200.0
+    d = json.loads((RAIZ / "docs" / "republicacoes_numeros.json").read_text(encoding="utf-8"))
+    por = d["contagem"]["por_exercicio"]
+    outros = [v["republicacoes"] for a, v in por.items() if a != "2012"]
+    n = textos.republicacoes_de_2012()
+    assert n == {"de_2012": 60, "todas": 275, "menor": min(outros), "maior": max(outros)}
+    frases = {
+        "pt": ("F = 100 e L = 100, ou seja, 200", "2012 tem 60 das 275 republicações; os outros têm de 11 a 25"),
+        "en": ("F = 100 and L = 100, that is, 200", "2012 has 60 of the 275 restatements; the others have 11 to 25"),
+    }
+    for lang, esperadas in frases.items():
+        texto = x.relatorio(res, lang)
+        assert all(f in texto for f in esperadas), lang
+    # a ficha aprovada continua com a frase, porque só muda por emenda
+    ficha = (ficha_br.PASTA / f"{x.ID}-v{x.VERSAO}.md").read_text(encoding="utf-8")
+    assert "Cada real entra uma vez só" in ficha
+
+
 def test_o_relatorio_so_sai_se_as_afirmacoes_valerem_no_resultado(res: Any) -> None:
     assert textos.premissas_da_leitura(res) == []
     outro = copy.deepcopy(res)

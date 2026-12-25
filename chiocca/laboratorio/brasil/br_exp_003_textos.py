@@ -2,14 +2,22 @@
 relatório curto, escrito depois do resultado.
 
 Toda frase que usa a leitura "acrescenta" diz, nela mesma, que a escolhida não venceu o histórico de republicações
-(pedido de Roberto de 25/12/2026, item 3c)."""
+(pedido de Roberto de 25/12/2026, item 3c).
+
+As limitações achadas depois do resultado (decisões de Roberto de 25/12/2026) entram só no relatório curto: a ficha
+aprovada e o resultado não mudam."""
 
 from __future__ import annotations
 
+import json
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from chiocca.base import RAIZ
 from chiocca.laboratorio.brasil.br_exp_001_textos import _cabecalho, _data, _i, _linha, _num, _pct, _pp
+
+REPUBLICACOES = RAIZ / "docs" / "republicacoes_numeros.json"
+EXERCICIO_CONCENTRADO = "2012"
 
 NOMES: dict[str, dict[str, str]] = {
     "pt": {
@@ -429,6 +437,29 @@ def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
     return [k for k, vale in provas.items() if not vale]
 
 
+def estoque_a_prazo() -> dict[str, float]:
+    """As quatro partes da D1, pela conta da ficha, num exemplo inventado: R$ 100 a mais de estoque, com R$ 100 a mais
+    de fornecedores, e o mesmo lucro, caixa e custo das vendas."""
+    from chiocca.laboratorio.brasil.br_exp_003 import partes_da_d1
+
+    antes: dict[str, float | None] = {
+        "lucro_liquido": 50.0, "caixa_operacional": 50.0, "despesas_financeiras": 0.0, "emprestimos_cp": 0.0,
+        "emprestimos_lp": 0.0, "fornecedores": 200.0, "custo_vendas": 1000.0, "contas_a_receber": 300.0,
+        "receita_liquida": 1500.0, "estoques": 400.0,
+    }  # fmt: skip
+    partes = partes_da_d1(antes | {"estoques": 500.0, "fornecedores": 300.0}, antes, 0.0)
+    assert partes is not None
+    return partes
+
+
+def republicacoes_de_2012() -> dict[str, int]:
+    """Quantas das republicações são do exercício de 2012, e o menor e o maior número dos outros exercícios."""
+    por = json.loads(REPUBLICACOES.read_text(encoding="utf-8"))["contagem"]["por_exercicio"]
+    n = {a: int(v["republicacoes"]) for a, v in por.items()}
+    outros = [v for a, v in n.items() if a != EXERCICIO_CONCENTRADO]
+    return {"de_2012": n[EXERCICIO_CONCENTRADO], "todas": sum(n.values()), "menor": min(outros), "maior": max(outros)}
+
+
 def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], lang: str) -> str:
     """O relatório curto, com os números do resultado e, da simulação da ficha, a chance de cada leitura com a escolhida
     em 3 vezes."""
@@ -440,6 +471,7 @@ def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], la
     r2a, base = depois["r2a"], depois["r2a"]["taxa_de_base"]
     esperado = {k: acertos_esperados(r2a["empresa_anos"], r2a["em_alerta"], r2a["eventos"], k) for k in (1, 2, 3)}
     ja, lugares = [p["ja_republicaram"] for p in exercicios], [p["orcamento"] for p in exercicios]
+    prazo, em_2012 = estoque_a_prazo(), republicacoes_de_2012()
     n = {
         "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{x['commit'][:7]}`",
         "avaliadas": _i(res["universo"]["empresa_anos"], lang), "com": _i(res["universo"]["com_a_medida"], lang),
@@ -461,6 +493,9 @@ def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], la
         "b_n": _i(depois["regra_boba"]["em_alerta"], lang), "b_q": _i(depois["regra_boba"]["eventos_em_alerta"], lang),
         "b_p": _pct(depois["regra_boba"]["precisao"], lang),
         **{f"sim_{q}": f"{_num(100 * chance[q], lang, 1)}%" for q in ("vence", "acrescenta", "nenhuma")},
+        "prazo_f": _i(prazo["F"], lang), "prazo_l": _i(prazo["L"], lang), "prazo": _i(sum(prazo.values()), lang),
+        "r2012": _i(em_2012["de_2012"], lang), "r_todas": _i(em_2012["todas"], lang),
+        "r_menor": _i(em_2012["menor"], lang), "r_maior": _i(em_2012["maior"], lang),
     }  # fmt: skip
     r = RELATORIO[lang]
     return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
@@ -514,6 +549,15 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "exercícios. A R2a é uma das secundárias da confirmação dos EUA, e este resultado não muda aquela conta.",
             "**A execução:** rodou uma vez, sem desvio da ficha. Antes, o programa foi ensaiado com as listas de "
             "verdade e republicações sorteadas, sem ler nenhuma republicação de verdade.",
+            "**Limitação achada depois do resultado: a D1 conta duas vezes o estoque comprado a prazo.** A ficha diz "
+            "que cada real entra uma vez só, e aqui isso não vale. Exemplo inventado: uma companhia aumenta o estoque "
+            "em R$ 100 e fica devendo os mesmos R$ 100 a mais aos fornecedores, sem mudar o lucro, o caixa nem o "
+            "custo das vendas. A conta dá F = {prazo_f} e L = {prazo_l}, ou seja, {prazo}. A ficha aprovada não muda, "
+            "e o teste não é refeito.",
+            "**Limitação achada depois do resultado: o exercício de 2012 pesa mais que os outros.** O exercício de "
+            "2012 tem {r2012} das {r_todas} republicações; os outros têm de {r_menor} a {r_maior}. A causa provável é "
+            "a adoção de normas contábeis novas em 2013, com 2012 refeito para comparação, e isso não é erro nem "
+            "manipulação. Este teste contou essas republicações como as outras, e não é refeito.",
         ],
     },
     "en": {
@@ -563,6 +607,15 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "confirmation, and this result does not change that one.",
             "**The run:** it ran once, with no deviation from the card. Before that, the program was rehearsed with "
             "the real lists and drawn restatements, without reading any real restatement.",
+            "**Limitation found after the result: D1 counts twice the inventory bought on credit.** The card says that "
+            "each real enters only once, and here that does not hold. An invented example: a company raises its "
+            "inventory by R$ 100 and owes its suppliers the same R$ 100 more, with no change in net income, cash or "
+            "cost of sales. The calculation gives F = {prazo_f} and L = {prazo_l}, that is, {prazo}. The approved card "
+            "does not change, and the test is not redone.",
+            "**Limitation found after the result: fiscal year 2012 weighs more than the others.** Fiscal year 2012 has "
+            "{r2012} of the {r_todas} restatements; the others have {r_menor} to {r_maior}. The likely cause is the "
+            "adoption of new accounting standards in 2013, with 2012 redone for comparison, and that is neither an "
+            "error nor manipulation. This test counted those restatements like the others, and it is not redone.",
         ],
     },
 }
