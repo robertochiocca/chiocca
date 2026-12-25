@@ -21,7 +21,7 @@ import pytest
 
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import calculo
-from chiocca.laboratorio import brasil, saida
+from chiocca.laboratorio import brasil, ficha_br, saida
 from chiocca.laboratorio.brasil import br_exp_002 as x
 from chiocca.laboratorio.brasil import br_exp_002_textos as textos
 from chiocca.v2 import republicacoes
@@ -427,3 +427,41 @@ def test_o_universo_sao_as_avaliadas_pelo_v1_ate_2022(tmp_path: Path) -> None:
     a = x.avaliadas(s)
     assert list(a.columns) == ["exercicio", "cd_cvm", "dt_refer"] and a.exercicio.max() == 2022
     assert not set(a.cd_cvm) & {"1001", "1002"} and (a.cd_cvm == "1003").sum() == 12
+
+
+def test_resultado_real_com_documentos_e_relatorio_iguais_aos_gerados() -> None:
+    res = json.loads((ficha_br.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json").read_text(encoding="utf-8"))
+    assert saida.problemas(res) == [] and res["usa_desfecho"]
+    assert res["execucao"]["commit"] == "1ac79c44f101999bec3092b02c91782f9c5b9f4b"  # o código com a máscara completa
+    assert (res["execucao"]["semente"], res["execucao"]["reamostragens"]) == (20261225, 10000)
+    for gera, destinos in ((x.documento, x.DOCUMENTOS), (x.relatorio, x.RELATORIOS)):
+        for lang, destino in destinos.items():
+            assert destino.read_text(encoding="utf-8") == gera(res, lang), destino.name
+        assert numeros(gera(res, "pt"), "pt") == numeros(gera(res, "en"), "en")
+    for texto in (x.relatorio(res, "pt"), x.relatorio(res, "en")):
+        assert not re.search("fraud", texto, re.IGNORECASE) and "Roberto" in texto and "cd_cvm" not in texto
+    # a contagem é a do item 5, e nenhuma célula deixa deduzir o que a máscara esconde
+    grupos = json.loads(x.CONTAGEM.read_text(encoding="utf-8"))["contagem"]["de_2010_a_2022"]["grupos"]
+    assert res["universo"]["grupos"] == grupos
+    escondidas = [c for c in (*res["medidas"]["celulas"], *res["formas_da_principal"])
+                  if c["eventos_em_alerta"] in (None, "menos de 5")]  # fmt: skip
+    assert len(escondidas) == 5 and all(c[k] is None for c in escondidas for k in x.DEDUZEM)
+    # a fila, em PT e EN, com o z da medida principal
+    z = f"{res['formas_da_principal'][0]['z']:.2f}"
+    for doc, frase in (("laboratorio-brasil.md", f"(z de {z.replace('.', ',')}, contra o 1,645 pedido)"),
+                       ("en/brazil-lab.md", f"(z of {z}, against the 1.645 required)")):  # fmt: skip
+        assert frase in (RAIZ / "docs" / doc).read_text(encoding="utf-8"), doc
+
+
+def test_o_relatorio_so_sai_se_as_afirmacoes_valerem_no_resultado() -> None:
+    """O relatório foi escrito para este resultado: uma afirmação que deixa de valer impede que ele seja gerado."""
+    res = json.loads((ficha_br.RESULTADOS / f"{x.ID}-v{x.VERSAO}.json").read_text(encoding="utf-8"))
+    assert textos.premissas_da_leitura(res) == []
+    outro = copy.deepcopy(res)
+    outro["v1_menos_regra_boba_nas_quedas_sem_os_decis"]["intervalo_95"] = [0.001, 0.02]
+    assert textos.premissas_da_leitura(outro) == ["o v1 não se separa da regra boba"]
+    with pytest.raises(ValueError, match="não se separa da regra boba"):
+        x.relatorio(outro, "pt")
+    ligado = copy.deepcopy(res)
+    ligado["leitura"]["principal"] = "ligado_nos_decis"
+    assert "a principal não é ligada e o controle não decide" in textos.premissas_da_leitura(ligado)

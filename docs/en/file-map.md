@@ -108,7 +108,7 @@ The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b),
 
 ## 6. Index by function
 
-Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 830 files. A new file in a manifest without a rule in the map stops the generation and the test.
+Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 832 files. A new file in a manifest without a rule in the map stops the generation and the test.
 
 ### Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register) (102 files)
 
@@ -195,13 +195,14 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 file: `manifesto.json` |
 | generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21 | `dados-brutos` | `gerados/recuperacao-leitor/2026-12-21/` | 1 file: `recuperacao.json` |
 
-### Generated results, per company (28 files)
+### Generated results, per company (30 files)
 
 | Set | Where | Folder | Files |
 | --- | --- | --- | --- |
 | the regenerated study 1 result | private | `estudo-1/2026-12-15/` | 1 file: `sinais_empresa_ano.csv` |
 | the US result by company-year | private | `eua/2026-11-29/` | 1 file: `empresa_anos.csv.gz` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/BR-EXP-001-v1/2026-12-20/` | 1 file: `BR-EXP-001-v1_empresa_anos.csv` |
+| per-company results kept on the run day (change d) | private | `resultados/laboratorio/BR-EXP-002-v1/2026-12-25/` | 2 files: `BR-EXP-002-v1_empresa_anos.csv`, `BR-EXP-002-v1_primeira_execucao.json` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/EUA-03-v1/2026-11-30/` | 1 file: `EUA-03-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/` | 1 file: `US-EXP-005-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-006-v1/2026-12-01/` | 1 file: `US-EXP-006-v1_empresa_anos.csv` |

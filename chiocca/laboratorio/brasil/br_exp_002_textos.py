@@ -393,3 +393,185 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
 
 def _entre(x: Sequence[float] | None, lang: str) -> str:
     return "—" if x is None else f"[{_num(x[0], lang, 2)}; {_num(x[1], lang, 2)}]"
+
+
+# ---- o relatório curto, escrito depois do resultado: os números saem do JSON, e cada afirmação é conferida nele ----
+
+# A primeira execução, de 25/12/2026: a mesma conta e a mesma semente, com a máscara incompleta. Nunca foi publicada; a
+# saída está no `chiocca-dados-privados`.
+PRIMEIRA = {"commit": "10de549f0375c90ce08f04525afcdaae632ff8d9", "inicio": "2026-12-25T06:44:29+00:00",
+            "sha256": "3d78f128ba1cf3f24aa40ccb0f9047204f83c2893eb443ef06d74c8c558bf318"}  # fmt: skip
+
+
+def _celula(res: Mapping[str, Any], regra: str, desfecho: str, comparacao: str) -> Mapping[str, Any]:
+    return next(c for c in res["medidas"]["celulas"]
+                if (c["regra"], c["desfecho"], c["comparacao"]) == (regra, desfecho, comparacao))  # fmt: skip
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números; a lista das que não valem no resultado."""
+    formas, cal = res["formas_da_principal"], res["calibracao_sem_efeito"]
+    juntas, no_ano = (_celula(res, "v1", "queda", c) for c in ("todas_juntas", "no_exercicio"))
+    zs = [c["z"] for c in (*formas, juntas, no_ano) if c["z"] is not None]
+    todas = [_celula(res, "v1", "queda_ou_aumento", c) for c in ("nos_decis", "todas_juntas", "no_exercicio")]
+    outras = [_celula(res, "v2", "queda", "nos_decis"), _celula(res, "regra_boba", "queda", "todas_juntas")]
+    contra = res["v1_menos_regra_boba_nas_quedas_sem_os_decis"]["intervalo_95"]
+    provas = {
+        "a principal não é ligada e o controle não decide": res["leitura"]
+        == {"principal": "nao_ligado", "controle": "nao_decide"},
+        "a leitura é a mesma em todas as formas e nas duas contas sem os decis": {
+            c["estado"] for c in (*formas, juntas, no_ano)
+        }
+        == {"nao_ligado"},
+        "uma só das quatro formas aparece mascarada": [c["dr"] is None for c in formas].count(True) == 1,
+        "o maior z é o da conta sem os decis, dentro do exercício, e fica abaixo de 1,645": max(zs) == no_ano["z"]
+        and no_ano["z"] < 1.645,
+        "os só aumentos não são ligados": _celula(res, "v1", "so_aumento", "nos_decis")["estado"] == "nao_ligado",
+        "com quedas e aumentos juntos, z passa de 1,645 nas três contas do v1": all(c["z"] > 1.645 for c in todas),
+        "o v2 e a regra boba não são ligados às quedas": all(abs(c["z"]) < 1.645 for c in outras),
+        "o v1 não se separa da regra boba": contra[0] < 0 < contra[1],
+        "a DR medida é menos da metade da que a conta veria em 8 de 10 vezes": 0
+        < formas[0]["dr"]
+        < cal["menor_efeito_visto_em_8_de_10"]["dr"] / 2,
+    }
+    return [k for k, vale in provas.items() if not vale]
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    u, x, g = res["universo"], res["execucao"], res["universo"]["grupos"]
+    formas, visto = res["formas_da_principal"], res["calibracao_sem_efeito"]["menor_efeito_visto_em_8_de_10"]
+    p = formas[0]
+    zs = sorted(c["z"] for c in formas if c["z"] is not None)
+    v1 = {(d, c): _celula(res, "v1", d, c) for d in ("queda", "so_aumento", "queda_ou_aumento")
+          for c in ("nos_decis", "todas_juntas", "no_exercicio")}  # fmt: skip
+    v2, boba = _celula(res, "v2", "queda", "nos_decis"), _celula(res, "regra_boba", "queda", "todas_juntas")
+    contra = res["v1_menos_regra_boba_nas_quedas_sem_os_decis"]
+    controle = v1["so_aumento", "nos_decis"]
+    n = {
+        "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{x['commit'][:7]}`",
+        "comparadas": _i(u["empresa_anos"], lang), "companhias": _i(u["companhias"], lang),
+        "quedas": _i(g["queda"], lang), "aumentos": _i(g["so_aumento"], lang), "escala": _i(g["erro_de_escala"], lang),
+        "em_mil": _i(round(1000 * p["taxa_em_alerta"]), lang),
+        "fora_mil": _i(round(1000 * p["taxa_fora_de_alerta"]), lang),
+        "dr": _pp(p["dr"], lang), "ic": _intervalo(p["intervalo_95"], lang), "z": _num(p["z"], lang, 2),
+        "limite": _num(1.645, lang, 3), "z_menor": _num(zs[0], lang, 2), "z_maior": _num(zs[-1], lang, 2),
+        "z_juntas": _num(v1["queda", "todas_juntas"]["z"], lang, 2),
+        "z_ano": _num(v1["queda", "no_exercicio"]["z"], lang, 2),
+        "dr_a": _pp(controle["dr"], lang), "z_a": _num(controle["z"], lang, 2),
+        "z_qa": _num(v1["queda_ou_aumento", "nos_decis"]["z"], lang, 2),
+        "z_qa_juntas": _num(v1["queda_ou_aumento", "todas_juntas"]["z"], lang, 2),
+        "z_qa_ano": _num(v1["queda_ou_aumento", "no_exercicio"]["z"], lang, 2),
+        "dr_v2": _pp(v2["dr"], lang), "n_v2": _i(v2["em_alerta"], lang), "dr_boba": _pp(boba["dr"], lang),
+        "n_boba": _i(boba["em_alerta"], lang), "contra": _pp(contra["diferenca"], lang),
+        "ic_contra": _intervalo(contra["intervalo_95"], lang), "visto": _pp(visto["dr"], lang).lstrip("+"),
+        "razao": _num(visto["razao"], lang, 2), "ate": _pp(p["intervalo_95"][1], lang),
+        "primeira": _data(PRIMEIRA["inicio"], lang), "commit_1": f"`{PRIMEIRA['commit'][:7]}`",
+        "sha_1": f"`{PRIMEIRA['sha256']}`",
+    }  # fmt: skip
+    r = RELATORIO[lang]
+    return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
+                      *("- " + x.format(**n) for x in r["pontos"]), ""])  # fmt: skip
+
+
+RELATORIO: dict[str, dict[str, Any]] = {
+    "pt": {
+        "titulo": "Relatório curto do {id}, versão {v}",
+        "aviso": "**exploratório, não registrado.** Gerado por `python -m chiocca.laboratorio.brasil.br_exp_002 "
+        "--documentos` a partir do resultado ([`BR-EXP-002-v1.json`](../resultados/BR-EXP-002-v1.json); "
+        "[documento](../resultados/BR-EXP-002-v1.md)), pela [ficha](../BR-EXP-002-v1.md) com o desenho aprovado por "
+        "Roberto em 25/12/2026. Não muda o v1, o v2, o estudo 2, a política de sinais nem o produto. Só agregados, "
+        "sem nenhuma lista de companhias. Um alerta não é acusação.",
+        "pontos": [
+            "**A pergunta:** dentro do mesmo exercício e do mesmo decil de alavancagem, as companhias em alerta do v1 "
+            "republicam mais? O que se procura é a queda: a republicação que diminui o patrimônio ou o lucro.",
+            "**Conferências antes de medir** (execução no commit {commit}): as entradas têm os SHA-256 da ficha; os "
+            "alertas do v1 e do v2 em cada exercício são os registrados; a contagem é a de "
+            "`docs/republicacoes_numeros.json` ({comparadas} empresa-anos de {companhias} companhias, com {quedas} "
+            "quedas, {aumentos} só aumentos e {escala} erros de escala); e os decis e o erro são os das funções da "
+            "confirmação dos EUA. Só depois o alerta foi cruzado com a republicação.",
+            "**A resposta: não ligado.** De cada 1.000 empresa-anos em alerta, {em_mil} tiveram queda; das outras, "
+            "{fora_mil}. Dentro dos decis, a diferença é de {dr}, com o intervalo de 95% de {ic} e z de {z}, contra o "
+            "{limite} pedido. A diferença cabe no erro da conta.",
+            "**O que o desenho não dizia não muda a leitura.** Cada escolha em aberto foi calculada de todas as "
+            "formas, e nenhum número sairia se a leitura mudasse. Nas formas da medida principal, z vai de {z_menor} "
+            "a {z_maior} (uma das quatro aparece sem os números, por causa da máscara, com a mesma leitura). Sem os "
+            "decis, z é de {z_juntas} com tudo junto e de {z_ano} dentro de cada exercício: esta é a mais perto do "
+            "limite.",
+            "**O controle não decide.** Nos só aumentos, a diferença dentro dos decis é de {dr_a}, com z de {z_a}. "
+            "São só {aumentos}, e a conta não diz se o alerta se liga a eles tanto quanto às quedas.",
+            "**Uma pista, que não decide nada.** Com quedas e aumentos juntos, z passa de {limite}: {z_qa} dentro dos "
+            "decis, {z_qa_juntas} com tudo junto e {z_qa_ano} dentro de cada exercício. A ficha escreveu antes que "
+            "essa conta é só descrição, e são muitas contas, sem correção. Se for real, o alerta anda com a "
+            "republicação em geral, para cima ou para baixo, e isso é diferente de resultado inflado, que é o que o "
+            "Chiocca procura.",
+            "**O v2 e a regra boba também não se ligam às quedas.** O v2 dá {dr_v2} dentro dos decis ({n_v2} em "
+            "alerta), e a regra boba, {dr_boba} sem os decis ({n_boba} em alerta). O v1 não se separa da regra boba: "
+            "a diferença entre os dois é de {contra}, com o intervalo de 95% de {ic_contra}.",
+            "**O que a conta conseguiria ver:** só um efeito grande. Em 8 de 10 vezes, ela veria uma diferença de "
+            "{visto}, isto é, uma taxa de quedas em alerta {razao} vezes a das outras. A medida deu menos da metade "
+            "disso. O intervalo vai até {ate}, e uma ligação menor pode existir e não aparecer.",
+            "**Rodou duas vezes, com a mesma conta e a mesma semente.** A saída da primeira execução ({primeira}, "
+            "commit {commit_1}) deixava deduzir duas contagens de 1 a 4, que a ficha manda esconder. Ela não foi "
+            "publicada. Só a máscara mudou, e todos os outros números saíram iguais. A primeira saída está guardada "
+            "no repositório privado (SHA-256 {sha_1}).",
+            "**Leitura:** pela leitura escrita antes, o v3 precisa de outros sinais. O teste do estudo 2 segue como "
+            "está registrado.",
+            "**O que isto não diz:** republicar não prova irregularidade, e quem inflou o resultado e nunca corrigiu "
+            "conta como sem queda. São os mesmos exercícios em que o v1 foi medido no estudo 1 e em que o v2 foi "
+            "desenvolvido: não é confirmação. Nada disto vale automaticamente para os EUA.",
+            "**Para Roberto:** a decisão sobre este resultado é de Roberto.",
+        ],
+    },
+    "en": {
+        "titulo": "Short report of {id}, version {v}",
+        "aviso": "**exploratory, not registered.** Generated by `python -m chiocca.laboratorio.brasil.br_exp_002 "
+        "--documentos` from the result "
+        "([`BR-EXP-002-v1.json`](../../../../laboratorio/brasil/resultados/BR-EXP-002-v1.json); "
+        "[document](../results/BR-EXP-002-v1.md)), under the [card](../BR-EXP-002-v1.md) with the design approved by "
+        "Roberto on 2026-12-25. It does not change v1, v2, study 2, the signal policy or the product. Only "
+        "aggregates, with no list of companies. An alert is not an accusation.",
+        "pontos": [
+            "**The question:** within the same fiscal year and the same leverage decile, do the companies in v1 alert "
+            "restate more? What is sought is the fall: the restatement that reduces equity or net income.",
+            "**Checks before measuring** (run at commit {commit}): the inputs have the card's SHA-256; the alerts of "
+            "v1 and v2 in each fiscal year are the registered ones; the count is that of "
+            "`docs/republicacoes_numeros.json` ({comparadas} company-years of {companhias} companies, with {quedas} "
+            "falls, {aumentos} only-increases and {escala} scale errors); and the deciles and the error are those of "
+            "the US confirmation's functions. Only then was the alert crossed with the restatement.",
+            "**The answer: not linked.** Of every 1,000 company-years in alert, {em_mil} had a fall; of the others, "
+            "{fora_mil}. Within the deciles, the difference is {dr}, with a 95% interval of {ic} and z of {z}, "
+            "against the {limite} required. The difference fits within the calculation's error.",
+            "**What the design did not say does not change the reading.** Each open choice was calculated in every "
+            "way, and no number would come out if the reading changed. In the ways of the main measure, z goes from "
+            "{z_menor} to {z_maior} (one of the four appears without its numbers, because of the mask, with the same "
+            "reading). Without the deciles, z is {z_juntas} with everything together and {z_ano} within each fiscal "
+            "year: this is the closest to the limit.",
+            "**The control does not decide.** On the only-increases, the difference within the deciles is {dr_a}, "
+            "with z of {z_a}. There are only {aumentos}, and the calculation does not say whether the alert is linked "
+            "to them as much as to the falls.",
+            "**A clue, which decides nothing.** With falls and increases together, z passes {limite}: {z_qa} within "
+            "the deciles, {z_qa_juntas} with everything together and {z_qa_ano} within each fiscal year. The card "
+            "wrote beforehand that this calculation is only description, and there are many calculations, without "
+            "correction. If it is real, the alert goes with restatement in general, up or down, and that is different "
+            "from inflated earnings, which is what Chiocca looks for.",
+            "**v2 and the naive rule are not linked to the falls either.** v2 gives {dr_v2} within the deciles "
+            "({n_v2} in alert), and the naive rule, {dr_boba} without the deciles ({n_boba} in alert). v1 does not "
+            "separate from the naive rule: the difference between the two is {contra}, with a 95% interval of "
+            "{ic_contra}.",
+            "**What the calculation could see:** only a large effect. In 8 out of 10 times, it would see a difference "
+            "of {visto}, that is, a rate of falls in alert {razao} times that of the others. The measure gave less "
+            "than half of that. The interval goes up to {ate}, and a smaller link may exist and not show.",
+            "**It ran twice, with the same calculation and the same seed.** The output of the first run ({primeira}, "
+            "commit {commit_1}) let one deduce two counts of 1 to 4, which the card says must stay hidden. It was not "
+            "published. Only the mask changed, and all the other numbers came out equal. The first output is kept in "
+            "the private repository (SHA-256 {sha_1}).",
+            "**Reading:** by the reading written beforehand, v3 needs other signals. The study 2 test goes on as "
+            "registered.",
+            "**What this does not say:** a restatement does not prove an irregularity, and whoever inflated earnings "
+            "and never corrected them counts as no fall. These are the same fiscal years in which v1 was measured in "
+            "study 1 and in which v2 was developed: it is not confirmation. None of this automatically holds for the "
+            "US.",
+            "**For Roberto:** the decision on this result is Roberto's.",
+        ],
+    },
+}

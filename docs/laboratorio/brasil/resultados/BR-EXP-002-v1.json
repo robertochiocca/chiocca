@@ -1,0 +1,734 @@
+{
+ "id": "BR-EXP-002",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "exercicios": [
+  2010,
+  2022
+ ],
+ "universo": {
+  "avaliadas_pelo_v1": 6108,
+  "sem_a_dfp_seguinte_comparavel": 485,
+  "empresa_anos": 5623,
+  "companhias": 807,
+  "sem_alavancagem": 0,
+  "em_alerta": {
+   "v1": 2816,
+   "v2": 561,
+   "regra_boba": 546
+  },
+  "grupos": {
+   "queda": 169,
+   "so_aumento": 71,
+   "erro_de_escala": 35
+  }
+ },
+ "conferencias": {
+  "entradas": "bate",
+  "estudo_1_por_exercicio": "bate",
+  "v2_por_exercicio": "bate",
+  "contagem_das_republicacoes": "bate",
+  "decis_e_erro_da_confirmacao_dos_eua": "bate"
+ },
+ "calibracao_sem_efeito": {
+  "replicas": 500,
+  "reamostragens_em_cada": 1000,
+  "media_de_z": -0.2112046337108441,
+  "desvio_de_z": 1.0369894559786428,
+  "fator_dos_eua": 1.08,
+  "fatores": {
+   "menor": 1.0,
+   "maior": 1.08
+  },
+  "rejeicao_de_5%": {
+   "sem_fator": 0.034,
+   "com_o_maior_fator": 0.028
+  },
+  "desvio_da_dr": 0.00478678797363829,
+  "menor_efeito_visto_em_8_de_10": {
+   "dr": 0.012532113203903007,
+   "razao": 1.5270234057126915
+  }
+ },
+ "leitura": {
+  "principal": "nao_ligado",
+  "controle": "nao_decide"
+ },
+ "formas_da_principal": [
+  {
+   "forma": "como_nos_eua",
+   "regra": "v1",
+   "desfecho": "queda",
+   "comparacao": "nos_decis",
+   "empresa_anos": 5623,
+   "companhias": 807,
+   "em_alerta": 2816,
+   "eventos": 169,
+   "eventos_em_alerta": 93,
+   "taxa_em_alerta": 0.033025568181818184,
+   "taxa_fora_de_alerta": 0.027075169219807623,
+   "estratos_fora": 0,
+   "dr": 0.005833088253753744,
+   "erro": 0.00442596753271777,
+   "z": 1.3179238687663688,
+   "intervalo_95": [
+    -0.002841648707116687,
+    0.014507825214624175
+   ],
+   "estado": "nao_ligado"
+  },
+  {
+   "forma": "sem_os_erros_de_escala",
+   "regra": "v1",
+   "desfecho": "queda",
+   "comparacao": "nos_decis",
+   "empresa_anos": 5588,
+   "companhias": 806,
+   "em_alerta": 2801,
+   "eventos": 169,
+   "eventos_em_alerta": 93,
+   "taxa_em_alerta": 0.03320242770439129,
+   "taxa_fora_de_alerta": 0.02726946537495515,
+   "estratos_fora": 0,
+   "dr": 0.005776411773381837,
+   "erro": 0.00450789157105741,
+   "z": 1.2813998922398377,
+   "intervalo_95": [
+    -0.0030588933521023655,
+    0.014611716898866041
+   ],
+   "estado": "nao_ligado"
+  },
+  {
+   "forma": "com_folga_de_0,5%",
+   "regra": "v1",
+   "desfecho": "queda_com_folga",
+   "comparacao": "nos_decis",
+   "empresa_anos": 5623,
+   "companhias": 807,
+   "em_alerta": 2816,
+   "eventos": 166,
+   "eventos_em_alerta": null,
+   "taxa_em_alerta": null,
+   "taxa_fora_de_alerta": null,
+   "estratos_fora": 0,
+   "dr": null,
+   "erro": null,
+   "z": null,
+   "intervalo_95": null,
+   "estado": "nao_ligado"
+  },
+  {
+   "forma": "exercicio_e_decil",
+   "regra": "v1",
+   "desfecho": "queda",
+   "comparacao": "exercicio_e_decil",
+   "empresa_anos": 5623,
+   "companhias": 807,
+   "em_alerta": 2816,
+   "eventos": 169,
+   "eventos_em_alerta": 93,
+   "taxa_em_alerta": 0.033025568181818184,
+   "taxa_fora_de_alerta": 0.027075169219807623,
+   "estratos_fora": 0,
+   "dr": 0.0071339717095057174,
+   "erro": 0.00465268255312308,
+   "z": 1.5333029124708044,
+   "intervalo_95": [
+    -0.0019851185261133848,
+    0.016253061945124818
+   ],
+   "estado": "nao_ligado"
+  }
+ ],
+ "controle": {
+  "tamanho_relativo": {
+   "queda": 0.19407961686897812,
+   "so_aumento": 0.40871671876393106
+  },
+  "quedas_menos_aumentos": {
+   "diferenca": -0.21463710189495294,
+   "erro": 0.2874392011265647,
+   "z": -0.7467217451681002,
+   "intervalo_95": [
+    -0.7780075838479845,
+    0.3487333800580787
+   ],
+   "estado": "nao_ligado"
+  }
+ },
+ "v1_menos_regra_boba_nas_quedas_sem_os_decis": {
+  "diferenca": 0.006782276689692898,
+  "erro": 0.008280806128895982,
+  "z": 0.8190358020852648,
+  "intervalo_95": [
+   -0.009447805085901768,
+   0.023012358465287562
+  ],
+  "estado": "nao_ligado"
+ },
+ "medidas": {
+  "celulas": [
+   {
+    "regra": "v1",
+    "desfecho": "queda",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 169,
+    "eventos_em_alerta": 93,
+    "taxa_em_alerta": 0.033025568181818184,
+    "taxa_fora_de_alerta": 0.027075169219807623,
+    "estratos_fora": 0,
+    "dr": 0.005833088253753744,
+    "erro": 0.00442596753271777,
+    "z": 1.3179238687663688,
+    "intervalo_95": [
+     -0.002841648707116687,
+     0.014507825214624175
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "queda",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 169,
+    "eventos_em_alerta": 93,
+    "taxa_em_alerta": 0.033025568181818184,
+    "taxa_fora_de_alerta": 0.027075169219807623,
+    "estratos_fora": 0,
+    "dr": 0.0059503989620105615,
+    "erro": 0.004409911124838832,
+    "z": 1.3493240098411348,
+    "intervalo_95": [
+     -0.0026928680176960653,
+     0.014593665941717189
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "queda",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 169,
+    "eventos_em_alerta": 93,
+    "taxa_em_alerta": 0.033025568181818184,
+    "taxa_fora_de_alerta": 0.027075169219807623,
+    "estratos_fora": 0,
+    "dr": 0.007203007513630052,
+    "erro": 0.004488209465549775,
+    "z": 1.6048732950006674,
+    "intervalo_95": [
+     -0.001593721393919269,
+     0.015999736421179373
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "so_aumento",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 71,
+    "eventos_em_alerta": 42,
+    "taxa_em_alerta": 0.014914772727272728,
+    "taxa_fora_de_alerta": 0.010331314570716068,
+    "estratos_fora": 0,
+    "dr": 0.005160748182863081,
+    "erro": 0.003159816597642043,
+    "z": 1.6332429504656056,
+    "intervalo_95": [
+     -0.0010323785462672125,
+     0.011353874911993375
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "so_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 71,
+    "eventos_em_alerta": 42,
+    "taxa_em_alerta": 0.014914772727272728,
+    "taxa_fora_de_alerta": 0.010331314570716068,
+    "estratos_fora": 0,
+    "dr": 0.00458345815655666,
+    "erro": 0.003083279897820342,
+    "z": 1.4865527323019998,
+    "intervalo_95": [
+     -0.001459659397427546,
+     0.010626575710540867
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "so_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 71,
+    "eventos_em_alerta": 42,
+    "taxa_em_alerta": 0.014914772727272728,
+    "taxa_fora_de_alerta": 0.010331314570716068,
+    "estratos_fora": 0,
+    "dr": 0.004545507275544623,
+    "erro": 0.0031973752755563674,
+    "z": 1.421637087862222,
+    "intervalo_95": [
+     -0.0017212331096046864,
+     0.010812247660693934
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 240,
+    "eventos_em_alerta": 135,
+    "taxa_em_alerta": 0.04794034090909091,
+    "taxa_fora_de_alerta": 0.03740648379052369,
+    "estratos_fora": 0,
+    "dr": 0.010993836436616824,
+    "erro": 0.005406902306290408,
+    "z": 2.033296666711836,
+    "intervalo_95": [
+     0.0003965026483610714,
+     0.02159117022487258
+    ],
+    "estado": "ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 240,
+    "eventos_em_alerta": 135,
+    "taxa_em_alerta": 0.04794034090909091,
+    "taxa_fora_de_alerta": 0.03740648379052369,
+    "estratos_fora": 0,
+    "dr": 0.01053385711856722,
+    "erro": 0.005379494293539742,
+    "z": 1.958150068347014,
+    "intervalo_95": [
+     -9.757951809415133e-06,
+     0.021077472188943853
+    ],
+    "estado": "ligado"
+   },
+   {
+    "regra": "v1",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 2816,
+    "eventos": 240,
+    "eventos_em_alerta": 135,
+    "taxa_em_alerta": 0.04794034090909091,
+    "taxa_fora_de_alerta": 0.03740648379052369,
+    "estratos_fora": 0,
+    "dr": 0.011748514789174672,
+    "erro": 0.005481692274064663,
+    "z": 2.1432277117706886,
+    "intervalo_95": [
+     0.001004595357676467,
+     0.022492434220672874
+    ],
+    "estado": "ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 169,
+    "eventos_em_alerta": 18,
+    "taxa_em_alerta": 0.03208556149732621,
+    "taxa_fora_de_alerta": 0.02983010667720269,
+    "estratos_fora": 0,
+    "dr": 5.583079927348803e-05,
+    "erro": 0.007904153167607973,
+    "z": 0.007063476388879753,
+    "intervalo_95": [
+     -0.015436024737526323,
+     0.015547686336073297
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 169,
+    "eventos_em_alerta": 18,
+    "taxa_em_alerta": 0.03208556149732621,
+    "taxa_fora_de_alerta": 0.02983010667720269,
+    "estratos_fora": 0,
+    "dr": 0.002255454820123518,
+    "erro": 0.007674654789829427,
+    "z": 0.2938835533179267,
+    "intervalo_95": [
+     -0.012786592161719974,
+     0.01729750180196701
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 169,
+    "eventos_em_alerta": 18,
+    "taxa_em_alerta": 0.03208556149732621,
+    "taxa_fora_de_alerta": 0.02983010667720269,
+    "estratos_fora": 0,
+    "dr": 0.002898500194494735,
+    "erro": 0.007642473559964041,
+    "z": 0.3792620506636562,
+    "intervalo_95": [
+     -0.012080472735834395,
+     0.017877473124823864
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "so_aumento",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 71,
+    "eventos_em_alerta": 10,
+    "taxa_em_alerta": 0.017825311942959002,
+    "taxa_fora_de_alerta": 0.012050572896088503,
+    "estratos_fora": 0,
+    "dr": 0.009110497253465964,
+    "erro": 0.007690184848485168,
+    "z": 1.184691581927393,
+    "intervalo_95": [
+     -0.005961988084020573,
+     0.0241829825909525
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "so_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 71,
+    "eventos_em_alerta": 10,
+    "taxa_em_alerta": 0.017825311942959002,
+    "taxa_fora_de_alerta": 0.012050572896088503,
+    "estratos_fora": 0,
+    "dr": 0.0057747390468705,
+    "erro": 0.006171500152444683,
+    "z": 0.9357107517177949,
+    "intervalo_95": [
+     -0.006321178982504529,
+     0.01787065707624553
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "so_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 71,
+    "eventos_em_alerta": 10,
+    "taxa_em_alerta": 0.017825311942959002,
+    "taxa_fora_de_alerta": 0.012050572896088503,
+    "estratos_fora": 0,
+    "dr": 0.00603132922250219,
+    "erro": 0.006211107838302431,
+    "z": 0.9710553059968482,
+    "intervalo_95": [
+     -0.006142218444665003,
+     0.01820487688966938
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "nos_decis",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 240,
+    "eventos_em_alerta": 28,
+    "taxa_em_alerta": 0.049910873440285206,
+    "taxa_fora_de_alerta": 0.04188067957329119,
+    "estratos_fora": 0,
+    "dr": 0.00916632805273945,
+    "erro": 0.010730404968022215,
+    "z": 0.8542387803681327,
+    "intervalo_95": [
+     -0.011864879224113757,
+     0.030197535329592656
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 240,
+    "eventos_em_alerta": 28,
+    "taxa_em_alerta": 0.049910873440285206,
+    "taxa_fora_de_alerta": 0.04188067957329119,
+    "estratos_fora": 0,
+    "dr": 0.008030193866994016,
+    "erro": 0.009784879422270187,
+    "z": 0.8206737682139912,
+    "intervalo_95": [
+     -0.011147817393722639,
+     0.02720820512771067
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "v2",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 561,
+    "eventos": 240,
+    "eventos_em_alerta": 28,
+    "taxa_em_alerta": 0.049910873440285206,
+    "taxa_fora_de_alerta": 0.04188067957329119,
+    "estratos_fora": 0,
+    "dr": 0.008929829416996925,
+    "erro": 0.009666282081999312,
+    "z": 0.9238122104491634,
+    "intervalo_95": [
+     -0.01001573532812657,
+     0.02787539416212042
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "queda",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 169,
+    "eventos_em_alerta": 16,
+    "taxa_em_alerta": 0.029304029304029304,
+    "taxa_fora_de_alerta": 0.03013590703171164,
+    "estratos_fora": 0,
+    "dr": -0.0008318777276823362,
+    "erro": 0.0074996582952411555,
+    "z": -0.11092208403817506,
+    "intervalo_95": [
+     -0.015530937882712058,
+     0.013867182427347385
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "queda",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 169,
+    "eventos_em_alerta": 16,
+    "taxa_em_alerta": 0.029304029304029304,
+    "taxa_fora_de_alerta": 0.03013590703171164,
+    "estratos_fora": 0,
+    "dr": -0.00029069307692980147,
+    "erro": 0.007610911438685418,
+    "z": -0.038194252984240604,
+    "intervalo_95": [
+     -0.015207805386277144,
+     0.014626419232417542
+    ],
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "so_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 71,
+    "eventos_em_alerta": "menos de 5",
+    "taxa_em_alerta": null,
+    "taxa_fora_de_alerta": null,
+    "estratos_fora": 0,
+    "dr": null,
+    "erro": null,
+    "z": null,
+    "intervalo_95": null,
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "so_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 71,
+    "eventos_em_alerta": "menos de 5",
+    "taxa_em_alerta": null,
+    "taxa_fora_de_alerta": null,
+    "estratos_fora": 0,
+    "dr": null,
+    "erro": null,
+    "z": null,
+    "intervalo_95": null,
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "todas_juntas",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 240,
+    "eventos_em_alerta": null,
+    "taxa_em_alerta": null,
+    "taxa_fora_de_alerta": null,
+    "estratos_fora": 0,
+    "dr": null,
+    "erro": null,
+    "z": null,
+    "intervalo_95": null,
+    "estado": "nao_ligado"
+   },
+   {
+    "regra": "regra_boba",
+    "desfecho": "queda_ou_aumento",
+    "comparacao": "no_exercicio",
+    "empresa_anos": 5623,
+    "companhias": 807,
+    "em_alerta": 546,
+    "eventos": 240,
+    "eventos_em_alerta": null,
+    "taxa_em_alerta": null,
+    "taxa_fora_de_alerta": null,
+    "estratos_fora": 0,
+    "dr": null,
+    "erro": null,
+    "z": null,
+    "intervalo_95": null,
+    "estado": "nao_ligado"
+   }
+  ],
+  "celulas_em_outros": 0,
+  "celulas_suprimidas": 0
+ },
+ "execucao": {
+  "commit": "1ac79c44f101999bec3092b02c91782f9c5b9f4b",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-25T07:02:57+00:00",
+  "semente": 20261225,
+  "reamostragens": 10000,
+  "fim": "2026-12-25T07:09:39+00:00",
+  "entradas": {
+   "base_empresa_ano": {
+    "sha256": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb"
+   },
+   "base_contas_2010": {
+    "sha256": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2"
+   },
+   "base_contas_2011": {
+    "sha256": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417"
+   },
+   "base_contas_2012": {
+    "sha256": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786"
+   },
+   "base_contas_2013": {
+    "sha256": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a"
+   },
+   "base_contas_2014": {
+    "sha256": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a"
+   },
+   "base_contas_2015": {
+    "sha256": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074"
+   },
+   "base_contas_2016": {
+    "sha256": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b"
+   },
+   "base_contas_2017": {
+    "sha256": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8"
+   },
+   "base_contas_2018": {
+    "sha256": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd"
+   },
+   "base_contas_2019": {
+    "sha256": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537"
+   },
+   "base_contas_2020": {
+    "sha256": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b"
+   },
+   "base_contas_2021": {
+    "sha256": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4"
+   },
+   "base_contas_2022": {
+    "sha256": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7"
+   },
+   "base_contas_2023": {
+    "sha256": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001"
+   },
+   "sinais_do_estudo_1": {
+    "sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+   },
+   "alertas_do_v2": {
+    "sha256": "b1894eeb81ea88219110150854cb92fd8b1e573069b164e706aeff091de4c235"
+   }
+  }
+ }
+}

@@ -4445,6 +4445,18 @@
    "guardado_em": "cvm/dados-abertos/dfp/2026-12-08/dfp_cia_aberta_2022.zip"
   },
   {
+   "sha256": "3d78f128ba1cf3f24aa40ccb0f9047204f83c2893eb443ef06d74c8c558bf318",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_primeira_execucao.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a saída da primeira execução do BR-EXP-002 (25/12/2026, 06:44 UTC), que deixava deduzir duas contagens de 1 a 4 e por isso não foi publicada; a segunda, com a mesma semente, só mudou a máscara",
+    "en": "the output of the first run of BR-EXP-002 (2026-12-25, 06:44 UTC), which let one deduce two counts of 1 to 4 and so was not published; the second, with the same seed, only changed the mask"
+   }
+  },
+  {
    "sha256": "3dc43a8559cba9e1a9bb5a283a99e1fdfd2b0eaa7a9460887d5b4c70d69cef63",
    "citado_em": [
     "data/eua_manifesto.csv",
@@ -5862,6 +5874,18 @@
     "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
    },
    "guardado_em": "eua/2026-11-29/fsds/2013q4.zip"
+  },
+  {
+   "sha256": "78360c438e1c17c7d4cc067eae20e9f81c550531be9a4fdbdf4166f9d3a8a444",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-002: o alerta do v1, do v2 e da regra boba e o grupo da republicação de cada empresa-ano de 2010 a 2022",
+    "en": "the company-year table of BR-EXP-002: the alert of v1, of v2 and of the naive rule and the restatement group of each company-year from 2010 to 2022"
+   }
   },
   {
    "sha256": "78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329",
