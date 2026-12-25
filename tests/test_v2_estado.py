@@ -188,6 +188,7 @@ def _valores(lang: str) -> dict[str, dict[str, Any]]:
         "estado_et_2": {"d": d(q["avaliacao_secundaria"])},
         "estado_et_5": {"d": d(q["gabarito_parte_2"]), "f": d(q["ultimo_dia_dos_casos"])},
         "selo_prova_frase.em_teste": {"d": d(q["avaliacao_secundaria"])},
+        "selo_prova_rotulo": {"s": {"pt": "Em teste", "en": "Under test"}[lang]},
         **{f"estado_datas.{k}.quando": {"d": d(q[k])} for k in q},
         **{f"estado_datas.{k}.texto": {"b": e2["exercicios"][-1], "c": e2["ano_das_demonstracoes_seguintes"]}
            for k in q},
@@ -205,15 +206,25 @@ def test_textos_da_pagina_no_site_sao_os_aprovados_na_proposta_com_os_numeros_da
         doc = _sem_marcacao(PROPOSTA[lang].read_text(encoding="utf-8"))
         valores = _valores(lang)
         for chave, texto in textos.items():
-            # Fora da conferência literal: o nome do botão para o leitor de tela e a linha de "Como o motor foi
-            # testado", que a proposta pede ("uma linha com o link", seção b) sem escrever o texto.
-            if chave in ("selo_prova_rotulo", "estado_link_testado"):
-                continue
             for a, b in valores.get(chave, {}).items():
                 texto = texto.replace("{" + a + "}", str(b))
             assert not re.search(r"\{\w+\}", texto.replace("{link}", "")), (lang, chave, texto)
             for pedaco in texto.split("{link}"):  # o nome da outra página vira link no site e na proposta
                 assert _sem_marcacao(pedaco) in doc, (lang, chave)
+
+
+def test_a_frase_ao_lado_do_selo_do_v1_bate_com_os_numeros_do_estudo_1() -> None:
+    """ "Cerca de metade" e "não superou o acaso" (decisão de Roberto de 25/12/2026) saem dos JSON do estudo 1."""
+    e1 = estado.numeros()["estudo_1"]
+    assert 0.45 < e1["taxa_de_alerta_nao_financeiras"] < 0.55
+    assert e1["acertados"] < e1["esperado_ao_acaso"]
+    frase = {
+        "pt": "Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1.",
+        "en": "About half of the evaluated companies are in alert, and the engine did not beat chance in study 1.",
+    }
+    for lang, texto in frase.items():
+        assert _textos(lang)["selo_prova_v1"] == texto
+        assert texto in POLITICA[lang].read_text(encoding="utf-8")
 
 
 def test_textos_da_pagina_com_fraude_so_nas_frases_do_tema_sem_eua_sem_data_escrita_e_com_os_mesmos_algarismos() -> (

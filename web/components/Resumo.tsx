@@ -14,7 +14,7 @@ import { geraAlerta, seloDaRegra } from "@/lib/selo.mjs";
 import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
 import type { Achado, CasoDoGabarito, ComoTestado, Idioma, Investigacao } from "@/lib/tipos";
 import { Selo, type EstadoSelo } from "./Pecas";
-import SeloDeProva from "./SeloDeProva";
+import SeloDeProva, { NotaDoSelo } from "./SeloDeProva";
 import { temRegra } from "./Sinais";
 
 /** A citação do gabarito na língua da página: o processo, "julgado em" ou "decided on" e a data no formato do site. */
@@ -118,7 +118,8 @@ export default function Resumo({ inv, casos, testado }: { inv: Investigacao; cas
             <Selo estado={estadoManip} />{" "}
             {selos.map((x) => (
               <SeloDeProva key={x} selo={x} />
-            ))}
+            ))}{" "}
+            <NotaDoSelo selos={selos} />
           </p>
           {!soExploratorias && (
             <p>

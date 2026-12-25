@@ -25,7 +25,7 @@ A mesma lógica vale para qualquer outro alerta do produto que esteja num teste 
 | Alerta | Em que teste está | Critério de saída |
 | --- | --- | --- |
 | Motor v1, não financeiras: M > −1,78; salto do DPO no decil superior do exercício; juro implícito acima do CDI médio do ano mais 10 p.p. | Estudo 2: a avaliação secundária, a partir de 31/05/2027 (seção 7.2), e a primária, descritiva, depois de 01/01/2030 (seção 7.1) | O da seção 3 desta página |
-| Motor v1, financeiras: peso de ganhos não recorrentes no decil superior do exercício | Estudo 2: só a avaliação primária, descritiva; a secundária avalia só as não financeiras (seção 2 do pré-registro) | Nenhum teste pré-registrado com critério cobre este alerta, e nenhum está previsto (decisão de Roberto de 14/12/2026). Quando o selo entrar, em janeiro de 2027, ele passa a ser descrição, com o selo "exploratório"; volta a ser alerta só se passar num teste pré-registrado. |
+| Motor v1, financeiras: peso de ganhos não recorrentes no decil superior do exercício | Estudo 2: só a avaliação primária, descritiva; a secundária avalia só as não financeiras (seção 2 do pré-registro) | Nenhum teste pré-registrado com critério cobre este alerta, e nenhum está previsto (decisão de Roberto de 14/12/2026). Com o selo no site oficial, desde 25/12/2026, ele é descrição, com o selo "exploratório", e não gera alerta; volta a ser alerta só se passar num teste pré-registrado. |
 
 O resto da investigação não gera alerta: o lucro que não vira caixa, o Altman Z'' e o Piotroski F (só contexto), os trechos dos documentos, os fatos relevantes e comunicados da data e o mapa do dinheiro.
 
@@ -41,4 +41,4 @@ Tudo fica registrado, inclusive o que não passou:
 
 ## 6. O selo de prova
 
-Cada alerta do produto vai mostrar um selo: "testado", "em teste" ou "exploratório". O selo entra em janeiro de 2027, com a página "Estado do Chiocca"; nada de código agora.
+Cada regra do produto mostra um selo: "testado", "em teste" ou "exploratório". O selo e a página [Estado do Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) estão no site oficial desde 25/12/2026, antes de janeiro de 2027, como a política previa (decisões de Roberto de 24/12/2026 e de 25/12/2026). Hoje, as três regras do v1 nas não financeiras levam o selo "em teste", e a das financeiras, o "exploratório"; nenhuma leva o "testado". Ao lado do selo do v1, o site diz: "Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1." O selo de cada regra vem da rota `/estado-do-chiocca` ([contratos](contratos.md), seções 3 e 6).

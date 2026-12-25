@@ -72,6 +72,9 @@ test("textos em PT e EN com as mesmas chaves e, com a palavra 'fraude', só as f
   // registrado do estudo 1, nunca exibido.
   const tema = JSON.parse(fonte("tests/contrato/frases_do_tema.json"));
   assert.deepEqual(Object.keys(tema.pt), Object.keys(tema.en));
+  for (const [bloco, frases] of [[pt, tema.pt], [en, tema.en]]) {
+    for (const [chave, frase] of Object.entries(frases)) assert.ok(bloco.includes(`    ${chave}: "${frase}`), `frase do tema sem uso: ${chave}`);
+  }
   const semTema = (bloco, frases) =>
     bloco
       .split("\n")

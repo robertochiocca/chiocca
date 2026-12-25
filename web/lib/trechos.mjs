@@ -33,6 +33,12 @@ export function frase(x) {
   return s[0].toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".");
 }
 
+/** O rótulo no meio da frase: só a inicial em minúscula, e a sigla fica como é ("Processo da CVM" vira "processo da
+ * CVM"; "CVM proceeding" não muda). */
+export function noMeioDaFrase(x) {
+  return /^\p{Lu}\p{Lu}/u.test(x) ? x : x.slice(0, 1).toLowerCase() + x.slice(1);
+}
+
 /** Junta frase e ponto final sem ponto duplo quando o nome já termina em ponto ("AMERICANAS S.A."). */
 export function comPonto(x) {
   return x.endsWith(".") ? x : `${x}.`;

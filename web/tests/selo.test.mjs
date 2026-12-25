@@ -67,6 +67,15 @@ test("as frases dos selos são as aprovadas por Roberto (proposta, seção b), c
   }
 });
 
+test("ao lado do selo do v1, a frase do estudo 1: só com o selo dele, e nos lugares em que ele aparece (25/12/2026)", () => {
+  const selo = fonte("components/SeloDeProva.tsx");
+  assert.match(selo, /selos\.includes\("em_teste"\) \? <span className="nota-do-selo">\{t\.selo_prova_v1\}<\/span> : null/);
+  assert.match(selo, /const nota = selo === "em_teste" \? ` \$\{t\.selo_prova_v1\}` : "";/);
+  for (const p of ["components/Resumo30.tsx", "components/Resumo.tsx", "app/estado-do-chiocca/page.tsx"]) {
+    assert.match(fonte(p), /<NotaDoSelo selos=\{(selos|\[s\])\} \/>/, p);
+  }
+});
+
 test("a página nova está no menu (computador e celular), no rodapé e em \"Como o motor foi testado\"; o PDF tem a linha", () => {
   assert.equal([...fonte("components/Topo.tsx").matchAll(/href="\/estado-do-chiocca"/g)].length, 2);
   assert.match(fonte("components/Rodape.tsx"), /href="\/estado-do-chiocca"/);

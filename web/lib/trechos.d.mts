@@ -11,4 +11,5 @@ export function agrupaTrechos(
   trechos: Array<{ omitido: boolean; pagina: number | null; texto: string | null; negacao?: boolean | null; cortado?: boolean; rotulo?: string | null }>,
 ): TrechoAgrupado[];
 export function frase(x: string | null | undefined): string;
+export function noMeioDaFrase(x: string): string;
 export function comPonto(x: string): string;

@@ -1,13 +1,13 @@
 "use client";
 
-// "Estado do Chiocca" (texto aprovado por Roberto em 24/12/2026, docs/estado-do-chiocca-proposta.md, seção a): o que
+// "Estado do Chiocca" (texto aprovado por Roberto em 24 e 25/12/2026, docs/estado-do-chiocca-proposta.md, seção a): o que
 // está comprovado, o que não está e o que está em teste, o selo de cada alerta e as próximas datas. Cada número e
 // cada data vêm do JSON da rota /estado-do-chiocca (na demonstração estática, demo/estado-do-chiocca.json), que os
 // lê dos JSON versionados (chiocca/v2/estado.py); nada é escrito à mão. A página não repete "Como o motor foi
 // testado": aponta para ela.
 import { useEffect, useState } from "react";
 import { FraseComLink } from "@/components/Pecas";
-import SeloDeProva from "@/components/SeloDeProva";
+import SeloDeProva, { NotaDoSelo } from "@/components/SeloDeProva";
 import { api, FalhaApi } from "@/lib/api";
 import { data as fdata, decimal, inteiro, pct } from "@/lib/formato";
 import { useIdioma } from "@/lib/idioma";
@@ -49,6 +49,11 @@ export default function PaginaEstado() {
       <section className="secao" aria-labelledby="titulo-e">
         <h2 id="titulo-e">{t.estado_h_e}</h2>
         <p>{t.estado_e}</p>
+      </section>
+
+      <section className="secao" aria-labelledby="titulo-objetivo">
+        <h2 id="titulo-objetivo">{t.estado_h_objetivo}</h2>
+        <p>{t.estado_objetivo}</p>
       </section>
 
       <section className="secao" aria-labelledby="titulo-nao-e">
@@ -128,7 +133,14 @@ export default function PaginaEstado() {
                   <td>
                     <SeloDeProva selo={s} />
                   </td>
-                  <td>{onde(s)}</td>
+                  <td>
+                    {onde(s)}
+                    {e.regras.some((r) => r.selo === s) && (
+                      <div className="discreto">
+                        <NotaDoSelo selos={[s]} />
+                      </div>
+                    )}
+                  </td>
                   <td>{t.estado_quer_dizer[s]}</td>
                 </tr>
               ))}

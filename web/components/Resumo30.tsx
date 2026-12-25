@@ -11,10 +11,11 @@ import { useIdioma } from "@/lib/idioma";
 import { limiteDaRegra, posicoesNaRegua } from "@/lib/limiar.mjs";
 import { geraAlerta, seloDaRegra } from "@/lib/selo.mjs";
 import { fmt, TIPOS_DE_CASO, type Textos } from "@/lib/textos";
+import { noMeioDaFrase } from "@/lib/trechos.mjs";
 import type { Achado, CasoDoGabarito, Investigacao } from "@/lib/tipos";
 import GraficoOuTabela from "./GraficoOuTabela";
 import { Selo, type EstadoSelo } from "./Pecas";
-import SeloDeProva from "./SeloDeProva";
+import SeloDeProva, { NotaDoSelo } from "./SeloDeProva";
 import { temRegra } from "./Sinais";
 
 /** O valor e o limite com as mesmas casas: índice com 2 (como o limite do M-score, −1,78), dias com 1 e p.p. com 2. */
@@ -94,14 +95,19 @@ export default function Resumo30({ inv, casos }: { inv: Investigacao; casos: Cas
         ? "descricao"
         : "nao_calculavel";
   const n = inteiro(comAlerta.length, idioma);
+  const unico = comAlerta.length === 1; // um sinal só: "o único sinal", nunca "nenhum dos 1 sinais"
   const frase = soExploratorias
     ? t.r30_exploratoria
     : passaram.length
-      ? passaram.length === 1
-        ? fmt(t.r30_alerta_1, { n })
-        : fmt(t.r30_alerta_n, { d: inteiro(passaram.length, idioma), n })
+      ? unico
+        ? t.r30_unico_alerta
+        : passaram.length === 1
+          ? fmt(t.r30_alerta_1, { n })
+          : fmt(t.r30_alerta_n, { d: inteiro(passaram.length, idioma), n })
       : calculaveis.length
-        ? fmt(t.r30_sem_alerta, { n })
+        ? unico
+          ? t.r30_unico_sem_alerta
+          : fmt(t.r30_sem_alerta, { n })
         : t.r30_nc;
   const selos = [...new Set(regras.map((a) => seloDaRegra(a.sinal)).filter((x) => x !== null))];
   const ex = inv.exercicios[0]?.exercicio;
@@ -114,7 +120,7 @@ export default function Resumo30({ inv, casos }: { inv: Investigacao; casos: Cas
         {selos.map((x) => (
           <SeloDeProva key={x} selo={x} />
         ))}{" "}
-        {frase}
+        {frase} <NotaDoSelo selos={selos} />
       </p>
       {regras.length > 0 && (
         <>
@@ -154,7 +160,7 @@ export default function Resumo30({ inv, casos }: { inv: Investigacao; casos: Cas
       {caso && (
         <p className="resumo-30-caso">
           {fmt(caso.data_publica ? t.r30_caso : t.r30_caso_sem_data, {
-            tipo: caso.tipo_evento.map((x) => (TIPOS_DE_CASO[idioma][x] ?? x).toLowerCase()).join(" · "),
+            tipo: caso.tipo_evento.map((x) => noMeioDaFrase(TIPOS_DE_CASO[idioma][x] ?? x)).join(" · "),
             d: caso.data_publica ? fdata(caso.data_publica, idioma) : "",
           })}{" "}
           {caso.periodo_afetado &&

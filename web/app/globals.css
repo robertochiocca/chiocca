@@ -110,8 +110,16 @@ html.menu-aberto{overflow:hidden}
 footer{border-top:1px solid var(--line);padding:18px 0;color:var(--dead);font-size:.88rem;margin-top:40px}
 .aviso-rodape{color:var(--ink-2);margin-top:0;margin-bottom:6px}
 .aviso-rodape strong{color:var(--warn)}
+.rodape-licenca{margin-top:0;margin-bottom:6px}
 .rodape{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .rodape a{display:inline-flex;align-items:center;min-height:44px}
+
+/* no tablet, o topo em duas linhas: a marca e os controles na primeira, a navegação inteira na segunda (25/12/2026) */
+@media (min-width:761px) and (max-width:1040px){
+  .topo-in{row-gap:0;padding-top:6px}
+  .controles{margin-left:auto}
+  .nav-principal{order:3;flex-basis:100%;margin-left:-10px}
+}
 
 @media (max-width:760px){
   .nav-principal,.controles{display:none}
@@ -163,6 +171,7 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .grafico-ou-tabela .botao-tabela{margin:4px 0 0;font-size:.88rem}
 .grafico-ou-tabela table{margin-top:6px}
 .grade>.cartao:has(.evidencias-abertas){grid-column:1/-1}
+.aviso-escala{font-weight:600}
 .aviso-topo{background:var(--brand-soft);border:1px solid var(--brand);border-radius:var(--radius);padding:10px 14px;margin:10px 0 12px}
 .hoje{border:1px dashed var(--dead);border-radius:var(--radius);padding:14px 18px;margin-top:30px;background:transparent}
 .hoje h2{margin-top:0}

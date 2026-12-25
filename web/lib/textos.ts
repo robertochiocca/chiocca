@@ -17,6 +17,7 @@ export const TEXTOS = {
     demonstracao:
       "Modo demonstração: a busca e a investigação só aceitam as companhias dos casos públicos do gabarito (condenação da CVM ou irregularidade admitida pela companhia).",
     busca_titulo: "Veja como uma companhia aberta estava numa data, pelos números que ela mesma publicou",
+    busca_tema: "Pesquisa em detecção de fraude contábil nas companhias abertas brasileiras.",
     busca_ajuda:
       "Busque por nome, código CVM ou CNPJ. O resultado sai em ordem alfabética; nenhuma lista é ordenada por alerta, percentil ou escore.",
     busca_campo: "Nome, código CVM ou CNPJ",
@@ -96,6 +97,7 @@ export const TEXTOS = {
     mudancas: "Mudanças",
     aviso_destacadas: "{n} contas com diferença destacada no comparativo da DFP {ex}, entregue em {d}.",
     aviso_destacada: "1 conta com diferença destacada no comparativo da DFP {ex}, entregue em {d}.",
+    aviso_escala: "Provável erro de escala da companhia: os valores mudam exatamente mil vezes entre as duas demonstrações.",
     ver_mudancas: "Ver as mudanças",
     destacadas: "Destacadas no comparativo do ano seguinte (R$ milhões)",
     sem_destacadas: "Nenhuma diferença destacada no comparativo do ano seguinte.",
@@ -163,6 +165,8 @@ export const TEXTOS = {
     tema_escuro_curto: "Escuro",
     nav_ficha: "Ficha do motor",
     rodape_repositorio: "Código e documentação no GitHub",
+    rodape_licenca: "Dados abertos da CVM, sob a licença {odbl}. Achou um erro? {issue}.",
+    rodape_issue: "Abra uma Issue no GitHub",
     aviso_rotulo: "Aviso",
     aviso_curto: "Sinal estatístico. Não é acusação nem recomendação.",
     saiba_mais: "Saiba mais",
@@ -178,6 +182,7 @@ export const TEXTOS = {
     depois_txt: "A mesma investigação em {d}: o patrimônio líquido de {ex} passa de {a} para {b} no comparativo.",
     abrir_investigacao: "Abrir a investigação →",
     lista_titulo: "Companhias da demonstração",
+    lista_escolha: "Estas {n} companhias foram escolhidas porque tiveram caso público.",
     lista_nota: "Em ordem alfabética. A lista mostra o caso público, nunca o resultado dos sinais.",
     lista_ver_todas: "Ver as {n} companhias",
     lista_ver_menos: "Mostrar só as {n} primeiras",
@@ -203,6 +208,8 @@ export const TEXTOS = {
     r30_alerta_1: "1 dos {n} sinais com limite escrito antes passou do limite.",
     r30_alerta_n: "{d} dos {n} sinais com limite escrito antes passaram do limite.",
     r30_sem_alerta: "Nenhum dos {n} sinais com limite escrito antes passou do limite.",
+    r30_unico_alerta: "O único sinal com limite escrito antes passou do limite.",
+    r30_unico_sem_alerta: "O único sinal com limite escrito antes não passou do limite.",
     r30_nc: "Nenhum sinal com limite pôde ser calculado com o que tinha sido entregue até a data.",
     r30_quer: "O que quer dizer",
     r30_quer_alerta: "Vale olhar estas contas com mais cuidado: o alerta diz onde olhar.",
@@ -215,7 +222,7 @@ export const TEXTOS = {
     r30_dentro: "dentro do limite",
     r30_limite: "limite",
     r30_nc_sinal: "não calculável",
-    r30_caso: "Caso público: {tipo}, com data pública em {d}.",
+    r30_caso: "Caso público desde {d}: {tipo}.",
     r30_caso_sem_data: "Caso público: {tipo}, sem data pública no gabarito.",
     r30_contexto: "O risco e a qualidade financeira são só contexto e não geram alerta: estão no resumo por família, mais abaixo.",
     r30_detalhes: "Ver os detalhes, com as contas e as fontes ↓",
@@ -334,14 +341,16 @@ export const TEXTOS = {
     selo_sem_alerta: "Sem alerta",
     selo_contexto: "Só contexto",
     selo_nao_calculavel: "Não calculável",
-    // Estado do Chiocca (texto aprovado por Roberto em 24/12/2026, docs/estado-do-chiocca-proposta.md, seção a):
+    // Estado do Chiocca (texto aprovado por Roberto em 24 e 25/12/2026, docs/estado-do-chiocca-proposta.md, seção a):
     // os números entram pelos campos entre chaves, do JSON da rota /estado-do-chiocca.
     estado_titulo: "Estado do Chiocca",
     estado_sub: "O que está comprovado, o que não está e o que está em teste.",
     estado_h_e: "O que o Chiocca é",
-    estado_e: "O Chiocca calcula sinais de manipulação contábil para as companhias abertas brasileiras, com os dados abertos da CVM. Cada cálculo usa só a versão da demonstração que era pública na data. Um alerta diz onde olhar nas demonstrações.",
+    estado_e: "O Chiocca é um projeto de pesquisa em detecção de fraude contábil nas companhias abertas brasileiras, com os dados abertos da CVM. Ele calcula sinais de manipulação nas demonstrações, e cada cálculo usa só a versão que era pública na data. Um alerta diz onde olhar.",
+    estado_h_objetivo: "O objetivo",
+    estado_objetivo: "Chegar a um detector comprovado, que mostre, com números testados, quais companhias merecem investigação.",
     estado_h_nao_e: "O que o Chiocca não é",
-    estado_nao_e_1: "Não é acusação: um alerta não diz que houve irregularidade.",
+    estado_nao_e_1: "Não é acusação: um alerta não prova fraude.",
     estado_nao_e_2: "Não é recomendação de investimento.",
     estado_nao_e_3: "Não é ranking: o Chiocca não publica ranking nem lista de companhias em alerta. A demonstração só mostra companhias de casos que já são públicos.",
     estado_h_comprovado: "O que está comprovado",
@@ -361,7 +370,7 @@ export const TEXTOS = {
     estado_et_1: "O estudo 2 testa o mesmo motor (v1), sem nenhuma mudança, nos exercícios de {a} e {b}, que ficaram fora do estudo 1. A lista de alertas foi lacrada em {d}, e só o SHA-256 dela é público. As republicações de {a} já eram públicas nessa data, mas, pela regra do pré-registro, ninguém do projeto as calcula nem olha antes da avaliação. As de {b} só aparecem nas demonstrações de {c}.",
     estado_et_2: "O teste que decide o que o produto mostra é a avaliação secundária do estudo 2, a partir de {d}. Ela compara as empresas em alerta e as fora de alerta pela chance de republicar as demonstrações do ano com diferença relevante no patrimônio líquido ou no lucro, e faz a mesma conta com a regra boba. O teste tem um limite conhecido desde o começo: são poucas republicações esperadas, e uma diferença pequena pode não aparecer no resultado.",
     estado_et_3: "Se o resultado tiver as duas conclusões juntas, \"associação positiva\" e \"o motor separa melhor que a regra boba\", o v1 continua como alerta, com os números do teste ao lado.",
-    estado_et_4: "Em qualquer outro resultado, o v1 deixa de ser alerta quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: \"Não foi comprovado que o motor separa melhor que uma regra simples de endividamento.\"",
+    estado_et_4: "Em qualquer outro resultado, o v1 deixa de ser alerta quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: \"Não foi comprovado que o motor separa melhor que uma regra simples de endividamento.\" Há um caso de borda: se sair \"o motor separa melhor que a regra boba\" sem \"associação positiva\", a frase é outra: \"Não foi comprovado que as empresas em alerta republicam as demonstrações mais que as outras.\"",
     estado_et_5: "A avaliação primária, descritiva, vem depois de {d}, com os casos públicos até {f}, e não muda essa regra. O estudo 2 também testa, à parte, uma segunda versão do motor (v2), que não está no produto.",
     estado_h_selos: "O selo de cada alerta",
     estado_tab_selo: "Selo",
@@ -395,6 +404,7 @@ export const TEXTOS = {
       testado: "Testado: esta regra passou num teste com o critério escrito antes, em dados que ficaram fora do desenvolvimento dela. Os números estão na página Estado do Chiocca.",
     },
     selo_prova_rotulo: "Selo da regra: {s}. Abrir a explicação",
+    selo_prova_v1: "Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1.",
     selo_descricao: "Descrição",
     acima_do_corte_exploratoria: "acima do corte da regra exploratória",
     resumo_exploratoria: "A regra das financeiras não gera alerta: {s} aparece como descrição.",
@@ -545,6 +555,7 @@ export const TEXTOS = {
     demonstracao:
       "Demo mode: search and investigation only accept the companies of the public ground-truth cases (CVM conviction or irregularity admitted by the company).",
     busca_titulo: "See how a listed company stood on a date, from the numbers it published itself",
+    busca_tema: "Research on accounting fraud detection in Brazilian listed companies.",
     busca_ajuda:
       "Search by name, CVM code or CNPJ. Results come in alphabetical order; no list is ranked by alert, percentile or score.",
     busca_campo: "Name, CVM code or CNPJ",
@@ -622,6 +633,7 @@ export const TEXTOS = {
     mudancas: "Changes",
     aviso_destacadas: "{n} accounts with a highlighted difference in the comparative of the {ex} DFP, filed on {d}.",
     aviso_destacada: "1 account with a highlighted difference in the comparative of the {ex} DFP, filed on {d}.",
+    aviso_escala: "Probable scale error by the company: the values change exactly a thousand times between the two sets of statements.",
     ver_mudancas: "See the changes",
     destacadas: "Highlighted in the following year's comparative (R$ million)",
     sem_destacadas: "No highlighted difference in the following year's comparative.",
@@ -689,6 +701,8 @@ export const TEXTOS = {
     tema_escuro_curto: "Dark",
     nav_ficha: "Engine card",
     rodape_repositorio: "Code and documentation on GitHub",
+    rodape_licenca: "CVM open data, under the {odbl} license. Found an error? {issue}.",
+    rodape_issue: "Open an issue on GitHub",
     aviso_rotulo: "Notice",
     aviso_curto: "Statistical signal. Not an accusation or advice.",
     saiba_mais: "Learn more",
@@ -704,6 +718,7 @@ export const TEXTOS = {
     depois_txt: "The same investigation on {d}: {ex} equity goes from {a} to {b} in the comparative.",
     abrir_investigacao: "Open the investigation →",
     lista_titulo: "Companies in the demo",
+    lista_escolha: "These {n} companies were chosen because they had a public case.",
     lista_nota: "In alphabetical order. The list shows the public case, never the signal results.",
     lista_ver_todas: "See all {n} companies",
     lista_ver_menos: "Show only the first {n}",
@@ -729,6 +744,8 @@ export const TEXTOS = {
     r30_alerta_1: "1 of the {n} signals with a limit written beforehand crossed its limit.",
     r30_alerta_n: "{d} of the {n} signals with a limit written beforehand crossed their limits.",
     r30_sem_alerta: "None of the {n} signals with a limit written beforehand crossed its limit.",
+    r30_unico_alerta: "The only signal with a limit written beforehand crossed its limit.",
+    r30_unico_sem_alerta: "The only signal with a limit written beforehand did not cross its limit.",
     r30_nc: "No signal with a limit could be computed from what had been filed by the date.",
     r30_quer: "What it means",
     r30_quer_alerta: "These accounts deserve a closer look: the alert says where to look.",
@@ -741,7 +758,7 @@ export const TEXTOS = {
     r30_dentro: "within the limit",
     r30_limite: "limit",
     r30_nc_sinal: "not computable",
-    r30_caso: "Public case: {tipo}, with a public date of {d}.",
+    r30_caso: "Public case since {d}: {tipo}.",
     r30_caso_sem_data: "Public case: {tipo}, with no public date in the ground truth.",
     r30_contexto: "Financial risk and quality are context only and do not trigger alerts: they are in the summary by family, further down.",
     r30_detalhes: "See the details, with the accounts and sources ↓",
@@ -860,14 +877,16 @@ export const TEXTOS = {
     selo_sem_alerta: "No alert",
     selo_contexto: "Context only",
     selo_nao_calculavel: "Not computable",
-    // State of Chiocca (text approved by Roberto on 2026-12-24, docs/en/state-of-chiocca-proposal.md, section a):
+    // State of Chiocca (text approved by Roberto on 2026-12-24 and 25, docs/en/state-of-chiocca-proposal.md, section a):
     // the numbers come in through the fields in braces, from the JSON of the /estado-do-chiocca route.
     estado_titulo: "State of Chiocca",
     estado_sub: "What is shown, what is not, and what is under test.",
     estado_h_e: "What Chiocca is",
-    estado_e: "Chiocca computes accounting manipulation signals for Brazilian listed companies, from the CVM's open data. Each calculation uses only the version of the financial statements that was public on the date. An alert says where to look in the statements.",
+    estado_e: "Chiocca is a research project on accounting fraud detection in Brazilian listed companies, using the CVM's open data. It computes signals of manipulation in the financial statements, and each calculation uses only the version that was public on the date. An alert says where to look.",
+    estado_h_objetivo: "The goal",
+    estado_objetivo: "To reach a proven detector that shows, with tested numbers, which companies deserve investigation.",
     estado_h_nao_e: "What Chiocca is not",
-    estado_nao_e_1: "It is not an accusation: an alert does not say that any irregularity occurred.",
+    estado_nao_e_1: "It is not an accusation: an alert does not prove fraud.",
     estado_nao_e_2: "It is not investment advice.",
     estado_nao_e_3: "It is not a ranking: Chiocca publishes no ranking and no list of companies in alert. The demo only shows companies from cases that are already public.",
     estado_h_comprovado: "What is shown",
@@ -887,7 +906,7 @@ export const TEXTOS = {
     estado_et_1: "Study 2 tests the same engine (v1), without any change, on fiscal years {a} and {b}, which were left out of study 1. The list of alerts was sealed on {d}, and only its SHA-256 is public. The {a} restatements were already public on that date, but, under the pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those of {b} only appear in the {c} financial statements.",
     estado_et_2: "The test that decides what the product shows is study 2's secondary evaluation, from {d}. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule. The test has a limit known from the start: few restatements are expected, and a small difference may not show up in the result.",
     estado_et_3: "If the result has both conclusions together, \"positive association\" and \"the engine separates better than the naive rule\", v1 stays as an alert, with the test's numbers alongside.",
-    estado_et_4: "In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: \"It was not shown that the engine separates better than a simple leverage rule.\"",
+    estado_et_4: "In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: \"It was not shown that the engine separates better than a simple leverage rule.\" There is an edge case: if the result is \"the engine separates better than the naive rule\" without \"positive association\", the sentence is different: \"It was not shown that the companies in alert restate their financial statements more than the others.\"",
     estado_et_5: "The primary evaluation, which is descriptive, comes after {d}, with the cases public by {f}, and does not change this rule. Study 2 also tests, separately, a second version of the engine (v2), which is not in the product.",
     estado_h_selos: "The badge on each alert",
     estado_tab_selo: "Badge",
@@ -921,6 +940,7 @@ export const TEXTOS = {
       testado: "Tested: this rule passed a test with the criterion written beforehand, on data left out of its development. The numbers are on the State of Chiocca page.",
     },
     selo_prova_rotulo: "Rule badge: {s}. Open the explanation",
+    selo_prova_v1: "About half of the evaluated companies are in alert, and the engine did not beat chance in study 1.",
     selo_descricao: "Description",
     acima_do_corte_exploratoria: "above the exploratory rule's cut-off",
     resumo_exploratoria: "The financial companies' rule raises no alert: {s} shows as description.",
@@ -1059,11 +1079,12 @@ export const TEXTOS = {
 
 export type Textos = (typeof TEXTOS)["pt"];
 
-/** Tipo do caso no gabarito, nas palavras do critério do pré-registro (com a republicação quando houve). É o caso
- * público, nunca um resultado dos sinais. */
+/** Tipo do caso no gabarito (com a republicação quando houve). "Processo da CVM", e não "condenação", porque a decisão
+ * final e a data do julgamento de cada processo ainda não foram conferidas uma a uma (decisão de Roberto de
+ * 25/12/2026). É o caso público, nunca um resultado dos sinais. */
 export const TIPOS_DE_CASO: Record<Idioma, Record<string, string>> = {
-  pt: { processo_cvm: "Condenação da CVM", fraude_confirmada: "Irregularidade admitida pela companhia", republicacao: "Republicação das demonstrações" },
-  en: { processo_cvm: "CVM conviction", fraude_confirmada: "Irregularity admitted by the company", republicacao: "Restated statements" },
+  pt: { processo_cvm: "Processo da CVM", fraude_confirmada: "Irregularidade admitida pela companhia", republicacao: "Republicação das demonstrações" },
+  en: { processo_cvm: "CVM proceeding", fraude_confirmada: "Irregularity admitted by the company", republicacao: "Restated statements" },
 };
 
 /** Troca {chave} pelos valores. */

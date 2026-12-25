@@ -25,7 +25,7 @@ The same logic applies to any other product alert that is in a pre-registered te
 | Alert | Which test it is in | Exit criterion |
 | --- | --- | --- |
 | Engine v1, non-financial companies: M > −1.78; DPO jump in the top decile of the fiscal year; implied interest above the year's average CDI plus 10 p.p. | Study 2: the secondary evaluation, from 2027-05-31 (section 7.2), and the primary, descriptive, after 2030-01-01 (section 7.1) | The one in section 3 of this page |
-| Engine v1, financial companies: weight of non-recurring gains in the top decile of the fiscal year | Study 2: only the primary evaluation, descriptive; the secondary evaluates only non-financial companies (section 2 of the pre-registration) | No pre-registered test with a criterion covers this alert, and none is planned (Roberto's decision of 2026-12-14). When the badge comes in, in January 2027, it becomes description, with the "exploratory" badge; it becomes an alert again only if it passes a pre-registered test. |
+| Engine v1, financial companies: weight of non-recurring gains in the top decile of the fiscal year | Study 2: only the primary evaluation, descriptive; the secondary evaluates only non-financial companies (section 2 of the pre-registration) | No pre-registered test with a criterion covers this alert, and none is planned (Roberto's decision of 2026-12-14). With the badge on the official site, since 2026-12-25, it is description, with the "exploratory" badge, and raises no alert; it becomes an alert again only if it passes a pre-registered test. |
 
 The rest of the investigation raises no alert: accruals, Altman Z'' and Piotroski F (context only), the document excerpts, the material facts and announcements as of the date, and the money map.
 
@@ -41,4 +41,4 @@ Everything is recorded, including what did not pass:
 
 ## 6. The proof badge
 
-Each product alert will show a badge: "tested", "under test" or "exploratory". The badge comes in January 2027, with the "State of Chiocca" page; no code now.
+Each product rule shows a badge: "tested", "under test" or "exploratory". The badge and the [State of Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) page have been on the official site since 2026-12-25, ahead of January 2027, which the policy had set (Roberto's decisions of 2026-12-24 and 2026-12-25). Today, v1's three rules for non-financial companies carry the "under test" badge, and the financial companies' rule, "exploratory"; none carries "tested". Next to v1's badge, the site says: "About half of the evaluated companies are in alert, and the engine did not beat chance in study 1." Each rule's badge comes from the `/estado-do-chiocca` route ([contracts](contracts.md), sections 3 and 6).

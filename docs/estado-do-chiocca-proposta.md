@@ -1,6 +1,6 @@
 # Estado do Chiocca: proposta da página e do selo
 
-> **Escrita em 24/12/2026 como rascunho, a pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. O texto da página e as frases dos selos foram aprovados por Roberto em 24/12/2026, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026, já feitas aqui.** As oito decisões dele, da mesma data, estão na seção e. Ele antecipou o código do selo, que a política deixava para janeiro; a publicação oficial continua dependendo da aprovação dele. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
+> **Escrita em 24/12/2026 como rascunho, a pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. O texto da página e as frases dos selos foram aprovados por Roberto em 24/12/2026, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026, já feitas aqui. Em 25/12/2026, ele aprovou a publicação da página e do selo no site oficial, com as mudanças de texto da mesma data, também já feitas aqui (seção f).** As oito decisões dele de 24/12/2026 estão na seção e. Ele antecipou o código do selo, que a política deixava para janeiro. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
 
 ## a) O texto da página
 
@@ -16,11 +16,15 @@ O que está comprovado, o que não está e o que está em teste.
 
 #### O que o Chiocca é
 
-O Chiocca calcula sinais de manipulação contábil para as companhias abertas brasileiras, com os dados abertos da CVM. Cada cálculo usa só a versão da demonstração que era pública na data. Um alerta diz onde olhar nas demonstrações.
+O Chiocca é um projeto de pesquisa em detecção de fraude contábil nas companhias abertas brasileiras, com os dados abertos da CVM. Ele calcula sinais de manipulação nas demonstrações, e cada cálculo usa só a versão que era pública na data. Um alerta diz onde olhar.
+
+#### O objetivo
+
+Chegar a um detector comprovado, que mostre, com números testados, quais companhias merecem investigação.
 
 #### O que o Chiocca não é
 
-- Não é acusação: um alerta não diz que houve irregularidade.
+- Não é acusação: um alerta não prova fraude.
 - Não é recomendação de investimento.
 - Não é ranking: o Chiocca não publica ranking nem lista de companhias em alerta. A demonstração só mostra companhias de casos que já são públicos.
 
@@ -49,7 +53,7 @@ O estudo 2 testa o mesmo motor (v1), sem nenhuma mudança, nos exercícios de 20
 O teste que decide o que o produto mostra é a avaliação secundária do estudo 2, a partir de 31/05/2027. Ela compara as empresas em alerta e as fora de alerta pela chance de republicar as demonstrações do ano com diferença relevante no patrimônio líquido ou no lucro, e faz a mesma conta com a regra boba. O teste tem um limite conhecido desde o começo: são poucas republicações esperadas, e uma diferença pequena pode não aparecer no resultado.
 
 - Se o resultado tiver as duas conclusões juntas, "associação positiva" e "o motor separa melhor que a regra boba", o v1 continua como alerta, com os números do teste ao lado.
-- Em qualquer outro resultado, o v1 deixa de ser alerta quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento."
+- Em qualquer outro resultado, o v1 deixa de ser alerta quando o resultado for publicado. Os sinais continuam visíveis como descrição, com esta frase: "Não foi comprovado que o motor separa melhor que uma regra simples de endividamento." Há um caso de borda: se sair "o motor separa melhor que a regra boba" sem "associação positiva", a frase é outra: "Não foi comprovado que as empresas em alerta republicam as demonstrações mais que as outras."
 
 A avaliação primária, descritiva, vem depois de 01/01/2030, com os casos públicos até 31/12/2029, e não muda essa regra. O estudo 2 também testa, à parte, uma segunda versão do motor (v2), que não está no produto.
 
@@ -57,7 +61,7 @@ A avaliação primária, descritiva, vem depois de 01/01/2030, com os casos púb
 
 | Selo | Onde está hoje | O que quer dizer |
 | --- | --- | --- |
-| Em teste | O alerta do motor v1 nas não financeiras | Está no estudo 2, com o critério escrito antes; o resultado diz se ele continua como alerta |
+| Em teste | O alerta do motor v1 nas não financeiras. Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1. | Está no estudo 2, com o critério escrito antes; o resultado diz se ele continua como alerta |
 | Exploratório | A regra das financeiras (peso de ganhos não recorrentes) | Nenhum teste pré-registrado a cobre; aparece como descrição e não gera alerta |
 | Testado | Nenhum alerta, hoje | Passou num teste com o critério escrito antes, em dados que ficaram fora do desenvolvimento dele |
 
@@ -118,7 +122,9 @@ Os componentes do M-score e o lucro que não vira caixa não têm regra própria
 4. Na página "Estado do Chiocca", na tabela dos selos.
 5. Na API, na rota nova `/api/v1/estado-do-chiocca`, com o selo de cada regra (seção c).
 
-O selo não aparece na tabela das regras de "Como o motor foi testado", que continua como registro do estudo 1; a página ganha só uma linha com o link para "Estado do Chiocca". No código, o componente se chama `SeloDeProva`, para não se confundir com o `Selo` que já existe (o do estado do alerta).
+O selo não aparece na tabela das regras de "Como o motor foi testado", que continua como registro do estudo 1; a página ganha só uma linha com o link para "Estado do Chiocca": "O selo de cada alerta de hoje e o que está em teste estão em Estado do Chiocca." (texto aprovado por Roberto em 25/12/2026). O nome do botão do selo, para o leitor de tela, também foi aprovado em 25/12/2026: "Selo da regra: Em teste. Abrir a explicação", com o nome do selo que for. No código, o componente se chama `SeloDeProva`, para não se confundir com o `Selo` que já existe (o do estado do alerta).
+
+**Ao lado do selo do v1** (decisão de Roberto de 25/12/2026), nos dois resumos da investigação, na tabela da página "Estado do Chiocca" e, no selo de cada regra, na explicação que ele abre: "Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1."
 
 **A frase que explica cada selo** (ao passar o mouse ou tocar no selo, e na página):
 
@@ -227,3 +233,15 @@ Roberto antecipou para 24/12/2026 o código do selo, que a política deixava par
 6. As datas vão para um JSON próprio, com o documento e a seção de cada uma e um teste contra o pré-registro.
 7. O README ganha os links da página e da política, só na rodada da publicação oficial.
 8. As seções 4 e 6 da política são atualizadas na mesma rodada.
+
+## f) O que entrou com a publicação de 25/12/2026
+
+Por decisão de Roberto de 25/12/2026, a página e o selo vão para o site oficial com estas mudanças:
+
+- na página: o texto novo de "O que o Chiocca é", a seção "O objetivo", a frase "Não é acusação: um alerta não prova fraude." e, em "Em qualquer outro resultado", a frase do caso de borda, que já estava na política, seção 3;
+- a frase ao lado do selo do v1 (seção b);
+- na página inicial: "Pesquisa em detecção de fraude contábil nas companhias abertas brasileiras." e "Estas 32 companhias foram escolhidas porque tiveram caso público.", com o número contado na demonstração;
+- o tipo do caso: "Processo da CVM", no lugar de "Condenação da CVM", porque a decisão final e a data do julgamento de cada processo ainda não foram conferidas uma a uma; e a frase "Caso público desde {data}: {tipo}.";
+- o aviso de provável erro de escala da companhia, calculado na tela, quando todas as contas destacadas no comparativo mudam exatamente mil vezes;
+- no rodapé, a licença dos dados e o pedido para avisar de erros;
+- acertos: a frase para um sinal só, a sigla CVM em maiúsculas no meio da frase e o topo em duas linhas no tablet.

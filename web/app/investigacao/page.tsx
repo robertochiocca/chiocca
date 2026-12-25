@@ -18,6 +18,7 @@ import Resumo30 from "@/components/Resumo30";
 import { CartaoMScore, CartaoSinal } from "@/components/Sinais";
 import TextoComLinks from "@/components/TextoComLinks";
 import { api, FalhaApi, MODO_ESTATICO } from "@/lib/api";
+import { erroDeEscala } from "@/lib/escala.mjs";
 import { data as fdata, inteiro, milhoes } from "@/lib/formato";
 import { useIdioma } from "@/lib/idioma";
 import { DATA_MAXIMA, dataValida, exercicioValido, ULTIMO_EXERCICIO_LIBERADO } from "@/lib/limites.mjs";
@@ -93,6 +94,7 @@ function Pagina() {
   const e0 = inv.exercicios[0];
   const pa = inv.parecer_e_auditor;
   const mud = inv.mudancas;
+  const escala = erroDeEscala(mud.comparativo_destacadas);
   const confs = inv.qualidade_dos_dados.conferencias.filter((c) => c.resultado !== "nao_aplicavel");
   const falhas = confs.filter((c) => c.resultado === "falhou");
   const entrada = demo?.empresas.find((x) => x.cd_cvm === inv.empresa.cd_cvm) ?? null;
@@ -144,7 +146,7 @@ function Pagina() {
             ex: e0.exercicio + 1,
             d: fdata(mud.comparativo_destacadas[0].dt_receb_seguinte, idioma),
           })}{" "}
-          <a href="#mudancas">{t.ver_mudancas}</a>
+          {escala && <strong>{t.aviso_escala}</strong>} <a href="#mudancas">{t.ver_mudancas}</a>
         </p>
       )}
       <p className="documento-usado">
@@ -239,6 +241,7 @@ function Pagina() {
               ) : (
                 <>
                   <p className="rotulo">{t.destacadas}</p>
+                  {escala && <p className="aviso-escala">{t.aviso_escala}</p>}
                   {mud.comparativo_destacadas.length ? (
                     <Diferencas lista={mud.comparativo_destacadas} idioma={idioma} t={t} />
                   ) : (

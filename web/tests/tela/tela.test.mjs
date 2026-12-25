@@ -136,6 +136,15 @@ for (const idioma of ["pt", "en"]) {
     const rodape = await p.locator("footer a").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
     assert.ok(rodape.includes("https://github.com/robertochiocca/chiocca"));
     assert.ok(rodape.some((h) => /ficha-do-motor\.md|engine-card\.md/.test(h)));
+    // a licença dos dados e o pedido para avisar de erros (25/12/2026), com os dois links
+    assert.equal(
+      await texto(p.locator("footer .rodape-licenca")),
+      pt
+        ? "CVM open data, under the ODbL license. Found an error? Open an issue on GitHub."
+        : "Dados abertos da CVM, sob a licença ODbL. Achou um erro? Abra uma Issue no GitHub.",
+    );
+    assert.ok(rodape.includes("https://github.com/robertochiocca/chiocca/issues"));
+    assert.ok(rodape.includes("https://opendatacommons.org/licenses/odbl/"));
     await contexto.close();
   });
 
@@ -146,6 +155,12 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(
       await texto(p.locator("h1")),
       pt ? "Veja como uma companhia aberta estava numa data, pelos números que ela mesma publicou" : "See how a listed company stood on a date, from the numbers it published itself",
+    );
+    // o tema do projeto logo abaixo do título, e por que estas companhias (decisão de Roberto de 25/12/2026)
+    assert.equal(await texto(p.locator(".abertura p")), TEMA[idioma].busca_tema);
+    assert.match(
+      await texto(p.locator("section[aria-labelledby=titulo-lista]")),
+      pt ? /Estas 2 companhias foram escolhidas porque tiveram caso público\./ : /These 2 companies were chosen because they had a public case\./,
     );
     // mudança 1 da proposta de UX: a busca logo abaixo do título, com a nota da demonstração, e "o que é um alerta" em
     // três passos, os dois na primeira tela do computador
@@ -178,7 +193,7 @@ for (const idioma of ["pt", "en"]) {
       linhas[0],
       pt ? "Americanas S.A. Irregularidade admitida pela companhia Data pública: 11/01/2023 Período afetado: 2021" : "Americanas S.A. Irregularity admitted by the company Public date: 2023-01-11 Affected period: 2021",
     );
-    assert.match(linhas[1], pt ? /^Empresa Cem S\.A\. Condenação da CVM .*Período afetado: / : /^Empresa Cem S\.A\. CVM conviction .*Affected period: /);
+    assert.match(linhas[1], pt ? /^Empresa Cem S\.A\. Processo da CVM .*Período afetado: / : /^Empresa Cem S\.A\. CVM proceeding .*Affected period: /);
     assert.equal(await p.locator(".linha-companhia .etiqueta-info").count(), 0, "nenhum caso da fixture termina antes de 2010");
     assert.doesNotMatch(linhas.join(" "), /alerta|alert|percentil|percentile|escore|score/i);
     // busca: concordância no singular
@@ -250,10 +265,11 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(await r30.evaluate((n) => n.nextElementSibling?.className), "datas-e-acoes");
     assert.equal(
       await texto(r30.locator(".resumo-30-frase")),
-      // o selo da prova da regra ("Em teste") vem ao lado do selo do estado (decisões de Roberto de 24/12/2026)
+      // o selo da prova da regra ("Em teste") vem ao lado do selo do estado (decisões de Roberto de 24/12/2026), com a
+      // frase do estudo 1 (decisão de 25/12/2026)
       pt
-        ? "Em alerta Em teste 1 dos 3 sinais com limite escrito antes passou do limite."
-        : "Alert Under test 1 of the 3 signals with a limit written beforehand crossed its limit.",
+        ? "Em alerta Em teste 1 dos 3 sinais com limite escrito antes passou do limite. Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1."
+        : "Alert Under test 1 of the 3 signals with a limit written beforehand crossed its limit. About half of the evaluated companies are in alert, and the engine did not beat chance in study 1.",
     );
     assert.deepEqual(
       (await r30.locator(".regua-sinal").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim()),
@@ -279,8 +295,8 @@ for (const idioma of ["pt", "en"]) {
     assert.equal(
       await texto(r30.locator(".resumo-30-caso")),
       pt
-        ? "Caso público: irregularidade admitida pela companhia, com data pública em 11/01/2023. O exercício 2021 está dentro do período afetado."
-        : "Public case: irregularity admitted by the company, with a public date of 2023-01-11. Fiscal year 2021 is inside the affected period.",
+        ? "Caso público desde 11/01/2023: irregularidade admitida pela companhia. O exercício 2021 está dentro do período afetado."
+        : "Public case since 2023-01-11: irregularity admitted by the company. Fiscal year 2021 is inside the affected period.",
     );
     assert.equal(await r30.locator('a[href="#resumo"]').count(), 1);
     // o aviso de diferenças logo abaixo do cabeçalho, com link para a seção
@@ -630,10 +646,24 @@ for (const idioma of ["pt", "en"]) {
     // a palavra do tema só nas frases listadas (web/tests/contrato/frases_do_tema.json), uma vez cada
     const semTema = Object.values(TEMA[idioma]).reduce((s, frase) => s.replace(frase, ""), main);
     assert.doesNotMatch(semTema, /fraude|fraud|\{[a-z]\}/i);
+    assert.match(main, pt ? /O objetivo Chegar a um detector comprovado/ : /The goal To reach a proven detector/);
+    // o caso de borda da política, com a frase dele
+    assert.match(
+      main,
+      pt
+        ? /sem "associação positiva", a frase é outra: "Não foi comprovado que as empresas em alerta republicam as demonstrações mais que as outras\."/
+        : /without "positive association", the sentence is different: "It was not shown that the companies in alert restate their financial statements more than the others\."/,
+    );
     // os selos: a regra das financeiras é "Exploratório", nunca "Em teste"; "Testado" em nenhum alerta, hoje
     const selos = (await p.locator("table").first().locator("tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
     assert.equal(selos.length, 3);
-    assert.match(selos[0], pt ? /^Em teste .*não financeiras/ : /^Under test .*non-financial/);
+    assert.match(
+      selos[0],
+      pt
+        ? /^Em teste .*não financeiras Cerca de metade das empresas avaliadas fica em alerta, e o motor não superou o acaso no estudo 1\./
+        : /^Under test .*non-financial companies About half of the evaluated companies are in alert, and the engine did not beat chance in study 1\./,
+    );
+    assert.doesNotMatch(selos.slice(1).join(" "), pt ? /Cerca de metade/ : /About half/);
     assert.match(selos[1], pt ? /^Exploratório .*financeiras/ : /^Exploratory .*financial/);
     assert.doesNotMatch(selos[1], pt ? /não financeiras/ : /non-financial/);
     assert.match(selos[2], pt ? /^Testado Nenhum alerta, hoje/ : /^Tested No alert, today/);
@@ -678,6 +708,7 @@ for (const idioma of ["pt", "en"]) {
     assert.ok((await p.locator(".selo-descricao").count()) >= 1);
     assert.ok((await p.locator(".selo-prova-exploratorio").count()) >= 1);
     assert.equal(await p.locator(".selo-prova-em_teste").count(), 0);
+    assert.equal(await p.locator(".nota-do-selo").count(), 0, "a frase do selo do v1 numa financeira");
     assert.match(
       await texto(p.locator(".resumo-30 .resumo-30-frase")),
       pt ? /A regra das financeiras não gera alerta/ : /The financial companies' rule raises no alert/,
@@ -694,6 +725,67 @@ for (const idioma of ["pt", "en"]) {
     );
     assert.deepEqual(await violacoesSerias(p, "financeira"), []);
     assert.deepEqual(erros, []);
+    await contexto.close();
+  });
+
+  test(`no tablet, o topo em no máximo duas linhas, com a navegação inteira (${idioma})`, async () => {
+    for (const width of [768, 820, 1024]) {
+      const { p, contexto } = await pagina(idioma, { viewport: { width, height: 1180 } });
+      await abrir(p, "/", ".linha-companhia");
+      const partes = await p
+        .locator("header.topo .logo, header.topo .nav-principal a, header.topo .controles > *")
+        .evaluateAll((ns) => ns.map((n) => n.getBoundingClientRect()).map((r) => Math.round((r.top + r.bottom) / 2)));
+      assert.equal(partes.length, 1 + 5 + 2);
+      const linhas = partes.sort((a, b) => a - b).filter((y, i, ys) => i === 0 || y - ys[i - 1] > 12).length;
+      assert.ok(linhas <= 2, `topo em ${linhas} linhas em ${width} px`);
+      const topo = await p.locator("header.topo").boundingBox();
+      assert.ok(topo.height <= 112, `topo com ${topo.height} px em ${width} px`);
+      assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= width, `a página passa da largura em ${width} px`);
+      await contexto.close();
+    }
+  });
+
+  test(`o provável erro de escala da companhia: o aviso no topo e na seção das mudanças, só quando todas as contas mudam mil vezes (${idioma})`, async () => {
+    // a investigação do exemplo, com as contas destacadas trocadas: todas mil vezes; depois, uma delas fora da regra
+    const { p, contexto, erros } = await pagina(idioma);
+    const inv = JSON.parse(readFileSync(join(RAIZ, "docs", "exemplos", `americanas_2021_em_2024-12-31_${idioma}.json`), "utf-8"));
+    const mil = inv.mudancas.comparativo_destacadas.map((x) => ({ ...x, valor_comparativo: x.valor * 1000, diferenca: x.valor * 999 }));
+    const aviso = pt
+      ? "Provável erro de escala da companhia: os valores mudam exatamente mil vezes entre as duas demonstrações."
+      : "Probable scale error by the company: the values change exactly a thousand times between the two sets of statements.";
+    let destacadas = mil;
+    await p.route(`**/investigacoes/20990/2021/2024-12-31/${idioma}.json`, (r) =>
+      r.fulfill({ contentType: "application/json", body: JSON.stringify({ ...inv, mudancas: { ...inv.mudancas, comparativo_destacadas: destacadas } }) }),
+    );
+    await abrir(p, INV_2024, "#mudancas");
+    assert.ok((await texto(p.locator(".aviso-topo"))).includes(aviso));
+    assert.equal(await texto(p.locator("#mudancas .aviso-escala")), aviso);
+    destacadas = [...mil.slice(1), inv.mudancas.comparativo_destacadas[0]];
+    await abrir(p, INV_2024, "#mudancas");
+    assert.ok(!(await texto(p.locator("main"))).includes(aviso));
+    assert.deepEqual(erros, []);
+    await contexto.close();
+  });
+
+  test(`um sinal só com limite: "o único sinal", nunca "nenhum dos 1 sinais" (${idioma})`, async () => {
+    const { p, contexto } = await pagina(idioma);
+    const inv = JSON.parse(readFileSync(join(RAIZ, "docs", "exemplos", `americanas_2021_em_2024-12-31_${idioma}.json`), "utf-8"));
+    let sinal = "dpo"; // dentro do limite; o M-score passou
+    await p.route(`**/investigacoes/20990/2021/2024-12-31/${idioma}.json`, (r) => {
+      const so = inv.achados.possivel_manipulacao.filter((a) => a.componente_de || !a.regra || a.sinal === sinal);
+      return r.fulfill({ contentType: "application/json", body: JSON.stringify({ ...inv, achados: { ...inv.achados, possivel_manipulacao: so } }) });
+    });
+    await abrir(p, INV_2024, ".resumo-30");
+    assert.match(
+      await texto(p.locator(".resumo-30 .resumo-30-frase")),
+      pt ? /O único sinal com limite escrito antes não passou do limite\./ : /The only signal with a limit written beforehand did not cross its limit\./,
+    );
+    sinal = "mscore";
+    await abrir(p, INV_2024, ".resumo-30");
+    assert.match(
+      await texto(p.locator(".resumo-30 .resumo-30-frase")),
+      pt ? /O único sinal com limite escrito antes passou do limite\./ : /The only signal with a limit written beforehand crossed its limit\./,
+    );
     await contexto.close();
   });
 

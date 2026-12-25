@@ -1,6 +1,6 @@
 # State of Chiocca: proposal for the page and the badge
 
-> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here.** His eight decisions, of the same date, are in section e. He brought forward the badge code, which the policy left for January; the official publication still depends on his approval. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
+> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
 
 ## a) The page text
 
@@ -16,11 +16,15 @@ What is shown, what is not, and what is under test.
 
 #### What Chiocca is
 
-Chiocca computes accounting manipulation signals for Brazilian listed companies, from the CVM's open data. Each calculation uses only the version of the financial statements that was public on the date. An alert says where to look in the statements.
+Chiocca is a research project on accounting fraud detection in Brazilian listed companies, using the CVM's open data. It computes signals of manipulation in the financial statements, and each calculation uses only the version that was public on the date. An alert says where to look.
+
+#### The goal
+
+To reach a proven detector that shows, with tested numbers, which companies deserve investigation.
 
 #### What Chiocca is not
 
-- It is not an accusation: an alert does not say that any irregularity occurred.
+- It is not an accusation: an alert does not prove fraud.
 - It is not investment advice.
 - It is not a ranking: Chiocca publishes no ranking and no list of companies in alert. The demo only shows companies from cases that are already public.
 
@@ -49,7 +53,7 @@ Study 2 tests the same engine (v1), without any change, on fiscal years 2024 and
 The test that decides what the product shows is study 2's secondary evaluation, from 2027-05-31. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule. The test has a limit known from the start: few restatements are expected, and a small difference may not show up in the result.
 
 - If the result has both conclusions together, "positive association" and "the engine separates better than the naive rule", v1 stays as an alert, with the test's numbers alongside.
-- In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule."
+- In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule." There is an edge case: if the result is "the engine separates better than the naive rule" without "positive association", the sentence is different: "It was not shown that the companies in alert restate their financial statements more than the others."
 
 The primary evaluation, which is descriptive, comes after 2030-01-01, with the cases public by 2029-12-31, and does not change this rule. Study 2 also tests, separately, a second version of the engine (v2), which is not in the product.
 
@@ -57,7 +61,7 @@ The primary evaluation, which is descriptive, comes after 2030-01-01, with the c
 
 | Badge | Where it is today | What it means |
 | --- | --- | --- |
-| Under test | Engine v1's alert for non-financial companies | It is in study 2, with the criterion written beforehand; the result says whether it stays as an alert |
+| Under test | Engine v1's alert for non-financial companies. About half of the evaluated companies are in alert, and the engine did not beat chance in study 1. | It is in study 2, with the criterion written beforehand; the result says whether it stays as an alert |
 | Exploratory | The financial companies' rule (weight of non-recurring gains) | No pre-registered test covers it; it shows as description and raises no alert |
 | Tested | No alert, today | It passed a test with the criterion written beforehand, on data left out of its development |
 
@@ -118,7 +122,9 @@ The M-score components and earnings that do not turn into cash have no rule of t
 4. On the "State of Chiocca" page, in the badge table.
 5. In the API, on the new route `/api/v1/estado-do-chiocca`, with each rule's badge (section c).
 
-The badge does not appear in the rules table of "How the engine was tested", which stays as study 1's record; that page only gets one line with the link to "State of Chiocca". In the code, the component is called `SeloDeProva`, so it is not confused with the existing `Selo` (the alert-state one).
+The badge does not appear in the rules table of "How the engine was tested", which stays as study 1's record; that page only gets one line with the link to "State of Chiocca": "Each current alert's badge and what is under test are on State of Chiocca." (text approved by Roberto on 2026-12-25). The badge button's name, for screen readers, was also approved on 2026-12-25: "Rule badge: Under test. Open the explanation", with the name of whichever badge it is. In the code, the component is called `SeloDeProva`, so it is not confused with the existing `Selo` (the alert-state one).
+
+**Next to v1's badge** (Roberto's decision of 2026-12-25), in the investigation's two summaries, in the table of the "State of Chiocca" page and, on each rule's badge, in the explanation it opens: "About half of the evaluated companies are in alert, and the engine did not beat chance in study 1."
 
 **The sentence that explains each badge** (on hovering over or tapping the badge, and on the page):
 
@@ -227,3 +233,15 @@ Roberto brought forward to 2026-12-24 the badge code, which the policy left for 
 6. The dates go into a JSON of their own, with each one's document and section and a test against the pre-registration.
 7. The README gets the links to the page and to the policy, only in the official publication round.
 8. Sections 4 and 6 of the policy are updated in the same round.
+
+## f) What came in with the publication of 2026-12-25
+
+By Roberto's decision of 2026-12-25, the page and the badge go to the official site with these changes:
+
+- on the page: the new text of "What Chiocca is", the section "The goal", the sentence "It is not an accusation: an alert does not prove fraud." and, under "In any other result", the edge-case sentence, which was already in the policy, section 3;
+- the sentence next to v1's badge (section b);
+- on the home page: "Research on accounting fraud detection in Brazilian listed companies." and "These 32 companies were chosen because they had a public case.", with the number counted in the demo;
+- the case type: "CVM proceeding", in place of "CVM conviction", because each proceeding's final decision and judgment date have not yet been checked one by one; and the sentence "Public case since {date}: {type}.";
+- the notice of a probable scale error by the company, computed on the screen, when all the accounts highlighted in the comparative change exactly a thousand times;
+- in the footer, the data license and the request to report errors;
+- fixes: the sentence for a single signal, the acronym CVM in capitals in the middle of the sentence, and the header on two lines on tablets.
