@@ -472,7 +472,8 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "entram uma de cada vez, e a despesa financeira fica igual por desenho: quem também esconde o juro não "
             "aparece aqui. O resultado não escolhe, não descarta e não muda sinal nenhum. Nada disto vale "
             "automaticamente para os EUA.",
-            "**Para Roberto:** a decisão sobre este resultado é de Roberto.",
+            '**Decisão de Roberto de 25/12/2026:** fica sem marca de "reagir". Os números aparecem lado a lado, '
+            "porque escolher a marca depois do resultado não vale.",
         ],
     },
     "en": {
@@ -518,7 +519,8 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "in one at a time, and the financial expense stays the same by design: whoever also hides the interest "
             "does not appear here. The result does not choose, discard or change any signal. None of this "
             "automatically holds for the US.",
-            "**For Roberto:** the decision on this result is Roberto's.",
+            '**Roberto\'s decision of 2026-12-25:** no mark of "reacting" is set. The numbers appear side by side, '
+            "because choosing the mark after the result does not count.",
         ],
     },
 }

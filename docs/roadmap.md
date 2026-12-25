@@ -7,6 +7,7 @@ O plano é de Roberto, de 25/12/2026, e entrou no lugar do que estava vencido aq
 O Chiocca existe para achar fraude contábil. Daqui para a frente: frenético na busca, duro na prova.
 
 - Toda sessão de trabalho tem de ter pelo menos um item que melhore a busca ou a prova.
+- A prioridade desde 25/12/2026, por decisão de Roberto: o v1 não mostrou ligação com as quedas, e o v3 e os dados novos passam a ser a prioridade.
 - As fichas do laboratório vêm em pacote: Roberto aprova várias de uma vez, e elas rodam em fila, uma por vez.
 - Regra nova só por erro que já aconteceu. Documento novo só se servir a um experimento, a uma autópsia ou substituir um antigo.
 - O que não muda: nenhum teste é afrouxado para passar, nenhum resultado é escondido, e nenhuma companhia que só tem alerta é chamada de fraudulenta. O estudo 1, o v1, o v2, os registros, os carimbos e o lacre ficam como estão.
@@ -18,7 +19,7 @@ O Chiocca existe para achar fraude contábil. Daqui para a frente: frenético na
 | 1 | O v1 não se separa do acaso: 7 de 13 casos, contra 7,37 esperados. | Testá-lo já nas republicações de 2010 a 2022 e construir o v3. | Testado: não apareceu ligação do alerta com as quedas ([BR-EXP-002](laboratorio/brasil/relatorios/BR-EXP-002-v1.md)). Pela leitura escrita antes, o v3 precisa de outros sinais. |
 | 2 | Metade das empresa-anos fica em alerta, e 59,8% desses alertas vêm só do juro implícito. | Orçamento fixo por ano e sinais medidos em dinheiro sobre o ativo. | Na ficha do [BR-EXP-003](laboratorio/brasil/BR-EXP-003-v1.md), à espera da aprovação de Roberto. |
 | 3 | O teste de 2027 é mais fraco do que o escrito: a taxa de 4,7% foi contada em todas as companhias e com a última versão. | Refazer a taxa e o poder e registrar por emenda. | Refeitos. A emenda 7 é um [rascunho](estudo-2-emenda-7-rascunho.md), à espera da aprovação de Roberto. |
-| 4 | O desfecho está sujo: há republicação que é só erro de escala, com o patrimônio mudando exatamente mil vezes. | Separar erro de escala, quedas e aumentos, e avisar no produto. | Feito. |
+| 4 | O desfecho está sujo: há republicação que é só erro de escala, com o patrimônio mudando exatamente mil vezes. | Separar erro de escala, quedas e aumentos, e avisar no produto. | Feito. Por decisão de Roberto, a conta do erro de escala fica a exata, sem folga. |
 | 5 | O site dizia "Condenação da CVM" sem a decisão final conferida. | "Processo da CVM" agora, e uma tabela conferida por Roberto depois. | O rótulo novo está no ar. A tabela está em branco, para Roberto preencher. |
 | 6 | Havia nomes de pessoas no histórico do `dados-brutos`. | Limpar o histórico. | Limpo. Falta o suporte do GitHub apagar os commits antigos. |
 | 7 | Quem é de fora não repetia os testes. | Testes presos ao commit do inventário. | Feito. |
@@ -31,7 +32,7 @@ A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
 
 - **Fase 0, até 05/01/2027:** consertar o que é público. Sai dela: o site corrigido, o histórico limpo, o README e o PR 27.
 - **Fase 1, até 20/01/2027:** medir o que já temos. Sai dela: o BR-EXP-002, o poder corrigido, a regra boba ao lado do acaso e o rascunho da emenda 7.
-- **Fase 2, até 28/02/2027:** caçar sinais. Sai dela: o BR-EXP-003, o 004 e o 005. O [004](laboratorio/brasil/relatorios/BR-EXP-004-v1.md) rodou em 25/12/2026.
+- **Fase 2, até 28/02/2027:** caçar sinais. Sai dela: o BR-EXP-003, o 004 e o 005. O [004](laboratorio/brasil/relatorios/BR-EXP-004-v1.md) rodou em 25/12/2026, e o 005 foi engavetado no mesmo dia: ele explica os alarmes do v1, e o v3 não parte dele.
 - **Fase 3, uma por mês a partir de janeiro de 2027:** autópsias de casos públicos, começando pela Americanas. É texto com o que o produto já mostra, não é a metamorfose forense.
 - **Fase 4:** a confirmação dos EUA (o [resultado do primeiro estudo](eua-resultado.md) é de 29/11/2026). Roberto lê até 15/03/2027; congelamento e carimbo até 31/03/2027.
 - **Fase 5, de março a 15/05/2027:** o motor v3 e o pré-registro do estudo 3, carimbado antes de 31/05/2027.

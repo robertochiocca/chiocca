@@ -323,6 +323,7 @@ No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-1
   - **The rehearsal found a second gap:** the step that completes the store, which since 2026-12-20 (`4c683b3`) uses only stored tables, asks for a version that had never been stored, version 1 of a 2023 DFP, delivered on 2024-07-08, inside the seal. It was downloaded and stored on 2026-12-25, before any use (commit `bc22675` of `dados-brutos`).
   - **Rehearsal of the whole job, after the two corrections** (2026-12-25, in a new clone, in the workflow's order, only with stored copies and with the network off): every step after the installation passed. Study 1's company-by-company result came out equal to the stored one, byte for byte (6,938 non-financial company-years and 517 financial), and the BR-12 count is that of the previous runs (1,272 candidates, 1,252 with the DVA in both years and 0 with different accounts). In the tests, which ran here in three parts at the same time, 1,773 passed, 14 were skipped with the reason written and none failed ([rehearsal log](../../auditoria/ensaio-job-manual-2026-12-25.log), in Portuguese). The 192 files of the reader's documents came from the stored copies; in the job, they are downloaded from ENET.
   - **What is missing:** a whole run on GitHub. The agent did not trigger the job again, because the request was for one run. The reader step downloads 96 documents from the CVM, and on 2026-12-25 its site refused about one third of the requests made from this environment (HTTP 403). If that happens again on GitHub, the job stops at that step, without it being an error of Chiocca's.
+  - **Accepted by Roberto on 2026-12-25:** the fix of the job and the downloaded table. The request is to trigger the job once on `main`, already fixed, and to report if the CVM site refuses the downloads, without repeating on the same day.
   - **Study 1 does not depend on this job:** the monthly check redoes it by another path. On 2026-12-25, after the rewrite of `dados-brutos`, the code on `main` found in it the 29 inputs and the 364 ENET tables, all with the registered SHA-256.
 
 ### BR-18 · The ENET tables used by study 1 on 2026-11-07 were never kept
@@ -377,8 +378,8 @@ No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-1
 - **Impact:** whoever has already seen how the auditor's report links to the restatement cannot test it on the same fiscal years as if it were the first time, because the choice of the signal, the calculation and the cut-off would already know the answer. No registered number changes: the auditor's report is not in the signals of v1 or v2, and it is not a candidate in any card of the Brazil lab.
 - **Roberto's decision (2026-12-25):** the auditor's report can only be tested on new fiscal years.
 - **Where this is written for whoever writes a card:** in the [Brazil lab](../brazil-lab.md) queue, under "Parked, without a card".
-- **Open point, for Roberto:** the message does not say which fiscal years the review covered. Only with that written can a card with the auditor's report say which ones are new.
-- **Status:** registered; the limit holds until there are new fiscal years.
+- **The fiscal years of the review (Roberto, 2026-12-25, in the reply to the report of the same day):** The external review covered fiscal years 2010 to 2022. New fiscal years are those from 2023 on.
+- **Status:** registered; a card with the auditor's report can only use fiscal years from 2023 on.
 - **Frozen studies affected:** none.
 
 ## LOW severity

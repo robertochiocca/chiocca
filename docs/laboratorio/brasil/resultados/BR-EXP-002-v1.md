@@ -4,7 +4,7 @@
 
 ## A resposta
 
-**Não ligado.** As companhias em alerta do v1 não têm mais quedas na DFP seguinte que as outras, além do erro da conta, nem dentro dos decis de alavancagem nem sem eles. Pela leitura escrita antes, o v3 precisa de outros sinais.
+**Não apareceu ligação.** As companhias em alerta do v1 não têm mais quedas na DFP seguinte que as outras, além do erro da conta, nem dentro dos decis de alavancagem nem sem eles. Pela leitura escrita antes, o v3 precisa de outros sinais.
 
 **O controle não decide.** Com 71 só aumentos, a conta não diz se o alerta se liga a eles tanto quanto às quedas.
 
@@ -12,14 +12,14 @@ Dentro dos decis, a taxa de quedas das em alerta menos a das outras (a DR) é de
 
 ## A medida principal, nas quatro formas de contar
 
-A queda é a republicação que diminui o patrimônio ou o lucro na DFP seguinte. A DR é a média das diferenças de taxa dos decis de alavancagem, ponderada pelo tamanho de cada decil. O erro é o de 10.000 reamostragens de companhias que refazem os decis (semente `20261225`), e z é a DR dividida pelo erro. É ligado se z passa de 1,645 mesmo dividido pelo maior fator, e não ligado se não passa nem dividido pelo menor (os fatores estão adiante).
+A queda é a republicação que diminui o patrimônio ou o lucro na DFP seguinte. A DR é a média das diferenças de taxa dos decis de alavancagem, ponderada pelo tamanho de cada decil. O erro é o de 10.000 reamostragens de companhias que refazem os decis (semente `20261225`), e z é a DR dividida pelo erro. Aparece ligação se z passa de 1,645 mesmo dividido pelo maior fator, e não aparece se ele não passa nem dividido pelo menor (os fatores estão adiante).
 
 | Forma de contar | Empresa-anos | Companhias | Em alerta | Republicações | Republicações em alerta | Estratos de fora | DR | Intervalo de 95% | z | Leitura |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| a da confirmação dos EUA | 5.623 | 807 | 2.816 | 169 | 93 | 0 | +0,58 p.p. | [-0,28 p.p.; +1,45 p.p.] | 1,32 | não ligado |
-| sem as empresa-anos com erro de escala | 5.588 | 806 | 2.801 | 169 | 93 | 0 | +0,58 p.p. | [-0,31 p.p.; +1,46 p.p.] | 1,28 | não ligado |
-| o erro de escala com folga de 0,5% | 5.623 | 807 | 2.816 | 166 | — | 0 | — | — | — | não ligado |
-| cada exercício e decil como uma célula | 5.623 | 807 | 2.816 | 169 | 93 | 0 | +0,71 p.p. | [-0,20 p.p.; +1,63 p.p.] | 1,53 | não ligado |
+| a da confirmação dos EUA | 5.623 | 807 | 2.816 | 169 | 93 | 0 | +0,58 p.p. | [-0,28 p.p.; +1,45 p.p.] | 1,32 | não apareceu ligação |
+| sem as empresa-anos com erro de escala | 5.588 | 806 | 2.801 | 169 | 93 | 0 | +0,58 p.p. | [-0,31 p.p.; +1,46 p.p.] | 1,28 | não apareceu ligação |
+| o erro de escala com folga de 0,5% | 5.623 | 807 | 2.816 | 166 | — | 0 | — | — | — | não apareceu ligação |
+| cada exercício e decil como uma célula | 5.623 | 807 | 2.816 | 169 | 93 | 0 | +0,71 p.p. | [-0,20 p.p.; +1,63 p.p.] | 1,53 | não apareceu ligação |
 
 Um estrato (o decil, o exercício ou o par dos dois) fica de fora quando todas as empresa-anos dele estão em alerta ou nenhuma está.
 
@@ -31,8 +31,8 @@ A mesma conta sem separar pelo endividamento: com todas as empresa-anos juntas, 
 
 | Regra | Republicação | Comparação | Em alerta | Republicações | Republicações em alerta | Taxa em alerta | Taxa fora de alerta | DR | Intervalo de 95% | z | Leitura |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | quedas | sem os decis, todas juntas | 2.816 | 169 | 93 | 3,30% | 2,71% | +0,60 p.p. | [-0,27 p.p.; +1,46 p.p.] | 1,35 | não ligado |
-| v1 | quedas | sem os decis, dentro do exercício | 2.816 | 169 | 93 | 3,30% | 2,71% | +0,72 p.p. | [-0,16 p.p.; +1,60 p.p.] | 1,60 | não ligado |
+| v1 | quedas | sem os decis, todas juntas | 2.816 | 169 | 93 | 3,30% | 2,71% | +0,60 p.p. | [-0,27 p.p.; +1,46 p.p.] | 1,35 | não apareceu ligação |
+| v1 | quedas | sem os decis, dentro do exercício | 2.816 | 169 | 93 | 3,30% | 2,71% | +0,72 p.p. | [-0,16 p.p.; +1,60 p.p.] | 1,60 | não apareceu ligação |
 
 ## O controle: os só aumentos
 
@@ -40,9 +40,9 @@ Um resultado inflado aparece como queda na republicação. Se o alerta se liga a
 
 | Regra | Republicação | Comparação | Em alerta | Republicações | Republicações em alerta | Taxa em alerta | Taxa fora de alerta | DR | Intervalo de 95% | z | Leitura |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | só aumentos | dentro dos decis | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,52 p.p. | [-0,10 p.p.; +1,14 p.p.] | 1,63 | não ligado |
-| v1 | só aumentos | sem os decis, todas juntas | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,46 p.p. | [-0,15 p.p.; +1,06 p.p.] | 1,49 | não ligado |
-| v1 | só aumentos | sem os decis, dentro do exercício | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,45 p.p. | [-0,17 p.p.; +1,08 p.p.] | 1,42 | não ligado |
+| v1 | só aumentos | dentro dos decis | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,52 p.p. | [-0,10 p.p.; +1,14 p.p.] | 1,63 | não apareceu ligação |
+| v1 | só aumentos | sem os decis, todas juntas | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,46 p.p. | [-0,15 p.p.; +1,06 p.p.] | 1,49 | não apareceu ligação |
+| v1 | só aumentos | sem os decis, dentro do exercício | 2.816 | 71 | 42 | 1,49% | 1,03% | +0,45 p.p. | [-0,17 p.p.; +1,08 p.p.] | 1,42 | não apareceu ligação |
 
 ## Como descrição
 

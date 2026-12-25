@@ -464,4 +464,4 @@ def test_o_relatorio_so_sai_se_as_afirmacoes_valerem_no_resultado() -> None:
         x.relatorio(outro, "pt")
     ligado = copy.deepcopy(res)
     ligado["leitura"]["principal"] = "ligado_nos_decis"
-    assert "a principal não é ligada e o controle não decide" in textos.premissas_da_leitura(ligado)
+    assert "na principal não apareceu ligação e o controle não decide" in textos.premissas_da_leitura(ligado)

@@ -1,0 +1,189 @@
+"""As decisões de Roberto de 25/12/2026, na resposta ao relatório do mesmo dia, sobre o laboratório do Brasil: o desvio
+do BR-EXP-002 e a frase "não apareceu ligação", o BR-EXP-004 sem marca de "reagir", o BR-EXP-005 engavetado, os
+exercícios da revisão externa (BR-21) e o conserto do job manual (BR-03). Em PT e EN."""
+
+from __future__ import annotations
+
+import copy
+import re
+import subprocess
+from typing import Any
+
+import pytest
+
+from chiocca.base import RAIZ
+from chiocca.laboratorio import brasil, ficha_br, registro
+
+DOCS = RAIZ / "docs"
+RELATORIO = {
+    "pt": "laboratorio/brasil/relatorios/{}-v1.md",
+    "en": "en/lab/brazil/reports/{}-v1.md",
+}
+RESULTADO = {"pt": "laboratorio/brasil/resultados/{}-v1.md", "en": "en/lab/brazil/results/{}-v1.md"}
+FILA = {"pt": "laboratorio-brasil.md", "en": "en/brazil-lab.md"}
+ACHADOS = {"pt": "auditoria/registro-de-achados.md", "en": "en/audit/findings-register.md"}
+ROADMAP = {"pt": "roadmap.md", "en": "en/roadmap.md"}
+NEGA_A_LIGACAO = re.compile(r"\bn[ãa]o (?:se ligam?\b|(?:é |são |foi |está |saiu )?ligad[oa]s?\b)|\bnot linked\b", re.I)
+# A ficha aprovada do BR-EXP-002 só muda por emenda de Roberto, e ficou com as palavras de antes de rodar. O US-EXP-008
+# e a conta de poder da confirmação dos EUA falam de outra coisa: o que um resultado não diria.
+COM_AS_PALAVRAS_DE_ANTES = (
+    "docs/laboratorio/brasil/BR-EXP-002-v1.json",
+    "docs/laboratorio/brasil/BR-EXP-002-v1.md",
+    "docs/en/lab/brazil/BR-EXP-002-v1.md",
+)
+DOS_EUA = ("docs/laboratorio-eua.md", "docs/en/us-lab.md", "docs/laboratorio/experimentos/", "docs/en/lab/experiments/",
+           "docs/laboratorio/relatorios/", "docs/en/lab/reports/", "docs/eua", "docs/en/us-")  # fmt: skip
+
+
+def _le(caminho: str) -> str:
+    return (DOCS / caminho).read_text(encoding="utf-8")
+
+
+def _bloco(lang: str, ficha: str) -> str:
+    """O item da ficha na fila, com as linhas de baixo dele."""
+    texto = _le(FILA[lang])
+    assert texto.count(f"\n- **{ficha} · ") == 1
+    return re.split(r"\n(?=- |\n|#)", texto.split(f"\n- **{ficha} · ")[1])[0]
+
+
+def test_em_todo_texto_nao_apareceu_ligacao() -> None:
+    """Nenhum texto diz que o alerta "não se liga" às republicações: um teste que não vê não prova que não há."""
+    ls = ["git", "ls-files", "docs", "web/app", "web/lib", "web/components", "web/tests", "README.md", "README.en.md"]
+    arquivos = subprocess.run(ls, cwd=RAIZ, capture_output=True, text=True, check=True).stdout.split("\n")
+    lidos, achados = 0, []
+    for a in arquivos:
+        if not a.endswith((".md", ".json", ".ts", ".tsx")) or a in COM_AS_PALAVRAS_DE_ANTES or a.startswith(DOS_EUA):
+            continue
+        lidos += 1
+        texto = (RAIZ / a).read_text(encoding="utf-8")
+        achados += [f"{a}: {m.group(0)}" for m in NEGA_A_LIGACAO.finditer(texto)]
+    assert lidos > 150 and achados == []
+    for lang, frase, tabela in (("pt", "**Não apareceu ligação.**", "| não apareceu ligação |"),
+                                ("en", "**No link appeared.**", "| no link appeared |")):  # fmt: skip
+        resultado = _le(RESULTADO[lang].format("BR-EXP-002"))
+        assert frase in resultado and resultado.count(tabela) == 9, lang
+    assert "**A resposta: não apareceu ligação.**" in _le(RELATORIO["pt"].format("BR-EXP-002"))
+    assert "**The answer: no link appeared.**" in _le(RELATORIO["en"].format("BR-EXP-002"))
+
+
+def test_o_desvio_do_br_exp_002_esta_registrado() -> None:
+    """O item 6c mandava não rodar com escolha em aberto; a ficha rodou com quatro, e Roberto aceitou."""
+    ficha = registro.le(ficha_br.PASTA / "BR-EXP-002-v1.json")
+    regra = {
+        "pt": "Se faltar no desenho uma escolha que possa mudar o resultado, não rode: relate a escolha que falta.",
+        "en": "If the design lacks a choice that could change the result, do not run: report the choice that is "
+        "missing.",
+    }
+    frases = {
+        "pt": ("**Desvio do item 6c, aceito por Roberto em 25/12/2026.**", "com quatro escolhas em aberto",
+               "porque a leitura foi a mesma em todas", "Da próxima vez, o agente para"),
+        "en": ("**Deviation from item 6c, accepted by Roberto on 2026-12-25.**", "with four open choices",
+               "because the reading was the same in all of them", "Next time, the agent stops"),
+    }  # fmt: skip
+    for lang, partes in frases.items():
+        assert (
+            regra[lang] in ficha["aprovacao"]["mensagem"][lang]
+        )  # a regra citada é a da aprovação, palavra por palavra
+        relatorio = _le(RELATORIO[lang].format("BR-EXP-002"))
+        assert all(x in relatorio for x in (*partes, regra[lang])), lang
+        bloco = _bloco(lang, "BR-EXP-002")
+        assert partes[1] in bloco and partes[2] in bloco and "6c" in bloco, lang
+    pt, en = _le(FILA["pt"]), _le(FILA["en"])
+    assert "a ficha não roda, e a escolha é relatada a Roberto antes de cruzar qualquer coisa" in pt
+    assert "the card does not run, and the choice is reported to Roberto before anything is crossed" in en
+    for texto in (pt, en):  # a decisão sobre o resultado já foi tomada
+        assert (
+            "A decisão sobre o resultado é de Roberto" not in texto
+            and "decision on the result is Roberto's" not in texto
+        )
+
+
+def test_o_br_exp_004_fica_sem_marca_de_reagir() -> None:
+    for lang, relatorio, fila in (
+        ("pt", '**Decisão de Roberto de 25/12/2026:** fica sem marca de "reagir". Os números aparecem lado a lado, '
+         "porque escolher a marca depois do resultado não vale.", 'fica sem marca de "reagir"'),
+        ("en", '**Roberto\'s decision of 2026-12-25:** no mark of "reacting" is set. The numbers appear side by side, '
+         "because choosing the mark after the result does not count.", 'no mark of "reacting" is set'),
+    ):  # fmt: skip
+        assert relatorio in _le(RELATORIO[lang].format("BR-EXP-004")), lang
+        assert fila in _bloco(lang, "BR-EXP-004"), lang
+
+
+def test_o_br_exp_005_esta_engavetado_com_o_motivo() -> None:
+    f = registro.le(ficha_br.PASTA / "BR-EXP-005-v1.json")
+    assert f["aprovacao"] is None and f["nao_roda"]["data"] == "2026-12-25"
+    assert ficha_br.problemas_da_ficha(f, "BR-EXP-005-v1.json") == []
+    assert "BR-EXP-005" not in brasil.EXPERIMENTOS and not ficha_br.resultado_de(f).exists()
+    assert "a ficha não roda, por decisão de Roberto de 2026-12-25" in ficha_br.pode_rodar("BR-EXP-005", 1)
+    motivo = {"pt": "ela explica os alarmes do v1, e o v3 não parte dele",
+              "en": "it explains v1's alarms, and v3 does not start from it"}  # fmt: skip
+    cabecalho = {
+        "pt": "**Não roda (decisão de Roberto de 25/12/2026).**",
+        "en": "**Does not run (Roberto's decision of 2026-12-25).**",
+    }
+    for lang in ("pt", "en"):
+        documento = ficha_br.documento(f, lang)
+        assert cabecalho[lang] in documento and motivo[lang] in documento, lang
+        assert registro.ROTULOS_DO_DOCUMENTO[lang]["pendente"] not in documento, lang
+        assert motivo[lang] in _bloco(lang, "BR-EXP-005"), lang
+
+
+def _ficha_que_nao_roda(**k: Any) -> dict[str, Any]:
+    return copy.deepcopy(registro.le(ficha_br.PASTA / "BR-EXP-005-v1.json")) | k
+
+
+@pytest.mark.parametrize(
+    "nao_roda",
+    [
+        None,
+        {"data": "2026-12-25"},
+        {"data": "25/12/2026", "motivo": {"pt": "a", "en": "b"}},
+        {"data": "2026-12-25", "motivo": {"pt": "só em português"}},
+    ],
+)
+def test_a_ficha_que_nao_roda_tem_a_data_e_o_motivo_em_pt_e_en(nao_roda: Any) -> None:
+    assert ficha_br.problemas_da_ficha(_ficha_que_nao_roda(nao_roda=nao_roda)) == [
+        "nao_roda: {data (AAAA-MM-DD), motivo em PT e EN}"
+    ]
+
+
+def test_uma_ficha_que_nao_roda_nao_tem_aprovacao() -> None:
+    aprovada = {"data": "2026-12-25", "mensagem": {"pt": "aprovo", "en": "I approve"}}
+    assert ficha_br.problemas_da_ficha(_ficha_que_nao_roda(aprovacao=aprovada)) == [
+        "nao_roda: uma ficha que Roberto decidiu que não roda não tem aprovação"
+    ]
+
+
+def test_os_exercicios_da_revisao_externa_do_parecer_do_auditor() -> None:
+    frases = {
+        "pt": ("A revisão externa cobriu os exercícios de 2010 a 2022", "Exercícios novos são os de 2023 em diante"),
+        "en": ("The external review covered fiscal years 2010 to 2022", "New fiscal years are those from 2023 on"),
+    }
+    for lang, partes in frases.items():
+        achado = _le(ACHADOS[lang]).split("### BR-21 · ")[1].split("\n## ")[0]
+        fila = _le(FILA[lang]).split("### Parecer do auditor" if lang == "pt" else "### The auditor's report")[1]
+        assert all(x in achado and x in fila for x in partes), lang
+        assert "ponto em aberto" not in achado.lower() and "open point" not in achado.lower(), lang
+
+
+def test_o_conserto_do_job_manual_foi_aceito() -> None:
+    frases = {"pt": "**Aceito por Roberto em 25/12/2026:** o conserto do job e a tabela baixada.",
+              "en": "**Accepted by Roberto on 2026-12-25:** the fix of the job and the downloaded table."}  # fmt: skip
+    for lang, frase in frases.items():
+        assert frase in _le(ACHADOS[lang]).split("### BR-03 · ")[1].split("\n### ")[0], lang
+
+
+def test_a_conta_do_erro_de_escala_e_a_exata() -> None:
+    from chiocca.v2 import republicacoes
+
+    assert "decisão de Roberto de 25/12/2026: fica a conta exata, sem folga" in (republicacoes.__doc__ or "")
+    assert republicacoes.mil_vezes(2.0, 2000.0) and not republicacoes.mil_vezes(2.0, 2001.0)
+
+
+def test_a_prioridade_no_roadmap() -> None:
+    frases = {
+        "pt": "o v1 não mostrou ligação com as quedas, e o v3 e os dados novos passam a ser a prioridade",
+        "en": "v1 showed no link with the falls, and v3 and the new data become the priority",
+    }
+    for lang, frase in frases.items():
+        assert frase in _le(ROADMAP[lang]), lang

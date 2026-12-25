@@ -11,7 +11,8 @@ patrimônio líquido ou no lucro líquido, em relação à versão de t usada pe
 em todas as companhias e com a última versão (`chiocca.v2.estudo2_numeros.republicacoes`).
 
 **Os três grupos**, pelas duas contas que a regra compara (o patrimônio e o lucro):
-- erro de escala: as duas mudam exatamente mil vezes (conta zerada nas duas versões não conta);
+- erro de escala: as duas mudam exatamente mil vezes (conta zerada nas duas versões não conta;
+  decisão de Roberto de 25/12/2026: fica a conta exata, sem folga);
 - queda: a diferença destacada diminui o patrimônio ou o lucro;
 - só aumento: as outras.
 

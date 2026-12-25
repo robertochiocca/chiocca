@@ -323,6 +323,7 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
   - **O ensaio achou uma segunda falta:** o passo que completa o armazém, que desde 20/12/2026 (`4c683b3`) só usa tabelas guardadas, pede uma versão que nunca tinha sido guardada, a versão 1 de uma DFP de 2023, entregue em 08/07/2024, dentro do lacre. Ela foi baixada e guardada em 25/12/2026, antes de qualquer uso (commit `bc22675` do `dados-brutos`).
   - **Ensaio do job inteiro, depois das duas correções** (25/12/2026, num clone novo, na ordem do workflow, só com cópias guardadas e com a rede desligada): todos os passos depois da instalação passaram. O resultado empresa a empresa do estudo 1 saiu igual ao guardado, byte a byte (6.938 empresa-anos não financeiras e 517 financeiras), e a contagem do BR-12 é a das execuções anteriores (1.272 candidatas, 1.252 com a DVA nos dois anos e 0 com contas diferentes). Nos testes, que aqui rodaram em três partes ao mesmo tempo, 1.773 passaram, 14 foram pulados com o motivo escrito e nenhum falhou ([registro do ensaio](ensaio-job-manual-2026-12-25.log)). Os 192 arquivos dos documentos do leitor vieram das cópias guardadas; no job, eles são baixados do ENET.
   - **O que falta:** uma execução inteira no GitHub. O agente não acionou o job de novo, porque o pedido era de uma vez. O passo do leitor baixa 96 documentos da CVM, e em 25/12/2026 o site dela recusou cerca de um terço dos pedidos feitos deste ambiente (HTTP 403). Se isso se repetir no GitHub, o job para nesse passo, sem que seja um erro do Chiocca.
+  - **Aceito por Roberto em 25/12/2026:** o conserto do job e a tabela baixada. O pedido é acionar o job uma vez no `main`, já consertado, e relatar se o site da CVM recusar os downloads, sem repetir no mesmo dia.
   - **O estudo 1 não depende deste job:** a checagem mensal o refaz por outro caminho. Em 25/12/2026, depois da reescrita do `dados-brutos`, o código do `main` achou nele as 29 entradas e as 364 tabelas do ENET, todas com o SHA-256 registrado.
 
 ### BR-18 · As tabelas do ENET usadas pelo estudo 1 em 07/11/2026 nunca foram guardadas
@@ -377,8 +378,8 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
 - **Impacto:** quem já viu como o parecer se liga à republicação não pode testá-lo nos mesmos exercícios como se fosse a primeira vez, porque a escolha do sinal, da conta e do corte já conheceria a resposta. Nenhum número registrado muda: o parecer não entra nos sinais do v1 nem do v2, e não é candidato em nenhuma ficha do laboratório do Brasil.
 - **Decisão de Roberto (25/12/2026):** o parecer só poderá ser testado em exercícios novos.
 - **Onde isso fica escrito para quem for fazer uma ficha:** na fila do [laboratório do Brasil](../laboratorio-brasil.md), em "Parado, sem ficha".
-- **Ponto em aberto, para Roberto:** a mensagem não diz quais exercícios a revisão cobriu. Só com isso escrito uma ficha com o parecer pode dizer quais são os novos.
-- **Situação:** registrado; o limite vale até haver exercícios novos.
+- **Os exercícios da revisão (Roberto, 25/12/2026, na resposta ao relatório do mesmo dia):** A revisão externa cobriu os exercícios de 2010 a 2022. Exercícios novos são os de 2023 em diante.
+- **Situação:** registrado; uma ficha com o parecer só pode usar exercícios de 2023 em diante.
 - **Estudos congelados afetados:** nenhum.
 
 ## Gravidade BAIXA

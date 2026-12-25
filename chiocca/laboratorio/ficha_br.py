@@ -67,6 +67,13 @@ REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
 REPRODUCAO = "docs/auditoria/reproducao_estudo_1.json"
 ARQUIVO_DO_ESTUDO_1 = "resultados/sinais_empresa_ano.csv"
 CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
+# Campo opcional de uma ficha sem aprovação: Roberto decidiu que ela não roda (engavetada ou trocada por outra
+# versão), com a data e o motivo (25/12/2026). A ficha fica na fila como foi escrita, e `pode_rodar` a recusa.
+NAO_RODA = "nao_roda"
+NAO_RODA_NO_DOCUMENTO = {
+    "pt": "**Não roda (decisão de Roberto de {data}).** {motivo}",
+    "en": "**Does not run (Roberto's decision of {data}).** {motivo}",
+}
 RESULTADO_DO_ESTUDO_1 = "resultado_do_estudo_1"
 EMENDA = {
     "pt": {
@@ -198,6 +205,19 @@ def entradas_vigentes(f: Mapping[str, Any]) -> dict[str, str]:
     return out
 
 
+def problemas_do_nao_roda(f: Mapping[str, Any]) -> list[str]:
+    """A decisão de não rodar (campo opcional): a data e o motivo em PT e EN, numa ficha sem aprovação."""
+    if NAO_RODA not in f:
+        return []
+    n = f[NAO_RODA]
+    if not (isinstance(n, Mapping) and set(n) == {"data", "motivo"}
+            and registro._aprovacao({"data": n["data"], "mensagem": n["motivo"]})):  # fmt: skip
+        return ["nao_roda: {data (AAAA-MM-DD), motivo em PT e EN}"]
+    if f["aprovacao"] is not None:
+        return ["nao_roda: uma ficha que Roberto decidiu que não roda não tem aprovação"]
+    return []
+
+
 def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None) -> list[str]:
     """Os campos e as regras da ficha dos EUA, com as entradas e os exercícios do Brasil."""
     out = [
@@ -225,7 +245,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
         out.append(f"entradas: o SHA-256 registrado de cada uma, entre {(*ENTRADAS, *GUARDADAS)}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
-    return out + problemas_das_emendas(f)
+    return out + problemas_das_emendas(f) + problemas_do_nao_roda(f)
 
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
@@ -329,7 +349,9 @@ def pode_rodar(
         out.append("a ficha não está commitada")
     if git(["status", "--porcelain"])[1].strip():
         out.append("há mudança local no repositório (código ou ficha)")
-    if f["aprovacao"] is None:
+    if NAO_RODA in f:
+        out.append(f"a ficha não roda, por decisão de Roberto de {f[NAO_RODA]['data']}")
+    elif f["aprovacao"] is None:
         out.append("a ficha não tem a aprovação de Roberto registrada")
     out += [x for x in problemas_da_fila(pasta, resultados) if not x.startswith(caminho.name)]
     out += [f"antes desta, falta o resultado ou o relatório curto de {x}"
@@ -352,6 +374,11 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
     )
     assert texto.count(dos_eua) == 1
     texto = texto.replace(dos_eua, GERADA[lang].format(arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"]))
+    if NAO_RODA in f:
+        n = f[NAO_RODA]
+        assert texto.count(r["pendente"]) == 1
+        nota = NAO_RODA_NO_DOCUMENTO[lang].format(data=registro._data(n["data"], lang), motivo=n["motivo"][lang])
+        texto = texto.replace(r["pendente"], nota)
     emendas = f.get("emendas", [])
     if not emendas:
         return texto
