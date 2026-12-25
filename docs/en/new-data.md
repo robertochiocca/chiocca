@@ -39,7 +39,7 @@ There were 22,154 quarters with the next year's ITR. In 21,711 the comparison wa
 
 Among the company-years with some quarter restated, 225 had net income or equity fall, 148 only rise and 73 a scale error (everything changed exactly a thousand times).
 
-**Do they repeat the annual restatements? No.** In the 5,195 company-years where both can be seen, 406 restated some quarter, 246 restated the year and 101 did both: 24.9% of the former and 41.1% of the latter. The rule written before counting called them "almost the same" from 80% on. With falls only, they are 200, 156 and 54: 27.0% and 34.6%. So the ITR is a new event, not yet used in any test.
+**Do they repeat the annual restatements? No.** In the 5,186 company-years where both can be seen, 406 restated some quarter, 241 restated the year and 101 did both: 24.9% of the former and 41.9% of the latter. The rule written before counting called them "almost the same" from 80% on. With falls only, they are 200, 152 and 54: 27.0% and 35.5%. So the ITR is a new event, not yet used in any test.
 
 ## 3. By fiscal year
 
@@ -81,14 +81,14 @@ Then, how many had the event in the 12 months after the cutoff.
 
 ## 4. What was already known on the cutoff day
 
-The same data also exist before the cutoff. It is what could be used as a signal, without anything later.
+The same data also exist before the cutoff. It is what could be used as a signal, without anything later. A change of audit firm counts here only if the FCA that shows it was filed by the cutoff.
 
 | Up to the cutoff | Company-years with the data | 2010 to 2022 | 2010 to 2016 | 2018 to 2022 |
 |---|---|---|---|---|
 | Annual or quarterly report of the year late | 6,108 | 394 | 261 | 99 |
 | Annual or quarterly report of the year filed again | 6,108 | 2,420 | 1,329 | 901 |
-| Change of audit firm | 5,958 | 1,270 | 710 | 465 |
-| Change of audit firm before the mandatory rotation | 5,958 | 516 | 322 | 163 |
+| Change of audit firm | 5,958 | 457 | 186 | 220 |
+| Change of audit firm before the mandatory rotation | 5,958 | 169 | 78 | 76 |
 | Notice of a restatement | 6,108 | 68 | 28 | 29 |
 | Notice of a delayed filing | 6,108 | 82 | 38 | 36 |
 | Notice of a changed date | 6,108 | 138 | 75 | 55 |
@@ -96,7 +96,23 @@ The same data also exist before the cutoff. It is what could be used as a signal
 
 Across all companies, not only those evaluated, the FCA shows 1,901 changes of audit firm, 848 of them before the mandatory rotation (less than 4.5 years in the job). In the market notices, by subject: 102 about a restatement (89 companies), 192 about a delay (101), 235 about a changed date (116) and 1,462 about an auditor change (683).
 
-## 5. Cautions
+## 5. Two outcomes not yet spent
+
+An outcome is what is used to measure whether an alert is right. Each one serves for a single measurement: after it, it is spent. Two outcomes that have not been measured against anything come out of these data.
+
+- **The quarter restated downward:** some quarter of the fiscal year has its net income or equity reduced in the next year's ITR.
+- **The problem in the filing:** in the 12 months after the cutoff, any of five things: the DFP filed again (181), the next DFP late (77), an ITR of the next fiscal year late (172), a notice of a restatement (38) or a notice of a delay (65). The ITR filed again is left out, because the CVM keeps only its last version, and a signal made with the ITR would not have the number of the time.
+
+In both, whoever restated the whole year leaves the count, because the annual restatement has already been used (Roberto's decision of 2026-12-25).
+
+| Event | Company-years with the data | 2010 to 2022 | 2010 to 2016 | 2018 to 2022 | Smallest visible difference in 2018 to 2022 |
+|---|---|---|---|---|---|
+| Quarter restated downward | 4,945 | 141 | 49 | 77 | 2.4 times |
+| Problem in the filing | 5,348 | 447 | 257 | 157 | 1.9 times |
+
+The two are different: in the 4,945 company-years where both can be seen, 141 have the quarter downward, 381 have the problem in the filing and 16 have both.
+
+## 6. Cautions
 
 - None of this proves an irregularity. A company restates, files late or changes auditor for many reasons, and a new accounting rule also changes the comparative figures.
 - The CVM keeps only the last version of each ITR. A correction made through a new version of the ITR itself does not show up as a restatement: it is counted as a new filing.
@@ -105,9 +121,10 @@ Across all companies, not only those evaluated, the FCA shows 1,901 changes of a
 - 43 companies filed the 2022 DFP again after the cutoff, more than in any other fiscal year. We do not know why.
 - Lateness follows the CVM's deadlines, with the 2020 extensions and 5 days of slack. A quarter that fell due before the company was registered does not count as late.
 - The rotation is the change of audit firm the CVM requires, as a rule every five years. The time in the job comes from the start date the company declares in the FCA.
+- Of each year's FCA, too, the CVM keeps only the last version. If it is later than the cutoff, the change it shows does not count as already known, even if an earlier version showed it.
 - Notices are classified by their subject line, without reading the text. A vague subject is left out.
 - The auditor's report was left out, by Roberto's decision (finding BR-21).
 
-## 6. How to redo it
+## 7. How to redo it
 
 `python -m chiocca.v2.dados_novos --privados FOLDER` counts and writes [`dados_novos_numeros.json`](../dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` writes this page. The rules are at the top of `chiocca/v2/dados_novos.py`. The ITR, the annual statements and the filing dates are, without people's names, in the `dados-brutos` branch. The audit firm and the notices stay only in the private repository, because those files carry names: that part can only be redone with them.

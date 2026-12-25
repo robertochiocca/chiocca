@@ -46,6 +46,13 @@ PRIMEIRO_EXERCICIO = 2010
 ANOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 ENTRADAS = (*(f"dfp_{a}" for a in ANOS), *(f"fca_{a}" for a in ANOS), "cad_cia_aberta", "cdi_sgs4389")
 GUARDADAS = tuple(reserva_br.GUARDADAS)  # os gerados já guardados no privado (25/12/2026)
+# Os dados novos (item 5 da decisão de Roberto de 25/12/2026) que uma ficha em rascunho pode ter como entrada. A reserva
+# (`reserva_br`) continua a recusá-los: o laboratório só os abre com o código de uma ficha aprovada. Do IPE de 2024, só
+# as linhas entregues até 31/12/2024.
+DADOS_NOVOS = (*(f"itr_{a}" for a in range(2011, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)),
+               *(f"ipe_{a}" for a in range(2010, 2025)))  # fmt: skip
+CONTAGEM_DOS_DADOS_NOVOS = "docs/dados_novos_numeros.json"
+ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS)
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
@@ -109,8 +116,8 @@ EMENDA = {
 
 
 def sha_registrado(entrada: str) -> str:
-    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA e cadastro), o do registro congelado do estudo 2
-    (CDI) ou o da cópia guardada, pelo inventário (os gerados)."""
+    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA, IPE e cadastro), o do registro congelado do
+    estudo 2 (CDI), o da contagem dos dados novos (ITR) ou o da cópia guardada, pelo inventário (os gerados)."""
     if entrada in GUARDADAS:
         itens = json.loads((RAIZ / INVENTARIO).read_text(encoding="utf-8"))["itens"]
         (sha,) = [str(i["sha256"]) for i in itens if i["arquivo"] == reserva_br.GUARDADAS[entrada][1]]
@@ -118,16 +125,16 @@ def sha_registrado(entrada: str) -> str:
     if entrada == "cdi_sgs4389":
         congelado = json.loads((RAIZ / "docs" / "estudo_2_codigo_congelado.json").read_text(encoding="utf-8"))
         return str(congelado["entradas_versionadas"][CDI])
+    if entrada.startswith("itr_"):
+        contagem = json.loads((RAIZ / CONTAGEM_DOS_DADOS_NOVOS).read_text(encoding="utf-8"))
+        return str(contagem["itr"]["arquivos"][arquivo_da_entrada(entrada)])
     with open(MANIFESTO, encoding="utf-8", newline="") as f:
         linhas = {r["arquivo"]: r["sha256"] for r in csv.DictReader(f)}
-    if entrada == "cad_cia_aberta":
-        return linhas["cad_cia_aberta.csv"]
-    prefixo, ano = entrada.split("_")
-    return linhas[f"{prefixo}_cia_aberta_{ano}.zip"]
+    return linhas[arquivo_da_entrada(entrada)]
 
 
 def arquivo_da_entrada(entrada: str) -> str:
-    """O nome do arquivo de uma entrada da DFP, do FCA ou do cadastro, como nos manifestos."""
+    """O nome do arquivo de uma entrada da DFP, do FCA, do ITR, do IPE ou do cadastro, como nos manifestos."""
     if entrada == "cad_cia_aberta":
         return "cad_cia_aberta.csv"
     prefixo, ano = entrada.split("_")
@@ -285,8 +292,8 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     ):
         out.append(f"exercícios fora de {PRIMEIRO_EXERCICIO} a {lacre.ULTIMO_EXERCICIO_LIBERADO} (lacre do produto)")
     ent = f["entradas"]
-    if not isinstance(ent, Mapping) or not ent or any(k not in (*ENTRADAS, *GUARDADAS) for k in ent):
-        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {(*ENTRADAS, *GUARDADAS)}")
+    if not isinstance(ent, Mapping) or not ent or any(k not in ENTRADAS_DE_FICHA for k in ent):
+        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {ENTRADAS_DE_FICHA}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
     return out + problemas_das_emendas(f) + problemas_do_nao_roda(f) + problemas_da_simulacao(f)

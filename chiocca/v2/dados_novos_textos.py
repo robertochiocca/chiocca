@@ -55,6 +55,17 @@ COMPARAR = {
     )
 }
 MASCARAS = {dn.MENOS_DE_5: ("menos de 5", "fewer than 5"), dn.OCULTO: ("oculto", "hidden")}
+DESFECHOS = {
+    "trimestre_para_menos": ("Trimestre reapresentado para menos", "Quarter restated downward"),
+    "problema_no_documento": ("Problema no documento", "Problem in the filing"),
+}
+PARTES = {
+    "dfp_reentregue": ("a DFP entregue de novo", "the DFP filed again"),
+    "dfp_seguinte_atrasada": ("a DFP seguinte com atraso", "the next DFP late"),
+    "itr_seguinte_atrasado": ("um ITR do exercício seguinte com atraso", "an ITR of the next fiscal year late"),
+    "aviso_de_refazimento": ("um aviso de refazimento", "a notice of a restatement"),
+    "aviso_de_adiamento": ("um aviso de adiamento", "a notice of a delay"),
+}
 COBERTURA = {  # a coluna da cobertura e de que contagem ela sai
     "itr_reapresentado": ("Com trimestre comparável", "With a comparable quarter"),
     "dfp_seguinte_atrasada": ("Com a DFP seguinte", "With the next annual statements"),
@@ -121,14 +132,25 @@ TEXTOS = {
         "todas": "Avaliadas",
         "p3b": "Depois, quantas tiveram o acontecimento nos 12 meses seguintes ao corte.",
         "t4": "## 4. O que já se sabia no dia do corte",
-        "p4": "Os mesmos dados também existem antes do corte. É o que poderia servir de sinal, sem usar nada posterior."
-        "",
+        "p4": "Os mesmos dados também existem antes do corte. É o que poderia servir de sinal, sem usar nada "
+        "posterior. A troca de firma só conta aqui se o FCA que a mostra foi entregue até o corte.",
         "c4": ["Até o corte", "Empresa-anos com o dado", "2010 a 2022", "2010 a 2016", "2018 a 2022"],
         "p4b": "Em todas as companhias, e não só nas avaliadas, o FCA mostra {trocas} trocas de firma, {cedo} delas "
         "antes do rodízio (menos de {casa} anos de casa). Nos avisos ao mercado, pelo assunto: {refazimento} de "
         "refazimento ({refazimento_c} companhias), {adiamento} de adiamento ({adiamento_c}), {mudanca_de_data} de "
         "mudança de data ({mudanca_de_data_c}) e {troca_de_auditor} de troca de auditor ({troca_de_auditor_c}).",
-        "t5": "## 5. Cuidados",
+        "t5": "## 5. Dois desfechos ainda não gastos",
+        "p5": "Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois "
+        "dela, está gasto. Destes dados saem dois que ainda não foram medidos contra nada.",
+        "p5a": "- **O trimestre reapresentado para menos:** algum trimestre do exercício tem o lucro ou o patrimônio "
+        "diminuído no ITR do ano seguinte.\n- **O problema no documento:** nos 12 meses depois do corte, qualquer uma "
+        "de cinco coisas: {partes}. O ITR entregue de novo fica fora, porque a CVM só guarda a última versão dele, e "
+        "um sinal feito com o ITR não teria o número da época.",
+        "p5b": "Nos dois, quem republicou o ano inteiro sai da conta, porque a republicação anual já foi usada "
+        "(decisão de Roberto de {dia}).",
+        "p5c": "Os dois são diferentes: nas {n} empresa-anos em que dá para ver ambos, {t} têm o trimestre para menos, "
+        "{d} têm o problema no documento e {b} têm os dois.",
+        "t6": "## 6. Cuidados",
         "cuidados": [
             "Nada disso prova irregularidade. Uma companhia reapresenta, atrasa ou troca de auditor por muitos "
             "motivos, e uma regra contábil nova também muda o comparativo.",
@@ -144,10 +166,12 @@ TEXTOS = {
             "venceu antes de a companhia se registrar não conta como atraso.",
             "O rodízio é a troca da firma de auditoria que a CVM obriga, em geral a cada cinco anos. O tempo de casa "
             "sai da data de início que a companhia declara no FCA.",
+            "Do FCA de cada ano, a CVM também guarda só a última versão. Se ela é posterior ao corte, a troca que ela "
+            "mostra não conta como já sabida, mesmo que uma versão anterior a mostrasse.",
             "O aviso é classificado pelo assunto, sem ler o texto. Um assunto vago fica fora.",
             "O parecer do auditor ficou fora, por decisão de Roberto (achado BR-21).",
         ],
-        "t6": "## 6. Como refazer",
+        "t7": "## 7. Como refazer",
         "refaz": "`python -m chiocca.v2.dados_novos --privados PASTA` conta e grava "
         "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` escreve "
         "esta página. As regras estão no começo de `chiocca/v2/dados_novos.py`. O ITR, a DFP e as datas de entrega "
@@ -204,14 +228,26 @@ TEXTOS = {
         "p3b": "Then, how many had the event in the 12 months after the cutoff.",
         "t4": "## 4. What was already known on the cutoff day",
         "p4": "The same data also exist before the cutoff. It is what could be used as a signal, without anything "
-        "later.",
+        "later. A change of audit firm counts here only if the FCA that shows it was filed by the cutoff.",
         "c4": ["Up to the cutoff", "Company-years with the data", "2010 to 2022", "2010 to 2016", "2018 to 2022"],
         "p4b": "Across all companies, not only those evaluated, the FCA shows {trocas} changes of audit firm, {cedo} "
         "of them before the mandatory rotation (less than {casa} years in the job). In the market notices, by subject: "
         "{refazimento} about a restatement ({refazimento_c} companies), {adiamento} about a delay "
         "({adiamento_c}), {mudanca_de_data} about a changed date ({mudanca_de_data_c}) and {troca_de_auditor} about an "
         "auditor change ({troca_de_auditor_c}).",
-        "t5": "## 5. Cautions",
+        "t5": "## 5. Two outcomes not yet spent",
+        "p5": "An outcome is what is used to measure whether an alert is right. Each one serves for a single "
+        "measurement: after it, it is spent. Two outcomes that have not been measured against anything come out of "
+        "these data.",
+        "p5a": "- **The quarter restated downward:** some quarter of the fiscal year has its net income or equity "
+        "reduced in the next year's ITR.\n- **The problem in the filing:** in the 12 months after the cutoff, any of "
+        "five things: {partes}. The ITR filed again is left out, because the CVM keeps only its last version, and a "
+        "signal made with the ITR would not have the number of the time.",
+        "p5b": "In both, whoever restated the whole year leaves the count, because the annual restatement has already "
+        "been used (Roberto's decision of {dia}).",
+        "p5c": "The two are different: in the {n} company-years where both can be seen, {t} have the quarter "
+        "downward, {d} have the problem in the filing and {b} have both.",
+        "t6": "## 6. Cautions",
         "cuidados": [
             "None of this proves an irregularity. A company restates, files late or changes auditor for many reasons, "
             "and a new accounting rule also changes the comparative figures.",
@@ -227,10 +263,12 @@ TEXTOS = {
             "fell due before the company was registered does not count as late.",
             "The rotation is the change of audit firm the CVM requires, as a rule every five years. The time in the "
             "job comes from the start date the company declares in the FCA.",
+            "Of each year's FCA, too, the CVM keeps only the last version. If it is later than the cutoff, the change "
+            "it shows does not count as already known, even if an earlier version showed it.",
             "Notices are classified by their subject line, without reading the text. A vague subject is left out.",
             "The auditor's report was left out, by Roberto's decision (finding BR-21).",
         ],
-        "t6": "## 6. How to redo it",
+        "t7": "## 7. How to redo it",
         "refaz": "`python -m chiocca.v2.dados_novos --privados FOLDER` counts and writes "
         "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` writes "
         "this page. The rules are at the top of `chiocca/v2/dados_novos.py`. The ITR, the annual statements and the "
@@ -306,6 +344,19 @@ def _por_exercicio(d: Mapping[str, Any], lang: str) -> list[str]:
     ]  # fmt: skip
 
 
+def _desfechos_novos(d: Mapping[str, Any], lang: str) -> list[str]:
+    t, i, novos = TEXTOS[lang], _i(lang), d["desfechos_novos"]
+    juntos, ligacao = novos["os_dois_juntos"], (" ou ", " or ")[i]
+    nomes = [f"{r[i]} ({valor(novos['partes_do_problema'][k], lang)})" for k, r in PARTES.items()]
+    return [
+        str(t["p5"]), str(t["p5a"]).format(partes=", ".join(nomes[:-1]) + ligacao + nomes[-1]),
+        str(t["p5b"]).format(dia=data(DIA, lang)),
+        _tabela(t["c1"], [_janelas(r[i], novos[k], lang, True) for k, r in DESFECHOS.items()]),
+        str(t["p5c"]).format(n=inteiro(juntos["empresa_anos"], lang), t=valor(juntos["trimestre_para_menos"], lang),
+                             d=valor(juntos["problema_no_documento"], lang), b=valor(juntos["os_dois"], lang)),
+    ]  # fmt: skip
+
+
 def _cuidados(d: Mapping[str, Any], lang: str) -> str:
     partes = d["itr"]["parte_com_as_duas_contas_por_ano"]
     outros = [v for a, v in partes.items() if a not in ("2017", "2018")]
@@ -364,8 +415,9 @@ def documento(d: Mapping[str, Any], lang: str) -> str:
         str(t["t4"]), str(t["p4"]), _tabela(t["c4"], [_janelas(r[i], ate[k], lang, False) for k, r in ATE.items()]),
         str(t["p4b"]).format(trocas=inteiro(geral["trocas_de_firma"], lang), casa=decimal(dn.ANOS_DO_RODIZIO, lang),
                              cedo=inteiro(geral["trocas_antes_do_rodizio"], lang), **avisos),
-        str(t["t5"]), _cuidados(d, lang),
-        str(t["t6"]), str(t["refaz"]).format(r="" if lang == "pt" else "../"),
+        str(t["t5"]), *_desfechos_novos(d, lang),
+        str(t["t6"]), _cuidados(d, lang),
+        str(t["t7"]), str(t["refaz"]).format(r="" if lang == "pt" else "../"),
     ]  # fmt: skip
     return "\n\n".join(blocos) + "\n"
 

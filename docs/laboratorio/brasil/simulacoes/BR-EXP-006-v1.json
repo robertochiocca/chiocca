@@ -1,0 +1,138 @@
+{
+ "id": "BR-EXP-006",
+ "versao_da_ficha": 1,
+ "gerado_por": "python -m chiocca.laboratorio.brasil.simulacao_dados_novos",
+ "o_que_e": "a chance de cada leitura do BR-EXP-006 com a lista da candidata e os acontecimentos sorteados por nós; nenhum sinal e nenhum acontecimento de verdade são lidos",
+ "simulacoes": 2000,
+ "reamostragens": 1000,
+ "semente": 20261225,
+ "taxas": {
+  "2011": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2012": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2013": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2014": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2015": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2016": {
+   "queda": 0.02189,
+   "outras": 0.07809
+  },
+  "2017": {
+   "queda": 0.03788,
+   "outras": 0.07809
+  },
+  "2018": {
+   "queda": 0.03332,
+   "outras": 0.07809
+  },
+  "2019": {
+   "queda": 0.03332,
+   "outras": 0.07809
+  },
+  "2020": {
+   "queda": 0.03332,
+   "outras": 0.07809
+  },
+  "2021": {
+   "queda": 0.03332,
+   "outras": 0.07809
+  },
+  "2022": {
+   "queda": 0.03332,
+   "outras": 0.07809
+  }
+ },
+ "cobertura": {
+  "2011": 0.81733,
+  "2012": 0.77752,
+  "2013": 0.8764,
+  "2014": 0.89171,
+  "2015": 0.88889,
+  "2016": 0.89815,
+  "2017": 0.87225,
+  "2018": 0.85366,
+  "2019": 0.88667,
+  "2020": 0.86765,
+  "2021": 0.86789,
+  "2022": 0.89782
+ },
+ "quem_ja_teve_tem_quantas_vezes_a_chance": [
+  2.73,
+  4.0
+ ],
+ "linhas": [
+  {
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "vence": 0.0,
+   "acrescenta": 0.003,
+   "nenhuma": 0.998
+  },
+  {
+   "persistencia": 2.73,
+   "efeito": 2.0,
+   "vence": 0.049,
+   "acrescenta": 0.112,
+   "nenhuma": 0.84
+  },
+  {
+   "persistencia": 2.73,
+   "efeito": 2.5,
+   "vence": 0.189,
+   "acrescenta": 0.17,
+   "nenhuma": 0.641
+  },
+  {
+   "persistencia": 2.73,
+   "efeito": 3.0,
+   "vence": 0.326,
+   "acrescenta": 0.257,
+   "nenhuma": 0.417
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "vence": 0.0,
+   "acrescenta": 0.002,
+   "nenhuma": 0.999
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 2.0,
+   "vence": 0.018,
+   "acrescenta": 0.103,
+   "nenhuma": 0.879
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 2.5,
+   "vence": 0.062,
+   "acrescenta": 0.239,
+   "nenhuma": 0.699
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 3.0,
+   "vence": 0.17,
+   "acrescenta": 0.314,
+   "nenhuma": 0.516
+  }
+ ],
+ "entradas": {
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ }
+}

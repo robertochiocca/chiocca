@@ -27,9 +27,15 @@ seguinte ao exercício): é o que poderia ser desfecho. "Até o corte" é o que 
 - *Reentrega.* Uma versão nova da mesma DFP ou do mesmo ITR, pelo índice, que traz todas as versões.
 - *Troca de firma de auditoria.* A firma em exercício no FCA de um ano (a de início mais recente) é outra que a do FCA
   anterior: outra raiz de CNPJ e outra primeira palavra no nome. "Antes do rodízio" é a troca com menos de quatro anos e
-  meio de casa. Auditor pessoa física não entra.
+  meio de casa. Auditor pessoa física não entra. O dia da troca é o do início da firma nova; até o corte, ela só conta
+  se o FCA que a mostra já tinha sido entregue (o zip guarda a última versão de cada um, e só ela vale).
 - *Avisos ao mercado.* Fatos relevantes e comunicados do IPE, pelo assunto e pelo tipo: refazimento das demonstrações,
   adiamento da entrega ou da divulgação, mudança de data (que pode ser para antes) e troca de auditor.
+- *Os desfechos novos.* Para um teste futuro, dois que ainda não foram medidos contra nada: o trimestre reapresentado
+  para menos e o "problema no documento" (a DFP entregue de novo depois do corte, a DFP ou um ITR do exercício seguinte
+  com atraso, ou um aviso de refazimento ou de adiamento). A versão nova do ITR não entra no segundo: o zip só guarda a
+  última versão, e um sinal feito com o ITR não teria o número da época. Nos dois, quem tem a republicação anual do
+  mesmo exercício sai da conta, porque ela está gasta (decisão de Roberto de 25/12/2026, item 4d).
 - *O tamanho de efeito.* Com 10% das empresa-anos em alerta, a menor razão entre a taxa delas e a das outras que o teste
   do laboratório (diferença dividida pelo erro de 1,645 ou mais) veria 8 vezes em 10. A conta é exata para as duas
   proporções e supõe empresa-anos independentes: com a mesma companhia em vários anos, o efeito preciso é maior.
@@ -321,10 +327,12 @@ def le_fca(ano: int, pasta: Path) -> pd.DataFrame:
         idx = tabelas_cvm.indice(z, "fca", ano)
         t = tabelas_cvm.tabela(z, "fca", ano, f"fca_cia_aberta_auditor_{ano}.csv")
     codigo = dict(zip(idx.CNPJ_CIA, idx.CD_CVM.str.strip().str.lstrip("0"), strict=True))
+    entrega = idx.groupby("ID_DOC").receb.max()
     documento = t.CPF_CNPJ_Auditor.fillna("").str.replace(r"\D", "", regex=True)
     t = t.assign(raiz=documento.str[:8])[documento.str.len() == 14]
     return pd.DataFrame({"cd_cvm": t.CNPJ_Companhia.map(codigo), "ano": ano, "raiz": t.raiz, "nome": t.Auditor,
-                         "inicio": t.Data_Inicio_Atuacao_Auditor}).dropna(subset=["cd_cvm"])  # fmt: skip
+                         "inicio": t.Data_Inicio_Atuacao_Auditor,
+                         "receb": t.ID_Documento.str.strip().map(entrega)}).dropna(subset=["cd_cvm"])  # fmt: skip
 
 
 def anos_com_firma(f: pd.DataFrame) -> set[tuple[str, int]]:
@@ -332,7 +340,8 @@ def anos_com_firma(f: pd.DataFrame) -> set[tuple[str, int]]:
 
 
 def trocas_de_firma(f: pd.DataFrame) -> pd.DataFrame:
-    """As trocas: a companhia, o dia em que a firma nova começou e se foi antes do rodízio."""
+    """As trocas: a companhia, o dia em que a firma nova começou, se foi antes do rodízio e o dia da entrega do FCA que
+    a mostra."""
     linhas = []
     atual = f.sort_values(["cd_cvm", "ano", "inicio"]).drop_duplicates(["cd_cvm", "ano"], keep="last")
     for cd, g in atual.groupby("cd_cvm"):
@@ -344,9 +353,10 @@ def trocas_de_firma(f: pd.DataFrame) -> pd.DataFrame:
                 continue
             if str(r.inicio) > desde:  # sem isso, a data da firma nova não serve
                 casa = (date.fromisoformat(str(r.inicio)) - date.fromisoformat(desde)).days / 365.25
-                linhas.append({"cd_cvm": cd, "data": str(r.inicio), "antes_do_rodizio": casa < ANOS_DO_RODIZIO})
+                linhas.append({"cd_cvm": cd, "data": str(r.inicio), "antes_do_rodizio": casa < ANOS_DO_RODIZIO,
+                               "publica_em": str(r.receb)})  # fmt: skip
             raiz, palavra, desde = str(r.raiz), nova, str(r.inicio)
-    return pd.DataFrame(linhas, columns=["cd_cvm", "data", "antes_do_rodizio"])
+    return pd.DataFrame(linhas, columns=["cd_cvm", "data", "antes_do_rodizio", "publica_em"])
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -426,14 +436,17 @@ def le_avisos(ano: int, pasta: Path) -> pd.DataFrame:
 
 
 def na_janela(universo: pd.DataFrame, eventos: pd.DataFrame, depois: bool = True) -> pd.Series:
-    """Se a companhia tem um acontecimento nos 12 meses depois do corte (ou, sem `depois`, nos 12 meses até ele)."""
-    dias = {str(c): sorted(g) for c, g in eventos.groupby("cd_cvm").data}
+    """Se a companhia tem um acontecimento nos 12 meses depois do corte (ou, sem `depois`, nos 12 meses até ele). Até o
+    corte só conta o que já era público nele: a coluna `publica_em`, se houver, ou o próprio dia."""
+    publicos = eventos.publica_em if "publica_em" in eventos else eventos.data
+    dias = {str(c): list(zip(g.data, g.publico, strict=True))
+            for c, g in eventos.assign(publico=publicos).groupby("cd_cvm")}  # fmt: skip
     out = []
     for e in universo.itertuples():
         corte = str(e.data_corte)
         c = date.fromisoformat(corte)
         ini, fim = (corte, um_ano_depois(corte)) if depois else (_fim_do_mes(c.year - 1, c.month).isoformat(), corte)
-        out.append(any(ini < d <= fim for d in dias.get(str(e.cd_cvm), ())))
+        out.append(any(ini < d <= fim and (depois or p <= corte) for d, p in dias.get(str(e.cd_cvm), ())))
     return pd.Series(out, index=universo.index, dtype=bool)
 
 
@@ -544,8 +557,9 @@ def repetem(c: Mapping[str, Any]) -> bool:
 def cruza_com_o_ano(itr: pd.DataFrame, anual: pd.DataFrame, so_queda: bool) -> dict[str, Any]:
     """O quanto as reapresentações do trimestre repetem as republicações anuais do mesmo exercício (item 5e), nas
     empresa-anos em que dá para ver as duas."""
-    j = itr[itr.trimestres_comparados > 0].merge(anual[anual.situacao == base.OK], on=["cd_cvm", "exercicio"],
-                                                 suffixes=("", "_ano"))  # fmt: skip
+    chaves = ["cd_cvm", "exercicio", "dt_refer"]  # a companhia que muda a data do balanço tem dois no mesmo exercício
+    visiveis = anual[anual.situacao == base.OK]
+    j = itr[itr.trimestres_comparados > 0].merge(visiveis, on=chaves, suffixes=("", "_ano"))
     t = j.grupo.eq(QUEDA) if so_queda else j.grupo.notna()
     a = j.grupo_ano.eq(QUEDA) if so_queda else j.grupo_ano.notna()
     os_dois = int((t & a).sum())
@@ -555,6 +569,40 @@ def cruza_com_o_ano(itr: pd.DataFrame, anual: pd.DataFrame, so_queda: bool) -> d
     c["parte_do_ano_que_repete"] = round(os_dois / int(a.sum()), 3)
     c["quase_as_mesmas"] = repetem(c)
     return c
+
+
+PARTES_DO_PROBLEMA = ("dfp_reentregue", "dfp_seguinte_atrasada", "itr_seguinte_atrasado", "aviso_de_refazimento",
+                      "aviso_de_adiamento")  # fmt: skip
+
+
+def partes_do_problema(e: pd.DataFrame, refazimento: pd.Series, adiamento: pd.Series) -> dict[str, pd.Series]:
+    """As partes do desfecho "problema no documento", nos 12 meses depois do corte."""
+    colunas = (e.dfp_reentregue_depois, e.dfp_seguinte_atrasada, e.itr_seguinte_atrasado, refazimento, adiamento)
+    return {nome: c.astype(bool) for nome, c in zip(PARTES_DO_PROBLEMA, colunas, strict=True)}
+
+
+def problema_no_documento(partes: Mapping[str, pd.Series]) -> pd.Series:
+    return pd.concat(list(partes.values()), axis=1).any(axis=1)
+
+
+def sem_a_anual(ano: pd.DataFrame) -> pd.Series:
+    """As empresa-anos em que dá para ver a republicação anual do exercício e ela não houve."""
+    return ano.situacao.eq(base.OK) & ano.grupo.isna()
+
+
+def desfechos_novos(universo: pd.DataFrame, com_o_trimestre: pd.Series, queda: pd.Series, sem_anual: pd.Series,
+                    partes: Mapping[str, pd.Series]) -> dict[str, Any]:  # fmt: skip
+    """Os dois desfechos que ainda não foram medidos contra nada, sem quem republicou o ano, e o quanto um repete o
+    outro."""
+    documento, os_dois_visiveis = problema_no_documento(partes), com_o_trimestre & sem_anual
+    t, d = queda & os_dois_visiveis, documento & os_dois_visiveis
+    return {
+        "trimestre_para_menos": resume(universo, os_dois_visiveis, queda),
+        "problema_no_documento": resume(universo, sem_anual, documento),
+        "partes_do_problema": {nome: mascara(int((p & sem_anual).sum())) for nome, p in partes.items()},
+        "os_dois_juntos": {"empresa_anos": int(os_dois_visiveis.sum()), "trimestre_para_menos": mascara(int(t.sum())),
+                           "problema_no_documento": mascara(int(d.sum())), "os_dois": mascara(int((t & d).sum()))},
+    }  # fmt: skip
 
 
 def _sha256(p: Path) -> str:
@@ -639,6 +687,10 @@ def conta(privados: Path) -> dict[str, Any]:
             **{f"aviso_de_{a}": resume(universo, todas, aviso(a)) for a in ASSUNTOS},
         },
         "para_comparar": {"republicacao_anual_para_menos": resume(universo, ano_visivel, com_o_ano.grupo.eq(QUEDA))},
+        "desfechos_novos": desfechos_novos(
+            universo, coberta, itr.grupo.eq(QUEDA), sem_a_anual(com_o_ano),
+            partes_do_problema(e, aviso("refazimento"), aviso("adiamento")),
+        ),
         "ate_o_corte": {
             "atraso": resume(universo, todas, e.atraso_ate_o_corte),
             "reentrega": resume(universo, todas, e.reentrega_ate_o_corte),

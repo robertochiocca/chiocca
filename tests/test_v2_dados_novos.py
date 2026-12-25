@@ -171,19 +171,34 @@ def test_as_entregas_de_uma_empresa_ano_antes_e_depois_do_corte() -> None:
 def test_a_troca_de_firma_e_so_a_da_firma() -> None:
     f = pd.DataFrame(
         [
-            (2012, "11111111", "KPMG AUDITORES", "2012-01-01"),
-            (2013, "11111111", "KPMG AUDITORES", "2012-01-01"),
-            (2014, "99999999", "KPMG ASSURANCE", "2014-05-02"),  # outro CNPJ da mesma firma
-            (2015, "22222222", "OUTRA FIRMA", "2015-06-10"),
-            (2015, "11111111", "KPMG AUDITORES", "2012-01-01"),  # a que saiu também está no FCA do ano
-            (2021, "33333333", "TERCEIRA", "2021-02-01"),
+            (2012, "11111111", "KPMG AUDITORES", "2012-01-01", "2012-05-30"),
+            (2013, "11111111", "KPMG AUDITORES", "2012-01-01", "2013-05-30"),
+            (2014, "99999999", "KPMG ASSURANCE", "2014-05-02", "2014-05-30"),  # outro CNPJ da mesma firma
+            (2015, "22222222", "OUTRA FIRMA", "2015-06-10", "2015-06-15"),
+            (2015, "11111111", "KPMG AUDITORES", "2012-01-01", "2015-06-15"),  # a que saiu também está no FCA do ano
+            (2021, "33333333", "TERCEIRA", "2021-02-01", "2021-11-20"),
         ],
-        columns=["ano", "raiz", "nome", "inicio"],
+        columns=["ano", "raiz", "nome", "inicio", "receb"],
     ).assign(cd_cvm="1")
     t = dn.trocas_de_firma(f)
     assert t.data.tolist() == ["2015-06-10", "2021-02-01"]
     assert t.antes_do_rodizio.tolist() == [True, False]  # três anos de casa; cinco anos e meio
+    assert t.publica_em.tolist() == ["2015-06-15", "2021-11-20"]  # o dia da entrega do FCA que mostra a firma nova
     assert dn.anos_com_firma(f) == {("1", 2012), ("1", 2013), ("1", 2014), ("1", 2015), ("1", 2021)}
+
+
+def test_ate_o_corte_so_conta_a_troca_que_ja_estava_num_fca_entregue() -> None:
+    """A firma nova começou antes do corte, mas o FCA que a mostra foi entregue depois: ninguém podia saber no dia."""
+    universo = pd.DataFrame([{"cd_cvm": c, "data_corte": "2016-04-30"} for c in ("1", "2", "3")])
+    trocas = pd.DataFrame(
+        [("1", "2016-02-01", "2016-04-30"), ("2", "2016-02-01", "2016-05-31"), ("3", "2016-06-01", "2016-12-31")],
+        columns=["cd_cvm", "data", "publica_em"],
+    )
+    assert dn.na_janela(universo, trocas, depois=False).tolist() == [True, False, False]
+    # depois do corte vale o dia em que a firma começou: é o que aconteceu, e não o que se sabia
+    assert dn.na_janela(universo, trocas).tolist() == [False, False, True]
+    # o aviso ao mercado é público no dia da entrega dele
+    assert dn.na_janela(universo, trocas.drop(columns="publica_em"), depois=False).tolist() == [True, True, False]
 
 
 @pytest.mark.parametrize(
@@ -298,6 +313,35 @@ def test_nenhum_alerta_sinal_ou_candidata_e_cruzado() -> None:
     assert do_projeto <= {"chiocca.base", "chiocca.v2.comparativo", "chiocca.v2.ipe", "chiocca.v2.lacre",
                           "chiocca.v2.republicacoes", "chiocca.v2.tabelas_cvm"}  # fmt: skip
     assert not re.search(r"alerta_regra|em_alerta|mscore|fscore|laboratorio|motor_v2|sinais_brutos", fonte)
+
+
+def test_duas_demonstracoes_no_mesmo_exercicio_nao_contam_em_dobro() -> None:
+    # a companhia que muda a data do balanço tem duas empresa-anos no mesmo exercício
+    chaves = {"cd_cvm": ["1", "1"], "exercicio": [2015, 2015], "dt_refer": ["2015-06-30", "2015-12-31"]}
+    itr = pd.DataFrame({**chaves, "trimestres_comparados": [2, 3], "grupo": ["queda", None]})
+    anual = pd.DataFrame({**chaves, "situacao": "ok", "grupo": [None, "queda"]})
+    c = dn.cruza_com_o_ano(itr, anual, True)
+    assert (c["empresa_anos"], c["reapresentou_o_itr"], c["republicou_o_ano"]) == (2, 1, 1)
+    assert c["tambem_republicou_o_ano"] == 0
+
+
+def test_o_problema_no_documento_e_qualquer_uma_das_partes() -> None:
+    nada = pd.DataFrame({"dfp_reentregue_depois": [False] * 6, "dfp_seguinte_atrasada": False,
+                         "itr_seguinte_atrasado": False, "itr_reentregue_depois": False})  # fmt: skip
+    e = nada.copy()
+    e.loc[0, "dfp_reentregue_depois"] = e.loc[1, "dfp_seguinte_atrasada"] = e.loc[2, "itr_seguinte_atrasado"] = True
+    e.loc[5, "itr_reentregue_depois"] = True  # a versão nova do ITR não entra: o zip só guarda a última
+    refazimento, adiamento = pd.Series([i == 3 for i in range(6)]), pd.Series([i == 4 for i in range(6)])
+    partes = dn.partes_do_problema(e, refazimento, adiamento)
+    assert list(partes) == list(dn.PARTES_DO_PROBLEMA)
+    assert dn.problema_no_documento(partes).tolist() == [True] * 5 + [False]
+
+
+def test_quem_republicou_o_ano_sai_dos_dois_lados_dos_desfechos_novos() -> None:
+    # a republicação anual está gasta (decisão de Roberto de 25/12/2026, item 4d)
+    ano = pd.DataFrame({"situacao": ["ok", "ok", "ok", "ok", "sem_dfp_seguinte"],
+                        "grupo": [None, "queda", "so_aumento", "erro_de_escala", None]})  # fmt: skip
+    assert dn.sem_a_anual(ano).tolist() == [True, False, False, False, False]
 
 
 def test_a_regra_de_quase_as_mesmas_foi_escrita_antes() -> None:

@@ -124,6 +124,19 @@ def test_as_entradas_guardadas_tem_o_sha_do_inventario() -> None:
     assert not [n for n in reserva_br.GUARDADAS if n.endswith(("2024", "2025", "2026"))]
 
 
+def test_os_dados_novos_so_entram_na_ficha_e_a_reserva_ainda_os_recusa() -> None:
+    """O ITR e o IPE (item 5 da decisão de Roberto de 25/12/2026) podem ser entrada de uma ficha em rascunho, com o
+    SHA-256 registrado; o laboratório só passa a abri-los com o código de uma ficha aprovada."""
+    itr, ipe = [f"itr_{a}" for a in range(2011, 2024)], [f"ipe_{a}" for a in range(2010, 2025)]
+    assert ficha_br.DADOS_NOVOS == (*itr, *ipe)
+    numeros = json.loads((RAIZ / "docs" / "dados_novos_numeros.json").read_text(encoding="utf-8"))
+    assert {ficha_br.sha_registrado(e) for e in itr} == set(numeros["itr"]["arquivos"].values())
+    for e in ficha_br.DADOS_NOVOS:
+        assert registro.SHA.match(ficha_br.sha_registrado(e)), e
+        with pytest.raises(SystemExit, match="entrada desconhecida"):
+            reserva_br.arquivo_da_entrada(e)
+
+
 def test_as_regras_da_fila_no_documento() -> None:
     frases = {
         "pt": (
