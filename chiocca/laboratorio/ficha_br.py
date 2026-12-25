@@ -31,7 +31,7 @@ from typing import Any
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import procedencia, registro, reserva_br, saida
-from chiocca.v2 import lacre
+from chiocca.v2 import acontecimentos, lacre
 
 PASTA = RAIZ / "docs" / "laboratorio" / "brasil"
 PASTA_EN = RAIZ / "docs" / "en" / "lab" / "brazil"
@@ -46,13 +46,15 @@ PRIMEIRO_EXERCICIO = 2010
 ANOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 ENTRADAS = (*(f"dfp_{a}" for a in ANOS), *(f"fca_{a}" for a in ANOS), "cad_cia_aberta", "cdi_sgs4389")
 GUARDADAS = tuple(reserva_br.GUARDADAS)  # os gerados já guardados no privado (25/12/2026)
-# Os dados novos (item 5 da decisão de Roberto de 25/12/2026) que uma ficha em rascunho pode ter como entrada. A reserva
-# (`reserva_br`) continua a recusá-los: o laboratório só os abre com o código de uma ficha aprovada. Do IPE de 2024, só
-# as linhas entregues até 31/12/2024.
+# Os dados novos (item 5 da decisão de Roberto de 25/12/2026) que uma ficha em rascunho pode ter como entrada. Por estes
+# nomes, a reserva (`reserva_br`) os recusa. As fichas aprovadas têm como entrada as cópias que o código abre de verdade
+# (`reserva_br.COPIAS`) e as tabelas das leituras dos motivos (`reserva_br.LEITURAS`), com o SHA-256 gravado pelas
+# contagens ao ler cada uma. Do IPE e do FCA de 2024, só as linhas entregues até 31/12/2024.
 DADOS_NOVOS = (*(f"itr_{a}" for a in range(2011, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)),
                *(f"ipe_{a}" for a in range(2010, 2025)))  # fmt: skip
 CONTAGEM_DOS_DADOS_NOVOS = "docs/dados_novos_numeros.json"
-ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS)
+CONTAGEM_DOS_ACONTECIMENTOS = acontecimentos.DESTINO
+ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS)
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
@@ -117,7 +119,13 @@ EMENDA = {
 
 def sha_registrado(entrada: str) -> str:
     """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA, IPE e cadastro), o do registro congelado do
-    estudo 2 (CDI), o da contagem dos dados novos (ITR) ou o da cópia guardada, pelo inventário (os gerados)."""
+    estudo 2 (CDI), o da contagem dos dados novos (ITR), o da cópia guardada, pelo inventário (os gerados), o da
+    contagem dos acontecimentos (as cópias da CVM) ou o da contagem dos motivos (as leituras)."""
+    if entrada in reserva_br.COPIAS:
+        contagem = json.loads(CONTAGEM_DOS_ACONTECIMENTOS.read_text(encoding="utf-8"))
+        return str(contagem["arquivos"][entrada])
+    if entrada in reserva_br.LEITURAS:
+        return str(reserva_br.leitura_registrada(reserva_br.LEITURAS[entrada])["sha256"])
     if entrada in GUARDADAS:
         itens = json.loads((RAIZ / INVENTARIO).read_text(encoding="utf-8"))["itens"]
         (sha,) = [str(i["sha256"]) for i in itens if i["arquivo"] == reserva_br.GUARDADAS[entrada][1]]

@@ -137,6 +137,22 @@ def test_os_dados_novos_so_entram_na_ficha_e_a_reserva_ainda_os_recusa() -> None
             reserva_br.arquivo_da_entrada(e)
 
 
+def test_as_copias_e_as_leituras_tem_o_sha_das_contagens(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """As cópias da CVM que as fichas novas leem e as tabelas das leituras dos motivos: o SHA-256 é o que o código das
+    contagens gravou ao ler cada uma."""
+    contagem, motivos = tmp_path / "acontecimentos.json", tmp_path / "motivos.json"
+    contagem.write_text(json.dumps({"arquivos": {"copia_dfp_2022": "a" * 64}}))
+    motivos.write_text(json.dumps({"leituras": {"dfp": {"arquivo": "x/dfp.csv", "sha256": "b" * 64}}}))
+    monkeypatch.setattr(ficha_br, "CONTAGEM_DOS_ACONTECIMENTOS", contagem)
+    monkeypatch.setattr(ficha_br.reserva_br, "MOTIVOS", motivos)
+    assert ficha_br.sha_registrado("copia_dfp_2022") == "a" * 64
+    assert ficha_br.sha_registrado("leitura_dfp") == "b" * 64
+    for entrada in ("copia_dfp_2010", "leitura_correcoes"):
+        with pytest.raises((KeyError, SystemExit)):
+            ficha_br.sha_registrado(entrada)
+    assert {"copia_dfp_2022", "copia_cadastro", "leitura_dfp", "leitura_correcoes"} < set(ficha_br.ENTRADAS_DE_FICHA)
+
+
 def test_as_regras_da_fila_no_documento() -> None:
     frases = {
         "pt": (

@@ -15,6 +15,10 @@ O laboratório do Brasil só lê:
   docs/republicacoes_numeros.json (`chiocca.v2.republicacoes`), que lê esta mesma base com o mesmo lacre. Desde o
   BR-EXP-003, a republicação anual de 2018 a 2022 está gasta (decisão de Roberto de 25/12/2026): nenhum outro
   experimento a lê (`JA_MEDIRAM_A_REPUBLICACAO_ANUAL`, com teste);
+- desde as fichas BR-EXP-006 a BR-EXP-008 (aprovadas por Roberto em 25/12/2026), as cópias da CVM guardadas no
+  repositório privado: os acontecimentos de cada empresa-ano, antes e depois da regra dos motivos, e o que se sabia até
+  o corte (`chiocca.v2.acontecimentos`), e os saldos do balanço em cada trimestre (`chiocca.v2.saldos_do_itr`), pelos
+  leitores versionados, com o mesmo lacre. Da republicação anual gasta, só sai quem republicou o ano;
 - para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro), a série
   do CDI e os gerados já guardados no repositório privado (`GUARDADAS`: a base, o resultado do estudo 1 e o alerta do
   v2), sem abrir o conteúdo.
@@ -27,7 +31,10 @@ a leitura devolve é conferido de novo; se aparecer algo fora do lacre, recusa.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+import json
+import os
+from collections.abc import Iterable, Mapping, Sequence
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +42,7 @@ import pandas as pd
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import procedencia
-from chiocca.v2 import lacre, republicacoes
+from chiocca.v2 import acontecimentos, dados_novos, lacre, motivos, republicacoes, saldos_do_itr
 
 BASE = RAIZ / "data" / "base"
 BRUTOS = RAIZ / "data" / "brutos" / "cvm"
@@ -55,6 +62,12 @@ GUARDADAS = {
     "alertas_do_v2": ("resultados/motor_v2_por_empresa_ano.csv",
                       "resultados/motor-v2/2026-12-25/motor_v2_por_empresa_ano.csv"),
 }  # fmt: skip
+# As cópias da CVM e as tabelas das leituras dos motivos, no repositório privado: só no ambiente do agente.
+PRIVADOS = Path(os.environ.get("CHIOCCA_PRIVADOS") or RAIZ.parent / "chiocca-dados-privados")
+COPIAS = acontecimentos.arquivos_lidos(PRIVADOS)
+MOTIVOS = motivos.DESTINO  # as contagens públicas, que registram o arquivo e o SHA-256 de cada leitura
+ACONTECIMENTOS = acontecimentos.DESTINO  # as contagens públicas dos acontecimentos, com o SHA-256 de cada cópia lida
+LEITURAS = {f"leitura_{q}": q for q in motivos.LEITURAS_DE}
 JA_MEDIRAM_A_REPUBLICACAO_ANUAL = ("br_exp_002", "br_exp_003")
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main
 TIPOS_DAS_CONTAS = {"cd_cvm": str, "cd_conta": str, "ds_conta": str}  # como em sinais_amostra.calcula
@@ -136,11 +149,56 @@ def le_republicacoes(avaliadas: pd.DataFrame, base: Path = BASE) -> pd.DataFrame
     return republicacoes.empresa_anos(avaliadas, le_empresa_ano(base), base)
 
 
+def leitura_registrada(qual: str) -> dict[str, Any]:
+    """O arquivo (no privado) e o SHA-256 de uma leitura dos motivos, como as contagens públicas a registram."""
+    d = json.loads(MOTIVOS.read_text(encoding="utf-8")) if MOTIVOS.exists() else {"leituras": {}}
+    if qual not in d["leituras"]:
+        raise SystemExit(f"reserva_br: a leitura de {qual} ainda não está em {MOTIVOS.name}")
+    return dict(d["leituras"][qual])
+
+
+def le_acontecimentos(leituras: Sequence[str], conduta: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Os acontecimentos de cada empresa-ano avaliada de 2010 a 2022, antes e depois da regra dos motivos, com as
+    leituras pedidas ("dfp", "correcoes"); com `conduta`, também o que se sabia até o corte. Vem junto o que as
+    contagens públicas dizem (docs/acontecimentos_numeros.json); se a tabela não der as mesmas, nada sai."""
+    caminhos = {q: PRIVADOS / str(leitura_registrada(q)["arquivo"]) for q in leituras}
+    t, serve = acontecimentos.tabela(PRIVADOS, caminhos, conduta)
+    if fora := sorted({int(a) for a in t.exercicio} - set(republicacoes.EXERCICIOS)):
+        raise SystemExit(f"reserva_br: exercício sem o ano seguinte dentro do lacre: {fora[:5]}")
+    publicado = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8"))
+    feito = {n: acontecimentos.conta_o_desfecho(t, n) for n in acontecimentos.DESFECHOS if n in t}
+    iguais = feito == {n: publicado.get(n) for n in feito}
+    if not iguais or serve != {q: publicado["leituras"][q]["serve"] for q in leituras}:
+        raise SystemExit("reserva_br: os acontecimentos não são os das contagens públicas; nada é medido")
+    return t, publicado
+
+
+def datas_do_exercicio(fim: str) -> tuple[list[str], str]:
+    """Os três trimestres do exercício que termina em `fim` (o último não tem ITR) e o fim do exercício anterior, um ano
+    antes."""
+    f = date.fromisoformat(fim)
+    return dados_novos.trimestres(fim), dados_novos._fim_do_mes(f.year, f.month - 12).isoformat()
+
+
+def le_saldos_do_itr(ano: int) -> pd.DataFrame:
+    """Os saldos do balanço nos trimestres de um ano, na versão guardada, com o dia da entrega dela. O ano sem ITR
+    dentro do lacre é recusado antes de abrir qualquer arquivo."""
+    if ano not in range(dados_novos.PRIMEIRO_ITR, lacre.ULTIMO_EXERCICIO_LIBERADO + 1):
+        raise SystemExit(f"reserva_br: não há ITR de {ano} dentro do lacre")
+    t = saldos_do_itr.le_saldos(ano, PRIVADOS / dados_novos.COPIAS["itr"])
+    confere_datas(t.receb)
+    return t
+
+
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:
-    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI e os gerados já
-    guardados; recusa outro."""
+    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI, os gerados já
+    guardados, as cópias da CVM no privado e as leituras dos motivos; recusa outro."""
     if entrada == "cdi_sgs4389":
         return cdi
+    if entrada in COPIAS:
+        return COPIAS[entrada]
+    if entrada in LEITURAS:
+        return PRIVADOS / str(leitura_registrada(LEITURAS[entrada])["arquivo"])
     if entrada in GUARDADAS:
         return RAIZ / GUARDADAS[entrada][0]
     if entrada == "cad_cia_aberta":

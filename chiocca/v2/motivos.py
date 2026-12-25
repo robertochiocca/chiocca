@@ -4,11 +4,12 @@ contas dela, os casos de cada leitura e os trechos que o agente lê.
 
     python -m chiocca.v2.motivos casos --privados CLONE     # quantos casos e documentos há em cada conjunto
     python -m chiocca.v2.motivos baixar dfp|correcoes --privados CLONE --dados-brutos PASTA
-    python -m chiocca.v2.motivos contar --privados CLONE    # as contagens públicas, da tabela das leituras
+    python -m chiocca.v2.motivos registrar dfp|correcoes --privados CLONE --escolhas CSV   # confere a leitura
+    python -m chiocca.v2.motivos contar --privados CLONE    # as contagens públicas, das tabelas das leituras
 
 Nenhum sinal, alerta ou ingrediente entra aqui: do estudo 1 vem só a lista das empresa-anos avaliadas. Os documentos,
-as páginas do site e a tabela das leituras (com o trecho literal) ficam no `chiocca-dados-privados`; daqui só saem
-contagens, com a máscara do projeto.
+as páginas do site e as tabelas das leituras (com o trecho literal, conferido na página dita) ficam no
+`chiocca-dados-privados`; daqui só saem contagens, com a máscara do projeto.
 """
 
 from __future__ import annotations
@@ -19,13 +20,15 @@ import json
 import re
 import zipfile
 from collections.abc import Iterable, Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
 from chiocca import base, enet_guardado
-from chiocca.v2 import dados_novos, lacre, republicacoes, tabelas_cvm
+from chiocca.v2 import dados_novos, dados_novos_notas, lacre, republicacoes, tabelas_cvm
+from chiocca.v2.leitor_f1_2 import ler
 
 RAIZ = base.RAIZ
 DESTINO = RAIZ / "docs" / "motivos_numeros.json"
@@ -52,10 +55,10 @@ DFP, ANUAL = "dfp", "anual_2010_2016"
 TRIMESTRE_ANTES, TRIMESTRE_DEPOIS = "trimestre_2011_2016", "trimestre_2018_2022"
 CORRECOES = {ANUAL: range(2010, 2017), TRIMESTRE_ANTES: range(2011, 2017), TRIMESTRE_DEPOIS: range(2018, 2023)}
 EXERCICIOS_DA_DFP = range(2012, 2023)
-PERIODOS_DA_DFP = {"2012-2016": range(2012, 2017), "2017": range(2017, 2018), "2018-2022": range(2018, 2023)}
 COLUNAS_DOS_CASOS = ["conjunto", "cd_cvm", "exercicio", "num_doc"]
-LEITURAS = "resultados/motivos"  # no privado: <data>/motivos.csv, uma linha por documento lido
-COLUNAS_DAS_LEITURAS = [*COLUNAS_DOS_CASOS, "classe", "pagina", "trecho"]
+LEITURAS = "resultados/motivos"  # no privado: <data>/dfp.csv e <data>/correcoes.csv, uma linha por documento
+LEITURAS_DE = ("dfp", "correcoes")
+COLUNAS_DAS_LEITURAS = [*COLUNAS_DOS_CASOS, "classe", "pagina", "trecho", "por_palavras"]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -244,6 +247,92 @@ def por_palavras_da_correcao(textos: Iterable[str]) -> str:
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# As tabelas das leituras (só no privado)
+
+
+def _escolhas(casos: pd.DataFrame, escolhas: pd.DataFrame, lidos: set[str], classes: Sequence[str]
+              ) -> dict[str, dict[str, Any]]:  # fmt: skip
+    """A leitura do agente por documento, conferida: todos os dos casos, uma vez cada, com uma classe da regra em cada
+    um que abriu e nenhuma nos outros."""
+    if sorted(map(str, escolhas.num_doc)) != sorted(map(str, casos.num_doc)):
+        raise ValueError("motivos: os documentos da leitura não são os dos casos")
+    out = {}
+    for e in escolhas.to_dict("records"):
+        num, classe = str(e["num_doc"]), e["classe"] if isinstance(e["classe"], str) and e["classe"] else None
+        if classe is None and num in lidos:
+            raise ValueError(f"motivos: documento {num} sem classe")
+        if classe is not None and num not in lidos:
+            raise ValueError(f"motivos: documento {num} com classe, mas não abriu")
+        if classe is not None and classe not in classes:
+            raise ValueError(f"motivos: classe fora da regra no documento {num}: {classe!r}")
+        out[num] = {str(k): v for k, v in e.items()} | {"classe": classe}
+    return out
+
+
+def junta_dfp(casos: pd.DataFrame, escolhas: pd.DataFrame, textos: Mapping[str, str | None]) -> pd.DataFrame:
+    """A tabela da primeira leitura: a classe de cada documento, com o texto literal do campo e a classe só por
+    palavras. `textos` traz o campo de cada um (None: não abriu)."""
+    por = _escolhas(casos, escolhas, {n for n, t in textos.items() if t is not None}, CLASSES_DA_DFP)
+    linhas = []
+    for c in casos.itertuples():
+        num = str(c.num_doc)
+        texto, classe = textos[num], por[num]["classe"]
+        if texto is not None and not texto.strip() and classe != NAO_DECLARADO:
+            raise ValueError(f"motivos: documento {num} com o campo vazio e outra classe")
+        palavras = None if texto is None else por_palavras_da_dfp(texto)
+        linhas.append((c.conjunto, c.cd_cvm, c.exercicio, num, classe, "", texto or "", palavras))
+    return pd.DataFrame(linhas, columns=COLUNAS_DAS_LEITURAS)
+
+
+def _numa_linha(texto: str) -> str:
+    return re.sub(r"\s+", " ", texto).strip()
+
+
+def junta_correcoes(casos: pd.DataFrame, escolhas: pd.DataFrame, paginas: Mapping[str, Sequence[str] | None]
+                    ) -> pd.DataFrame:  # fmt: skip
+    """A tabela da segunda leitura: a classe de cada caso, com o trecho, que tem de estar na página dita, e a classe só
+    por palavras. `paginas` traz o texto das notas de cada documento (None: sem o arquivo ou sem texto legível)."""
+    por = _escolhas(casos, escolhas, {n for n, p in paginas.items() if p is not None}, CLASSES_DA_CORRECAO)
+    linhas = []
+    for c in casos.itertuples():
+        num = str(c.num_doc)
+        texto, e = paginas[num], por[num]
+        trecho = e["trecho"] if isinstance(e["trecho"], str) else ""
+        pagina = str(int(e["pagina"])) if trecho else ""
+        if e["classe"] not in (None, NAO_DECLARADO) and not trecho:
+            raise ValueError(f"motivos: documento {num} sem o trecho que dá o motivo")
+        if trecho:
+            assert texto is not None
+            n = int(pagina)
+            if not 1 <= n <= len(texto) or _numa_linha(trecho) not in _numa_linha(texto[n - 1]):
+                raise ValueError(f"motivos: documento {num}: o trecho não está na página {n}")
+        palavras = None if texto is None else por_palavras_da_correcao(t["texto"] for t in trechos(texto))
+        linhas.append((c.conjunto, c.cd_cvm, c.exercicio, num, e["classe"], pagina, trecho, palavras))
+    return pd.DataFrame(linhas, columns=COLUNAS_DAS_LEITURAS)
+
+
+def textos_da_dfp(privados: Path, numeros: Iterable[str]) -> dict[str, str | None]:
+    """O campo do motivo em cada página guardada (None: página que não foi guardada ou sem o campo)."""
+    guardadas = enet_guardado.motivos_guardados(privados)
+    return {n: enet_guardado.motivo_da_pagina(guardadas[n].read_text(encoding="utf-8", errors="replace"))
+            if n in guardadas else None for n in numeros}  # fmt: skip
+
+
+def _paginas(caminho: Path) -> list[str] | None:
+    ps = ler.paginas_lidas(caminho.read_bytes())
+    return ps if any(p.strip() for p in ps) and dados_novos_notas.legivel(ps) else None
+
+
+def paginas_das_notas(privados: Path, numeros: Sequence[str]) -> dict[str, list[str] | None]:
+    """O texto de cada página das notas guardadas, pelo leitor em uso (None: sem o arquivo ou sem texto legível)."""
+    guardadas = enet_guardado.notas_guardadas(privados)
+    com = [n for n in numeros if n in guardadas]
+    with ProcessPoolExecutor() as ex:
+        lidas = dict(zip(com, ex.map(_paginas, [guardadas[n] for n in com]), strict=True))
+    return {n: lidas.get(n) for n in numeros}
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # A contagem, com a máscara
 
 
@@ -299,11 +388,11 @@ def mascara_da_tabela(t: Mapping[str, Mapping[str, int]]) -> dict[str, dict[str,
     return out
 
 
-def _por_caso(leituras: pd.DataFrame) -> pd.DataFrame:
+def _por_caso(leituras: pd.DataFrame, coluna: str = "classe") -> pd.DataFrame:
     """Uma linha por caso (a empresa-ano no conjunto), com a classe dele; sem classe, não lido."""
     linhas = []
     for (conjunto, cd, ano), g in leituras.groupby(["conjunto", "cd_cvm", "exercicio"], sort=False):
-        classes = [c if isinstance(c, str) and c else None for c in g.classe]
+        classes = [c if isinstance(c, str) and c else None for c in g[coluna]]
         if conjunto != DFP and len(classes) != 1:
             raise ValueError("nas correções, cada caso tem um documento só")
         linhas.append((conjunto, cd, ano, classe_do_caso(classes) if conjunto == DFP else classes[0]))
@@ -318,30 +407,51 @@ def _tabela(casos: pd.DataFrame, anos: Iterable[int], classes: Sequence[str]) ->
     return mascara_da_tabela(contagem)
 
 
-def _resumo(casos: pd.DataFrame) -> dict[str, Any]:
-    lidos = int(casos.classe.notna().sum())
-    com_motivo = lidos - int(casos.classe.eq(NAO_DECLARADO).sum())
-    return {"casos": len(casos), "casos_lidos": lidos, "parte_lida": round(lidos / len(casos), 3),
-            "parte_com_motivo_declarado": round(com_motivo / len(casos), 3)}  # fmt: skip
+def _parte(menos: Sequence[int | str], total: int) -> float | None:
+    """A parte dos casos que sobra sem os da linha dos totais; nada, se um deles está escondido nela."""
+    return None if any(isinstance(n, str) for n in menos) else round(1 - sum(map(int, menos)) / total, 3)
+
+
+def _duas_leituras(leituras: pd.DataFrame) -> dict[str, Any]:
+    """Em quantos casos lidos a leitura só por palavras põe outra classe, e em quantos isso muda se o caso conta."""
+    agente, palavras = _por_caso(leituras).classe, _por_caso(leituras, "por_palavras").classe
+    pares = [
+        (a, p if isinstance(p, str) else None) for a, p in zip(agente, palavras, strict=True) if isinstance(a, str)
+    ]
+    outra = sum(a != p for a, p in pares)
+    visivel = not (0 < outra < 5 or 0 < len(pares) - outra < 5)
+    return {"discordam": dados_novos.mascara(outra),
+            "parte_que_concorda": round(1 - outra / len(pares), 2) if visivel and pares else None,
+            "discordam_sobre_contar": dados_novos.mascara(
+                sum(conta_como_acontecimento(a) != conta_como_acontecimento(p) for a, p in pares))}  # fmt: skip
+
+
+def _conta(
+    leituras: pd.DataFrame, anos: Iterable[int], classes: Sequence[str]
+) -> tuple[tuple[int, int], dict[str, Any]]:
+    """Os casos lidos e os casos (só para os 80%) e o que é público. O resumo sai todo da linha dos totais da tabela."""
+    casos = _por_caso(leituras)
+    tabela = _tabela(casos, anos, classes)
+    nao_lidos, sem_motivo = tabela[TOTAL][NAO_LIDO], tabela[TOTAL][NAO_DECLARADO]
+    n = len(casos)
+    return (int(casos.classe.notna().sum()), n), {
+        "casos": n, "documentos": len(leituras), "nao_lidos": nao_lidos, "parte_lida": _parte([nao_lidos], n),
+        "parte_com_motivo_declarado": _parte([nao_lidos, sem_motivo], n),
+        "duas_leituras": _duas_leituras(leituras), "por_exercicio": tabela,
+    }  # fmt: skip
 
 
 def conta_dfp(leituras: pd.DataFrame) -> dict[str, Any]:
-    """As contagens da primeira leitura: os 80%, e as classes por exercício em cada período da ficha."""
-    d = leituras[leituras.conjunto == DFP]
-    casos = _por_caso(d)
-    r = _resumo(casos)
-    return {**r, "documentos": len(d), "serve": serve({DFP: (r["casos_lidos"], r["casos"])}),
-            "por_exercicio": {nome: _tabela(casos[casos.exercicio.isin(list(anos))], anos, CLASSES_DA_DFP)
-                              for nome, anos in PERIODOS_DA_DFP.items()}}  # fmt: skip
+    """As contagens da primeira leitura: os 80% e as classes por exercício."""
+    lidos, d = _conta(leituras[leituras.conjunto == DFP], EXERCICIOS_DA_DFP, CLASSES_DA_DFP)
+    return {"serve": serve({DFP: lidos}), **d}
 
 
 def conta_correcoes(leituras: pd.DataFrame) -> dict[str, Any]:
     """As contagens da segunda leitura, nos três conjuntos."""
-    casos = {c: _por_caso(leituras[leituras.conjunto == c]) for c in CORRECOES}
-    resumos = {c: _resumo(x) for c, x in casos.items()}
-    return {"serve": serve({c: (r["casos_lidos"], r["casos"]) for c, r in resumos.items()}),
-            "conjuntos": {c: {**resumos[c], "por_exercicio": _tabela(casos[c], anos, CLASSES_DA_CORRECAO)}
-                          for c, anos in CORRECOES.items()}}  # fmt: skip
+    feitas = {c: _conta(leituras[leituras.conjunto == c], anos, CLASSES_DA_CORRECAO) for c, anos in CORRECOES.items()}
+    return {"serve": serve({c: lidos for c, (lidos, _) in feitas.items()}),
+            "conjuntos": {c: d for c, (_, d) in feitas.items()}}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -351,35 +461,60 @@ def _sha256(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def tabela_das_leituras(privados: Path) -> Path:
-    """A tabela das leituras mais nova, no privado."""
-    return max((privados / LEITURAS).glob("*/motivos.csv"))
+def tabela_das_leituras(privados: Path, qual: str) -> Path | None:
+    """A tabela mais nova de uma das duas leituras, no privado."""
+    return max((privados / LEITURAS).glob(f"*/{qual}.csv"), default=None)
 
 
 def le_leituras(caminho: Path) -> pd.DataFrame:
-    t = pd.read_csv(caminho, dtype={"cd_cvm": str, "num_doc": str, "classe": str, "trecho": str, "pagina": str})
+    t = pd.read_csv(caminho, dtype={c: str for c in COLUNAS_DAS_LEITURAS if c != "exercicio"})
     if list(t.columns) != COLUNAS_DAS_LEITURAS:
         raise ValueError("motivos: colunas inesperadas na tabela das leituras")
     return t
 
 
+def registra(qual: str, privados: Path, escolhas: Path, casos: pd.DataFrame, raiz: Path = RAIZ) -> Path:
+    """Confere a leitura do agente contra os documentos guardados e grava a tabela dela no ambiente, em
+    `resultados/motivos/`; quem a guarda no privado, no mesmo dia, é `python -m chiocca.guarda_privado resultado`."""
+    lidas = pd.read_csv(escolhas, dtype={"num_doc": str, "classe": str, "trecho": str})
+    if qual == "dfp":
+        t = junta_dfp(casos, lidas, textos_da_dfp(privados, casos.num_doc))
+    else:
+        t = junta_correcoes(casos, lidas, paginas_das_notas(privados, casos.num_doc.tolist()))
+    destino = raiz / LEITURAS / f"{qual}.csv"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    t.to_csv(destino, index=False)
+    return destino
+
+
+def conta(privados: Path) -> dict[str, Any]:
+    """As contagens públicas das leituras que já existem."""
+    d: dict[str, Any] = {
+        "o_que_e": "por que as DFPs foram entregues de novo e por que os números foram corrigidos, contado pela regra "
+        "de docs/regra-dos-motivos.md; nenhum sinal, alerta ou ingrediente entra na conta",
+        "gerado_por": "python -m chiocca.v2.motivos contar",
+        "regra": {"arquivo": REGRA.relative_to(RAIZ).as_posix(), "sha256": _sha256(REGRA)}, "leituras": {},
+    }  # fmt: skip
+    for qual, nome, f in (
+        ("dfp", "dfp_entregue_de_novo", conta_dfp), ("correcoes", "numero_corrigido", conta_correcoes),
+    ):  # fmt: skip
+        caminho = tabela_das_leituras(privados, qual)
+        if caminho is not None:
+            d["leituras"][qual] = {"arquivo": caminho.relative_to(privados).as_posix(), "sha256": _sha256(caminho)}
+            d[nome] = f(le_leituras(caminho))
+    return d
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
-    ap.add_argument("comando", choices=("casos", "baixar", "contar"))
-    ap.add_argument("o_que", nargs="?", choices=("dfp", "correcoes"))
+    ap.add_argument("comando", choices=("casos", "baixar", "registrar", "contar"))
+    ap.add_argument("o_que", nargs="?", choices=LEITURAS_DE)
     ap.add_argument("--privados", type=Path, required=True)
     ap.add_argument("--dados-brutos", type=Path)
+    ap.add_argument("--escolhas", type=Path)
     a = ap.parse_args(argv)
     if a.comando == "contar":
-        caminho = tabela_das_leituras(a.privados)
-        leituras = le_leituras(caminho)
-        d = {"o_que_e": "por que as DFPs foram entregues de novo e por que os números foram corrigidos, contado pela "
-             "regra de docs/regra-dos-motivos.md; nenhum sinal, alerta ou ingrediente entra na conta",
-             "gerado_por": "python -m chiocca.v2.motivos contar",
-             "regra": {"arquivo": REGRA.relative_to(RAIZ).as_posix(), "sha256": _sha256(REGRA)},
-             "leituras": {"arquivo": caminho.relative_to(a.privados).as_posix(), "sha256": _sha256(caminho)},
-             "dfp_entregue_de_novo": conta_dfp(leituras), "numero_corrigido": conta_correcoes(leituras)}  # fmt: skip
-        DESTINO.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        DESTINO.write_text(json.dumps(conta(a.privados), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"gravado: {DESTINO.relative_to(RAIZ)}")
         return 0
     casos = le_casos(a.privados)
@@ -387,11 +522,15 @@ def main(argv: list[str] | None = None) -> int:
         for conjunto, g in casos.groupby("conjunto", sort=False):
             print(f"{conjunto}: {len(g.drop_duplicates(['cd_cvm', 'exercicio']))} casos, {len(g)} documentos")
         return 0
-    if a.dados_brutos is None or a.o_que is None:
-        ap.error("diga o que baixar (dfp ou correcoes) e passe --dados-brutos PASTA")
-    numeros = casos[(casos.conjunto == DFP) == (a.o_que == "dfp")].num_doc.tolist()
+    if a.o_que is None or (a.dados_brutos if a.comando == "baixar" else a.escolhas) is None:
+        ap.error("diga qual leitura (dfp ou correcoes) e passe --dados-brutos PASTA (baixar) ou --escolhas CSV")
+    da_leitura = casos[(casos.conjunto == DFP) == (a.o_que == "dfp")].reset_index(drop=True)
+    if a.comando == "registrar":
+        destino = registra(a.o_que, a.privados, a.escolhas, da_leitura)
+        print(f"gravado no ambiente: {destino.relative_to(RAIZ)}; guarde no privado com chiocca.guarda_privado")
+        return 0
     guarda = enet_guardado.guarda_motivos if a.o_que == "dfp" else enet_guardado.guarda_notas
-    r = guarda(numeros, a.dados_brutos, a.privados)
+    r = guarda(da_leitura.num_doc.tolist(), a.dados_brutos, a.privados)
     print(json.dumps({k: len(v) if isinstance(v, list) else v for k, v in r.items()}))
     return 0
 

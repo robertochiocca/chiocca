@@ -1,5 +1,5 @@
 """A regra dos motivos (decisões de Roberto de 25/12/2026): as classes fechadas, a dúvida, os 80%, os casos de cada
-leitura e a máscara das contagens. Todos os textos daqui são inventados."""
+leitura, a tabela das leituras e a máscara das contagens. Todos os textos daqui são inventados."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import ast
 import itertools
 import random
 import re
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
@@ -148,8 +149,9 @@ def test_nenhum_alerta_ou_sinal_entra_na_leitura_dos_motivos() -> None:
         elif isinstance(no, ast.Import):
             importados |= {a.name for a in no.names}
     assert {x for x in importados if x.startswith("chiocca")} == {
-        "chiocca.base", "chiocca.enet_guardado", "chiocca.v2.dados_novos", "chiocca.v2.lacre",
-        "chiocca.v2.republicacoes", "chiocca.v2.tabelas_cvm"}  # fmt: skip
+        "chiocca.base", "chiocca.enet_guardado", "chiocca.v2.dados_novos", "chiocca.v2.dados_novos_notas",
+        "chiocca.v2.lacre", "chiocca.v2.leitor_f1_2.ler", "chiocca.v2.republicacoes",
+        "chiocca.v2.tabelas_cvm"}  # fmt: skip
     assert not re.search(r"alerta_regra|em_alerta|mscore|fscore|laboratorio|motor_v2|sinais_brutos", fonte)
 
 
@@ -255,18 +257,122 @@ def test_a_mascara_da_tabela_em_tabelas_sorteadas() -> None:
         assert all(len(possiveis[(i, j)]) > 1 for i in visto for j in "abc" if visto[i][j] == m.MENOS_DE_5), t
 
 
+def _leituras(linhas: Sequence[tuple[str, str, int, str, str | None, str | None]]) -> pd.DataFrame:
+    return pd.DataFrame(
+        [(c, cd, a, n, classe, "", "trecho inventado", palavras) for c, cd, a, n, classe, palavras in linhas],
+        columns=m.COLUNAS_DAS_LEITURAS,
+    )
+
+
 def test_a_contagem_publica_so_tem_numero_e_mascara() -> None:
     forma, muda = "so_forma", "muda_numero_nota_ou_relatorio"
-    leituras = pd.DataFrame(
-        [("dfp", str(i), 2012, str(i), forma if i < 12 else muda, "trecho inventado") for i in range(20)]
-        + [("dfp", str(i), 2018, f"9{i}", muda, "trecho inventado") for i in range(6)]
-        + [("dfp", "50", 2012, "500", None, ""), ("dfp", "50", 2012, "501", forma, "")],
-        columns=["conjunto", "cd_cvm", "exercicio", "num_doc", "classe", "trecho"],
-    )
-    d = m.conta_dfp(leituras)
-    assert (d["casos"], d["documentos"], d["casos_lidos"]) == (27, 28, 26) and d["serve"]
-    em_2012 = d["por_exercicio"]["2012-2016"]["2012"]
+    d = m.conta_dfp(_leituras(
+        [("dfp", str(i), 2012, str(i), forma if i < 12 else muda, forma) for i in range(20)]
+        + [("dfp", str(i), 2018, f"9{i}", muda, muda) for i in range(6)]
+        + [("dfp", "50", 2012, "500", None, None), ("dfp", "50", 2012, "501", forma, forma)]
+    ))  # fmt: skip
+    assert (d["casos"], d["documentos"]) == (27, 28) and d["serve"]
+    # um caso não lido: nem o número nem a parte saem, porque um diz o outro
+    assert d["nao_lidos"] == m.MENOS_DE_5 and d["parte_lida"] is None and d["parte_com_motivo_declarado"] is None
+    em_2012 = d["por_exercicio"]["2012"]
     assert em_2012["nao_lido"] == m.MENOS_DE_5 and em_2012["nao_declarado"] == 0
     assert m.OCULTO in em_2012.values()  # senão, o não lido sairia pela diferença
-    assert d["por_exercicio"]["2018-2022"]["2018"][muda] == 6
+    assert list(d["por_exercicio"]) == [str(a) for a in range(2012, 2023)] + [m.TOTAL]
+    assert d["por_exercicio"]["2018"][forma] == 0 and m.OCULTO in (d["por_exercicio"][m.TOTAL][muda],
+                                                                   d["por_exercicio"]["2018"][muda])  # fmt: skip
+    # as duas leituras: 8 dos 26 casos lidos estão em classes diferentes
+    assert d["duas_leituras"]["discordam"] == 8 and d["duas_leituras"]["parte_que_concorda"] == 0.69
     assert "inventado" not in str(d) and not re.search(r"cd_cvm|num_doc", str(d))
+
+
+def test_o_resumo_so_diz_o_que_a_linha_dos_totais_ja_diz() -> None:
+    d = m.conta_dfp(_leituras([("dfp", str(i), 2012, str(i), m.CLASSES_DA_DFP[i % 3], m.MUDA) for i in range(30)]))
+    assert d["nao_lidos"] == 0 and d["parte_lida"] == 1.0 and d["parte_com_motivo_declarado"] == 0.667
+    assert d["duas_leituras"] == {"discordam": 20, "parte_que_concorda": 0.33, "discordam_sobre_contar": 10}
+
+
+def test_as_correcoes_tem_uma_tabela_por_conjunto_e_um_so_abaixo_derruba_as_tres() -> None:
+    linhas = [(c, str(i), min(anos), f"{c}{i}", m.NORMA if i % 2 else m.ERRO, m.NORMA)
+              for c, anos in m.CORRECOES.items() for i in range(20)]  # fmt: skip
+    d = m.conta_correcoes(_leituras(linhas))
+    assert d["serve"] and list(d["conjuntos"]) == list(m.CORRECOES)
+    assert d["conjuntos"][m.ANUAL]["por_exercicio"]["2010"][m.NORMA] == 10
+    assert d["conjuntos"][m.ANUAL]["duas_leituras"]["discordam"] == 10
+    com_falta = [(*x[:4], None, None) if x[0] == m.ANUAL and int(x[1]) < 5 else x for x in linhas]
+    assert not m.conta_correcoes(_leituras(com_falta))["serve"]
+
+
+# ---- a tabela das leituras ----
+
+
+def _casos() -> pd.DataFrame:
+    return pd.DataFrame(
+        [("dfp", "1", 2012, "10"), ("dfp", "2", 2013, "11"), ("dfp", "3", 2013, "12")], columns=m.COLUNAS_DOS_CASOS
+    )
+
+
+def test_a_tabela_das_leituras_traz_o_texto_literal_do_campo() -> None:
+    textos: dict[str, str | None] = {"10": "Inclusão da declaração  dos diretores", "11": "", "12": None}
+    escolhas = pd.DataFrame([("10", m.SO_FORMA), ("11", m.NAO_DECLARADO), ("12", None)], columns=["num_doc", "classe"])
+    t = m.junta_dfp(_casos(), escolhas, textos)
+    assert list(t.columns) == m.COLUNAS_DAS_LEITURAS and t.num_doc.tolist() == ["10", "11", "12"]
+    assert t.trecho.tolist() == ["Inclusão da declaração  dos diretores", "", ""]
+    assert t.por_palavras.tolist()[:2] == [m.SO_FORMA, m.NAO_DECLARADO] and pd.isna(t.por_palavras[2])
+    assert pd.isna(t.classe[2])
+    for linhas, erro in (
+        ([("10", m.SO_FORMA), ("11", m.NAO_DECLARADO)], "documentos"),  # falta um
+        ([("10", m.SO_FORMA), ("11", m.NAO_DECLARADO), ("12", m.MUDA)], "não abriu"),
+        ([("10", m.SO_FORMA), ("11", None), ("12", None)], "sem classe"),
+        ([("10", m.NORMA), ("11", m.NAO_DECLARADO), ("12", None)], "classe"),
+        ([("10", m.SO_FORMA), ("11", m.SO_FORMA), ("12", None)], "vazio"),  # campo vazio só pode ser não declarado
+    ):
+        with pytest.raises(ValueError, match=erro):
+            m.junta_dfp(_casos(), pd.DataFrame(linhas, columns=["num_doc", "classe"]), textos)
+
+
+def test_o_trecho_das_notas_tem_de_estar_na_pagina_dita() -> None:
+    casos = pd.DataFrame([(m.ANUAL, "1", 2012, "20"), (m.ANUAL, "2", 2012, "21")], columns=m.COLUNAS_DOS_CASOS)
+    paginas: dict[str, list[str] | None] = {
+        "20": ["Capa inventada", "Os saldos foram\nreapresentados pela adoção do CPC 99."],
+        "21": ["Nada sobre isso."],
+    }
+    colunas = ["num_doc", "classe", "pagina", "trecho"]
+    certas = [("20", m.NORMA, 2, "foram reapresentados pela adoção do CPC 99"), ("21", m.NAO_DECLARADO, None, None)]
+    t = m.junta_correcoes(casos, pd.DataFrame(certas, columns=colunas), paginas)
+    assert t.por_palavras.tolist() == [m.NORMA, m.NAO_DECLARADO] and t.pagina.tolist() == ["2", ""]
+    for errada, erro in (
+        (("20", m.NORMA, 1, "foram reapresentados pela adoção do CPC 99"), "página"),
+        (("20", m.NORMA, 2, "foram reapresentados por outra razão"), "página"),
+        (("20", m.NORMA, None, None), "trecho"),  # só o não declarado fica sem trecho
+    ):
+        with pytest.raises(ValueError, match=erro):
+            m.junta_correcoes(casos, pd.DataFrame([errada, certas[1]], columns=colunas), paginas)
+
+
+def test_cada_leitura_tem_a_sua_tabela_e_vale_a_mais_nova(tmp_path: Path) -> None:
+    assert m.tabela_das_leituras(tmp_path, "dfp") is None
+    for data in ("2026-12-25", "2026-12-26"):
+        (tmp_path / m.LEITURAS / data).mkdir(parents=True)
+    t = _leituras([("dfp", "1", 2012, "10", None, None)])
+    t.to_csv(tmp_path / m.LEITURAS / "2026-12-25" / "dfp.csv", index=False)
+    t.to_csv(tmp_path / m.LEITURAS / "2026-12-26" / "correcoes.csv", index=False)
+    achada = m.tabela_das_leituras(tmp_path, "dfp")
+    assert achada is not None and achada.parent.name == "2026-12-25"
+    lida = m.le_leituras(achada)
+    assert lida.cd_cvm.tolist() == ["1"] and pd.isna(lida.classe[0]) and list(lida.columns) == m.COLUNAS_DAS_LEITURAS
+
+
+def test_a_leitura_e_conferida_e_gravada_no_ambiente(tmp_path: Path) -> None:
+    pasta = tmp_path / "privados" / "cvm" / "enet-motivos" / "2026-12-25"
+    pasta.mkdir(parents=True)
+    pagina = '<input name="hdnReapresentacaoCancelamento" value="R"/>'
+    pagina += '<span id="lblMotivoCancelamentoReapresentacao">{}</span>'
+    (pasta / "enet_10_motivo.html").write_text(pagina.format("Inclusão da declaração dos diretores"), encoding="utf-8")
+    (pasta / "enet_11_motivo.html").write_text(pagina.format(""), encoding="utf-8")
+    escolhas = tmp_path / "escolhas.csv"
+    escolhas.write_text(f"num_doc,classe\n10,{m.SO_FORMA}\n11,{m.NAO_DECLARADO}\n12,\n", encoding="utf-8")
+    destino = m.registra("dfp", tmp_path / "privados", escolhas, _casos(), tmp_path)
+    assert destino == tmp_path / "resultados" / "motivos" / "dfp.csv"
+    t = m.le_leituras(destino)
+    assert t.classe.tolist()[:2] == [m.SO_FORMA, m.NAO_DECLARADO] and pd.isna(t.classe[2])  # a 12 não foi guardada
+    assert t.trecho[0] == "Inclusão da declaração dos diretores"
