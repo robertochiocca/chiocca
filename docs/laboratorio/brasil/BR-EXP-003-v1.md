@@ -1,6 +1,6 @@
 # Ficha BR-EXP-003, versão 1: três candidatas para o v3 com 10% de alertas por exercício: a C1, o R2a e uma medida em dinheiro sobre o ativo
 
-> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-003-v1.json`; ficha 2 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Ainda sem a aprovação de Roberto: nada roda antes dela.
+> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-003-v1.json`; ficha 2 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). **Não roda (decisão de Roberto de 25/12/2026).** Roberto aprovou a ficha numa versão 2, com dois acréscimos; quem roda é ela. O texto abaixo é o da versão 1, escrito antes desta decisão.
 
 - **Classificação:** exploratório
 - **Usa o desfecho:** sim

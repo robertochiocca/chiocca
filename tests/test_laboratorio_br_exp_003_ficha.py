@@ -1,6 +1,6 @@
-"""A ficha do BR-EXP-003 (decisão de Roberto de 25/12/2026, item 6a): no máximo três candidatas para o v3, com a fórmula
-fechada antes de qualquer resultado, a escolha em 2010 a 2016 e uma medida única em 2018 a 2022, com 10% de alertas por
-exercício. Escrita antes de o BR-EXP-002 rodar; não roda sem a aprovação de Roberto."""
+"""A versão 1 da ficha do BR-EXP-003 (decisão de Roberto de 25/12/2026, item 6a): no máximo três candidatas para o v3,
+com a fórmula fechada antes de qualquer resultado, a escolha em 2010 a 2016 e uma medida única em 2018 a 2022, com 10%
+de alertas por exercício. Escrita antes de o BR-EXP-002 rodar. Ela não roda: Roberto aprovou a versão 2."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import pytest
 
 from chiocca import cdi, variaveis
 from chiocca.base import RAIZ
-from chiocca.laboratorio import brasil, ficha_br, registro, saida
+from chiocca.laboratorio import ficha_br, registro, saida
 from chiocca.laboratorio.eua import us_exp_006_v2, us_exp_008
 from tests.test_v2_docs import numeros
 
@@ -33,18 +33,20 @@ def _texto(lingua: str) -> str:
     return "\n".join(partes)
 
 
-def test_a_ficha_espera_a_aprovacao_e_nada_roda() -> None:
+def test_a_versao_1_nao_roda_porque_a_aprovada_e_a_versao_2() -> None:
     f = _ficha()
     assert ficha_br.problemas_da_ficha(f, FICHA.name) == []
     assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-003", 1, 2)
     assert f["exercicios"] == {"de": 2010, "ate": 2022} and f["usa_desfecho"] is True and f["usa_aaer"] is False
     assert (f["semente"], f["reamostragens"]) == (20261225, 10000)
     assert set(f["entradas"]) == {*ficha_br.GUARDADAS, "cdi_sgs4389"} - {"alertas_do_v2"}
-    if f["aprovacao"] is None:
-        assert "BR-EXP-003" not in brasil.EXPERIMENTOS  # o módulo, só depois da aprovação
-        assert "a ficha não tem a aprovação de Roberto registrada" in ficha_br.pode_rodar("BR-EXP-003", 1)
-        assert not ficha_br.resultado_de(f).exists()
-        assert "Ainda sem a aprovação de Roberto" in ficha_br.documento(f, "pt")
+    assert f["aprovacao"] is None and f["nao_roda"]["data"] == "2026-12-25"
+    assert "a ficha não roda, por decisão de Roberto de 2026-12-25" in ficha_br.pode_rodar("BR-EXP-003", 1)
+    assert not ficha_br.resultado_de(f).exists()
+    pt, en = ficha_br.documento(f, "pt"), ficha_br.documento(f, "en")
+    assert "Ainda sem a aprovação de Roberto" not in pt
+    assert "**Não roda (decisão de Roberto de 25/12/2026).** Roberto aprovou a ficha numa versão 2" in pt
+    assert "**Does not run (Roberto's decision of 2026-12-25).** Roberto approved the card in a version 2" in en
 
 
 def test_no_maximo_tres_candidatas_com_a_formula_fechada() -> None:
@@ -76,7 +78,7 @@ def test_no_maximo_tres_candidatas_com_a_formula_fechada() -> None:
 
 
 def _soma(v: dict[str, float], v1: dict[str, float], cdi_medio: float) -> dict[str, float]:
-    """As quatro partes da D1 em reais, como a ficha escreve (o módulo só existe depois da aprovação)."""
+    """As quatro partes da D1 em reais, como a ficha escreve, refeitas aqui sem usar o módulo."""
 
     def cresce(nome: str) -> float:
         return (abs(v[nome]) - abs(v1[nome])) / abs(v1[nome])

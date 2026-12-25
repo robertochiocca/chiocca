@@ -24,6 +24,7 @@ from chiocca.laboratorio import ficha_br
 EXPERIMENTOS: dict[str, str] = {
     "BR-EXP-001": "br_exp_001",
     "BR-EXP-002": "br_exp_002",
+    "BR-EXP-003": "br_exp_003",
     "BR-EXP-004": "br_exp_004",
 }
 

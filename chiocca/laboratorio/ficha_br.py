@@ -74,6 +74,15 @@ NAO_RODA_NO_DOCUMENTO = {
     "pt": "**Não roda (decisão de Roberto de {data}).** {motivo}",
     "en": "**Does not run (Roberto's decision of {data}).** {motivo}",
 }
+# Campo opcional: a simulação feita antes de rodar (pedido de Roberto de 25/12/2026, item 3f), com o arquivo do
+# resultado inteiro e o SHA-256 dele, a explicação e a tabela (os rótulos e as chances, de 0 a 1, de cada linha).
+SIMULACAO = "simulacao"
+SIMULACOES = "docs/laboratorio/brasil/simulacoes/"
+RAIZ_DAS_SIMULACOES = RAIZ
+SIMULACAO_NO_DOCUMENTO = {
+    "pt": {"titulo": "Simulação feita antes de rodar", "arquivo": "O resultado inteiro: `{arquivo}`, SHA-256 `{sha}`."},
+    "en": {"titulo": "Simulation made before running", "arquivo": "The full result: `{arquivo}`, SHA-256 `{sha}`."},
+}
 RESULTADO_DO_ESTUDO_1 = "resultado_do_estudo_1"
 EMENDA = {
     "pt": {
@@ -218,6 +227,41 @@ def problemas_do_nao_roda(f: Mapping[str, Any]) -> list[str]:
     return []
 
 
+def problemas_da_simulacao(f: Mapping[str, Any]) -> list[str]:
+    """A simulação da ficha (campo opcional): o arquivo na pasta das simulações, com o SHA-256 dele, a explicação em PT
+    e EN e a tabela, com o mesmo número de colunas em cada linha e as chances entre 0 e 1."""
+    if SIMULACAO not in f:
+        return []
+    s = f[SIMULACAO]
+    if not isinstance(s, Mapping) or set(s) != {"arquivo", "sha256", "explicacao", "colunas", "linhas"}:
+        return ["simulacao: {arquivo, sha256, explicacao, colunas, linhas}"]
+    arquivo = str(s["arquivo"])
+    caminho = RAIZ_DAS_SIMULACOES / arquivo
+    if not arquivo.startswith(SIMULACOES) or "/" in arquivo.removeprefix(SIMULACOES) or not caminho.is_file():
+        return [f"simulacao: o arquivo fica em {SIMULACOES}"]
+    if procedencia.sha256(caminho) != s["sha256"]:
+        return [f"simulacao: o SHA-256 de {caminho.name} não é o da ficha"]
+
+    def textos(x: Any) -> bool:
+        return isinstance(x, list) and bool(x) and all(registro._bilingue(i) for i in x)
+
+    def linha(x: Any) -> bool:
+        return (
+            isinstance(x, Mapping)
+            and set(x) == {"rotulo", "valores"}
+            and textos(x["rotulo"])
+            and isinstance(x["valores"], list)
+            and all(isinstance(v, float) and 0 <= v <= 1 for v in x["valores"])
+            and len(x["rotulo"]) + len(x["valores"]) == len(s["colunas"])
+        )
+
+    if not (textos(s["explicacao"]) and textos(s["colunas"])):
+        return ["simulacao: a explicação e as colunas em PT e EN"]
+    if not (isinstance(s["linhas"], list) and s["linhas"] and all(linha(x) for x in s["linhas"])):
+        return ["simulacao: em cada linha, os rótulos em PT e EN e as chances, de 0 a 1, uma por coluna"]
+    return []
+
+
 def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None) -> list[str]:
     """Os campos e as regras da ficha dos EUA, com as entradas e os exercícios do Brasil."""
     out = [
@@ -245,7 +289,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
         out.append(f"entradas: o SHA-256 registrado de cada uma, entre {(*ENTRADAS, *GUARDADAS)}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
-    return out + problemas_das_emendas(f) + problemas_do_nao_roda(f)
+    return out + problemas_das_emendas(f) + problemas_do_nao_roda(f) + problemas_da_simulacao(f)
 
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
@@ -365,6 +409,28 @@ def pode_rodar(
     return out
 
 
+def _simulacao(s: Mapping[str, Any], lang: str) -> list[str]:
+    """A seção da simulação: a explicação, a tabela com as chances em % e o arquivo inteiro."""
+    d = SIMULACAO_NO_DOCUMENTO[lang]
+
+    def chance(v: float) -> str:
+        x = f"{100 * v:.1f}%"
+        return x.replace(".", ",") if lang == "pt" else x
+
+    return [
+        f"## {d['titulo']}",
+        "",
+        *[f"- {x[lang]}" for x in s["explicacao"]],
+        "",
+        "| " + " | ".join(c[lang] for c in s["colunas"]) + " |",
+        "|" + " --- |" * len(s["colunas"]),
+        *["| " + " | ".join([*(c[lang] for c in x["rotulo"]), *map(chance, x["valores"])]) + " |" for x in s["linhas"]],
+        "",
+        d["arquivo"].format(arquivo=s["arquivo"], sha=s["sha256"]),
+        "",
+    ]
+
+
 def documento(f: Mapping[str, Any], lang: str) -> str:
     """O documento da ficha, como o dos EUA, com a linha de origem do Brasil e sem a linha dos AAERs."""
     texto = registro.documento(f, lang)
@@ -379,6 +445,10 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
         assert texto.count(r["pendente"]) == 1
         nota = NAO_RODA_NO_DOCUMENTO[lang].format(data=registro._data(n["data"], lang), motivo=n["motivo"][lang])
         texto = texto.replace(r["pendente"], nota)
+    if SIMULACAO in f:
+        entradas = f"\n## {r['entradas']}\n"
+        assert texto.count(entradas) == 1
+        texto = texto.replace(entradas, "\n" + "\n".join(_simulacao(f[SIMULACAO], lang)) + entradas)
     emendas = f.get("emendas", [])
     if not emendas:
         return texto
