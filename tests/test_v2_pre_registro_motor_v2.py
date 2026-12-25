@@ -184,7 +184,8 @@ CABECALHO_OTS = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x9
 
 def _como_no_registro() -> dict[str, bytes]:
     """Os dois arquivos registrados como estavam no commit de registro: tira só a anotação do hash, feita no commit
-    seguinte, e a emenda 6 do estudo 2, acrescentada no fim do arquivo em 22/12/2026, depois do registro."""
+    seguinte, e as emendas 6 e 7 do estudo 2, acrescentadas no fim do arquivo em 22 e 25/12/2026, depois do
+    registro."""
     v2 = PRE["pt"].read_text(encoding="utf-8")
     anotacao = (
         f"- Hash do commit de registro: `{COMMIT_DE_REGISTRO}` (anotado no commit seguinte, sem mudar nenhuma regra "

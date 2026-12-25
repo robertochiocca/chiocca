@@ -125,8 +125,10 @@ COMMIT_ESTUDO_2_DADOS = "aaf1cfa7b997050c9f9e719cc737a640d5b52b7e"  # o commit d
 
 
 def _emenda_6(lang: str) -> str:
+    """O texto da emenda 6, sem as que vieram depois dela (a 7, de 25/12/2026)."""
     caminho, cabecalho, _ = ANTES_DA_EMENDA_6[lang]
-    return cabecalho + (RAIZ / caminho).read_text(encoding="utf-8").split(cabecalho, 1)[1]
+    depois = (RAIZ / caminho).read_text(encoding="utf-8").split(cabecalho, 1)[1]
+    return cabecalho + depois.split("\n### ", 1)[0]
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])

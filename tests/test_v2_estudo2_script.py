@@ -100,6 +100,9 @@ SCRIPT_DO_V2 = ("chiocca/v2/motor_v2/lista.py", "chiocca/v2/motor_v2/avaliacao.p
 ESTUDO_DOS_EUA = "chiocca/eua/estudo.py"
 REGISTRO_DOS_EUA = "chiocca/eua/registro.py"  # o registro de congelamento dos EUA: só sha256_registrado
 LACRE_DO_V2 = "chiocca/v2/motor_v2/abertura.py"
+# As três leituras só descritivas (emenda 7, item 5; 25/12/2026): um script próprio, fora do produto e do código
+# congelado, que chama as medidas da avaliação registrada e tem registro próprio (tests/test_v2_estudo2_leituras.py).
+LEITURAS = "chiocca/v2/estudo2_leituras.py"
 
 
 def test_constantes_do_estudo_e_o_script_fora_do_produto() -> None:
@@ -122,6 +125,10 @@ def test_constantes_do_estudo_e_o_script_fora_do_produto() -> None:
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "estudo2" in (n.module or "")}  # fmt: skip
             assert de_onde == {("chiocca.v2.estudo2.registro", "sha256_registrado")}, caminho
+        elif caminho == LEITURAS:
+            de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
+                       for a in n.names if "estudo2" in (n.module or "")}  # fmt: skip
+            assert de_onde == {("chiocca.v2.estudo2", x) for x in ("abertura", "lista", "registro", "secundaria")}
         elif caminho.startswith("chiocca/laboratorio/"):  # o laboratório dos EUA (30/11/2026), fora do produto
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "estudo2" in (n.module or "")}  # fmt: skip

@@ -18,7 +18,7 @@ Chiocca exists to find accounting fraud. From here on: relentless in the search,
 | --- | --- | --- | --- |
 | 1 | v1 does not separate from chance: 7 of 13 cases, against 7.37 expected. | Test it now on the restatements of 2010 to 2022 and build v3. | Tested: no link between the alert and the falls showed up ([BR-EXP-002](lab/brazil/reports/BR-EXP-002-v1.md)). By the reading written beforehand, v3 needs other signals. |
 | 2 | Half of the company-years are in alert, and 59.8% of those alerts come from the implied interest alone. | A fixed budget per year and signals measured in money over assets. | In the [BR-EXP-003](lab/brazil/BR-EXP-003-v1.md) card, awaiting Roberto's approval. |
-| 3 | The 2027 test is weaker than written: the 4.7% rate was counted over all companies and with the last version. | Redo the rate and the power and register them by amendment. | Redone. Amendment 7 is a [draft](study-2-amendment-7-draft.md), awaiting Roberto's approval. |
+| 3 | The 2027 test is weaker than written: the 4.7% rate was counted over all companies and with the last version. | Redo the rate and the power and register them by amendment. | Redone and registered in [amendment 7](study-2-preregistration.md), approved by Roberto on 2026-12-25. The script of its three descriptive readings is registered and only runs after the test. |
 | 4 | The outcome is dirty: some restatements are only a scale error, with equity changing exactly a thousand times. | Separate scale errors, falls and increases, and warn in the product. | Done. By Roberto's decision, the scale-error calculation stays exact, with no tolerance. |
 | 5 | The site said "CVM conviction" without the final decision checked. | "CVM proceeding" now, and a table checked by Roberto later. | The new label is live. The table is blank, for Roberto to fill in. |
 | 6 | There were people's names in the history of `dados-brutos`. | Clean the history. | Clean. GitHub support still has to delete the old commits. |
@@ -31,7 +31,7 @@ The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for 
 ## The phases
 
 - **Phase 0, until 2027-01-05:** fix what is public. It delivers: the corrected site, the clean history, the README and PR 27.
-- **Phase 1, until 2027-01-20:** measure what we already have. It delivers: BR-EXP-002, the corrected power, the naive rule next to chance and the draft of amendment 7.
+- **Phase 1, until 2027-01-20:** measure what we already have. It delivers: BR-EXP-002, the corrected power, the naive rule next to chance and amendment 7, registered on 2026-12-25.
 - **Phase 2, until 2027-02-28:** hunt for signals. It delivers: BR-EXP-003, 004 and 005. [004](lab/brazil/reports/BR-EXP-004-v1.md) ran on 2026-12-25, and 005 was shelved on the same day: it explains v1's alarms, and v3 does not start from it.
 - **Phase 3, one per month from January 2027:** autopsies of public cases, starting with Americanas. It is text with what the product already shows, not the forensic metamorphosis.
 - **Phase 4:** the US confirmation (the [result of the first study](us-results.md) is of 2026-11-29). Roberto reads until 2027-03-15; freeze and stamp until 2027-03-31.

@@ -340,8 +340,9 @@ def test_calculo_do_v2_nao_abre_o_gabarito(monkeypatch: pytest.MonkeyPatch) -> N
 
 def test_produto_nao_importa_o_v2() -> None:
     """Só o pacote do v2 e as conferências dele, fora do pacote (`chiocca/v2/motor_v2_*.py`), importam o v2, e o código
-    do estudo dos EUA, fora do produto (pré-registro dos EUA, seção 2), importa o motor, o Benford e o escore; o pacote
-    não importa as conferências."""
+    do estudo dos EUA, fora do produto (pré-registro dos EUA, seção 2), importa o motor, o Benford e o escore; o script
+    das três leituras descritivas do estudo 2 (emenda 7), também fora do produto, importa a avaliação e a lista; o
+    pacote não importa as conferências."""
     importa = re.compile(r"chiocca\.v2\.motor_v2(?![\w])|from chiocca\.v2 import [^\n]*\bmotor_v2(?![\w])")
     for p in sorted((RAIZ / "chiocca").rglob("*.py")):
         caminho, texto = p.relative_to(RAIZ).as_posix(), p.read_text(encoding="utf-8")
@@ -349,6 +350,10 @@ def test_produto_nao_importa_o_v2() -> None:
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "motor_v2" in (n.module or "")}  # fmt: skip
             assert de_onde == {("chiocca.v2.motor_v2", x) for x in ("benford", "escore", "motor")}, caminho
+        elif caminho == "chiocca/v2/estudo2_leituras.py":
+            de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
+                       for a in n.names if "motor_v2" in (n.module or "")}  # fmt: skip
+            assert de_onde == {("chiocca.v2.motor_v2", x) for x in ("avaliacao", "lista")}, caminho
         elif caminho.startswith("chiocca/laboratorio/"):  # o laboratório dos EUA (30/11/2026), fora do produto
             de_onde = {(n.module, a.name) for n in ast.walk(ast.parse(texto)) if isinstance(n, ast.ImportFrom)
                        for a in n.names if "motor_v2" in (n.module or "")}  # fmt: skip
