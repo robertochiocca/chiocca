@@ -10,6 +10,11 @@ caminho: os JSON de `mapa/` são gerados do armazém da mudança 5 para as compa
 em `web/public/mapa/`, com o `mapa/manifesto.json` de SHA-256; a montagem confere esse manifesto (nenhum arquivo
 sobra nem falta, cada SHA-256 confere e as companhias são as do índice) e o registra no manifesto da raiz (`mapa`).
 
+**A trava do CI (decisão de Roberto de 25/12/2026):** o site oficial só é montado a partir de um commit com todos os
+jobs do CI verdes no GitHub (`JOBS_DO_CI`, os de `.github/workflows/ci.yml`). Se algum falhou, não rodou ou ainda não
+terminou, a montagem para antes de tocar em DESTINO e diz qual. Não há opção para pular a conferência. O manifesto da
+raiz registra o resultado (`ci`).
+
 Uso, da raiz do repositório, com a árvore limpa no commit de origem e uma cópia de trabalho do gh-pages em DESTINO
 (`git worktree add DESTINO gh-pages`, ou `git worktree add --orphan -b gh-pages DESTINO` na primeira vez):
 
@@ -113,6 +118,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -120,6 +126,8 @@ from typing import Any
 from chiocca import base
 
 BASE_PATH = "/chiocca"  # o repositório chiocca (antes Chiocca-System-), decisão de 23/11/2026
+REPOSITORIO = "robertochiocca/chiocca"
+JOBS_DO_CI = ("auditoria-python", "demo", "python (3.12)", "python (3.13)", "web")  # os de .github/workflows/ci.yml
 SITE = base.RAIZ / "web" / "out"
 MAPA = "python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa"
 COMANDOS = [
@@ -168,6 +176,32 @@ PDF_DE_INVESTIGACAO = "demo/investigacoes/"  # os PDFs regeráveis: {lang}.pdf a
 
 def _git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=base.RAIZ, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def le_o_ci(commit: str) -> list[dict[str, str]]:
+    """Os jobs do commit no GitHub (nome, status e conclusão), como o relatório automático da sessão os lê."""
+    from chiocca.relatorio_de_sessao import ci_do_github
+
+    return ci_do_github(REPOSITORIO)(commit)
+
+
+def conferir_ci(commit: str, le: Callable[[str], list[dict[str, str]]] | None = None) -> dict[str, str]:
+    """Todos os jobs do CI do commit terminados e verdes; senão, para. Se o CI rodou mais de uma vez no mesmo commit,
+    ele tem de estar verde em todas. Os jobs dos outros workflows (o manual, a checagem mensal) não são do CI."""
+    jobs, problemas = (le or le_o_ci)(commit), []
+    for nome in JOBS_DO_CI:
+        dele = [j for j in jobs if j["nome"] == nome]
+        ruins = {
+            j["conclusao"] if j["status"] == "completed" else "ainda não terminou"
+            for j in dele
+            if (j["status"], j["conclusao"]) != ("completed", "success")
+        }
+        if not dele or ruins:
+            problemas.append(f"{nome}: {', '.join(sorted(ruins)) or 'não rodou'}")
+    if problemas:
+        raise SystemExit(f"o CI do commit {commit[:7]} não está todo verde; o site oficial não é montado: "
+                         + "; ".join(problemas))  # fmt: skip
+    return dict.fromkeys(JOBS_DO_CI, "success")
 
 
 def _sha256(caminho: Path) -> str:
@@ -503,12 +537,14 @@ def conferir_demonstracao_publicada(
 def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredura: dict[str, Any],
            publicada: str | None = None, pdfs_regerados: bool = False,
            fontes_citadas: bool = False, total_corrigido: bool = False,
-           estado_novo: bool = False, estado_trocado: bool = False) -> dict[str, Any]:  # fmt: skip
+           estado_novo: bool = False, estado_trocado: bool = False,
+           ci: dict[str, str] | None = None) -> dict[str, Any]:  # fmt: skip
     """Troca o conteúdo de `destino` (menos o .git) pelo site, com o .nojekyll e o manifesto; devolve o manifesto. Com
     `publicada` (o commit do gh-pages em `destino`), a demonstração tem de ser a já publicada, byte a byte, salvo os
     PDFs regerados do JSON, com `pdfs_regerados`, ou as fontes citadas no índice, com `fontes_citadas`, e o total de
     bytes do manifesto da demonstração, com `total_corrigido`, ou o `estado-do-chiocca.json` novo, com `estado_novo`, ou
-    trocado, com `estado_trocado`. O mapa do dinheiro tem de conferir com o próprio manifesto."""
+    trocado, com `estado_trocado`. O mapa do dinheiro tem de conferir com o próprio manifesto. `ci` é o resultado do CI
+    do commit de origem, já conferido (`conferir_ci`), para o manifesto registrar."""
     if pdfs_regerados and not publicada:
         raise SystemExit("--pdfs-regerados só vale com --demonstracao-publicada")
     if fontes_citadas and (not publicada or pdfs_regerados):
@@ -542,6 +578,7 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
     manifesto = {
         "gerado_por": "python -m chiocca.v2.gh_pages",
         "origem": origem,
+        **({"ci": ci} if ci else {}),
         "comandos": comandos_da_rota(
             reaproveitada is not None, pdfs_regerados, fontes_citadas, total_corrigido, estado_novo, estado_trocado
         ),
@@ -584,6 +621,7 @@ def main(argv: list[str]) -> None:
     varredura = json.loads(Path(argv[argv.index("--varredura") + 1]).read_text(encoding="utf-8"))
     origem = {"repositorio": "robertochiocca/chiocca", "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
               "commit": _git("rev-parse", "HEAD")}  # fmt: skip
+    ci = conferir_ci(origem["commit"])
     data = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     publicada = None
     if "--demonstracao-publicada" in argv:
@@ -591,7 +629,7 @@ def main(argv: list[str]) -> None:
                                    text=True).stdout.strip()  # fmt: skip
     m = montar(SITE, destino, origem, data, varredura, publicada, "--pdfs-regerados" in argv,
                "--fontes-citadas" in argv, "--total-corrigido" in argv, "--estado-novo" in argv,
-               "--estado-trocado" in argv)  # fmt: skip
+               "--estado-trocado" in argv, ci)  # fmt: skip
     print(json.dumps({k: v for k, v in m.items() if k != "arquivos"}, ensure_ascii=False, indent=1))
 
 
