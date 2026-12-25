@@ -108,8 +108,21 @@ def _git(raiz: Path, *args: str, entrada: bytes | None = None) -> bytes | None:
     return r.stdout if r.returncode == 0 else None
 
 
+class BranchAusente(SystemExit):
+    """O branch de dados não está neste clone (por exemplo, `git clone --single-branch`)."""
+
+
+# Branch de dados -> o commit em que ele é lido neste repositório, no lugar da ponta. A trava lê a ponta; os testes
+# (tests/conftest.py) prendem o `dados-brutos` ao commit que o inventário registra, para um commit antigo ou uma tag
+# continuarem passando depois que o branch andar (decisão de Roberto de 25/12/2026).
+PRESOS: dict[str, str] = {}
+
+
 def refs_do_branch(raiz: Path, branch: str) -> list[str]:
-    """A ordem em que um branch de dados é lido: o local primeiro quando ele contém o remoto (igual ou à frente)."""
+    """A ordem em que um branch de dados é lido: o local primeiro quando ele contém o remoto (igual ou à frente). Se o
+    branch está preso a um commit, só ele."""
+    if raiz == RAIZ and branch in PRESOS:
+        return [PRESOS[branch]]
     refs = [f"origin/{branch}", branch]
     if _git(raiz, "merge-base", "--is-ancestor", f"origin/{branch}", branch) is not None:
         refs.reverse()
@@ -122,7 +135,7 @@ def arquivos_do_branch(raiz: Path, branch: str) -> set[str]:
         b = _git(raiz, "ls-tree", "-r", "--name-only", ref)
         if b is not None:
             return set(b.decode("utf-8").splitlines())
-    raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+    raise BranchAusente(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
 
 
 def do_branch(raiz: Path, branch: str, caminho: str) -> str:
@@ -133,7 +146,7 @@ def do_branch(raiz: Path, branch: str, caminho: str) -> str:
         b = _git(raiz, "show", f"{ref}:{caminho}")
         if b is not None:
             return b.decode("utf-8")
-    raise SystemExit(f"inventário: o branch {branch} não está neste clone (falta {caminho}); clone o histórico todo")
+    raise BranchAusente(f"inventário: o branch {branch} não está neste clone (falta {caminho}); clone o histórico todo")
 
 
 def manifesto_dados_brutos(raiz: Path = RAIZ) -> list[dict[str, str]]:
@@ -383,12 +396,13 @@ def le_manifesto_do_enet(raiz: Path = RAIZ) -> list[dict[str, str]]:
 
 def entradas_no_branch(raiz: Path = RAIZ, branch: str = "dados-brutos") -> dict[str, str]:
     """Caminho -> data UTC do commit que trouxe o arquivo para o branch (o remoto, se houver; senão o local)."""
-    for ref in (f"origin/{branch}", branch):
+    preso = raiz == RAIZ and branch in PRESOS
+    for ref in refs_do_branch(raiz, branch) if preso else (f"origin/{branch}", branch):
         b = _git(raiz, "log", "--format=@%ct", "--name-only", "--diff-filter=A", ref)
         if b is not None:
             break
     else:
-        raise SystemExit(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
+        raise BranchAusente(f"inventário: o branch {branch} não está neste clone; clone o histórico todo")
     out: dict[str, str] = {}
     data = ""
     for linha in b.decode().splitlines():

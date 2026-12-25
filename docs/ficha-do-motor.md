@@ -44,9 +44,14 @@ As mesmas da seção "Limitações" do README:
 - O corte de -1,78 do M-score vem de Beneish (1999), estimado com empresas dos EUA, e não foi recalibrado para o Brasil ([resumo](resumo.md)).
 - O IRB não pode ser acertado com DFP anual (emenda 3); pegá-lo exigiria dados trimestrais (ITR) ([resumo](resumo.md)).
 - Poucos casos: 13 acertáveis em 42 no gabarito, nenhum deles financeiro ([resumo](resumo.md)).
+- Só entram no gabarito casos com condenação da CVM ou admitidos pela própria companhia em fato relevante. Se houve casos nunca descobertos, eles não aparecem como acertos possíveis, e a empresa em alerta conta como alarme falso. Os casos conhecidos também podem ser diferentes dos que ninguém descobriu. O estudo não mede o tamanho desse efeito, e ele não serve para justificar os alarmes falsos ([pré-registro](pre-registro.md), emendas).
 - O número de acertos não superou o acaso no teste descritivo feito depois do resultado: 7 acertos, contra 7,37 esperados sem supor anos independentes (8,56 supondo anos independentes) ([análise](analises-pos-estudo-1.md)).
 - Versões antigas recuperadas pelo ENET só existem para demonstrações consolidadas: de 2010 a 2023, 190 empresa-anos com a versão da época só em demonstração individual ficaram de fora (emenda 8) ([armazenamento temporal](armazenamento-temporal.md)).
 - Depois do resultado, as conferências acharam 57 empresa-anos em que um balanço não preenchido entrou no cálculo como zero; 29 alertas dependem disso. Nenhum caso do gabarito foi afetado. Detalhes na [nota posterior](analises-pos-estudo-1.md), seção 4.
+
+E uma do M-score, só desta ficha:
+
+- Com margem bruta zero ou negativa, o GMI troca de sinal ou não é calculável, e o M-score pode cair quando a empresa piora.
 
 ## Considerações éticas
 

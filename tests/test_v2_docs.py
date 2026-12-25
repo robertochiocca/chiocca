@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ast
 import json
 import posixpath
 import re
@@ -150,16 +151,16 @@ def test_nao_fazer_no_roadmap() -> None:
     assert "Não usar as zonas do Z' no Z'' nem os coeficientes de 1979 como régua." in texto
 
 
-def test_readme_invariante_e_testes_pulados_no_ci() -> None:
-    """Os números da frase do README saem do invariante e da contagem dos testes que o CI pula (09/11/2026)."""
+def test_readme_invariante_reproducao_e_testes_pulados() -> None:
+    """Os números da frase do README saem do invariante e da conferência do estudo 1 só com as cópias guardadas. A
+    frase dos testes pulados não traz mais a contagem: a de 09/11/2026 (9) ficou velha sem o teste notar, porque somava
+    só dois grupos, e o CI de 25/12/2026 pulou 20. Ela diz que cada um tem o motivo escrito, e isso é conferido aqui."""
     from chiocca.formato import inteiro
-    from chiocca.v2 import exemplos
-    from tests.test_referencia import FASE_2
 
     n = json.loads((RAIZ / "docs" / "invariante_numeros.json").read_text(encoding="utf-8"))
     iguais = sum(v["empresa_anos_iguais"] for v in n["exercicios"].values())
     estudo = sum(v["empresa_anos_estudo"] for v in n["exercicios"].values())
-    armazem = len(exemplos.PARES) + 1  # a regeneração dos exemplos e o invariante de 2021
+    rep = json.loads((RAIZ / "docs" / "auditoria" / "reproducao_estudo_1.json").read_text(encoding="utf-8"))
     pt = (RAIZ / README["pt"]).read_text(encoding="utf-8")
     en = (RAIZ / README["en"]).read_text(encoding="utf-8")
     for lang, readme, frase in (
@@ -167,12 +168,36 @@ def test_readme_invariante_e_testes_pulados_no_ci() -> None:
         ("en", en, "The study 1 invariant ({i} of {e} company-years equal to the study) runs locally"),
     ):
         assert frase.format(i=inteiro(iguais, lang), e=inteiro(estudo, lang)) in readme
-    total = armazem + len(FASE_2)
-    assert (
-        f"pula {total} testes: {armazem} dependem do armazém" in pt and f"e {len(FASE_2)} são valores da fase 2" in pt
-    )
-    assert f"skips {total} tests: {armazem} depend on the store" in en and f"and {len(FASE_2)} are phase 2 values" in en
-    assert len(exemplos.PARES) == 4 and "regeneração dos 4 exemplos" in pt and "regeneration of the 4 examples" in en
+    # a conferência com as versões sem nomes, as que estão no público (BR-19), e a de 15/12/2026
+    for r in (rep["emenda"]["resultado"]["comparacao"], rep["sem_nomes"]["comparacao"]):
+        assert r["iguais"] == r["comparadas"]
+        for lang, readme, frase in (
+            ("pt", pt, "Só com as cópias guardadas, o estudo 1 também saiu igual: {i} de {c} números comparados"),
+            ("en", en, "From the kept copies alone, study 1 also came out equal: {i} of {c} compared numbers"),
+        ):
+            assert frase.format(i=inteiro(r["iguais"], lang), c=inteiro(r["comparadas"], lang)) in readme
+    assert "os testes que dependem deles são pulados, com o motivo escrito." in pt
+    assert "the tests that depend on them are skipped, with the reason written." in en
+    assert "BR-18" not in pt and "BR-18" not in en  # o achado fechou em 21/12/2026
+
+
+def test_todo_teste_pulado_tem_o_motivo_escrito() -> None:
+    """Cada `pytest.skip` e cada `skipif` dos testes traz o motivo, como o README diz."""
+    achados = 0
+    for p in sorted((RAIZ / "tests").glob("*.py")):
+        for no in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
+            if not isinstance(no, ast.Call) or not isinstance(no.func, ast.Attribute):
+                continue
+            nome = ast.unparse(no.func)
+            if nome == "pytest.skip":
+                motivo = no.args[0] if no.args else None
+            elif nome == "pytest.mark.skipif":
+                motivo = next((k.value for k in no.keywords if k.arg == "reason"), None)
+            else:
+                continue
+            achados += 1
+            assert motivo is not None and ast.unparse(motivo).strip("'\"f "), f"{p.name}:{no.lineno}: sem o motivo"
+    assert achados >= 40
 
 
 def test_readme_demonstracao_com_o_numero_de_companhias_do_modo_demonstracao() -> None:

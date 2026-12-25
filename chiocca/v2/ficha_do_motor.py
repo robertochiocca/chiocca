@@ -2,7 +2,8 @@
 
 Os números saem de `docs/resultados_numeros.json` (o mesmo JSON do resumo do estudo 1) e da análise descritiva
 depois do resultado (`chiocca.v2.analises_pos_estudo_1`: teste contra o acaso e antecedência dos acertos). As
-limitações são as do README (`chiocca.v2.textos_readme`). `numeros()` também alimenta a rota da API e a página
+limitações são as do README (`chiocca.v2.textos_readme`) e mais uma, a do GMI com margem bruta zero ou negativa
+(pedido de Roberto de 25/12/2026). `numeros()` também alimenta a rota da API e a página
 "Como o motor foi testado" da interface, para que os três mostrem os mesmos números.
 
 Uso: python -m chiocca.v2.ficha_do_motor   (grava docs/ficha-do-motor.md e docs/en/engine-card.md)
@@ -82,6 +83,8 @@ T: dict[str, dict[str, Any]] = {
                       "Antecedência dos acertos (mesma natureza): mediana de {med} meses entre a entrega da primeira DFP em alerta no período afetado e a data pública do caso, de {mn} a {mx} meses."],
         "h_limitacoes": "## Limitações",
         "limitacoes_abertura": "As mesmas da seção \"Limitações\" do README:",
+        "limitacao_do_gmi_abertura": "E uma do M-score, só desta ficha:",
+        "limitacao_do_gmi": "Com margem bruta zero ou negativa, o GMI troca de sinal ou não é calculável, e o M-score pode cair quando a empresa piora.",
         "h_etica": "## Considerações éticas",
         "etica": ["Alerta, não acusação. Toda saída leva o aviso fixo: \"{aviso}\"",
                   "Sem ranking público: nenhuma lista de empresas ordenada por alerta, percentil ou escore, em nenhuma saída (documentos, API e interface).",
@@ -113,6 +116,8 @@ T: dict[str, dict[str, Any]] = {
                       "Lead time of the detections (same nature): median of {med} months between the filing of the first DFP in alert in the affected period and the case's public date, from {mn} to {mx} months."],
         "h_limitacoes": "## Limitations",
         "limitacoes_abertura": "The same as in the README's \"Limitations\" section:",
+        "limitacao_do_gmi_abertura": "And one about the M-score, only in this card:",
+        "limitacao_do_gmi": "With a zero or negative gross margin, GMI changes sign or cannot be computed, and the M-score can fall when the company gets worse.",
         "h_etica": "## Ethical considerations",
         "etica": ["Alert, not accusation. Every output carries the fixed notice: \"{aviso}\"",
                   "No public ranking: no list of companies ranked by alert, percentile or score, in any output (documents, API and interface).",
@@ -152,6 +157,7 @@ def render(lang: str) -> str:
                  ("h_avaliacao", "avaliacao")):  # fmt: skip
         linhas += ["", t[h], ""] + ["- " + s.format(**v) for s in t[k]]
     linhas += ["", t["h_limitacoes"], "", t["limitacoes_abertura"], ""] + ["- " + s for s in _limitacoes_doc(lang)]
+    linhas += ["", t["limitacao_do_gmi_abertura"], "", "- " + t["limitacao_do_gmi"]]
     linhas += ["", t["h_etica"], ""] + ["- " + s.format(**v) for s in t["etica"]]
     return "\n".join(linhas) + "\n"
 

@@ -44,9 +44,14 @@ The same as in the README's "Limitations" section:
 - The M-score cut-off of -1.78 comes from Beneish (1999), estimated with US companies, and was not recalibrated for Brazil ([summary](../summary.md)).
 - IRB cannot be detected with annual DFPs (amendment 3); catching it would require quarterly data (ITR) ([summary](../summary.md)).
 - Few cases: 13 detectable out of 42 in the ground truth, none of them financial ([summary](../summary.md)).
+- The ground truth only includes cases with a CVM conviction or admitted by the company itself in a material fact notice. If there were cases never discovered, they do not appear as possible hits, and the company in alert counts as a false alarm. Known cases may also differ from those nobody discovered. The study does not measure the size of this effect, and it is no justification for the false alarms ([pre-registration](../pre-registro.md), amendments, in Portuguese).
 - The number of detections did not beat chance in the descriptive test done after the result: 7 detections, against 7.37 expected without assuming independent years (8.56 assuming independent years) ([analysis](post-study-1-analyses.md)).
 - Old versions recovered from ENET exist only for consolidated statements: from 2010 to 2023, 190 company-years whose point-in-time version had individual statements only were left out (amendment 8) ([temporal storage](temporal-storage.md)).
 - After the result, the data checks found 57 company-years in which an unfilled balance sheet entered the calculation as zero; 29 alerts depend on it. No ground-truth case was affected. Details in the [later note](post-study-1-analyses.md), section 4.
+
+And one about the M-score, only in this card:
+
+- With a zero or negative gross margin, GMI changes sign or cannot be computed, and the M-score can fall when the company gets worse.
 
 ## Ethical considerations
 

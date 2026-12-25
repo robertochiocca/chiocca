@@ -1,6 +1,6 @@
 """A política de sinais do produto (decisão de Roberto de 14/12/2026): uma página em PT e EN. As datas e os critérios
 citados batem com o pré-registro do estudo 2 (registrado; aqui só lido), e as datas das listas lacradas, com os
-registros delas. A página não fala da frente dos EUA, não usa a palavra proibida e não tem link no README."""
+registros delas. A página não fala da frente dos EUA, não usa a palavra proibida e tem link no README (25/12/2026)."""
 
 from __future__ import annotations
 
@@ -187,16 +187,17 @@ def test_as_regras_de_roberto_estao_na_pagina() -> None:
         assert "a decidir por Roberto" not in pagina and "for Roberto to decide" not in pagina
 
 
-def test_sem_eua_sem_a_palavra_proibida_sem_readme_e_com_os_links_existentes() -> None:
+def test_sem_eua_sem_a_palavra_proibida_com_o_readme_e_com_os_links_existentes() -> None:
     for lingua, (pagina, _) in _textos().items():
         assert not re.search(r"fraud", pagina, re.I)
         assert not re.search(r"\bEUA\b|\bUS\b|United States|Estados Unidos|SEC\b|10-K", pagina)
         for destino in re.findall(r"\]\(([^)\s]+)\)", pagina):
             if destino != PAGINA_NO_SITE:
                 assert (PAGINA[lingua].parent / destino).resolve().is_file(), (lingua, destino)
-    for readme in ("README.md", "README.en.md"):
+    # o README leva à política e à página Estado do Chiocca (decisão de Roberto de 25/12/2026, item 4)
+    for readme, politica in (("README.md", "docs/politica-de-sinais.md"), ("README.en.md", "docs/en/signal-policy.md")):
         texto = (RAIZ / readme).read_text(encoding="utf-8")
-        assert "politica-de-sinais" not in texto and "signal-policy" not in texto  # o link fica para janeiro
+        assert f"]({politica})" in texto and f"]({PAGINA_NO_SITE})" in texto
 
 
 def test_uma_pagina() -> None:

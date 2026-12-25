@@ -2,7 +2,7 @@
 
 # Chiocca
 
-**Alertas de manipulação contábil em companhias abertas brasileiras, calculados só com o que era público na época.**
+**Pesquisa em detecção de fraude contábil: alertas de manipulação nas companhias abertas brasileiras, calculados só com o que era público na época.**
 
 Antes chamado Chiocca System.
 
@@ -10,27 +10,27 @@ Antes chamado Chiocca System.
 
 </div>
 
-> **Alerta, não acusação.** Projeto de estudo e portfólio: o sistema emite alertas estatísticos a partir de demonstrações públicas e não é recomendação de investimento. Um alerta diz onde olhar, não que houve irregularidade.
+> **Alerta, não acusação.** Projeto de estudo e portfólio: o sistema emite alertas estatísticos a partir de demonstrações públicas e não é recomendação de investimento. Um alerta diz onde olhar; não prova fraude.
 
 ## Em 30 segundos
 
-O Chiocca calcula sinais de manipulação contábil (o M-score de Beneish e sinais adaptados ao Brasil) para as companhias abertas brasileiras, com os dados abertos da CVM.
-Cada cálculo usa só a versão da demonstração que era pública na data, e as regras de alerta foram fixadas antes de olhar os dados.
-Para uma companhia e uma data, o produto mostra a investigação como era naquela data, com a origem de cada número.
+Um balanço pode ser corrigido anos depois de publicado. O Chiocca volta à época em que ele saiu e pergunta: os números de então já mostravam que algo merecia ser olhado?
+
+Ele calcula o M-score de Beneish e sinais adaptados ao Brasil e mostra a investigação de uma companhia como era na data, com a origem de cada número.
 
 <p><img src="docs/imagens/demonstracao-computador-pt.png" alt="Investigação da Americanas na demonstração, no computador" width="620"> <img src="docs/imagens/demonstracao-celular-pt.png" alt="A mesma investigação no celular" width="200"></p>
 
 **Estudo 1 (2010 a 2023), com as regras fixadas antes dos dados:** o motor acertou 7 de 13 casos acertáveis, o que não supera o acaso (7,37 esperados, num cálculo feito depois do resultado); alertou 49,9% das empresa-anos não financeiras avaliadas; e, no período inteiro, deu 108,3 alarmes por acerto, contra 26,8 da regra boba de comparação (alertar os 10% mais endividados de cada ano, dentro de cada grupo), que acertou 6 ([resultados](docs/resultados.md)).
 
-**Estudo 2 (2024 e 2025):** o mesmo motor, sem nenhuma mudança, testado para frente. A lista foi lacrada em 21/11/2026, e só o SHA-256 dela é público, carimbado no Bitcoin pelo OpenTimestamps; avaliação secundária a partir de 31/05/2027 e principal a partir de 01/01/2030 ([pré-registro](docs/pre-registro-estudo-2.md)).
+**Estudo 2 (2024 e 2025):** o mesmo motor, sem nenhuma mudança, testado em exercícios que ficaram fora do estudo 1. A lista foi lacrada em 21/11/2026, quando as republicações de 2024 já eram públicas, e só o SHA-256 dela é público, carimbado no Bitcoin pelo OpenTimestamps; avaliação secundária a partir de 31/05/2027 e principal a partir de 01/01/2030 ([pré-registro](docs/pre-registro-estudo-2.md)).
 
-**Stack:** Python 3.12+ (pandas, DuckDB sobre Parquet, FastAPI), Next.js com TypeScript e GitHub Actions; dados abertos da CVM e do Banco Central.
+**Stack:** Python 3.12+ (pandas, DuckDB sobre Parquet, FastAPI), Next.js com TypeScript e GitHub Actions; dados abertos da CVM, sob a licença [ODbL](https://opendatacommons.org/licenses/odbl/), e do Banco Central.
 
-**Demonstração:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/).
+**Demonstração:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/). **O que está testado e o que não está:** a página [Estado do Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) e a [política de sinais](docs/politica-de-sinais.md).
 
 ## O problema
 
-A base de dados abertos da CVM é atualizada quando uma empresa reapresenta suas demonstrações. Quem baixa hoje o balanço de 2021 da Americanas recebe o número corrigido: o lucro de R$ 544 milhões virou prejuízo de R$ 6,2 bilhões na reapresentação. Testar um detector com o número corrigido é acertar olhando a resposta. Aqui, cada cálculo usa só a versão que era pública na data de corte, e a pergunta é: sinais simples teriam alertado para casos reais antes de eles virem a público, e a que custo em alarmes falsos?
+A base de dados abertos da CVM é atualizada quando uma empresa reapresenta suas demonstrações. Quem baixa hoje o balanço de 2021 da Americanas recebe o número corrigido: o lucro de R$ 544 milhões virou prejuízo de R$ 6,2 bilhões na reapresentação. Testar um detector com o número corrigido é acertar olhando a resposta. Aqui, cada cálculo usa só a versão que era pública na data de corte.
 
 ## Demonstração
 
@@ -48,30 +48,31 @@ Os testes automáticos (pytest) rodam no CI em Python 3.12 e 3.13. Na execução
 
 ### Efetividade da detecção
 
-No estudo 1, o motor acertou 7 de 13 casos acertáveis, com 108,3 alarmes por acerto no período inteiro e taxa de alerta de 49,9% das empresa-anos não financeiras avaliadas ([resumo](docs/resumo.md)). A [ficha do motor](docs/ficha-do-motor.md) reúne esses números, o teste contra o acaso, o uso pretendido e o que fica fora de escopo.
+O resultado do estudo 1 está no topo e no [resumo](docs/resumo.md). A [ficha do motor](docs/ficha-do-motor.md) reúne os números, o teste contra o acaso, o uso pretendido e o que fica fora de escopo.
 
 **Depois do resultado (análise descritiva, não pré-registrada).** Com anos independentes, o acaso daria 8,56 acertos em média, e 7 ou mais com chance de 90,0%. Como os alertas se repetem na mesma empresa (73,8% das empresa-anos em alerta das não financeiras também estavam em alerta no ano anterior, contra taxa de alerta de 49,9% das empresa-anos não financeiras avaliadas), esse número é um teto. Com a chance de cada caso medida nas empresas do mesmo grupo, sem supor anos independentes, o acaso daria 7,37 acertos, e 7 ou mais com chance de 69,3%. Detalhes em [`docs/analises-pos-estudo-1.md`](docs/analises-pos-estudo-1.md).
 
-Uma coisa não prova a outra: o software estar correto não faz os alertas acertarem, e um acerto não mostra que o cálculo está certo. A correção é conferida pelos testes; a efetividade, só pelo estudo, com gabarito e pré-registro.
+Uma coisa não prova a outra: a correção é conferida pelos testes; a efetividade, só pelo estudo, com gabarito e pré-registro.
 
-O produto (v2) e o histórico das fases, do estudo 1 à lista lacrada do estudo 2, estão em [`docs/historico.md`](docs/historico.md).
+O produto (v2) e o histórico das fases estão em [`docs/historico.md`](docs/historico.md).
 
 ## Limitações
 
-As limitações do estudo 1 estão no [resumo](docs/resumo.md) e nos [resultados](docs/resultados.md). As principais:
+As principais, do [resumo](docs/resumo.md) e dos [resultados](docs/resultados.md) do estudo 1:
 
 - O juro implícito responde sozinho por 59,8% das empresa-anos não financeiras em alerta (2.001 de 3.345): a despesa financeira (3.06.02) inclui variação cambial, juros de arrendamento e outros itens que não são juros dos empréstimos ([resumo](docs/resumo.md)).
 - O M-score ficou sem valor em 1.548 de 6.938 empresa-anos; em 1.306, faltou o DEPI. O motivo mais comum é a DFC sem linha de depreciação na seção 6.01.01 (1.135 empresa-anos); quando a depreciação vem somada à amortização na mesma linha, o total é usado e o DEPI é calculado ([resultados](docs/resultados.md)).
 - O corte de -1,78 do M-score vem de Beneish (1999), estimado com empresas dos EUA, e não foi recalibrado para o Brasil ([resumo](docs/resumo.md)).
 - O IRB não pode ser acertado com DFP anual (emenda 3); pegá-lo exigiria dados trimestrais (ITR) ([resumo](docs/resumo.md)).
 - Poucos casos: 13 acertáveis em 42 no gabarito, nenhum deles financeiro ([resumo](docs/resumo.md)).
+- Só entram no gabarito casos com condenação da CVM ou admitidos pela própria companhia em fato relevante. Se houve casos nunca descobertos, eles não aparecem como acertos possíveis, e a empresa em alerta conta como alarme falso. Os casos conhecidos também podem ser diferentes dos que ninguém descobriu. O estudo não mede o tamanho desse efeito, e ele não serve para justificar os alarmes falsos ([pré-registro](docs/pre-registro.md), emendas).
 - O número de acertos não superou o acaso no teste descritivo feito depois do resultado: 7 acertos, contra 7,37 esperados sem supor anos independentes (8,56 supondo anos independentes) ([análise](docs/analises-pos-estudo-1.md)).
 - Versões antigas recuperadas pelo ENET só existem para demonstrações consolidadas: de 2010 a 2023, 190 empresa-anos com a versão da época só em demonstração individual ficaram de fora (emenda 8) ([armazenamento temporal](docs/armazenamento-temporal.md)).
 - Depois do resultado, as conferências acharam 57 empresa-anos em que um balanço não preenchido entrou no cálculo como zero; 29 alertas dependem disso. Nenhum caso do gabarito foi afetado. Detalhes na [nota posterior](docs/analises-pos-estudo-1.md), seção 4.
 
 ## Princípios
 
-Como era na época (nenhum cálculo usa informação posterior à data de corte); pré-registro assinado antes dos dados ([`docs/pre-registro.md`](docs/pre-registro.md)); nenhum número digitado à mão; nenhuma lista de empresas em alerta é divulgada, só números agregados e os casos do gabarito, que já são públicos; resultado ruim também é resultado; PT e EN com os mesmos números, testados.
+Como era na época; pré-registro assinado antes dos dados ([`docs/pre-registro.md`](docs/pre-registro.md)); nenhum número digitado à mão; nenhuma lista de empresas em alerta é divulgada, só números agregados e os casos do gabarito, que já são públicos; resultado ruim também é resultado; PT e EN com os mesmos números, testados.
 
 ## Como rodar
 
@@ -80,11 +81,11 @@ python -m pip install -r requirements-lock.txt && python -m pip install -e . --n
 python -m pytest                      # testes sem rede
 ```
 
-Para ver a demonstração no computador, `make demo` (Node.js 22 ou mais): serve a interface em `http://127.0.0.1:3000/` com os exemplos versionados em `docs/exemplos/` (Americanas, exercício 2021, em 30/04/2022 e em 31/12/2024), sem baixar nada da CVM e sem API. A demonstração completa está no link do topo.
+Para ver a demonstração no computador, `make demo` (Node.js 22 ou mais): serve a interface em `http://127.0.0.1:3000/` com os exemplos versionados em `docs/exemplos/` (Americanas, exercício 2021, em 30/04/2022 e em 31/12/2024), sem baixar nada da CVM e sem API.
 
-O invariante do estudo 1 (9.474 de 9.474 empresa-anos iguais ao estudo) roda localmente com os dados da CVM do dia, o resultado refeito e o armazém ([como reproduzir](docs/como-reproduzir.md)); só com as cópias guardadas, ainda não (achado BR-18). O CI não tem esses dados e pula 9 testes: 5 dependem do armazém (o invariante de 2021 e a regeneração dos 4 exemplos de `docs/exemplos/`) e 4 são valores da fase 2 do teste de referência, que ficam para depois.
+O invariante do estudo 1 (9.474 de 9.474 empresa-anos iguais ao estudo) roda localmente, com o armazém e o resultado refeito. Só com as cópias guardadas, o estudo 1 também saiu igual: 3.884 de 3.884 números comparados ([conferência](docs/auditoria/reproducao-estudo-1.md)). O CI não tem os dados baixados, e um clone só do código não tem os branches de dados: os testes que dependem deles são pulados, com o motivo escrito.
 
-Os comandos completos (download da CVM, base, sinais, API, interface e demonstração estática) e a estrutura do repositório estão em [`docs/como-reproduzir.md`](docs/como-reproduzir.md). Além do branch de desenvolvimento, há os branches gerados `gh-pages` (o site da demonstração) e `estudo-2-dados` (os arquivos da CVM usados no estudo 2); para clonar só o código, `git clone --single-branch --branch main <endereço do repositório>`.
+Os comandos completos (download da CVM, base, sinais, API, interface e demonstração estática) e a estrutura do repositório estão em [`docs/como-reproduzir.md`](docs/como-reproduzir.md). Além do branch de desenvolvimento, há o `gh-pages` (o site), o `dados-brutos` (as cópias guardadas dos dados) e o `estudo-2-dados` (os arquivos da CVM usados no estudo 2); para clonar só o código, `git clone --single-branch --branch main <endereço do repositório>`.
 
 ## Como este projeto foi feito
 

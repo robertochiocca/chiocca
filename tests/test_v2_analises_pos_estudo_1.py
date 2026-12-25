@@ -112,6 +112,18 @@ def test_taxa_de_alerta_sempre_com_a_mesma_definicao(caminho: str, taxa: str, de
     assert citados and all(definicao in b.lower() for b in citados)
 
 
+NAO_DESCOBERTOS = {
+    "pt": "Só entram no gabarito casos com condenação da CVM ou admitidos pela própria companhia em fato relevante. Se "
+    "houve casos nunca descobertos, eles não aparecem como acertos possíveis, e a empresa em alerta conta como alarme "
+    "falso. Os casos conhecidos também podem ser diferentes dos que ninguém descobriu. O estudo não mede o tamanho "
+    "desse efeito, e ele não serve para justificar os alarmes falsos",
+    "en": "The ground truth only includes cases with a CVM conviction or admitted by the company itself in a material "
+    "fact notice. If there were cases never discovered, they do not appear as possible hits, and the company in alert "
+    "counts as a false alarm. Known cases may also differ from those nobody discovered. The study does not measure the "
+    "size of this effect, and it is no justification for the false alarms",
+}
+
+
 @pytest.mark.parametrize("lang", ["pt", "en"])
 def test_readme_limitacoes_geradas_dos_json(lang: str) -> None:
     """Pedido de 09/11/2026: a seção de limitações do README sai dos JSONs, com um link por limitação."""
@@ -120,5 +132,8 @@ def test_readme_limitacoes_geradas_dos_json(lang: str) -> None:
     secao = textos_readme.secao_limitacoes(lang)
     assert secao in (ap.RAIZ / ("README.md" if lang == "pt" else "README.en.md")).read_text(encoding="utf-8")
     itens = textos_readme.limitacoes(lang)
-    assert len(itens) == 8 and all("](docs/" in x for x in itens)
+    assert len(itens) == 9 and all("](docs/" in x for x in itens)
+    # o texto de Roberto de 25/12/2026 (item 4e), inteiro, logo depois de "Poucos casos"
+    assert itens[4].startswith({"pt": "Poucos casos: ", "en": "Few cases: "}[lang])
+    assert itens[5].startswith(NAO_DESCOBERTOS[lang])
     assert "59,8%" in itens[0] if lang == "pt" else "59.8%" in itens[0]

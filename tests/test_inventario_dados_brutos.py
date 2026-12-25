@@ -5,6 +5,8 @@ from __future__ import annotations
 import csv
 import io
 import re
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -114,6 +116,7 @@ def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
     [copia] = [i for i in inv["itens"] if i["sha256"] == r["copia"]["sha256"]]
     assert copia["situacao"] == "chiocca-dados-privados" and copia["arquivo"] == r["copia"]["caminho"]
     # no branch deste clone: os mesmos commits, com o mesmo número de arquivos, e nenhum dos antigos
+    inv_mod.manifesto_dados_brutos()  # sem o branch no clone, o teste é pulado aqui, com o motivo
     ponta = inv_mod.refs_do_branch(inv_mod.RAIZ, "dados-brutos")[0]
     log = inv_mod._git(inv_mod.RAIZ, "rev-list", "--reverse", ponta)
     assert log is not None
@@ -124,6 +127,66 @@ def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
     for c in r["commits"]:
         nomes = inv_mod._git(inv_mod.RAIZ, "ls-tree", "-r", "--name-only", c["novo"])
         assert nomes is not None and len(nomes.decode().splitlines()) == c["arquivos_depois"], c["novo"]
+
+
+def test_os_testes_leem_o_dados_brutos_no_commit_do_inventario(inv: dict, tmp_path: Path) -> None:
+    """Decisão de Roberto de 25/12/2026: os testes leem o branch no commit do inventário, não na ponta; a trava, na
+    ponta. Preso, o commit antigo continua lido depois que o branch anda; noutro repositório, nada muda."""
+    assert inv_mod.PRESOS == {"dados-brutos": inv["dados_brutos"]["commit"]}
+    assert inv_mod.refs_do_branch(inv_mod.RAIZ, "dados-brutos") == [inv["dados_brutos"]["commit"]]
+    assert inv_mod.refs_do_branch(inv_mod.RAIZ, "estudo-2-dados")[0].endswith("estudo-2-dados")
+    assert inv_mod.refs_do_branch(tmp_path, "dados-brutos") == ["origin/dados-brutos", "dados-brutos"]
+    # o comando da trava, noutro processo, não tem branch preso: ele confere a ponta
+    codigo = "from chiocca import inventario_dados_brutos as i; print(i.PRESOS)"
+    r = subprocess.run([sys.executable, "-c", codigo], cwd=inv_mod.RAIZ, capture_output=True, text=True, check=True)
+    assert r.stdout.strip() == "{}"
+
+
+def test_preso_a_um_commit_o_branch_pode_andar(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def git(*args: str) -> str:
+        base = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-c", "commit.gpgsign=false"]
+        return subprocess.run([*base, *args], cwd=tmp_path, capture_output=True, text=True, check=True).stdout.strip()
+
+    git("init", "-q", "-b", "dados-brutos")
+    (tmp_path / "manifesto.csv").write_text("caminho\num\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "um")
+    primeiro = git("rev-parse", "HEAD")
+    (tmp_path / "manifesto.csv").write_text("caminho\num\ndois\n", encoding="utf-8")
+    (tmp_path / "novo.txt").write_text("x", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "dois")
+    monkeypatch.setattr(inv_mod, "RAIZ", tmp_path)
+    monkeypatch.setattr(inv_mod, "PRESOS", {})
+    assert len(inv_mod.manifesto_dados_brutos(tmp_path)) == 2  # na ponta
+    monkeypatch.setattr(inv_mod, "PRESOS", {"dados-brutos": primeiro})
+    assert [r["caminho"] for r in inv_mod.manifesto_dados_brutos(tmp_path)] == ["um"]
+    assert inv_mod.arquivos_do_branch(tmp_path, "dados-brutos") == {"manifesto.csv"}
+    assert set(inv_mod.entradas_no_branch(tmp_path)) == {"manifesto.csv"}
+
+
+def test_sem_o_branch_o_teste_e_pulado_com_o_motivo_e_no_ci_e_erro(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from tests.conftest import pula_sem_o_branch
+
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    monkeypatch.setattr(inv_mod, "RAIZ", tmp_path)
+    monkeypatch.setattr(inv_mod, "PRESOS", {"dados-brutos": "0" * 40})
+    leituras = (
+        lambda: inv_mod.manifesto_dados_brutos(tmp_path),
+        lambda: inv_mod.arquivos_do_branch(tmp_path, "dados-brutos"),
+        lambda: inv_mod.entradas_no_branch(tmp_path),
+        lambda: inv_mod.do_branch(tmp_path, "estudo-2-dados", "estudo_2_manifesto.csv"),
+    )
+    for le in leituras:
+        with pytest.raises(inv_mod.BranchAusente) as erro:
+            le()
+        assert "não está neste clone" in str(erro.value)
+        with pytest.raises(pytest.skip.Exception, match="não está neste clone"):
+            pula_sem_o_branch(erro.value, no_ci=False)
+        pula_sem_o_branch(erro.value, no_ci=True)  # no CI não pula: o erro do teste aparece
+    pula_sem_o_branch(SystemExit("outro erro"), no_ci=False)  # só a falta do branch pula
 
 
 def test_perdidos_tem_o_que_afetam_em_pt_e_en(inv: dict) -> None:

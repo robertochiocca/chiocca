@@ -11,6 +11,8 @@ data/monitor/
 __pycache__/
 *.pyc
 .venv/
+# Criado pela instalação (`pip install -e .`)
+chiocca.egg-info/
 .pytest_cache/
 .mypy_cache/
 .coverage
