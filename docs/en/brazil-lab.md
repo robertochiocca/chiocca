@@ -20,6 +20,7 @@
   - **The universe:** the 6,710 rows, against study 1's 6,704 company-years (6 pairs of company and fiscal year with two reference dates), are recorded as they are in the report.
 - **BR-EXP-003 · Three candidates for v3, with 10% of alerts per fiscal year** ([card v1](lab/brazil/BR-EXP-003-v1.md)): written on 2026-12-25, before BR-EXP-002 ran, so that nobody picks a signal after seeing a result. It awaits Roberto's approval; it has not run.
 - **BR-EXP-002 · v1's alert against the restatements of 2010 to 2022** ([card v1](lab/brazil/BR-EXP-002-v1.md)): design approved by Roberto on 2026-12-25, with Roberto's words in the card. What the design does not say is written there: each way of counting is computed, and the reading holds only if it is the same in all of them. Not run yet.
+- **BR-EXP-004 · Hidden debt and delay to suppliers, injected by us** ([card v1](lab/brazil/BR-EXP-004-v1.md)): design approved by Roberto on 2026-12-25, with Roberto's words in the card. It is synthetic injection only, not crossed with any case or restatement, and it shows what each of v1's signals sees. It runs after BR-EXP-002 finishes. Not run yet.
 
 ## Parked, without a card
 

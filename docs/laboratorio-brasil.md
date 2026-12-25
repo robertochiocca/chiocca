@@ -20,6 +20,7 @@
   - **O universo:** as 6.710 linhas, contra as 6.704 empresa-anos do estudo 1 (6 pares de companhia e exercício com duas datas de referência), ficam registradas como estão no relatório.
 - **BR-EXP-003 · Três candidatas para o v3, com 10% de alertas por exercício** ([ficha v1](laboratorio/brasil/BR-EXP-003-v1.md)): escrita em 25/12/2026, antes de o BR-EXP-002 rodar, para ninguém escolher sinal depois de ver resultado. Espera a aprovação de Roberto; não rodou.
 - **BR-EXP-002 · O alerta do v1 contra as republicações de 2010 a 2022** ([ficha v1](laboratorio/brasil/BR-EXP-002-v1.md)): desenho aprovado por Roberto em 25/12/2026, com as palavras dele na ficha. O que o desenho não diz está escrito nela: cada forma de contar é calculada, e a leitura só vale se for a mesma em todas. Ainda não rodou.
+- **BR-EXP-004 · A dívida escondida e o atraso a fornecedor, injetados por nós** ([ficha v1](laboratorio/brasil/BR-EXP-004-v1.md)): desenho aprovado por Roberto em 25/12/2026, com as palavras dele na ficha. É só injeção sintética, sem cruzar com nenhum caso nem republicação, e mostra o que cada sinal do v1 enxerga. Roda depois de o BR-EXP-002 terminar. Ainda não rodou.
 
 ## Parado, sem ficha
 

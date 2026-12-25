@@ -207,6 +207,7 @@ def _nomes(caminho: Path) -> tuple[set[str], set[str], set[str]]:
 PASTA = RAIZ / "chiocca" / "laboratorio" / "brasil"
 EXPERIMENTO = [PASTA / n for n in ("br_exp_001.py", "br_exp_001_textos.py")]
 EXPERIMENTO_2 = [PASTA / n for n in ("br_exp_002.py", "br_exp_002_textos.py")]
+EXPERIMENTO_4 = [PASTA / n for n in ("br_exp_004.py", "br_exp_004_textos.py")]
 
 
 def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
@@ -215,7 +216,7 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     proibidos = {"read_csv", "read_parquet", "read_table", "read_json", "ZipFile", "sinais_amostra.calcula",
                  "sinais_amostra.main", "sinais_amostra.BASE", "monta", "BASE", "BRUTOS", "Fontes", "armazem",
                  "tabelas_cvm", "montar_base", "montar_base_ate_2023", "como_era"}  # fmt: skip
-    for p in [*EXPERIMENTO, *EXPERIMENTO_2]:
+    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4]:
         importados, usados, textos = _nomes(p)
         assert not usados & proibidos, (p.name, usados & proibidos)
         assert "zipfile" not in importados and not any("data/base" in x or "brutos" in x for x in textos), p.name
@@ -227,11 +228,16 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     _, usados, _ = _nomes(EXPERIMENTO_2[0])
     assert {"reserva_br.confere_entradas", "reserva_br.le_sinais_do_estudo_1", "reserva_br.le_alertas_do_v2",
             "reserva_br.le_republicacoes"} <= usados  # fmt: skip
+    _, usados, _ = _nomes(EXPERIMENTO_4[0])
+    assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
+            "reserva_br.le_sinais_do_estudo_1"} <= usados  # fmt: skip
+    assert "reserva_br.le_republicacoes" not in usados  # só injeção: sem cruzar com nenhum caso nem republicação
 
 
 def test_o_experimento_nao_importa_o_estudo_2_nem_o_motor_v2() -> None:
     """Ficha, decisão 1: o módulo do experimento não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2."""
-    for p in [*EXPERIMENTO, *EXPERIMENTO_2, RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"]:
+    reserva = RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"
+    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, reserva]:
         importados, _, _ = _nomes(p)
         assert not [m for m in importados if "estudo2" in m or "motor_v2" in m or m.startswith("chiocca.eua")], p.name
 
