@@ -1,0 +1,197 @@
+{
+ "invariante": {
+  "data": "2026-11-09",
+  "empresa_anos_iguais": 9474,
+  "empresa_anos": 9474
+ },
+ "reproducao_do_estudo_1": {
+  "data": "2026-12-15",
+  "comparados": 3884,
+  "iguais": 3884
+ },
+ "estudo_1": {
+  "primeiro_exercicio": 2010,
+  "ultimo_exercicio": 2023,
+  "acertados": 7,
+  "acertaveis": 13,
+  "esperado_ao_acaso": 7.371953534657339,
+  "p_ao_acaso": 0.6932710661757743,
+  "taxa_de_alerta_nao_financeiras": 0.49895584725536996,
+  "alarmes_por_acerto_nf": 108.28571428571429,
+  "regra_boba": {
+   "percentil_superior": 0.1,
+   "acertados": 6,
+   "alarmes_por_acerto": 26.833333333333332
+  }
+ },
+ "estudo_2": {
+  "exercicios": [
+   2024,
+   2025
+  ],
+  "ano_das_demonstracoes_seguintes": 2026,
+  "lista_lacrada_em": "2026-11-21"
+ },
+ "regras": [
+  {
+   "sinal": "mscore",
+   "grupo": "nao_financeira",
+   "rotulo": {
+    "pt": "M-score de Beneish",
+    "en": "Beneish M-score"
+   },
+   "regra": {
+    "pt": "M > −1,78 (pré-registro, seção 4)",
+    "en": "M > −1.78 (pre-registration, section 4)"
+   },
+   "selo": "em_teste",
+   "gera_alerta": true
+  },
+  {
+   "sinal": "dpo",
+   "grupo": "nao_financeira",
+   "rotulo": {
+    "pt": "Salto do prazo de pagamento a fornecedores (DPO)",
+    "en": "Jump in days payable outstanding (DPO)"
+   },
+   "regra": {
+    "pt": "variação do DPO no decil superior do ano entre as não financeiras (≥ percentil 90 dos calculáveis na data)",
+    "en": "DPO change in the year's top decile among non-financial companies (≥ 90th percentile of computable values on the date)"
+   },
+   "selo": "em_teste",
+   "gera_alerta": true
+  },
+  {
+   "sinal": "juro",
+   "grupo": "nao_financeira",
+   "rotulo": {
+    "pt": "Juro implícito menos CDI médio",
+    "en": "Implied interest minus average CDI"
+   },
+   "regra": {
+    "pt": "juro implícito acima do CDI médio do ano + 10 p.p. (pré-registro, seção 4)",
+    "en": "implied interest rate above the year's average CDI rate + 10 p.p. (pre-registration, section 4)"
+   },
+   "selo": "em_teste",
+   "gera_alerta": true
+  },
+  {
+   "sinal": "peso_nao_recorrente",
+   "grupo": "financeira",
+   "rotulo": {
+    "pt": "Peso de ganhos não recorrentes",
+    "en": "Share of non-recurring gains"
+   },
+   "regra": {
+    "pt": "peso não recorrente no decil superior do ano entre as financeiras (≥ percentil 90 dos calculáveis na data)",
+    "en": "non-recurring weight in the year's top decile among financial companies (≥ 90th percentile of computable values on the date)"
+   },
+   "selo": "exploratorio",
+   "gera_alerta": false
+  }
+ ],
+ "datas": [
+  {
+   "id": "invariante",
+   "data": "2026-11-09",
+   "pt": {
+    "documento": "README.md",
+    "secao": "### Correção do software",
+    "trecho": "Na execução de 09/11/2026, o invariante reproduziu o estudo 1"
+   },
+   "en": {
+    "documento": "README.en.md",
+    "secao": "### Software correctness",
+    "trecho": "In the run of 2026-11-09, the invariant reproduced study 1"
+   }
+  },
+  {
+   "id": "corte_das_demonstracoes_de_2026",
+   "data": "2027-04-30",
+   "pt": {
+    "documento": "docs/pre-registro-estudo-2.md",
+    "secao": "### 4.2 Secundário: republicação relevante",
+    "trecho": "30/04/2027 para t = 2025"
+   },
+   "en": {
+    "documento": "docs/en/study-2-preregistration.md",
+    "secao": "### 4.2 Secondary: material restatement",
+    "trecho": "2027-04-30 for t = 2025"
+   }
+  },
+  {
+   "id": "avaliacao_secundaria",
+   "data": "2027-05-31",
+   "pt": {
+    "documento": "docs/pre-registro-estudo-2.md",
+    "secao": "## 6. Datas",
+    "trecho": "| Avaliação secundária, única | numa sessão a partir de 31/05/2027"
+   },
+   "en": {
+    "documento": "docs/en/study-2-preregistration.md",
+    "secao": "## 6. Dates",
+    "trecho": "| Secondary evaluation, single | in a session from 2027-05-31"
+   }
+  },
+  {
+   "id": "ultimo_dia_dos_casos",
+   "data": "2029-12-31",
+   "pt": {
+    "documento": "docs/pre-registro-estudo-2.md",
+    "secao": "## 6. Datas",
+    "trecho": "| Avaliação primária | depois da parte 2, com os casos públicos até 31/12/2029 |"
+   },
+   "en": {
+    "documento": "docs/en/study-2-preregistration.md",
+    "secao": "## 6. Dates",
+    "trecho": "| Primary evaluation | after part 2, with the cases public by 2029-12-31 |"
+   }
+  },
+  {
+   "id": "gabarito_parte_2",
+   "data": "2030-01-01",
+   "pt": {
+    "documento": "docs/pre-registro-estudo-2.md",
+    "secao": "## 6. Datas",
+    "trecho": "| Gabarito da parte 2 congelado | a partir de 01/01/2030 |"
+   },
+   "en": {
+    "documento": "docs/en/study-2-preregistration.md",
+    "secao": "## 6. Dates",
+    "trecho": "| Part 2 of the ground truth frozen | from 2030-01-01 |"
+   }
+  }
+ ],
+ "selos": [
+  "em_teste",
+  "exploratorio",
+  "testado"
+ ],
+ "documentos": {
+  "pt": {
+   "pagina": "docs/estado-do-chiocca-proposta.md",
+   "politica": "docs/politica-de-sinais.md",
+   "pre_registro_estudo_2": "docs/pre-registro-estudo-2.md",
+   "datas": "docs/estado_do_chiocca_datas.json"
+  },
+  "en": {
+   "pagina": "docs/en/state-of-chiocca-proposal.md",
+   "politica": "docs/en/signal-policy.md",
+   "pre_registro_estudo_2": "docs/en/study-2-preregistration.md",
+   "datas": "docs/estado_do_chiocca_datas.json"
+  }
+ },
+ "fontes": {
+  "invariante": "docs/invariante_numeros.json (exercicios.*.empresa_anos_iguais e empresa_anos_estudo)",
+  "reproducao_do_estudo_1": "docs/auditoria/reproducao_estudo_1.json (emenda.resultado)",
+  "estudo_1": "docs/resultados_numeros.json, pela ficha do motor (chiocca.v2.ficha_do_motor)",
+  "estudo_1.regra_boba.percentil_superior": "chiocca/sinais_amostra.py (PERCENTIL)",
+  "estudo_2.exercicios": "docs/estudo_2_lista_lacrada.json (exercicios)",
+  "estudo_2.lista_lacrada_em": "docs/estudo_2_lista_lacrada.json (calculada_em)",
+  "datas": "docs/estado_do_chiocca_datas.json"
+ },
+ "aviso": {
+  "pt": "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.",
+  "en": "Statistical signal based on public financial statements. Not an accusation, not investment advice."
+ }
+}
