@@ -1,0 +1,113 @@
+# Dados novos: o que mais há nos registros da CVM
+
+> Só contagem, feita em 25/12/2026. Nenhum alerta, sinal ou candidata do Chiocca foi cruzado com nada daqui, e nenhuma companhia ou pessoa é citada. Contagens de 1 a 4 aparecem como "menos de 5"; "oculto" é um número de 5 ou mais escondido para o de 1 a 4 não sair pela diferença.
+
+Os testes do Chiocca já usaram muito o balanço anual. Por decisão de Roberto de 25/12/2026, esta página conta o que há em fontes da CVM que ele ainda não usa: quantos acontecimentos cada uma tem, em que exercícios, e de que tamanho um efeito teria de ser para um teste conseguir vê-lo.
+
+A conta é feita nas 6.108 empresa-anos (uma companhia num exercício) das 873 companhias não financeiras avaliadas no estudo 1, de 2010 a 2022. Nenhum arquivo de demonstrações de 2024 em diante foi aberto, e só entrou o que foi entregue até 31/12/2024. DFP são as demonstrações anuais; ITR, as de cada trimestre; FCA, o cadastro que a companhia entrega todo ano, com a firma de auditoria.
+
+**Em resumo:** o acontecimento novo mais útil para um teste é o trimestre reapresentado para menos, porque é uma correção de números. São 225 empresa-anos, contra 169 da republicação anual, e a maior parte não é a mesma. Em 2018 a 2022, um teste com ele veria uma diferença de 2,2 vezes; com a republicação anual, de 2,9.
+
+## 1. O que aconteceu depois do corte
+
+O corte é o dia em que o alerta seria dado, quatro meses depois do fim do exercício: 30 de abril, para quem fecha em dezembro. A tabela conta o que aconteceu nos 12 meses seguintes. É o que poderia servir para medir se um alerta acerta.
+
+| Acontecimento | Empresa-anos com o dado | 2010 a 2022 | 2010 a 2016 | 2018 a 2022 | Menor diferença visível em 2018 a 2022 |
+|---|---|---|---|---|---|
+| ITR reapresentado para menos | 5.571 | 225 | 101 | 104 | 2,2 vezes |
+| ITR reapresentado, para menos ou para mais | 5.571 | 446 | 204 | 213 | 1,7 vezes |
+| ITR reapresentado, sem republicação anual do mesmo exercício | 5.186 | 305 | 121 | 164 | 1,8 vezes |
+| DFP entregue de novo | 6.108 | 238 | 131 | 94 | 2,2 vezes |
+| ITR entregue de novo | 5.700 | 77 | 44 | 28 | 4,2 vezes |
+| A DFP seguinte atrasada | 5.867 | 176 | 123 | 41 | 3,3 vezes |
+| Um ITR do exercício seguinte atrasado | 6.077 | 282 | 182 | 77 | 2,4 vezes |
+| Troca da firma de auditoria | 5.818 | 1.299 | 746 | 477 | 1,4 vezes |
+| Troca da firma de auditoria antes do rodízio | 5.818 | 502 | 300 | 164 | 1,9 vezes |
+| Aviso de refazimento das demonstrações | 6.108 | 64 | 32 | 27 | 4,3 vezes |
+| Aviso de adiamento da entrega | 6.108 | 88 | 40 | 43 | 3,2 vezes |
+| Aviso de mudança da data | 6.108 | 148 | 80 | 62 | 2,7 vezes |
+| Aviso de troca de auditor | 6.108 | 989 | 544 | 384 | 1,5 vezes |
+| Para comparar: a republicação anual para menos, já usada | 5.623 | 169 | 106 | 53 | 2,9 vezes |
+
+A última coluna supõe 10% das companhias em alerta. "2,2 vezes" quer dizer: a frequência do acontecimento entre as companhias em alerta teria de ser 2,2 vezes a das outras para o teste do laboratório ver a ligação 8 vezes em 10. Quanto menor o número, melhor o dado para um teste. A conta trata cada empresa-ano como independente; como a mesma companhia aparece em vários anos, a diferença necessária é um pouco maior.
+
+## 2. As reapresentações dos trimestres
+
+Cada ITR traz, ao lado do trimestre, o mesmo trimestre do ano anterior. Se esse número não é o que a companhia tinha entregado um ano antes, ela o reapresentou. Vale a mesma regra das republicações anuais: diferença acima de R$ 1.000 e de 1% do ativo total no lucro ou no patrimônio.
+
+Foram 22.154 trimestres com o ITR do ano seguinte. Em 21.711 deu para comparar: 19.451 com o lucro e o patrimônio, 2.156 só com o lucro e 104 só com o patrimônio. Ficaram fora 168, porque a única versão guardada pela CVM é posterior ao ITR do ano seguinte, e 275, sem conta comparável.
+
+Nas empresa-anos com algum trimestre reapresentado, 225 tiveram queda do lucro ou do patrimônio, 148 só aumento e 73 erro de escala (tudo mudou exatamente mil vezes).
+
+**Repetem as republicações anuais? Não.** Nas 5.195 empresa-anos em que dá para ver as duas, 406 reapresentaram algum trimestre, 246 republicaram o ano e 101 fizeram as duas coisas: 24,9% das primeiras e 41,1% das segundas. A regra escrita antes de contar chamava de "quase as mesmas" a partir de 80%. Só com as quedas, são 200, 156 e 54: 27,0% e 34,6%. Então o ITR é um acontecimento novo, que ainda não foi usado em nenhum teste.
+
+## 3. Por exercício
+
+Primeiro, em quantas empresa-anos dá para ver cada dado. Os outros dados (as entregas da própria DFP e os avisos) existem para todas. Não há ITR de 2010 nos arquivos da CVM.
+
+| Exercício | Avaliadas | Com trimestre comparável | Com a DFP seguinte | Com ITR do exercício seguinte | Com a firma de auditoria nos dois anos |
+|---|---|---|---|---|---|
+| 2010 | 408 | 0 | 385 | 404 | 385 |
+| 2011 | 427 | 409 | 404 | 423 | 403 |
+| 2012 | 427 | 416 | 419 | 427 | 418 |
+| 2013 | 445 | 442 | 427 | 445 | 429 |
+| 2014 | 434 | 430 | 417 | 433 | 417 |
+| 2015 | 441 | 432 | 424 | 437 | 420 |
+| 2016 | 432 | 429 | 420 | 432 | 419 |
+| 2017 | 454 | 444 | 439 | 452 | 435 |
+| 2018 | 451 | 443 | 431 | 446 | 430 |
+| 2019 | 450 | 442 | 440 | 448 | 436 |
+| 2020 | 544 | 520 | 528 | 544 | 522 |
+| 2021 | 598 | 579 | 563 | 593 | 551 |
+| 2022 | 597 | 585 | 570 | 593 | 553 |
+
+Depois, quantas tiveram o acontecimento nos 12 meses seguintes ao corte.
+
+| Exercício | ITR para menos | DFP de novo | DFP seguinte atrasada | ITR seguinte atrasado | Troca de firma antes do rodízio | Aviso de refazimento | Aviso de adiamento |
+|---|---|---|---|---|---|---|---|
+| 2010 | – | 34 | 16 | 35 | 77 | menos de 5 | menos de 5 |
+| 2011 | 16 | 32 | 19 | 30 | 32 | 9 | oculto |
+| 2012 | 29 | 18 | 12 | 31 | 32 | menos de 5 | 6 |
+| 2013 | 18 | 13 | 21 | 29 | 53 | 0 | 7 |
+| 2014 | 9 | 6 | 17 | 25 | 39 | menos de 5 | 8 |
+| 2015 | 15 | 13 | 22 | 17 | 45 | 8 | oculto |
+| 2016 | 14 | 15 | 16 | 15 | 22 | 6 | 7 |
+| 2017 | 20 | 13 | 12 | 23 | 38 | 5 | 5 |
+| 2018 | 16 | 13 | menos de 5 | 19 | 42 | menos de 5 | 9 |
+| 2019 | 20 | 13 | menos de 5 | 6 | 40 | menos de 5 | 5 |
+| 2020 | 24 | 12 | 11 | 13 | 24 | 10 | 11 |
+| 2021 | 16 | 13 | 11 | 16 | 18 | 7 | 10 |
+| 2022 | 28 | 43 | 12 | 23 | 40 | menos de 5 | 8 |
+
+## 4. O que já se sabia no dia do corte
+
+Os mesmos dados também existem antes do corte. É o que poderia servir de sinal, sem usar nada posterior.
+
+| Até o corte | Empresa-anos com o dado | 2010 a 2022 | 2010 a 2016 | 2018 a 2022 |
+|---|---|---|---|---|
+| DFP ou ITR do exercício atrasado | 6.108 | 394 | 261 | 99 |
+| DFP ou ITR do exercício entregue de novo | 6.108 | 2.420 | 1.329 | 901 |
+| Troca da firma de auditoria | 5.958 | 1.270 | 710 | 465 |
+| Troca da firma de auditoria antes do rodízio | 5.958 | 516 | 322 | 163 |
+| Aviso de refazimento das demonstrações | 6.108 | 68 | 28 | 29 |
+| Aviso de adiamento da entrega | 6.108 | 82 | 38 | 36 |
+| Aviso de mudança da data | 6.108 | 138 | 75 | 55 |
+| Aviso de troca de auditor | 6.108 | 974 | 512 | 381 |
+
+Em todas as companhias, e não só nas avaliadas, o FCA mostra 1.901 trocas de firma, 848 delas antes do rodízio (menos de 4,5 anos de casa). Nos avisos ao mercado, pelo assunto: 102 de refazimento (89 companhias), 192 de adiamento (101), 235 de mudança de data (116) e 1.462 de troca de auditor (683).
+
+## 5. Cuidados
+
+- Nada disso prova irregularidade. Uma companhia reapresenta, atrasa ou troca de auditor por muitos motivos, e uma regra contábil nova também muda o comparativo.
+- A CVM guarda só a última versão de cada ITR. Uma correção feita por uma versão nova do próprio ITR não aparece na reapresentação: ela é contada na reentrega.
+- A correção de um trimestre pode já estar na DFP daquele ano, entregue antes do corte.
+- O arquivo do ITR de 2018 não traz o patrimônio do ano anterior em parte das companhias. Por isso a comparação com as duas contas cai para 65,6% nos trimestres de 2017 e 86,3% nos de 2018; nos outros anos, vai de 91,0% a 93,2%.
+- 43 companhias entregaram de novo a DFP de 2022 depois do corte, mais que em qualquer outro exercício. Não sabemos por quê.
+- O atraso segue os prazos da CVM, com os adiamentos de 2020 e 5 dias de folga. Um trimestre que venceu antes de a companhia se registrar não conta como atraso.
+- O rodízio é a troca da firma de auditoria que a CVM obriga, em geral a cada cinco anos. O tempo de casa sai da data de início que a companhia declara no FCA.
+- O aviso é classificado pelo assunto, sem ler o texto. Um assunto vago fica fora.
+- O parecer do auditor ficou fora, por decisão de Roberto (achado BR-21).
+
+## 6. Como refazer
+
+`python -m chiocca.v2.dados_novos --privados PASTA` conta e grava [`dados_novos_numeros.json`](dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` escreve esta página. As regras estão no começo de `chiocca/v2/dados_novos.py`. O ITR, a DFP e as datas de entrega estão, sem nomes de pessoas, no ramo `dados-brutos`. A firma de auditoria e os avisos ficam só no repositório privado, porque os arquivos trazem nomes: essa parte só se refaz com eles.

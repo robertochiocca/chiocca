@@ -1,0 +1,1359 @@
+{
+ "o_que_e": "os dados novos do item 5 da decisão de Roberto de 25/12/2026: a cobertura, os acontecimentos e o tamanho de efeito que um teste veria; nenhum alerta, sinal ou candidata é cruzado com desfecho",
+ "gerado_por": "python -m chiocca.v2.dados_novos",
+ "universo": {
+  "empresa_anos": 6108,
+  "companhias": 873,
+  "por_exercicio": {
+   "2010": 408,
+   "2011": 427,
+   "2012": 427,
+   "2013": 445,
+   "2014": 434,
+   "2015": 441,
+   "2016": 432,
+   "2017": 454,
+   "2018": 451,
+   "2019": 450,
+   "2020": 544,
+   "2021": 598,
+   "2022": 597
+  }
+ },
+ "itr": {
+  "arquivos": {
+   "itr_cia_aberta_2011.zip": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+   "itr_cia_aberta_2012.zip": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+   "itr_cia_aberta_2013.zip": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+   "itr_cia_aberta_2014.zip": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+   "itr_cia_aberta_2015.zip": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+   "itr_cia_aberta_2016.zip": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+   "itr_cia_aberta_2017.zip": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+   "itr_cia_aberta_2018.zip": "a551278c83e5c0584edd2a29b6035e34e833176176827e3f04a28f8373df536b",
+   "itr_cia_aberta_2019.zip": "dbfe1e32296563a9efdcb993ed5811876e3d50b778bc547fe004af15b9a75021",
+   "itr_cia_aberta_2020.zip": "4ca11b431eb21aa98f813a3c18086ca600f234f5eb0dcec0c51a8641fccbca0a",
+   "itr_cia_aberta_2021.zip": "c8723d5ccd4a6e99e9bc1566f2a558139cee1c2d96e4b940c4bcbedcb46a173a",
+   "itr_cia_aberta_2022.zip": "67a20d85e2dd00f23e438a1c33f100dfc73e4db599393d913b6dd7e58ffb0001",
+   "itr_cia_aberta_2023.zip": "e2083e923a050243688955ad13f6a08b25216e806da76fe24cc5a9c0eda523c5"
+  },
+  "documentos_por_ano": {
+   "2011": 1996,
+   "2012": 1992,
+   "2013": 1962,
+   "2014": 1928,
+   "2015": 1925,
+   "2016": 1859,
+   "2017": 1862,
+   "2018": 1869,
+   "2019": 1832,
+   "2020": 1976,
+   "2021": 2227,
+   "2022": 2219,
+   "2023": 2158
+  },
+  "companhias_por_ano": {
+   "2011": 678,
+   "2012": 678,
+   "2013": 659,
+   "2014": 651,
+   "2015": 650,
+   "2016": 632,
+   "2017": 626,
+   "2018": 634,
+   "2019": 620,
+   "2020": 666,
+   "2021": 751,
+   "2022": 762,
+   "2023": 727
+  },
+  "trimestres": {
+   "pares": 22154,
+   "comparado": 21711,
+   "versao_posterior": 168,
+   "sem_conta_comparavel": 275,
+   "contas": {
+    "as_duas": 19451,
+    "lucro": 2156,
+    "patrimonio": 104
+   }
+  },
+  "parte_com_as_duas_contas_por_ano": {
+   "2011": 0.914,
+   "2012": 0.918,
+   "2013": 0.932,
+   "2014": 0.926,
+   "2015": 0.928,
+   "2016": 0.929,
+   "2017": 0.656,
+   "2018": 0.863,
+   "2019": 0.929,
+   "2020": 0.913,
+   "2021": 0.91,
+   "2022": 0.921
+  },
+  "grupos_na_empresa_ano": {
+   "queda": 225,
+   "so_aumento": 148,
+   "erro_de_escala": 73
+  },
+  "com_diferenca_acima_da_tolerancia": 838,
+  "com_a_republicacao_anual": {
+   "todas": {
+    "empresa_anos": 5195,
+    "reapresentou_o_itr": 406,
+    "republicou_o_ano": 246,
+    "tambem_republicou_o_ano": 101,
+    "parte_do_itr_que_repete": 0.249,
+    "parte_do_ano_que_repete": 0.411,
+    "quase_as_mesmas": false
+   },
+   "queda": {
+    "empresa_anos": 5195,
+    "reapresentou_o_itr": 200,
+    "republicou_o_ano": 156,
+    "tambem_republicou_o_ano": 54,
+    "parte_do_itr_que_repete": 0.27,
+    "parte_do_ano_que_repete": 0.346,
+    "quase_as_mesmas": false
+   }
+  }
+ },
+ "depois_do_corte": {
+  "itr_reapresentado": {
+   "cobertura_por_exercicio": {
+    "2010": 0,
+    "2011": 409,
+    "2012": 416,
+    "2013": 442,
+    "2014": 430,
+    "2015": 432,
+    "2016": 429,
+    "2017": 444,
+    "2018": 443,
+    "2019": 442,
+    "2020": 520,
+    "2021": 579,
+    "2022": 585
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 0,
+    "2011": 36,
+    "2012": 57,
+    "2013": 34,
+    "2014": 27,
+    "2015": 22,
+    "2016": 28,
+    "2017": 29,
+    "2018": 42,
+    "2019": 43,
+    "2020": 51,
+    "2021": 38,
+    "2022": 39
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5571,
+     "companhias": 823,
+     "acontecimentos": 446,
+     "taxa": 0.0801,
+     "menor_razao_que_o_teste_veria": 1.5
+    },
+    "2010-2016": {
+     "empresa_anos": 2558,
+     "companhias": 559,
+     "acontecimentos": 204,
+     "taxa": 0.0797,
+     "menor_razao_que_o_teste_veria": 1.7
+    },
+    "2018-2022": {
+     "empresa_anos": 2569,
+     "companhias": 686,
+     "acontecimentos": 213,
+     "taxa": 0.0829,
+     "menor_razao_que_o_teste_veria": 1.7
+    }
+   }
+  },
+  "itr_reapresentado_para_menos": {
+   "cobertura_por_exercicio": {
+    "2010": 0,
+    "2011": 409,
+    "2012": 416,
+    "2013": 442,
+    "2014": 430,
+    "2015": 432,
+    "2016": 429,
+    "2017": 444,
+    "2018": 443,
+    "2019": 442,
+    "2020": 520,
+    "2021": 579,
+    "2022": 585
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 0,
+    "2011": 16,
+    "2012": 29,
+    "2013": 18,
+    "2014": 9,
+    "2015": 15,
+    "2016": 14,
+    "2017": 20,
+    "2018": 16,
+    "2019": 20,
+    "2020": 24,
+    "2021": 16,
+    "2022": 28
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5571,
+     "companhias": 823,
+     "acontecimentos": 225,
+     "taxa": 0.0404,
+     "menor_razao_que_o_teste_veria": 1.7
+    },
+    "2010-2016": {
+     "empresa_anos": 2558,
+     "companhias": 559,
+     "acontecimentos": 101,
+     "taxa": 0.0395,
+     "menor_razao_que_o_teste_veria": 2.2
+    },
+    "2018-2022": {
+     "empresa_anos": 2569,
+     "companhias": 686,
+     "acontecimentos": 104,
+     "taxa": 0.0405,
+     "menor_razao_que_o_teste_veria": 2.2
+    }
+   }
+  },
+  "itr_reapresentado_sem_republicacao_anual": {
+   "cobertura_por_exercicio": {
+    "2010": 0,
+    "2011": 369,
+    "2012": 390,
+    "2013": 401,
+    "2014": 399,
+    "2015": 402,
+    "2016": 404,
+    "2017": 412,
+    "2018": 406,
+    "2019": 422,
+    "2020": 493,
+    "2021": 535,
+    "2022": 553
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 0,
+    "2011": 25,
+    "2012": 22,
+    "2013": 23,
+    "2014": 20,
+    "2015": 14,
+    "2016": 17,
+    "2017": 20,
+    "2018": 28,
+    "2019": 33,
+    "2020": 42,
+    "2021": 31,
+    "2022": 30
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5186,
+     "companhias": 771,
+     "acontecimentos": 305,
+     "taxa": 0.0588,
+     "menor_razao_que_o_teste_veria": 1.6
+    },
+    "2010-2016": {
+     "empresa_anos": 2365,
+     "companhias": 520,
+     "acontecimentos": 121,
+     "taxa": 0.0512,
+     "menor_razao_que_o_teste_veria": 2.0
+    },
+    "2018-2022": {
+     "empresa_anos": 2409,
+     "companhias": 655,
+     "acontecimentos": 164,
+     "taxa": 0.0681,
+     "menor_razao_que_o_teste_veria": 1.8
+    }
+   }
+  },
+  "dfp_reentregue": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 34,
+    "2011": 32,
+    "2012": 18,
+    "2013": 13,
+    "2014": 6,
+    "2015": 13,
+    "2016": 15,
+    "2017": 13,
+    "2018": 13,
+    "2019": 13,
+    "2020": 12,
+    "2021": 13,
+    "2022": 43
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 238,
+     "taxa": 0.039,
+     "menor_razao_que_o_teste_veria": 1.7
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 131,
+     "taxa": 0.0435,
+     "menor_razao_que_o_teste_veria": 2.0
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 94,
+     "taxa": 0.0356,
+     "menor_razao_que_o_teste_veria": 2.2
+    }
+   }
+  },
+  "itr_reentregue": {
+   "cobertura_por_exercicio": {
+    "2010": 0,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 0,
+    "2011": 13,
+    "2012": 12,
+    "2013": 5,
+    "2014": "menos de 5",
+    "2015": 8,
+    "2016": "menos de 5",
+    "2017": 5,
+    "2018": "menos de 5",
+    "2019": 7,
+    "2020": 6,
+    "2021": "oculto",
+    "2022": 6
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5700,
+     "companhias": 845,
+     "acontecimentos": 77,
+     "taxa": 0.0135,
+     "menor_razao_que_o_teste_veria": 2.5
+    },
+    "2010-2016": {
+     "empresa_anos": 2606,
+     "companhias": 567,
+     "acontecimentos": 44,
+     "taxa": 0.0169,
+     "menor_razao_que_o_teste_veria": 3.2
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 28,
+     "taxa": 0.0106,
+     "menor_razao_que_o_teste_veria": 4.2
+    }
+   }
+  },
+  "dfp_seguinte_atrasada": {
+   "cobertura_por_exercicio": {
+    "2010": 385,
+    "2011": 404,
+    "2012": 419,
+    "2013": 427,
+    "2014": 417,
+    "2015": 424,
+    "2016": 420,
+    "2017": 439,
+    "2018": 431,
+    "2019": 440,
+    "2020": 528,
+    "2021": 563,
+    "2022": 570
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 16,
+    "2011": 19,
+    "2012": 12,
+    "2013": 21,
+    "2014": 17,
+    "2015": 22,
+    "2016": 16,
+    "2017": 12,
+    "2018": "menos de 5",
+    "2019": "menos de 5",
+    "2020": 11,
+    "2021": 11,
+    "2022": 12
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5867,
+     "companhias": 824,
+     "acontecimentos": 176,
+     "taxa": 0.03,
+     "menor_razao_que_o_teste_veria": 1.8
+    },
+    "2010-2016": {
+     "empresa_anos": 2896,
+     "companhias": 564,
+     "acontecimentos": 123,
+     "taxa": 0.0425,
+     "menor_razao_que_o_teste_veria": 2.0
+    },
+    "2018-2022": {
+     "empresa_anos": 2532,
+     "companhias": 668,
+     "acontecimentos": 41,
+     "taxa": 0.0162,
+     "menor_razao_que_o_teste_veria": 3.3
+    }
+   }
+  },
+  "itr_seguinte_atrasado": {
+   "cobertura_por_exercicio": {
+    "2010": 404,
+    "2011": 423,
+    "2012": 427,
+    "2013": 445,
+    "2014": 433,
+    "2015": 437,
+    "2016": 432,
+    "2017": 452,
+    "2018": 446,
+    "2019": 448,
+    "2020": 544,
+    "2021": 593,
+    "2022": 593
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 35,
+    "2011": 30,
+    "2012": 31,
+    "2013": 29,
+    "2014": 25,
+    "2015": 17,
+    "2016": 15,
+    "2017": 23,
+    "2018": 19,
+    "2019": 6,
+    "2020": 13,
+    "2021": 16,
+    "2022": 23
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6077,
+     "companhias": 864,
+     "acontecimentos": 282,
+     "taxa": 0.0464,
+     "menor_razao_que_o_teste_veria": 1.6
+    },
+    "2010-2016": {
+     "empresa_anos": 3001,
+     "companhias": 589,
+     "acontecimentos": 182,
+     "taxa": 0.0606,
+     "menor_razao_que_o_teste_veria": 1.8
+    },
+    "2018-2022": {
+     "empresa_anos": 2624,
+     "companhias": 696,
+     "acontecimentos": 77,
+     "taxa": 0.0293,
+     "menor_razao_que_o_teste_veria": 2.4
+    }
+   }
+  },
+  "troca_de_firma": {
+   "cobertura_por_exercicio": {
+    "2010": 385,
+    "2011": 403,
+    "2012": 418,
+    "2013": 429,
+    "2014": 417,
+    "2015": 420,
+    "2016": 419,
+    "2017": 435,
+    "2018": 430,
+    "2019": 436,
+    "2020": 522,
+    "2021": 551,
+    "2022": 553
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 206,
+    "2011": 83,
+    "2012": 59,
+    "2013": 79,
+    "2014": 73,
+    "2015": 161,
+    "2016": 85,
+    "2017": 76,
+    "2018": 87,
+    "2019": 90,
+    "2020": 141,
+    "2021": 67,
+    "2022": 92
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5818,
+     "companhias": 825,
+     "acontecimentos": 1299,
+     "taxa": 0.2233,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2010-2016": {
+     "empresa_anos": 2891,
+     "companhias": 565,
+     "acontecimentos": 746,
+     "taxa": 0.258,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2018-2022": {
+     "empresa_anos": 2492,
+     "companhias": 667,
+     "acontecimentos": 477,
+     "taxa": 0.1914,
+     "menor_razao_que_o_teste_veria": 1.4
+    }
+   }
+  },
+  "troca_de_firma_antes_do_rodizio": {
+   "cobertura_por_exercicio": {
+    "2010": 385,
+    "2011": 403,
+    "2012": 418,
+    "2013": 429,
+    "2014": 417,
+    "2015": 420,
+    "2016": 419,
+    "2017": 435,
+    "2018": 430,
+    "2019": 436,
+    "2020": 522,
+    "2021": 551,
+    "2022": 553
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 77,
+    "2011": 32,
+    "2012": 32,
+    "2013": 53,
+    "2014": 39,
+    "2015": 45,
+    "2016": 22,
+    "2017": 38,
+    "2018": 42,
+    "2019": 40,
+    "2020": 24,
+    "2021": 18,
+    "2022": 40
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5818,
+     "companhias": 825,
+     "acontecimentos": 502,
+     "taxa": 0.0863,
+     "menor_razao_que_o_teste_veria": 1.5
+    },
+    "2010-2016": {
+     "empresa_anos": 2891,
+     "companhias": 565,
+     "acontecimentos": 300,
+     "taxa": 0.1038,
+     "menor_razao_que_o_teste_veria": 1.6
+    },
+    "2018-2022": {
+     "empresa_anos": 2492,
+     "companhias": 667,
+     "acontecimentos": 164,
+     "taxa": 0.0658,
+     "menor_razao_que_o_teste_veria": 1.9
+    }
+   }
+  },
+  "aviso_de_refazimento": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": "menos de 5",
+    "2011": 9,
+    "2012": "menos de 5",
+    "2013": 0,
+    "2014": "menos de 5",
+    "2015": 8,
+    "2016": 6,
+    "2017": 5,
+    "2018": "menos de 5",
+    "2019": "menos de 5",
+    "2020": 10,
+    "2021": 7,
+    "2022": "menos de 5"
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 64,
+     "taxa": 0.0105,
+     "menor_razao_que_o_teste_veria": 2.7
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 32,
+     "taxa": 0.0106,
+     "menor_razao_que_o_teste_veria": 3.9
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 27,
+     "taxa": 0.0102,
+     "menor_razao_que_o_teste_veria": 4.3
+    }
+   }
+  },
+  "aviso_de_adiamento": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": "menos de 5",
+    "2011": "oculto",
+    "2012": 6,
+    "2013": 7,
+    "2014": 8,
+    "2015": "oculto",
+    "2016": 7,
+    "2017": 5,
+    "2018": 9,
+    "2019": 5,
+    "2020": 11,
+    "2021": 10,
+    "2022": 8
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 88,
+     "taxa": 0.0144,
+     "menor_razao_que_o_teste_veria": 2.3
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 40,
+     "taxa": 0.0133,
+     "menor_razao_que_o_teste_veria": 3.4
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 43,
+     "taxa": 0.0163,
+     "menor_razao_que_o_teste_veria": 3.2
+    }
+   }
+  },
+  "aviso_de_mudanca_de_data": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 15,
+    "2011": 20,
+    "2012": 7,
+    "2013": 8,
+    "2014": 8,
+    "2015": 14,
+    "2016": 8,
+    "2017": 6,
+    "2018": 19,
+    "2019": 15,
+    "2020": 9,
+    "2021": 8,
+    "2022": 11
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 148,
+     "taxa": 0.0242,
+     "menor_razao_que_o_teste_veria": 1.9
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 80,
+     "taxa": 0.0265,
+     "menor_razao_que_o_teste_veria": 2.4
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 62,
+     "taxa": 0.0235,
+     "menor_razao_que_o_teste_veria": 2.7
+    }
+   }
+  },
+  "aviso_de_troca_de_auditor": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 123,
+    "2011": 73,
+    "2012": 47,
+    "2013": 57,
+    "2014": 52,
+    "2015": 121,
+    "2016": 71,
+    "2017": 61,
+    "2018": 51,
+    "2019": 97,
+    "2020": 100,
+    "2021": 63,
+    "2022": 73
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 989,
+     "taxa": 0.1619,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 544,
+     "taxa": 0.1805,
+     "menor_razao_que_o_teste_veria": 1.4
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 384,
+     "taxa": 0.1455,
+     "menor_razao_que_o_teste_veria": 1.5
+    }
+   }
+  }
+ },
+ "para_comparar": {
+  "republicacao_anual_para_menos": {
+   "cobertura_por_exercicio": {
+    "2010": 361,
+    "2011": 381,
+    "2012": 394,
+    "2013": 403,
+    "2014": 401,
+    "2015": 407,
+    "2016": 407,
+    "2017": 414,
+    "2018": 409,
+    "2019": 426,
+    "2020": 512,
+    "2021": 549,
+    "2022": 559
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 12,
+    "2011": 16,
+    "2012": 40,
+    "2013": 8,
+    "2014": 10,
+    "2015": 7,
+    "2016": 13,
+    "2017": 10,
+    "2018": 10,
+    "2019": 10,
+    "2020": 12,
+    "2021": 11,
+    "2022": 10
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5623,
+     "companhias": 807,
+     "acontecimentos": 169,
+     "taxa": 0.0301,
+     "menor_razao_que_o_teste_veria": 1.9
+    },
+    "2010-2016": {
+     "empresa_anos": 2754,
+     "companhias": 550,
+     "acontecimentos": 106,
+     "taxa": 0.0385,
+     "menor_razao_que_o_teste_veria": 2.1
+    },
+    "2018-2022": {
+     "empresa_anos": 2455,
+     "companhias": 663,
+     "acontecimentos": 53,
+     "taxa": 0.0216,
+     "menor_razao_que_o_teste_veria": 2.9
+    }
+   }
+  }
+ },
+ "ate_o_corte": {
+  "atraso": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 29,
+    "2011": 64,
+    "2012": 33,
+    "2013": 43,
+    "2014": 37,
+    "2015": 32,
+    "2016": 23,
+    "2017": 34,
+    "2018": 32,
+    "2019": 16,
+    "2020": 13,
+    "2021": 20,
+    "2022": 18
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 394,
+     "taxa": 0.0645,
+     "menor_razao_que_o_teste_veria": 1.5
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 261,
+     "taxa": 0.0866,
+     "menor_razao_que_o_teste_veria": 1.6
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 99,
+     "taxa": 0.0375,
+     "menor_razao_que_o_teste_veria": 2.2
+    }
+   }
+  },
+  "reentrega": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 182,
+    "2011": 243,
+    "2012": 234,
+    "2013": 207,
+    "2014": 170,
+    "2015": 144,
+    "2016": 149,
+    "2017": 190,
+    "2018": 169,
+    "2019": 165,
+    "2020": 179,
+    "2021": 188,
+    "2022": 200
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 2420,
+     "taxa": 0.3962,
+     "menor_razao_que_o_teste_veria": 1.2
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 1329,
+     "taxa": 0.4409,
+     "menor_razao_que_o_teste_veria": 1.2
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 901,
+     "taxa": 0.3413,
+     "menor_razao_que_o_teste_veria": 1.3
+    }
+   }
+  },
+  "troca_de_firma": {
+   "cobertura_por_exercicio": {
+    "2010": 389,
+    "2011": 419,
+    "2012": 420,
+    "2013": 440,
+    "2014": 429,
+    "2015": 431,
+    "2016": 425,
+    "2017": 446,
+    "2018": 446,
+    "2019": 442,
+    "2020": 521,
+    "2021": 576,
+    "2022": 574
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 35,
+    "2011": 209,
+    "2012": 90,
+    "2013": 60,
+    "2014": 82,
+    "2015": 75,
+    "2016": 159,
+    "2017": 95,
+    "2018": 74,
+    "2019": 84,
+    "2020": 95,
+    "2021": 146,
+    "2022": 66
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5958,
+     "companhias": 849,
+     "acontecimentos": 1270,
+     "taxa": 0.2132,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2010-2016": {
+     "empresa_anos": 2953,
+     "companhias": 588,
+     "acontecimentos": 710,
+     "taxa": 0.2404,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2018-2022": {
+     "empresa_anos": 2559,
+     "companhias": 683,
+     "acontecimentos": 465,
+     "taxa": 0.1817,
+     "menor_razao_que_o_teste_veria": 1.4
+    }
+   }
+  },
+  "troca_de_firma_antes_do_rodizio": {
+   "cobertura_por_exercicio": {
+    "2010": 389,
+    "2011": 419,
+    "2012": 420,
+    "2013": 440,
+    "2014": 429,
+    "2015": 431,
+    "2016": 425,
+    "2017": 446,
+    "2018": 446,
+    "2019": 442,
+    "2020": 521,
+    "2021": 576,
+    "2022": 574
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 25,
+    "2011": 83,
+    "2012": 40,
+    "2013": 32,
+    "2014": 57,
+    "2015": 42,
+    "2016": 43,
+    "2017": 31,
+    "2018": 36,
+    "2019": 39,
+    "2020": 41,
+    "2021": 29,
+    "2022": 18
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 5958,
+     "companhias": 849,
+     "acontecimentos": 516,
+     "taxa": 0.0866,
+     "menor_razao_que_o_teste_veria": 1.4
+    },
+    "2010-2016": {
+     "empresa_anos": 2953,
+     "companhias": 588,
+     "acontecimentos": 322,
+     "taxa": 0.109,
+     "menor_razao_que_o_teste_veria": 1.6
+    },
+    "2018-2022": {
+     "empresa_anos": 2559,
+     "companhias": 683,
+     "acontecimentos": 163,
+     "taxa": 0.0637,
+     "menor_razao_que_o_teste_veria": 1.9
+    }
+   }
+  },
+  "aviso_de_refazimento": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 0,
+    "2011": "menos de 5",
+    "2012": 11,
+    "2013": "menos de 5",
+    "2014": 0,
+    "2015": "menos de 5",
+    "2016": 8,
+    "2017": 11,
+    "2018": 5,
+    "2019": "menos de 5",
+    "2020": "menos de 5",
+    "2021": 11,
+    "2022": 6
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 68,
+     "taxa": 0.0111,
+     "menor_razao_que_o_teste_veria": 2.6
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 28,
+     "taxa": 0.0093,
+     "menor_razao_que_o_teste_veria": 4.2
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 29,
+     "taxa": 0.011,
+     "menor_razao_que_o_teste_veria": 4.1
+    }
+   }
+  },
+  "aviso_de_adiamento": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 5,
+    "2011": "menos de 5",
+    "2012": 7,
+    "2013": 5,
+    "2014": 6,
+    "2015": 9,
+    "2016": "menos de 5",
+    "2017": 8,
+    "2018": 6,
+    "2019": 8,
+    "2020": 6,
+    "2021": 10,
+    "2022": 6
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 82,
+     "taxa": 0.0134,
+     "menor_razao_que_o_teste_veria": 2.4
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 38,
+     "taxa": 0.0126,
+     "menor_razao_que_o_teste_veria": 3.5
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 36,
+     "taxa": 0.0136,
+     "menor_razao_que_o_teste_veria": 3.6
+    }
+   }
+  },
+  "aviso_de_mudanca_de_data": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": "menos de 5",
+    "2011": 16,
+    "2012": 19,
+    "2013": 8,
+    "2014": "oculto",
+    "2015": 8,
+    "2016": 13,
+    "2017": 8,
+    "2018": 6,
+    "2019": 17,
+    "2020": 17,
+    "2021": 8,
+    "2022": 7
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 138,
+     "taxa": 0.0226,
+     "menor_razao_que_o_teste_veria": 2.0
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 75,
+     "taxa": 0.0249,
+     "menor_razao_que_o_teste_veria": 2.5
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 55,
+     "taxa": 0.0208,
+     "menor_razao_que_o_teste_veria": 2.8
+    }
+   }
+  },
+  "aviso_de_troca_de_auditor": {
+   "cobertura_por_exercicio": {
+    "2010": 408,
+    "2011": 427,
+    "2012": 427,
+    "2013": 445,
+    "2014": 434,
+    "2015": 441,
+    "2016": 432,
+    "2017": 454,
+    "2018": 451,
+    "2019": 450,
+    "2020": 544,
+    "2021": 598,
+    "2022": 597
+   },
+   "acontecimentos_por_exercicio": {
+    "2010": 21,
+    "2011": 125,
+    "2012": 82,
+    "2013": 47,
+    "2014": 59,
+    "2015": 56,
+    "2016": 122,
+    "2017": 81,
+    "2018": 59,
+    "2019": 50,
+    "2020": 107,
+    "2021": 103,
+    "2022": 62
+   },
+   "janelas": {
+    "todos": {
+     "empresa_anos": 6108,
+     "companhias": 873,
+     "acontecimentos": 974,
+     "taxa": 0.1595,
+     "menor_razao_que_o_teste_veria": 1.3
+    },
+    "2010-2016": {
+     "empresa_anos": 3014,
+     "companhias": 595,
+     "acontecimentos": 512,
+     "taxa": 0.1699,
+     "menor_razao_que_o_teste_veria": 1.4
+    },
+    "2018-2022": {
+     "empresa_anos": 2640,
+     "companhias": 704,
+     "acontecimentos": 381,
+     "taxa": 0.1443,
+     "menor_razao_que_o_teste_veria": 1.5
+    }
+   }
+  }
+ },
+ "todas_as_companhias": {
+  "trocas_de_firma": 1901,
+  "trocas_antes_do_rodizio": 848,
+  "avisos": {
+   "refazimento": {
+    "avisos": 102,
+    "companhias": 89
+   },
+   "adiamento": {
+    "avisos": 192,
+    "companhias": 101
+   },
+   "mudanca_de_data": {
+    "avisos": 235,
+    "companhias": 116
+   },
+   "troca_de_auditor": {
+    "avisos": 1462,
+    "companhias": 683
+   }
+  }
+ }
+}

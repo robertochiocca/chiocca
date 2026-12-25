@@ -41,10 +41,12 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import http.client
 import json
 import re
 import tempfile
 import time
+import urllib.request
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -79,7 +81,9 @@ TENTATIVAS = 3
 NOTAS = re.compile(r"enet_([0-9]+)_notas\.pdf")
 VOLTAS = 3  # passadas por uma lista de notas: o que o ENET recusar é pedido de novo só no fim dela
 PAUSA_DAS_NOTAS = 5.0  # segundos entre um documento e o seguinte, além do intervalo do leitor
-PAUSA_DA_RECUSA = 60.0  # segundos depois de uma recusa
+PAUSA_DA_RECUSA = 60.0  # segundos depois de uma recusa do documento
+REPETICOES = 8  # conexões a mais, depois de uma recusada (403), antes de o documento ficar para o fim da lista
+PAUSA_DO_PEDIDO = 6.0  # segundos antes de tentar outra conexão
 
 
 class JaGuardado(Exception):
@@ -346,11 +350,71 @@ def notas_guardadas(privados: Path) -> dict[str, Path]:
     return out
 
 
+class _UmaConexao(urllib.request.BaseHandler):
+    """Os pedidos de uma sessão numa conexão só (o urllib abre uma por pedido). Se o primeiro é recusado (403), fecha a
+    conexão, espera e abre outra, até `REPETICOES` vezes; uma recusa depois disso segue para o leitor."""
+
+    handler_order = 400  # depois do proxy do ambiente (100) e antes do padrão do urllib (500)
+
+    def __init__(self, espera: Callable[[float], None]) -> None:
+        self.espera = espera
+        self.conexao: http.client.HTTPConnection | None = None
+        self.aceita = False
+
+    def _pede(self, req: Any) -> http.client.HTTPResponse:
+        if self.conexao is None:
+            tipo = http.client.HTTPSConnection if req.type == "https" else http.client.HTTPConnection
+            self.conexao = tipo(req.host, timeout=req.timeout)
+            if req._tunnel_host:
+                self.conexao.set_tunnel(req._tunnel_host)
+        cabecalhos = {**req.headers, **req.unredirected_hdrs, "Connection": "keep-alive"}
+        self.conexao.request(req.get_method(), req.selector, req.data, {k.title(): v for k, v in cabecalhos.items()})
+        r = self.conexao.getresponse()
+        r.url, r.msg = req.get_full_url(), r.reason  # type: ignore[assignment]  # como o urllib entrega a resposta
+        return r
+
+    def https_open(self, req: Any) -> http.client.HTTPResponse:
+        r = self._pede(req)
+        for _ in range(0 if self.aceita else REPETICOES):
+            if r.status != 403:
+                break
+            assert self.conexao is not None
+            self.conexao.close()
+            self.conexao = None
+            self.espera(PAUSA_DO_PEDIDO)
+            r = self._pede(req)
+        self.aceita = self.aceita or r.status < 400
+        return r
+
+    http_open = https_open
+
+
+@contextmanager
+def uma_conexao_por_sessao(espera: Callable[[float], None] = time.sleep) -> Iterator[None]:
+    """O ENET recusa parte das conexões na hora (em 25/12/2026, duas em cada três) e perde a sessão quando os três
+    pedidos das notas saem por conexões diferentes. Aqui, a sessão que o leitor registrado abre usa uma conexão só, e
+    espera antes de tentar outra; o leitor (o que ele pede, lê e confere) não muda."""
+    from chiocca.v2.leitor import enet_documentos
+
+    original = enet_documentos._abre
+
+    def abre() -> urllib.request.OpenerDirector:
+        op = original()
+        op.add_handler(_UmaConexao(espera))
+        return op
+
+    enet_documentos._abre = abre
+    try:
+        yield
+    finally:
+        enet_documentos._abre = original
+
+
 def guarda_notas(numeros: Sequence[str], dados_brutos: Path, privados: Path, raiz: Path = RAIZ, leitor: Any = None,
                  espera: Callable[[float], None] = time.sleep, voltas: int = VOLTAS) -> dict[str, Any]:  # fmt: skip
     """Guarda só as notas explicativas de uma lista de documentos (o relatório do auditor não é pedido). O que já está
-    no privado não é baixado de novo. Uma recusa do ENET não para a lista: o documento é pedido de novo no fim dela,
-    até `voltas` vezes, com uma pausa maior."""
+    no privado não é baixado de novo. Uma conexão recusada espera e é tentada de novo (`uma_conexao_por_sessao`); se nem
+    assim, a lista segue, e o documento é pedido de novo no fim dela, até `voltas` vezes, com uma pausa maior."""
     from chiocca.v2.leitor import enet_documentos
 
     lista = list(dict.fromkeys(numeros))
@@ -363,12 +427,14 @@ def guarda_notas(numeros: Sequence[str], dados_brutos: Path, privados: Path, rai
         recusadas = {}
         for num in faltam:
             try:
-                r = guarda_documento(num, "notas", dados_brutos, privados, raiz, leitor)
+                with uma_conexao_por_sessao(espera):
+                    r = guarda_documento(num, "notas", dados_brutos, privados, raiz, leitor)
             except enet_documentos.FalhaDocumento as e:
                 recusadas[num] = str(e)
                 espera(PAUSA_DA_RECUSA)
                 continue
             (sem_o_grupo if r is None else novas).append(num)
+            print(f"{len(novas) + len(sem_o_grupo)} de {len(lista) - len(antes & set(lista))}: {num}", flush=True)
             espera(PAUSA_DAS_NOTAS)
         faltam = list(recusadas)
         if not faltam:

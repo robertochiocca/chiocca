@@ -37,6 +37,7 @@ PARES = [
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
     ("docs/mapa-do-dinheiro-regras.md", "docs/en/money-map-rules.md"),
     ("docs/mapa-do-dinheiro-cobertura.md", "docs/en/money-map-coverage.md"),
+    ("docs/dados-novos.md", "docs/en/new-data.md"),
     ("docs/pre-registro-confirmacao-eua-rascunho.md", "docs/en/us-confirmation-preregistration-draft.md"),
     ("docs/confirmacao-eua-ensaio.md", "docs/en/us-confirmation-rehearsal.md"),
     ("docs/confirmacao-eua-congelamento.md", "docs/en/us-confirmation-freeze-checklist.md"),

@@ -3,7 +3,11 @@ nenhum teste usa a rede."""
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import http.server
+import threading
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -231,6 +235,72 @@ def test_as_notas_de_uma_lista_com_pausa_e_o_recusado_so_no_fim(tmp_path: Path) 
     assert g.notas_guardadas(priv) == {"1": antiga, "2": priv / "cvm/enet-documentos/2026-12-15/enet_2_notas.pdf",
                                        "3": priv / "cvm/enet-documentos/2026-12-15/enet_3_notas.pdf"}  # fmt: skip
     assert [x["num_doc"] for x in _csv(raiz / g.MANIFESTO)] == ["2", "3"]
+
+
+class _Servidor(http.server.BaseHTTPRequestHandler):
+    """Um servidor local que recusa (403) as primeiras conexões e, em `/negado`, todos os pedidos."""
+
+    protocol_version = "HTTP/1.1"
+    recusadas = 0
+    pedidos: list[tuple[int, str, str, int]] = []
+
+    def handle(self) -> None:
+        with contextlib.suppress(ConnectionError):  # o cliente fecha a conexão recusada
+            super().handle()
+
+    def _responde(self) -> None:
+        corpo = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
+        porta = self.client_address[1]
+        portas = list(dict.fromkeys([p for p, *_ in _Servidor.pedidos] + [porta]))
+        codigo = 403 if self.path == "/negado" or portas.index(porta) < _Servidor.recusadas else 200
+        _Servidor.pedidos.append((porta, self.path, corpo, codigo))
+        self.send_response(codigo)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
+    do_GET = do_POST = _responde
+
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+def test_a_sessao_do_leitor_usa_uma_conexao_e_espera_quando_e_recusada(monkeypatch: pytest.MonkeyPatch) -> None:
+    """O ENET recusa parte das conexões na hora e perde a sessão quando cada pedido sai por uma conexão nova. Os pedidos
+    de um documento saem por uma só; se o primeiro é recusado, ela espera e abre outra, até `REPETICOES` vezes. Uma
+    recusa no meio da sessão segue para o leitor. Fora do contexto, o leitor registrado é o de sempre."""
+    monkeypatch.setattr(enet_documentos, "INTERVALO", 0.0)
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    original, pausas = enet_documentos._abre, []  # type: ignore[var-annotated]
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Servidor)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    site = f"http://127.0.0.1:{servidor.server_port}"
+    try:
+        with g.uma_conexao_por_sessao(pausas.append):
+            _Servidor.recusadas, _Servidor.pedidos = 2, []
+            op = enet_documentos._abre()
+            for caminho, dados in (("/menu", None), ("/grupo", b"cmbGrupo=notas"), ("/conteudo", None)):
+                assert enet_documentos._pede(op, site + caminho, dados) == b"ok"
+            assert [x[1:] for x in _Servidor.pedidos] == [
+                ("/menu", "", 403),
+                ("/menu", "", 403),
+                ("/menu", "", 200),
+                ("/grupo", "cmbGrupo=notas", 200),
+                ("/conteudo", "", 200),
+            ]
+            assert len({x[0] for x in _Servidor.pedidos}) == 3 and len({x[0] for x in _Servidor.pedidos[2:]}) == 1
+            assert pausas == [g.PAUSA_DO_PEDIDO] * 2
+            with pytest.raises(urllib.error.HTTPError, match="403"):
+                enet_documentos._pede(op, site + "/negado")
+            assert len(pausas) == 2  # no meio da sessão não há repetição
+            _Servidor.recusadas, _Servidor.pedidos = 99, []
+            with pytest.raises(urllib.error.HTTPError, match="403"):
+                enet_documentos._pede(enet_documentos._abre(), site + "/menu")
+            assert len(_Servidor.pedidos) == g.REPETICOES + 1 and len(pausas) == 2 + g.REPETICOES
+        assert enet_documentos._abre is original
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
 
 
 def test_tabelas_guardadas_nas_duas_estruturas(tmp_path: Path) -> None:

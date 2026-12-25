@@ -132,13 +132,15 @@ def _chamadas(p: Path) -> set[str]:
 
 def test_a_republicacao_anual_de_2018_a_2022_esta_gasta() -> None:
     """Item 4d da decisão de Roberto de 25/12/2026: nenhum outro sinal é medido contra ela. No laboratório, só os dois
-    experimentos que já mediram a leem, e a leitura versionada só é chamada pela reserva e pela própria contagem."""
+    experimentos que já mediram a leem. Fora da própria contagem, a leitura versionada só é chamada pela reserva e pela
+    contagem dos dados novos, que não importa alerta nem sinal (`test_nenhum_alerta_sinal_ou_candidata_e_cruzado`): ela
+    só mede quanto as reapresentações do ITR repetem as republicações anuais (item 5e)."""
     pasta = RAIZ / "chiocca" / "laboratorio"
     leem = sorted(p.stem for p in pasta.rglob("*.py") if any("le_republicacoes" in c for c in _chamadas(p)))
     assert leem == list(reserva_br.JA_MEDIRAM_A_REPUBLICACAO_ANUAL) == ["br_exp_002", "br_exp_003"]
     direto = sorted(p.relative_to(RAIZ).as_posix() for p in (RAIZ / "chiocca").rglob("*.py")
                     if _chamadas(p) & {"republicacoes.empresa_anos", "republicacoes.compara"})  # fmt: skip
-    assert direto == ["chiocca/laboratorio/reserva_br.py"]
+    assert direto == ["chiocca/laboratorio/reserva_br.py", "chiocca/v2/dados_novos.py"]
     gasta = {
         "pt": "**A republicação anual de 2018 a 2022 está gasta** (decisão de Roberto de 25/12/2026)",
         "en": "**The annual restatement of 2018 to 2022 is spent** (Roberto's decision of 2026-12-25)",
