@@ -26,6 +26,8 @@ Ele calcula o M-score de Beneish e sinais adaptados ao Brasil e mostra a investi
 
 **Stack:** Python 3.12+ (pandas, DuckDB sobre Parquet, FastAPI), Next.js com TypeScript e GitHub Actions; dados abertos da CVM, sob a licença [ODbL](https://opendatacommons.org/licenses/odbl/), e do Banco Central.
 
+**Licença do código:** [AGPL-3.0-only](LICENSE); as versões publicadas até a release `estado-do-chiocca` continuam MIT.
+
 **Demonstração:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/). **O que está testado e o que não está:** a página [Estado do Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) e a [política de sinais](docs/politica-de-sinais.md).
 
 ## O problema
@@ -85,7 +87,7 @@ Para ver a demonstração no computador, `make demo` (Node.js 22 ou mais): serve
 
 O invariante do estudo 1 (9.474 de 9.474 empresa-anos iguais ao estudo) roda localmente, com o armazém e o resultado refeito. Só com as cópias guardadas, o estudo 1 também saiu igual: 3.884 de 3.884 números comparados ([conferência](docs/auditoria/reproducao-estudo-1.md)). O CI não tem os dados baixados, e um clone só do código não tem os branches de dados: os testes que dependem deles são pulados, com o motivo escrito.
 
-Os comandos completos (download da CVM, base, sinais, API, interface e demonstração estática) e a estrutura do repositório estão em [`docs/como-reproduzir.md`](docs/como-reproduzir.md). Além do branch de desenvolvimento, há o `gh-pages` (o site), o `dados-brutos` (as cópias guardadas dos dados) e o `estudo-2-dados` (os arquivos da CVM usados no estudo 2); para clonar só o código, `git clone --single-branch --branch main <endereço do repositório>`.
+Os comandos completos (download, base, sinais, API, interface e demonstração) e a estrutura do repositório estão em [`docs/como-reproduzir.md`](docs/como-reproduzir.md). Há também o `gh-pages` (o site), o `dados-brutos` (as cópias guardadas dos dados) e o `estudo-2-dados` (os arquivos da CVM usados no estudo 2); para clonar só o código, `git clone --single-branch --branch main <endereço do repositório>`.
 
 ## Como este projeto foi feito
 
