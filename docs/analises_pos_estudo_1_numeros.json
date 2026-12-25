@@ -100,6 +100,86 @@
    "empresa_do_caso_incluida": true
   }
  ],
+ "variante_da_regra_boba": [
+  {
+   "caso_id": "americanas",
+   "empresas": 616,
+   "com_alerta": 62,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "metalurgica_duque",
+   "empresas": 350,
+   "com_alerta": 42,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "mundial_2017",
+   "empresas": 358,
+   "com_alerta": 45,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "hercules",
+   "empresas": 454,
+   "com_alerta": 46,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "tecnosolo",
+   "empresas": 418,
+   "com_alerta": 45,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "inepar_equipamentos",
+   "empresas": 462,
+   "com_alerta": 47,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "ceb",
+   "empresas": 395,
+   "com_alerta": 41,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "fibam",
+   "empresas": 422,
+   "com_alerta": 49,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "metalgrafica_iguacu",
+   "empresas": 387,
+   "com_alerta": 42,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "cafe_soluvel_brasilia",
+   "empresas": 444,
+   "com_alerta": 44,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "comercial_quintella",
+   "empresas": 414,
+   "com_alerta": 46,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "cobrasma",
+   "empresas": 454,
+   "com_alerta": 46,
+   "empresa_do_caso_incluida": true
+  },
+  {
+   "caso_id": "petrobras_2014",
+   "empresas": 350,
+   "com_alerta": 42,
+   "empresa_do_caso_incluida": true
+  }
+ ],
  "nao_preenchidas": {
   "colunas": {
    "ultimo": 16,

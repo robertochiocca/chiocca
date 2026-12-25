@@ -89,6 +89,24 @@ def antecedencia(n: dict[str, Any]) -> dict[str, Any]:
             "maximo_meses": meses[-1] if k else None}  # fmt: skip
 
 
+def regra_boba(n: dict[str, Any], dados: dict[str, Any]) -> dict[str, Any]:
+    """Decisão de Roberto de 25/12/2026 (item 5d): os acertos que o acaso daria à regra boba, pela conta da seção 3 (sem
+    supor anos independentes), e os que ela teve no estudo 1."""
+    acertou = {c["caso_id"]: bool(c["acertado_boba"]) for c in n["casos"] if c["acertavel"]}
+    por_id = {v["caso_id"]: v for v in dados["variante_da_regra_boba"]}
+    if set(por_id) != set(acertou):
+        raise ValueError("a variante da regra boba não tem os mesmos casos acertáveis do estudo 1")
+    casos = [{"caso_id": k, "empresas": por_id[k]["empresas"], "com_alerta": por_id[k]["com_alerta"],
+              "p_acaso": por_id[k]["com_alerta"] / por_id[k]["empresas"], "acertado": a}
+             for k, a in acertou.items()]  # fmt: skip
+    observados = sum(acertou.values())
+    alarmes = {nome: n["alarmes"][chave]["inteiro"]["alarmes_por_acerto"]
+               for nome, chave in (("motor", "nf"), ("boba", "nf_boba"))}  # fmt: skip
+    return {"casos": casos, "observados": observados, "alarmes_por_acerto": alarmes} | _distribuicao(
+        [c["p_acaso"] for c in casos], observados
+    )
+
+
 def le_dados(caminho: Path = NUMEROS_DADOS) -> dict[str, Any] | None:
     return json.loads(caminho.read_text(encoding="utf-8")) if caminho.exists() else None
 
@@ -133,6 +151,7 @@ def calcula(n: dict[str, Any], dados: dict[str, Any] | None = None) -> dict[str,
         var.append(c | {"empresas": v["empresas"], "com_alerta": v["com_alerta"], "p_acaso": v["com_alerta"] / v["empresas"],
                         "empresa_do_caso_incluida": v["empresa_do_caso_incluida"]})  # fmt: skip
     r["variante"] = {"casos": var} | _distribuicao([c["p_acaso"] for c in var], observados)
+    r["regra_boba"] = regra_boba(n, dados)
     r["persistencia"] = dados["persistencia"]
     r["nao_preenchidas"] = dados["nao_preenchidas"]
     return r
@@ -141,7 +160,7 @@ def calcula(n: dict[str, Any], dados: dict[str, Any] | None = None) -> dict[str,
 T: dict[str, dict[str, Any]] = {
     "pt": {
         "titulo": "# Análises depois do estudo 1",
-        "rotulo": "**Análise descritiva depois do resultado, não pré-registrada.** Autorizada por Roberto Chiocca em 07/11/2026; as seções 2 a 4 foram pedidas em 08/11/2026, e a seção 5, em 09/11/2026. Não altera o estudo 1 (branch `estudo-1-final`): lê `docs/resultados_numeros.json` e `docs/analises_pos_estudo_1_numeros.json` e é gerada por `python -m chiocca.v2.analises_pos_estudo_1`. Não edite à mão: um teste compara este arquivo com a saída do script.",
+        "rotulo": "**Análise descritiva depois do resultado, não pré-registrada.** Autorizada por Roberto Chiocca em 07/11/2026; as seções 2 a 4 foram pedidas em 08/11/2026, a seção 5, em 09/11/2026, e a seção 6, em 25/12/2026. Não altera o estudo 1 (branch `estudo-1-final`): lê `docs/resultados_numeros.json` e `docs/analises_pos_estudo_1_numeros.json` e é gerada por `python -m chiocca.v2.analises_pos_estudo_1`. Não edite à mão: um teste compara este arquivo com a saída do script.",
         "h1": "## 1. Quantos acertos o acaso daria?",
         "modelo": "Para cada um dos {n} casos acertáveis, a chance de ser acertado ao acaso é 1 − produto de (1 − taxa de alerta do grupo no ano), sobre os anos do período afetado que estão nos dados, com as taxas de alerta observadas no estudo 1 (empresas em alerta ÷ empresas avaliadas). O número de acertos ao acaso segue a distribuição binomial de Poisson, calculada de forma exata, sem aproximação.",
         "anos_iguais": "Em todos os {n} casos, os anos do período afetado nos dados são os mesmos exercícios avaliados no estudo 1.",
@@ -178,6 +197,16 @@ T: dict[str, dict[str, Any]] = {
         "rotulo_antecedencia": "**Análise descritiva depois do resultado, não pré-registrada.** Pedida por Roberto Chiocca em 09/11/2026. O estudo 1 não muda. Para cada um dos {n} acertos, o tempo entre a entrega da primeira DFP do período afetado que deixou a empresa em alerta (entre as entregues antes da data pública, que são as que contam para o acerto) e a data pública do caso, em meses (dias × 12 ÷ 365,25). Lido de `docs/resultados_numeros.json`.",
         "col_antecedencia": "| Caso | Primeira DFP em alerta no período afetado | Entregue em | Data pública | Meses de antecedência |",
         "resultado_antecedencia": "Mediana de {med} meses, de {mn} a {mx} meses. Antecedência não é métrica do pré-registro do estudo 1; no estudo 2, ela entra como métrica pré-registrada (roadmap).",
+        "h6": "## 6. A regra boba ao lado do acaso",
+        "rotulo_boba": "**Análise descritiva depois do resultado, não pré-registrada.** Decidida por Roberto Chiocca em 25/12/2026. O estudo 1 não muda. É a mesma conta da seção 3, com o alerta da regra boba (o decil mais endividado de cada exercício, dentro do grupo) no lugar do alerta do motor: a chance de cada caso ao acaso é a fração das empresas do mesmo grupo, com alavancagem calculável em todos os anos do período afetado, que ficaram nesse decil pelo menos uma vez nesses anos.",
+        "col_boba": "| Regra | Acertos no estudo 1 | Acertos esperados ao acaso | Desvio-padrão | Probabilidade de pelo menos esse número ao acaso | Alarmes por acerto, período inteiro (2010–2023) |",
+        "nomes_das_regras": {"motor": "Motor v1", "boba": "Regra boba"},
+        "resultado_boba": "**Resultado.** A regra boba acertou {ob} de {n} casos, e o acaso daria {eb} em média. O motor acertou {om}, e o acaso daria {em}. A regra boba acerta menos casos que o motor, mas fica em alerta em muito menos empresas, e por isso o acaso explica menos os acertos dela.",
+        "premissas_boba": [
+            "As premissas são as da seção 3, inclusive a independência entre os casos.",
+            "São {n} casos: o número é pequeno, e a conta não diz se o mesmo se repetiria em outros casos.",
+            "A regra boba foi escolhida no pré-registro como referência, antes dos dados. Ela mede só endividamento.",
+        ],
         "rotulo_nota": "**Nota posterior, de 08/11/2026.** Verificação pedida na resposta à Fase B (item 1c). Não muda o estudo 1: só relata.",
         "nota_colunas": "A conferência \"não preenchido\" da v2 (`chiocca.v2.conferencias`) achou {c} colunas de balanço com ativo total zero na base do estudo 1: {u} na coluna do exercício (ÚLTIMO) e {pn} no comparativo (PENÚLTIMO), em {ea} empresa-anos. Dessas empresa-anos, {nf} estão na amostra de não financeiras, {fin} na de financeiras e {fora} fora da amostra. Em {tz} das colunas, o balanço inteiro está zerado; nas outras {tp}, só o total.",
         "nota_criterio": "Critério: um cálculo do estudo 1 usou zero como valor quando o sinal tem valor no estudo 1 e pelo menos uma conta de balanço que ele usa, numa dessas colunas, vale zero.",
@@ -210,7 +239,7 @@ T: dict[str, dict[str, Any]] = {
     },
     "en": {
         "titulo": "# Analyses after study 1",
-        "rotulo": "**Descriptive analysis after the result, not pre-registered.** Authorized by Roberto Chiocca on 2026-11-07; sections 2 to 4 were requested on 2026-11-08, and section 5 on 2026-11-09. It does not change study 1 (branch `estudo-1-final`): it reads `docs/resultados_numeros.json` and `docs/analises_pos_estudo_1_numeros.json` and is generated by `python -m chiocca.v2.analises_pos_estudo_1`. Do not edit by hand: a test compares this file with the script output.",
+        "rotulo": "**Descriptive analysis after the result, not pre-registered.** Authorized by Roberto Chiocca on 2026-11-07; sections 2 to 4 were requested on 2026-11-08, section 5 on 2026-11-09, and section 6 on 2026-12-25. It does not change study 1 (branch `estudo-1-final`): it reads `docs/resultados_numeros.json` and `docs/analises_pos_estudo_1_numeros.json` and is generated by `python -m chiocca.v2.analises_pos_estudo_1`. Do not edit by hand: a test compares this file with the script output.",
         "h1": "## 1. How many detections would chance produce?",
         "modelo": "For each of the {n} detectable cases, the chance of being detected by chance is 1 − product of (1 − the group's alert rate in the year), over the years of the affected period that are in the data, using the alert rates observed in study 1 (companies in alert ÷ evaluated companies). The number of detections by chance follows the Poisson binomial distribution, computed exactly, with no approximation.",
         "anos_iguais": "In all {n} cases, the years of the affected period in the data are the same fiscal years evaluated in study 1.",
@@ -247,6 +276,16 @@ T: dict[str, dict[str, Any]] = {
         "rotulo_antecedencia": "**Descriptive analysis after the result, not pre-registered.** Requested by Roberto Chiocca on 2026-11-09. Study 1 does not change. For each of the {n} detections, the time between the filing of the first DFP of the affected period that put the company in alert (among those filed before the public date, which are the ones that count for the detection) and the case's public date, in months (days × 12 ÷ 365.25). Read from `docs/resultados_numeros.json`.",
         "col_antecedencia": "| Case | First DFP in alert in the affected period | Filed on | Public date | Months of lead time |",
         "resultado_antecedencia": "Median of {med} months, from {mn} to {mx} months. Lead time is not a metric of study 1's pre-registration; in study 2, it becomes a pre-registered metric (roadmap).",
+        "h6": "## 6. The naive rule next to chance",
+        "rotulo_boba": "**Descriptive analysis after the result, not pre-registered.** Decided by Roberto Chiocca on 2026-12-25. Study 1 does not change. It is the same calculation as in section 3, with the naive rule's alert (the most leveraged decile of each fiscal year, within the group) in place of the engine's alert: each case's chance probability is the fraction of companies in the same group, with computable leverage in every year of the affected period, that were in that decile at least once in those years.",
+        "col_boba": "| Rule | Detections in study 1 | Expected detections by chance | Standard deviation | Probability of at least that number by chance | False alarms per detected case, whole period (2010–2023) |",
+        "nomes_das_regras": {"motor": "Engine v1", "boba": "Naive rule"},
+        "resultado_boba": "**Result.** The naive rule detected {ob} of {n} cases, and chance would produce {eb} on average. The engine detected {om}, and chance would produce {em}. The naive rule detects fewer cases than the engine, but puts far fewer companies in alert, so chance explains less of its detections.",
+        "premissas_boba": [
+            "The assumptions are those of section 3, including independence across cases.",
+            "There are {n} cases: the number is small, and the calculation does not say whether the same would happen in other cases.",
+            "The naive rule was chosen in the pre-registration as a reference, before the data. It only measures leverage.",
+        ],
         "rotulo_nota": "**Later note, of 2026-11-08.** Check requested in the reply to Phase B (item 1c). It does not change study 1: it only reports.",
         "nota_colunas": "The v2 \"not filled in\" check (`chiocca.v2.conferencias`) found {c} balance sheet columns with zero total assets in the study 1 base: {u} in the fiscal-year column (ÚLTIMO) and {pn} in the prior-year column (PENÚLTIMO), in {ea} company-years. Of these company-years, {nf} are in the non-financial sample, {fin} in the financial sample and {fora} outside the sample. In {tz} of the columns, the whole balance sheet is zero; in the other {tp}, only the total.",
         "nota_criterio": "Criterion: a study 1 calculation used zero as a value when the signal has a value in study 1 and at least one balance sheet account it uses, in one of these columns, is zero.",
@@ -341,7 +380,21 @@ def render(r: dict[str, Any], lang: str) -> str:
     linhas += ["- " + x.format(k=i(k), n=i(n)) for x in t["premissas_variante"]]
     linhas += _nota(r, t, lang)
     linhas += _antecedencia(r, t, lang)
+    linhas += _regra_boba(r, t, lang)
     return "\n".join(linhas) + "\n"
+
+
+def _regra_boba(r: dict[str, Any], t: dict[str, Any], lang: str) -> list[str]:
+    b, v, n = r["regra_boba"], r["variante"], inteiro(len(r["casos"]), lang)
+    linhas = ["", t["h6"], "", t["rotulo_boba"], "", t["col_boba"], "| --- | --- | --- | --- | --- | --- |"]
+    for nome, x, obs in (("motor", v, r["observados"]), ("boba", b, b["observados"])):
+        linhas.append(f"| {t['nomes_das_regras'][nome]} | {inteiro(obs, lang)} {t['de']} {n} | "
+                      f"{decimal(x['esperado'], lang, 2)} | {decimal(x['variancia'] ** 0.5, lang, 2)} | "
+                      f"{pct(x['p_cauda'], lang, 1)} | {decimal(b['alarmes_por_acerto'][nome], lang, 1)} |")  # fmt: skip
+    linhas += ["", t["resultado_boba"].format(
+        ob=inteiro(b["observados"], lang), n=n, eb=decimal(b["esperado"], lang, 2), om=inteiro(r["observados"], lang),
+        em=decimal(v["esperado"], lang, 2)), ""]  # fmt: skip
+    return linhas + ["- " + x.format(n=n) for x in t["premissas_boba"]]
 
 
 def _antecedencia(r: dict[str, Any], t: dict[str, Any], lang: str) -> list[str]:

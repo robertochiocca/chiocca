@@ -1,6 +1,6 @@
 # Análises depois do estudo 1
 
-**Análise descritiva depois do resultado, não pré-registrada.** Autorizada por Roberto Chiocca em 07/11/2026; as seções 2 a 4 foram pedidas em 08/11/2026, e a seção 5, em 09/11/2026. Não altera o estudo 1 (branch `estudo-1-final`): lê `docs/resultados_numeros.json` e `docs/analises_pos_estudo_1_numeros.json` e é gerada por `python -m chiocca.v2.analises_pos_estudo_1`. Não edite à mão: um teste compara este arquivo com a saída do script.
+**Análise descritiva depois do resultado, não pré-registrada.** Autorizada por Roberto Chiocca em 07/11/2026; as seções 2 a 4 foram pedidas em 08/11/2026, a seção 5, em 09/11/2026, e a seção 6, em 25/12/2026. Não altera o estudo 1 (branch `estudo-1-final`): lê `docs/resultados_numeros.json` e `docs/analises_pos_estudo_1_numeros.json` e é gerada por `python -m chiocca.v2.analises_pos_estudo_1`. Não edite à mão: um teste compara este arquivo com a saída do script.
 
 ## 1. Quantos acertos o acaso daria?
 
@@ -160,3 +160,18 @@ No produto, a regra é outra: indicador que depende de balanço não preenchido 
 | Cobrasma S.A. (`cobrasma`) | 2014 | 30/03/2015 | 13/07/2015 | 3,4 |
 
 Mediana de 19,4 meses, de 3,4 a 46,9 meses. Antecedência não é métrica do pré-registro do estudo 1; no estudo 2, ela entra como métrica pré-registrada (roadmap).
+
+## 6. A regra boba ao lado do acaso
+
+**Análise descritiva depois do resultado, não pré-registrada.** Decidida por Roberto Chiocca em 25/12/2026. O estudo 1 não muda. É a mesma conta da seção 3, com o alerta da regra boba (o decil mais endividado de cada exercício, dentro do grupo) no lugar do alerta do motor: a chance de cada caso ao acaso é a fração das empresas do mesmo grupo, com alavancagem calculável em todos os anos do período afetado, que ficaram nesse decil pelo menos uma vez nesses anos.
+
+| Regra | Acertos no estudo 1 | Acertos esperados ao acaso | Desvio-padrão | Probabilidade de pelo menos esse número ao acaso | Alarmes por acerto, período inteiro (2010–2023) |
+| --- | --- | --- | --- | --- | --- |
+| Motor v1 | 7 de 13 | 7,37 | 1,75 | 69,3% | 108,3 |
+| Regra boba | 6 de 13 | 1,42 | 1,12 | 0,1% | 26,8 |
+
+**Resultado.** A regra boba acertou 6 de 13 casos, e o acaso daria 1,42 em média. O motor acertou 7, e o acaso daria 7,37. A regra boba acerta menos casos que o motor, mas fica em alerta em muito menos empresas, e por isso o acaso explica menos os acertos dela.
+
+- As premissas são as da seção 3, inclusive a independência entre os casos.
+- São 13 casos: o número é pequeno, e a conta não diz se o mesmo se repetiria em outros casos.
+- A regra boba foi escolhida no pré-registro como referência, antes dos dados. Ela mede só endividamento.

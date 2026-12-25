@@ -27,6 +27,15 @@ def test_empresa_ano_junta_linhas_do_mesmo_exercicio() -> None:
     assert len(ea) == 1 and bool(ea.em_alerta.iloc[0])
 
 
+def test_empresa_ano_da_regra_boba() -> None:
+    """A regra boba é avaliada quando há alavancagem, como na taxa dela no estudo 1, mesmo sem o motor avaliar."""
+    s = _sinais([(2014, "1", NF, True, True), (2014, "2", NF, False, False), (2014, "3", NF, True, True)])
+    s = s.assign(alavancagem=[0.4, 0.9, float("nan")], alerta_regra_boba=[False, True, False])
+    ea = ad.empresa_ano(s, regra_boba=True).set_index("cd_cvm")
+    assert ea.avaliada.to_dict() == {"1": True, "2": True, "3": False}
+    assert ea.em_alerta.to_dict() == {"1": False, "2": True, "3": False}
+
+
 def test_persistencia() -> None:
     s = _sinais([
         (2013, "1", NF, True, True), (2014, "1", NF, True, True),     # alerta seguido de alerta
@@ -66,3 +75,4 @@ def test_confere_taxas_para_quando_diverge() -> None:
     ad.confere_taxas(ea, n)
     with pytest.raises(ValueError):
         ad.confere_taxas(ea, {"taxa": {"nf": {"2014": {"avaliadas": 2, "em_alerta": 1}}, "fin": {}}})
+    ad.confere_taxas(ea, {"taxa": {"nf_boba": {"2014": {"avaliadas": 1, "em_alerta": 1}}, "fin_boba": {}}}, "_boba")
