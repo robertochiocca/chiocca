@@ -65,8 +65,8 @@
     "en": "CVM, ENET (consolidated tables)"
    },
    "onde": {
-    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
-    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
+    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); a primeira página do documento, com o motivo da reapresentação, só no privado, em `cvm/enet-motivos/<data>/`; o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
+    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the document's first page, with the reason for refiling, only in the private repository, in `cvm/enet-motivos/<data>/`; the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
    },
    "quem_escreve": {
     "pt": "`python -m chiocca.enet_guardado` e `python -m chiocca.v2.buscar_enet` (que passa por ele desde a mudança c), que guardam no mesmo dia e só depois copiam para o cache; o job manual do BR-03 não baixa tabela do ENET: copia as guardadas, lidas só com permissão de leitura, e falha se faltar alguma",
@@ -558,6 +558,16 @@
    },
    {
     "pasta": {
+     "pt": "cvm/enet-motivos/<data do download>/",
+     "en": "cvm/enet-motivos/<download date>/"
+    },
+    "nota": {
+     "pt": "a primeira página do documento, com o motivo da reapresentação, desde 25/12/2026",
+     "en": "the document's first page, with the reason for refiling, since 2026-12-25"
+    }
+   },
+   {
+    "pasta": {
      "pt": "cvm/ipe-documentos/<data do download>/",
      "en": "cvm/ipe-documentos/<download date>/"
     },
@@ -952,6 +962,14 @@
    }
   },
   {
+   "conjunto": "enet-motivos",
+   "funcao": "cvm-enet",
+   "nome": {
+    "pt": "primeira página do documento, com o motivo da reapresentação",
+    "en": "first page of the document, with the reason for refiling"
+   }
+  },
+  {
    "conjunto": "ipe-documentos",
    "funcao": "cvm-documentos",
    "nome": {
@@ -1290,6 +1308,12 @@
    "conjunto": "enet-textos",
    "repositorio": "chiocca-dados-privados",
    "caminho": "cvm/enet-textos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_relatorio\\.txt"
+  },
+  {
+   "funcao": "cvm-enet",
+   "conjunto": "enet-motivos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "cvm/enet-motivos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_motivo\\.html"
   },
   {
    "funcao": "cvm-legislacao",
@@ -1818,6 +1842,7 @@
   "chiocca/v2/mapa_do_dinheiro.py",
   "chiocca/v2/mapa_do_dinheiro_relatorio.py",
   "chiocca/v2/monitor.py",
+  "chiocca/v2/motivos.py",
   "chiocca/v2/motor_v2/avaliacao.py",
   "chiocca/v2/motor_v2/lista.py",
   "chiocca/v2/motor_v2/registro.py",

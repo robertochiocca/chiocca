@@ -237,6 +237,54 @@ def test_as_notas_de_uma_lista_com_pausa_e_o_recusado_so_no_fim(tmp_path: Path) 
     assert [x["num_doc"] for x in _csv(raiz / g.MANIFESTO)] == ["2", "3"]
 
 
+MENU = '<select name="cmbGrupo" id="cmbGrupo"><option value="201">Dados da Empresa</option></select>'
+MARCA = '<input type="hidden" name="hdnReapresentacaoCancelamento" id="hdnReapresentacaoCancelamento" value="R" />'
+CAMPO = '<span id="lblMotivoCancelamentoReapresentacao" class="motivoCancelamento">{}</span>'
+
+
+def test_o_motivo_da_reapresentacao_na_primeira_pagina_do_documento() -> None:
+    assert g.motivo_da_pagina(MENU + MARCA + CAMPO.format("Inclus&#227;o da <b>nota</b>\n inventada")) == (
+        "Inclusão da nota inventada"
+    )
+    assert g.motivo_da_pagina(MENU + MARCA + CAMPO.format(" ")) == ""  # o campo vazio é um motivo não declarado
+    # a primeira entrega e a página cancelada não têm motivo de reapresentação
+    sem_marca = MARCA.replace('value="R" ', "")
+    assert g.motivo_da_pagina(MENU + sem_marca + CAMPO.format("")) is None
+    assert g.motivo_da_pagina(MENU + MARCA.replace('"R"', '"C"') + CAMPO.format("cancelado")) is None
+    assert g.motivo_da_pagina(MENU + MARCA) is None
+
+
+def test_os_motivos_de_uma_lista_vao_para_o_privado(tmp_path: Path) -> None:
+    """Decisão de Roberto de 25/12/2026, item 2a: a página do motivo, guardada inteira só no privado, no mesmo dia."""
+    db, raiz, priv = _pastas(tmp_path)
+    pedidos: list[str] = []
+    falhas, pausas = {"3": 1, "5": 99}, []  # type: ignore[var-annotated]
+
+    def pagina(num: str) -> bytes:
+        pedidos.append(num)
+        if falhas.get(num, 0) > 0:
+            falhas[num] -= 1
+            raise enet_documentos.FalhaDocumento("HTTP 403")
+        return (MENU + MARCA + CAMPO.format(f"motivo inventado {num}")).encode()
+
+    r = g.guarda_motivos(["2", "3", "2", "5"], db, priv, raiz, pagina=pagina, espera=pausas.append, agora=lambda: HORA)
+    assert pedidos == ["2", "3", "5", "3", "5", "5"]
+    assert r == {"pedidas": 3, "ja_guardadas": [], "novas": ["2", "3"], "sem_o_grupo": [],
+                 "recusadas": [{"num_doc": "5", "erro": "HTTP 403"}]}  # fmt: skip
+    guardados = g.motivos_guardados(priv)
+    assert guardados == {n: priv / f"cvm/enet-motivos/2026-12-15/enet_{n}_motivo.html" for n in ("2", "3")}
+    assert g.motivo_da_pagina(guardados["3"].read_text(encoding="utf-8")) == "motivo inventado 3"
+    linhas = _csv(raiz / g.MANIFESTO)
+    assert [(x["num_doc"], x["conteudo"], x["onde"]) for x in linhas] == [("2", "motivo", g.PRIVADOS),
+                                                                         ("3", "motivo", g.PRIVADOS)]  # fmt: skip
+    # nada vai para o dados-brutos além da linha do manifesto, e o motivo não aparece nela
+    assert [p.name for p in db.rglob("*") if p.is_file()] == ["manifesto.csv"]
+    assert "inventado" not in (db / "manifesto.csv").read_text(encoding="utf-8")
+    assert inv_mod.problemas_do_enet(linhas, _csv(db / "manifesto.csv"), {}) == []
+    # o que já está guardado não é pedido de novo
+    assert g.guarda_motivos(["2", "3"], db, priv, raiz, pagina=pagina)["ja_guardadas"] == ["2", "3"]
+
+
 class _Servidor(http.server.BaseHTTPRequestHandler):
     """Um servidor local que recusa (403) as primeiras conexões e, em `/negado`, todos os pedidos."""
 
