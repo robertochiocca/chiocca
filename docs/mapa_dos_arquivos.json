@@ -197,6 +197,29 @@
    }
   },
   {
+   "id": "historico-guardado",
+   "funcao": {
+    "pt": "Cópias guardadas do histórico de um branch (git bundle)",
+    "en": "Kept copies of a branch's history (git bundle)"
+   },
+   "onde": {
+    "pt": "privado, pelo Git LFS, em `historico/<branch>/<data da cópia>/`, com o manifesto da pasta: a cópia completa do `dados-brutos`, com o histórico de antes da reescrita de 25/12/2026, e o que a reescrita gerou",
+    "en": "private, through Git LFS, in `historico/<branch>/<copy date>/`, with the folder manifest: the full copy of `dados-brutos`, with the history from before the rewrite of 2026-12-25, and what the rewrite generated"
+   },
+   "quem_escreve": {
+    "pt": "a cópia foi feita à parte, uma vez, antes da reescrita do histórico que Roberto decidiu em 25/12/2026, só para o `dados-brutos` (BR-19)",
+    "en": "the copy was made separately, once, before the history rewrite Roberto decided on 2026-12-25, for `dados-brutos` only (BR-19)"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto da pasta e no inventário; restaurada por `git clone`, com a mesma ponta e os mesmos objetos",
+    "en": "SHA-256 in the folder manifest and in the inventory; restored with `git clone`, with the same tip and the same objects"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem Roberto autorizar; nunca no público (tem dado de pessoa)",
+    "en": "Roberto and whoever Roberto authorizes; never in the public repository (it has personal data)"
+   }
+  },
+  {
    "id": "estudo-2",
    "funcao": {
     "pt": "Insumos do estudo 2",
@@ -622,6 +645,16 @@
      "pt": "pacotes de terceiros guardados, como o era_py",
      "en": "third-party packages kept, like era_py"
     }
+   },
+   {
+    "pasta": {
+     "pt": "historico/<branch>/<data da cópia>/",
+     "en": "historico/<branch>/<copy date>/"
+    },
+    "nota": {
+     "pt": "a cópia completa de um branch, com o histórico (git bundle), pelo Git LFS, desde 25/12/2026",
+     "en": "the full copy of a branch, with its history (git bundle), through Git LFS, since 2026-12-25"
+    }
    }
   ]
  },
@@ -962,6 +995,14 @@
    "nome": {
     "pt": "pacotes Python",
     "en": "Python packages"
+   }
+  },
+  {
+   "conjunto": "copia-do-dados-brutos",
+   "funcao": "historico-guardado",
+   "nome": {
+    "pt": "cópia completa do `dados-brutos`, com o histórico de antes da reescrita, e o que a reescrita gerou",
+    "en": "full copy of `dados-brutos`, with the history from before the rewrite, and what the rewrite generated"
    }
   },
   {
@@ -1309,6 +1350,12 @@
    "caminho": "resultados/(base|armazem-mudanca5)/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
+   "funcao": "historico-guardado",
+   "conjunto": "copia-do-dados-brutos",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "historico/dados-brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
    "funcao": "estudo-2",
    "conjunto": "estudo-2-brutos",
    "repositorio": "estudo-2-dados",
@@ -1642,6 +1689,14 @@
    "descricao": {
     "pt": "a estrutura nova das ferramentas de terceiros (seção 2)",
     "en": "the new structure of third-party tools (section 2)"
+   }
+  },
+  {
+   "padrao": "historico/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "a cópia completa de um branch, com o histórico (git bundle)",
+    "en": "the full copy of a branch, with its history (git bundle)"
    }
   }
  ],

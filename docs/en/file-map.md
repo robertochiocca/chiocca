@@ -16,6 +16,7 @@
 | Banco Central (CDI, SGS series 4389) | `data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`) | `python -m chiocca.dados` (CDI) | the SHA-256 records of the frozen code | anyone |
 | SEC (FSDS and `submissions.zip`) | private, through Git LFS: the 2026-11-29 ones in `eua/2026-11-29/`; since change d, in `sec/<conjunto>/<data do download>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the US front's manifest in the public repository (`data/eua_manifesto.csv`); the working copy in `data/eua/` | the frozen US-front commands write to `data/eua/`; on the same day, `python -m chiocca.guarda_privado sec` copies to the private repository, checking the SHA-256 against the US manifest (change d) | SHA-256 in the manifests; the timestamp of the US result | Roberto and whoever he authorizes; the US front stays out of the README, the site and the API |
 | Kept third-party tools (Python packages) | private, in `eua/2026-11-23/era_py/`, through Git LFS; a row in the `dados-brutos` manifest | the copy to the private repository was made separately | SHA-256 in the `dados-brutos` manifest and in the US manifest (`data/eua_manifesto.csv`) | Roberto and whoever he authorizes |
+| Kept copies of a branch's history (git bundle) | private, through Git LFS, in `historico/<branch>/<copy date>/`, with the folder manifest: the full copy of `dados-brutos`, with the history from before the rewrite of 2026-12-25, and what the rewrite generated | the copy was made separately, once, before the history rewrite Roberto decided on 2026-12-25, for `dados-brutos` only (BR-19) | SHA-256 in the folder manifest and in the inventory; restored with `git clone`, with the same tip and the same objects | Roberto and whoever Roberto authorizes; never in the public repository (it has personal data) |
 | Study 2 inputs | the `estudo-2-dados` branch of the public repository (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` and, since amendment 6, `sem-nomes/`) | nobody: it changes only by an amendment to the study 2 pre-registration (amendment 6, on 2026-12-22) | the study 2 manifest cited by the sealed lists and the timestamps | anyone; the sealed fiscal years kept without opening |
 | Generated results, aggregate | versioned JSONs in the public repository (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` and the others), with the documents generated from them; the generated files with no per-company value that do not come out the same when rebuilt, in `dados-brutos`, in `gerados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21) | the commands of each study, check and experiment | Git; the documents' numbers come from the JSON, with a test | anyone |
 | Generated results, per company | private: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (the regenerated study 1 result) and `eua/2026-11-29/empresa_anos.csv.gz` (the US one); since change d, in `resultados/<estudo, conferência ou experimento>/<data da execução>/`, with the folder manifest (the 8 company-year tables of the US lab run up to 2026-12-14 in `resultados/laboratorio/<experimento>/<data da execução>/`, since change f); the SHA-256 in the inventory; the commands first write to `resultados/`, in the environment; the generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the store), in `resultados/<conjunto>/<date it was generated>/` (regenerable rule of 2026-12-21) | the frozen commands write to `resultados/`; on the same day, `python -m chiocca.guarda_privado resultado` copies to the private repository, checks the SHA-256 and puts it in the inventory (change d); the US lab tables, `python -m chiocca.guarda_privado laboratorio`, only if the file was written inside the run registered in the experiment's JSON (change f) | SHA-256 in the inventory and in the document that uses it | Roberto and whoever he authorizes; never in the public repository (it has alerts by company) |
@@ -62,6 +63,7 @@ sec/submissions/<download date>/                 (Git LFS)
 resultados/<study, check or experiment>/<run date>/ (per company)
 resultados/<conjunto>/<date it was generated>/   (per-company generated files that do not come out the same when rebuilt, since 2026-12-21)
 ferramentas/<download date>/                     (third-party packages kept, like era_py)
+historico/<branch>/<copy date>/                  (the full copy of a branch, with its history (git bundle), through Git LFS, since 2026-12-25)
 ```
 
 ## 3. What stays and why, and what is kept as a copy
@@ -106,7 +108,7 @@ The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b),
 
 ## 6. Index by function
 
-Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 823 files. A new file in a manifest without a rule in the map stops the generation and the test.
+Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 829 files. A new file in a manifest without a rule in the map stops the generation and the test.
 
 ### Raw CVM downloads, open data (DFP, FCA, FRE, IPE, register) (102 files)
 
@@ -170,6 +172,12 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | Set | Where | Folder | Files |
 | --- | --- | --- | --- |
 | Python packages | private | `eua/2026-11-23/era_py/` | 1 file: `era_py-0.0.37-py3-none-any.whl` |
+
+### Kept copies of a branch's history (git bundle) (6 files)
+
+| Set | Where | Folder | Files |
+| --- | --- | --- | --- |
+| full copy of `dados-brutos`, with the history from before the rewrite, and what the rewrite generated | private | `historico/dados-brutos/2026-12-25/` | 6 files: `dados-brutos_2026-12-25.bundle`, `reescreve_dados_brutos.py`, `reescrita.json`, `varre_historico_novo.py`, `varre_mensagens.py`, `varredura_do_historico_novo.json` |
 
 ### Study 2 inputs (58 files)
 
@@ -246,6 +254,7 @@ The test `tests/test_mapa_dos_arquivos.py` fails if a command writes outside the
 | `sec/**` | private | the new SEC structure (section 2) |
 | `resultados/**` | private | the new structure of the per-company results (section 2) |
 | `ferramentas/**` | private | the new structure of third-party tools (section 2) |
+| `historico/**` | private | the full copy of a branch, with its history (git bundle) |
 
 The 75 modules that write files:
 

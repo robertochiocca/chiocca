@@ -3655,6 +3655,18 @@
    "guardado_em": "cvm/dados-abertos/fre/2026-11-23/fre_cia_aberta_2015.zip"
   },
   {
+   "sha256": "2263cf2d377e36dc45277b1f94ba218ff87888e3e4d054f3d421352ff57360bd",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varre_historico_novo.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script que roda a varredura de nomes (`chiocca/varredura_de_nomes.py`) nos 11 commits novos do `dados-brutos` (25/12/2026).",
+    "en": "The script that runs the name sweep (`chiocca/varredura_de_nomes.py`) on the 11 new commits of `dados-brutos` (2026-12-25)."
+   }
+  },
+  {
    "sha256": "229b2cfc8c0ac5e60083932381364bbdb6666f028422c13a1ac5f6dccc9e3e6c",
    "citado_em": [
     "data/manifesto_brutos.csv",
@@ -4216,6 +4228,18 @@
    "tipo": "versionado",
    "arquivo": "chiocca/laboratorio/eua/poder_r2a.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "38e83cc2a3177d81738985dbed947f774b33467eb58add2707c5605ac114ceab",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varredura_do_historico_novo.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O resultado da varredura de nomes nos 11 commits novos do `dados-brutos` (25/12/2026): só contagens, sem nenhum nome.",
+    "en": "The result of the name sweep on the 11 new commits of `dados-brutos` (2026-12-25): counts only, without any name."
+   }
   },
   {
    "sha256": "399ad6356833045b3687152e80a87055131a65addbb91099a66bec926fb5e044",
@@ -6243,6 +6267,18 @@
    "baixado_em": "2026-11-20"
   },
   {
+   "sha256": "8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "Cópia completa do branch `dados-brutos` (git bundle, 457.645.253 bytes), com os 11 commits e os 618 objetos de antes da reescrita do histórico que Roberto decidiu em 25/12/2026 (BR-19). Tem os 167 originais com dado de pessoa. Restaurada por `git clone` em 25/12/2026: a mesma ponta (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), a mesma árvore e os mesmos objetos. Guardada no mesmo dia, antes da reescrita, pelo Git LFS.",
+    "en": "Full copy of the `dados-brutos` branch (git bundle, 457,645,253 bytes), with the 11 commits and the 618 objects from before the history rewrite Roberto decided on 2026-12-25 (BR-19). It has the 167 originals with personal data. Restored with `git clone` on 2026-12-25: the same tip (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), the same tree and the same objects. Kept on the same day, before the rewrite, through Git LFS."
+   }
+  },
+  {
    "sha256": "8ea21b09c714a23c32d884684d9cda5fa06ef6ede47628468ebad5a28e7c39b2",
    "citado_em": [],
    "situacao": "regeravel",
@@ -6498,6 +6534,18 @@
    "excecao": {
     "gerado_em": "2026-12-15",
     "guardado_em": "2026-12-21"
+   }
+  },
+  {
+   "sha256": "9948e8b3ca7268aa84d07ddc80914cea2439652c523e77d9c4890f9dd4dff11a",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/reescrita.json",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "A tabela do commit antigo para o novo do `dados-brutos`, saída do script da reescrita (25/12/2026).",
+    "en": "The old-to-new commit table of `dados-brutos`, output of the rewrite script (2026-12-25)."
    }
   },
   {
@@ -6783,6 +6831,18 @@
    "tipo": "versionado",
    "arquivo": "tests/leitor/casos/desenvolvimento/d06_hifenizacao.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "a3f9256d50efeefd0c13927b2e275b32622fbd2f961679c0dba1e0b28d12a1d2",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/reescreve_dados_brutos.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script de uma vez só que reescreveu o histórico do `dados-brutos` em 25/12/2026: os mesmos 11 commits, sem os 167 originais.",
+    "en": "The one-off script that rewrote the `dados-brutos` history on 2026-12-25: the same 11 commits, without the 167 originals."
+   }
   },
   {
    "sha256": "a57182a515438c4c0c8a850e47b0fcb2b06950ba485d198ece372e96a7ec26de",
@@ -7573,6 +7633,18 @@
    "excecao": {
     "gerado_em": "2026-12-15",
     "guardado_em": "2026-12-21"
+   }
+  },
+  {
+   "sha256": "c2c76feaf6a2784e3f4f6696e9c2ce7cc8e56cb063700cb8cffa31838a322f05",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "historico/dados-brutos/2026-12-25/varre_mensagens.py",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "O script que roda a mesma varredura nas mensagens dos 11 commits novos do `dados-brutos` (25/12/2026).",
+    "en": "The script that runs the same sweep on the messages of the 11 new commits of `dados-brutos` (2026-12-25)."
    }
   },
   {

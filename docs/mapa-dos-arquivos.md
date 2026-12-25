@@ -16,6 +16,7 @@
 | Banco Central (CDI, série SGS 4389) | `data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`) | `python -m chiocca.dados` (CDI) | os registros de SHA-256 do código congelado | qualquer pessoa |
 | SEC (FSDS e `submissions.zip`) | privado, pelo Git LFS: os de 29/11/2026 em `eua/2026-11-29/`; desde a mudança d, em `sec/<conjunto>/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; o manifesto da frente dos EUA no público (`data/eua_manifesto.csv`); a cópia de trabalho em `data/eua/` | os comandos congelados da frente dos EUA gravam em `data/eua/`; no mesmo dia, `python -m chiocca.guarda_privado sec` copia para o privado, conferindo o SHA-256 com o manifesto dos EUA (mudança d) | SHA-256 nos manifestos; o carimbo do resultado dos EUA | Roberto e quem ele autorizar; a frente dos EUA fica fora do README, do site e da API |
 | Ferramentas de terceiros guardadas (pacotes Python) | privado, em `eua/2026-11-23/era_py/`, pelo Git LFS; uma linha no manifesto do `dados-brutos` | a cópia para o privado foi feita à parte | SHA-256 no manifesto do `dados-brutos` e no manifesto dos EUA (`data/eua_manifesto.csv`) | Roberto e quem ele autorizar |
+| Cópias guardadas do histórico de um branch (git bundle) | privado, pelo Git LFS, em `historico/<branch>/<data da cópia>/`, com o manifesto da pasta: a cópia completa do `dados-brutos`, com o histórico de antes da reescrita de 25/12/2026, e o que a reescrita gerou | a cópia foi feita à parte, uma vez, antes da reescrita do histórico que Roberto decidiu em 25/12/2026, só para o `dados-brutos` (BR-19) | SHA-256 no manifesto da pasta e no inventário; restaurada por `git clone`, com a mesma ponta e os mesmos objetos | Roberto e quem Roberto autorizar; nunca no público (tem dado de pessoa) |
 | Insumos do estudo 2 | branch `estudo-2-dados` do público (`brutos/`, `enet/`, `contingencia/`, `estudo_2_manifesto.csv` e, desde a emenda 6, `sem-nomes/`) | ninguém: só muda por emenda ao pré-registro do estudo 2 (a emenda 6, em 22/12/2026) | o manifesto do estudo 2 citado pelas listas lacradas e pelos carimbos | qualquer pessoa; os exercícios lacrados guardados sem abrir |
 | Resultados gerados, agregados | JSONs versionados no público (`docs/resultados_numeros.json`, `docs/invariante_numeros.json`, `docs/conferencias_numeros.json`, `docs/auditoria/*.json`, `docs/laboratorio/**/resultados/*.json` e os demais), com os documentos gerados deles; os gerados sem valor por companhia que não saem iguais quando refeitos, no `dados-brutos`, em `gerados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026) | os comandos de cada estudo, conferência e experimento | Git; os números dos documentos saem do JSON, com teste | qualquer pessoa |
 | Resultados gerados, por companhia | privado: `estudo-1/2026-12-15/sinais_empresa_ano.csv` (o resultado do estudo 1 regerado) e `eua/2026-11-29/empresa_anos.csv.gz` (o dos EUA); desde a mudança d, em `resultados/<estudo, conferência ou experimento>/<data da execução>/`, com o manifesto da pasta (as 8 tabelas por empresa-ano do laboratório dos EUA rodadas até 14/12/2026 em `resultados/laboratorio/<experimento>/<data da execução>/`, desde a mudança f); o SHA-256 no inventário; os comandos gravam primeiro em `resultados/`, no ambiente; os gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém), em `resultados/<conjunto>/<data em que foi gerado>/` (regra do regerável de 21/12/2026) | os comandos congelados gravam em `resultados/`; no mesmo dia, `python -m chiocca.guarda_privado resultado` copia para o privado, confere o SHA-256 e o põe no inventário (mudança d); as tabelas do laboratório dos EUA, `python -m chiocca.guarda_privado laboratorio`, só se o arquivo foi gravado dentro da execução registrada no JSON do experimento (mudança f) | SHA-256 no inventário e no documento que o usa | Roberto e quem ele autorizar; nunca no público (tem alerta por companhia) |
@@ -62,6 +63,7 @@ sec/submissions/<data do download>/              (Git LFS)
 resultados/<estudo, conferência ou experimento>/<data da execução>/ (por companhia)
 resultados/<conjunto>/<data em que foi gerado>/  (gerados por companhia que não saem iguais quando refeitos, desde 21/12/2026)
 ferramentas/<data do download>/                  (pacotes de terceiros guardados, como o era_py)
+historico/<branch>/<data da cópia>/              (a cópia completa de um branch, com o histórico (git bundle), pelo Git LFS, desde 25/12/2026)
 ```
 
 ## 3. O que fica e por quê, e o que se guarda por cópia
@@ -106,7 +108,7 @@ A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b),
 
 ## 6. Índice por função
 
-Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 823 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
+Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 829 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
 
 ### Downloads brutos da CVM, dados abertos (DFP, FCA, FRE, IPE, cadastro) (102 arquivos)
 
@@ -170,6 +172,12 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | Conjunto | Onde | Pasta | Arquivos |
 | --- | --- | --- | --- |
 | pacotes Python | privado | `eua/2026-11-23/era_py/` | 1 arquivo: `era_py-0.0.37-py3-none-any.whl` |
+
+### Cópias guardadas do histórico de um branch (git bundle) (6 arquivos)
+
+| Conjunto | Onde | Pasta | Arquivos |
+| --- | --- | --- | --- |
+| cópia completa do `dados-brutos`, com o histórico de antes da reescrita, e o que a reescrita gerou | privado | `historico/dados-brutos/2026-12-25/` | 6 arquivos: `dados-brutos_2026-12-25.bundle`, `reescreve_dados_brutos.py`, `reescrita.json`, `varre_historico_novo.py`, `varre_mensagens.py`, `varredura_do_historico_novo.json` |
 
 ### Insumos do estudo 2 (58 arquivos)
 
@@ -246,6 +254,7 @@ O teste `tests/test_mapa_dos_arquivos.py` falha se um comando gravar fora destas
 | `sec/**` | privado | a estrutura nova da SEC (seção 2) |
 | `resultados/**` | privado | a estrutura nova dos resultados por companhia (seção 2) |
 | `ferramentas/**` | privado | a estrutura nova das ferramentas de terceiros (seção 2) |
+| `historico/**` | privado | a cópia completa de um branch, com o histórico (git bundle) |
 
 Os 75 módulos que gravam arquivo:
 
