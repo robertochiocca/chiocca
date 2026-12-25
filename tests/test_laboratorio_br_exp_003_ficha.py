@@ -39,7 +39,7 @@ def test_a_ficha_espera_a_aprovacao_e_nada_roda() -> None:
     assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-003", 1, 2)
     assert f["exercicios"] == {"de": 2010, "ate": 2022} and f["usa_desfecho"] is True and f["usa_aaer"] is False
     assert (f["semente"], f["reamostragens"]) == (20261225, 10000)
-    assert set(f["entradas"]) == {*ficha_br.GUARDADAS, "cdi_sgs4389"}
+    assert set(f["entradas"]) == {*ficha_br.GUARDADAS, "cdi_sgs4389"} - {"alertas_do_v2"}
     if f["aprovacao"] is None:
         assert "BR-EXP-003" not in brasil.EXPERIMENTOS  # o módulo, só depois da aprovação
         assert "a ficha não tem a aprovação de Roberto registrada" in ficha_br.pode_rodar("BR-EXP-003", 1)

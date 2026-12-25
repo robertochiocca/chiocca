@@ -1769,6 +1769,7 @@
   "chiocca/v2/motor_v2_dentro_da_amostra.py",
   "chiocca/v2/motor_v2_descricoes.py",
   "chiocca/v2/motor_v2_invariante.py",
+  "chiocca/v2/motor_v2_por_empresa_ano.py",
   "chiocca/v2/na_data.py",
   "chiocca/v2/relatorio_conferencias.py",
   "chiocca/v2/reproducao_manual.py",

@@ -7290,6 +7290,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "b1894eeb81ea88219110150854cb92fd8b1e573069b164e706aeff091de4c235",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motor-v2/2026-12-25/motor_v2_por_empresa_ano.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "o alerta do motor v2 congelado em cada empresa-ano de 2010 a 2023, a entrada do BR-EXP-002: só a identificação, se foi avaliada e se ficou em alerta; as taxas por exercício e por número de sinais são as de docs/motor_v2_dentro_da_amostra.json, e uma segunda execução deu o mesmo SHA-256 (python -m chiocca.v2.motor_v2_por_empresa_ano)",
+    "en": "the alert of the frozen v2 engine in each company-year from 2010 to 2023, the input of BR-EXP-002: only the identification, whether it was evaluated and whether it was in alert; the rates per fiscal year and per number of signals are those of docs/motor_v2_dentro_da_amostra.json, and a second run gave the same SHA-256 (python -m chiocca.v2.motor_v2_por_empresa_ano)"
+   }
+  },
+  {
    "sha256": "b1d925b08b0a92aab0760d2999270b806766aac1c95323f548ea3a30c5b5b40a",
    "citado_em": [
     "docs/leitor_desenvolvimento.json"

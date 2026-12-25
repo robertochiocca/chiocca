@@ -8,9 +8,14 @@ O laboratório do Brasil só lê:
 - o resultado do estudo 1 (`resultados/sinais_empresa_ano.csv`, saída de `python -m chiocca.sinais_amostra`, fora do
   Git), para a conferência empresa-ano por empresa-ano da emenda de 15/12/2026 à ficha do BR-EXP-001: só os exercícios
   de 2010 a 2023;
+- o alerta do motor v2 congelado em cada empresa-ano (`resultados/motor_v2_por_empresa_ano.csv`, saída de `python -m
+  chiocca.v2.motor_v2_por_empresa_ano`, fora do Git), de 2010 a 2023, para o BR-EXP-002: o laboratório não importa o
+  código do v2;
+- a republicação de cada empresa-ano na DFP seguinte, para o BR-EXP-002, pela contagem versionada de
+  docs/republicacoes_numeros.json (`chiocca.v2.republicacoes`), que lê esta mesma base com o mesmo lacre;
 - para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro), a série
-  do CDI e os gerados já guardados no repositório privado (`GUARDADAS`: a base e o resultado do estudo 1), sem abrir o
-  conteúdo.
+  do CDI e os gerados já guardados no repositório privado (`GUARDADAS`: a base, o resultado do estudo 1 e o alerta do
+  v2), sem abrir o conteúdo.
 
 O pedido de um exercício fora de 2010 a 2023 é recusado antes de abrir qualquer arquivo: `contas_2024.csv.gz` nunca é
 aberto. As linhas da tabela das empresa-anos de exercício fora da janela ou de versão entregue depois de 31/12/2024
@@ -28,12 +33,13 @@ import pandas as pd
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import procedencia
-from chiocca.v2 import lacre
+from chiocca.v2 import lacre, republicacoes
 
 BASE = RAIZ / "data" / "base"
 BRUTOS = RAIZ / "data" / "brutos" / "cvm"
 CDI = RAIZ / "data" / "cdi_sgs4389.csv"
 SINAIS_DO_ESTUDO_1 = RAIZ / "resultados" / "sinais_empresa_ano.csv"
+ALERTAS_DO_V2 = RAIZ / "resultados" / "motor_v2_por_empresa_ano.csv"
 PRIMEIRO_EXERCICIO = 2010
 EXERCICIOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 DATA_MAXIMA = lacre.DATA_REFERENCIA_MAXIMA.isoformat()  # 2024-12-31
@@ -44,6 +50,8 @@ GUARDADAS = {
     **{f"base_contas_{a}": (f"data/base/contas_{a}.csv.gz", f"resultados/base/2026-12-15/contas_{a}.csv.gz")
        for a in EXERCICIOS},
     "sinais_do_estudo_1": ("resultados/sinais_empresa_ano.csv", "estudo-1/2026-12-15/sinais_empresa_ano.csv"),
+    "alertas_do_v2": ("resultados/motor_v2_por_empresa_ano.csv",
+                      "resultados/motor-v2/2026-12-25/motor_v2_por_empresa_ano.csv"),
 }  # fmt: skip
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main
 TIPOS_DAS_CONTAS = {"cd_cvm": str, "cd_conta": str, "ds_conta": str}  # como em sinais_amostra.calcula
@@ -102,6 +110,26 @@ def le_sinais_do_estudo_1(caminho: Path = SINAIS_DO_ESTUDO_1) -> pd.DataFrame:
     t = t[t.exercicio.isin(list(EXERCICIOS))].reset_index(drop=True)
     confere_exercicios(t.exercicio)
     return t
+
+
+def le_alertas_do_v2(caminho: Path = ALERTAS_DO_V2) -> pd.DataFrame:
+    """O alerta do v2 congelado em cada empresa-ano, só dos exercícios de 2010 a 2023; recusa se o arquivo não estiver
+    no ambiente."""
+    if not caminho.exists():
+        raise SystemExit(f"reserva_br: falta {caminho.name} (o alerta do v2 por empresa-ano); nada roda")
+    t = pd.read_csv(caminho, dtype={"cd_cvm": str})
+    t = t[t.exercicio.isin(list(EXERCICIOS))].reset_index(drop=True)
+    confere_exercicios(t.exercicio)
+    return t
+
+
+def le_republicacoes(avaliadas: pd.DataFrame, base: Path = BASE) -> pd.DataFrame:
+    """A DFP seguinte de cada empresa-ano dada (exercício, código da CVM e data de referência), com a situação dela, a
+    republicação e o grupo, pela contagem versionada (`republicacoes.empresa_anos`). O exercício sem a DFP seguinte
+    dentro do lacre é recusado antes de abrir qualquer arquivo."""
+    if fora := sorted({int(a) for a in avaliadas.exercicio} - set(republicacoes.EXERCICIOS)):
+        raise SystemExit(f"reserva_br: exercício sem a DFP seguinte dentro do lacre: {fora[:5]}")
+    return republicacoes.empresa_anos(avaliadas, le_empresa_ano(base), base)
 
 
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:

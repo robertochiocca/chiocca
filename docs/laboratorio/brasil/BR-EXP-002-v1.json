@@ -1,0 +1,249 @@
+{
+ "id": "BR-EXP-002",
+ "versao": 1,
+ "sequencia": 3,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "o alerta do v1 contra as republicações de 2010 a 2022",
+  "en": "v1's alert against the restatements of 2010 to 2022"
+ },
+ "objetivo": {
+  "pt": "Saber de onde o v3 parte (decisão de Roberto de 25/12/2026, item 6b). A pergunta: dentro do mesmo exercício e do mesmo decil de alavancagem, as companhias em alerta do v1 republicam mais? O que se mede é a queda: a republicação que diminui o patrimônio ou o lucro, ou seja, o número de antes era maior que o corrigido. Em nenhum caso o resultado muda o v1, o estudo 2, a política de sinais ou o produto.",
+  "en": "To know where v3 starts from (Roberto's decision of 2026-12-25, item 6b). The question: within the same fiscal year and the same leverage decile, do the companies in v1's alert restate more? What is measured is the fall: the restatement that reduces equity or net income, that is, the earlier number was larger than the corrected one. In no case does the result change v1, study 2, the signal policy or the product."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente, escrita antes de rodar (o desenho aprovado não traz hipótese): dentro dos decis, a ligação é pequena ou não aparece. O alerta do v1 pega cerca de metade das empresa-anos, e mais da metade desses alertas vem só do juro implícito, que dispara por variação cambial e arrendamentos, sem relação direta com republicação, como já dizia o pré-registro do estudo 2. Não há expectativa numérica.",
+  "en": "The agent's hypothesis, written before running (the approved design has no hypothesis): within the deciles, the link is small or does not show. v1's alert catches about half of the company-years, and more than half of these alerts come only from the implied interest, which triggers because of exchange-rate changes and leases, with no direct relation to restatements, as the study 2 pre-registration already said. There is no numeric expectation."
+ },
+ "universo": {
+  "pt": "As empresa-anos não financeiras avaliadas pelo v1 no estudo 1, de 2010 a 2022, com a DFP seguinte comparável pela seção 7.2 do pré-registro do estudo 2. São as 5.623 do docs/republicacoes_numeros.json, de 807 companhias, com 169 quedas, 71 só aumentos e 35 erros de escala. Das 6.108 avaliadas, 485 ficam de fora por não terem a DFP seguinte comparável.",
+  "en": "The non-financial company-years evaluated by v1 in study 1, from 2010 to 2022, with a comparable next DFP by section 7.2 of the study 2 pre-registration. They are the 5,623 of docs/republicacoes_numeros.json, from 807 companies, with 169 falls, 71 only-increases and 35 scale errors. Of the 6,108 evaluated, 485 are left out for not having a comparable next DFP."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2010,
+  "ate": 2022
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A regra boba do estudo 1 (o decil mais endividado do exercício), nas mesmas empresa-anos e só sem os decis, porque dentro deles ela quase não varia. É só descrição.",
+   "en": "Study 1's naive rule (the most indebted decile of the fiscal year), on the same company-years and only without the deciles, because within them it hardly varies. It is description only."
+  },
+  {
+   "pt": "O v2, nas mesmas empresa-anos. É só descrição. O alerta dele por empresa-ano foi recalculado com as cópias registradas das entradas, e os totais por exercício são os de docs/motor_v2_dentro_da_amostra.json.",
+   "en": "v2, on the same company-years. It is description only. Its alert per company-year was recomputed with the registered copies of the inputs, and the totals per fiscal year are those of docs/motor_v2_dentro_da_amostra.json."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "O desfecho: a queda, como no docs/republicacoes_numeros.json. A DFP de t+1 muda o patrimônio ou o lucro de t acima da tolerância e de 1% do ativo total, e pelo menos um dos dois diminui. O erro de escala (as duas contas mudam exatamente mil vezes) e o só aumento contam como sem queda.",
+   "en": "The outcome: the fall, as in docs/republicacoes_numeros.json. The DFP of t+1 changes the equity or the net income of t by more than the tolerance and 1% of total assets, and at least one of the two falls. The scale error (both accounts change exactly a thousand times) and the only-increase count as no fall."
+  },
+  {
+   "pt": "A medida principal: a DR dentro dos decis de alavancagem, pela conta da confirmação dos EUA (`confirmacao_eua.calculo.dr_nos_decis`). Os decis são feitos dentro de cada exercício. Em cada decil, com os exercícios juntos, conta-se a taxa de quedas das em alerta menos a das outras; a DR é a média dessas diferenças, ponderada pelo tamanho de cada decil.",
+   "en": "The main measure: the DR within leverage deciles, by the US confirmation's calculation (`confirmacao_eua.calculo.dr_nos_decis`). The deciles are made within each fiscal year. In each decile, with the fiscal years together, the rate of falls of those in alert minus that of the others is counted; the DR is the average of these differences, weighted by the size of each decile."
+  },
+  {
+   "pt": "O teste: z = DR ÷ erro, contra 1,645 (unilateral de 95%). O erro é o desvio da DR nas reamostragens de companhias, com os decis refeitos em cada uma.",
+   "en": "The test: z = DR ÷ error, against 1.645 (one-sided 95%). The error is the standard deviation of the DR in the company resamples, with the deciles recomputed in each one."
+  },
+  {
+   "pt": "A conta sem os decis, no v1 e nas quedas: com todas as empresa-anos juntas, como na seção 7.2 do pré-registro do estudo 2, e dentro de cada exercício.",
+   "en": "The count without the deciles, for v1 and on the falls: with all the company-years together, as in section 7.2 of the study 2 pre-registration, and within each fiscal year."
+  },
+  {
+   "pt": "O controle: a DR dentro dos decis nos só aumentos, ao lado da das quedas, cada uma dividida pela taxa do próprio grupo.",
+   "en": "The control: the DR within the deciles on the only-increases, beside that of the falls, each divided by the rate of its own group."
+  },
+  {
+   "pt": "Como descrição, sem decidir nada: as quedas e aumentos juntos, o v2, a regra boba e, nas quedas sem os decis, a DR do v1 menos a da regra boba.",
+   "en": "As description, deciding nothing: falls and increases together, v2, the naive rule and, on the falls without the deciles, v1's DR minus the naive rule's."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "O alerta do v1, a alavancagem ((ativo total − patrimônio líquido) ÷ ativo total) e a regra boba são os do resultado guardado do estudo 1. Nada é recalculado.",
+   "en": "v1's alert, the leverage ((total assets − equity) ÷ total assets) and the naive rule are those of study 1's stored result. Nothing is recomputed."
+  },
+  {
+   "pt": "Bootstrap: por companhia, com todas as empresa-anos dela, 10.000 reamostragens, semente 20261225, o mesmo sorteio para todas as contas.",
+   "en": "Bootstrap: by company, with all of its company-years, 10,000 resamples, seed 20261225, the same draw for all the counts."
+  },
+  {
+   "pt": "O desvio de z sem efeito: antes do cruzamento, as quedas são sorteadas de novo dentro de cada exercício e decil, em 500 réplicas com 1.000 reamostragens cada e a mesma semente, como na calibração dos EUA.",
+   "en": "The standard deviation of z with no effect: before the crossing, the falls are drawn again within each fiscal year and decile, in 500 replicates with 1,000 resamples each and the same seed, as in the US calibration."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\", e o número que as revelaria não sai.",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\", and a number that would reveal them is not published."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Republicar não prova irregularidade: pode ser correção de erro, mudança de política contábil ou exigência do regulador ou do auditor. Um alerta não é acusação.",
+   "en": "A restatement does not prove an irregularity: it can be the correction of an error, a change in accounting policy or a demand from the regulator or the auditor. An alert is not an accusation."
+  },
+  {
+   "pt": "Quem inflou o resultado e nunca corrigiu conta como sem queda, e o resultado não mede o tamanho desse efeito.",
+   "en": "Whoever inflated earnings and never corrected them counts as no fall, and the result does not measure the size of this effect."
+  },
+  {
+   "pt": "Não ligado não prova que não há ligação. Pela fórmula aproximada do pré-registro do estudo 2, com metade das empresa-anos em alerta, a conta veria em 84% das vezes uma taxa de quedas 1,5 vez a das outras, e em 53% das vezes uma de 1,3 vez. Nos só aumentos, em 52% e em 29%. Na prática é menos, porque a mesma companhia aparece em vários exercícios.",
+   "en": "Not linked does not prove that there is no link. By the approximate formula of the study 2 pre-registration, with half of the company-years in alert, the calculation would see 84% of the time a rate of falls 1.5 times that of the others, and 53% of the time one of 1.3 times. On the only-increases, 52% and 29%. In practice it is less, because the same company appears in several fiscal years."
+  },
+  {
+   "pt": "O erro por companhia cobre a repetição da mesma empresa, mas não uma onda de republicações no mesmo exercício: 60 das 275 são de 2012.",
+   "en": "The error by company covers the repetition of the same firm, but not a wave of restatements in the same fiscal year: 60 of the 275 are from 2012."
+  },
+  {
+   "pt": "São os mesmos exercícios em que o v1 foi medido no estudo 1 e em que o v2 foi desenvolvido, sem rótulo. Nada aqui é confirmação: ela só pode vir de exercícios novos.",
+   "en": "These are the same fiscal years in which v1 was measured in study 1 and in which v2 was developed, without labels. Nothing here is confirmation: that can only come from new fiscal years."
+  },
+  {
+   "pt": "Companhias abertas brasileiras não financeiras; não vale automaticamente para os EUA.",
+   "en": "Brazilian non-financial listed companies; it does not automatically hold for the US."
+  }
+ ],
+ "semente": 20261225,
+ "reamostragens": 10000,
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2010": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "base_contas_2017": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "base_contas_2018": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+  "base_contas_2019": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+  "base_contas_2020": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+  "base_contas_2021": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+  "base_contas_2022": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+  "base_contas_2023": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "alertas_do_v2": "b1894eeb81ea88219110150854cb92fd8b1e573069b164e706aeff091de4c235"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "A ordem na fila",
+    "en": "The order in the queue"
+   },
+   "decisao": {
+    "pt": "O BR-EXP-003 entrou na fila antes, com as fórmulas das candidatas já fechadas, e espera a aprovação. Esta ficha roda antes dele, e nada do que ela mostrar muda aquelas fórmulas.",
+    "en": "BR-EXP-003 entered the queue earlier, with the candidates' formulas already closed, and awaits approval. This card runs before it, and nothing it shows changes those formulas."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que o desenho não diz",
+    "en": "What the design does not say"
+   },
+   "decisao": {
+    "pt": "Pelo item 6c da mesma decisão, a ficha não roda se faltar no desenho uma escolha que possa mudar o resultado. O desenho deixa quatro pontos em aberto: (1) se o fator que divide z na confirmação dos EUA vale aqui; (2) se o erro de escala conta como sem queda ou fica fora da amostra, e se ele é a mudança de exatamente mil vezes ou a com folga de 0,5%; (3) se os decis juntam os exercícios, como na conta dos EUA, ou se cada par de exercício e decil é uma célula; (4) se a conta sem os decis junta tudo ou separa os exercícios. Para nenhum deles mudar o resultado, o agente não escolhe: calcula todas as formas, e a leitura só vale se for a mesma em todas. Se não for, nenhum número sai, nem para o agente: o programa só diz quais desses pontos mudam a leitura, e a escolha que falta é relatada a Roberto antes de alguém ver o resultado.",
+    "en": "By item 6c of the same decision, the card does not run if the design lacks a choice that could change the result. The design leaves four points open: (1) whether the factor that divides z in the US confirmation holds here; (2) whether the scale error counts as no fall or is left out of the sample, and whether it is the change of exactly a thousand times or the one with a 0.5% tolerance; (3) whether the deciles join the fiscal years, as in the US calculation, or each pair of fiscal year and decile is one cell; (4) whether the count without the deciles joins everything or separates the fiscal years. So that none of them changes the result, the agent does not choose: it computes all the ways, and the reading holds only if it is the same in all of them. If it is not, no number comes out, not even for the agent: the program only says which of these points change the reading, and the missing choice is reported to Roberto before anyone sees the result."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As quatro formas de contar a principal",
+    "en": "The four ways of counting the main measure"
+   },
+   "decisao": {
+    "pt": "(1) A da confirmação dos EUA, com o erro de escala como sem queda: é a medida principal. (2) A mesma, sem as empresa-anos com erro de escala. (3) A mesma, com o erro de escala com folga de 0,5%. (4) Cada par de exercício e decil como uma célula.",
+    "en": "(1) The US confirmation's, with the scale error as no fall: it is the main measure. (2) The same, without the company-years with a scale error. (3) The same, with the scale error with a 0.5% tolerance. (4) Each pair of fiscal year and decile as one cell."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O fator que divide z",
+    "en": "The factor that divides z"
+   },
+   "decisao": {
+    "pt": "Na confirmação dos EUA, a z do v1 é dividida por 1,08 na leitura intermediária e por 1,06 na final, fatores medidos com dados dos EUA, e a das secundárias não é dividida. Aqui, o desvio de z sem efeito é medido na amostra brasileira. É ligado se z chega a 1,645 mesmo dividida pelo maior entre 1,08 e esse desvio. É não ligado se não chega nem dividida pelo menor entre 1 e esse desvio. Entre os dois, está no limite.",
+    "en": "In the US confirmation, v1's z is divided by 1.08 in the interim reading and by 1.06 in the final one, factors measured with US data, and that of the secondaries is not divided. Here, the standard deviation of z with no effect is measured in the Brazilian sample. It is linked if z reaches 1.645 even divided by the larger of 1.08 and this deviation. It is not linked if it does not reach it even divided by the smaller of 1 and this deviation. Between the two, it is at the limit."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura escrita antes",
+    "en": "Reading written beforehand"
+   },
+   "decisao": {
+    "pt": "Ligado dentro dos decis (as quatro formas ligadas): o v3 parte do v1. Ligado só sem os decis (as quatro formas não ligadas e as duas contas sem os decis ligadas): o v1 repete o endividamento. Não ligado (as seis não ligadas): o v3 precisa de outros sinais. Qualquer outra combinação está no limite: nenhuma das três leituras vale, e nada sai. Em nenhum caso mudam o v1, o estudo 2, a política de sinais ou o produto.",
+    "en": "Linked within the deciles (the four ways linked): v3 starts from v1. Linked only without the deciles (the four ways not linked and the two counts without the deciles linked): v1 repeats leverage. Not linked (all six not linked): v3 needs other signals. Any other combination is at the limit: none of the three readings holds, and nothing comes out. In no case do v1, study 2, the signal policy or the product change."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O controle, escrito antes",
+    "en": "The control, written beforehand"
+   },
+   "decisao": {
+    "pt": "Se o alerta se liga aos só aumentos tanto quanto às quedas, ele mede instabilidade, não resultado inflado. A conta do agente para \"tanto quanto\": os só aumentos estão ligados dentro dos decis, e a DR deles dividida pela taxa deles é igual à das quedas ou maior. A divisão é necessária porque, em pontos percentuais, o grupo mais raro teria sempre a ligação menor. O alerta se liga mais às quedas se elas estão ligadas e a diferença entre as duas, no mesmo sorteio, também está. Fora disso, o controle não decide, o que é provável, porque são só 71 aumentos.",
+    "en": "If the alert is linked to the only-increases as much as to the falls, it measures instability, not inflated earnings. The agent's calculation for \"as much as\": the only-increases are linked within the deciles, and their DR divided by their rate is equal to that of the falls or larger. The division is needed because, in percentage points, the rarer group would always have the smaller link. The alert is linked more to the falls if they are linked and the difference between the two, in the same draw, is too. Otherwise the control does not decide, which is likely, because there are only 71 increases."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que não é medido nem lido",
+    "en": "What is not measured or read"
+   },
+   "decisao": {
+    "pt": "Nenhum sinal sozinho (o juro implícito, o DPO e o M-score), nenhuma candidata do BR-EXP-003 e nenhum recorte por exercício, período ou setor. O gabarito, os casos em observação e as listas lacradas do estudo 2 não são lidos, nem nenhuma DFP de 2024 em diante. A de 2023 entra só como a DFP seguinte de 2022.",
+    "en": "No signal alone (the implied interest, the DPO and the M-score), no candidate of BR-EXP-003 and no breakdown by fiscal year, period or sector. The ground truth, the cases under observation and the sealed lists of study 2 are not read, nor is any DFP from 2024 on. That of 2023 enters only as the next DFP of 2022."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que já se sabia nesta data",
+    "en": "What was already known on this date"
+   },
+   "decisao": {
+    "pt": "O estudo 1 mediu o v1 em 13 casos, e o motor não superou o acaso. O docs/republicacoes_numeros.json contou as republicações por exercício e por grupo, sem cruzar com alerta. O agente não cruzou nenhum alerta com as republicações brasileiras antes desta ficha: o módulo foi testado com dados inventados, e com os arquivos de verdade só foram ensaiadas as conferências e a duração da calibração. A revisão externa de 25/12/2026 cruzou o parecer do auditor com a republicação, sem ficha; o parecer não entra aqui.",
+    "en": "Study 1 measured v1 on 13 cases, and the engine did not beat chance. docs/republicacoes_numeros.json counted the restatements by fiscal year and by group, without crossing them with alerts. The agent crossed no alert with the Brazilian restatements before this card: the module was tested with invented data, and with the real files only the checks and the duration of the calibration were rehearsed. The external review of 2026-12-25 crossed the auditor's report with the restatement, without a card; the auditor's report does not enter here."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As conferências antes de medir",
+    "en": "The checks before measuring"
+   },
+   "decisao": {
+    "pt": "As entradas pelo SHA-256; as avaliadas e as em alerta do v1 em cada exercício, contra docs/resultados_numeros.json; as do v2, contra docs/motor_v2_dentro_da_amostra.json; as comparadas, as republicações e os grupos, contra docs/republicacoes_numeros.json; e os decis e o erro da principal, contra as funções da confirmação dos EUA, no mesmo sorteio. Se uma não bater, nada sai.",
+    "en": "The inputs by SHA-256; the company-years evaluated and in alert by v1 in each fiscal year, against docs/resultados_numeros.json; those of v2, against docs/motor_v2_dentro_da_amostra.json; those compared, the restatements and the groups, against docs/republicacoes_numeros.json; and the deciles and the error of the main measure, against the US confirmation's functions, in the same draw. If one does not match, nothing comes out."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda e o que sai",
+    "en": "When it runs and what comes out"
+   },
+   "decisao": {
+    "pt": "Nesta sessão, depois de a ficha ser enviada. Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.",
+    "en": "In this session, after the card is sent. Only aggregates come out, in PT and EN, with a short report; the company-year table goes to the private repository on the same day."
+   }
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-12-25",
+  "mensagem": {
+   "pt": "o desenho, com estas palavras: \"Aprovo este desenho, e ela roda nesta sessão, depois de enviada: - a pergunta: dentro do mesmo exercício e do mesmo decil de alavancagem, as companhias em alerta do v1 republicam mais? - medida principal: a DR dentro dos decis, nas quedas, com bootstrap por companhia que refaz os decis, 10.000 reamostragens, unilateral de 95%, pelo método da confirmação dos EUA, com a semente escrita na ficha; - como descrição: quedas e aumentos juntos; a conta sem os decis; o v2; a regra boba; - controle: os só aumentos. Se o alerta se liga a eles tanto quanto às quedas, ele mede instabilidade, não resultado inflado; - nenhum sinal sozinho e nenhuma candidata do BR-EXP-003 depois de 2016; - leitura escrita antes: ligado dentro dos decis, o v3 parte do v1; ligado só sem os decis, o v1 repete o endividamento; não ligado, o v3 precisa de outros sinais; - em nenhum caso mudam o v1, o estudo 2, a política de sinais ou o produto.\" E: \"Se faltar no desenho uma escolha que possa mudar o resultado, não rode: relate a escolha que falta.\"",
+   "en": "the design, in these words (translated): \"I approve this design, and it runs in this session, after being sent: - the question: within the same fiscal year and the same leverage decile, do the companies in v1's alert restate more? - main measure: the DR within the deciles, on the falls, with a company bootstrap that recomputes the deciles, 10,000 resamples, one-sided 95%, by the US confirmation's method, with the seed written in the card; - as description: falls and increases together; the count without the deciles; v2; the naive rule; - control: the only-increases. If the alert is linked to them as much as to the falls, it measures instability, not inflated earnings; - no signal alone and no candidate of BR-EXP-003 after 2016; - reading written beforehand: linked within the deciles, v3 starts from v1; linked only without the deciles, v1 repeats leverage; not linked, v3 needs other signals; - in no case do v1, study 2, the signal policy or the product change.\" And: \"If the design lacks a choice that could change the result, do not run: report the choice that is missing.\""
+  }
+ }
+}

@@ -5,7 +5,8 @@
 A fila dos EUA confere as entradas e os exercícios pela reserva dos EUA (FSDS, 2011 a 2024); aqui, as entradas são os
 arquivos que a montagem da base lê (a DFP e o FCA de 2010 a 2023 e o cadastro, do manifesto versionado
 data/manifesto_brutos.csv), a série do CDI e os gerados já guardados no repositório privado (`reserva_br.GUARDADAS`: a
-base e o resultado do estudo 1), e os exercícios ficam dentro do lacre do produto (`chiocca.v2.lacre`, até 2023).
+base, o resultado do estudo 1 e o alerta do v2 por empresa-ano), e os exercícios ficam dentro do lacre do produto
+(`chiocca.v2.lacre`, até 2023).
 
 As fichas vêm em pacote (decisão de Roberto de 25/12/2026): várias podem esperar a aprovação ao mesmo tempo, e a
 sequência é a ordem de entrada na fila. Elas rodam uma por vez: `pode_rodar` recusa uma ficha enquanto uma aprovada
