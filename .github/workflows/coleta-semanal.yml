@@ -1,0 +1,62 @@
+# Coleta automática do Brasil (decisão de Roberto de 25/12/2026). Uma vez por semana, no repositório público, só com
+# permissão de leitura: compara o tamanho e a data dos arquivos da CVM (DFP, ITR, FCA, FRE e IPE) com as cópias
+# guardadas (o manifesto do branch dados-brutos) e a lista de conjuntos de dados do portal com a da semana anterior.
+# - Só olha o cabeçalho dos arquivos: não baixa, não abre e não usa o repositório privado.
+# - O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem pessoa.
+# - Só avisa: não calcula nada e não grava em nenhum branch. O único artefato é a lista dos nomes dos conjuntos do
+#   portal, para a semana seguinte comparar; é por ela que o job pede actions: read.
+# No começo de cada sessão, o agente lê o último resumo e guarda o que mudou (python -m chiocca.coleta_semanal guardar).
+# O agendamento só vale no ramo padrão do repositório; o workflow_dispatch deixa Roberto rodar à mão.
+name: Coleta semanal
+
+on:
+  schedule:
+    - cron: "17 9 * * 1"  # segunda-feira, 09:17 UTC: a CVM costuma refazer os arquivos no domingo
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  olhar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Manifesto das cópias guardadas (branch dados-brutos, só leitura; só o manifesto)
+        uses: actions/checkout@v7
+        with:
+          ref: dados-brutos
+          path: dados-brutos
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /manifesto.csv
+          persist-credentials: false
+      - name: A lista de conjuntos da última execução que terminou bem (sem ela, vale a do repositório)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/coleta-semanal.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id // empty')
+          if [ -n "$id" ]; then
+            gh run download "$id" --repo "$GITHUB_REPOSITORY" --name conjuntos --dir anterior || echo "a execução $id não tem mais a lista"
+          fi
+      - name: O que mudou no portal da CVM (só o cabeçalho dos arquivos e a lista de conjuntos)
+        shell: bash
+        run: |
+          set -o pipefail
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          status=0
+          python -m chiocca.coleta_semanal olhar --manifesto dados-brutos/manifesto.csv --anterior anterior/conjuntos.json --saida hoje 2>&1 | tee -a "$GITHUB_STEP_SUMMARY" || status=$?
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: conjuntos
+          path: hoje/conjuntos.json
+          retention-days: 90

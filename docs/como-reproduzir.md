@@ -94,6 +94,10 @@ O workflow `.github/workflows/reproducao-manual.yml` monta a base e o armazém d
 
 O workflow `.github/workflows/checagem-mensal.yml` (decisão de Roberto de 21/12/2026) roda no dia 2 de cada mês, só com permissão de leitura, e pode ser acionado à mão em Actions. São dois jobs. O primeiro refaz o estudo 1 a partir das cópias guardadas no `dados-brutos`, como o job do BR-03 (`python -m chiocca.reproducao_estudo_1 conferir PASTA`: o código congelado do commit da execução, as entradas e as versões do ENET da emenda de 15/12/2026), e falha se algum número de `docs/resultados_numeros.json` ou o SHA-256 registrado da saída empresa a empresa não bater. O segundo roda os dados do dia (`python -m chiocca.v2.reproducao_manual dados-do-dia`) e lista os arquivos da CVM que mudaram em relação às cópias guardadas, sem gravar nada e sem calcular nada com eles. O resultado sai no resumo da execução, só com contagens e nomes de arquivo. O workflow não lê o repositório privado, não grava em nenhum branch, não usa segredo e não publica nada. O GitHub só roda o agendamento do workflow que está no branch padrão.
 
+### Coleta semanal
+
+O workflow `.github/workflows/coleta-semanal.yml` (decisão de Roberto de 25/12/2026) roda toda segunda-feira, só com permissão de leitura, e pode ser acionado à mão em Actions. Ele compara o tamanho e a data dos arquivos da CVM (DFP, ITR, FCA, FRE e IPE) com as cópias guardadas, pelo manifesto do `dados-brutos`, e a lista de conjuntos de dados do portal com a da semana anterior. Só olha o cabeçalho dos arquivos: não baixa, não abre e não usa o repositório privado. O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem pessoa. No começo de cada sessão, o agente lê o último resumo (`python -m chiocca.coleta_semanal ultimo`) e baixa o que mudou, com data e SHA-256, no mesmo dia (`python -m chiocca.coleta_semanal guardar --dados-brutos PASTA --privados CLONE`); os arquivos de 2024 em diante são guardados sem abrir. A coleta só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
+
 ## Estrutura
 
 ```

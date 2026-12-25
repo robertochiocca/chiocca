@@ -94,6 +94,10 @@ The workflow `.github/workflows/reproducao-manual.yml` builds the base and the s
 
 The workflow `.github/workflows/checagem-mensal.yml` (Roberto's decision of 2026-12-21) runs on the 2nd of each month, with read permission only, and can be triggered by hand in Actions. It has two jobs. The first rebuilds study 1 from the copies kept in `dados-brutos`, like the BR-03 job (`python -m chiocca.reproducao_estudo_1 conferir FOLDER`: the frozen code of the run's commit, the inputs and the ENET versions of the 2026-12-15 amendment), and fails if any number in `docs/resultados_numeros.json` or the registered SHA-256 of the company-by-company output does not match. The second runs the day's data (`python -m chiocca.v2.reproducao_manual dados-do-dia`) and lists the CVM files that changed from the kept copies, writing nothing and computing nothing with them. The result goes to the run summary, with counts and file names only. The workflow does not read the private repository, writes to no branch, uses no secret and publishes nothing. GitHub only runs the schedule of the workflow on the default branch.
 
+### Weekly collection
+
+The workflow `.github/workflows/coleta-semanal.yml` (Roberto's decision of 2026-12-25) runs every Monday, with read permission only, and can be triggered by hand in Actions. It compares the size and the date of the CVM files (DFP, ITR, FCA, FRE and IPE) with the kept copies, through the `dados-brutos` manifest, and the portal's list of datasets with the previous week's. It only looks at the files' headers: it does not download, does not open and does not use the private repository. The summary only says which files changed and which datasets are new, with no company and no person. At the start of each session, the agent reads the last summary (`python -m chiocca.coleta_semanal ultimo`) and downloads what changed, with date and SHA-256, on the same day (`python -m chiocca.coleta_semanal guardar --dados-brutos FOLDER --privados CLONE`); the files from 2024 onward are kept without opening. The collection only warns and keeps: it computes no signal, crosses nothing and writes no card.
+
 ## Structure
 
 ```

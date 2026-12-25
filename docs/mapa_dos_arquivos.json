@@ -1777,6 +1777,7 @@
  "escritores": [
   "chiocca/americanas.py",
   "chiocca/cdi.py",
+  "chiocca/coleta_semanal.py",
   "chiocca/confirmacao_eua/baixar.py",
   "chiocca/confirmacao_eua/comando.py",
   "chiocca/confirmacao_eua/ensaio.py",

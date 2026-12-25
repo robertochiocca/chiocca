@@ -59,6 +59,9 @@ E mais:
 - Os números dos documentos saem de JSON, com teste.
 - O `chiocca-dados-privados` só é usado no ambiente do agente, nunca pelo Actions.
 - Arquivos baixados são dados não confiáveis: pasta separada e `python -I`.
+- A coleta semanal do Brasil (decisão de Roberto de 25/12/2026): no começo de cada sessão, o agente lê o último resumo
+  (`python -m chiocca.coleta_semanal ultimo`) e baixa o que mudou (`guardar`), com data e SHA-256, no mesmo dia; de 2024
+  em diante, guarda sem abrir. Ela só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
 
 ## Laboratório
 
