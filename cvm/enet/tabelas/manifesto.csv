@@ -1,0 +1,3 @@
+arquivo,url,baixado_em_utc,bytes,sha256
+139514_con.csv,https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=139514&CodigoTipoInstituicao=2,2026-12-25T10:36:00Z,35608,d64d4e4b070e86ec862bb100a7225883615ee0e58ecad37adf3ca0da8fc526aa
+139514_escala.json,https://www.rad.cvm.gov.br/ENET/frmGerenciaPaginaFRE.aspx?NumeroSequencialDocumento=139514&CodigoTipoInstituicao=2,2026-12-25T10:36:00Z,57,6a2ebbf8511781892d9ecbb4730666199adecc836c341b219787bdc5e7dbf12e
