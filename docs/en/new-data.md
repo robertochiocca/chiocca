@@ -1,6 +1,6 @@
 # New data: what else the CVM's records hold
 
-> Counts only, made on 2026-12-25. No Chiocca alert, signal or candidate was crossed with anything here, and no company or person is named. Counts from 1 to 4 appear as "fewer than 5"; "hidden" is a number of 5 or more hidden so that the one from 1 to 4 cannot be worked out by subtraction.
+> Counts only, made on 2026-12-25. No Chiocca alert, signal or candidate was crossed with anything here, and no company or person is named. Counts of 1 to 4 events appear as "fewer than 5"; "hidden" is a number of 5 or more hidden so that the one from 1 to 4 cannot be worked out by subtraction.
 
 Chiocca's tests have already used the annual statements a lot. By Roberto's decision of 2026-12-25, this page counts what there is in CVM sources it does not use yet: how many events each one has, in which fiscal years, and how large an effect would have to be for a test to see it.
 
@@ -112,7 +112,32 @@ In both, whoever restated the whole year leaves the count, because the annual re
 
 The two are different: in the 4,945 company-years where both can be seen, 141 have the quarter downward, 381 have the problem in the filing and 16 have both.
 
-## 6. Cautions
+## 6. The notes to the statements: how much Chiocca can read
+
+The notes carry what the statement tables do not show, such as business with related parties (the owners, the managers and the other companies of the group) and supplier finance, the financing of purchases by banks. Before using them in a test, one has to know how much Chiocca's reader can read. 100 of the 6,108 evaluated annual filings were drawn, with the rule and the seed of the draw sent before it. None was replaced afterwards.
+
+| What was achieved | Filings in the sample | Share | Across all evaluated, likely between |
+|---|---|---|---|
+| Notes downloaded from the CVM website | 100 | 100% | 96% and 100% |
+| With the text read | 98 | 98% | 93% and 99% |
+| With the related-party note found | 89 | 89% | 81% and 94% |
+| With a mention of supplier finance | 8 | 8% | 4% and 15% |
+
+The last column is the 95% interval: the true share, across all 6,108, is likely to be in it. The count measures how far the reader reaches, not whether it is right: nobody checked by hand what it found. The mention of supplier finance also counts those that only write that they do not use it (fewer than 5).
+
+| Fiscal years | Filings in the sample | With the text read | With the related-party note found |
+|---|---|---|---|
+| 2010 to 2013 | 24 | 23 | 20 |
+| 2014 to 2018 | 35 | 34 | 30 |
+| 2019 to 2022 | 41 | 41 | 39 |
+
+Of the 98 read, 9 were left without the related-party note. In 3 of them the text mentions related parties: the note probably exists, and the reader did not recognize it. In 1, the file scrambles the letters, the text comes out unreadable, and the reader does not notice. In the others, the expression does not appear.
+
+In the 89 with the note, the reader finds passages about the amount of the transactions in 78, about the balances in 75, about terms, interest and other conditions in 73 and about guarantees in 27. It returns the passage, not a number ready for the calculation of a signal.
+
+If the notes of the 2,311 company-years from 2018 to 2022 of the quarter outcome (section 5) were all downloaded and read in the same proportion, about 75 events would be left, and a test would see a difference of 2.5 times. Without the notes, it sees one of 2.4.
+
+## 7. Cautions
 
 - None of this proves an irregularity. A company restates, files late or changes auditor for many reasons, and a new accounting rule also changes the comparative figures.
 - The CVM keeps only the last version of each ITR. A correction made through a new version of the ITR itself does not show up as a restatement: it is counted as a new filing.
@@ -125,6 +150,6 @@ The two are different: in the 4,945 company-years where both can be seen, 141 ha
 - Notices are classified by their subject line, without reading the text. A vague subject is left out.
 - The auditor's report was left out, by Roberto's decision (finding BR-21).
 
-## 7. How to redo it
+## 8. How to redo it
 
-`python -m chiocca.v2.dados_novos --privados FOLDER` counts and writes [`dados_novos_numeros.json`](../dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` writes this page. The rules are at the top of `chiocca/v2/dados_novos.py`. The ITR, the annual statements and the filing dates are, without people's names, in the `dados-brutos` branch. The audit firm and the notices stay only in the private repository, because those files carry names: that part can only be redone with them.
+`python -m chiocca.v2.dados_novos --privados FOLDER` counts and writes [`dados_novos_numeros.json`](../dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_notas contar --privados FOLDER` reads the stored notes and writes [`dados_novos_notas.json`](../dados_novos_notas.json), with the list of the filings drawn; `python -m chiocca.v2.dados_novos_textos` writes this page. The rules are at the top of `chiocca/v2/dados_novos.py` and of `chiocca/v2/dados_novos_notas.py`. The ITR, the annual statements and the filing dates are, without people's names, in the `dados-brutos` branch. The audit firm, the notices and the notes stay only in the private repository, because those files carry names: that part can only be redone with them.

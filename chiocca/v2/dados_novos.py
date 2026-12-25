@@ -71,7 +71,6 @@ from chiocca.v2 import comparativo, ipe, lacre, republicacoes, tabelas_cvm
 
 RAIZ = base.RAIZ
 DESTINO = RAIZ / "docs" / "dados_novos_numeros.json"
-NOTAS = RAIZ / "docs" / "dados_novos_notas.json"
 COPIAS = {"itr": "cvm/dados-abertos/itr/2026-12-25", "dfp": "cvm/dados-abertos/dfp/2026-11-23",
           "fca": "cvm/dados-abertos/fca/2026-11-23", "ipe": "cvm/dados-abertos/ipe/2026-11-23",
           "cadastro": "cvm/dados-abertos/cadastro/2026-11-23"}  # fmt: skip

@@ -65,9 +65,10 @@ def test_o_resumo_de_um_documento_so_leva_contagens() -> None:
                              "campos_cpc05_18": [{"rotulo": "saldos"}, {"rotulo": "saldos"}, {"rotulo": "montante"}]},
         risco_sacado={"encontrado": True, "trechos": [{"negacao": True}, {"negacao": False}]},
     )  # fmt: skip
-    x = notas.resumo(r, ["texto com partes  relacionadas"])
-    assert x == {"lida": True, "motivo": None, "paginas": 50, "nota_de_partes": True, "expressao_no_texto": True,
-                 "campos": ["montante", "saldos"], "condicoes": True, "risco": "afirmada"}  # fmt: skip
+    x = notas.resumo(r, ["o texto da nota com as partes  relacionadas"])
+    assert x == {"lida": True, "motivo": None, "paginas": 50, "legivel": True, "nota_de_partes": True,
+                 "expressao_no_texto": True, "campos": ["montante", "saldos"], "condicoes": True,
+                 "risco": "afirmada"}  # fmt: skip
     so_nega = _leitura(risco_sacado={"encontrado": True, "trechos": [{"negacao": True}]})
     assert notas.resumo(so_nega, [])["risco"] == "so_negada"
     nao_lida = notas.resumo(
@@ -77,9 +78,18 @@ def test_o_resumo_de_um_documento_so_leva_contagens() -> None:
     assert (nao_lida["lida"], nao_lida["motivo"], nao_lida["risco"]) == (False, "PDF sem camada de texto", None)
 
 
+def test_o_texto_com_as_letras_trocadas_e_ilegivel() -> None:
+    """O leitor chama de lido qualquer PDF com texto. Se a fonte do arquivo troca as letras, ninguém lê o que sai."""
+    frase = "A companhia mantém saldos a receber de partes relacionadas, em condições de mercado, no fim do exercício. "
+    assert notas.legivel([frase * 20])
+    trocadas = "".join(chr((ord(c) - 97 + 7) % 26 + 97) if c.isascii() and c.islower() else c for c in frase.lower())
+    assert not notas.legivel([trocadas * 20])
+    assert not notas.legivel(["", " "]) and not notas.legivel([])
+
+
 def test_a_contagem_soma_a_amostra_inteira_com_a_mascara() -> None:
-    lida = {"lida": True, "motivo": None, "paginas": 40, "nota_de_partes": True, "expressao_no_texto": True,
-            "campos": ["saldos"], "condicoes": False, "risco": None}  # fmt: skip
+    lida = {"lida": True, "motivo": None, "paginas": 40, "legivel": True, "nota_de_partes": True,
+            "expressao_no_texto": True, "campos": ["saldos"], "condicoes": False, "risco": None}  # fmt: skip
     linhas = [{"exercicio": 2011, "situacao": "guardada", "leitura": lida} for _ in range(60)]
     linhas += [{"exercicio": 2020, "situacao": "guardada", "leitura": {**lida, "risco": "afirmada"}} for _ in range(20)]
     linhas += [{"exercicio": 2020, "situacao": "guardada", "leitura": {**lida, "nota_de_partes": False, "campos": []}}
@@ -99,7 +109,11 @@ def test_a_contagem_soma_a_amostra_inteira_com_a_mascara() -> None:
     assert c["campos_do_item_18"] == {"saldos": 80}
     assert c["risco_sacado"] == {"com_mencao": 20, "so_negada": 0}
     linhas[0] = {**linhas[0], "leitura": {**lida, "risco": "so_negada"}}
-    assert notas.conta(linhas)["risco_sacado"] == {"com_mencao": 21, "so_negada": "menos de 5"}
+    linhas[1] = {**linhas[1], "leitura": {**lida, "legivel": False, "campos": ["saldos", "garantias"]}}
+    outra = notas.conta(linhas)
+    assert outra["risco_sacado"] == {"com_mencao": 21, "so_negada": "menos de 5"}
+    assert outra["campos_do_item_18"] == {"garantias": "menos de 5", "saldos": 80}
+    assert (c["lidas_com_o_texto_ilegivel"], outra["lidas_com_o_texto_ilegivel"]) == (0, 1)  # medida do leitor
     assert c["por_periodo"]["2010-2013"] == {"documentos": 60, "lidas": 60, "com_a_nota_de_partes_relacionadas": 60}
     assert c["por_periodo"]["2014-2018"] == {"documentos": 14, "lidas": 0, "com_a_nota_de_partes_relacionadas": 0}
     assert not re.search(r"cd_cvm|cnpj|denominacao|num_doc", json.dumps(c))

@@ -16,6 +16,9 @@ em quantos ele acha a nota de partes relacionadas (toda companhia com parte rela
 item 18 do CPC 05 (R1); em quantos a expressão "partes relacionadas" está no texto sem o leitor achar a nota; e em
 quantos há menção a risco sacado. Não há gabarito: a conta mede alcance, não acerto.
 
+**O que entrou depois da primeira contagem:** em quantos documentos lidos o texto é ilegível, porque o arquivo troca as
+letras. O leitor não percebe, e a primeira contagem achou um caso.
+
 O leitor é o congelado em uso (`chiocca.v2.leitor_f1_2.ler`), sem mudar nada nele. O relatório do auditor não é baixado
 nem lido (achado BR-21). Os PDFs podem trazer nome de pessoa e ficam só no `chiocca-dados-privados`; daqui só saem
 contagens e a lista dos números sorteados.
@@ -48,6 +51,8 @@ DESTINO = base.RAIZ / "docs" / "dados_novos_notas.json"
 PERIODOS = {"2010-2013": range(2010, 2014), "2014-2018": range(2014, 2019), "2019-2022": range(2019, 2023)}
 SITUACOES = ("guardada", "sem_o_grupo", "recusada")
 EXPRESSAO = re.compile(r"partes\s+relacionadas", re.IGNORECASE)
+COMUNS = frozenset("a as com da das de do dos e em na no o os para por que".split())
+MINIMO_DE_COMUNS = 0.05  # num texto em português, cerca de 3 em cada 10 palavras são destas
 COLUNAS = ["exercicio", "cd_cvm", "dt_refer", "num_doc"]
 
 
@@ -88,6 +93,12 @@ def amostra() -> tuple[int, pd.DataFrame]:
 # A leitura
 
 
+def legivel(paginas: Sequence[str]) -> bool:
+    """O texto extraído é português: pelo menos 1 em cada 20 palavras é das mais comuns da língua."""
+    palavras = re.findall(r"[a-zà-ÿ]+", " ".join(paginas).lower())
+    return sum(p in COMUNS for p in palavras) > MINIMO_DE_COMUNS * len(palavras)
+
+
 def resumo(leitura: Mapping[str, Any], paginas: Sequence[str]) -> dict[str, Any]:
     """O que o leitor achou num documento, sem nenhum trecho."""
     notas, pr, rs = leitura["notas_explicativas"], leitura["partes_relacionadas"], leitura["risco_sacado"]
@@ -97,7 +108,8 @@ def resumo(leitura: Mapping[str, Any], paginas: Sequence[str]) -> dict[str, Any]
         risco = "so_negada" if all(t["negacao"] for t in rs["trechos"]) else "afirmada"
     return {
         "lida": lida, "motivo": None if lida else pr["motivo"], "paginas": notas["paginas"],
-        "nota_de_partes": pr["nota"] is not None, "expressao_no_texto": any(EXPRESSAO.search(x) for x in paginas),
+        "legivel": legivel(paginas), "nota_de_partes": pr["nota"] is not None,
+        "expressao_no_texto": any(EXPRESSAO.search(x) for x in paginas),
         "campos": sorted({c["rotulo"] for c in pr["campos_cpc05_18"]}), "condicoes": bool(pr["condicoes_de_mercado"]),
         "risco": risco,
     }  # fmt: skip
@@ -146,11 +158,12 @@ def conta(linhas: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
     return {
         "documentos": total, "situacoes": {s: situacoes.get(s, 0) for s in SITUACOES},
         "lidas": _parte(len(ls), total), "nao_lidas_por_motivo": dict(sorted(nao_lidas.items())),
+        "lidas_com_o_texto_ilegivel": sum(not x["legivel"] for x in ls),
         "paginas_na_mediana": median(x["paginas"] for x in ls) if ls else None,
         "com_a_nota_de_partes_relacionadas": _parte(sum(x["nota_de_partes"] for x in ls), total),
         "sem_a_nota_mas_com_a_expressao_no_texto": sum(x["expressao_no_texto"] and not x["nota_de_partes"] for x in ls),
-        "campos_do_item_18": dict(sorted(Counter(c for x in ls for c in x["campos"]).items())),
-        "com_a_frase_sobre_condicoes_de_mercado": sum(x["condicoes"] for x in ls),
+        "campos_do_item_18": {k: mascara(n) for k, n in sorted(Counter(c for x in ls for c in x["campos"]).items())},
+        "com_a_frase_sobre_condicoes_de_mercado": mascara(sum(x["condicoes"] for x in ls)),
         "risco_sacado": {"com_mencao": mascara(risco.total()), "so_negada": mascara(risco["so_negada"])},
         "por_periodo": por_periodo,
     }  # fmt: skip

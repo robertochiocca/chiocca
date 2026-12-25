@@ -1,8 +1,8 @@
 """O documento dos dados novos, PT e EN, gerado dos JSON da contagem (item 5 da decisão de Roberto de 25/12/2026).
 
-Lê `docs/dados_novos_numeros.json` (de `python -m chiocca.v2.dados_novos`) e escreve `docs/dados-novos.md` e
-`docs/en/new-data.md`. Nenhum número é escrito à mão: um teste confere que os documentos são exatamente os que saem
-daqui.
+Lê `docs/dados_novos_numeros.json` (de `python -m chiocca.v2.dados_novos`) e `docs/dados_novos_notas.json` (de
+`python -m chiocca.v2.dados_novos_notas`) e escreve `docs/dados-novos.md` e `docs/en/new-data.md`. Nenhum número é
+escrito à mão: um teste confere que os documentos são exatamente os que saem daqui.
 
     python -m chiocca.v2.dados_novos_textos
 """
@@ -17,6 +17,7 @@ from typing import Any
 from chiocca.base import RAIZ
 from chiocca.formato import data, decimal, inteiro, pct
 from chiocca.v2 import dados_novos as dn
+from chiocca.v2 import dados_novos_notas as notas
 
 DESTINOS = {"pt": RAIZ / "docs" / "dados-novos.md", "en": RAIZ / "docs" / "en" / "new-data.md"}
 DIA = "2026-12-25"
@@ -66,6 +67,15 @@ PARTES = {
     "aviso_de_refazimento": ("um aviso de refazimento", "a notice of a restatement"),
     "aviso_de_adiamento": ("um aviso de adiamento", "a notice of a delay"),
 }
+LEITURA = {  # as linhas da tabela das notas explicativas
+    "guardadas": ("Notas baixadas do site da CVM", "Notes downloaded from the CVM website"),
+    "lidas": ("Com o texto lido", "With the text read"),
+    "com_a_nota_de_partes_relacionadas": (
+        "Com a nota de partes relacionadas encontrada",
+        "With the related-party note found",
+    ),
+    "com_mencao_a_risco_sacado": ("Com menção a risco sacado", "With a mention of supplier finance"),
+}
 COBERTURA = {  # a coluna da cobertura e de que contagem ela sai
     "itr_reapresentado": ("Com trimestre comparável", "With a comparable quarter"),
     "dfp_seguinte_atrasada": ("Com a DFP seguinte", "With the next annual statements"),
@@ -86,8 +96,8 @@ TEXTOS = {
     "pt": {
         "titulo": "# Dados novos: o que mais há nos registros da CVM",
         "aviso": "> Só contagem, feita em {dia}. Nenhum alerta, sinal ou candidata do Chiocca foi cruzado com nada "
-        "daqui, e nenhuma companhia ou pessoa é citada. Contagens de 1 a 4 aparecem como \"menos de 5\"; \"oculto\" é "
-        "um número de 5 ou mais escondido para o de 1 a 4 não sair pela diferença.",
+        "daqui, e nenhuma companhia ou pessoa é citada. Contagens de 1 a 4 acontecimentos aparecem como \"menos de "
+        "5\"; \"oculto\" é um número de 5 ou mais escondido para o de 1 a 4 não sair pela diferença.",
         "abre": "Os testes do Chiocca já usaram muito o balanço anual. Por decisão de Roberto de {dia}, esta página "
         "conta o que há em fontes da CVM que ele ainda não usa: quantos acontecimentos cada uma tem, em que "
         "exercícios, e de que tamanho um efeito teria de ser para um teste conseguir vê-lo.",
@@ -150,7 +160,27 @@ TEXTOS = {
         "(decisão de Roberto de {dia}).",
         "p5c": "Os dois são diferentes: nas {n} empresa-anos em que dá para ver ambos, {t} têm o trimestre para menos, "
         "{d} têm o problema no documento e {b} têm os dois.",
-        "t6": "## 6. Cuidados",
+        "t6": "## 6. As notas explicativas: quanto o Chiocca consegue ler",
+        "p6": "As notas trazem o que os quadros do balanço não mostram, como os negócios com partes relacionadas (os "
+        "donos, os administradores e as outras empresas do grupo) e o risco sacado, o financiamento de compras por "
+        "bancos. Antes de usá-las num teste, é preciso saber quanto o leitor do Chiocca consegue ler. Foram sorteadas "
+        "{n} das {populacao} DFPs avaliadas, com a regra e a semente do sorteio enviadas antes dele. Nenhuma foi "
+        "trocada depois.",
+        "c6": ["O que se conseguiu", "DFPs da amostra", "Parte", "Em todas as avaliadas, deve ficar entre"],
+        "c6b": ["Exercícios", "DFPs da amostra", "Com o texto lido", "Com a nota de partes relacionadas encontrada"],
+        "p6b": "A última coluna é o intervalo de 95%: a parte de verdade, em todas as {populacao}, deve estar ali. A "
+        "conta mede quanto o leitor alcança, e não se ele acerta: ninguém conferiu à mão o que ele achou. A menção a "
+        "risco sacado conta também quem só escreve que não o usa ({negada}).",
+        "p6c": "Das {lidas} lidas, {sem} ficaram sem a nota de partes relacionadas. Em {expressao} delas o texto fala "
+        "em partes relacionadas: a nota deve existir, e o leitor não a reconheceu. Em {ilegivel}, o arquivo troca as "
+        "letras, o texto sai ilegível, e o leitor não percebe. Nas outras, a expressão não aparece.",
+        "p6d": "Nas {com} com a nota, o leitor acha trechos sobre o valor das operações em {montante}, sobre os saldos "
+        "em {saldos}, sobre prazos, juros e outras condições em {termos_e_condicoes} e sobre garantias em {garantias}. "
+        "Ele entrega o trecho, e não um número pronto para a conta de um sinal.",
+        "p6e": "Se as notas das {empresa_anos} empresa-anos de 2018 a 2022 do desfecho do trimestre (seção 5) fossem "
+        "todas baixadas e lidas na mesma proporção, sobrariam cerca de {k} acontecimentos, e um teste veria uma "
+        "diferença de {x} vezes. Sem as notas, vê uma de {y}.",
+        "t7": "## 7. Cuidados",
         "cuidados": [
             "Nada disso prova irregularidade. Uma companhia reapresenta, atrasa ou troca de auditor por muitos "
             "motivos, e uma regra contábil nova também muda o comparativo.",
@@ -171,18 +201,20 @@ TEXTOS = {
             "O aviso é classificado pelo assunto, sem ler o texto. Um assunto vago fica fora.",
             "O parecer do auditor ficou fora, por decisão de Roberto (achado BR-21).",
         ],
-        "t7": "## 7. Como refazer",
+        "t8": "## 8. Como refazer",
         "refaz": "`python -m chiocca.v2.dados_novos --privados PASTA` conta e grava "
-        "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` escreve "
-        "esta página. As regras estão no começo de `chiocca/v2/dados_novos.py`. O ITR, a DFP e as datas de entrega "
-        "estão, sem nomes de pessoas, no ramo `dados-brutos`. A firma de auditoria e os avisos ficam só no repositório "
-        "privado, porque os arquivos trazem nomes: essa parte só se refaz com eles.",
+        "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_notas contar "
+        "--privados PASTA` lê as notas guardadas e grava [`dados_novos_notas.json`]({r}dados_novos_notas.json), com a "
+        "lista das DFPs sorteadas; `python -m chiocca.v2.dados_novos_textos` escreve esta página. As regras estão no "
+        "começo de `chiocca/v2/dados_novos.py` e de `chiocca/v2/dados_novos_notas.py`. O ITR, a DFP e as datas de "
+        "entrega estão, sem nomes de pessoas, no ramo `dados-brutos`. A firma de auditoria, os avisos e as notas ficam "
+        "só no repositório privado, porque os arquivos trazem nomes: essa parte só se refaz com eles.",
     },
     "en": {
         "titulo": "# New data: what else the CVM's records hold",
         "aviso": "> Counts only, made on {dia}. No Chiocca alert, signal or candidate was crossed with anything here, "
-        "and no company or person is named. Counts from 1 to 4 appear as \"fewer than 5\"; \"hidden\" is a number of 5 "
-        "or more hidden so that the one from 1 to 4 cannot be worked out by subtraction.",
+        "and no company or person is named. Counts of 1 to 4 events appear as \"fewer than 5\"; \"hidden\" is a number "
+        "of 5 or more hidden so that the one from 1 to 4 cannot be worked out by subtraction.",
         "abre": "Chiocca's tests have already used the annual statements a lot. By Roberto's decision of {dia}, this "
         "page counts what there is in CVM sources it does not use yet: how many events each one has, in which fiscal "
         "years, and how large an effect would have to be for a test to see it.",
@@ -247,7 +279,29 @@ TEXTOS = {
         "been used (Roberto's decision of {dia}).",
         "p5c": "The two are different: in the {n} company-years where both can be seen, {t} have the quarter "
         "downward, {d} have the problem in the filing and {b} have both.",
-        "t6": "## 6. Cautions",
+        "t6": "## 6. The notes to the statements: how much Chiocca can read",
+        "p6": "The notes carry what the statement tables do not show, such as business with related parties (the "
+        "owners, the managers and the other companies of the group) and supplier finance, the financing of purchases "
+        "by banks. Before using them in a test, one has to know how much Chiocca's reader can read. {n} of the "
+        "{populacao} evaluated annual filings were drawn, with the rule and the seed of the draw sent before it. None "
+        "was replaced afterwards.",
+        "c6": ["What was achieved", "Filings in the sample", "Share", "Across all evaluated, likely between"],
+        "c6b": ["Fiscal years", "Filings in the sample", "With the text read", "With the related-party note found"],
+        "p6b": "The last column is the 95% interval: the true share, across all {populacao}, is likely to be in it. "
+        "The count measures how far the reader reaches, not whether it is right: nobody checked by hand what it "
+        "found. The mention of supplier finance also counts those that only write that they do not use it ({negada}).",
+        "p6c": "Of the {lidas} read, {sem} were left without the related-party note. In {expressao} of them the text "
+        "mentions related parties: the note probably exists, and the reader did not recognize it. In {ilegivel}, the "
+        "file scrambles the letters, the text comes out unreadable, and the reader does not notice. In the others, the "
+        "expression does not appear.",
+        "p6d": "In the {com} with the note, the reader finds passages about the amount of the transactions in "
+        "{montante}, about the balances in {saldos}, about terms, interest and other conditions in "
+        "{termos_e_condicoes} and about guarantees in {garantias}. It returns the passage, not a number ready for the "
+        "calculation of a signal.",
+        "p6e": "If the notes of the {empresa_anos} company-years from 2018 to 2022 of the quarter outcome (section 5) "
+        "were all downloaded and read in the same proportion, about {k} events would be left, and a test would see a "
+        "difference of {x} times. Without the notes, it sees one of {y}.",
+        "t7": "## 7. Cautions",
         "cuidados": [
             "None of this proves an irregularity. A company restates, files late or changes auditor for many reasons, "
             "and a new accounting rule also changes the comparative figures.",
@@ -268,12 +322,15 @@ TEXTOS = {
             "Notices are classified by their subject line, without reading the text. A vague subject is left out.",
             "The auditor's report was left out, by Roberto's decision (finding BR-21).",
         ],
-        "t7": "## 7. How to redo it",
+        "t8": "## 8. How to redo it",
         "refaz": "`python -m chiocca.v2.dados_novos --privados FOLDER` counts and writes "
-        "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` writes "
-        "this page. The rules are at the top of `chiocca/v2/dados_novos.py`. The ITR, the annual statements and the "
-        "filing dates are, without people's names, in the `dados-brutos` branch. The audit firm and the notices stay "
-        "only in the private repository, because those files carry names: that part can only be redone with them.",
+        "[`dados_novos_numeros.json`]({r}dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_notas contar "
+        "--privados FOLDER` reads the stored notes and writes [`dados_novos_notas.json`]({r}dados_novos_notas.json), "
+        "with the list of the filings drawn; `python -m chiocca.v2.dados_novos_textos` writes this page. The rules are "
+        "at the top of `chiocca/v2/dados_novos.py` and of `chiocca/v2/dados_novos_notas.py`. The ITR, the annual "
+        "statements and the filing dates are, without people's names, in the `dados-brutos` branch. The audit firm, "
+        "the notices and the notes stay only in the private repository, because those files carry names: that part can "
+        "only be redone with them.",
     },
 }  # fmt: skip
 
@@ -357,6 +414,53 @@ def _desfechos_novos(d: Mapping[str, Any], lang: str) -> list[str]:
     ]  # fmt: skip
 
 
+def _notas(d: Mapping[str, Any], j: Mapping[str, Any], lang: str) -> list[str]:
+    """A amostra das notas: quanto se baixou e se leu, com o intervalo de 95%, o mesmo por período, e o que isso deixa
+    para um teste."""
+    t, i, c = TEXTOS[lang], _i(lang), j["contagem"]
+    total, populacao = c["documentos"], inteiro(j["populacao"], lang)
+    lidas, com = c["lidas"]["n"], c["com_a_nota_de_partes_relacionadas"]["n"]
+    alcance = {
+        "lidas": lidas, "sem": lidas - com, "expressao": c["sem_a_nota_mas_com_a_expressao_no_texto"],
+        "ilegivel": c["lidas_com_o_texto_ilegivel"],
+    }  # fmt: skip
+    campos = {k: valor(c["campos_do_item_18"][k], lang) for k in ("montante", "saldos", "termos_e_condicoes",
+                                                                  "garantias")}  # fmt: skip
+    trimestre = d["desfechos_novos"]["trimestre_para_menos"]["janelas"]["2018-2022"]
+    anos, sobram = (round(trimestre[x] * lidas / total) for x in ("empresa_anos", "acontecimentos"))
+    veria = dn.menor_razao(anos, sobram)
+    if veria is None:
+        raise ValueError("com as notas, nenhum tamanho de efeito seria visível: reescreva o texto")
+    contas = {
+        "guardadas": notas.mascara(c["situacoes"]["guardada"]), "lidas": notas.mascara(c["lidas"]["n"]),
+        "com_a_nota_de_partes_relacionadas": notas.mascara(c["com_a_nota_de_partes_relacionadas"]["n"]),
+        "com_mencao_a_risco_sacado": c["risco_sacado"]["com_mencao"],
+    }  # fmt: skip
+    linhas = []
+    for k, rotulo in LEITURA.items():
+        n = contas[k]
+        parte = faixa = "–"
+        if isinstance(n, int):
+            baixo, alto = notas.intervalo(n, total)
+            parte, faixa = pct(n / total, lang, 0), f"{pct(baixo, lang, 0)} {('e', 'and')[i]} {pct(alto, lang, 0)}"
+        linhas.append([rotulo[i], valor(n, lang), parte, faixa])
+    periodos = [
+        [nome.replace("-", (" a ", " to ")[i]), inteiro(p["documentos"], lang),
+         *(valor(notas.mascara(p[k]), lang) for k in ("lidas", "com_a_nota_de_partes_relacionadas"))]
+        for nome, p in c["por_periodo"].items()
+    ]  # fmt: skip
+    return [
+        str(t["p6"]).format(n=inteiro(total, lang), populacao=populacao),
+        _tabela(t["c6"], linhas),
+        str(t["p6b"]).format(populacao=populacao, negada=valor(c["risco_sacado"]["so_negada"], lang)),
+        _tabela(t["c6b"], periodos),
+        str(t["p6c"]).format(**{x: inteiro(v, lang) for x, v in alcance.items()}),
+        str(t["p6d"]).format(com=inteiro(com, lang), **campos),
+        str(t["p6e"]).format(empresa_anos=inteiro(trimestre["empresa_anos"], lang), k=inteiro(sobram, lang),
+                             x=decimal(veria, lang), y=decimal(trimestre["menor_razao_que_o_teste_veria"], lang)),
+    ]  # fmt: skip
+
+
 def _cuidados(d: Mapping[str, Any], lang: str) -> str:
     partes = d["itr"]["parte_com_as_duas_contas_por_ano"]
     outros = [v for a, v in partes.items() if a not in ("2017", "2018")]
@@ -368,13 +472,15 @@ def _cuidados(d: Mapping[str, Any], lang: str) -> str:
     return "\n".join(f"- {str(x).format(**numeros)}" for x in TEXTOS[lang]["cuidados"])
 
 
-def confere(d: Mapping[str, Any]) -> None:
+def confere(d: Mapping[str, Any], j: Mapping[str, Any]) -> None:
     """O que o texto fixo afirma tem de valer nos números: se uma contagem nova o desmentir, a página não sai."""
     repete = d["itr"]["com_a_republicacao_anual"]
     novo, anual = d["depois_do_corte"][NOVO]["janelas"], d["para_comparar"][ANUAL]["janelas"]
     razao = "menor_razao_que_o_teste_veria"
     reentregas = d["depois_do_corte"]["dfp_reentregue"]["acontecimentos_por_exercicio"]
-    partes = d["itr"]["parte_com_as_duas_contas_por_ano"]
+    partes, c = d["itr"]["parte_com_as_duas_contas_por_ano"], j["contagem"]
+    sem_a_nota = c["lidas"]["n"] - c["com_a_nota_de_partes_relacionadas"]["n"]
+    explicadas = c["sem_a_nota_mas_com_a_expressao_no_texto"] + c["lidas_com_o_texto_ilegivel"]
     vale = {
         "não são quase as mesmas": not any(repete[k]["quase_as_mesmas"] for k in ("todas", "queda")),
         "a maior parte das quedas não é a mesma": repete["queda"]["parte_do_itr_que_repete"] < 0.5,
@@ -385,15 +491,20 @@ def confere(d: Mapping[str, Any]) -> None:
         ),
         "2017 e 2018 têm menos trimestres com as duas contas": max(partes["2017"], partes["2018"])
         < min(v for a, v in partes.items() if a not in ("2017", "2018")),
+        "há notas lidas, com a expressão, ilegíveis e outras": 0 < c["lidas_com_o_texto_ilegivel"] < explicadas
+        and explicadas < sem_a_nota,
+        "a amostra das notas é a mesma nos períodos": sum(p["documentos"] for p in c["por_periodo"].values())
+        == c["documentos"]
+        == len(j["amostra"]),
     }
     falsas = [k for k, v in vale.items() if not v]
     if falsas:
         raise ValueError(f"o texto da página não vale para estes números: {falsas}")
 
 
-def documento(d: Mapping[str, Any], lang: str) -> str:
+def documento(d: Mapping[str, Any], notas_lidas: Mapping[str, Any], lang: str) -> str:
     """A página num idioma."""
-    confere(d)
+    confere(d, notas_lidas)
     t, i = TEXTOS[lang], _i(lang)
     depois, ate, comparar, geral = (d[k] for k in ("depois_do_corte", "ate_o_corte", "para_comparar",
                                                    "todas_as_companhias"))  # fmt: skip
@@ -416,15 +527,16 @@ def documento(d: Mapping[str, Any], lang: str) -> str:
         str(t["p4b"]).format(trocas=inteiro(geral["trocas_de_firma"], lang), casa=decimal(dn.ANOS_DO_RODIZIO, lang),
                              cedo=inteiro(geral["trocas_antes_do_rodizio"], lang), **avisos),
         str(t["t5"]), *_desfechos_novos(d, lang),
-        str(t["t6"]), _cuidados(d, lang),
-        str(t["t7"]), str(t["refaz"]).format(r="" if lang == "pt" else "../"),
+        str(t["t6"]), *_notas(d, notas_lidas, lang),
+        str(t["t7"]), _cuidados(d, lang),
+        str(t["t8"]), str(t["refaz"]).format(r="" if lang == "pt" else "../"),
     ]  # fmt: skip
     return "\n\n".join(blocos) + "\n"
 
 
 def documentos() -> dict[Path, str]:
-    d = json.loads(dn.DESTINO.read_text(encoding="utf-8"))
-    return {p: documento(d, lang) for lang, p in DESTINOS.items()}
+    d, j = (json.loads(p.read_text(encoding="utf-8")) for p in (dn.DESTINO, notas.DESTINO))
+    return {p: documento(d, j, lang) for lang, p in DESTINOS.items()}
 
 
 def main() -> int:

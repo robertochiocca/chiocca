@@ -1,6 +1,6 @@
 # Dados novos: o que mais há nos registros da CVM
 
-> Só contagem, feita em 25/12/2026. Nenhum alerta, sinal ou candidata do Chiocca foi cruzado com nada daqui, e nenhuma companhia ou pessoa é citada. Contagens de 1 a 4 aparecem como "menos de 5"; "oculto" é um número de 5 ou mais escondido para o de 1 a 4 não sair pela diferença.
+> Só contagem, feita em 25/12/2026. Nenhum alerta, sinal ou candidata do Chiocca foi cruzado com nada daqui, e nenhuma companhia ou pessoa é citada. Contagens de 1 a 4 acontecimentos aparecem como "menos de 5"; "oculto" é um número de 5 ou mais escondido para o de 1 a 4 não sair pela diferença.
 
 Os testes do Chiocca já usaram muito o balanço anual. Por decisão de Roberto de 25/12/2026, esta página conta o que há em fontes da CVM que ele ainda não usa: quantos acontecimentos cada uma tem, em que exercícios, e de que tamanho um efeito teria de ser para um teste conseguir vê-lo.
 
@@ -112,7 +112,32 @@ Nos dois, quem republicou o ano inteiro sai da conta, porque a republicação an
 
 Os dois são diferentes: nas 4.945 empresa-anos em que dá para ver ambos, 141 têm o trimestre para menos, 381 têm o problema no documento e 16 têm os dois.
 
-## 6. Cuidados
+## 6. As notas explicativas: quanto o Chiocca consegue ler
+
+As notas trazem o que os quadros do balanço não mostram, como os negócios com partes relacionadas (os donos, os administradores e as outras empresas do grupo) e o risco sacado, o financiamento de compras por bancos. Antes de usá-las num teste, é preciso saber quanto o leitor do Chiocca consegue ler. Foram sorteadas 100 das 6.108 DFPs avaliadas, com a regra e a semente do sorteio enviadas antes dele. Nenhuma foi trocada depois.
+
+| O que se conseguiu | DFPs da amostra | Parte | Em todas as avaliadas, deve ficar entre |
+|---|---|---|---|
+| Notas baixadas do site da CVM | 100 | 100% | 96% e 100% |
+| Com o texto lido | 98 | 98% | 93% e 99% |
+| Com a nota de partes relacionadas encontrada | 89 | 89% | 81% e 94% |
+| Com menção a risco sacado | 8 | 8% | 4% e 15% |
+
+A última coluna é o intervalo de 95%: a parte de verdade, em todas as 6.108, deve estar ali. A conta mede quanto o leitor alcança, e não se ele acerta: ninguém conferiu à mão o que ele achou. A menção a risco sacado conta também quem só escreve que não o usa (menos de 5).
+
+| Exercícios | DFPs da amostra | Com o texto lido | Com a nota de partes relacionadas encontrada |
+|---|---|---|---|
+| 2010 a 2013 | 24 | 23 | 20 |
+| 2014 a 2018 | 35 | 34 | 30 |
+| 2019 a 2022 | 41 | 41 | 39 |
+
+Das 98 lidas, 9 ficaram sem a nota de partes relacionadas. Em 3 delas o texto fala em partes relacionadas: a nota deve existir, e o leitor não a reconheceu. Em 1, o arquivo troca as letras, o texto sai ilegível, e o leitor não percebe. Nas outras, a expressão não aparece.
+
+Nas 89 com a nota, o leitor acha trechos sobre o valor das operações em 78, sobre os saldos em 75, sobre prazos, juros e outras condições em 73 e sobre garantias em 27. Ele entrega o trecho, e não um número pronto para a conta de um sinal.
+
+Se as notas das 2.311 empresa-anos de 2018 a 2022 do desfecho do trimestre (seção 5) fossem todas baixadas e lidas na mesma proporção, sobrariam cerca de 75 acontecimentos, e um teste veria uma diferença de 2,5 vezes. Sem as notas, vê uma de 2,4.
+
+## 7. Cuidados
 
 - Nada disso prova irregularidade. Uma companhia reapresenta, atrasa ou troca de auditor por muitos motivos, e uma regra contábil nova também muda o comparativo.
 - A CVM guarda só a última versão de cada ITR. Uma correção feita por uma versão nova do próprio ITR não aparece na reapresentação: ela é contada na reentrega.
@@ -125,6 +150,6 @@ Os dois são diferentes: nas 4.945 empresa-anos em que dá para ver ambos, 141 t
 - O aviso é classificado pelo assunto, sem ler o texto. Um assunto vago fica fora.
 - O parecer do auditor ficou fora, por decisão de Roberto (achado BR-21).
 
-## 7. Como refazer
+## 8. Como refazer
 
-`python -m chiocca.v2.dados_novos --privados PASTA` conta e grava [`dados_novos_numeros.json`](dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_textos` escreve esta página. As regras estão no começo de `chiocca/v2/dados_novos.py`. O ITR, a DFP e as datas de entrega estão, sem nomes de pessoas, no ramo `dados-brutos`. A firma de auditoria e os avisos ficam só no repositório privado, porque os arquivos trazem nomes: essa parte só se refaz com eles.
+`python -m chiocca.v2.dados_novos --privados PASTA` conta e grava [`dados_novos_numeros.json`](dados_novos_numeros.json); `python -m chiocca.v2.dados_novos_notas contar --privados PASTA` lê as notas guardadas e grava [`dados_novos_notas.json`](dados_novos_notas.json), com a lista das DFPs sorteadas; `python -m chiocca.v2.dados_novos_textos` escreve esta página. As regras estão no começo de `chiocca/v2/dados_novos.py` e de `chiocca/v2/dados_novos_notas.py`. O ITR, a DFP e as datas de entrega estão, sem nomes de pessoas, no ramo `dados-brutos`. A firma de auditoria, os avisos e as notas ficam só no repositório privado, porque os arquivos trazem nomes: essa parte só se refaz com eles.

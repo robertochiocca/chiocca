@@ -15,6 +15,7 @@ import pandas as pd
 import pytest
 
 from chiocca.v2 import dados_novos as dn
+from chiocca.v2 import dados_novos_notas as notas
 from chiocca.v2 import dados_novos_textos as textos
 from chiocca.v2 import republicacoes
 
@@ -354,6 +355,7 @@ def test_a_regra_de_quase_as_mesmas_foi_escrita_antes() -> None:
 # A contagem publicada
 
 J = json.loads(dn.DESTINO.read_text(encoding="utf-8"))
+NOTAS = json.loads(notas.DESTINO.read_text(encoding="utf-8"))
 SERIES = [(b, k, r) for b in ("depois_do_corte", "para_comparar", "ate_o_corte") for k, r in J[b].items()]
 
 
@@ -392,9 +394,47 @@ def test_os_documentos_sao_os_gerados_do_json() -> None:
 
 
 def test_o_texto_fixo_so_sai_se_valer_nos_numeros() -> None:
-    textos.confere(J)
+    textos.confere(J, NOTAS)
     outro = copy.deepcopy(J)
     outro["itr"]["com_a_republicacao_anual"]["todas"]["quase_as_mesmas"] = True
     outro["depois_do_corte"]["dfp_reentregue"]["acontecimentos_por_exercicio"]["2010"] = 99
     with pytest.raises(ValueError, match="quase as mesmas.*2022 é a mais reentregue"):
-        textos.documento(outro, "pt")
+        textos.documento(outro, NOTAS, "pt")
+    outras = copy.deepcopy(NOTAS)
+    outras["contagem"]["lidas_com_o_texto_ilegivel"] = 0
+    with pytest.raises(ValueError, match="ilegíveis"):
+        textos.documento(J, outras, "en")
+
+
+def test_a_pagina_traz_a_amostra_das_notas() -> None:
+    """Quanto se baixou, leu e achou, com o intervalo de 95%; o que fica por explicar; e o que sobra para um teste."""
+    c = NOTAS["contagem"]
+    assert (NOTAS["semente"], c["documentos"], NOTAS["populacao"]) == (20261225, 100, J["universo"]["empresa_anos"])
+    pt, en = (p.read_text(encoding="utf-8") for p in textos.DESTINOS.values())
+    parte_pt = pt[pt.index("## 6. As notas") : pt.index("## 7. Cuidados")]
+    parte_en = en[en.index("## 6. The notes") : en.index("## 7. Cautions")]
+    for chave in ("lidas", "com_a_nota_de_partes_relacionadas"):
+        rotulo_pt, rotulo_en = textos.LEITURA[chave]
+        n, (baixo, alto) = c[chave]["n"], c[chave]["intervalo_95"]
+        assert f"| {rotulo_pt} | {n} | {n}% | {baixo:.0%} e {alto:.0%} |" in parte_pt
+        assert f"| {rotulo_en} | {n} | {n}% | {baixo:.0%} and {alto:.0%} |" in parte_en
+    risco = c["risco_sacado"]["com_mencao"]
+    assert f"| Com menção a risco sacado | {risco} |" in parte_pt
+    lidas, com = c["lidas"]["n"], c["com_a_nota_de_partes_relacionadas"]["n"]
+    assert f"Das {lidas} lidas, {lidas - com} ficaram sem a nota" in parte_pt
+    t = J["desfechos_novos"]["trimestre_para_menos"]["janelas"]["2018-2022"]
+    n, k = round(t["empresa_anos"] * lidas / 100), round(t["acontecimentos"] * lidas / 100)
+    veria = str(dn.menor_razao(n, k))
+    assert f"about {k} events would be left, and a test would see a difference of {veria} times" in parte_en
+    assert "num_doc" not in pt and not any(f" {x['num_doc']} " in parte_pt for x in NOTAS["amostra"])
+
+
+def test_a_amostra_das_notas_e_a_sorteada_e_esta_guardada() -> None:
+    """A lista está na ordem do SHA-256 da semente com o documento, e cada PDF tem a sua linha no manifesto do ENET."""
+    numeros = [x["num_doc"] for x in NOTAS["amostra"]]
+    assert numeros == sorted(numeros, key=notas.chave) and len(set(numeros)) == 100
+    assert {x["situacao"] for x in NOTAS["amostra"]} == {"guardada"} and NOTAS["ja_guardadas_antes"] == 0
+    assert all(2010 <= x["exercicio"] <= 2022 for x in NOTAS["amostra"])
+    manifesto = pd.read_csv(dn.RAIZ / "data" / "enet_manifesto.csv", dtype=str)
+    guardadas = manifesto[(manifesto.conteudo == "notas") & manifesto.baixado_em_utc.str.startswith("2026-12-25")]
+    assert set(guardadas.num_doc) == set(numeros) and set(guardadas.onde) == {"chiocca-dados-privados"}
