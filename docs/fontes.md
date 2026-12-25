@@ -203,7 +203,7 @@ Usado só na análise descritiva (a) de [`docs/resultados.md`](resultados.md), f
 
 ## 25/12/2026 · Os fatos relevantes do rascunho da autópsia e o ambiente Python guardado
 
-- **Fatos relevantes da Americanas (código CVM 20990):** do ENET, pelo endereço que o índice IPE da CVM dá para cada entrega, baixados em 25/12/2026 para o rascunho da autópsia (item 9 do plano de Roberto de 25/12/2026), que não está publicado. Foram todos entregues até 31/12/2024, dentro do lacre. Os PDFs trazem nome de pessoa: ficam só no `chiocca-dados-privados`, em `cvm/ipe-documentos/2026-12-25/`, com uma linha para cada um no manifesto do `dados-brutos`.
+- **Fatos relevantes da Americanas (código CVM 20990):** do ENET, pelo endereço que o índice IPE da CVM dá para cada entrega, baixados em 25/12/2026 para o rascunho da autópsia (item 9 do plano de Roberto de 25/12/2026), que só saiu como prévia, em `/previa-autopsia/`, fora do site oficial. Os números dela e as citações conferidas com estes documentos estão em [`autopsia_americanas_numeros.json`](autopsia_americanas_numeros.json). Foram todos entregues até 31/12/2024, dentro do lacre. Os PDFs trazem nome de pessoa: ficam só no `chiocca-dados-privados`, em `cvm/ipe-documentos/2026-12-25/`, com uma linha para cada um no manifesto do `dados-brutos`.
   - 11/01/2023, protocolo 1049072: SHA256 `9b99e2874f697a72c109a7651f30116c9b5baa52a98adafb495fb3ede91f0980`.
   - 19/01/2023, protocolo 1050925: SHA256 `c2e365d36c36e3eee84e4ec2d88736bd430212ae3aad91cbca9a0915b4b08673`.
   - 13/06/2023, protocolo 1112823, versão 2: SHA256 `7a7101757391bf289d0eb159bab719d279bcf5cd3f80e9e9a917f9c5e5cf9117`.

@@ -24,7 +24,7 @@ O Chiocca existe para achar fraude contábil. Daqui para a frente: frenético na
 | 6 | Havia nomes de pessoas no histórico do `dados-brutos`. | Limpar o histórico. | Limpo. Falta o suporte do GitHub apagar os commits antigos. |
 | 7 | Quem é de fora não repetia os testes. | Testes presos ao commit do inventário. | Feito. |
 | 8 | A prova das listas lacradas depende de um ambiente Python que não estava guardado. | Guardar o ambiente e ensaiar com o estudo 1. | Guardado no repositório privado e ensaiado: 3.884 de 3.884 números do estudo 1 iguais, só com essas cópias ([inventário](auditoria/inventario-dados-brutos.md)). |
-| 9 | Há processo demais e ninguém de fora usando. | Menos documento, autópsias de casos públicos e leitores de fora. | A primeira autópsia está em rascunho, à espera da aprovação de Roberto. |
+| 9 | Há processo demais e ninguém de fora usando. | Menos documento, autópsias de casos públicos e leitores de fora. | A primeira autópsia foi aprovada por Roberto para prévia em 25/12/2026. Está numa página à parte, fora dos buscadores; o site oficial espera a aprovação dele. |
 
 A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
 

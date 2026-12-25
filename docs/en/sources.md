@@ -205,7 +205,7 @@ Used only in descriptive analysis (a) of [`docs/en/results.md`](results.md), don
 
 ## 2026-12-25 · The material fact notices of the autopsy draft and the kept Python environment
 
-- **Material fact notices of Americanas (CVM code 20990):** from ENET, through the address the CVM's IPE index gives for each filing, downloaded on 2026-12-25 for the autopsy draft (item 9 of Roberto's plan of 2026-12-25), which is not published. All were filed by 2024-12-31, inside the seal. The PDFs carry people's names: they stay only in `chiocca-dados-privados`, in `cvm/ipe-documentos/2026-12-25/`, with one row each in the `dados-brutos` manifest.
+- **Material fact notices of Americanas (CVM code 20990):** from ENET, through the address the CVM's IPE index gives for each filing, downloaded on 2026-12-25 for the autopsy draft (item 9 of Roberto's plan of 2026-12-25), which came out only as a preview, at `/previa-autopsia/`, outside the official site. Its numbers and the quotations checked against these documents are in [`autopsia_americanas_numeros.json`](../autopsia_americanas_numeros.json). All were filed by 2024-12-31, inside the seal. The PDFs carry people's names: they stay only in `chiocca-dados-privados`, in `cvm/ipe-documentos/2026-12-25/`, with one row each in the `dados-brutos` manifest.
   - 2023-01-11, filing 1049072: SHA256 `9b99e2874f697a72c109a7651f30116c9b5baa52a98adafb495fb3ede91f0980`.
   - 2023-01-19, filing 1050925: SHA256 `c2e365d36c36e3eee84e4ec2d88736bd430212ae3aad91cbca9a0915b4b08673`.
   - 2023-06-13, filing 1112823, version 2: SHA256 `7a7101757391bf289d0eb159bab719d279bcf5cd3f80e9e9a917f9c5e5cf9117`.
