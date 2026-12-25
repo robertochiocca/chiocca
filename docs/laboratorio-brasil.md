@@ -33,3 +33,9 @@
   - pela regra dos dados, só 65 companhias têm o número em dois exercícios seguidos;
   - a data da contagem não é conhecida.
 - **Quando volta a ser considerado:** só quando a regra dos dados permitir pelo menos três exercícios seguidos com o número e a data da contagem tiver sido conferida nos próprios formulários.
+
+### Parecer do auditor
+
+- **A ideia:** usar o parecer do auditor (ressalva, abstenção, parecer adverso ou ênfase) como sinal.
+- **Decisão de Roberto de 25/12/2026:** o parecer só poderá ser testado em exercícios novos. Na revisão externa daquele dia, ele foi cruzado com a republicação sem ficha aprovada (achado BR-21 do [registro de achados](auditoria/registro-de-achados.md)).
+- **Quando volta a ser considerado:** com exercícios que a revisão não cobriu, e com uma ficha aprovada antes. Quais foram os exercícios da revisão ainda precisa ser escrito.

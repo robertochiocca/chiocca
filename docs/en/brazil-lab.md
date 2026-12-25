@@ -33,3 +33,9 @@
   - under the data rule, only 65 companies have the number in two consecutive fiscal years;
   - the date of the count is not known.
 - **When it is considered again:** only when the data rule allows at least three consecutive fiscal years with the number and the date of the count has been checked in the forms themselves.
+
+### The auditor's report
+
+- **The idea:** use the auditor's report (qualified opinion, disclaimer, adverse opinion or emphasis of matter) as a signal.
+- **Roberto's decision of 2026-12-25:** the auditor's report can only be tested on new fiscal years. In that day's external review, it was crossed with the restatement without an approved card (finding BR-21 of the [findings register](audit/findings-register.md)).
+- **When it is considered again:** with fiscal years the review did not cover, and with a card approved beforehand. Which fiscal years the review used still has to be written down.

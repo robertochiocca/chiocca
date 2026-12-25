@@ -360,6 +360,19 @@ No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-1
   - **What is lost for good** (in the [raw data inventory](raw-data-inventory.md), section on the lost files): the 16 copies of the study 1 manifest of 2026-11-07 (`data/manifesto_brutos.csv`) that are not kept, 13 downloaded on 2026-11-07 and the 3 FRE downloaded on 2026-11-11, among them 5 study 1 inputs (DFP and FCA for 2022 and 2023 and the company register), which the check replaced with the 2026-11-23 copies; and the original company-by-company result of study 1, of 2026-11-07 (`resultados/sinais_empresa_ano.csv`), which was never versioned nor had a registered SHA-256. What is kept is the one regenerated on 2026-12-15, from other input copies. The check shows that the kept copies reproduce every registered number, not that the 2026-11-07 copies would.
 - **Frozen studies affected:** no file changes.
 
+### BR-21 · The auditor's report crossed with the restatement without an approved card
+
+- **Classification:** CONFIRMED METHODOLOGICAL DEVIATION, from the lab's rule (a card approved by Roberto before running). MEDIUM severity by this register's definition (it affects the interpretation of what may be tested later), proposed by the agent.
+- **Where:** outside this repository, in the external review of 2026-12-25. The finding is Roberto's, in the message of the same day.
+- **Description:** in the review, the auditor's report was crossed with the restatement without an approved card. The result of that crossing is not in this repository, and the agent did not receive it.
+- **Expected:** the question, the calculation, the fiscal years and the reading written in a card and approved before crossing a signal with the outcome. **Observed:** the crossing was done without a card.
+- **Impact:** whoever has already seen how the auditor's report links to the restatement cannot test it on the same fiscal years as if it were the first time, because the choice of the signal, the calculation and the cut-off would already know the answer. No registered number changes: the auditor's report is not in the signals of v1 or v2, and it is not a candidate in any card of the Brazil lab.
+- **Roberto's decision (2026-12-25):** the auditor's report can only be tested on new fiscal years.
+- **Where this is written for whoever writes a card:** in the [Brazil lab](../brazil-lab.md) queue, under "Parked, without a card".
+- **Open point, for Roberto:** the message does not say which fiscal years the review covered. Only with that written can a card with the auditor's report say which ones are new.
+- **Status:** registered; the limit holds until there are new fiscal years.
+- **Frozen studies affected:** none.
+
 ## LOW severity
 
 ### BR-04 · Computation rules only in the catalog or in the docstring

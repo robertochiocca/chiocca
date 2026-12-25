@@ -360,6 +360,19 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
   - **O que se perdeu de vez** (no [inventário dos dados brutos](inventario-dados-brutos.md), seção dos perdidos): as 16 cópias do manifesto do estudo 1 de 07/11/2026 (`data/manifesto_brutos.csv`) que não estão guardadas, 13 baixadas em 07/11/2026 e os 3 FRE baixados em 11/11/2026, entre elas 5 entradas do estudo 1 (DFP e FCA de 2022 e 2023 e o cadastro), que a conferência substituiu pelas cópias de 23/11/2026; e o resultado empresa a empresa original do estudo 1, de 07/11/2026 (`resultados/sinais_empresa_ano.csv`), que nunca foi versionado nem teve SHA-256 registrado. O que está guardado é o regerado em 15/12/2026, com outras cópias de entrada. A conferência mostra que as cópias guardadas reproduzem cada número registrado, e não que as de 07/11/2026 reproduziriam.
 - **Estudos congelados afetados:** nenhum arquivo muda.
 
+### BR-21 · O parecer do auditor cruzado com a republicação sem ficha aprovada
+
+- **Classificação:** CONFIRMED METHODOLOGICAL DEVIATION, da regra do laboratório (uma ficha aprovada por Roberto antes de rodar). Gravidade MÉDIA pela definição deste registro (afeta a interpretação do que vier a ser testado), proposta do agente.
+- **Onde:** fora deste repositório, na revisão externa de 25/12/2026. O achado é de Roberto, na mensagem do mesmo dia.
+- **Descrição:** na revisão, o parecer do auditor foi cruzado com a republicação sem ficha aprovada. O resultado desse cruzamento não está neste repositório, e o agente não o recebeu.
+- **Esperado:** a pergunta, a conta, os exercícios e a leitura escritos numa ficha e aprovados antes de cruzar um sinal com o desfecho. **Observado:** o cruzamento foi feito sem ficha.
+- **Impacto:** quem já viu como o parecer se liga à republicação não pode testá-lo nos mesmos exercícios como se fosse a primeira vez, porque a escolha do sinal, da conta e do corte já conheceria a resposta. Nenhum número registrado muda: o parecer não entra nos sinais do v1 nem do v2, e não é candidato em nenhuma ficha do laboratório do Brasil.
+- **Decisão de Roberto (25/12/2026):** o parecer só poderá ser testado em exercícios novos.
+- **Onde isso fica escrito para quem for fazer uma ficha:** na fila do [laboratório do Brasil](../laboratorio-brasil.md), em "Parado, sem ficha".
+- **Ponto em aberto, para Roberto:** a mensagem não diz quais exercícios a revisão cobriu. Só com isso escrito uma ficha com o parecer pode dizer quais são os novos.
+- **Situação:** registrado; o limite vale até haver exercícios novos.
+- **Estudos congelados afetados:** nenhum.
+
 ## Gravidade BAIXA
 
 ### BR-04 · Regras de cálculo só no catálogo ou no docstring

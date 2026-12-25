@@ -314,3 +314,35 @@ def test_readme_lucro_sem_caixa_sem_alerta_sozinho() -> None:
     assert "O lucro que não vira caixa aparece na ficha, mas não dispara alerta sozinho" in pt
     assert "Earnings not backed by cash appear on the alert sheet but do not trigger an alert on their own" in en
     assert all("](docs/pre-registro.md), section 4" in x or "](docs/pre-registro.md), seção 4" in x for x in (pt, en))
+
+
+def test_numeros_do_plano_no_roadmap() -> None:
+    """Os números do plano de Roberto de 25/12/2026 no roadmap saem dos JSON versionados e das páginas que já os leem
+    de lá: o v1 e a regra boba no estudo 1, os alertas só do juro implícito, a taxa do teste de 2027 e o ensaio."""
+    from chiocca import formato
+    from chiocca.v2 import estado
+
+    n = estado.numeros()["estudo_1"]
+    ensaio = json.loads((RAIZ / "docs/auditoria/inventario_dados_brutos.json").read_text(encoding="utf-8"))["ambiente"][
+        "ensaio"
+    ]
+    rep = json.loads((RAIZ / "docs/estudo_2_numeros.json").read_text(encoding="utf-8"))["republicacoes"]
+    anos = [rep["por_exercicio"][str(a)] for a in range(2013, 2023)]
+    taxa = sum(a["pl_ou_lucro"] for a in anos) / sum(a["comparadas"] for a in anos)
+    for lang, caminho, ficha, de in (
+        ("pt", "docs/roadmap.md", "docs/ficha-do-motor.md", "de"),
+        ("en", "docs/en/roadmap.md", "docs/en/engine-card.md", "of"),
+    ):
+        texto = (RAIZ / caminho).read_text(encoding="utf-8")
+        iguais, comparadas = (formato.inteiro(ensaio[k], lang) for k in ("iguais", "comparadas"))
+        for numero in (
+            f"{n['acertados']} {de} {n['acertaveis']} ",
+            formato.decimal(n["esperado_ao_acaso"], lang, 2),
+            formato.decimal(n["regra_boba"]["alarmes_por_acerto"], lang, 1),
+            formato.decimal(n["alarmes_por_acerto_nf"], lang, 1),
+            formato.pct(taxa, lang),
+            f"{iguais} {de} {comparadas}",
+        ):
+            assert numero in texto, (numero, caminho)
+        juro = "59,8%" if lang == "pt" else "59.8%"
+        assert juro in texto and juro in (RAIZ / ficha).read_text(encoding="utf-8"), caminho
