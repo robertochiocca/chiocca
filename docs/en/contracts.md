@@ -8,7 +8,7 @@ Phase A proposal, for your approval. Only the seal (section 1) is already in the
 - **Reference date on every query.** Every answer says "as of YYYY-MM-DD" and uses only what had been filed with the CVM by that date.
 - **Seal.** No fiscal year above `ULTIMO_EXERCICIO_LIBERADO` is read, computed, displayed or summarized.
 - **Backing.** Every number points to a document, version, filing date, statement, column and account; every sentence about a document carries the excerpt, checked literally.
-- **A signal is not an accusation.** No field, label or text says "fraud", recommends buying or selling, or ranks companies by risk. Every output carries the notice: PT "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."; EN "Statistical signal based on public financial statements. Not an accusation, not investment advice."
+- **A signal is not an accusation.** In the product's outputs (the investigation, the alerts, the badges, the PDFs and the API), no field, label or text says "fraud", recommends buying or selling, or ranks companies by risk. The word only appears as the project's theme ("accounting fraud detection"), outside those outputs, and an alert does not prove fraud (Roberto's decision of 2026-12-25). Every output carries the notice: PT "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."; EN "Statistical signal based on public financial statements. Not an accusation, not investment advice."
 - **No binary verdict.** Every signal comes with context (percentile within the sector and year, the company's own history and confidence in the data).
 
 ## 1. Seal (already implemented)

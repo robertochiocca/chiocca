@@ -60,16 +60,35 @@ test("comparação com o setor só agregada: os gráficos não recebem nomes de 
   }
 });
 
-test("textos em PT e EN com as mesmas chaves e sem 'fraude'", async () => {
+test("textos em PT e EN com as mesmas chaves e, com a palavra 'fraude', só as frases do tema, uma a uma", async () => {
   const t = fonte("lib/textos.ts");
   const pt = t.slice(t.indexOf("  pt: {"), t.indexOf("  en: {"));
   const en = t.slice(t.indexOf("  en: {"));
   const chaves = (s) => [...s.matchAll(/^ {4}(\w+):/gm)].map((m) => m[1]).sort();
   assert.deepEqual(chaves(pt), chaves(en));
-  // Nenhum texto exibido diz "fraude" (achado BR-02 da auditoria, decisão de Roberto de 30/11/2026). Só sobra o
-  // identificador fraude_confirmada, código interno herdado do gabarito registrado do estudo 1, nunca exibido.
-  const semIdentificador = t.replaceAll("fraude_confirmada:", "");
-  assert.ok(!/fraude|fraud|suspeit|suspect/i.test(semIdentificador));
+  // A palavra só aparece no site como tema do projeto (decisão de Roberto de 25/12/2026): nas frases da lista, cada
+  // uma na sua chave e na sua língua. Fora delas, nenhum texto exibido a diz (achado BR-02 da auditoria, decisão de
+  // Roberto de 30/11/2026). Só sobra o identificador fraude_confirmada, código interno herdado do gabarito
+  // registrado do estudo 1, nunca exibido.
+  const tema = JSON.parse(fonte("tests/contrato/frases_do_tema.json"));
+  assert.deepEqual(Object.keys(tema.pt), Object.keys(tema.en));
+  const semTema = (bloco, frases) =>
+    bloco
+      .split("\n")
+      .map((linha) => {
+        const frase = frases[linha.match(/^ {4}(\w+): "/)?.[1]];
+        return frase ? linha.replace(frase, "") : linha; // só a primeira vez: repetida, a palavra sobra e o teste cai
+      })
+      .join("\n");
+  const resto = [t.slice(0, t.indexOf("  pt: {")), semTema(pt, tema.pt), semTema(en, tema.en)].join("\n");
+  assert.ok(!/fraude|fraud|suspeit|suspect/i.test(resto.replaceAll("fraude_confirmada:", "")));
+  // as frases do tema nunca saem ao lado de uma companhia: só as páginas da lista as usam (a inicial e a "Estado")
+  assert.deepEqual(tema.paginas, ["app/page.tsx", "app/estado-do-chiocca/page.tsx"]);
+  for (const p of codigo) {
+    if (tema.paginas.includes(p) || p === "lib/textos.ts") continue;
+    for (const chave of Object.keys(tema.pt)) assert.ok(!new RegExp(`\\bt\\.${chave}\\b`).test(fonte(p)), `${p} usa ${chave}`);
+    assert.ok(!/fraude|fraud|suspeit|suspect/i.test(fonte(p).replaceAll("fraude_confirmada", "").replace(/\/\/.*$/gm, "")), p);
+  }
   assert.match(t, /fraude_confirmada: "Irregularidade admitida pela companhia"/);
   assert.match(t, /fraude_confirmada: "Irregularity admitted by the company"/);
 });
@@ -143,7 +162,7 @@ test("identidade visual de 07/12/2026: só preto, branco e cinzas; o preto preen
   for (const p of codigo) assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{FE0F}]/u.test(fonte(p)), `${p} tem emoji`);
 });
 
-test("a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {
+test("nas saídas do produto, a única exceção a 'fraude': o assunto de documento público, citado entre aspas com data e link (BR-02)", () => {
   // Os exemplos (docs/exemplos/) trazem a palavra só no assunto de um fato relevante, como a companhia o entregou à
   // CVM: é citação de documento público, não texto do Chiocca (decisão de Roberto de 30/11/2026). Na tela, o assunto
   // sai entre aspas (<q>), na tabela com a data de entrega e o link do documento; no PDF, entre aspas, com a data.

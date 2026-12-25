@@ -35,6 +35,7 @@ const ESTADO = "/estado-do-chiocca/";
 const METODO = "/metodo/";
 const REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/main/";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+const TEMA = JSON.parse(readFileSync(join(RAIZ, "web", "tests", "contrato", "frases_do_tema.json"), "utf-8"));
 const CELULAR = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 const COMPUTADOR = { viewport: { width: 1280, height: 900 } };
 const TAGS_AXE = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
@@ -626,7 +627,9 @@ for (const idioma of ["pt", "en"]) {
     assert.match(main, pt ? /3\.884/ : /3,884/);
     assert.match(main, pt ? /o motor acertou 7 de 13/ : /the engine detected 7 of 13/);
     assert.match(main, pt ? /69,3%/ : /69\.3%/);
-    assert.doesNotMatch(main, /fraude|fraud|\{[a-z]\}/i);
+    // a palavra do tema só nas frases listadas (web/tests/contrato/frases_do_tema.json), uma vez cada
+    const semTema = Object.values(TEMA[idioma]).reduce((s, frase) => s.replace(frase, ""), main);
+    assert.doesNotMatch(semTema, /fraude|fraud|\{[a-z]\}/i);
     // os selos: a regra das financeiras é "Exploratório", nunca "Em teste"; "Testado" em nenhum alerta, hoje
     const selos = (await p.locator("table").first().locator("tbody tr").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
     assert.equal(selos.length, 3);

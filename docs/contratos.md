@@ -8,7 +8,7 @@ Proposta da Fase A, para sua aprovação. Só o lacre (seção 1) já está no c
 - **Data de referência em toda consulta.** Toda resposta diz "como era em DD/MM/AAAA" e só usa o que tinha sido entregue à CVM até aquela data.
 - **Lacre.** Nenhum exercício acima de `ULTIMO_EXERCICIO_LIBERADO` é lido, calculado, exibido ou resumido.
 - **Lastro.** Todo número aponta para documento, versão, data de entrega, demonstração, coluna e conta; toda frase sobre documento traz o trecho conferido literalmente.
-- **Sinal não é acusação.** Nenhum campo, rótulo ou texto diz "fraude", recomenda compra ou venda, ou ordena empresas por risco. Toda saída leva o aviso: PT "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."; EN "Statistical signal based on public financial statements. Not an accusation, not investment advice."
+- **Sinal não é acusação.** Nas saídas do produto (a investigação, os alertas, os selos, os PDFs e a API), nenhum campo, rótulo ou texto diz "fraude", recomenda compra ou venda, ou ordena empresas por risco. A palavra só aparece como tema do projeto ("detecção de fraude contábil"), fora dessas saídas, e um alerta não prova fraude (decisão de Roberto de 25/12/2026). Toda saída leva o aviso: PT "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."; EN "Statistical signal based on public financial statements. Not an accusation, not investment advice."
 - **Sem veredito binário.** Todo sinal vem com contexto (percentil no setor e no ano, histórico da própria empresa e confiança nos dados).
 
 ## 1. Lacre (já implementado)

@@ -216,11 +216,16 @@ def test_textos_da_pagina_no_site_sao_os_aprovados_na_proposta_com_os_numeros_da
                 assert _sem_marcacao(pedaco) in doc, (lang, chave)
 
 
-def test_textos_da_pagina_sem_fraude_sem_eua_sem_data_escrita_e_com_os_mesmos_algarismos() -> None:
+def test_textos_da_pagina_com_fraude_so_nas_frases_do_tema_sem_eua_sem_data_escrita_e_com_os_mesmos_algarismos() -> (
+    None
+):
+    # A palavra só nas frases do tema, listadas uma a uma, cada uma na sua chave (decisão de Roberto de 25/12/2026).
+    tema = json.loads((RAIZ / "web/tests/contrato/frases_do_tema.json").read_text(encoding="utf-8"))
     pt, en = _textos("pt"), _textos("en")
-    for textos in (pt, en):
+    for lang, textos in (("pt", pt), ("en", en)):
+        sem_tema = [texto.replace(tema[lang].get(chave, "\0"), "", 1) for chave, texto in textos.items()]
+        assert not re.search(r"fraude|fraud|suspeit|suspect", " ".join(sem_tema), re.I)
         juntos = " ".join(textos.values())
-        assert not re.search(r"fraude|fraud|suspeit|suspect", juntos, re.I)
         assert not re.search(r"\bEUA\b|\bSEC\b|Estados Unidos|United States|\bUS\b", juntos)
         assert not re.search(r"\d{2}/\d{2}/\d{4}|\d{4}-\d{2}-\d{2}", juntos), "data escrita à mão"
     for chave in pt:

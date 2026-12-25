@@ -121,6 +121,29 @@ def test_limites_nos_contratos_iguais_ao_texto_do_produto(lang: str, caminho: st
         assert f"  - {paragrafo}" in texto
 
 
+def test_sinal_nao_e_acusacao_vale_para_as_saidas_do_produto() -> None:
+    """Decisão de Roberto de 25/12/2026: a palavra é tema do projeto e nunca aparece nas saídas do produto."""
+    casos = (
+        (
+            "docs/contratos.md",
+            "- **Sinal não é acusação.** ",
+            "Nas saídas do produto (a investigação, os alertas, os selos, os PDFs e a API), nenhum campo, rótulo ou "
+            'texto diz "fraude"',
+            "um alerta não prova fraude",
+        ),
+        (
+            "docs/en/contracts.md",
+            "- **A signal is not an accusation.** ",
+            "In the product's outputs (the investigation, the alerts, the badges, the PDFs and the API), no field, "
+            'label or text says "fraud"',
+            "an alert does not prove fraud",
+        ),
+    )
+    for caminho, inicio, saidas, prova in casos:
+        linhas = [x for x in (RAIZ / caminho).read_text(encoding="utf-8").splitlines() if x.startswith(inicio)]
+        assert len(linhas) == 1 and linhas[0].startswith(inicio + saidas) and prova in linhas[0], caminho
+
+
 def test_nao_fazer_no_roadmap() -> None:
     texto = (RAIZ / "docs/roadmap.md").read_text(encoding="utf-8")
     assert "Não copiar o CSV do JarFraud/FraudDetection para o repositório: é derivado da Compustat." in texto
