@@ -24,15 +24,12 @@ FILA = {"pt": "laboratorio-brasil.md", "en": "en/brazil-lab.md"}
 ACHADOS = {"pt": "auditoria/registro-de-achados.md", "en": "en/audit/findings-register.md"}
 ROADMAP = {"pt": "roadmap.md", "en": "en/roadmap.md"}
 NEGA_A_LIGACAO = re.compile(r"\bn[ãa]o (?:se ligam?\b|(?:é |são |foi |está |saiu )?ligad[oa]s?\b)|\bnot linked\b", re.I)
-# A ficha aprovada do BR-EXP-002 só muda por emenda de Roberto, e ficou com as palavras de antes de rodar. O US-EXP-008
-# e a conta de poder da confirmação dos EUA falam de outra coisa: o que um resultado não diria.
+# A ficha aprovada do BR-EXP-002 só muda por emenda de Roberto, e ficou com as palavras de antes de rodar.
 COM_AS_PALAVRAS_DE_ANTES = (
     "docs/laboratorio/brasil/BR-EXP-002-v1.json",
     "docs/laboratorio/brasil/BR-EXP-002-v1.md",
     "docs/en/lab/brazil/BR-EXP-002-v1.md",
 )
-DOS_EUA = ("docs/laboratorio-eua.md", "docs/en/us-lab.md", "docs/laboratorio/experimentos/", "docs/en/lab/experiments/",
-           "docs/laboratorio/relatorios/", "docs/en/lab/reports/", "docs/eua", "docs/en/us-")  # fmt: skip
 
 
 def _le(caminho: str) -> str:
@@ -52,7 +49,7 @@ def test_em_todo_texto_nao_apareceu_ligacao() -> None:
     arquivos = subprocess.run(ls, cwd=RAIZ, capture_output=True, text=True, check=True).stdout.split("\n")
     lidos, achados = 0, []
     for a in arquivos:
-        if not a.endswith((".md", ".json", ".ts", ".tsx")) or a in COM_AS_PALAVRAS_DE_ANTES or a.startswith(DOS_EUA):
+        if not a.endswith((".md", ".json", ".ts", ".tsx")) or a in COM_AS_PALAVRAS_DE_ANTES:
             continue
         lidos += 1
         texto = (RAIZ / a).read_text(encoding="utf-8")
