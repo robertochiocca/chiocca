@@ -109,7 +109,7 @@ A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b),
 
 ## 6. Índice por função
 
-Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 881 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
+Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 882 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
 
 ### Downloads brutos da CVM, dados abertos (DFP, FCA, FRE, IPE, cadastro) (102 arquivos)
 
@@ -200,7 +200,7 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 arquivo: `manifesto.json` |
 | gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026 | `dados-brutos` | `gerados/recuperacao-leitor/2026-12-21/` | 1 arquivo: `recuperacao.json` |
 
-### Resultados gerados, por companhia (31 arquivos)
+### Resultados gerados, por companhia (32 arquivos)
 
 | Conjunto | Onde | Pasta | Arquivos |
 | --- | --- | --- | --- |
@@ -208,6 +208,7 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | o resultado dos EUA por empresa-ano | privado | `eua/2026-11-29/` | 1 arquivo: `empresa_anos.csv.gz` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/BR-EXP-001-v1/2026-12-20/` | 1 arquivo: `BR-EXP-001-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/BR-EXP-002-v1/2026-12-25/` | 2 arquivos: `BR-EXP-002-v1_empresa_anos.csv`, `BR-EXP-002-v1_primeira_execucao.json` |
+| resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/BR-EXP-003-v2/2026-12-25/` | 1 arquivo: `BR-EXP-003-v2_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/BR-EXP-004-v1/2026-12-25/` | 1 arquivo: `BR-EXP-004-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/EUA-03-v1/2026-11-30/` | 1 arquivo: `EUA-03-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-005-v1/2026-11-30/` | 1 arquivo: `US-EXP-005-v1_empresa_anos.csv` |

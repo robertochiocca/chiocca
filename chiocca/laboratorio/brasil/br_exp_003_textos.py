@@ -1,4 +1,5 @@
-"""Os textos do documento gerado do BR-EXP-003 (PT e EN), escritos antes de rodar para cada leitura possível.
+"""Os textos do documento gerado do BR-EXP-003 (PT e EN), escritos antes de rodar para cada leitura possível, e o
+relatório curto, escrito depois do resultado.
 
 Toda frase que usa a leitura "acrescenta" diz, nela mesma, que a escolhida não venceu o histórico de republicações
 (pedido de Roberto de 25/12/2026, item 3c)."""
@@ -390,3 +391,178 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         "",
     ]  # fmt: skip
     return "\n".join(linhas)
+
+
+# ---- o relatório curto, escrito depois do resultado ----
+
+
+def acertos_esperados(empresa_anos: int, em_alerta: int, eventos: int, vezes: float) -> float:
+    """Quantos eventos cairiam em alerta, em média, se quem está em alerta tivesse `vezes` a chance das outras. Com 1,
+    é o sorteio."""
+    parte = em_alerta / empresa_anos
+    return eventos * vezes * parte / (vezes * parte + 1 - parte)
+
+
+def _quedas(celulas: Sequence[Mapping[str, Any]]) -> dict[str, Mapping[str, Any]]:
+    return {c["regra"]: c for c in celulas if c["desfecho"] == "queda"}
+
+
+def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números; a lista das que não valem no resultado."""
+    antes, depois = _quedas(res["escolha"]["medidas"]["celulas"]), _quedas(res["medida"]["medidas"]["celulas"])
+    historico, boba = depois["historico"], depois["regra_boba"]
+    exercicios = [p for p in res["universo"]["por_exercicio"] if p["exercicio"] >= res["medida"]["exercicios"][0]]
+    provas = {
+        "a escolhida é a R2a": res["escolha"]["escolhida"] == "r2a",
+        "nenhuma leitura, com as quatro contas sem cumprir": res["leitura"] == "nenhuma"
+        and not any(res["condicoes"].values()),
+        "a escolhida acertou menos de 5": depois["r2a"]["eventos_em_alerta"] == "menos de 5",
+        "em 2010 a 2016 o histórico acertou mais que as três candidatas e que o sorteio": antes["historico"]["precisao"]
+        > max(antes[c]["precisao"] for c in ("r2a", "c1", "d1", "regra_boba"))
+        and antes["historico"]["precisao"] > antes["historico"]["taxa_de_base"],
+        "em 2018 a 2022 o histórico acertou menos que o sorteio": historico["precisao"] < historico["taxa_de_base"],
+        "em 2018 a 2022 a regra boba acertou mais que o sorteio": boba["precisao"] > boba["taxa_de_base"],
+        "em cada exercício da medida havia mais companhias com histórico do que lugares na lista": all(
+            p["ja_republicaram"] > p["orcamento"] for p in exercicios
+        ),
+    }
+    return [k for k, vale in provas.items() if not vale]
+
+
+def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], lang: str) -> str:
+    """O relatório curto, com os números do resultado e, da simulação da ficha, a chance de cada leitura com a escolhida
+    em 3 vezes."""
+    escolhida = res["escolha"]["escolhida"]
+    [chance] = [c for c in simulacao if c["candidata"] == escolhida and c["efeito"] == 3.0]
+    x, m = res["execucao"], res["medida"]["medidas"]["celulas"]
+    antes, depois = _quedas(res["escolha"]["medidas"]["celulas"]), _quedas(m)
+    exercicios = [p for p in res["universo"]["por_exercicio"] if p["exercicio"] >= res["medida"]["exercicios"][0]]
+    r2a, base = depois["r2a"], depois["r2a"]["taxa_de_base"]
+    esperado = {k: acertos_esperados(r2a["empresa_anos"], r2a["em_alerta"], r2a["eventos"], k) for k in (1, 2, 3)}
+    ja, lugares = [p["ja_republicaram"] for p in exercicios], [p["orcamento"] for p in exercicios]
+    n = {
+        "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{x['commit'][:7]}`",
+        "avaliadas": _i(res["universo"]["empresa_anos"], lang), "com": _i(res["universo"]["com_a_medida"], lang),
+        **{f"{r}_{k}": _i(antes[r][c], lang) for r in ("r2a", "c1", "d1", "historico")
+           for k, c in (("n", "em_alerta"), ("q", "eventos_em_alerta"))},
+        "r2a_p": _pct(antes["r2a"]["precisao"], lang), "sorteio_antes": _pct(antes["r2a"]["taxa_de_base"], lang),
+        "h_p": _pct(antes["historico"]["precisao"], lang), "h_total": _i(antes["historico"]["eventos"], lang),
+        "h_vezes": _num(antes["historico"]["precisao"] / antes["historico"]["taxa_de_base"], lang, 1),
+        "h_falsos": _num(antes["historico"]["alarmes_por_acerto"], lang, 1),
+        "s_falsos": _num((1 - antes["historico"]["taxa_de_base"]) / antes["historico"]["taxa_de_base"], lang, 1),
+        "quedas": _i(r2a["eventos"], lang), "alertas": _i(r2a["em_alerta"], lang), "sorteio": _pct(base, lang),
+        "e1": _num(esperado[1], lang, 1), "e2": _num(esperado[2], lang, 1), "e3": _num(esperado[3], lang, 1),
+        "h2_n": _i(depois["historico"]["em_alerta"], lang), "h2_q": _i(depois["historico"]["eventos_em_alerta"], lang),
+        "h2_p": _pct(depois["historico"]["precisao"], lang),
+        "h2_falsos": _num(depois["historico"]["alarmes_por_acerto"], lang, 1),
+        "s2_falsos": _num((1 - base) / base, lang, 1),
+        "ja_menor": _i(min(ja), lang), "ja_maior": _i(max(ja), lang),
+        "lugares_menor": _i(min(lugares), lang), "lugares_maior": _i(max(lugares), lang),
+        "b_n": _i(depois["regra_boba"]["em_alerta"], lang), "b_q": _i(depois["regra_boba"]["eventos_em_alerta"], lang),
+        "b_p": _pct(depois["regra_boba"]["precisao"], lang),
+        **{f"sim_{q}": f"{_num(100 * chance[q], lang, 1)}%" for q in ("vence", "acrescenta", "nenhuma")},
+    }  # fmt: skip
+    r = RELATORIO[lang]
+    return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
+                      *("- " + p.format(**n) for p in r["pontos"]), ""])  # fmt: skip
+
+
+RELATORIO: dict[str, dict[str, Any]] = {
+    "pt": {
+        "titulo": "Relatório curto do {id}, versão {v}",
+        "aviso": "**exploratório, não registrado.** Gerado por `python -m chiocca.laboratorio.brasil.br_exp_003 "
+        "--documentos` a partir do resultado ([`BR-EXP-003-v2.json`](../resultados/BR-EXP-003-v2.json); "
+        "[documento](../resultados/BR-EXP-003-v2.md)), pela [ficha](../BR-EXP-003-v2.md) aprovada por Roberto em "
+        "25/12/2026. Não muda o v1, o v2, o estudo 2, a política de sinais nem o produto. Só agregados, sem nenhuma "
+        "lista de companhias. Um alerta não é acusação.",
+        "pontos": [
+            "**A pergunta:** com 10% das empresa-anos em alerta em cada exercício, alguma das três candidatas acha as "
+            "quedas melhor que a regra boba e que o histórico de republicações? A queda é a republicação que diminui o "
+            "patrimônio ou o lucro.",
+            "**Conferências antes de medir** (execução no commit {commit}): as entradas têm os SHA-256 da ficha; cada "
+            "sinal e cada alerta do v1 são os do estudo 1, nas {avaliadas} empresa-anos; a contagem das republicações "
+            "é a de `docs/republicacoes_numeros.json`; e os decis e o erro são os das funções da confirmação dos EUA. "
+            "{com} empresa-anos têm a DFP seguinte comparável.",
+            "**A escolha, em 2010 a 2016:** a R2a ficou na frente, com {r2a_q} quedas em {r2a_n} alertas ({r2a_p}). A "
+            "C1 teve {c1_q} em {c1_n}, e a D1, {d1_q} em {d1_n}. Um sorteio com o mesmo orçamento acertaria "
+            "{sorteio_antes}.",
+            "**A resposta: a R2a não venceu nem cumpriu a leitura intermediária.** Medida uma vez só, em 2018 a 2022, "
+            "ela pôs {alertas} empresa-anos em alerta e acertou menos de 5 das {quedas} quedas. Não apareceu ligação "
+            "dentro dos decis de alavancagem, e a precisão não passou a da regra boba nem a do histórico.",
+            "**O tamanho disso:** um sorteio com os mesmos {alertas} alertas acertaria, em média, {e1} quedas. Se quem "
+            "está em alerta tivesse o dobro da chance das outras, o esperado seria {e2}; com o triplo, {e3}. Menos de "
+            "5 fica longe das duas. Esta conta foi escrita depois do resultado, só para ajudar a ler o número.",
+            "**O que o histórico de republicações acertou sozinho:** em 2010 a 2016, {historico_q} das {h_total} "
+            "quedas, com {historico_n} alertas. É {h_p} de acerto, {h_vezes} vezes o do sorteio: {h_falsos} alarmes "
+            "falsos por acerto, contra {s_falsos}. Em 2018 a 2022, {h2_q} das {quedas}, com {h2_n} alertas: {h2_p}, "
+            "abaixo dos {sorteio} do sorteio, com {h2_falsos} alarmes falsos por acerto, contra {s2_falsos}. O que "
+            "funcionou no começo não se repetiu.",
+            "**Um motivo possível, que não foi testado:** em 2018 a 2022, de {ja_menor} a {ja_maior} companhias por "
+            "exercício já tinham republicado, para {lugares_menor} a {lugares_maior} lugares na lista. Pela ficha, "
+            "entram as mais endividadas delas.",
+            "**A regra boba** acertou {b_q} em {b_n} alertas ({b_p}), contra {sorteio} do sorteio. São poucos acertos, "
+            "e a ficha não pediu o erro dessa conta.",
+            "**O teste tinha pouca força, e isso estava escrito antes:** pela simulação da ficha, com a R2a em três "
+            "vezes, a chance de vencer era de {sim_vence}, a de só acrescentar (quando a escolhida não venceu o "
+            "histórico de republicações), de {sim_acrescenta}, e a de nenhuma das duas, de {sim_nenhuma}.",
+            "**Leitura:** pela leitura escrita antes, o v3 não parte da R2a. Por decisão de Roberto de 25/12/2026, o "
+            "v3 espera os dados novos.",
+            "**A republicação anual de 2018 a 2022 está gasta** (decisão de Roberto de 25/12/2026). O v1, o v2, a "
+            "regra boba, o histórico e a R2a já foram medidos contra ela. Nenhum outro sinal será.",
+            "**O que isto não diz:** republicar não prova irregularidade, e quem inflou o resultado e nunca corrigiu "
+            "conta como alarme falso. A C1 e a D1 não foram medidas em 2018 a 2022, e nada aqui fala delas nesses "
+            "exercícios. A R2a é uma das secundárias da confirmação dos EUA, e este resultado não muda aquela conta.",
+            "**A execução:** rodou uma vez, sem desvio da ficha. Antes, o programa foi ensaiado com as listas de "
+            "verdade e republicações sorteadas, sem ler nenhuma republicação de verdade.",
+        ],
+    },
+    "en": {
+        "titulo": "Short report of {id}, version {v}",
+        "aviso": "**exploratory, not registered.** Generated by `python -m chiocca.laboratorio.brasil.br_exp_003 "
+        "--documentos` from the result "
+        "([`BR-EXP-003-v2.json`](../../../../laboratorio/brasil/resultados/BR-EXP-003-v2.json); "
+        "[document](../results/BR-EXP-003-v2.md)), under the [card](../BR-EXP-003-v2.md) approved by Roberto on "
+        "2026-12-25. It does not change v1, v2, study 2, the signal policy or the product. Only aggregates, with no "
+        "list of companies. An alert is not an accusation.",
+        "pontos": [
+            "**The question:** with 10% of the company-years in alert in each fiscal year, does any of the three "
+            "candidates find the falls better than the naive rule and than the restatement history? The fall is the "
+            "restatement that reduces equity or net income.",
+            "**Checks before measuring** (run at commit {commit}): the inputs have the card's SHA-256; each signal and "
+            "each alert of v1 are those of study 1, in the {avaliadas} company-years; the restatement count is that of "
+            "`docs/republicacoes_numeros.json`; and the deciles and the error are those of the US confirmation's "
+            "functions. {com} company-years have a comparable next DFP.",
+            "**The choice, in 2010 to 2016:** R2a came first, with {r2a_q} falls in {r2a_n} alerts ({r2a_p}). C1 had "
+            "{c1_q} in {c1_n}, and D1, {d1_q} in {d1_n}. A draw on the same budget would hit {sorteio_antes}.",
+            "**The answer: R2a neither won nor met the intermediate reading.** Measured only once, in 2018 to 2022, it "
+            "put {alertas} company-years in alert and hit fewer than 5 of the {quedas} falls. No link appeared within "
+            "the leverage deciles, and its precision did not pass the naive rule's or the history's.",
+            "**The size of this:** a draw with the same {alertas} alerts would hit, on average, {e1} falls. If those "
+            "in alert had twice the others' chance, {e2} would be expected; with three times, {e3}. Fewer than 5 is "
+            "far from both. This calculation was written after the result, only to help read the number.",
+            "**What the restatement history got right on its own:** in 2010 to 2016, {historico_q} of the {h_total} "
+            "falls, with {historico_n} alerts. That is {h_p} of hits, {h_vezes} times the draw's: {h_falsos} false "
+            "alarms per hit, against {s_falsos}. In 2018 to 2022, {h2_q} of the {quedas}, with {h2_n} alerts: {h2_p}, "
+            "below the draw's {sorteio}, with {h2_falsos} false alarms per hit, against {s2_falsos}. What worked at "
+            "the start did not repeat.",
+            "**A possible reason, not tested:** in 2018 to 2022, {ja_menor} to {ja_maior} companies per fiscal year "
+            "had already restated, for {lugares_menor} to {lugares_maior} places on the list. Under the card, the most "
+            "indebted of them get in.",
+            "**The naive rule** hit {b_q} in {b_n} alerts ({b_p}), against the draw's {sorteio}. The hits are few, and "
+            "the card did not ask for the error of this calculation.",
+            "**The test had little power, and that was written beforehand:** by the card's simulation, with R2a at "
+            "three times, the chance of winning was {sim_vence}, that of only adding (when the chosen one did not beat "
+            "the restatement history), {sim_acrescenta}, and that of neither, {sim_nenhuma}.",
+            "**Reading:** by the reading written beforehand, v3 does not start from R2a. By Roberto's decision of "
+            "2026-12-25, v3 waits for the new data.",
+            "**The annual restatement of 2018 to 2022 is spent** (Roberto's decision of 2026-12-25). v1, v2, the naive "
+            "rule, the history and R2a have already been measured against it. No other signal will be.",
+            "**What this does not say:** a restatement does not prove an irregularity, and whoever inflated earnings "
+            "and never corrected them counts as a false alarm. C1 and D1 were not measured in 2018 to 2022, and "
+            "nothing here speaks of them in those fiscal years. R2a is one of the secondary measures of the US "
+            "confirmation, and this result does not change that one.",
+            "**The run:** it ran once, with no deviation from the card. Before that, the program was rehearsed with "
+            "the real lists and drawn restatements, without reading any real restatement.",
+        ],
+    },
+}

@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 174 |
+| no `chiocca-dados-privados` | 175 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **453** |
+| **Total** | **454** |
 
 ## Os perdidos
 
@@ -302,6 +302,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `data/armazem_mudanca5/pareceres.parquet` | regerável, refeito com o mesmo SHA-256 | `8b01317ad4502c9b1b3c8e1f47ba95871a668afbe1dce7eb4caad76a6a779ac3` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle` | no `chiocca-dados-privados` | `8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25` | Cópia completa do branch `dados-brutos` (git bundle, 457.645.253 bytes), com os 11 commits e os 618 objetos de antes da reescrita do histórico que Roberto decidiu em 25/12/2026 (BR-19). Tem os 167 originais com dado de pessoa. Restaurada por `git clone` em 25/12/2026: a mesma ponta (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), a mesma árvore e os mesmos objetos. Guardada no mesmo dia, antes da reescrita, pelo Git LFS. |
 | `data/armazem_mudanca5/versoes.parquet` | regerável, refeito com o mesmo SHA-256 | `8ea21b09c714a23c32d884684d9cda5fa06ef6ede47628468ebad5a28e7c39b2` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
+| `resultados/laboratorio/BR-EXP-003-v2/2026-12-25/BR-EXP-003-v2_empresa_anos.csv` | no `chiocca-dados-privados` | `9597575a316915b6310768936b7d0de35ce967babdf5e12ab1a813193052d483` | a tabela por empresa-ano do BR-EXP-003: a alavancagem, as três candidatas, as partes da D1, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2010 a 2022, sem a republicação do próprio exercício |
 | `resultados/base/2026-12-15/contas_2014.csv.gz` | no `chiocca-dados-privados` | `98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2014.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `historico/dados-brutos/2026-12-25/reescrita.json` | no `chiocca-dados-privados` | `9948e8b3ca7268aa84d07ddc80914cea2439652c523e77d9c4890f9dd4dff11a` | A tabela do commit antigo para o novo do `dados-brutos`, saída do script da reescrita (25/12/2026). |
 | `resultados/base/2026-12-15/contas_2023.csv.gz` | no `chiocca-dados-privados` | `9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2023.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |

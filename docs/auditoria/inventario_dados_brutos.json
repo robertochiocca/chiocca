@@ -6566,6 +6566,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "9597575a316915b6310768936b7d0de35ce967babdf5e12ab1a813193052d483",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-003-v2/2026-12-25/BR-EXP-003-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-003: a alavancagem, as três candidatas, as partes da D1, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2010 a 2022, sem a republicação do próprio exercício",
+    "en": "the company-year table of BR-EXP-003: the leverage, the three candidates, the parts of D1, whether the company had already restated and the alert of each rule in each company-year from 2010 to 2022, without the restatement of the fiscal year itself"
+   }
+  },
+  {
    "sha256": "96303bd9ab31cc8acc8c24a6492075da5a3e028bab4c279ad00325a5352eb5f9",
    "citado_em": [
     "docs/leitor_medida_f1_2.json"
