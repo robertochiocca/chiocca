@@ -396,9 +396,14 @@ def _visivel(n: int) -> bool:
     return n == 0 or n >= MINIMO
 
 
+# Com o total de eventos e de empresa-anos, a DR (ou o z e o erro) dá de volta uma contagem mascarada, também quando a
+# conta é feita dentro dos estratos: onde a contagem não sai, estes não saem.
+DEDUZEM = ("dr", "erro", "z", "intervalo_95")
+
+
 def _sem_a_diferenca(forma: Mapping[str, Any], principal: Mapping[str, Any]) -> dict[str, Any]:
-    """Uma forma sem a contagem que, menos a da principal, revelaria de 1 a 4 empresa-anos, e sem as taxas que a dariam
-    de volta."""
+    """Uma forma sem a contagem que, menos a da principal, revelaria de 1 a 4 empresa-anos, e sem as taxas e a DR que a
+    dariam de volta."""
     out = dict(forma)
     for total, parte in (("empresa_anos", "em_alerta"), ("eventos", "eventos_em_alerta")):
         if not all(isinstance(c[k], int) for c in (forma, principal) for k in (total, parte)):
@@ -406,7 +411,7 @@ def _sem_a_diferenca(forma: Mapping[str, Any], principal: Mapping[str, Any]) -> 
         dentro = abs(principal[parte] - forma[parte])
         fora = abs((principal[total] - principal[parte]) - (forma[total] - forma[parte]))
         if not (_visivel(dentro) and _visivel(fora)):
-            out |= {parte: None, "taxa_em_alerta": None, "taxa_fora_de_alerta": None}
+            out |= dict.fromkeys((parte, "taxa_em_alerta", "taxa_fora_de_alerta", *DEDUZEM))
     return out
 
 
@@ -428,8 +433,8 @@ def mede(u: pd.DataFrame, reamostragens: int, semente: int, fatores: Mapping[str
 
     def celula(am: Amostra, c: Conta, valor: float, d: np.ndarray, de_fora: int) -> dict[str, Any]:
         contagens, resumo = _contagens(am, c, len(am.inicio)), _resumo(valor, d, fatores)
-        if c[2] == JUNTAS and contagens["taxa_em_alerta"] is None:  # a DR simples revelaria a contagem mascarada
-            resumo = {k: v if k == "estado" else None for k, v in resumo.items()}
+        if contagens["taxa_em_alerta"] is None:
+            resumo |= dict.fromkeys(DEDUZEM)
         return {"regra": c[0], "desfecho": c[1], "comparacao": c[2], **contagens, "estratos_fora": int(de_fora),
                 **resumo}  # fmt: skip
 

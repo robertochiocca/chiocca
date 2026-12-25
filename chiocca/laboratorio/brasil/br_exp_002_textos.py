@@ -117,6 +117,8 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "{r} reamostragens de companhias que refazem os decis (semente {s}), e z é a DR dividida pelo erro. É ligado "
         "se z passa de 1,645 mesmo dividido pelo maior fator, e não ligado se não passa nem dividido pelo menor (os "
         "fatores estão adiante).",
+        "sem_a_dr": "Na forma com —, a contagem e a DR não aparecem: comparadas com as da primeira, deixariam deduzir "
+        "uma contagem de 1 a 4. A leitura dessa forma está na tabela e conta como as outras.",
         "sem_decis": "Sem os decis",
         "sem_decis_nota": "A mesma conta sem separar pelo endividamento: com todas as empresa-anos juntas, como na "
         "seção 7.2 do pré-registro do estudo 2, e dentro de cada exercício.",
@@ -195,6 +197,8 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "is that of {r} company resamples that recompute the deciles (seed {s}), and z is the DR divided by the error. "
         "It is linked if z passes 1.645 even divided by the largest factor, and not linked if it does not pass even "
         "divided by the smallest (the factors are further on).",
+        "sem_a_dr": "In the way with —, the count and the DR do not appear: compared with those of the first, they "
+        "would let one deduce a count of 1 to 4. The reading of that way is in the table and counts like the others.",
         "sem_decis": "Without the deciles",
         "sem_decis_nota": "The same calculation without separating by leverage: with all the company-years together, "
         "as in section 7.2 of the study 2 pre-registration, and within each fiscal year.",
@@ -340,6 +344,7 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         "",
         r["fora_nota"],
         "",
+        *([r["sem_a_dr"], ""] if any(c["dr"] is None for c in res["formas_da_principal"]) else []),
         f"## {r['sem_decis']}",
         "",
         r["sem_decis_nota"],

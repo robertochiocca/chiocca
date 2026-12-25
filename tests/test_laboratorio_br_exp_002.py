@@ -307,19 +307,39 @@ def test_a_mascara_esconde_a_contagem_e_o_que_a_revelaria(monkeypatch: pytest.Mo
     assert quedas["eventos_em_alerta"] == 9 and quedas["taxa_em_alerta"] == 9 / 20
     _, medido = x.mede(u, 30, 1, FATORES)
     por = {(m["regra"], m["desfecho"], m["comparacao"]): m for m in medido["medidas"]["celulas"]}
-    simples = por[x.V1, x.SO_AUMENTO, x.JUNTAS]
-    assert simples["dr"] is simples["z"] is simples["erro"] is simples["intervalo_95"] is None and simples["estado"]
-    assert por[x.V1, x.QUEDA, x.JUNTAS]["dr"] is not None
+    for comparacao in (x.JUNTAS, x.NO_EXERCICIO, x.DECIS):  # a DR dentro dos estratos também deixaria deduzir as 3
+        for desfecho in (x.SO_AUMENTO, x.JUNTOS):
+            m = por[x.V1, desfecho, comparacao]
+            assert [m[k] for k in x.DEDUZEM] == [None] * 4 and m["estado"], (desfecho, comparacao)
+        assert por[x.V1, x.QUEDA, comparacao]["dr"] is not None
+    for m in por.values():
+        assert (m["dr"] is None) == (m["taxa_em_alerta"] is None)
+
+
+def test_a_dr_dentro_dos_estratos_deixa_deduzir_uma_contagem_pequena() -> None:
+    """Por que a DR sai junto com a contagem: com o total de eventos e de empresa-anos, a conta de trás para a frente
+    dá a contagem mascarada, mesmo com a DR dentro de cada exercício."""
+    rng = np.random.default_rng(3)
+    ex = np.repeat(np.arange(2010, 2020), 400)
+    alerta, evento = rng.uniform(size=4000) < 0.1, rng.uniform(size=4000) < 0.012
+    evento &= ~alerta
+    evento[np.flatnonzero(alerta)[[5, 90, 200]]] = True  # 3 em alerta
+    dr = sum((ex == a).mean() * (evento[(ex == a) & alerta].mean() - evento[(ex == a) & ~alerta].mean())
+             for a in range(2010, 2020))  # fmt: skip
+    dentro, fora = int(alerta.sum()), int((~alerta).sum())
+    assert round((dr + evento.sum() / fora) / (1 / dentro + 1 / fora)) == 3
 
 
 def test_uma_forma_nao_revela_pela_diferenca_com_a_principal() -> None:
     """169 quedas contra 166 com a folga: se 100 e 98 estão em alerta, a diferença diria que 2 das 3 estavam."""
-    taxas = {"taxa_em_alerta": 0.1, "taxa_fora_de_alerta": 0.1}
+    taxas = {"taxa_em_alerta": 0.1, "taxa_fora_de_alerta": 0.1, "dr": 0.01, "erro": 0.01, "z": 1.0,
+             "intervalo_95": [-0.01, 0.03], "estado": x.NAO_LIGADO}  # fmt: skip
     principal = {"empresa_anos": 1000, "em_alerta": 500, "eventos": 169, "eventos_em_alerta": 100, **taxas}
     for em_alerta in (98, 97, 100):  # 2 e 1; 3 e 0; 0 e 3
         forma = {**principal, "eventos": 166, "eventos_em_alerta": em_alerta}
-        assert x._sem_a_diferenca(forma, principal) == {**forma, "eventos_em_alerta": None, "taxa_em_alerta": None,
-                                                        "taxa_fora_de_alerta": None}  # fmt: skip
+        somem = ("eventos_em_alerta", "taxa_em_alerta", "taxa_fora_de_alerta", *x.DEDUZEM)
+        assert x._sem_a_diferenca(forma, principal) == {**forma, **dict.fromkeys(somem)}
+        assert x._sem_a_diferenca(forma, principal)["estado"] == x.NAO_LIGADO  # a leitura continua à vista
     longe = {**principal, "empresa_anos": 965, "em_alerta": 480}  # 20 e 15 erros de escala
     assert x._sem_a_diferenca(longe, principal) == longe and x._sem_a_diferenca(principal, principal) == principal
     perto = {**principal, "empresa_anos": 965, "em_alerta": 468}  # 32 e 3
@@ -356,6 +376,20 @@ def test_o_resultado_e_publicavel_e_o_documento_vale_para_qualquer_leitura(
             assert "fraud" not in (pt + en).lower() and "None" not in pt and "{" not in pt + en
             assert "| None" not in en and "nan" not in (pt + en).split()
     assert "Exploratório, não registrado" in pt and "Exploratory, not registered" in en
+
+
+def test_o_documento_explica_a_forma_sem_a_dr(com_efeito: tuple[list[str], dict[str, Any], pd.DataFrame]) -> None:
+    com = copy.deepcopy(_completo(com_efeito[1]))
+    com["formas_da_principal"][2] |= dict.fromkeys(("eventos_em_alerta", "taxa_em_alerta", *x.DEDUZEM))
+    sem = copy.deepcopy(com)
+    for f in sem["formas_da_principal"]:
+        f |= {k: 0.01 if f[k] is None else f[k] for k in ("dr", "erro", "z")} | {"intervalo_95": [0.0, 0.02]}
+    for lang in ("pt", "en"):
+        nota = textos.ROTULOS[lang]["sem_a_dr"]
+        assert nota in x.documento(com, lang) and nota not in x.documento(sem, lang)
+        (linha,) = [y for y in x.documento(com, lang).splitlines() if y.startswith("| ") and "0,5%" in y or "0.5%" in y]
+        assert linha.count("—") == 4 and textos.NOMES[lang][com["formas_da_principal"][2]["estado"]] in linha
+    assert numeros(x.documento(com, "pt"), "pt") == numeros(x.documento(com, "en"), "en")
 
 
 def test_a_descricao_nao_traz_leitura(com_efeito: tuple[list[str], dict[str, Any], pd.DataFrame]) -> None:
