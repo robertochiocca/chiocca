@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
+import json
 import re
 import subprocess
 import sys
@@ -74,6 +76,29 @@ def test_totais_do_dados_brutos_conferem_com_o_manifesto_do_branch(inv: dict) ->
     assert db["bytes"] <= 10**9
 
 
+def test_o_ambiente_guardado_e_o_das_listas_lacradas(inv: dict) -> None:
+    """Decisão de Roberto de 25/12/2026: o Python e os pacotes guardados são os que as duas listas lacradas
+    registraram, um arquivo por pacote da trava, e o ensaio refez o estudo 1 inteiro."""
+    amb = inv["ambiente"]
+    for nome in ("estudo_2_lista_lacrada", "motor_v2_lista_lacrada"):
+        lista = json.loads((inv_mod.RAIZ / "docs" / f"{nome}.json").read_text(encoding="utf-8"))
+        assert lista["python"] == amb["python"], nome
+        assert lista["requirements_lock_sha256"] == amb["requirements_lock_sha256"], nome
+    guardados = [r for r in inv_mod.manifesto_dados_brutos() if f": {amb['pasta']}" in r["onde"]]
+    assert len(guardados) == amb["arquivos"] and sum(int(r["bytes"]) for r in guardados) == amb["bytes"]
+    pacotes = [r["arquivo"] for r in guardados if f": {amb['pasta']}pacotes/" in r["onde"]]
+    assert len(pacotes) == amb["pacotes"]
+    assert any(f"-{amb['python']}+" in r["arquivo"] for r in guardados)
+    lock = inv_mod.RAIZ / "requirements-lock.txt"
+    if hashlib.sha256(lock.read_bytes()).hexdigest() == amb["requirements_lock_sha256"]:  # a trava pode mudar depois
+        travados = re.findall(r"^([A-Za-z0-9_.-]+)==(\S+)", lock.read_text(encoding="utf-8"), re.M)
+        esperados = {(re.sub(r"[-_.]+", "_", n).lower(), v) for n, v in travados}
+        achados = {(re.sub(r"[-_.]+", "_", p.split("-")[0]).lower(), p.split("-")[1]) for p in pacotes}
+        assert achados == esperados and len(travados) == amb["pacotes"]
+    ensaio = amb["ensaio"]
+    assert ensaio["iguais"] == ensaio["comparadas"] and ensaio["resultado_por_companhia_com_o_sha256_registrado"]
+
+
 def test_manifesto_do_dados_brutos_tem_as_colunas_da_decisao() -> None:
     texto = inv_mod.do_branch(inv_mod.RAIZ, "dados-brutos", "manifesto.csv")
     colunas = next(csv.reader(io.StringIO(texto)))
@@ -105,7 +130,7 @@ def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
     r = db["reescrita"]
     novos = [c["novo"] for c in r["commits"]]
     antigos = [c["antigo"] for c in r["commits"]]
-    assert db["commit"] == r["ponta_nova"] == novos[-1] and r["ponta_antiga"] == antigos[-1]
+    assert r["ponta_nova"] == novos[-1] and r["ponta_antiga"] == antigos[-1]
     assert len(set(novos) | set(antigos)) == 2 * len(r["commits"])
     # a ponta já não tinha os originais; nos commits de antes, a diferença é só deles
     assert r["commits"][-1]["arquivos_antes"] == r["commits"][-1]["arquivos_depois"]
@@ -121,7 +146,8 @@ def test_a_reescrita_do_dados_brutos_de_25_12_2026(inv: dict) -> None:
     log = inv_mod._git(inv_mod.RAIZ, "rev-list", "--reverse", ponta)
     assert log is not None
     commits = log.decode().split()
-    assert commits[: len(novos)] == novos and not set(commits) & set(antigos)
+    # o branch voltou a só receber acréscimos: o commit do inventário vem depois da ponta da reescrita, ou é ela
+    assert commits[: len(novos)] == novos and commits[-1] == db["commit"] and not set(commits) & set(antigos)
     arvore = inv_mod._git(inv_mod.RAIZ, "rev-parse", f"{r['ponta_nova']}^{{tree}}")
     assert arvore is not None and arvore.decode().strip() == r["arvore_da_ponta"]
     for c in r["commits"]:

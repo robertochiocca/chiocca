@@ -595,6 +595,13 @@ TEXTO: dict[str, dict[str, Any]] = {
             "(seção abaixo) e os dados da SEC (abaixo), estão no repositório privado `chiocca-dados-privados` (commit "
             "`{commit}`), e o manifesto diz onde."
         ),
+        "ambiente": (
+            "- **O ambiente Python**: por decisão de Roberto de 25/12/2026, o Python {python} e os {pacotes} pacotes "
+            "do `requirements-lock.txt` (SHA-256 `{lock}`) estão no `chiocca-dados-privados`, em `{pasta}`: {arquivos} "
+            "arquivos, {bytes} bytes, já contados acima. No mesmo dia, num ambiente novo montado só com essas cópias, "
+            "`{comando}` refez o estudo 1: {iguais} de {comparadas} folhas comparadas iguais, e o resultado por "
+            "companhia com o SHA-256 registrado. Nenhuma lista lacrada foi refeita."
+        ),
         "sec": (
             "- **Dados da SEC**: no `chiocca-dados-privados`, pelo Git LFS, por decisão de Roberto. São {arquivos} "
             "arquivos, {bytes} bytes: os {fsds} trimestres do FSDS ({fsds_bytes} bytes), guardados em {guardado}, e o "
@@ -789,6 +796,13 @@ TEXTO: dict[str, dict[str, Any]] = {
             "ones (section below) and the SEC data (below), are in the private repository `chiocca-dados-privados` "
             "(commit `{commit}`), and the manifest says where."
         ),
+        "ambiente": (
+            "- **The Python environment**: by Roberto's decision of 2026-12-25, Python {python} and the {pacotes} "
+            "packages of `requirements-lock.txt` (SHA-256 `{lock}`) are in `chiocca-dados-privados`, in `{pasta}`: "
+            "{arquivos} files, {bytes} bytes, already counted above. On the same day, in a new environment built only "
+            "from these copies, `{comando}` redid study 1: {iguais} of {comparadas} compared leaves equal, and the "
+            "per-company result with the registered SHA-256. No sealed list was redone."
+        ),
         "sec": (
             "- **SEC data**: in `chiocca-dados-privados`, through Git LFS, by Roberto's decision. They are {arquivos} "
             "files, {bytes} bytes: the {fsds} FSDS quarters ({fsds_bytes} bytes), kept on {guardado}, and the EDGAR "
@@ -953,7 +967,7 @@ def _conferencia(item: Mapping[str, Any], lang: str) -> str:
 
 def documento(inv: Mapping[str, Any], lang: str) -> str:
     t, r = TEXTO[lang], ROTULOS[lang]
-    db, pv, sec = inv["dados_brutos"], inv["privados"], inv["sec"]
+    db, pv, amb, sec = inv["dados_brutos"], inv["privados"], inv["ambiente"], inv["sec"]
     itens = list(inv["itens"])
     por = {s: [i for i in itens if i["situacao"] == s] for s in SITUACOES}
     linhas = [t["titulo"].format(data=_d(inv["data"], lang)), "",
@@ -980,6 +994,17 @@ def documento(inv: Mapping[str, Any], lang: str) -> str:
         t["gerados_db"].format(n=_n(db["gerados"], lang)),
         t["iguais"].format(total=_n(copias, lang), iguais=_n(iguais, lang), diferentes=_n(copias - iguais, lang)),
         t["privados"].format(arquivos=_n(pv["arquivos"], lang), bytes=_n(pv["bytes"], lang), commit=pv["commit"]),
+        t["ambiente"].format(
+            python=amb["python"],
+            pacotes=_n(amb["pacotes"], lang),
+            lock=amb["requirements_lock_sha256"],
+            pasta=amb["pasta"],
+            arquivos=_n(amb["arquivos"], lang),
+            bytes=_n(amb["bytes"], lang),
+            comando=amb["ensaio"]["comando"],
+            iguais=_n(amb["ensaio"]["iguais"], lang),
+            comparadas=_n(amb["ensaio"]["comparadas"], lang),
+        ),
         t["sec"].format(
             arquivos=_n(sec["arquivos"], lang),
             bytes=_n(sec["bytes"], lang),

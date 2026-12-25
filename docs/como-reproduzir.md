@@ -22,7 +22,7 @@ Ficha de alerta: qual sinal disparou, com qual número e de qual conta da DFP
 
 ## Dependências
 
-O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, inclusive as transitivas, estão travadas em [`requirements-lock.txt`](../requirements-lock.txt) (gerado por `scripts/gerar_lock.py`), e o CI instala a partir dele. O projeto exige Python 3.12 ou mais, porque o numpy 2.5.3 não tem distribuição para Python 3.11; o CI roda em 3.12 e 3.13. A API (Fase D) usa FastAPI, Pydantic e uvicorn, fixados no `pyproject.toml` como as demais dependências; os testes da API usam o httpx.
+O estudo 1 foi gerado com pandas 3.0.5 e numpy 2.5.3. Todas as dependências, inclusive as transitivas, estão travadas em [`requirements-lock.txt`](../requirements-lock.txt) (gerado por `scripts/gerar_lock.py`), e o CI instala a partir dele. O projeto exige Python 3.12 ou mais, porque o numpy 2.5.3 não tem distribuição para Python 3.11; o CI roda em 3.12 e 3.13. O Python das duas listas lacradas (3.13.18) e os pacotes exatos do arquivo estão guardados no `chiocca-dados-privados` desde 25/12/2026, e o estudo 1 foi refeito no mesmo dia só com essas cópias ([inventário](auditoria/inventario-dados-brutos.md)). A API (Fase D) usa FastAPI, Pydantic e uvicorn, fixados no `pyproject.toml` como as demais dependências; os testes da API usam o httpx.
 
 ## O que vale hoje (15/12/2026)
 

@@ -202,3 +202,13 @@ Used only in descriptive analysis (a) of [`docs/en/results.md`](results.md), don
 
 - **IPE (open data):** `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_<ano>.zip`, from 2010 to 2024, downloaded by `python -m chiocca.dados baixar-ipe` on 2026-11-12, with size and SHA256 in the manifest (`data/manifesto_brutos.csv`). Each file has `ipe_cia_aberta_<ano>.csv`, with one line per filing (protocol and version) made in the year: CVM code without leading zeros, category, type, subject, filing date, protocol, version and the document link on ENET. Only this metadata is used; the content of the documents is not downloaded.
 - **DFP and ITR indexes for the monitor:** `dfp_cia_aberta_<ano>.csv` and `itr_cia_aberta_<ano>.csv`, read by byte ranges (HTTP Range) from inside `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/<DFP|ITR>/DADOS/<dfp|itr>_cia_aberta_<ano>.zip`; the server answered with `accept-ranges: bytes` on 2026-11-12.
+
+## 2026-12-25 · The material fact notices of the autopsy draft and the kept Python environment
+
+- **Material fact notices of Americanas (CVM code 20990):** from ENET, through the address the CVM's IPE index gives for each filing, downloaded on 2026-12-25 for the autopsy draft (item 9 of Roberto's plan of 2026-12-25), which is not published. All were filed by 2024-12-31, inside the seal. The PDFs carry people's names: they stay only in `chiocca-dados-privados`, in `cvm/ipe-documentos/2026-12-25/`, with one row each in the `dados-brutos` manifest.
+  - 2023-01-11, filing 1049072: SHA256 `9b99e2874f697a72c109a7651f30116c9b5baa52a98adafb495fb3ede91f0980`.
+  - 2023-01-19, filing 1050925: SHA256 `c2e365d36c36e3eee84e4ec2d88736bd430212ae3aad91cbca9a0915b4b08673`.
+  - 2023-06-13, filing 1112823, version 2: SHA256 `7a7101757391bf289d0eb159bab719d279bcf5cd3f80e9e9a917f9c5e5cf9117`.
+  - 2024-07-16, filing 1260378, version 2: SHA256 `8a12832b0183b19f82a759b3f9ced9ccb825c24c6c257c0c83cc44fe85f7ec49`.
+- **Python 3.13.18:** the official source code, with its signature (`https://www.python.org/ftp/python/3.13.18/`), and the ready-made distribution the environment uses, from the python-build-standalone project, checked against the SHA-256 list the project itself publishes. Downloaded on 2026-12-25.
+- **The 38 packages of `requirements-lock.txt`:** from PyPI, downloaded on 2026-12-25, each with a SHA-256 equal to the one PyPI publishes. Python and the packages are in `chiocca-dados-privados`, in `ferramentas/2026-12-25/`; the address, time and SHA-256 of each file are in the `dados-brutos` manifest, and the rehearsal is in the [inventory](audit/raw-data-inventory.md).

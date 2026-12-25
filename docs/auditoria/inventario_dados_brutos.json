@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "2aa2ebcb3728b76302edbada74d7227bf5e2f009",
+  "commit": "bac1654721dce581ed5796ea5e3e03ba04120339",
   "arquivos": 399,
   "bytes": 138136534,
   "maior": {
@@ -102,9 +102,27 @@
   }
  },
  "privados": {
-  "commit": "30f2d4513016d6bdee4e83134a9cbbac32267085",
-  "arquivos": 338,
-  "bytes": 5935021264
+  "commit": "8d400c24e5896e3a4a5afdffb5cdf2e0047bb06a",
+  "arquivos": 384,
+  "bytes": 6137359718
+ },
+ "ambiente": {
+  "data": "2026-12-25",
+  "decisao": "Roberto, 25/12/2026",
+  "pasta": "ferramentas/2026-12-25/",
+  "python": "3.13.18",
+  "requirements_lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "pacotes": 38,
+  "arquivos": 42,
+  "bytes": 201789326,
+  "ensaio": {
+   "comando": "python -m chiocca.reproducao_estudo_1 conferir",
+   "inicio_utc": "2026-12-25T07:25:07+00:00",
+   "fim_utc": "2026-12-25T07:37:44+00:00",
+   "comparadas": 3884,
+   "iguais": 3884,
+   "resultado_por_companhia_com_o_sha256_registrado": true
+  }
  },
  "sec": {
   "arquivos": 69,

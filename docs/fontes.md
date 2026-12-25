@@ -200,3 +200,13 @@ Usado só na análise descritiva (a) de [`docs/resultados.md`](resultados.md), f
 
 - **IPE (dados abertos):** `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/IPE/DADOS/ipe_cia_aberta_<ano>.zip`, de 2010 a 2024, baixados por `python -m chiocca.dados baixar-ipe` em 12/11/2026, com tamanho e SHA256 no manifesto (`data/manifesto_brutos.csv`). Cada arquivo tem `ipe_cia_aberta_<ano>.csv`, com uma linha por entrega (protocolo e versão) feita no ano: código CVM sem zeros à esquerda, categoria, tipo, assunto, data de entrega, protocolo, versão e link do documento no ENET. Só esses metadados são usados; o conteúdo dos documentos não é baixado.
 - **Índices de DFP e ITR para o monitor:** `dfp_cia_aberta_<ano>.csv` e `itr_cia_aberta_<ano>.csv`, lidos por faixas de bytes (HTTP Range) de dentro de `https://dados.cvm.gov.br/dados/CIA_ABERTA/DOC/<DFP|ITR>/DADOS/<dfp|itr>_cia_aberta_<ano>.zip`; o servidor respondeu com `accept-ranges: bytes` em 12/11/2026.
+
+## 25/12/2026 · Os fatos relevantes do rascunho da autópsia e o ambiente Python guardado
+
+- **Fatos relevantes da Americanas (código CVM 20990):** do ENET, pelo endereço que o índice IPE da CVM dá para cada entrega, baixados em 25/12/2026 para o rascunho da autópsia (item 9 do plano de Roberto de 25/12/2026), que não está publicado. Foram todos entregues até 31/12/2024, dentro do lacre. Os PDFs trazem nome de pessoa: ficam só no `chiocca-dados-privados`, em `cvm/ipe-documentos/2026-12-25/`, com uma linha para cada um no manifesto do `dados-brutos`.
+  - 11/01/2023, protocolo 1049072: SHA256 `9b99e2874f697a72c109a7651f30116c9b5baa52a98adafb495fb3ede91f0980`.
+  - 19/01/2023, protocolo 1050925: SHA256 `c2e365d36c36e3eee84e4ec2d88736bd430212ae3aad91cbca9a0915b4b08673`.
+  - 13/06/2023, protocolo 1112823, versão 2: SHA256 `7a7101757391bf289d0eb159bab719d279bcf5cd3f80e9e9a917f9c5e5cf9117`.
+  - 16/07/2024, protocolo 1260378, versão 2: SHA256 `8a12832b0183b19f82a759b3f9ced9ccb825c24c6c257c0c83cc44fe85f7ec49`.
+- **Python 3.13.18:** o código-fonte oficial, com a assinatura (`https://www.python.org/ftp/python/3.13.18/`), e a distribuição pronta que o ambiente usa, do projeto python-build-standalone, conferida com a lista de SHA-256 que o próprio projeto publica. Baixados em 25/12/2026.
+- **Os 38 pacotes do `requirements-lock.txt`:** do PyPI, baixados em 25/12/2026, cada um com o SHA-256 igual ao que o PyPI publica. O Python e os pacotes ficam no `chiocca-dados-privados`, em `ferramentas/2026-12-25/`; o endereço, a hora e o SHA-256 de cada arquivo estão no manifesto do `dados-brutos`, e o ensaio, no [inventário](auditoria/inventario-dados-brutos.md).
