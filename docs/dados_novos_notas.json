@@ -1,0 +1,576 @@
+{
+ "o_que_e": "a amostra sorteada das notas explicativas para medir quanto o leitor em uso consegue ler; nenhum alerta, sinal ou candidata, e nada cruzado com desfecho",
+ "gerado_por": "python -m chiocca.v2.dados_novos_notas",
+ "regra": "as 100 DFPs de menor SHA-256 de 'semente|número do documento'",
+ "semente": 20261225,
+ "populacao": 6108,
+ "exercicios": [
+  2010,
+  2022
+ ],
+ "ja_guardadas_antes": 0,
+ "amostra": [
+  {
+   "num_doc": "112942",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124527",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "53544",
+   "exercicio": 2015,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81939",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102549",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "6153",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "25161",
+   "exercicio": 2012,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "35483",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "72850",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "34524",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113131",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100659",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102133",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "15530",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "5718",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124204",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "14446",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81609",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "62677",
+   "exercicio": 2016,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45581",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113832",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102443",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "112673",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "62867",
+   "exercicio": 2016,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "54216",
+   "exercicio": 2015,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "35243",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "25337",
+   "exercicio": 2012,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "123741",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91118",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "80785",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113486",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91618",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81233",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "24125",
+   "exercicio": 2012,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "5582",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81006",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "80760",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "15936",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "35645",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "15852",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124580",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "71962",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "71995",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "123602",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "4936",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "112014",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100665",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "54741",
+   "exercicio": 2015,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "72665",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100662",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45167",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91684",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "53798",
+   "exercicio": 2015,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "53767",
+   "exercicio": 2015,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "72785",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "15309",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45626",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "63955",
+   "exercicio": 2016,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91955",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100776",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91515",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "44060",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "5658",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "34472",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "73112",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113781",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "71825",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "25249",
+   "exercicio": 2012,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "31321",
+   "exercicio": 2013,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "14868",
+   "exercicio": 2011,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "62601",
+   "exercicio": 2016,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100679",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102231",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "112193",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45116",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "5390",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124706",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "5383",
+   "exercicio": 2010,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102262",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81417",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102281",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "123329",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "71701",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "63449",
+   "exercicio": 2016,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45462",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45235",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124695",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91689",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "81733",
+   "exercicio": 2018,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "102745",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113111",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "24366",
+   "exercicio": 2012,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91004",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "100601",
+   "exercicio": 2020,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "45559",
+   "exercicio": 2014,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "73032",
+   "exercicio": 2017,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "112728",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "124277",
+   "exercicio": 2022,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "113298",
+   "exercicio": 2021,
+   "situacao": "guardada"
+  },
+  {
+   "num_doc": "91938",
+   "exercicio": 2019,
+   "situacao": "guardada"
+  }
+ ],
+ "contagem": {
+  "documentos": 100,
+  "situacoes": {
+   "guardada": 100,
+   "sem_o_grupo": 0,
+   "recusada": 0
+  },
+  "lidas": {
+   "n": 98,
+   "de": 100,
+   "parte": 0.98,
+   "intervalo_95": [
+    0.93,
+    0.994
+   ]
+  },
+  "nao_lidas_por_motivo": {
+   "PDF sem camada de texto (sem reconhecimento de texto em imagem)": 2
+  },
+  "lidas_com_o_texto_ilegivel": 1,
+  "paginas_na_mediana": 52.0,
+  "com_a_nota_de_partes_relacionadas": {
+   "n": 89,
+   "de": 100,
+   "parte": 0.89,
+   "intervalo_95": [
+    0.814,
+    0.937
+   ]
+  },
+  "sem_a_nota_mas_com_a_expressao_no_texto": 3,
+  "campos_do_item_18": {
+   "garantias": 27,
+   "montante": 78,
+   "perdas_incobraveis": "menos de 5",
+   "provisao_pcld": 9,
+   "saldos": 75,
+   "termos_e_condicoes": 73
+  },
+  "com_a_frase_sobre_condicoes_de_mercado": 19,
+  "risco_sacado": {
+   "com_mencao": 8,
+   "so_negada": "menos de 5"
+  },
+  "por_periodo": {
+   "2010-2013": {
+    "documentos": 24,
+    "lidas": 23,
+    "com_a_nota_de_partes_relacionadas": 20
+   },
+   "2014-2018": {
+    "documentos": 35,
+    "lidas": 34,
+    "com_a_nota_de_partes_relacionadas": 30
+   },
+   "2019-2022": {
+    "documentos": 41,
+    "lidas": 41,
+    "com_a_nota_de_partes_relacionadas": 39
+   }
+  }
+ }
+}

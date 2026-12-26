@@ -1,0 +1,2407 @@
+{
+ "titulo": {
+  "pt": "Americanas: o que os balanços mostravam oito meses antes",
+  "en": "Americanas: what the statements showed eight months earlier"
+ },
+ "data": "2022-04-30",
+ "texto": {
+  "pt": [
+   {
+    "tipo": "titulo",
+    "nivel": 1,
+    "trechos": [
+     {
+      "texto": "Americanas: o que os balanços mostravam oito meses antes",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Um alerta diz onde olhar; não é acusação.",
+      "forte": false,
+      "enfase": true,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Em 11/01/2023, a Americanas comunicou ao mercado \"inconsistências em lançamentos contábeis\" de cerca de R$ 20 bilhões. Este texto volta a 30/04/2022, mais de oito meses antes, e mostra só o que já era público naquele dia. O que mudou depois vem separado. As contas foram feitas em 2026, e as regras do motor foram escritas com o caso já conhecido: ninguém recebeu este alerta na época.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "resumo",
+    "blocos": [
+     {
+      "tipo": "paragrafo",
+      "trechos": [
+       {
+        "texto": "Em resumo",
+        "forte": true,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       [
+        {
+         "texto": "Um dos três sinais do motor estava em alerta: o M-score.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ],
+       [
+        {
+         "texto": "Os dois sinais que olham para os fornecedores e para a dívida, onde a companhia depois localizou o problema, não dispararam.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ],
+       [
+        {
+         "texto": "O alerta não separava a Americanas das outras: naquele ano, 369 das 597 companhias não financeiras avaliadas (61,8%) estavam em alerta.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "1. Os números como eram em 30/04/2022",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "São as demonstrações consolidadas de 2021, entregues em 24/02/2022 (",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": "DFP, documento 112049",
+      "forte": false,
+      "enfase": false,
+      "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112049"
+     },
+     {
+      "texto": "). O relatório do auditor não tinha ressalva.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Conta de 2021",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Valor declarado",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "Receita",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 22,7 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Lucro do ano",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 0,54 bilhão",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Caixa das operações",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 0,83 bilhão",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Dívida (empréstimos de curto e de longo prazo)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 12,3 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Fornecedores",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 8,6 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Patrimônio líquido",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 15,9 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Ativo total",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 44,5 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "A companhia teve lucro, mas as operações consumiram caixa. O Chiocca mostra essa diferença, sem regra de alerta. Em 2021, a companhia, que era só a B2W, recebeu as operações da Lojas Americanas. Por isso, o ano de 2020 na demonstração é de uma empresa bem menor, e toda comparação entre os dois anos mistura crescimento e fusão.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "2. O que cada sinal disse na época",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Sinal",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "O que ele pergunta",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Valor",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Dispara quando",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Disparou?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "M-score",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Oito índices juntos lembram os de empresas que manipularam o lucro (Beneish, 1999)?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−0,24",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "passa de −1,78",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Sim",
+        "forte": true,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Prazo dos fornecedores (DPO)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "A companhia passou a demorar muito mais para pagar?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "caiu 6,8 dias",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "sobe 28,9 dias ou mais",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Não",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Juro implícito",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "A despesa financeira é alta demais para a dívida declarada?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "CDI + 9,4 pontos",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "passa de CDI + 10 pontos",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Não",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Por que o M-score disparou.",
+      "forte": true,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": " A receita ficou 2,2 vezes maior, e as contas a receber, 3,8 vezes. Parte disso é a fusão. Mesmo com a Lojas Americanas de 2020 como base, a receita cresce 7% e as contas a receber dobram (2,1 vezes): o M-score cai para −0,96 e continua em alerta. Esta segunda conta foi feita depois do resultado e não é teste.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Por que os outros não dispararam.",
+      "forte": true,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": " O que a companhia declarava dever aos fornecedores cresceu um pouco menos que o custo das vendas, e o prazo caiu. O juro ficou 0,6 ponto abaixo do corte. Com a Lojas Americanas de 2020 como base, o prazo sobe 15,2 dias e o juro cai para CDI + 3,7 pontos: também sem alerta. Os dois sinais só enxergam a conta como foi declarada. (O CDI é o juro de referência entre os bancos.)",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "O Chiocca também leu as notas explicativas de 2021 e não encontrou menção a risco sacado, o financiamento de compras por bancos. A ausência de menção não prova a ausência da operação.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "3. Por onde o dinheiro passou em 2021",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "O mapa do dinheiro lê o fluxo de caixa do mesmo documento. Ele descreve, e não gera alerta. Passaram pela companhia R$ 11,6 bilhões:",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "lista",
+    "itens": [
+     [
+      {
+       "texto": "De onde veio:",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " R$ 5,5 bilhões de caixa que chegou com a fusão, R$ 3,9 bilhões tirados do saldo de caixa, R$ 2,1 bilhões de aplicações financeiras e só R$ 64 milhões de dívida nova, de ações e de outras entradas.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Para onde foi:",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " R$ 6,1 bilhões para a linha \"Liquidações\", do financiamento, R$ 2,5 bilhões para aquisições, R$ 1,5 bilhão para investimento, R$ 0,8 bilhão para as operações e R$ 0,7 bilhão para arrendamentos e ações em tesouraria.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ]
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "4. O que mudou depois",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Nada desta parte era público em 30/04/2022, e nada dela conta a favor do alerta daquela data.",
+      "forte": false,
+      "enfase": true,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Em 16/11/2023, a companhia entregou as demonstrações de 2022 (",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": "DFP, documento 132682",
+      "forte": false,
+      "enfase": false,
+      "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132682"
+     },
+     {
+      "texto": ") e, nelas, refez as de 2021. Mudaram 126 contas. As principais:",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Conta de 2021",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Valor refeito",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Diferença",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "Resultado do ano",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 6,2 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 6,8 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Patrimônio líquido",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 12,6 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 28,5 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Passivo circulante (vence em até um ano)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 43,0 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "+R$ 29,7 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Passivo não circulante",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 7,1 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 8,1 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Ativo total",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$ 37,5 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 7,0 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Caixa das operações",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 2,6 bilhões",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$ 1,7 bilhão",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Com os números refeitos, o M-score ficaria em −0,90 (em alerta), o juro implícito em CDI + 21,5 pontos (em alerta) e o prazo dos fornecedores subiria 10,0 dias (sem alerta).",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "5. A linha do tempo",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Data",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "O que a companhia entregou à CVM",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Documento",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "28/04/2021",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fato relevante: \"Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "858751",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=858751&numSequencia=383488&numVersao=2"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "24/02/2022",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "As demonstrações de 2021",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "DFP 112049",
+        "forte": false,
+        "enfase": false,
+        "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112049"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "11/01/2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fato relevante: \"foram detectadas inconsistências em lançamentos contábeis redutores da conta fornecedores\", com valores \"da dimensão de R$ 20 bilhões\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1049072",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1049072&numSequencia=573802&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "19/01/2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fatos relevantes: \"Ajuizamento de Recuperação Judicial\" e \"Deferimento do pedido de recuperação judicial\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1050720",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050720&numSequencia=575450&numVersao=1"
+       },
+       {
+        "texto": " e ",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       },
+       {
+        "texto": "1050925",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050925&numSequencia=575655&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "13/06/2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fato relevante, com números preliminares: contratos de verba de propaganda que \"teriam sido artificialmente criados para melhorar os resultados operacionais da Companhia\" (R$ 21,7 bilhões) e, dentro da conta fornecedores, \"Operações de financiamento de compras\" (R$ 18,4 bilhões) e \"de capital de giro\" (R$ 2,2 bilhões)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1112823",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1112823&numSequencia=637552&numVersao=2"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "16/11/2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "As demonstrações de 2022, com as de 2021 refeitas",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "DFP 132682",
+        "forte": false,
+        "enfase": false,
+        "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132682"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "19/12/2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fato relevante: \"Aprovação do Plano de Recuperação Judicial\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1175633",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1175633&numSequencia=700359&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "16/07/2024",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Fato relevante: \"As evidências apresentadas pelo Comitê confirmam a existência de fraude contábil, caracterizada, principalmente, por lançamentos indevidos na conta Fornecedores\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1260378",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1260378&numSequencia=785104&numVersao=2"
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "6. O que o Chiocca viu e o que não viu",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "lista",
+    "itens": [
+     [
+      {
+       "texto": "Viu:",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " um sinal em alerta mais de oito meses antes do fato relevante de 11/01/2023, e contas a receber que cresciam bem mais que a receita, com ou sem a fusão.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Acertou por outro motivo.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa e pela piora na qualidade dos ativos. Ele disparou principalmente pela receita e pelas contas a receber, em parte por causa da fusão.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Não viu a dívida.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " A companhia escreveu depois que a contabilização desses financiamentos \"não permitiu a correta determinação do grau de endividamento da Companhia ao longo do tempo\" (fato relevante de 13/06/2023). Os sinais de fornecedores e de juro ficaram quietos, como o pré-registro do estudo 1 previa.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Não disse o tamanho nem o começo do problema.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " A companhia, ainda como B2W, já tinha ficado em alerta em todos os exercícios de 2010 a 2020, menos o de 2018: um alerta que quase nunca apaga ajuda pouco.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Um caso não prova que o motor funciona.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " No estudo 1, ele acertou 7 de 13 casos, e o acaso acertaria 7,4.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ]
+    ]
+   }
+  ],
+  "en": [
+   {
+    "tipo": "titulo",
+    "nivel": 1,
+    "trechos": [
+     {
+      "texto": "Americanas: what the statements showed eight months earlier",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "An alert says where to look; it is not an accusation.",
+      "forte": false,
+      "enfase": true,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "On 11 January 2023, Americanas told the market about \"inconsistencies\" in accounting entries of about R$20 billion. This text goes back to 30 April 2022, more than eight months earlier, and shows only what was already public on that day. What changed later comes separately. The calculations were made in 2026, and the engine's rules were written with the case already known: nobody received this alert at the time.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "resumo",
+    "blocos": [
+     {
+      "tipo": "paragrafo",
+      "trechos": [
+       {
+        "texto": "In short",
+        "forte": true,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     },
+     {
+      "tipo": "lista",
+      "itens": [
+       [
+        {
+         "texto": "One of the engine's three signals was in alert: the M-score.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ],
+       [
+        {
+         "texto": "The two signals that look at suppliers and at debt, where the company later located the problem, did not fire.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ],
+       [
+        {
+         "texto": "The alert did not set Americanas apart from the others: that year, 369 of the 597 non-financial companies evaluated (61.8%) were in alert.",
+         "forte": false,
+         "enfase": false,
+         "link": null
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "1. The numbers as they were on 30 April 2022",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "These are the consolidated 2021 statements, filed on 24 February 2022 (",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": "DFP, document 112049",
+      "forte": false,
+      "enfase": false,
+      "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112049"
+     },
+     {
+      "texto": "). The auditor's report carried no qualification.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "2021 account",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Reported value",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "Revenue",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$22.7 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Net income",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$0.54 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Cash from operations",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$0.83 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Debt (short- and long-term borrowings)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$12.3 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Suppliers",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$8.6 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Equity",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$15.9 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Total assets",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$44.5 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "The company reported net income, but its operations consumed cash. Chiocca shows that gap, with no alert rule. In 2021 the company, until then only B2W, received the operations of Lojas Americanas. So the year 2020 in the statements is that of a much smaller company, and any comparison between the two years mixes growth and merger.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "2. What each signal said at the time",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Signal",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "What it asks",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Value",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Fires when it",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Fired?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "M-score",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Do eight ratios together resemble those of companies that manipulated earnings (Beneish, 1999)?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−0.24",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "goes above −1.78",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Yes",
+        "forte": true,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Days to pay suppliers (DPO)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Did the company start taking much longer to pay?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "fell 6.8 days",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "rises 28.9 days or more",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "No",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Implied interest",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Is the financial expense too high for the reported debt?",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "CDI + 9.4 points",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "goes above CDI + 10 points",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "No",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Why the M-score fired.",
+      "forte": true,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": " Revenue became 2.2 times larger, and receivables 3.8 times. Part of that is the merger. Even with Lojas Americanas' 2020 as the base, revenue grows 7% and receivables double (2.1 times): the M-score falls to −0.96 and stays in alert. This second calculation was made after the result and is not a test.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Why the others did not fire.",
+      "forte": true,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": " What the company reported it owed to suppliers grew a little less than the cost of sales, and the number of days fell. The interest was 0.6 of a point below the cutoff. With Lojas Americanas' 2020 as the base, the days rise by 15.2 and the interest falls to CDI + 3.7 points: no alert either. Both signals only see the account as it was reported. (CDI is Brazil's interbank rate.)",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Chiocca also read the notes to the 2021 statements and found no mention of \"risco sacado\" (supplier finance), the financing of purchases by banks. The absence of a mention does not prove the absence of the operation.",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "3. Where the money went in 2021",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "The money map reads the cash flow statement of the same document. It describes, and raises no alert. R$11.6 billion went through the company:",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "lista",
+    "itens": [
+     [
+      {
+       "texto": "Where it came from:",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " R$5.5 billion of cash that arrived with the merger, R$3.9 billion drawn from the cash balance, R$2.1 billion from financial investments and only R$64 million from new debt, shares and other inflows.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "Where it went:",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " R$6.1 billion to the line \"Liquidações\" (settlements), in financing, R$2.5 billion to acquisitions, R$1.5 billion to investment, R$0.8 billion to operations and R$0.7 billion to leases and treasury shares.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ]
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "4. What changed later",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "Nothing in this part was public on 30 April 2022, and nothing in it counts in favor of that date's alert.",
+      "forte": false,
+      "enfase": true,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "On 16 November 2023, the company filed its 2022 statements (",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     },
+     {
+      "texto": "DFP, document 132682",
+      "forte": false,
+      "enfase": false,
+      "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132682"
+     },
+     {
+      "texto": ") and, in them, restated those of 2021. 126 accounts changed. The main ones:",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "2021 account",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Restated value",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Difference",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": true
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "Net income (loss)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$6.2 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$6.8 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Equity",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$12.6 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$28.5 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Current liabilities (due within one year)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$43.0 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "+R$29.7 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Non-current liabilities",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$7.1 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$8.1 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Total assets",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "R$37.5 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$7.0 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "Cash from operations",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$2.6 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "−R$1.7 billion",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "paragrafo",
+    "trechos": [
+     {
+      "texto": "With the restated numbers, the M-score would be −0.90 (in alert), the implied interest CDI + 21.5 points (in alert), and the days to pay suppliers would rise by 10.0 (no alert).",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "5. The timeline",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "colunas": [
+     {
+      "trechos": [
+       {
+        "texto": "Date",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "What the company filed with the CVM",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     },
+     {
+      "trechos": [
+       {
+        "texto": "Document",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      "numero": false
+     }
+    ],
+    "linhas": [
+     [
+      [
+       {
+        "texto": "28 April 2021",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material fact: \"Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia\" (corporate reorganization)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "858751",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=858751&numSequencia=383488&numVersao=2"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "24 February 2022",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "The 2021 statements",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "DFP 112049",
+        "forte": false,
+        "enfase": false,
+        "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=112049"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "11 January 2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material fact: \"inconsistencies were detected in accounting entries that reduced the balance in the suppliers account\", \"in the magnitude of R$20 billion\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1049072",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1049072&numSequencia=573802&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "19 January 2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material facts: \"Ajuizamento de Recuperação Judicial\" and \"Deferimento do pedido de recuperação judicial\" (court-supervised reorganization filed and accepted)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1050720",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050720&numSequencia=575450&numVersao=1"
+       },
+       {
+        "texto": " and ",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       },
+       {
+        "texto": "1050925",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050925&numSequencia=575655&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "13 June 2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material fact, with preliminary numbers: advertising agreements \"artificially created to improve the Company's operating results\" (R$21.7 billion) and, inside the suppliers account, \"Purchase financing operations\" (R$18.4 billion) and \"Working capital financing operations\" (R$2.2 billion)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1112823",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1112823&numSequencia=637552&numVersao=2"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "16 November 2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "The 2022 statements, with those of 2021 restated",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "DFP 132682",
+        "forte": false,
+        "enfase": false,
+        "link": "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento=132682"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "19 December 2023",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material fact: \"Aprovação do Plano de Recuperação Judicial\" (reorganization plan approved)",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1175633",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1175633&numSequencia=700359&numVersao=1"
+       }
+      ]
+     ],
+     [
+      [
+       {
+        "texto": "16 July 2024",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "Material fact: \"The evidence presented by the Committee confirms the existence of accounting fraud, characterized mainly by improper entries in the Supplier's account\"",
+        "forte": false,
+        "enfase": false,
+        "link": null
+       }
+      ],
+      [
+       {
+        "texto": "1260378",
+        "forte": false,
+        "enfase": false,
+        "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1260378&numSequencia=785104&numVersao=2"
+       }
+      ]
+     ]
+    ]
+   },
+   {
+    "tipo": "titulo",
+    "nivel": 2,
+    "trechos": [
+     {
+      "texto": "6. What Chiocca saw and what it did not",
+      "forte": false,
+      "enfase": false,
+      "link": null
+     }
+    ]
+   },
+   {
+    "tipo": "lista",
+    "itens": [
+     [
+      {
+       "texto": "It saw",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " one signal in alert more than eight months before the material fact of 11 January 2023, and receivables growing far more than revenue, with or without the merger.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "It was right for another reason.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " The pre-registration expected the M-score to fire because of net income that had not turned into cash and because of a decline in asset quality. It fired mainly because of revenue and receivables, partly because of the merger.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "It did not see the debt.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " The company later wrote that the accounting of these financings \"did not allow the correct determination of the Company's indebtedness level over time\" (material fact of 13 June 2023). The supplier and interest signals stayed quiet, as study 1's pre-registration predicted.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "It did not say how large the problem was or when it began.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " The company, then still B2W, had already been in alert in every fiscal year from 2010 to 2020 except 2018: an alert that almost never goes out helps little.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ],
+     [
+      {
+       "texto": "One case does not prove that the engine works.",
+       "forte": true,
+       "enfase": false,
+       "link": null
+      },
+      {
+       "texto": " In study 1 it got 7 of 13 cases right, and chance would get 7.4.",
+       "forte": false,
+       "enfase": false,
+       "link": null
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "numeros": {
+  "arquivo": "docs/autopsia_americanas_numeros.json",
+  "commit": "f07e94108671523c5f7db016a77798c4bf1f2825"
+ },
+ "aviso": {
+  "pt": "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.",
+  "en": "Statistical signal based on public financial statements. Not an accusation, not investment advice."
+ }
+}

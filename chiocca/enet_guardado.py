@@ -17,6 +17,9 @@ antes de ser usado. Este módulo é o caminho para isso:
   `brutos/<data>/`) e o PDF das notas para `cvm/enet-documentos/<data>/enet_<n>_notas.pdf`, também no privado (sem
   PDF no Git público; mudança e do mapa dos arquivos; até 15/12/2026, `cvm/<data>/`), com a linha no manifesto do
   `dados-brutos` dizendo onde;
+- o motivo da reapresentação de um documento (`guarda_motivos`, decisão de Roberto de 25/12/2026): a primeira página
+  dele no ENET, inteira, em `cvm/enet-motivos/<data>/enet_<n>_motivo.html`, só no privado, porque o texto pode trazer
+  nome de pessoa;
 - cada arquivo ganha a linha no manifesto do `dados-brutos` (`manifesto.csv`, o índice de tudo), a linha no manifesto da
   pasta do conjunto (`cvm/enet/tabelas/manifesto.csv` no `dados-brutos`; `cvm/enet-textos/manifesto.csv` ou
   `cvm/enet-documentos/manifesto.csv` no privado) e a linha no manifesto versionado do ENET (`data/enet_manifesto.csv`);
@@ -41,10 +44,13 @@ from __future__ import annotations
 import argparse
 import csv
 import hashlib
+import html
+import http.client
 import json
 import re
 import tempfile
 import time
+import urllib.request
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -68,6 +74,7 @@ TABELAS = "cvm/enet/tabelas"  # no `dados-brutos` (mudança a do mapa dos arquiv
 TEXTOS = "cvm/enet/textos"
 DOCUMENTOS_DO_ENET = "cvm/enet-documentos"  # no `chiocca-dados-privados`: os PDFs (mudança e do mapa dos arquivos)
 DOCUMENTOS_DO_IPE = "cvm/ipe-documentos"
+MOTIVOS = "cvm/enet-motivos"  # no privado: a primeira página do documento, com o motivo da reapresentação
 COLUNAS_DA_PASTA = ("arquivo", "url", "baixado_em_utc", "bytes", "sha256")  # o manifesto da pasta do conjunto
 # uma tabela guardada: em `cvm/enet/tabelas/<data>/` e, até 15/12/2026, em `brutos/<data>/enet/`
 TABELA = re.compile(
@@ -76,6 +83,15 @@ TABELA = re.compile(
 ESCALA = re.compile(r"cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/([0-9]+)_escala\.json")  # a escala da página (c)
 PRIVADOS = "chiocca-dados-privados"
 TENTATIVAS = 3
+NOTAS = re.compile(r"enet_([0-9]+)_notas\.pdf")
+MOTIVO = re.compile(r"enet_([0-9]+)_motivo(?:_[0-9]+)?\.html")
+MARCA_DA_REAPRESENTACAO = re.compile(r'name="hdnReapresentacaoCancelamento"[^>]*\bvalue="R"')
+CAMPO_DO_MOTIVO = re.compile(r'<span id="lblMotivoCancelamentoReapresentacao"[^>]*>(.*?)</span>', re.S)
+VOLTAS = 3  # passadas por uma lista de notas: o que o ENET recusar é pedido de novo só no fim dela
+PAUSA_DAS_NOTAS = 5.0  # segundos entre um documento e o seguinte, além do intervalo do leitor
+PAUSA_DA_RECUSA = 60.0  # segundos depois de uma recusa do documento
+REPETICOES = 8  # conexões a mais, depois de uma recusada (403), antes de o documento ficar para o fim da lista
+PAUSA_DO_PEDIDO = 6.0  # segundos antes de tentar outra conexão
 
 
 class JaGuardado(Exception):
@@ -173,7 +189,7 @@ def registrando_escala() -> Iterator[dict[str, str]]:
         enet.parse_tabela = original  # type: ignore[assignment]
 
 
-def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
+def _registra(dados_brutos: Path | None, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
               onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str,
               privados: Path | None = None) -> dict[str, str]:  # fmt: skip
     sha, quando = _sha(b), _iso(hora)
@@ -182,13 +198,15 @@ def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str
         pasta = caminho.rsplit("/", 2)[0]
         da_pasta = {"arquivo": arquivo, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha}
         acrescenta(repositorio / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
+    linha = {"num_doc": num_doc, "versao": str(versao), "conteudo": conteudo, "caminho": caminho, "onde": onde,
+             "bytes": str(len(b)), "sha256": sha, "baixado_em_utc": quando}  # fmt: skip
+    if dados_brutos is None:  # os casos de uma contagem: a lista dos documentos diria quais são as companhias
+        return linha
     acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
         "caminho": caminho if onde == "dados-brutos" else "", "arquivo": arquivo, "url": url, "baixado_em_utc": quando,
         "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
         "onde": onde if onde == "dados-brutos" else f"{PRIVADOS}: {caminho}", "registrado_em": MANIFESTO, "nota": nota,
     })  # fmt: skip
-    linha = {"num_doc": num_doc, "versao": str(versao), "conteudo": conteudo, "caminho": caminho, "onde": onde,
-             "bytes": str(len(b)), "sha256": sha, "baixado_em_utc": quando}  # fmt: skip
     acrescenta(raiz / MANIFESTO, COLUNAS, linha)
     return linha
 
@@ -295,9 +313,10 @@ def guarda_tabelas(lista: Sequence[tuple[str, int]], dados_brutos: Path, raiz: P
 # Notas explicativas e relatório do auditor
 
 
-def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path, raiz: Path = RAIZ,
+def guarda_documento(num_doc: str, nome: str, dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
                      leitor: Any = None) -> dict[str, str] | None:  # fmt: skip
-    """Baixa as notas (`nome="notas"`) ou o relatório do auditor (`nome="relatorio"`) e guarda; None sem o grupo."""
+    """Baixa as notas (`nome="notas"`) ou o relatório do auditor (`nome="relatorio"`) e guarda; None sem o grupo. Sem o
+    `dados_brutos`, a linha fica só no manifesto da pasta do privado (os casos de uma contagem)."""
     if leitor is None:
         from chiocca.v2.leitor import enet_documentos as leitor
     f = {"notas": leitor.notas, "relatorio": leitor.relatorio_do_auditor}[nome]
@@ -314,6 +333,8 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     elif sem_nomes.com_pessoa(f"enet_{num_doc}_{nome}.txt"):  # o texto do relatório do auditor (BR-19, opção A)
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", PRIVADOS
         caminho, raiz_destino = f"{sem_nomes.TEXTOS_NO_PRIVADO}/{data}/{arquivo}", privados
+    elif dados_brutos is None:
+        raise ValueError(f"o documento {num_doc} não é PDF nem texto com nome de pessoa: não vai para o privado")
     else:
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
         caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
@@ -330,6 +351,195 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     return _registra(dados_brutos, raiz, num_doc=num_doc, versao="", conteudo=nome, caminho=caminho, onde=onde,
                      arquivo=arquivo, url=str(meta.get("url") or PAGINA.format(num_doc)), b=b, hora=hora,
                      privados=privados, nota=nota)  # fmt: skip
+
+
+def _no_privado(privados: Path, glob: str, padrao: re.Pattern[str],
+                serve: Callable[[Path], bool] = lambda p: True) -> dict[str, Path]:  # fmt: skip
+    """NumeroSequencialDocumento -> o arquivo já guardado no privado (o mais antigo que serve, se houver mais de um)."""
+    out: dict[str, Path] = {}
+    for p in sorted((privados / "cvm").glob(glob)):
+        m = padrao.fullmatch(p.name)
+        if m and m.group(1) not in out and serve(p):
+            out[m.group(1)] = p
+    return out
+
+
+def notas_guardadas(privados: Path) -> dict[str, Path]:
+    return _no_privado(privados, "**/enet_*_notas.pdf", NOTAS)
+
+
+def motivos_guardados(privados: Path) -> dict[str, Path]:
+    """As páginas guardadas com o campo do motivo; a que veio sem ele não conta, e o documento é pedido de novo."""
+    return _no_privado(privados, "enet-motivos/*/enet_*_motivo*.html", MOTIVO, _tem_o_motivo)
+
+
+def _tem_o_motivo(caminho: Path) -> bool:
+    return motivo_da_pagina(caminho.read_text(encoding="utf-8", errors="replace")) is not None
+
+
+class _UmaConexao(urllib.request.BaseHandler):
+    """Os pedidos de uma sessão numa conexão só (o urllib abre uma por pedido). Se o primeiro é recusado (403), fecha a
+    conexão, espera e abre outra, até `REPETICOES` vezes; uma recusa depois disso segue para o leitor."""
+
+    handler_order = 400  # depois do proxy do ambiente (100) e antes do padrão do urllib (500)
+
+    def __init__(self, espera: Callable[[float], None]) -> None:
+        self.espera = espera
+        self.conexao: http.client.HTTPConnection | None = None
+        self.aceita = False
+
+    def _pede(self, req: Any) -> http.client.HTTPResponse:
+        if self.conexao is None:
+            tipo = http.client.HTTPSConnection if req.type == "https" else http.client.HTTPConnection
+            self.conexao = tipo(req.host, timeout=req.timeout)
+            if req._tunnel_host:
+                self.conexao.set_tunnel(req._tunnel_host)
+        cabecalhos = {**req.headers, **req.unredirected_hdrs, "Connection": "keep-alive"}
+        self.conexao.request(req.get_method(), req.selector, req.data, {k.title(): v for k, v in cabecalhos.items()})
+        r = self.conexao.getresponse()
+        r.url, r.msg = req.get_full_url(), r.reason  # type: ignore[assignment]  # como o urllib entrega a resposta
+        return r
+
+    def https_open(self, req: Any) -> http.client.HTTPResponse:
+        r = self._pede(req)
+        for _ in range(0 if self.aceita else REPETICOES):
+            if r.status != 403:
+                break
+            assert self.conexao is not None
+            self.conexao.close()
+            self.conexao = None
+            self.espera(PAUSA_DO_PEDIDO)
+            r = self._pede(req)
+        self.aceita = self.aceita or r.status < 400
+        return r
+
+    http_open = https_open
+
+
+@contextmanager
+def uma_conexao_por_sessao(espera: Callable[[float], None] = time.sleep) -> Iterator[None]:
+    """O ENET recusa parte das conexões na hora (em 25/12/2026, duas em cada três) e perde a sessão quando os três
+    pedidos das notas saem por conexões diferentes. Aqui, a sessão que o leitor registrado abre usa uma conexão só, e
+    espera antes de tentar outra; o leitor (o que ele pede, lê e confere) não muda."""
+    from chiocca.v2.leitor import enet_documentos
+
+    original = enet_documentos._abre
+
+    def abre() -> urllib.request.OpenerDirector:
+        op = original()
+        op.add_handler(_UmaConexao(espera))
+        return op
+
+    enet_documentos._abre = abre
+    try:
+        yield
+    finally:
+        enet_documentos._abre = original
+
+
+def _em_passadas(numeros: Sequence[str], antes: set[str], guarda: Callable[[str], dict[str, str] | None],
+                 espera: Callable[[float], None], voltas: int) -> dict[str, Any]:  # fmt: skip
+    """Guarda cada documento de uma lista que ainda não está no privado. Uma conexão recusada espera e é tentada de novo
+    (`uma_conexao_por_sessao`); se nem assim, a lista segue, e o documento é pedido de novo no fim dela, até `voltas`
+    vezes, com uma pausa maior."""
+    from chiocca.v2.leitor import enet_documentos
+
+    lista = list(dict.fromkeys(numeros))
+    novas: list[str] = []
+    sem_o_grupo: list[str] = []
+    faltam = [n for n in lista if n not in antes]
+    recusadas: dict[str, str] = {}
+    for _ in range(voltas):
+        recusadas = {}
+        for num in faltam:
+            try:
+                with uma_conexao_por_sessao(espera):
+                    r = guarda(num)
+            except enet_documentos.FalhaDocumento as e:
+                recusadas[num] = str(e)
+                espera(PAUSA_DA_RECUSA)
+                continue
+            (sem_o_grupo if r is None else novas).append(num)
+            print(f"{len(novas) + len(sem_o_grupo)} de {len(lista) - len(antes & set(lista))}: {num}", flush=True)
+            espera(PAUSA_DAS_NOTAS)
+        faltam = list(recusadas)
+        if not faltam:
+            break
+    return {"pedidas": len(lista), "ja_guardadas": [n for n in lista if n in antes], "novas": novas,
+            "sem_o_grupo": sem_o_grupo,
+            "recusadas": [{"num_doc": n, "erro": e} for n, e in recusadas.items()]}  # fmt: skip
+
+
+def guarda_notas(numeros: Sequence[str], dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
+                 leitor: Any = None, espera: Callable[[float], None] = time.sleep,
+                 voltas: int = VOLTAS) -> dict[str, Any]:  # fmt: skip
+    """Guarda só as notas explicativas de uma lista de documentos (o relatório do auditor não é pedido). Sem o
+    `dados_brutos`, a linha fica só no manifesto da pasta do privado."""
+    return _em_passadas(numeros, set(notas_guardadas(privados)),
+                        lambda n: guarda_documento(n, "notas", dados_brutos, privados, raiz, leitor), espera,
+                        voltas)  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# O motivo da reapresentação
+
+
+def motivo_da_pagina(pagina: str) -> str | None:
+    """O campo "Motivo de Reapresentação" da primeira página do documento ("" se vazio); None se ela não o traz."""
+    campo = CAMPO_DO_MOTIVO.search(pagina)
+    if campo is None or MARCA_DA_REAPRESENTACAO.search(pagina) is None:
+        return None
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", campo.group(1)))).strip()
+
+
+def _primeira_pagina(num_doc: str) -> bytes:
+    """A primeira página do documento, com as tentativas do leitor registrado. A incompleta (sem o menu ou sem o campo
+    do motivo) é recusada e pedida de novo, numa sessão nova."""
+    from chiocca.v2.leitor import enet_documentos
+
+    def pede() -> bytes:
+        b = enet_documentos._pede(enet_documentos._abre(), PAGINA.format(num_doc))
+        if not enet_documentos._opcoes(b.decode("utf-8", "replace"), "cmbGrupo"):
+            raise enet_documentos.FalhaDocumento("página do documento sem o menu (sessão reduzida)")
+        return _com_o_motivo(b)
+
+    return bytes(enet_documentos._com_tentativas(pede))
+
+
+def _com_o_motivo(b: bytes) -> bytes:
+    """A própria página, se ela traz o campo do motivo."""
+    from chiocca.v2.leitor import enet_documentos
+
+    if motivo_da_pagina(b.decode("utf-8", "replace")) is None:
+        raise enet_documentos.FalhaDocumento("página sem o campo do motivo")
+    return b
+
+
+def guarda_motivos(numeros: Sequence[str], dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
+                   pagina: Callable[[str], bytes] | None = None, espera: Callable[[float], None] = time.sleep,
+                   voltas: int = VOLTAS, agora: Callable[[], datetime] = _agora) -> dict[str, Any]:  # fmt: skip
+    """Guarda no privado a primeira página de cada documento da lista, onde o ENET mostra o motivo da reapresentação.
+    Sem o `dados_brutos`, a linha fica só no manifesto da pasta do privado. A lista só tem versões novas, que sempre
+    trazem o campo do motivo: a página que vem sem ele (o ENET às vezes a entrega incompleta) é uma recusa, e o
+    documento volta no fim da lista."""
+
+    def guarda(num: str) -> dict[str, str]:
+        b, hora = _com_o_motivo((pagina or _primeira_pagina)(num)), agora()
+        pasta, arquivo = f"{MOTIVOS}/{hora.date().isoformat()}", f"enet_{num}_motivo.html"
+        i = 2
+        # uma página sem o campo, do mesmo dia, fica; a boa entra ao lado dela
+        while (privados / pasta / arquivo).exists():
+            arquivo, i = f"enet_{num}_motivo_{i}.html", i + 1
+        caminho = f"{pasta}/{arquivo}"
+        destino = privados / caminho
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_bytes(b)
+        return _registra(dados_brutos, raiz, num_doc=num, versao="", conteudo="motivo", caminho=caminho, onde=PRIVADOS,
+                         arquivo=arquivo, url=PAGINA.format(num), b=b, hora=hora, privados=privados,
+                         nota=f"primeira página do documento {num} do ENET, com o motivo da reapresentação, gravada "
+                         "por chiocca.enet_guardado; pode trazer nome de pessoa: só no privado")  # fmt: skip
+
+    return _em_passadas(numeros, set(motivos_guardados(privados)), guarda, espera, voltas)
 
 
 # ----------------------------------------------------------------------------------------------------------------------

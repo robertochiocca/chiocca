@@ -1,0 +1,285 @@
+{
+ "o_que_e": "os números da autópsia da Americanas, com o que era público em 2022-04-30 e, à parte, o que mudou depois; nenhuma candidata do laboratório é calculada",
+ "gerado_por": "python -m chiocca.v2.autopsia numeros",
+ "companhia": "20990",
+ "exercicio": 2021,
+ "data": "2022-04-30",
+ "dfp": {
+  "2021": {
+   "entregue_em": "2022-02-24",
+   "documento": "112049"
+  },
+  "2022": {
+   "entregue_em": "2023-11-16",
+   "documento": "132682"
+  }
+ },
+ "meses_antes": 8,
+ "auditor_sem_ressalva": true,
+ "contas": {
+  "receita": 22695861000.0,
+  "lucro": 543795000.0,
+  "caixa_das_operacoes": -825649000.0,
+  "divida": 12340751000.0,
+  "fornecedores": 8646372000.0,
+  "patrimonio": 15910976000.0,
+  "ativo_total": 44518812000.0
+ },
+ "vezes_o_ano_anterior": {
+  "receita": 2.2417110950464263,
+  "contas_a_receber": 3.818322958567461,
+  "receita_com_a_lojas_americanas": 1.0659631686240443,
+  "contas_a_receber_com_a_lojas_americanas": 2.0864769053392287,
+  "fornecedores": 2.1254063626215953,
+  "custo_das_vendas": 2.1986382156225748
+ },
+ "limites": {
+  "mscore": -1.78,
+  "dpo": 28.945872419521425,
+  "juro": 10.0
+ },
+ "sinais": {
+  "na_epoca": {
+   "mscore": {
+    "valor": -0.2403353454270265,
+    "alerta": true
+   },
+   "dpo": {
+    "valor": -6.8242896724738955,
+    "alerta": false
+   },
+   "juro": {
+    "valor": 9.424734007159843,
+    "alerta": false
+   }
+  },
+  "com_a_lojas_americanas": {
+   "mscore": {
+    "valor": -0.9612397649210007,
+    "alerta": true
+   },
+   "dpo": {
+    "valor": 15.231834673816024,
+    "alerta": false
+   },
+   "juro": {
+    "valor": 3.663972119061333,
+    "alerta": false
+   }
+  },
+  "refeitos": {
+   "mscore": {
+    "valor": -0.9001656332110253,
+    "alerta": true
+   },
+   "dpo": {
+    "valor": 10.042631862312334,
+    "alerta": false
+   },
+   "juro": {
+    "valor": 21.464494335927654,
+    "alerta": true
+   }
+  }
+ },
+ "quanto_cada_indice_somou_ao_mscore": {
+  "DSRI": 0.647,
+  "GMI": -0.024,
+  "AQI": 0.086,
+  "SGI": 1.108,
+  "DEPI": 0.276,
+  "SGAI": -0.002,
+  "TATA": 0.144,
+  "LVGI": 0.005
+ },
+ "taxa_do_exercicio": {
+  "avaliadas": 597,
+  "em_alerta": 369
+ },
+ "risco_sacado_nas_notas": {
+  "status": "lido",
+  "encontrado": false
+ },
+ "contas_que_mudaram": 126,
+ "contas_refeitas": {
+  "3.11": {
+   "valor": -6237362000.0,
+   "diferenca": -6781157000.0
+  },
+  "2.03": {
+   "valor": -12621901000.0,
+   "diferenca": -28532877000.0
+  },
+  "2.01": {
+   "valor": 43013115000.0,
+   "diferenca": 29676261000.0
+  },
+  "2.02": {
+   "valor": 7126960000.0,
+   "diferenca": -8144022000.0
+  },
+  "1": {
+   "valor": 37518174000.0,
+   "diferenca": -7000638000.0
+  },
+  "6.01": {
+   "valor": -2564540000.0,
+   "diferenca": -1738891000.0
+  }
+ },
+ "avisos": {
+  "858751": {
+   "data": "2021-04-28",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=858751&numSequencia=383488&numVersao=2",
+   "assunto": "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia"
+  },
+  "1049072": {
+   "data": "2023-01-11",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1049072&numSequencia=573802&numVersao=1",
+   "assunto": "sem assunto nos dados abertos; ver o documento na CVM"
+  },
+  "1050720": {
+   "data": "2023-01-19",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050720&numSequencia=575450&numVersao=1",
+   "assunto": "Ajuizamento de Recuperação Judicial"
+  },
+  "1050925": {
+   "data": "2023-01-19",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1050925&numSequencia=575655&numVersao=1",
+   "assunto": "Deferimento do pedido de recuperação judicial"
+  },
+  "1112823": {
+   "data": "2023-06-13",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1112823&numSequencia=637552&numVersao=2",
+   "assunto": "Desligamento de diretoria afastada após relatório demonstrar fraude nas demonstrações financeiras"
+  },
+  "1175633": {
+   "data": "2023-12-19",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1175633&numSequencia=700359&numVersao=1",
+   "assunto": "Aprovação do Plano de Recuperação Judicial"
+  },
+  "1260378": {
+   "data": "2024-07-16",
+   "link": "https://www.rad.cvm.gov.br/ENET/frmDownloadDocumento.aspx?Tela=ext&descTipo=IPE&CodigoInstituicao=1&numProtocolo=1260378&numSequencia=785104&numVersao=2",
+   "assunto": "assunto omitido (possível nome de pessoa); ver o documento na CVM"
+  }
+ },
+ "serie_da_investigacao": {
+  "mscore": {
+   "2016": -2.485625093216186,
+   "2017": -3.014991688537949,
+   "2018": -3.5035763958624706,
+   "2019": 0.7468406474399067,
+   "2020": -1.5500415399549885
+  },
+  "juro": {
+   "2016": 23.063418180454633,
+   "2017": 15.995778310046338,
+   "2018": 9.023869881373733,
+   "2019": 10.643437901967099,
+   "2020": 8.199346527525456
+  }
+ },
+ "estudo_1": {
+  "acertados": 7,
+  "acertaveis": 13,
+  "esperados_ao_acaso": 7.37
+ },
+ "mapa_do_dinheiro": {
+  "caixa_do_ano": 11612688000.0,
+  "caixa_da_fusao": 5471792000.0,
+  "saldo_de_caixa": 3927399000.0,
+  "aplicacoes": 2149232000.0,
+  "outras_entradas": 64265000.0,
+  "liquidacoes": 6140424000.0,
+  "aquisicoes": 2480517000.0,
+  "investimento": 1490487000.0,
+  "operacoes": 825649000.0,
+  "arrendamentos_e_tesouraria": 675611000.0
+ },
+ "sinais_em_alerta_antes": {
+  "2010": [
+   "juro"
+  ],
+  "2011": [
+   "juro"
+  ],
+  "2012": [
+   "juro"
+  ],
+  "2013": [
+   "dpo",
+   "juro"
+  ],
+  "2014": [
+   "juro"
+  ],
+  "2015": [
+   "juro"
+  ],
+  "2016": [
+   "juro"
+  ],
+  "2017": [
+   "juro"
+  ],
+  "2018": [],
+  "2019": [
+   "mscore",
+   "dpo",
+   "juro"
+  ],
+  "2020": [
+   "mscore"
+  ]
+ },
+ "fontes": {
+  "docs/exemplos/americanas_2021_em_2022-04-30_pt.json": "5466512e89f72bc84768f3335047d6a33b1ef086cc87218cb5b2cac6a78717d5",
+  "docs/exemplos/americanas_2021_em_2024-12-31_pt.json": "5868ec025955e2c50d14bc662089996e85d5d2e4000b16a882e7d26a987c62a1",
+  "docs/resultados_numeros.json": "03874d8f7661e44e038f8a72a0b67c2eea00d64a369f5f56fc25ed4d767842f0",
+  "resultados/sinais_empresa_ano.csv": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "gh-pages:mapa/20990.json": {
+   "commit": "3bc7daa15a273f4920624b8bb8893afab6223aaf",
+   "blob": "b00c350d4814a88ca95d8db9ac2418b2573843e8"
+  }
+ },
+ "citacoes": {
+  "documentos": {
+   "1049072": "9b99e2874f697a72c109a7651f30116c9b5baa52a98adafb495fb3ede91f0980",
+   "1050925": "c2e365d36c36e3eee84e4ec2d88736bd430212ae3aad91cbca9a0915b4b08673",
+   "1112823": "7a7101757391bf289d0eb159bab719d279bcf5cd3f80e9e9a917f9c5e5cf9117",
+   "1260378": "8a12832b0183b19f82a759b3f9ced9ccb825c24c6c257c0c83cc44fe85f7ec49"
+  },
+  "pt": [
+   "inconsistências em lançamentos contábeis",
+   "Liquidações",
+   "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+   "foram detectadas inconsistências em lançamentos contábeis redutores da conta fornecedores",
+   "da dimensão de R$ 20 bilhões",
+   "Ajuizamento de Recuperação Judicial",
+   "Deferimento do pedido de recuperação judicial",
+   "teriam sido artificialmente criados para melhorar os resultados operacionais da Companhia",
+   "Operações de financiamento de compras",
+   "de capital de giro",
+   "Aprovação do Plano de Recuperação Judicial",
+   "As evidências apresentadas pelo Comitê confirmam a existência de fraude contábil, caracterizada, principalmente, por lançamentos indevidos na conta Fornecedores",
+   "não permitiu a correta determinação do grau de endividamento da Companhia ao longo do tempo"
+  ],
+  "en": [
+   "inconsistencies",
+   "risco sacado",
+   "Liquidações",
+   "Reorganização Societária - Incorporação, Cisão ou Fusão da Companhia",
+   "inconsistencies were detected in accounting entries that reduced the balance in the suppliers account",
+   "in the magnitude of R$20 billion",
+   "Ajuizamento de Recuperação Judicial",
+   "Deferimento do pedido de recuperação judicial",
+   "artificially created to improve the Company's operating results",
+   "Purchase financing operations",
+   "Working capital financing operations",
+   "Aprovação do Plano de Recuperação Judicial",
+   "The evidence presented by the Committee confirms the existence of accounting fraud, characterized mainly by improper entries in the Supplier's account",
+   "did not allow the correct determination of the Company's indebtedness level over time"
+  ]
+ }
+}

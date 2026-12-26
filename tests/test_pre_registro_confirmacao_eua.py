@@ -38,7 +38,12 @@ def test_rascunho_marcado_nas_duas_linguas_e_sem_a_palavra_proibida() -> None:
     t = _textos()
     assert "**Rascunho, não registrado: nada aqui está congelado nem carimbado.**" in t["pt"]
     assert "**Draft, not registered: nothing here is frozen or stamped.**" in t["en"]
+    # a única exceção: o título e o endereço do artigo que Roberto mandou citar (item 10b da decisão de 25/12/2026)
+    citado = ("Detecting Accounting Fraud with AI.", "/papers/detecting-accounting-fraud-with-ai.pdf")
     for texto in t.values():
+        assert [texto.count(x) for x in citado] == [1, 1]
+        for x in citado:
+            texto = texto.replace(x, "")
         assert not re.search(r"fraud", texto, re.I)
         assert "31/03/2027" in texto or "2027-03-31" in texto
 

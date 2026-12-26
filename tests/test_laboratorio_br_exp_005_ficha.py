@@ -1,6 +1,7 @@
 """A ficha do BR-EXP-005 (decisão de Roberto de 25/12/2026, item 8a): o crescimento forte e o alerta repetido, nos
 moldes do US-EXP-009, só em 2011 a 2016, para não gastar a medida única de 2018 a 2022. Rascunho: não roda sem a
-aprovação de Roberto."""
+aprovação de Roberto. Em 25/12/2026, Roberto decidiu que ela não roda e fica engavetada
+(`tests/test_laboratorio_decisoes_br.py`)."""
 
 from __future__ import annotations
 
@@ -25,17 +26,15 @@ def _texto(lingua: str) -> str:
     return "\n".join(partes)
 
 
-def test_a_ficha_espera_a_aprovacao_e_nada_roda() -> None:
+def test_a_ficha_esta_engavetada_e_nada_roda() -> None:
     f = registro.le(FICHA)
     assert ficha_br.problemas_da_ficha(f, FICHA.name) == []
     assert (f["id"], f["versao"], f["sequencia"]) == ("BR-EXP-005", 1, 5)
     assert f["usa_desfecho"] is True and f["usa_aaer"] is False
     assert (f["semente"], f["reamostragens"]) == (20261225, 10000)
-    if f["aprovacao"] is None:
-        assert "BR-EXP-005" not in brasil.EXPERIMENTOS  # o módulo, só depois da aprovação
-        assert "a ficha não tem a aprovação de Roberto registrada" in ficha_br.pode_rodar("BR-EXP-005", 1)
-        assert not ficha_br.resultado_de(f).exists()
-        assert "Ainda sem a aprovação de Roberto" in ficha_br.documento(f, "pt")
+    assert f["aprovacao"] is None and ficha_br.NAO_RODA in f
+    assert "BR-EXP-005" not in brasil.EXPERIMENTOS and not ficha_br.resultado_de(f).exists()
+    assert "a ficha não roda, por decisão de Roberto de 2026-12-25" in ficha_br.pode_rodar("BR-EXP-005", 1)
 
 
 def test_a_medida_unica_de_2018_a_2022_fica_inteira() -> None:

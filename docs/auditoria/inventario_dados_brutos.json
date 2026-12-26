@@ -2,12 +2,12 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "bc22675b51a6c7222d1b3c405ce5f704c96593ba",
-  "arquivos": 401,
-  "bytes": 138172199,
+  "commit": "078424d6af9d249b499580561c003811863735c6",
+  "arquivos": 414,
+  "bytes": 425047394,
   "maior": {
-   "caminho": "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2023.zip",
-   "bytes": 10753195
+   "caminho": "cvm/sem-nomes/itr/2026-12-25/itr_cia_aberta_2023.zip",
+   "bytes": 26937055
   },
   "por_data": {
    "2026-11-07": 1,
@@ -15,7 +15,7 @@
    "2026-11-24": 37,
    "2026-12-15": 210,
    "2026-12-22": 29,
-   "2026-12-25": 2
+   "2026-12-25": 15
   },
   "gerados": 2,
   "copias_do_manifesto_de_07_11": 68,
@@ -103,9 +103,9 @@
   }
  },
  "privados": {
-  "commit": "8d400c24e5896e3a4a5afdffb5cdf2e0047bb06a",
-  "arquivos": 384,
-  "bytes": 6137359718
+  "commit": "381ab499491761089dac577c3961caf1b2716bb8",
+  "arquivos": 507,
+  "bytes": 6694035482
  },
  "ambiente": {
   "data": "2026-12-25",
@@ -4074,6 +4074,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motivos/2026-12-26/correcoes.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a leitura das notas explicativas dos números corrigidos (complemento de Roberto de 25/12/2026): a classe, o trecho e a página de cada documento, e a classe por palavras",
+    "en": "the reading of the explanatory notes of the corrected numbers (Roberto's complement of 2026-12-25): the class, passage and page of each document, and the class by words"
+   }
+  },
+  {
    "sha256": "2e9b901cda19867fd2ec1643b699f899519a70ecb6d5764ba4375f83a2876998",
    "citado_em": [
     "docs/confirmacao-eua-ensaio.md",
@@ -4272,6 +4284,18 @@
    "tipo": "versionado",
    "arquivo": "chiocca/eua/itens.py",
    "baixado_em": ""
+  },
+  {
+   "sha256": "3467f2cb900b2e7cdfa176c3dcc68a11abe3cb04528db03858408dbda561ca90",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-006-v2/2026-12-26/BR-EXP-006-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-006, versão 2: a alavancagem, as três candidatas de conduta, a nota do índice congelado nos exercícios de 2018 a 2022, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2011 a 2022, sem o acontecimento do próprio exercício",
+    "en": "the company-year table of BR-EXP-006, version 2: the leverage, the three conduct candidates, the score of the frozen index in fiscal years 2018 to 2022, whether the company had already restated and the alert of each rule in each company-year from 2011 to 2022, without the event of the fiscal year itself"
+   }
   },
   {
    "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
@@ -4562,6 +4586,18 @@
    "tipo": "versionado",
    "arquivo": "tests/leitor/casos/desenvolvimento/d12_nome_sem_tratamento.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "4206948e8c78f7a8c324bfa71cf0efbec10fcb7a1abd136430f629b9e5b42d65",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-007-v2/2026-12-26/BR-EXP-007-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-007, versão 2: a alavancagem, as três candidatas, se a companhia já tinha tido o problema no documento e o alerta de cada regra em cada empresa-ano de 2012 a 2022, sem o acontecimento do próprio exercício",
+    "en": "the company-year table of BR-EXP-007, version 2: the leverage, the three candidates, whether the company had already had the problem in the filing and the alert of each rule in each company-year from 2012 to 2022, without the event of the fiscal year itself"
+   }
   },
   {
    "sha256": "42566ad170dff6f1c8948ee3d59aa1d4c62565eb1c8108a13bff62abe96d843c",
@@ -6566,6 +6602,33 @@
    "baixado_em": ""
   },
   {
+   "sha256": "9597575a316915b6310768936b7d0de35ce967babdf5e12ab1a813193052d483",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-003-v2/2026-12-25/BR-EXP-003-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-003: a alavancagem, as três candidatas, as partes da D1, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2010 a 2022, sem a republicação do próprio exercício",
+    "en": "the company-year table of BR-EXP-003: the leverage, the three candidates, the parts of D1, whether the company had already restated and the alert of each rule in each company-year from 2010 to 2022, without the restatement of the fiscal year itself"
+   }
+  },
+  {
+   "sha256": "95be3bac6596aba308779ec6e2006896f093b96012ff23e42656e484df1b45c1",
+   "citado_em": [
+    "docs/acontecimentos_numeros.json",
+    "docs/motivos_numeros.json"
+   ],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motivos/2026-12-26/dfp.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a leitura do campo do motivo das DFPs entregues de novo (item 2 da decisão de Roberto de 25/12/2026): a classe e o trecho de cada documento, e a classe por palavras",
+    "en": "the reading of the reason field of the DFPs filed again (item 2 of Roberto's decision of 2026-12-25): the class and the passage of each document, and the class by words"
+   }
+  },
+  {
    "sha256": "96303bd9ab31cc8acc8c24a6492075da5a3e028bab4c279ad00325a5352eb5f9",
    "citado_em": [
     "docs/leitor_medida_f1_2.json"
@@ -8536,6 +8599,18 @@
     "en": "SEC FSDS quarter, input of the US study and of the US lab cards. Kept through Git LFS in `chiocca-dados-privados` on 2026-12-15, by Roberto's decision of the same day."
    },
    "guardado_em": "eua/2026-11-29/fsds/2018q4.zip"
+  },
+  {
+   "sha256": "ed1f210128932e6e6f36e8a66d93edf66832eca01078cadf89305b59bb0feeed",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-008-v1/2026-12-26/BR-EXP-008-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-008, versão 1: os seis ingredientes, o sétimo item, as contas que faltam, a alavancagem, a dobra, a nota das duas versões do índice e o alerta de cada regra em cada empresa-ano do Brasil de 2010 a 2016, sem o acontecimento",
+    "en": "the company-year table of BR-EXP-008, version 1: the six ingredients, the seventh item, the missing accounts, the leverage, the fold, the score of the two versions of the index and the alert of each rule in each company-year of Brazil from 2010 to 2016, without the event"
+   }
   },
   {
    "sha256": "ed5ae566ffbba1aad5c10eca9934a46a5b895b80eef46f1fa8a8644b8ed7fb80",

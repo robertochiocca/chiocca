@@ -3,7 +3,12 @@ nenhum teste usa a rede."""
 
 from __future__ import annotations
 
+import contextlib
 import csv
+import hashlib
+import http.server
+import threading
+import urllib.error
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -15,6 +20,7 @@ from chiocca import enet
 from chiocca import enet_guardado as g
 from chiocca import inventario_dados_brutos as inv_mod
 from chiocca import mapa_dos_arquivos as mapa
+from chiocca.v2.leitor import enet_documentos
 
 CABECALHO_DB = ",".join(g.COLUNAS_DADOS_BRUTOS) + "\n"
 HORA = datetime(2026, 12, 15, 14, 30, 5, tzinfo=timezone.utc)
@@ -197,6 +203,211 @@ def test_documentos_pdf_e_texto_do_relatorio_no_privado(tmp_path: Path) -> None:
     assert [(x["conteudo"], x["onde"]) for x in _csv(raiz / g.MANIFESTO)] == [
         ("notas", "chiocca-dados-privados"), ("relatorio", "chiocca-dados-privados")]  # fmt: skip
     assert g.guarda_documento("778", "notas", db, priv, raiz, leitor=_Leitor(None, None)) is None
+
+
+class _Recusa(_Leitor):
+    """Um ENET sintético: recusa alguns documentos nas primeiras vezes e não tem as notas de outros."""
+
+    def __init__(self, recusas: dict[str, int], sem_grupo: tuple[str, ...] = ()) -> None:
+        super().__init__(None, None)
+        self.recusas, self.sem_grupo, self.pedidos = dict(recusas), sem_grupo, []  # type: ignore[var-annotated]
+
+    def notas(self, num_doc: str, pasta: Path, rede: bool) -> tuple[bytes | None, dict[str, Any]]:
+        self.pedidos.append(num_doc)
+        if self.recusas.get(num_doc, 0) > 0:
+            self.recusas[num_doc] -= 1
+            raise enet_documentos.FalhaDocumento("HTTP 403")
+        return (None if num_doc in self.sem_grupo else b"%PDF-" + num_doc.encode()), self._meta()
+
+
+def test_as_notas_de_uma_lista_com_pausa_e_o_recusado_so_no_fim(tmp_path: Path) -> None:
+    """Só as notas (o relatório do auditor não é pedido, BR-21); o que já está no privado não é baixado de novo; a
+    recusa não para a lista: o documento volta no fim, com uma pausa maior, até o número de passadas."""
+    db, raiz, priv = _pastas(tmp_path)
+    antiga = priv / "cvm/2026-12-14/enet_1_notas.pdf"
+    antiga.parent.mkdir(parents=True)
+    antiga.write_bytes(b"%PDF-antiga")
+    leitor, pausas = _Recusa({"3": 1, "5": 99}, sem_grupo=("4",)), []  # type: ignore[var-annotated]
+    r = g.guarda_notas(["1", "2", "3", "4", "5", "2"], db, priv, raiz, leitor=leitor, espera=pausas.append)
+    assert leitor.pedidos == ["2", "3", "4", "5", "3", "5", "5"] and leitor.chamadas == []
+    assert r == {"pedidas": 5, "ja_guardadas": ["1"], "novas": ["2", "3"], "sem_o_grupo": ["4"],
+                 "recusadas": [{"num_doc": "5", "erro": "HTTP 403"}]}  # fmt: skip
+    assert pausas.count(g.PAUSA_DA_RECUSA) == 4 and pausas.count(g.PAUSA_DAS_NOTAS) == 3
+    assert g.notas_guardadas(priv) == {"1": antiga, "2": priv / "cvm/enet-documentos/2026-12-15/enet_2_notas.pdf",
+                                       "3": priv / "cvm/enet-documentos/2026-12-15/enet_3_notas.pdf"}  # fmt: skip
+    assert [x["num_doc"] for x in _csv(raiz / g.MANIFESTO)] == ["2", "3"]
+
+
+MENU = '<select name="cmbGrupo" id="cmbGrupo"><option value="201">Dados da Empresa</option></select>'
+MARCA = '<input type="hidden" name="hdnReapresentacaoCancelamento" id="hdnReapresentacaoCancelamento" value="R" />'
+CAMPO = '<span id="lblMotivoCancelamentoReapresentacao" class="motivoCancelamento">{}</span>'
+
+
+def test_o_motivo_da_reapresentacao_na_primeira_pagina_do_documento() -> None:
+    assert g.motivo_da_pagina(MENU + MARCA + CAMPO.format("Inclus&#227;o da <b>nota</b>\n inventada")) == (
+        "Inclusão da nota inventada"
+    )
+    assert g.motivo_da_pagina(MENU + MARCA + CAMPO.format(" ")) == ""  # o campo vazio é um motivo não declarado
+    # a primeira entrega e a página cancelada não têm motivo de reapresentação
+    sem_marca = MARCA.replace('value="R" ', "")
+    assert g.motivo_da_pagina(MENU + sem_marca + CAMPO.format("")) is None
+    assert g.motivo_da_pagina(MENU + MARCA.replace('"R"', '"C"') + CAMPO.format("cancelado")) is None
+    assert g.motivo_da_pagina(MENU + MARCA) is None
+
+
+def test_os_motivos_de_uma_lista_vao_para_o_privado(tmp_path: Path) -> None:
+    """Decisão de Roberto de 25/12/2026, item 2a: a página do motivo, guardada inteira só no privado, no mesmo dia."""
+    db, raiz, priv = _pastas(tmp_path)
+    pedidos: list[str] = []
+    falhas, pausas = {"3": 1, "5": 99}, []  # type: ignore[var-annotated]
+
+    def pagina(num: str) -> bytes:
+        pedidos.append(num)
+        if falhas.get(num, 0) > 0:
+            falhas[num] -= 1
+            raise enet_documentos.FalhaDocumento("HTTP 403")
+        return (MENU + MARCA + CAMPO.format(f"motivo inventado {num}")).encode()
+
+    r = g.guarda_motivos(["2", "3", "2", "5"], db, priv, raiz, pagina=pagina, espera=pausas.append, agora=lambda: HORA)
+    assert pedidos == ["2", "3", "5", "3", "5", "5"]
+    assert r == {"pedidas": 3, "ja_guardadas": [], "novas": ["2", "3"], "sem_o_grupo": [],
+                 "recusadas": [{"num_doc": "5", "erro": "HTTP 403"}]}  # fmt: skip
+    guardados = g.motivos_guardados(priv)
+    assert guardados == {n: priv / f"cvm/enet-motivos/2026-12-15/enet_{n}_motivo.html" for n in ("2", "3")}
+    assert g.motivo_da_pagina(guardados["3"].read_text(encoding="utf-8")) == "motivo inventado 3"
+    linhas = _csv(raiz / g.MANIFESTO)
+    assert [(x["num_doc"], x["conteudo"], x["onde"]) for x in linhas] == [("2", "motivo", g.PRIVADOS),
+                                                                         ("3", "motivo", g.PRIVADOS)]  # fmt: skip
+    # nada vai para o dados-brutos além da linha do manifesto, e o motivo não aparece nela
+    assert [p.name for p in db.rglob("*") if p.is_file()] == ["manifesto.csv"]
+    assert "inventado" not in (db / "manifesto.csv").read_text(encoding="utf-8")
+    assert inv_mod.problemas_do_enet(linhas, _csv(db / "manifesto.csv"), {}) == []
+    # o que já está guardado não é pedido de novo
+    assert g.guarda_motivos(["2", "3"], db, priv, raiz, pagina=pagina)["ja_guardadas"] == ["2", "3"]
+
+
+def test_a_pagina_sem_o_campo_do_motivo_e_pedida_de_novo(tmp_path: Path) -> None:
+    """Em 26/12/2026 o ENET entregou páginas sem o campo do motivo, de documentos que na véspera o traziam. A página sem
+    o campo é recusada, e o documento, pedido de novo; a que já estava guardada fica, e a boa entra ao lado dela."""
+    _, raiz, priv = _pastas(tmp_path)
+    sem_campo = (MENU + MARCA.replace('value="R" ', "") + CAMPO.format("")).encode()
+    velha = priv / "cvm/enet-motivos/2026-12-15/enet_2_motivo.html"
+    velha.parent.mkdir(parents=True)
+    velha.write_bytes(sem_campo)
+    assert g.motivos_guardados(priv) == {}
+    vezes = {"2": 1, "3": 99}
+
+    def pagina(num: str) -> bytes:
+        if vezes[num] > 0:
+            vezes[num] -= 1
+            return sem_campo
+        return (MENU + MARCA + CAMPO.format(f"motivo inventado {num}")).encode()
+
+    r = g.guarda_motivos(["2", "3"], None, priv, raiz, pagina=pagina, espera=lambda s: None, agora=lambda: HORA)
+    assert r["novas"] == ["2"] and r["recusadas"] == [{"num_doc": "3", "erro": "página sem o campo do motivo"}]
+    boa = velha.with_name("enet_2_motivo_2.html")
+    assert g.motivos_guardados(priv) == {"2": boa} and velha.read_bytes() == sem_campo
+    [linha] = _csv(priv / "cvm/enet-motivos/manifesto.csv")
+    assert (linha["arquivo"], linha["sha256"]) == (boa.name, hashlib.sha256(boa.read_bytes()).hexdigest())
+    assert not (velha.parent / "enet_3_motivo.html").exists()
+
+
+def test_a_primeira_pagina_incompleta_e_pedida_de_novo_na_hora(monkeypatch: pytest.MonkeyPatch) -> None:
+    """O ENET entrega às vezes a página sem o menu ou sem o campo do motivo: cada uma é pedida de novo, numa sessão
+    nova, com as esperas do leitor registrado."""
+    sem_campo = MENU + MARCA.replace('value="R" ', "") + CAMPO.format("")
+    boa = MENU + MARCA + CAMPO.format("motivo inventado")
+    respostas, esperas = [MARCA + CAMPO.format("sem menu"), sem_campo, boa], []  # type: ignore[var-annotated]
+    monkeypatch.setattr(enet_documentos, "_abre", lambda: "sessão")
+    monkeypatch.setattr(enet_documentos, "_pede", lambda sessao, url: respostas.pop(0).encode())
+    monkeypatch.setattr(enet_documentos.time, "sleep", esperas.append)
+    assert g._primeira_pagina("2") == boa.encode()
+    assert esperas == list(enet_documentos.ESPERAS[:2]) and respostas == []
+    respostas += [sem_campo] * (len(enet_documentos.ESPERAS) + 1)
+    with pytest.raises(enet_documentos.FalhaDocumento, match="sem o campo do motivo"):
+        g._primeira_pagina("2")
+
+
+def test_a_lista_dos_casos_fica_so_no_manifesto_da_pasta_do_privado(tmp_path: Path) -> None:
+    """Item 2a da decisão de Roberto de 25/12/2026, "no público, só contagens": a linha de cada documento diria quais
+    companhias são os casos. Sem o dados-brutos, o motivo e as notas ganham só a linha da pasta do privado."""
+    db, raiz, priv = _pastas(tmp_path)
+    antes = {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()}
+    boa = (MENU + MARCA + CAMPO.format("motivo inventado")).encode()
+    g.guarda_motivos(["2"], None, priv, raiz, pagina=lambda num: boa, espera=lambda s: None, agora=lambda: HORA)
+    g.guarda_notas(["3"], None, priv, raiz, leitor=_Recusa({}), espera=lambda s: None)
+    assert {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()} == antes
+    for pasta, arquivo in (("cvm/enet-motivos", "enet_2_motivo.html"), ("cvm/enet-documentos", "enet_3_notas.pdf")):
+        [linha] = _csv(priv / pasta / "manifesto.csv")
+        b = (priv / pasta / linha["baixado_em_utc"][:10] / arquivo).read_bytes()
+        assert linha["arquivo"] == arquivo and linha["url"].startswith("https://")
+        assert (linha["bytes"], linha["sha256"]) == (str(len(b)), hashlib.sha256(b).hexdigest())
+
+
+class _Servidor(http.server.BaseHTTPRequestHandler):
+    """Um servidor local que recusa (403) as primeiras conexões e, em `/negado`, todos os pedidos."""
+
+    protocol_version = "HTTP/1.1"
+    recusadas = 0
+    pedidos: list[tuple[int, str, str, int]] = []
+
+    def handle(self) -> None:
+        with contextlib.suppress(ConnectionError):  # o cliente fecha a conexão recusada
+            super().handle()
+
+    def _responde(self) -> None:
+        corpo = self.rfile.read(int(self.headers.get("Content-Length") or 0)).decode()
+        porta = self.client_address[1]
+        portas = list(dict.fromkeys([p for p, *_ in _Servidor.pedidos] + [porta]))
+        codigo = 403 if self.path == "/negado" or portas.index(porta) < _Servidor.recusadas else 200
+        _Servidor.pedidos.append((porta, self.path, corpo, codigo))
+        self.send_response(codigo)
+        self.send_header("Content-Length", "2")
+        self.end_headers()
+        self.wfile.write(b"ok")
+
+    do_GET = do_POST = _responde
+
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+def test_a_sessao_do_leitor_usa_uma_conexao_e_espera_quando_e_recusada(monkeypatch: pytest.MonkeyPatch) -> None:
+    """O ENET recusa parte das conexões na hora e perde a sessão quando cada pedido sai por uma conexão nova. Os pedidos
+    de um documento saem por uma só; se o primeiro é recusado, ela espera e abre outra, até `REPETICOES` vezes. Uma
+    recusa no meio da sessão segue para o leitor. Fora do contexto, o leitor registrado é o de sempre."""
+    monkeypatch.setattr(enet_documentos, "INTERVALO", 0.0)
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    original, pausas = enet_documentos._abre, []  # type: ignore[var-annotated]
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Servidor)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    site = f"http://127.0.0.1:{servidor.server_port}"
+    try:
+        with g.uma_conexao_por_sessao(pausas.append):
+            _Servidor.recusadas, _Servidor.pedidos = 2, []
+            op = enet_documentos._abre()
+            for caminho, dados in (("/menu", None), ("/grupo", b"cmbGrupo=notas"), ("/conteudo", None)):
+                assert enet_documentos._pede(op, site + caminho, dados) == b"ok"
+            assert [x[1:] for x in _Servidor.pedidos] == [
+                ("/menu", "", 403),
+                ("/menu", "", 403),
+                ("/menu", "", 200),
+                ("/grupo", "cmbGrupo=notas", 200),
+                ("/conteudo", "", 200),
+            ]
+            assert len({x[0] for x in _Servidor.pedidos}) == 3 and len({x[0] for x in _Servidor.pedidos[2:]}) == 1
+            assert pausas == [g.PAUSA_DO_PEDIDO] * 2
+            with pytest.raises(urllib.error.HTTPError, match="403"):
+                enet_documentos._pede(op, site + "/negado")
+            assert len(pausas) == 2  # no meio da sessão não há repetição
+            _Servidor.recusadas, _Servidor.pedidos = 99, []
+            with pytest.raises(urllib.error.HTTPError, match="403"):
+                enet_documentos._pede(enet_documentos._abre(), site + "/menu")
+            assert len(_Servidor.pedidos) == g.REPETICOES + 1 and len(pausas) == 2 + g.REPETICOES
+        assert enet_documentos._abre is original
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
 
 
 def test_tabelas_guardadas_nas_duas_estruturas(tmp_path: Path) -> None:

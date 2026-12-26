@@ -10,6 +10,11 @@ caminho: os JSON de `mapa/` são gerados do armazém da mudança 5 para as compa
 em `web/public/mapa/`, com o `mapa/manifesto.json` de SHA-256; a montagem confere esse manifesto (nenhum arquivo
 sobra nem falta, cada SHA-256 confere e as companhias são as do índice) e o registra no manifesto da raiz (`mapa`).
 
+**A trava do CI (decisão de Roberto de 25/12/2026):** o site oficial só é montado a partir de um commit com todos os
+jobs do CI verdes no GitHub (`JOBS_DO_CI`, os de `.github/workflows/ci.yml`). Se algum falhou, não rodou ou ainda não
+terminou, a montagem para antes de tocar em DESTINO e diz qual. Não há opção para pular a conferência. O manifesto da
+raiz registra o resultado (`ci`).
+
 Uso, da raiz do repositório, com a árvore limpa no commit de origem e uma cópia de trabalho do gh-pages em DESTINO
 (`git worktree add DESTINO gh-pages`, ou `git worktree add --orphan -b gh-pages DESTINO` na primeira vez):
 
@@ -91,6 +96,29 @@ registra o SHA-256 do arquivo novo e a contagem antes e depois.
     cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
     npm run -s varrer:demo > VARREDURA && cd ..
     python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada --estado-novo
+
+Com a página "Estado do Chiocca" já publicada e números novos na rota (25/12/2026): `trocar-estado` troca o
+`demo/estado-do-chiocca.json` publicado pelo que a rota devolve agora e o total de bytes no `demo/manifesto.json`, e
+passe `--estado-trocado`. A montagem confere que só esses dois arquivos de `demo/` mudaram, e que são exatamente
+esses; o manifesto da raiz registra o SHA-256 do arquivo e o total de bytes antes e depois. O mapa do dinheiro também
+é o já publicado, copiado: a montagem confere que ele é idêntico, byte a byte.
+    cp -a DESTINO/demo DESTINO/mapa web/public/
+    python -m chiocca.v2.gh_pages trocar-estado web/public/demo
+    cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
+    npm run -s varrer:demo > VARREDURA && cd ..
+    python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada --estado-trocado
+
+Com a demonstração já publicada e páginas novas ou mudadas (a autópsia da Americanas como página do site e as frases
+novas do estado, decisões de Roberto de 25/12/2026): `trocar-paginas` grava cada arquivo de página da demonstração
+(`PAGINAS`) como a rota o devolve agora, novo ou trocado, e conta-os no `demo/manifesto.json`, e passe
+`--paginas-trocadas`. A montagem confere que só esses arquivos mudaram, que cada um é o da rota e que o manifesto da
+demonstração muda só na contagem e no total de bytes; o manifesto da raiz registra o SHA-256 de cada um antes e depois.
+O mapa do dinheiro é o já publicado, copiado.
+    cp -a DESTINO/demo DESTINO/mapa web/public/
+    python -m chiocca.v2.gh_pages trocar-paginas web/public/demo
+    cd web && NEXT_PUBLIC_BASE_PATH=/chiocca npm run build:estatico
+    npm run -s varrer:demo > VARREDURA && cd ..
+    python -m chiocca.v2.gh_pages DESTINO --varredura VARREDURA --demonstracao-publicada --paginas-trocadas
 """
 
 from __future__ import annotations
@@ -102,6 +130,7 @@ import re
 import shutil
 import subprocess
 import sys
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -109,6 +138,8 @@ from typing import Any
 from chiocca import base
 
 BASE_PATH = "/chiocca"  # o repositório chiocca (antes Chiocca-System-), decisão de 23/11/2026
+REPOSITORIO = "robertochiocca/chiocca"
+JOBS_DO_CI = ("auditoria-python", "demo", "python (3.12)", "python (3.13)", "web")  # os de .github/workflows/ci.yml
 SITE = base.RAIZ / "web" / "out"
 MAPA = "python -m chiocca.v2.mapa_do_dinheiro site web/public/demo/indice.json web/public/mapa"
 COMANDOS = [
@@ -144,10 +175,13 @@ COMANDOS_FONTES = [
 CITAR_FONTES = "python -m chiocca.v2.gh_pages citar-fontes web/public/demo"
 CORRIGIR_TOTAL = "python -m chiocca.v2.gh_pages corrigir-total web/public/demo"
 ACRESCENTAR_ESTADO = "python -m chiocca.v2.gh_pages acrescentar-estado web/public/demo"
+TROCAR_ESTADO = "python -m chiocca.v2.gh_pages trocar-estado web/public/demo"
+TROCAR_PAGINAS = "python -m chiocca.v2.gh_pages trocar-paginas web/public/demo"
 MANIFESTO = "manifesto.json"
 INDICE_DA_DEMO = "demo/indice.json"
 MANIFESTO_DA_DEMO = "demo/manifesto.json"
 ESTADO = "estado-do-chiocca.json"  # o mesmo de chiocca.v2.demonstracao_estatica
+AUTOPSIA = "autopsia-da-americanas.json"  # o mesmo de chiocca.v2.demonstracao_estatica
 ESTADO_DA_DEMO = f"demo/{ESTADO}"
 ENDERECO = re.compile(r"https?://\S+")  # o mesmo de web/lib/fonte.mjs
 CITACAO = re.compile(r"(PAS CVM \S.*), julgado em (\d{2})/(\d{2})/(\d{4})")  # o mesmo de web/lib/fonte.mjs
@@ -156,6 +190,32 @@ PDF_DE_INVESTIGACAO = "demo/investigacoes/"  # os PDFs regeráveis: {lang}.pdf a
 
 def _git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=base.RAIZ, check=True, capture_output=True, text=True).stdout.strip()
+
+
+def le_o_ci(commit: str) -> list[dict[str, str]]:
+    """Os jobs do commit no GitHub (nome, status e conclusão), como o relatório automático da sessão os lê."""
+    from chiocca.relatorio_de_sessao import ci_do_github
+
+    return ci_do_github(REPOSITORIO)(commit)
+
+
+def conferir_ci(commit: str, le: Callable[[str], list[dict[str, str]]] | None = None) -> dict[str, str]:
+    """Todos os jobs do CI do commit terminados e verdes; senão, para. Se o CI rodou mais de uma vez no mesmo commit,
+    ele tem de estar verde em todas. Os jobs dos outros workflows (o manual, a checagem mensal) não são do CI."""
+    jobs, problemas = (le or le_o_ci)(commit), []
+    for nome in JOBS_DO_CI:
+        dele = [j for j in jobs if j["nome"] == nome]
+        ruins = {
+            j["conclusao"] if j["status"] == "completed" else "ainda não terminou"
+            for j in dele
+            if (j["status"], j["conclusao"]) != ("completed", "success")
+        }
+        if not dele or ruins:
+            problemas.append(f"{nome}: {', '.join(sorted(ruins)) or 'não rodou'}")
+    if problemas:
+        raise SystemExit(f"o CI do commit {commit[:7]} não está todo verde; o site oficial não é montado: "
+                         + "; ".join(problemas))  # fmt: skip
+    return dict.fromkeys(JOBS_DO_CI, "success")
 
 
 def _sha256(caminho: Path) -> str:
@@ -216,9 +276,9 @@ def conferir_varredura(varredura: dict[str, Any], demo: dict[str, Any], base_pat
     return {k: varredura[k] for k in chaves}
 
 
-def hashes_da_demo(raiz: Path) -> dict[str, str]:
-    """SHA-256 de cada arquivo da pasta `demo/` de um site (caminho relativo à raiz do site)."""
-    return {p.relative_to(raiz).as_posix(): _sha256(p) for p in sorted((raiz / "demo").rglob("*")) if p.is_file()}
+def hashes_da_demo(raiz: Path, pasta: str = "demo") -> dict[str, str]:
+    """SHA-256 de cada arquivo da pasta `demo/` (ou de outra, como `mapa/`) de um site (caminho relativo à raiz)."""
+    return {p.relative_to(raiz).as_posix(): _sha256(p) for p in sorted((raiz / pasta).rglob("*")) if p.is_file()}
 
 
 def _regeravel(nome: str, raiz: Path) -> bool:
@@ -316,6 +376,17 @@ def conteudo_do_estado() -> bytes:
     return _json_da_demo(modelos.EstadoDoChioccaApi.model_validate(estado.dados_da_rota()).model_dump(mode="json"))
 
 
+def conteudo_da_autopsia() -> bytes:
+    """O `autopsia-da-americanas.json` como a rota o devolve e a demonstração estática o grava."""
+    from chiocca.v2 import autopsia, modelos
+
+    return _json_da_demo(modelos.AutopsiaApi.model_validate(autopsia.dados_da_rota()).model_dump(mode="json"))
+
+
+# Os arquivos da demonstração que são de uma página do site, e não de uma investigação: cada um é a saída da rota dela.
+PAGINAS: dict[str, Callable[[], bytes]] = {ESTADO: conteudo_do_estado, AUTOPSIA: conteudo_da_autopsia}
+
+
 def com_estado(manifesto: dict[str, Any], total: int) -> dict[str, Any]:
     """O manifesto da demonstração com o arquivo do estado contado: um arquivo a mais e o total de bytes novo."""
     return {**manifesto, "arquivos": manifesto["arquivos"] + 1, "bytes": total}
@@ -336,16 +407,91 @@ def acrescentar_estado(demo: Path) -> dict[str, Any]:
             "bytes_antes": manifesto["bytes"], "bytes_depois": total}  # fmt: skip
 
 
+def trocar_estado(demo: Path) -> dict[str, Any]:
+    """Troca em `demo` (a demonstração publicada, copiada) o `estado-do-chiocca.json` pelo que a rota devolve agora e,
+    no manifesto dela, o total de bytes; nada mais muda."""
+    caminho, caminho_m = demo / ESTADO, demo / MANIFESTO
+    if not caminho.exists():
+        raise SystemExit(f"{demo} ainda não tem o estado: use acrescentar-estado")
+    antes, novo = _sha256(caminho), conteudo_do_estado()
+    if caminho.read_bytes() == novo:
+        raise SystemExit(f"{caminho} já é o da rota: não há o que trocar")
+    caminho.write_bytes(novo)
+    manifesto = json.loads(caminho_m.read_text(encoding="utf-8"))
+    total = total_da_demo(demo)
+    caminho_m.write_bytes(_json_da_demo(com_total(manifesto, total)))
+    return {"arquivo": ESTADO_DA_DEMO, "sha256_antes": antes, "sha256_depois": _sha256(caminho),
+            "bytes_antes": manifesto["bytes"], "bytes_depois": total}  # fmt: skip
+
+
+def trocar_paginas(demo: Path) -> dict[str, Any]:
+    """Grava em `demo` (a demonstração publicada, copiada) os arquivos das páginas como as rotas os devolvem agora,
+    novos ou trocados, e conta-os no manifesto dela; nada mais muda."""
+    mudou: dict[str, dict[str, str | None]] = {}
+    for nome in sorted(PAGINAS):
+        caminho, conteudo = demo / nome, PAGINAS[nome]()
+        antes = _sha256(caminho) if caminho.exists() else None
+        if antes and caminho.read_bytes() == conteudo:
+            continue
+        caminho.write_bytes(conteudo)
+        mudou[f"demo/{nome}"] = {"antes": antes, "depois": _sha256(caminho)}
+    if not mudou:
+        raise SystemExit(f"os arquivos das páginas em {demo} já são os das rotas: não há o que trocar")
+    manifesto = json.loads((demo / MANIFESTO).read_text(encoding="utf-8"))
+    contado = _com_paginas(manifesto, sum(x["antes"] is None for x in mudou.values()), total_da_demo(demo))
+    (demo / MANIFESTO).write_bytes(_json_da_demo(contado))
+    return {"paginas": mudou, "arquivos_antes": manifesto["arquivos"], "arquivos_depois": contado["arquivos"],
+            "bytes_antes": manifesto["bytes"], "bytes_depois": contado["bytes"]}  # fmt: skip
+
+
+def _com_paginas(manifesto: dict[str, Any], novos: int, total: int) -> dict[str, Any]:
+    """O manifesto da demonstração com os arquivos novos das páginas contados e o total de bytes de agora."""
+    return {**manifesto, "arquivos": manifesto["arquivos"] + novos, "bytes": total}
+
+
+def _paginas_trocadas(site: Path, destino: Path, antes: dict[str, str], depois: dict[str, str]) -> dict[str, Any]:
+    """O que mudou nos arquivos das páginas entre a demonstração publicada e a do site novo; recusa se algum não é o da
+    rota ou se o manifesto da demonstração muda em mais do que a contagem e o total de bytes."""
+    mudou: dict[str, dict[str, str | None]] = {
+        a: {"antes": antes.get(a), "depois": depois[a]}
+        for a in sorted(f"demo/{nome}" for nome in PAGINAS)
+        if a in depois and antes.get(a) != depois[a]
+    }
+    if not mudou:
+        raise SystemExit("nenhum arquivo das páginas mudou: --paginas-trocadas não se aplica")
+    for a in mudou:
+        if (site / a).read_bytes() != PAGINAS[a.removeprefix("demo/")]():
+            raise SystemExit(f"{a} não é o que a rota devolve")
+    publicado = json.loads((destino / MANIFESTO_DA_DEMO).read_text(encoding="utf-8"))
+    contado = _com_paginas(publicado, sum(x["antes"] is None for x in mudou.values()), total_da_demo(site / "demo"))
+    if (site / MANIFESTO_DA_DEMO).read_bytes() != _json_da_demo(contado):
+        raise SystemExit("o manifesto da demonstração não é o publicado com só a contagem e o total de bytes trocados")
+    return {"paginas": mudou, "arquivos_antes": publicado["arquivos"], "arquivos_depois": contado["arquivos"],
+            "bytes_antes": publicado["bytes"], "bytes_depois": contado["bytes"]}  # fmt: skip
+
+
 def comandos_da_rota(
     reaproveitada: bool,
     pdfs_regerados: bool = False,
     fontes_citadas: bool = False,
     total_corrigido: bool = False,
     estado_novo: bool = False,
+    estado_trocado: bool = False,
+    paginas_trocadas: bool = False,
 ) -> list[str]:
     """Os comandos que o manifesto da raiz registra para a rota usada."""
     if not reaproveitada:
         return COMANDOS
+    if paginas_trocadas:
+        montar_ = "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada"
+        return ["cp -a DESTINO/demo DESTINO/mapa web/public/", TROCAR_PAGINAS,
+                f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
+                "cd web && npm run -s varrer:demo", f"{montar_} --paginas-trocadas"]  # fmt: skip
+    if estado_trocado:
+        montar_ = "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada"
+        return ["cp -a DESTINO/demo DESTINO/mapa web/public/", TROCAR_ESTADO,
+                f"cd web && NEXT_PUBLIC_BASE_PATH={BASE_PATH} npm run build:estatico",
+                "cd web && npm run -s varrer:demo", f"{montar_} --estado-trocado"]  # fmt: skip
     if estado_novo:
         montar_ = "python -m chiocca.v2.gh_pages DESTINO --varredura varredura.json --demonstracao-publicada"
         montar_ += " --estado-novo"
@@ -371,6 +517,8 @@ def conferir_demonstracao_publicada(
     fontes_citadas: bool = False,
     total_corrigido: bool = False,
     estado_novo: bool = False,
+    estado_trocado: bool = False,
+    paginas_trocadas: bool = False,
 ) -> dict[str, Any]:
     """A pasta `demo/` do site novo tem de ser idêntica, byte a byte, à publicada em `destino` (antes da troca). Com
     `pdfs_regerados`, os PDFs de investigação podem mudar, mas cada um tem de ser o que o código gera do JSON ao lado
@@ -379,7 +527,10 @@ def conferir_demonstracao_publicada(
     idêntico. Com `total_corrigido`, o `manifesto.json` da demonstração tem de ser o publicado só com o total de bytes
     trocado pelo dos outros arquivos do site novo (`total_da_demo`), diferente do publicado. Com `estado_novo`, o
     único arquivo novo é o `estado-do-chiocca.json`, igual ao da rota (`conteudo_do_estado`), e o `manifesto.json` da
-    demonstração é o publicado só com ele contado (`com_estado`)."""
+    demonstração é o publicado só com ele contado (`com_estado`). Com `estado_trocado`, o `estado-do-chiocca.json` já
+    publicado passa a ser o da rota de agora, e o `manifesto.json` da demonstração muda só no total de bytes. Com
+    `paginas_trocadas`, os arquivos de `PAGINAS`, novos ou trocados, são os das rotas de agora, e o `manifesto.json` da
+    demonstração muda só na contagem de arquivos e no total de bytes."""
     antes, depois = hashes_da_demo(destino), hashes_da_demo(site)
     diferentes = sorted(set(antes) ^ set(depois) | {a for a in set(antes) & set(depois) if antes[a] != depois[a]})
     regerados = {"pdfs": 0, "mudaram": 0}
@@ -406,6 +557,24 @@ def conferir_demonstracao_publicada(
         estado_info = {"arquivo": ESTADO_DA_DEMO, "sha256": depois[ESTADO_DA_DEMO],
                        "arquivos_antes": publicado_e["arquivos"], "arquivos_depois": publicado_e["arquivos"] + 1,
                        "bytes_antes": publicado_e["bytes"], "bytes_depois": certo_e}  # fmt: skip
+    trocado_info: dict[str, Any] | None = None
+    if estado_trocado and ESTADO_DA_DEMO in antes and MANIFESTO_DA_DEMO in antes and not novos and not sumidos:
+        if antes[ESTADO_DA_DEMO] == depois[ESTADO_DA_DEMO]:
+            raise SystemExit("o estado-do-chiocca.json não mudou: --estado-trocado não se aplica")
+        if (site / ESTADO_DA_DEMO).read_bytes() != conteudo_do_estado():
+            raise SystemExit("o estado-do-chiocca.json da demonstração não é o que a rota /estado-do-chiocca devolve")
+        publicado_t = json.loads((destino / MANIFESTO_DA_DEMO).read_text(encoding="utf-8"))
+        certo_t = total_da_demo(site / "demo")
+        if (site / MANIFESTO_DA_DEMO).read_bytes() != _json_da_demo(com_total(publicado_t, certo_t)):
+            raise SystemExit("o manifesto da demonstração não é o publicado com só o total de bytes trocado")
+        diferentes = [a for a in diferentes if a not in (ESTADO_DA_DEMO, MANIFESTO_DA_DEMO)]
+        trocado_info = {"arquivo": ESTADO_DA_DEMO, "sha256_antes": antes[ESTADO_DA_DEMO],
+                        "sha256_depois": depois[ESTADO_DA_DEMO], "bytes_antes": publicado_t["bytes"],
+                        "bytes_depois": certo_t}  # fmt: skip
+    paginas_info: dict[str, Any] | None = None
+    if paginas_trocadas and MANIFESTO_DA_DEMO in antes and not sumidos:
+        paginas_info = _paginas_trocadas(site, destino, antes, depois)
+        diferentes = [a for a in diferentes if a not in {*paginas_info["paginas"], MANIFESTO_DA_DEMO}]
     total: dict[str, int] | None = None
     if total_corrigido and MANIFESTO_DA_DEMO in antes and set(antes) == set(depois):
         publicado_m = json.loads((destino / MANIFESTO_DA_DEMO).read_text(encoding="utf-8"))
@@ -434,7 +603,8 @@ def conferir_demonstracao_publicada(
     gerada = reaproveitada_antes or anterior.get("origem", {}).get("commit")
     out = {"gh_pages_commit": commit_publicado, "gerada_do_commit": gerada,
            "arquivos_identicos": len(antes) - regerados["mudaram"] - (1 if citadas else 0) - (1 if total else 0)
-                                 - (1 if estado_info else 0),
+                                 - (1 if estado_info else 0) - (2 if trocado_info else 0)
+                                 - (_ja_publicadas(paginas_info) + 1 if paginas_info else 0),
            "bytes": sum((site / a).stat().st_size for a in depois)}  # fmt: skip
     if pdfs_regerados:
         out["pdfs_regerados"] = regerados
@@ -444,18 +614,30 @@ def conferir_demonstracao_publicada(
         out["total_corrigido"] = total
     if estado_info:
         out["estado_novo"] = estado_info
+    if trocado_info:
+        out["estado_trocado"] = trocado_info
+    if paginas_info:
+        out["paginas_trocadas"] = paginas_info
     return out
+
+
+def _ja_publicadas(paginas_info: dict[str, Any]) -> int:
+    """Quantos dos arquivos de páginas que mudaram já estavam publicados."""
+    return sum(x["antes"] is not None for x in paginas_info["paginas"].values())
 
 
 def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredura: dict[str, Any],
            publicada: str | None = None, pdfs_regerados: bool = False,
            fontes_citadas: bool = False, total_corrigido: bool = False,
-           estado_novo: bool = False) -> dict[str, Any]:  # fmt: skip
+           estado_novo: bool = False, estado_trocado: bool = False,
+           ci: dict[str, str] | None = None, paginas_trocadas: bool = False) -> dict[str, Any]:  # fmt: skip
     """Troca o conteúdo de `destino` (menos o .git) pelo site, com o .nojekyll e o manifesto; devolve o manifesto. Com
     `publicada` (o commit do gh-pages em `destino`), a demonstração tem de ser a já publicada, byte a byte, salvo os
     PDFs regerados do JSON, com `pdfs_regerados`, ou as fontes citadas no índice, com `fontes_citadas`, e o total de
-    bytes do manifesto da demonstração, com `total_corrigido`, ou o `estado-do-chiocca.json` novo, com `estado_novo`. O
-    mapa do dinheiro tem de conferir com o próprio manifesto."""
+    bytes do manifesto da demonstração, com `total_corrigido`, ou o `estado-do-chiocca.json` novo, com `estado_novo`, ou
+    trocado, com `estado_trocado`, ou os arquivos das páginas, com `paginas_trocadas`. O mapa do dinheiro tem de
+    conferir com o próprio manifesto. `ci` é o resultado do CI do commit de origem, já conferido (`conferir_ci`), para o
+    manifesto registrar."""
     if pdfs_regerados and not publicada:
         raise SystemExit("--pdfs-regerados só vale com --demonstracao-publicada")
     if fontes_citadas and (not publicada or pdfs_regerados):
@@ -464,16 +646,32 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
         raise SystemExit("--total-corrigido só vale com --demonstracao-publicada, sem --pdfs-regerados")
     if estado_novo and (not publicada or pdfs_regerados or fontes_citadas or total_corrigido):
         raise SystemExit("--estado-novo só vale com --demonstracao-publicada, sem as outras opções")
+    if estado_trocado and (not publicada or pdfs_regerados or fontes_citadas or total_corrigido or estado_novo):
+        raise SystemExit("--estado-trocado só vale com --demonstracao-publicada, sem as outras opções")
+    outras = (pdfs_regerados, fontes_citadas, total_corrigido, estado_novo, estado_trocado)
+    if paginas_trocadas and (not publicada or any(outras)):
+        raise SystemExit("--paginas-trocadas só vale com --demonstracao-publicada, sem as outras opções")
     demo = conferir_site(site)
     resumo_varredura = conferir_varredura(varredura, demo)
     reaproveitada = (
         conferir_demonstracao_publicada(
-            site, destino, publicada, pdfs_regerados, fontes_citadas, total_corrigido, estado_novo
+            site,
+            destino,
+            publicada,
+            pdfs_regerados,
+            fontes_citadas,
+            total_corrigido,
+            estado_novo,
+            estado_trocado,
+            paginas_trocadas,
         )
         if publicada
         else None
     )
     mapa = conferir_mapa(site)
+    if (estado_trocado or paginas_trocadas) and hashes_da_demo(site, "mapa") != hashes_da_demo(destino, "mapa"):
+        opcao = "--paginas-trocadas" if paginas_trocadas else "--estado-trocado"
+        raise SystemExit(f"o mapa do dinheiro não é o publicado: com {opcao}, ele é copiado, sem regerar")
     for item in destino.iterdir():
         if item.name == ".git":
             continue
@@ -485,8 +683,15 @@ def montar(site: Path, destino: Path, origem: dict[str, str], data: str, varredu
     manifesto = {
         "gerado_por": "python -m chiocca.v2.gh_pages",
         "origem": origem,
+        **({"ci": ci} if ci else {}),
         "comandos": comandos_da_rota(
-            reaproveitada is not None, pdfs_regerados, fontes_citadas, total_corrigido, estado_novo
+            reaproveitada is not None,
+            pdfs_regerados,
+            fontes_citadas,
+            total_corrigido,
+            estado_novo,
+            estado_trocado,
+            paginas_trocadas,
         ),
         "data": data,
         "base_path": BASE_PATH,
@@ -514,6 +719,12 @@ def main(argv: list[str]) -> None:
     if argv[:1] == ["acrescentar-estado"] and len(argv) == 2:
         print(json.dumps(acrescentar_estado(Path(argv[1])), ensure_ascii=False))
         return
+    if argv[:1] == ["trocar-estado"] and len(argv) == 2:
+        print(json.dumps(trocar_estado(Path(argv[1])), ensure_ascii=False))
+        return
+    if argv[:1] == ["trocar-paginas"] and len(argv) == 2:
+        print(json.dumps(trocar_paginas(Path(argv[1])), ensure_ascii=False))
+        return
     if not argv or argv[0].startswith("-") or "--varredura" not in argv:
         raise SystemExit(__doc__)
     destino = Path(argv[0])
@@ -524,13 +735,15 @@ def main(argv: list[str]) -> None:
     varredura = json.loads(Path(argv[argv.index("--varredura") + 1]).read_text(encoding="utf-8"))
     origem = {"repositorio": "robertochiocca/chiocca", "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
               "commit": _git("rev-parse", "HEAD")}  # fmt: skip
+    ci = conferir_ci(origem["commit"])
     data = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     publicada = None
     if "--demonstracao-publicada" in argv:
         publicada = subprocess.run(["git", "rev-parse", "HEAD"], cwd=destino, check=True, capture_output=True,
                                    text=True).stdout.strip()  # fmt: skip
     m = montar(SITE, destino, origem, data, varredura, publicada, "--pdfs-regerados" in argv,
-               "--fontes-citadas" in argv, "--total-corrigido" in argv, "--estado-novo" in argv)  # fmt: skip
+               "--fontes-citadas" in argv, "--total-corrigido" in argv, "--estado-novo" in argv,
+               "--estado-trocado" in argv, ci, "--paginas-trocadas" in argv)  # fmt: skip
     print(json.dumps({k: v for k, v in m.items() if k != "arquivos"}, ensure_ascii=False, indent=1))
 
 

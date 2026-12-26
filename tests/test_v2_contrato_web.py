@@ -31,6 +31,7 @@ ROTAS = {
     "investigacao": f"/api/v1/investigacoes/100/2020?data_referencia={D}&idioma=pt",
     "como_testado": "/api/v1/como-o-motor-foi-testado",
     "estado": "/api/v1/estado-do-chiocca",
+    "autopsia": "/api/v1/autopsia-da-americanas",
     "demonstracao": "/api/v1/demonstracao",
     "erro_lacre": f"/api/v1/investigacoes/100/2024?data_referencia={D}",
     "erro_data": "/api/v1/investigacoes/100/2020?data_referencia=2025-01-01",

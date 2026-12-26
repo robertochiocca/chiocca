@@ -31,7 +31,7 @@ from typing import Any
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import procedencia, registro, reserva_br, saida
-from chiocca.v2 import lacre
+from chiocca.v2 import acontecimentos, lacre
 
 PASTA = RAIZ / "docs" / "laboratorio" / "brasil"
 PASTA_EN = RAIZ / "docs" / "en" / "lab" / "brazil"
@@ -46,6 +46,19 @@ PRIMEIRO_EXERCICIO = 2010
 ANOS = range(PRIMEIRO_EXERCICIO, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)
 ENTRADAS = (*(f"dfp_{a}" for a in ANOS), *(f"fca_{a}" for a in ANOS), "cad_cia_aberta", "cdi_sgs4389")
 GUARDADAS = tuple(reserva_br.GUARDADAS)  # os gerados já guardados no privado (25/12/2026)
+# Os dados novos (item 5 da decisão de Roberto de 25/12/2026) que uma ficha em rascunho pode ter como entrada. Por estes
+# nomes, a reserva (`reserva_br`) os recusa. As fichas aprovadas têm como entrada as cópias que o código abre de verdade
+# (`reserva_br.COPIAS`) e as tabelas das leituras dos motivos (`reserva_br.LEITURAS`), com o SHA-256 gravado pelas
+# contagens ao ler cada uma. Do IPE e do FCA de 2024, só as linhas entregues até 31/12/2024.
+DADOS_NOVOS = (*(f"itr_{a}" for a in range(2011, lacre.ULTIMO_EXERCICIO_LIBERADO + 1)),
+               *(f"ipe_{a}" for a in range(2010, 2025)))  # fmt: skip
+CONTAGEM_DOS_DADOS_NOVOS = "docs/dados_novos_numeros.json"
+CONTAGEM_DOS_ACONTECIMENTOS = acontecimentos.DESTINO
+# As duas entradas dos EUA do BR-EXP-008 (os exercícios de 2011 a 2016, só para aprender os pesos), com o SHA-256 dos
+# registros dos EUA; quem as lê é a reserva dos EUA. Nenhuma outra ficha do Brasil pode tê-las.
+DOS_EUA, COM_OS_EUA = ("tabela_eua", "fsds"), "BR-EXP-008"
+ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS, *DOS_EUA,
+                     "indice_congelado")  # fmt: skip
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
@@ -67,6 +80,22 @@ REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
 REPRODUCAO = "docs/auditoria/reproducao_estudo_1.json"
 ARQUIVO_DO_ESTUDO_1 = "resultados/sinais_empresa_ano.csv"
 CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
+# Campo opcional de uma ficha sem aprovação: Roberto decidiu que ela não roda (engavetada ou trocada por outra
+# versão), com a data e o motivo (25/12/2026). A ficha fica na fila como foi escrita, e `pode_rodar` a recusa.
+NAO_RODA = "nao_roda"
+NAO_RODA_NO_DOCUMENTO = {
+    "pt": "**Não roda (decisão de Roberto de {data}).** {motivo}",
+    "en": "**Does not run (Roberto's decision of {data}).** {motivo}",
+}
+# Campo opcional: a simulação feita antes de rodar (pedido de Roberto de 25/12/2026, item 3f), com o arquivo do
+# resultado inteiro e o SHA-256 dele, a explicação e a tabela (os rótulos e as chances, de 0 a 1, de cada linha).
+SIMULACAO = "simulacao"
+SIMULACOES = "docs/laboratorio/brasil/simulacoes/"
+RAIZ_DAS_SIMULACOES = RAIZ
+SIMULACAO_NO_DOCUMENTO = {
+    "pt": {"titulo": "Simulação feita antes de rodar", "arquivo": "O resultado inteiro: `{arquivo}`, SHA-256 `{sha}`."},
+    "en": {"titulo": "Simulation made before running", "arquivo": "The full result: `{arquivo}`, SHA-256 `{sha}`."},
+}
 RESULTADO_DO_ESTUDO_1 = "resultado_do_estudo_1"
 EMENDA = {
     "pt": {
@@ -93,8 +122,19 @@ EMENDA = {
 
 
 def sha_registrado(entrada: str) -> str:
-    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA e cadastro), o do registro congelado do estudo 2
-    (CDI) ou o da cópia guardada, pelo inventário (os gerados)."""
+    """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA, IPE e cadastro), o do registro congelado do
+    estudo 2 (CDI), o da contagem dos dados novos (ITR), o da cópia guardada, pelo inventário (os gerados), o da
+    contagem dos acontecimentos (as cópias da CVM), o da contagem dos motivos (as leituras), o do resultado do
+    BR-EXP-008 (o índice congelado) ou o dos registros dos EUA (`procedencia`)."""
+    if entrada in DOS_EUA:
+        return procedencia.sha_registrado(entrada)
+    if entrada == "indice_congelado":
+        return reserva_br.sha_do_indice()
+    if entrada in reserva_br.COPIAS:
+        contagem = json.loads(CONTAGEM_DOS_ACONTECIMENTOS.read_text(encoding="utf-8"))
+        return str(contagem["arquivos"][entrada])
+    if entrada in reserva_br.LEITURAS:
+        return str(reserva_br.leitura_registrada(reserva_br.LEITURAS[entrada])["sha256"])
     if entrada in GUARDADAS:
         itens = json.loads((RAIZ / INVENTARIO).read_text(encoding="utf-8"))["itens"]
         (sha,) = [str(i["sha256"]) for i in itens if i["arquivo"] == reserva_br.GUARDADAS[entrada][1]]
@@ -102,16 +142,16 @@ def sha_registrado(entrada: str) -> str:
     if entrada == "cdi_sgs4389":
         congelado = json.loads((RAIZ / "docs" / "estudo_2_codigo_congelado.json").read_text(encoding="utf-8"))
         return str(congelado["entradas_versionadas"][CDI])
+    if entrada.startswith("itr_"):
+        contagem = json.loads((RAIZ / CONTAGEM_DOS_DADOS_NOVOS).read_text(encoding="utf-8"))
+        return str(contagem["itr"]["arquivos"][arquivo_da_entrada(entrada)])
     with open(MANIFESTO, encoding="utf-8", newline="") as f:
         linhas = {r["arquivo"]: r["sha256"] for r in csv.DictReader(f)}
-    if entrada == "cad_cia_aberta":
-        return linhas["cad_cia_aberta.csv"]
-    prefixo, ano = entrada.split("_")
-    return linhas[f"{prefixo}_cia_aberta_{ano}.zip"]
+    return linhas[arquivo_da_entrada(entrada)]
 
 
 def arquivo_da_entrada(entrada: str) -> str:
-    """O nome do arquivo de uma entrada da DFP, do FCA ou do cadastro, como nos manifestos."""
+    """O nome do arquivo de uma entrada da DFP, do FCA, do ITR, do IPE ou do cadastro, como nos manifestos."""
     if entrada == "cad_cia_aberta":
         return "cad_cia_aberta.csv"
     prefixo, ano = entrada.split("_")
@@ -198,6 +238,54 @@ def entradas_vigentes(f: Mapping[str, Any]) -> dict[str, str]:
     return out
 
 
+def problemas_do_nao_roda(f: Mapping[str, Any]) -> list[str]:
+    """A decisão de não rodar (campo opcional): a data e o motivo em PT e EN, numa ficha sem aprovação."""
+    if NAO_RODA not in f:
+        return []
+    n = f[NAO_RODA]
+    if not (isinstance(n, Mapping) and set(n) == {"data", "motivo"}
+            and registro._aprovacao({"data": n["data"], "mensagem": n["motivo"]})):  # fmt: skip
+        return ["nao_roda: {data (AAAA-MM-DD), motivo em PT e EN}"]
+    if f["aprovacao"] is not None:
+        return ["nao_roda: uma ficha que Roberto decidiu que não roda não tem aprovação"]
+    return []
+
+
+def problemas_da_simulacao(f: Mapping[str, Any]) -> list[str]:
+    """A simulação da ficha (campo opcional): o arquivo na pasta das simulações, com o SHA-256 dele, a explicação em PT
+    e EN e a tabela, com o mesmo número de colunas em cada linha e as chances entre 0 e 1."""
+    if SIMULACAO not in f:
+        return []
+    s = f[SIMULACAO]
+    if not isinstance(s, Mapping) or set(s) != {"arquivo", "sha256", "explicacao", "colunas", "linhas"}:
+        return ["simulacao: {arquivo, sha256, explicacao, colunas, linhas}"]
+    arquivo = str(s["arquivo"])
+    caminho = RAIZ_DAS_SIMULACOES / arquivo
+    if not arquivo.startswith(SIMULACOES) or "/" in arquivo.removeprefix(SIMULACOES) or not caminho.is_file():
+        return [f"simulacao: o arquivo fica em {SIMULACOES}"]
+    if procedencia.sha256(caminho) != s["sha256"]:
+        return [f"simulacao: o SHA-256 de {caminho.name} não é o da ficha"]
+
+    def textos(x: Any) -> bool:
+        return isinstance(x, list) and bool(x) and all(registro._bilingue(i) for i in x)
+
+    def linha(x: Any) -> bool:
+        return (
+            isinstance(x, Mapping)
+            and set(x) == {"rotulo", "valores"}
+            and textos(x["rotulo"])
+            and isinstance(x["valores"], list)
+            and all(isinstance(v, float) and 0 <= v <= 1 for v in x["valores"])
+            and len(x["rotulo"]) + len(x["valores"]) == len(s["colunas"])
+        )
+
+    if not (textos(s["explicacao"]) and textos(s["colunas"])):
+        return ["simulacao: a explicação e as colunas em PT e EN"]
+    if not (isinstance(s["linhas"], list) and s["linhas"] and all(linha(x) for x in s["linhas"])):
+        return ["simulacao: em cada linha, os rótulos em PT e EN e as chances, de 0 a 1, uma por coluna"]
+    return []
+
+
 def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None) -> list[str]:
     """Os campos e as regras da ficha dos EUA, com as entradas e os exercícios do Brasil."""
     out = [
@@ -221,11 +309,12 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     ):
         out.append(f"exercícios fora de {PRIMEIRO_EXERCICIO} a {lacre.ULTIMO_EXERCICIO_LIBERADO} (lacre do produto)")
     ent = f["entradas"]
-    if not isinstance(ent, Mapping) or not ent or any(k not in (*ENTRADAS, *GUARDADAS) for k in ent):
-        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {(*ENTRADAS, *GUARDADAS)}")
+    possiveis = [e for e in ENTRADAS_DE_FICHA if e not in DOS_EUA or f["id"] == COM_OS_EUA]
+    if not isinstance(ent, Mapping) or not ent or any(k not in possiveis for k in ent):
+        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {possiveis}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
-    return out + problemas_das_emendas(f)
+    return out + problemas_das_emendas(f) + problemas_do_nao_roda(f) + problemas_da_simulacao(f)
 
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
@@ -329,7 +418,9 @@ def pode_rodar(
         out.append("a ficha não está commitada")
     if git(["status", "--porcelain"])[1].strip():
         out.append("há mudança local no repositório (código ou ficha)")
-    if f["aprovacao"] is None:
+    if NAO_RODA in f:
+        out.append(f"a ficha não roda, por decisão de Roberto de {f[NAO_RODA]['data']}")
+    elif f["aprovacao"] is None:
         out.append("a ficha não tem a aprovação de Roberto registrada")
     out += [x for x in problemas_da_fila(pasta, resultados) if not x.startswith(caminho.name)]
     out += [f"antes desta, falta o resultado ou o relatório curto de {x}"
@@ -343,6 +434,28 @@ def pode_rodar(
     return out
 
 
+def _simulacao(s: Mapping[str, Any], lang: str) -> list[str]:
+    """A seção da simulação: a explicação, a tabela com as chances em % e o arquivo inteiro."""
+    d = SIMULACAO_NO_DOCUMENTO[lang]
+
+    def chance(v: float) -> str:
+        x = f"{100 * v:.1f}%"
+        return x.replace(".", ",") if lang == "pt" else x
+
+    return [
+        f"## {d['titulo']}",
+        "",
+        *[f"- {x[lang]}" for x in s["explicacao"]],
+        "",
+        "| " + " | ".join(c[lang] for c in s["colunas"]) + " |",
+        "|" + " --- |" * len(s["colunas"]),
+        *["| " + " | ".join([*(c[lang] for c in x["rotulo"]), *map(chance, x["valores"])]) + " |" for x in s["linhas"]],
+        "",
+        d["arquivo"].format(arquivo=s["arquivo"], sha=s["sha256"]),
+        "",
+    ]
+
+
 def documento(f: Mapping[str, Any], lang: str) -> str:
     """O documento da ficha, como o dos EUA, com a linha de origem do Brasil e sem a linha dos AAERs."""
     texto = registro.documento(f, lang)
@@ -352,6 +465,15 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
     )
     assert texto.count(dos_eua) == 1
     texto = texto.replace(dos_eua, GERADA[lang].format(arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"]))
+    if NAO_RODA in f:
+        n = f[NAO_RODA]
+        assert texto.count(r["pendente"]) == 1
+        nota = NAO_RODA_NO_DOCUMENTO[lang].format(data=registro._data(n["data"], lang), motivo=n["motivo"][lang])
+        texto = texto.replace(r["pendente"], nota)
+    if SIMULACAO in f:
+        entradas = f"\n## {r['entradas']}\n"
+        assert texto.count(entradas) == 1
+        texto = texto.replace(entradas, "\n" + "\n".join(_simulacao(f[SIMULACAO], lang)) + entradas)
     emendas = f.get("emendas", [])
     if not emendas:
         return texto

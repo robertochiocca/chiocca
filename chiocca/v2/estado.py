@@ -2,8 +2,11 @@
 
 Os números saem dos JSON versionados, os mesmos da proposta (`docs/estado-do-chiocca-proposta.md`, seção a):
 `docs/invariante_numeros.json`, `docs/auditoria/reproducao_estudo_1.json`, `docs/resultados_numeros.json` (pela
-ficha do motor, `chiocca.v2.ficha_do_motor`) e `docs/estudo_2_lista_lacrada.json`. As datas que não estavam em JSON
-ficam em `docs/estado_do_chiocca_datas.json`, com o documento, a seção e o trecho literal de cada uma; o teste
+ficha do motor, `chiocca.v2.ficha_do_motor`) e `docs/estudo_2_lista_lacrada.json`. Desde 25/12/2026 (decisão de
+Roberto), também o teste exploratório BR-EXP-002 (`docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`), a
+simulação do estudo 2 (`docs/republicacoes_numeros.json`) e as candidatas a sinal novo do BR-EXP-003
+(`docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`). As datas e a contagem que não estavam em JSON ficam em
+`docs/estado_do_chiocca_datas.json`, com o documento, a seção e o trecho literal de cada uma; o teste
 `tests/test_v2_estado.py` confere cada trecho no documento.
 
 O selo de cada regra do estudo 1 segue a política de sinais, seção 4: as três regras das não financeiras estão na
@@ -26,6 +29,16 @@ INVARIANTE = DOCS / "invariante_numeros.json"
 REPRODUCAO = DOCS / "auditoria" / "reproducao_estudo_1.json"
 RESULTADOS = DOCS / "resultados_numeros.json"
 LISTA_LACRADA = DOCS / "estudo_2_lista_lacrada.json"
+BR_EXP_002 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-002-v1.json"
+BR_EXP_003 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-003-v2.json"
+REPUBLICACOES = DOCS / "republicacoes_numeros.json"
+# A linha da simulação do estudo 2 que a página cita: a taxa refeita de todas as republicações, o dobro nas empresas em
+# alerta e a regra boba sem efeito próprio (a mesma do item 1 da emenda 7). Ao lado, a mesma linha com a regra boba
+# também ligada às republicações, com o mesmo tamanho (decisão de Roberto de 25/12/2026).
+LINHA_DA_SIMULACAO = {"taxa": "todas", "razao": 2.0, "regra_boba": "sem_efeito_proprio"}
+COM_A_REGRA_BOBA_LIGADA = {**LINHA_DA_SIMULACAO, "regra_boba": "com_o_mesmo_efeito_do_motor"}
+RIVAIS_DO_BR_EXP_003 = {"regra_boba", "historico"}  # as outras regras dele são as candidatas
+POR_EXTENSO = {3: {"pt": "três", "en": "three"}}
 
 # A política de sinais, seção 4: o selo de cada grupo do estudo 1. "testado" fica para depois da avaliação secundária
 # do estudo 2, se as duas conclusões saírem juntas (decisão 3); em outro resultado, o v1 fica sem selo (decisão 4).
@@ -47,6 +60,13 @@ FONTES = {
     "estudo_1.regra_boba.percentil_superior": "chiocca/sinais_amostra.py (PERCENTIL)",
     "estudo_2.exercicios": "docs/estudo_2_lista_lacrada.json (exercicios)",
     "estudo_2.lista_lacrada_em": "docs/estudo_2_lista_lacrada.json (calculada_em)",
+    "estudo_2.republicacoes_vistas_antes_do_lacre": "docs/estado_do_chiocca_datas.json",
+    "estudo_2.simulacao": "docs/republicacoes_numeros.json (poder.simulacao.resultados: taxa todas, razao 2,0, "
+    "regra_boba sem_efeito_proprio e com_o_mesmo_efeito_do_motor)",
+    "teste_exploratorio": "docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json (execucao.fim, "
+    "universo.empresa_anos e exercicios)",
+    "candidatas_a_sinal_novo": "docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json (execucao.fim, "
+    "escolha.medidas.celulas e medida.exercicios)",
     "datas": "docs/estado_do_chiocca_datas.json",
 }
 
@@ -83,6 +103,52 @@ def datas(caminho: Path = DATAS) -> list[dict[str, Any]]:
     return lista
 
 
+def vistas_antes_do_lacre() -> dict[str, Any]:
+    """Quantas republicações de 2024 foram vistas em documentos públicos antes do lacre (emenda 7, item 3(a)), com o
+    número por extenso nas duas línguas."""
+    vistas = _json(DATAS)["republicacoes_vistas_antes_do_lacre"]
+    return {"quantas": vistas["quantas"], "por_extenso": {lang: vistas[lang]["por_extenso"] for lang in ("pt", "en")}}
+
+
+def simulacao_do_estudo_2() -> dict[str, float]:
+    """A chance de as duas conclusões do teste saírem juntas, nas duas linhas da simulação que a página cita: com a
+    regra boba sem ligação própria com as republicações e com uma ligação do mesmo tamanho da do motor."""
+    resultados = _json(REPUBLICACOES)["poder"]["simulacao"]["resultados"]
+    juntas = []
+    for linha in (LINHA_DA_SIMULACAO, COM_A_REGRA_BOBA_LIGADA):
+        achadas = [r for r in resultados if all(r[k] == v for k, v in linha.items())]
+        if len(achadas) != 1:
+            raise SystemExit("a simulação do estudo 2 não tem uma linha só para a da página")
+        juntas.append(achadas[0]["as_duas_juntas"])
+    return {"razao_das_taxas": float(str(LINHA_DA_SIMULACAO["razao"])), "as_duas_conclusoes_juntas": juntas[0],
+            "com_a_regra_boba_tambem_ligada": juntas[1]}  # fmt: skip
+
+
+def teste_exploratorio() -> dict[str, Any]:
+    """Os números do BR-EXP-002 que a página cita; ela só diz "não apareceu ligação" se essa foi a leitura dele."""
+    r = _json(BR_EXP_002)
+    if r["leitura"]["principal"] != "nao_ligado":
+        raise SystemExit("a leitura do BR-EXP-002 não é a que a página diz")
+    return {"data": r["execucao"]["fim"][:10], "empresa_anos": r["universo"]["empresa_anos"],
+            "primeiro_exercicio": r["exercicios"][0], "ultimo_exercicio": r["exercicios"][-1]}  # fmt: skip
+
+
+def candidatas_a_sinal_novo() -> dict[str, Any]:
+    """Os números do BR-EXP-003 que a página cita. Ela só diz que a melhor das candidatas não passou e acertou menos que
+    o sorteio se foi isso que saiu: a leitura "nenhuma" e, com a contagem mascarada como "menos de 5", um sorteio que
+    acertaria mais de 4."""
+    r = _json(BR_EXP_003)
+    escolhida = r["escolha"]["escolhida"]
+    candidatas = {c["regra"] for c in r["escolha"]["medidas"]["celulas"]} - RIVAIS_DO_BR_EXP_003
+    [celula] = [c for c in r["medida"]["medidas"]["celulas"] if (c["regra"], c["desfecho"]) == (escolhida, "queda")]
+    acertou = 4 if celula["eventos_em_alerta"] == "menos de 5" else celula["eventos_em_alerta"]
+    if r["leitura"] != "nenhuma" or acertou >= celula["em_alerta"] * celula["taxa_de_base"]:
+        raise SystemExit("o resultado do BR-EXP-003 não é a que a página diz")
+    a, b = r["medida"]["exercicios"]
+    return {"data": r["execucao"]["fim"][:10], "quantas": len(candidatas), "por_extenso": POR_EXTENSO[len(candidatas)],
+            "primeiro_exercicio": a, "ultimo_exercicio": b}  # fmt: skip
+
+
 def numeros() -> dict[str, Any]:
     """Os números da página Estado do Chiocca, todos lidos dos JSON versionados e das constantes que os testes já
     conferem contra os pré-registros."""
@@ -117,7 +183,11 @@ def numeros() -> dict[str, Any]:
         },
         "estudo_2": {"exercicios": list(lacrada["exercicios"]),
                      "ano_das_demonstracoes_seguintes": lacrada["exercicios"][-1] + 1,
-                     "lista_lacrada_em": lacrada["calculada_em"]},
+                     "lista_lacrada_em": lacrada["calculada_em"],
+                     "republicacoes_vistas_antes_do_lacre": vistas_antes_do_lacre(),
+                     "simulacao": simulacao_do_estudo_2()},
+        "teste_exploratorio": teste_exploratorio(),
+        "candidatas_a_sinal_novo": candidatas_a_sinal_novo(),
         "regras": regras(),
         "datas": datas(),
     }  # fmt: skip

@@ -12,4 +12,4 @@
 - **Atraso a fornecedor: o DPO vê, se o atraso for grande.** Com 10 dias de custo a mais, 5% das que não disparavam passam a disparar; com 30, 47%; com 60, 88%. O juro implícito não muda. O M-score anda para o lado errado, porque o caixa operacional sobe: nenhuma empresa-ano passa a disparar e, com 60 dias, 231 das 774 que disparavam deixam de disparar.
 - **Ver não é distinguir.** Antes de qualquer injeção, o v1 já disparava em 3.347 das 6.710 empresa-anos. Estas contas mostram o que cada sinal enxerga, não quantos alarmes falsos vêm junto.
 - **O que isto não diz:** quantas manipulações de verdade cada sinal encontra. As injeções são simples, entram uma de cada vez, e a despesa financeira fica igual por desenho: quem também esconde o juro não aparece aqui. O resultado não escolhe, não descarta e não muda sinal nenhum. Nada disto vale automaticamente para os EUA.
-- **Para Roberto:** a decisão sobre este resultado é de Roberto.
+- **Decisão de Roberto de 25/12/2026:** fica sem marca de "reagir". Os números aparecem lado a lado, porque escolher a marca depois do resultado não vale.

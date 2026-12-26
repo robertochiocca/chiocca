@@ -1,0 +1,575 @@
+{
+ "id": "BR-EXP-003",
+ "versao": 2,
+ "sequencia": 6,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "três candidatas para o v3 com 10% de alertas por exercício: a C1, o R2a e uma medida em dinheiro sobre o ativo",
+  "en": "three candidates for v3 with 10% of alerts per fiscal year: C1, R2a and one money measure over assets"
+ },
+ "objetivo": {
+  "pt": "Achar um ponto de partida para o v3 (decisão de Roberto de 25/12/2026, item 6a). Três candidatas, com a fórmula fechada antes de qualquer resultado, concorrem em 2010 a 2016 com o mesmo orçamento: 10% de alertas em cada exercício. A melhor é medida uma vez só, em 2018 a 2022. O que se procura é a queda: a republicação que diminui o patrimônio ou o lucro, ou seja, o número de antes era maior que o corrigido. As regras a vencer são a regra boba (as mais endividadas) e o histórico de republicações (quem já republicou). O resultado não muda o v1, o v2, o estudo 2, a política de sinais nem o produto.",
+  "en": "To find a starting point for v3 (Roberto's decision of 2026-12-25, item 6a). Three candidates, with the formula closed before any result, compete in 2010 to 2016 on the same budget: 10% of alerts in each fiscal year. The best one is measured only once, in 2018 to 2022. What is sought is the fall: the restatement that reduces equity or net income, that is, the earlier number was larger than the corrected one. The rules to beat are the naive rule (the most indebted) and the restatement history (who has restated before). The result does not change v1, v2, study 2, the signal policy or the product."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente, escrita na versão 1, antes de o BR-EXP-002 rodar, e mantida aqui: a medida em dinheiro acerta mais que a C1 e que o R2a, porque pesa o tamanho do desvio em reais, e não só a posição no exercício, e porque junta quatro lugares onde um resultado inflado costuma deixar rastro. A vantagem sobre a regra boba deve ser pequena e pode não aparecer, porque são poucos eventos. Não há expectativa numérica.",
+  "en": "The agent's hypothesis, written in version 1, before BR-EXP-002 ran, and kept here: the money measure hits more than C1 and R2a, because it weighs the size of the gap in reais, not only the position in the fiscal year, and because it joins four places where inflated earnings usually leave a trace. The advantage over the naive rule should be small and may not show, because there are few events. There is no numeric expectation."
+ },
+ "universo": {
+  "pt": "As empresa-anos não financeiras avaliadas pelo v1 no estudo 1, de 2010 a 2022. O alerta de cada regra é dado entre todas as avaliadas do exercício (6.108 nos 13 exercícios), como seria na época. A medida usa as que têm a DFP seguinte comparável, as mesmas do BR-EXP-002 e do docs/republicacoes_numeros.json: 5.623, sendo 2.754 em 2010 a 2016, 414 em 2017 e 2.455 em 2018 a 2022. As outras são contadas por motivo.",
+  "en": "The non-financial company-years evaluated by v1 in study 1, from 2010 to 2022. Each rule's alert is given among all those evaluated in the fiscal year (6,108 in the 13 fiscal years), as it would have been at the time. The measure uses those with a comparable next DFP, the same as in BR-EXP-002 and docs/republicacoes_numeros.json: 5,623, of which 2,754 in 2010 to 2016, 414 in 2017 and 2,455 in 2018 to 2022. The others are counted by reason."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2010,
+  "ate": 2022
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A regra boba, com o mesmo orçamento: as empresa-anos com a maior alavancagem do exercício, (ativo total − patrimônio líquido) ÷ ativo total (a coluna `alavancagem` do estudo 1).",
+   "en": "The naive rule, on the same budget: the company-years with the highest leverage of the fiscal year, (total assets − equity) ÷ total assets (study 1's `alavancagem` column)."
+  },
+  {
+   "pt": "O histórico de republicações, com o mesmo orçamento: primeiro as companhias que já republicaram algum exercício anterior da janela, pela regra da seção 7.2 do pré-registro do estudo 2, com a republicação visível no corte do exercício (a de t−1 aparece no comparativo da DFP de t); dentro de cada parte, a maior alavancagem primeiro. Em 2010 não há histórico, e a ordem é só a da alavancagem.",
+   "en": "The restatement history, on the same budget: first the companies that have already restated some earlier fiscal year of the window, by the rule of section 7.2 of the study 2 pre-registration, with the restatement visible at the fiscal year's cutoff (that of t−1 appears in the comparative column of the DFP of t); within each part, the highest leverage first. In 2010 there is no history, and the order is by leverage only."
+  },
+  {
+   "pt": "O sorteio com o mesmo orçamento: a precisão esperada é a taxa de base (as quedas ÷ as empresa-anos), sem semente.",
+   "en": "The draw on the same budget: the expected precision is the base rate (falls ÷ company-years), with no seed."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "O desfecho: a queda, como no docs/republicacoes_numeros.json. A DFP de t+1 muda o patrimônio ou o lucro de t acima da tolerância e de 1% do ativo total, e pelo menos um dos dois diminui. O erro de escala (as duas contas mudam exatamente mil vezes) e o só aumento contam como sem queda.",
+   "en": "The outcome: the fall, as in docs/republicacoes_numeros.json. The DFP of t+1 changes the equity or the net income of t by more than the tolerance and 1% of total assets, and at least one of the two falls. The scale error (both accounts change exactly a thousand times) and the only-increase count as no fall."
+  },
+  {
+   "pt": "A precisão no orçamento: as quedas em alerta ÷ as empresa-anos em alerta com a medida, nos exercícios do período juntos. Ao lado: os alarmes por acerto (as em alerta sem queda ÷ as quedas em alerta), as quedas em alerta ÷ todas as quedas e a taxa de base.",
+   "en": "The precision on the budget: falls in alert ÷ company-years in alert with the measure, with the period's fiscal years together. Beside it: the alarms per hit (those in alert without a fall ÷ falls in alert), falls in alert ÷ all falls and the base rate."
+  },
+  {
+   "pt": "A DR dentro dos decis de alavancagem do alerta da escolhida, com o erro do bootstrap por companhia que refaz os decis, pela conta da confirmação dos EUA (a mesma do BR-EXP-002).",
+   "en": "The DR within leverage deciles of the chosen candidate's alert, with the error of the company bootstrap that recomputes the deciles, by the US confirmation's calculation (the same as in BR-EXP-002)."
+  },
+  {
+   "pt": "A diferença de precisão entre a escolhida e cada regra a vencer, pareada: o mesmo sorteio de companhias para as duas, com o limite inferior unilateral de 95%.",
+   "en": "The difference in precision between the chosen candidate and each rule to beat, paired: the same draw of companies for both, with the one-sided 95% lower limit."
+  },
+  {
+   "pt": "Como descrição, sem decidir nada: as mesmas medidas nas quedas e aumentos juntos e nos só aumentos, e em quantas empresa-anos cada parte da medida em dinheiro é maior que zero.",
+   "en": "As description, deciding nothing: the same measures on falls and increases together and on only-increases, and in how many company-years each part of the money measure is above zero."
+  },
+  {
+   "pt": "A conta da leitura intermediária: a mesma DR dentro dos decis, só com as empresa-anos das companhias que nunca republicaram antes. Os decis e as reamostragens são refeitos só entre elas, com a mesma semente; o alerta é o mesmo da medida principal.",
+   "en": "The calculation of the intermediate reading: the same DR within the deciles, only with the company-years of the companies that never restated before. The deciles and the resamples are redone only among them, with the same seed; the alert is the same as in the main measure."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "A C1, igual à dos EUA (`us_exp_008.c1`): o maior percentil, dentro do exercício, entre o TATA, o DSRI e o salto do DPO do v1, entre as avaliadas do exercício com o valor; sem nenhum dos três, sem valor.",
+   "en": "C1, the same as in the US (`us_exp_008.c1`): the largest percentile, within the fiscal year, among v1's TATA, DSRI and DPO jump, among those evaluated in the fiscal year with the value; with none of the three, no value."
+  },
+  {
+   "pt": "O R2a, com a fórmula dos EUA (`us_exp_006_v2.r2a`): [(fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × crescimento do custo] ÷ ativo médio. Sem alguma das contas, com o custo em t−1 igual a zero ou com o ativo médio igual a zero, sem valor. Nos EUA, o alerta dele é o decil superior dentro de exercício × setor; aqui, os 10% do exercício inteiro, que é o orçamento pedido para as três.",
+   "en": "R2a, with the US formula (`us_exp_006_v2.r2a`): [(payables at t − payables at t−1) − payables at t−1 × growth of cost] ÷ average assets. Without any of the accounts, with cost at t−1 equal to zero or with average assets equal to zero, no value. In the US its alert is the top decile within fiscal year × sector; here, the 10% of the whole fiscal year, which is the budget asked for the three."
+  },
+  {
+   "pt": "A medida em dinheiro (D1): D1 = (J + F + R + L) ÷ ativo médio. Cada parte é em reais, e o valor negativo conta como zero.",
+   "en": "The money measure (D1): D1 = (J + F + R + L) ÷ average assets. Each part is in reais, and a negative value counts as zero."
+  },
+  {
+   "pt": "J, a despesa financeira acima do CDI: |despesas financeiras em t| − CDI médio do ano × dívida média. Dívida = empréstimos de curto prazo + empréstimos de longo prazo; dívida média = a média de t e t−1.",
+   "en": "J, the financial expense above the CDI: |financial expenses at t| − the year's average CDI × average debt. Debt = short-term borrowings + long-term borrowings; average debt = the average of t and t−1."
+  },
+  {
+   "pt": "F, o R2a em reais: (fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × crescimento do custo.",
+   "en": "F, R2a in reais: (payables at t − payables at t−1) − payables at t−1 × growth of cost."
+  },
+  {
+   "pt": "R, os recebíveis além da receita: (contas a receber em t − contas a receber em t−1) − contas a receber em t−1 × crescimento da receita.",
+   "en": "R, the receivables beyond revenue: (receivables at t − receivables at t−1) − receivables at t−1 × growth of revenue."
+  },
+  {
+   "pt": "L, o lucro que não virou caixa: lucro líquido em t − caixa operacional em t + F − R, com F e R já sem o valor negativo.",
+   "en": "L, the profit that did not become cash: net income at t − operating cash flow at t + F − R, with F and R already without the negative value."
+  },
+  {
+   "pt": "Crescimento = (|x em t| − |x em t−1|) ÷ |x em t−1|, como nos EUA. Ativo médio = (ativo total em t + ativo total em t−1) ÷ 2. As contas são as do mapa congelado (`variaveis.CONTAS`, por `variaveis.le_ordem`), nas colunas de t e de t−1 da mesma DFP, na versão pública no corte. O caixa operacional é o do v1, e o CDI médio do ano é o de `cdi.medio`.",
+   "en": "Growth = (|x at t| − |x at t−1|) ÷ |x at t−1|, as in the US. Average assets = (total assets at t + total assets at t−1) ÷ 2. The accounts are those of the frozen map (`variaveis.CONTAS`, through `variaveis.le_ordem`), in the columns of t and t−1 of the same DFP, in the version public at the cutoff. Operating cash flow is v1's, and the year's average CDI is that of `cdi.medio`."
+  },
+  {
+   "pt": "Conta que falta na D1: sem o lucro líquido, o caixa operacional ou o ativo total de t e de t−1, ou com o ativo médio igual a zero, sem valor. Em J, F e R, a parte sem alguma conta, ou com o custo ou a receita em t−1 igual a zero, conta como zero.",
+   "en": "Missing account in D1: without net income, operating cash flow or total assets at t and t−1, or with average assets equal to zero, no value. In J, F and R, a part without some account, or with cost or revenue at t−1 equal to zero, counts as zero."
+  },
+  {
+   "pt": "Orçamento: em cada exercício, as ⌈10% × n⌉ primeiras, com n = as avaliadas do exercício. O maior valor primeiro; no empate, a maior alavancagem e, depois, o menor código da CVM; sem valor, nunca em alerta.",
+   "en": "Budget: in each fiscal year, the first ⌈10% × n⌉, with n = those evaluated in the fiscal year. The largest value first; in a tie, the highest leverage and then the smallest CVM code; without a value, never in alert."
+  },
+  {
+   "pt": "Bootstrap: por companhia, com todas as empresa-anos dela, 10.000 reamostragens, semente 20261225. O alerta é o da época e não muda na reamostragem; os decis são refeitos.",
+   "en": "Bootstrap: by company, with all of its company-years, 10,000 resamples, seed 20261225. The alert is the one of the time and does not change in the resample; the deciles are recomputed."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\".",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\"."
+  },
+  {
+   "pt": "Nunca republicou antes: a companhia sem nenhum exercício anterior da janela republicado, pelo que era visível no corte do exercício. É o contrário da marca do histórico de republicações, com a mesma regra (a seção 7.2 do pré-registro do estudo 2, que conta as quedas, os só aumentos e os erros de escala). Só contam os exercícios do universo desta ficha, como na seção 7.2: o exercício em que o v1 não avaliou a companhia, ou sem a DFP seguinte comparável, não conta como republicado. Em 2010, todas.",
+   "en": "Never restated before: the company with no earlier fiscal year of the window restated, by what was visible at the fiscal year's cutoff. It is the opposite of the restatement history's mark, with the same rule (section 7.2 of the study 2 pre-registration, which counts the falls, the only-increases and the scale errors). Only the fiscal years of this card's universe count, as in section 7.2: a fiscal year in which v1 did not evaluate the company, or without a comparable next DFP, does not count as restated. In 2010, all of them."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Republicar não prova irregularidade: pode ser correção de erro, mudança de política contábil ou exigência do regulador ou do auditor. Um alerta não é acusação.",
+   "en": "A restatement does not prove an irregularity: it can be the correction of an error, a change in accounting policy or a demand from the regulator or the auditor. An alert is not an accusation."
+  },
+  {
+   "pt": "Quem inflou o resultado e nunca corrigiu conta como alarme falso, e o resultado não mede o tamanho desse efeito.",
+   "en": "Whoever inflated earnings and never corrected them counts as a false alarm, and the result does not measure the size of this effect."
+  },
+  {
+   "pt": "São poucos eventos: em 2018 a 2022 há 103 republicações dos três grupos em 2.455 empresa-anos. Numa conta aproximada, com duas listas sem companhia em comum, para vencer uma regra que acerta 10 quedas a escolhida precisa acertar cerca de 19. Não vencer não prova que a candidata não funciona.",
+   "en": "There are few events: in 2018 to 2022 there are 103 restatements of the three groups in 2,455 company-years. In an approximate calculation, with two lists without a company in common, to beat a rule that hits 10 falls the chosen candidate needs to hit about 19. Not beating it does not prove that the candidate does not work."
+  },
+  {
+   "pt": "Os exercícios de 2018 a 2022 já foram usados: o estudo 1 mediu o v1 neles, o v2 foi desenvolvido com eles, sem rótulo, e o BR-EXP-002 mediu o v1, o v2 e a regra boba em 2010 a 2022 juntos. A confirmação só pode vir de exercícios novos.",
+   "en": "The fiscal years 2018 to 2022 have already been used: study 1 measured v1 in them, v2 was developed with them, without labels, and BR-EXP-002 measured v1, v2 and the naive rule in 2010 to 2022 together. Confirmation can only come from new fiscal years."
+  },
+  {
+   "pt": "Escolher a melhor de três em 2010 a 2016 favorece quem teve sorte nesses exercícios. Por isso a precisão da escolha não é evidência; só a da medida única conta.",
+   "en": "Picking the best of three in 2010 to 2016 favors whoever was lucky in those fiscal years. So the precision of the choice is not evidence; only that of the single measurement counts."
+  },
+  {
+   "pt": "A D1 vê a dívida escondida só pelo juro dela, com peso pequeno. Não vê dívida sem despesa financeira nem manipulação que não passe por fornecedores, recebíveis, juro ou caixa.",
+   "en": "D1 sees hidden debt only through its interest, with a small weight. It does not see debt without financial expense, nor manipulation that does not go through payables, receivables, interest or cash."
+  },
+  {
+   "pt": "A despesa financeira da D1 inclui a variação cambial, que pode marcar companhias com dívida em dólar em anos de real fraco. A fórmula não muda.",
+   "en": "D1's financial expense includes exchange-rate variation, which can mark companies with dollar debt in years of a weak real. The formula does not change."
+  },
+  {
+   "pt": "As fórmulas são nossas e usam só a DFP anual; trimestre, nota explicativa e parte relacionada ficam fora.",
+   "en": "The formulas are ours and use only the annual DFP; quarters, explanatory notes and related parties are left out."
+  },
+  {
+   "pt": "Companhias abertas brasileiras não financeiras; não vale automaticamente para os EUA.",
+   "en": "Brazilian non-financial listed companies; it does not automatically hold for the US."
+  }
+ ],
+ "semente": 20261225,
+ "reamostragens": 10000,
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2010": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "base_contas_2017": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "base_contas_2018": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+  "base_contas_2019": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+  "base_contas_2020": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+  "base_contas_2021": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+  "base_contas_2022": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+  "base_contas_2023": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "cdi_sgs4389": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "O que foi escrito antes e depois do BR-EXP-002",
+    "en": "What was written before and after BR-EXP-002"
+   },
+   "decisao": {
+    "pt": "As candidatas, as fórmulas, os 10%, a escolha em 2010 a 2016, a medida única e as três condições para vencer são os da versão 1, escrita e enviada antes de o BR-EXP-002 rodar, para ninguém escolher sinal depois de ver resultado. A leitura intermediária e a limitação da variação cambial entraram nesta versão, depois do BR-EXP-002 e antes de qualquer resultado das candidatas.",
+    "en": "The candidates, the formulas, the 10%, the choice in 2010 to 2016, the single measurement and the three conditions to win are those of version 1, written and sent before BR-EXP-002 ran, so that nobody picks a signal after seeing a result. The intermediate reading and the exchange-rate limitation entered in this version, after BR-EXP-002 and before any result of the candidates."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que entrou uma leitura intermediária",
+    "en": "Why an intermediate reading entered"
+   },
+   "decisao": {
+    "pt": "Por decisão de Roberto de 25/12/2026: vencer o histórico é difícil com tão poucos eventos, e interessa saber se o sinal acha casos novos. Nenhuma das três condições para vencer ficou mais fácil.",
+    "en": "By Roberto's decision of 2026-12-25: beating the history is hard with so few events, and it matters to know whether the signal finds new cases. None of the three conditions to win became easier."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que já se sabia nesta data",
+    "en": "What was already known on this date"
+   },
+   "decisao": {
+    "pt": "Nos EUA, a C1 e o R2a foram escolhidos com 2011 a 2016 e medidos em 2018 a 2024, e são as secundárias da confirmação. No Brasil, o estudo 1 mediu o v1 em 13 casos. O docs/republicacoes_numeros.json contou as republicações por exercício, sem cruzar com alerta, e mostrou que quem republicou um exercício republica mais o seguinte (11,8% contra 4,3%): por isso o histórico é uma regra a vencer. O BR-EXP-002 cruzou o alerta do v1, o do v2 e a regra boba com as quedas de 2010 a 2022 juntas, e não apareceu ligação com nenhum dos três. Ele não mediu nenhum sinal sozinho nem nenhuma candidata desta ficha; a C1, porém, usa três contas do alerta do v1. O agente não cruzou nenhum outro sinal com as republicações brasileiras. A revisão externa de 25/12/2026 cruzou o parecer do auditor com a republicação, sem ficha; o parecer não é candidato aqui.",
+    "en": "In the US, C1 and R2a were chosen with 2011 to 2016 and measured in 2018 to 2024, and they are the confirmation's secondaries. In Brazil, study 1 measured v1 on 13 cases. docs/republicacoes_numeros.json counted the restatements by fiscal year, without crossing them with alerts, and showed that whoever restated one fiscal year restates the next one more (11.8% against 4.3%): that is why the history is a rule to beat. BR-EXP-002 crossed v1's alert, v2's and the naive rule with the falls of 2010 to 2022 together, and no link appeared with any of the three. It measured no signal alone and no candidate of this card; C1, however, uses three accounts of v1's alert. The agent crossed no other signal with the Brazilian restatements. The external review of 2026-12-25 crossed the auditor's report with the restatement, without a card; the auditor's report is not a candidate here."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Por que uma medida em dinheiro",
+    "en": "Why a money measure"
+   },
+   "decisao": {
+    "pt": "O v1 põe cerca de metade das empresa-anos em alerta, e mais da metade desses alertas vem só do juro implícito, uma razão que fica enorme quando a dívida declarada é pequena. Em dinheiro sobre o ativo, um desvio pequeno pesa pouco, por maior que seja a razão.",
+    "en": "v1 puts about half of the company-years in alert, and more than half of these alerts come only from the implied interest, a ratio that becomes huge when declared debt is small. In money over assets, a small gap weighs little, however large the ratio."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Cada real entra uma vez só",
+    "en": "Each real enters only once"
+   },
+   "decisao": {
+    "pt": "O atraso a fornecedor aumenta fornecedores e o caixa operacional no mesmo valor: se L fosse só o lucro menos o caixa, F subiria, L cairia o mesmo tanto, e a medida não veria nada. A venda a prazo que não virou caixa está no lucro e nos recebíveis: contaria duas vezes. Por isso L soma F e tira R. Com F e L acima de zero, R$ 1 de atraso a fornecedor aumenta J + F + R + L em R$ 1. Com L acima de zero, R$ 1 de venda fictícia a prazo, ou de despesa omitida fora de fornecedores, também. A dívida escondida entra só pelo juro dela.",
+    "en": "A delay to suppliers raises payables and operating cash flow by the same amount: if L were only profit minus cash, F would rise, L would fall by as much, and the measure would see nothing. A credit sale that did not become cash is in both profit and receivables: it would count twice. That is why L adds F and takes out R. With F and L above zero, R$ 1 of supplier delay raises J + F + R + L by R$ 1. With L above zero, so does R$ 1 of fictitious credit sale, or of expense omitted outside suppliers. Hidden debt enters only through its interest."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A escolha, em 2010 a 2016",
+    "en": "The choice, in 2010 to 2016"
+   },
+   "decisao": {
+    "pt": "Vale a maior precisão nas quedas com o orçamento de 10%; no empate, a que junta menos sinais: o R2a, depois a C1, depois a D1. A precisão das três é publicada, ao lado das duas regras a vencer.",
+    "en": "The highest precision on falls with the 10% budget wins; in a tie, the one that joins fewer signals: R2a, then C1, then D1. The precision of all three is published, beside the two rules to beat."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O intervalo de 2017",
+    "en": "The 2017 gap"
+   },
+   "decisao": {
+    "pt": "A republicação de 2016 é vista na DFP de 2017. Sem o intervalo, a escolha e a medida usariam a mesma DFP. Nada é medido em 2017.",
+    "en": "The restatement of 2016 is seen in the DFP of 2017. Without the gap, the choice and the measurement would use the same DFP. Nothing is measured in 2017."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A medida única, em 2018 a 2022",
+    "en": "The single measurement, in 2018 to 2022"
+   },
+   "decisao": {
+    "pt": "Só a escolhida é medida nesses exercícios, uma vez, ao lado das duas regras a vencer. As outras duas candidatas não são medidas neles. Ela continua com todas as companhias, e nenhuma sai dela. Depois disso, a republicação anual de 2018 a 2022 está gasta: nenhum outro sinal é medido contra ela, só com exercício novo ou com outro desfecho.",
+    "en": "Only the chosen candidate is measured in these fiscal years, once, beside the two rules to beat. The other two candidates are not measured in them. It keeps all the companies, and none leaves it. After that, the annual restatement of 2018 to 2022 is spent: no other signal is measured against it, only with a new fiscal year or with another outcome."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Leitura escrita antes",
+    "en": "Reading written beforehand"
+   },
+   "decisao": {
+    "pt": "Três condições, nas quedas de 2018 a 2022: (1) a DR dentro dos decis de alavancagem com DR ÷ erro de 1,645 ou mais, sem fator de escala, como nas secundárias da confirmação dos EUA; (2) a precisão acima da regra boba, com o limite inferior da diferença pareada (o percentil 5 das reamostragens) acima de zero; (3) o mesmo contra o histórico. Com as três, a escolhida vence, e é a candidata a sinal do v3, a confirmar em exercícios novos. Com a (1), a (2) e a conta da leitura intermediária, e sem a (3), a leitura é “acrescenta”: a escolhida não venceu o histórico de republicações, e isso não é vitória. Em qualquer outro caso, não vale nenhuma das duas, e o v3 não parte da escolhida. Nenhuma leitura muda o v1, o v2, o estudo 2, a política de sinais nem o produto.",
+    "en": "Three conditions, on the falls of 2018 to 2022: (1) the DR within leverage deciles with DR ÷ error of 1.645 or more, with no scale factor, as in the US confirmation's secondaries; (2) precision above the naive rule, with the lower limit of the paired difference (the 5th percentile of the resamples) above zero; (3) the same against the history. With all three, the chosen candidate wins, and it is the candidate signal for v3, to be confirmed in new fiscal years. With (1), (2) and the calculation of the intermediate reading, and without (3), the reading is “adds”: the chosen candidate did not beat the restatement history, and this is not a win. In any other case, neither of the two holds, and v3 does not start from the chosen candidate. No reading changes v1, v2, study 2, the signal policy or the product."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Como a leitura intermediária é contada",
+    "en": "How the intermediate reading is counted"
+   },
+   "decisao": {
+    "pt": "É a conta da condição (1), feita só entre as companhias que nunca republicaram antes: a função é a mesma, com a mesma semente, e recebe só as empresa-anos delas, de modo que os decis e as reamostragens são só delas. O alerta não é refeito: é a lista de 10% dada entre todas as avaliadas. O número sai sempre, como descrição, e só decide quando a (1) e a (2) valem e a (3) não. Se ele não puder ser calculado, a leitura intermediária não vale.",
+    "en": "It is the calculation of condition (1), done only among the companies that never restated before: the function is the same, with the same seed, and receives only their company-years, so the deciles and the resamples are only theirs. The alert is not redone: it is the 10% list given among all those evaluated. The number always comes out, as description, and only decides when (1) and (2) hold and (3) does not. If it cannot be computed, the intermediate reading does not hold."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que não é lido",
+    "en": "What is not read"
+   },
+   "decisao": {
+    "pt": "Nenhum exercício de 2024 em diante. A DFP de 2023 entra só como a DFP seguinte de 2022. O gabarito, os casos em observação e as listas lacradas do estudo 2 não são lidos.",
+    "en": "No fiscal year from 2024 on. The DFP of 2023 enters only as the next DFP of 2022. The ground truth, the cases under observation and the sealed lists of study 2 are not read."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda e o que sai",
+    "en": "When it runs and what comes out"
+   },
+   "decisao": {
+    "pt": "Só com a ficha já enviada e a aprovação de Roberto gravada nela: a escolha e, em seguida, a medida única, na mesma execução. O módulo vai no mesmo envio da ficha, testado só com dados sintéticos. Se faltar uma escolha que possa mudar o resultado, nada é cruzado, e ela é relatada. Saem só agregados, em PT e EN, com um relatório curto; os valores por empresa-ano vão para o repositório privado no mesmo dia.",
+    "en": "Only with the card already sent and Roberto's approval recorded in it: the choice and, right after, the single measurement, in the same run. The module goes in the same push as the card, tested only with synthetic data. If a choice that could change the result is missing, nothing is crossed, and it is reported. Only aggregates come out, in PT and EN, with a short report; the company-year values go to the private repository on the same day."
+   }
+  }
+ ],
+ "simulacao": {
+  "arquivo": "docs/laboratorio/brasil/simulacoes/BR-EXP-003-v2.json",
+  "sha256": "c31694b455fd1ef3b5f9d7179932fefd5368f52f603508c389ec2b88a9f5dd03",
+  "explicacao": [
+   {
+    "pt": "Nenhuma republicação de verdade entrou. As listas de alerta das candidatas e da regra boba são as da base, com a alavancagem de cada empresa-ano; as republicações foram sorteadas (`python -m chiocca.laboratorio.brasil.br_exp_003 --simular`).",
+    "en": "No real restatement entered. The alert lists of the candidates and of the naive rule are the base's, with the leverage of each company-year; the restatements were drawn (`python -m chiocca.laboratorio.brasil.br_exp_003 --simular`)."
+   },
+   {
+    "pt": "O sorteio vai de 2010 a 2022 e segue as contagens já publicadas: as republicações de cada exercício e a parte das quedas, o que dá cerca de 62 quedas nas 2.455 empresa-anos da medida. Quem já republicou na simulação tem 2,73 vezes a chance das outras de republicar de novo. Quem está em alerta da candidata tem a chance de queda multiplicada pelo efeito da linha. A regra boba não tem efeito próprio, porque no BR-EXP-002 não apareceu ligação dela com as quedas.",
+    "en": "The draw goes from 2010 to 2022 and follows the counts already published: the restatements of each fiscal year and the share of falls, which gives about 62 falls in the 2,455 company-years of the measure. Whoever has already restated in the simulation has 2.73 times the others' chance of restating again. Whoever is in the candidate's alert has the chance of a fall multiplied by the row's effect. The naive rule has no effect of its own, because in BR-EXP-002 no link appeared between it and the falls."
+   },
+   {
+    "pt": "Cada linha diz a chance de cada leitura se a candidata for a escolhida, em 2.000 simulações com 1.000 reamostragens, com as condições como estão escritas aqui.",
+    "en": "Each row gives the chance of each reading if the candidate is the chosen one, in 2,000 simulations with 1,000 resamples, with the conditions as written here."
+   },
+   {
+    "pt": "Mesmo que quem está em alerta tenha 3 vezes a chance de queda, a chance de a escolhida vencer fica entre 12,0% e 16,2%; com 2 vezes, entre 1,5% e 2,4%. São poucos eventos: “nenhuma” não prova que a candidata não vê nada.",
+    "en": "Even if those in alert have 3 times the chance of a fall, the chance of the chosen candidate winning is between 12.0% and 16.2%; with 2 times, between 1.5% and 2.4%. There are few events: “none” does not prove that the candidate sees nothing."
+   },
+   {
+    "pt": "O resultado desta simulação não muda nenhuma condição.",
+    "en": "The result of this simulation changes no condition."
+   }
+  ],
+  "colunas": [
+   {
+    "pt": "Candidata",
+    "en": "Candidate"
+   },
+   {
+    "pt": "Chance de queda de quem está em alerta",
+    "en": "Chance of a fall for those in alert"
+   },
+   {
+    "pt": "vence",
+    "en": "wins"
+   },
+   {
+    "pt": "acrescenta (não venceu o histórico de republicações)",
+    "en": "adds (did not beat the restatement history)"
+   },
+   {
+    "pt": "nenhuma",
+    "en": "none"
+   }
+  ],
+  "linhas": [
+   {
+    "rotulo": [
+     {
+      "pt": "R2a",
+      "en": "R2a"
+     },
+     {
+      "pt": "sem efeito",
+      "en": "no effect"
+     }
+    ],
+    "valores": [
+     0.001,
+     0.004,
+     0.996
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "R2a",
+      "en": "R2a"
+     },
+     {
+      "pt": "2 vezes",
+      "en": "2 times"
+     }
+    ],
+    "valores": [
+     0.024,
+     0.107,
+     0.87
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "R2a",
+      "en": "R2a"
+     },
+     {
+      "pt": "2,5 vezes",
+      "en": "2.5 times"
+     }
+    ],
+    "valores": [
+     0.072,
+     0.194,
+     0.735
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "R2a",
+      "en": "R2a"
+     },
+     {
+      "pt": "3 vezes",
+      "en": "3 times"
+     }
+    ],
+    "valores": [
+     0.162,
+     0.294,
+     0.543
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "C1",
+      "en": "C1"
+     },
+     {
+      "pt": "sem efeito",
+      "en": "no effect"
+     }
+    ],
+    "valores": [
+     0.0,
+     0.002,
+     0.999
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "C1",
+      "en": "C1"
+     },
+     {
+      "pt": "2 vezes",
+      "en": "2 times"
+     }
+    ],
+    "valores": [
+     0.02,
+     0.095,
+     0.885
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "C1",
+      "en": "C1"
+     },
+     {
+      "pt": "2,5 vezes",
+      "en": "2.5 times"
+     }
+    ],
+    "valores": [
+     0.061,
+     0.192,
+     0.748
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "C1",
+      "en": "C1"
+     },
+     {
+      "pt": "3 vezes",
+      "en": "3 times"
+     }
+    ],
+    "valores": [
+     0.143,
+     0.292,
+     0.565
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "D1",
+      "en": "D1"
+     },
+     {
+      "pt": "sem efeito",
+      "en": "no effect"
+     }
+    ],
+    "valores": [
+     0.0,
+     0.001,
+     1.0
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "D1",
+      "en": "D1"
+     },
+     {
+      "pt": "2 vezes",
+      "en": "2 times"
+     }
+    ],
+    "valores": [
+     0.015,
+     0.043,
+     0.943
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "D1",
+      "en": "D1"
+     },
+     {
+      "pt": "2,5 vezes",
+      "en": "2.5 times"
+     }
+    ],
+    "valores": [
+     0.06,
+     0.097,
+     0.843
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "D1",
+      "en": "D1"
+     },
+     {
+      "pt": "3 vezes",
+      "en": "3 times"
+     }
+    ],
+    "valores": [
+     0.12,
+     0.164,
+     0.716
+    ]
+   }
+  ]
+ },
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-12-25",
+  "mensagem": {
+   "pt": "o item 3 da mensagem, com estas palavras: \"BR-EXP-003: aprovada, com dois acréscimos, numa versão 2 da ficha. a) As três condições para vencer ficam exatamente como estão: ligada dentro dos decis de alavancagem, acima da regra boba e acima do histórico de republicações. Nenhuma fica mais fácil. b) Entra uma leitura intermediária, com o nome “acrescenta”. Ela vale quando a escolhida cumpre as condições (1) e (2), não vence o histórico, e tem DR ÷ erro de 1,645 ou mais, dentro dos decis de alavancagem, também só entre as companhias que nunca republicaram antes, pelo que era visível no corte. c) “Acrescenta” não é vitória. Todo texto que usar essa leitura diz, na mesma frase, que a escolhida não venceu o histórico de republicações. d) A medida principal continua com todas as companhias. Nenhuma sai dela. e) Escreva na ficha que a leitura intermediária entrou depois do BR-EXP-002 e antes de qualquer resultado das candidatas, e por quê: vencer o histórico é difícil com tão poucos eventos, e interessa saber se o sinal acha casos novos. f) Antes de rodar, simule com código versionado a chance de cada leitura (vence, acrescenta, nenhuma), com um sinal sem efeito e com sinais de 2, 2,5 e 3 vezes, e grave na ficha. O resultado da simulação não muda nenhuma condição. g) Acrescente a limitação: a despesa financeira da D1 inclui variação cambial, que pode marcar companhias com dívida em dólar em anos de real fraco. A fórmula não muda. h) As fórmulas, os 10% e a escolha em 2010 a 2016 ficam como estão. i) Envie a ficha, com a minha aprovação gravada, e só depois rode: a escolha e, em seguida, a medida única. Se faltar uma escolha que possa mudar o resultado, pare este item antes de cruzar qualquer coisa e relate.\"",
+   "en": "item 3 of the message, in these words (translated): \"BR-EXP-003: approved, with two additions, in a version 2 of the card. a) The three conditions to win stay exactly as they are: linked within the leverage deciles, above the naive rule and above the restatement history. None becomes easier. b) An intermediate reading enters, with the name “adds”. It holds when the chosen candidate meets conditions (1) and (2), does not beat the history, and has DR ÷ error of 1.645 or more, within the leverage deciles, also only among the companies that never restated before, by what was visible at the cutoff. c) “Adds” is not a win. Every text that uses this reading says, in the same sentence, that the chosen candidate did not beat the restatement history. d) The main measure keeps all the companies. None leaves it. e) Write in the card that the intermediate reading entered after BR-EXP-002 and before any result of the candidates, and why: beating the history is hard with so few events, and it matters to know whether the signal finds new cases. f) Before running, simulate with versioned code the chance of each reading (wins, adds, none), with a signal with no effect and with signals of 2, 2.5 and 3 times, and record it in the card. The result of the simulation changes no condition. g) Add the limitation: D1's financial expense includes exchange-rate variation, which can mark companies with dollar debt in years of a weak real. The formula does not change. h) The formulas, the 10% and the choice in 2010 to 2016 stay as they are. i) Send the card, with my approval recorded, and only then run: the choice and, right after, the single measurement. If a choice that could change the result is missing, stop this item before crossing anything and report.\""
+  }
+ }
+}

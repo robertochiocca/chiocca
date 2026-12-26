@@ -1,0 +1,83 @@
+{
+ "id": "BR-EXP-008",
+ "versao_da_ficha": 1,
+ "o_que_e": "os pesos e as constantes do índice de pesos aprendidos, congelados antes de qualquer medida (BR-EXP-008); a nota é a soma, nos seis ingredientes, de peso × min(valor, percentil 99) ÷ desvio-padrão",
+ "segue": "simples",
+ "passou_pela_porta": true,
+ "anos_do_aprendizado": {
+  "brasil": [
+   2010,
+   2016
+  ],
+  "eua": [
+   2011,
+   2016
+  ]
+ },
+ "semente": 20261225,
+ "lambda": 100.0,
+ "ingredientes": [
+  "juros",
+  "fornecedores",
+  "recebiveis",
+  "estoques",
+  "resto_do_lucro",
+  "caixa"
+ ],
+ "pesos": {
+  "aprendida": {
+   "juros": 0.035804931081618835,
+   "fornecedores": 0.08379394217537779,
+   "recebiveis": 0.14697363553034398,
+   "estoques": 0.04022008117646718,
+   "resto_do_lucro": 0.1348158038892203,
+   "caixa": 0.062099879137571624
+  },
+  "simples": {
+   "juros": 1.0,
+   "fornecedores": 1.0,
+   "recebiveis": 1.0,
+   "estoques": 1.0,
+   "resto_do_lucro": 1.0,
+   "caixa": 1.0
+  }
+ },
+ "constantes": {
+  "brasil": {
+   "percentil_99": {
+    "juros": 0.34710591947049346,
+    "fornecedores": 0.10798245204791382,
+    "recebiveis": 0.2058965001106723,
+    "estoques": 0.08829954989474063,
+    "resto_do_lucro": 0.3279164349436377,
+    "caixa": 0.035279716460403246
+   },
+   "desvio": {
+    "juros": 0.05496857641070302,
+    "fornecedores": 0.016886921475918606,
+    "recebiveis": 0.03052912519257336,
+    "estoques": 0.013531969117708105,
+    "resto_do_lucro": 0.04757002517136235,
+    "caixa": 0.004922213710932635
+   }
+  },
+  "eua": {
+   "percentil_99": {
+    "juros": 0.09942724140973423,
+    "fornecedores": 0.8511532012898129,
+    "recebiveis": 0.1620683844628747,
+    "estoques": 0.11122080724684383,
+    "resto_do_lucro": 0.4067860496191708,
+    "caixa": 0.0
+   },
+   "desvio": {
+    "juros": 0.016673766471436896,
+    "fornecedores": 0.10313733191222117,
+    "recebiveis": 0.025073405999112185,
+    "estoques": 0.017089249061676907,
+    "resto_do_lucro": 0.054771631273838065,
+    "caixa": 0.0
+   }
+  }
+ }
+}

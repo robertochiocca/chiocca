@@ -1,8 +1,9 @@
 """As versões sem nomes dos arquivos da CVM que o estudo 1 lê (opção A do BR-19, decisão de Roberto em resposta ao
 relatório de 21/12/2026, à noite).
 
-Só a DFP, o FCA e o cadastro têm versão sem nomes, e só as cópias que o estudo 1 lê. Em cada tabela, ficam vazias as
-colunas da lista fixa `REGRA`:
+Só a DFP, o FCA e o cadastro têm versão sem nomes, e só as cópias que o estudo 1 lê; desde 25/12/2026, também o ITR de
+2011 a 2023 (os dados novos, item 5 da decisão de Roberto de 25/12/2026), que tem as tabelas da DFP, a mesma regra e
+mais uma, a do nome das contas (abaixo). Em cada tabela, ficam vazias as colunas da lista fixa `REGRA`:
 
 - as colunas de pessoa que a varredura de nomes conta (nome, CPF, e-mail e telefone), inteiras: inclusive as linhas de
   pessoa jurídica e as indeterminadas das colunas que trazem pessoa física ou jurídica (o auditor);
@@ -14,13 +15,16 @@ colunas da lista fixa `REGRA`:
 
 Fora da lista fica só o nome das contas da DFP (`DS_CONTA`): ali, o único sinal da varredura é a sigla CRC no nome de
 contas ("Conta de Resultados a Compensar", "Repasse CRC ao Governo do Estado do Paraná"), conferido à mão; o estudo 1
-lê as contas.
+lê as contas. No ITR, a varredura de 25/12/2026 achou nome de pessoa no nome de uma conta escrita pela companhia: ali, o
+nome da conta só fica nas padronizadas da CVM (`REGRA_POR_LINHA`: `ST_CONTA_FIXA` igual a "S"), que são uma lista
+fechada; o código e o valor de todas ficam.
 
 Nada mais muda: as mesmas linhas, as mesmas colunas, o mesmo separador, a mesma quebra de linha e, em cada campo que
 fica, os mesmos bytes (a codificação não é refeita); nos zips, os mesmos membros, na mesma ordem e com a mesma data.
 O arquivo da CVM não usa aspas: cada linha tem exatamente os campos do cabeçalho, separados por ponto e vírgula, e uma
 linha que não tenha para a geração. `confere` lê o original e a versão sem nomes como o estudo 1 lê (pandas, com o
-padrão de aspas) e como os leitores versionados leem (sem aspas), e para se alguma coluna fora da lista mudar.
+padrão de aspas) e como os leitores versionados leem (sem aspas), e para se alguma coluna fora da lista mudar; o ITR,
+que o estudo 1 não lê, só sem aspas, e as contas dele, linha a linha.
 
 A cadeia (decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): o original fica só no
 `chiocca-dados-privados`; a versão sem nomes, no `dados-brutos`; e o inventário dos dados brutos registra, para cada
@@ -48,18 +52,19 @@ import sys
 import zipfile
 from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
+from fnmatch import fnmatchcase
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
-CONJUNTOS = ("cad", "dfp", "fca")  # só os que o estudo 1 lê; o FRE, o IPE e o resto vão só para o privado
+CONJUNTOS = ("cad", "dfp", "fca", "itr")  # os que o estudo 1 lê e o ITR; o FRE, o IPE e o resto, só no privado
 PASTA_SEM_NOMES = "cvm/sem-nomes"  # no `dados-brutos`: cvm/sem-nomes/<conjunto>/<data em que foi gerada>/
 DADOS_ABERTOS_NO_PRIVADO = "cvm/dados-abertos"  # no privado: cvm/dados-abertos/<conjunto>/<data do download>/
 TEXTOS_NO_PRIVADO = "cvm/enet-textos"  # no privado: o texto do relatório do auditor, por data do download
 LEGISLACAO_NO_PRIVADO = "cvm/legislacao"
-PASTA_DO_CONJUNTO = {"cad": "cadastro", "dfp": "dfp", "fca": "fca", "fre": "fre", "ipe": "ipe"}
+PASTA_DO_CONJUNTO = {"cad": "cadastro", "dfp": "dfp", "fca": "fca", "fre": "fre", "ipe": "ipe", "itr": "itr"}
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 ESTUDO_1 = "docs/auditoria/reproducao_estudo_1.json"  # as entradas registradas do estudo 1
 COLUNAS_DO_MANIFESTO = ("caminho", "arquivo", "url", "baixado_em_utc", "fonte_da_hora", "bytes", "sha256", "onde",
@@ -67,7 +72,7 @@ COLUNAS_DO_MANIFESTO = ("caminho", "arquivo", "url", "baixado_em_utc", "fonte_da
 DATA = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # Os arquivos com dado de pessoa física (varredura de nomes de 21/12/2026): os dados abertos da CVM com colunas de
 # pessoa (não os metadados nem o dicionário do FCA), o texto do relatório do auditor do ENET e a resolução em .docx.
-DADO_DA_CVM = re.compile(r"(?:^|/)(?:(cad)_cia_aberta\.csv|(dfp|fca|fre|ipe)_cia_aberta_[0-9]{4}\.zip)$")
+DADO_DA_CVM = re.compile(r"(?:^|/)(?:(cad)_cia_aberta\.csv|(dfp|fca|fre|ipe|itr)_cia_aberta_[0-9]{4}\.zip)$")
 TEXTO_DO_ENET = re.compile(r"(?:^|/)enet_[0-9]+_relatorio\.txt$")
 DOCX = re.compile(r"(?:^|/)[^/]+\.docx$")
 
@@ -91,13 +96,16 @@ REGRA: dict[str, tuple[str, ...]] = {
     "fca_cia_aberta_endereco": ("Logradouro", "Email"),
     "fca_cia_aberta_escriturador": ("Logradouro", "Email"),
     "fca_cia_aberta_geral": ("Pagina_Web",),
+    "itr_cia_aberta_parecer": ("TXT_PARECER_DECL",),
 }  # fmt: skip
+# Tabela -> (a coluna que fica vazia, a coluna da condição, o valor com que ela fica como está).
+REGRA_POR_LINHA: dict[str, tuple[str, str, str]] = {"itr_cia_aberta_*": ("DS_CONTA", "ST_CONTA_FIXA", "S")}
 # O sinal da varredura que não é dado de pessoa (conferido à mão): a sigla CRC no nome das contas da DFP.
 FALSOS_POSITIVOS: dict[str, tuple[str, ...]] = {"dfp_cia_aberta_*": ("DS_CONTA",)}
 
 
 class ArquivoForaDoFormato(ValueError):
-    """Uma linha com outro número de campos que o cabeçalho, ou um arquivo que não é da DFP, do FCA nem o cadastro."""
+    """Uma linha com outro número de campos que o cabeçalho, ou um arquivo sem versão sem nomes."""
 
 
 def tabela(membro: str) -> str:
@@ -108,7 +116,7 @@ def tabela(membro: str) -> str:
 def conjunto(nome: str) -> str:
     c = Path(nome).name.split("_")[0]
     if c not in CONJUNTOS:
-        raise ArquivoForaDoFormato(f"{nome}: só a DFP, o FCA e o cadastro têm versão sem nomes")
+        raise ArquivoForaDoFormato(f"{nome}: só a DFP, o ITR, o FCA e o cadastro têm versão sem nomes")
     return c
 
 
@@ -116,14 +124,33 @@ def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
-def esvazia(bruto: bytes, colunas: Sequence[str], nome: str = "") -> tuple[bytes, dict[str, int]]:
-    """Esvazia as colunas pedidas (as que o cabeçalho tiver) e devolve os bytes novos e, por coluna, quantos campos
-    preenchidos ficaram vazios. Cada linha física é uma linha da tabela, com os campos separados por `;`."""
+def _cabecalho(bruto: bytes) -> list[str]:
+    return [c.decode("latin1") for c in bruto.split(b"\n", 1)[0].removesuffix(b"\r").split(b";")]
+
+
+def regra_por_linha(membro: str, bruto: bytes) -> tuple[str, str, str] | None:
+    """A regra por linha da tabela, se ela tiver a coluna e a condição (as contas do ITR; o resto do zip não tem)."""
+    for padrao, regra in REGRA_POR_LINHA.items():
+        if fnmatchcase(tabela(membro), padrao) and {regra[0], regra[1]} <= set(_cabecalho(bruto)):
+            return regra
+    return None
+
+
+def esvazia(bruto: bytes, colunas: Sequence[str], nome: str = "",
+            por_linha: tuple[str, str, str] | None = None) -> tuple[bytes, dict[str, int]]:  # fmt: skip
+    """Esvazia as colunas pedidas (as que o cabeçalho tiver) e, com `por_linha`, a coluna dela nas linhas em que a
+    condição não vale; devolve os bytes novos e, por coluna, quantos campos preenchidos ficaram vazios. Cada linha
+    física é uma linha da tabela, com os campos separados por `;`."""
     linhas = bruto.split(b"\n")
     cab = linhas[0].removesuffix(b"\r").split(b";")
     nomes = [c.decode("latin1") for c in cab]
     idx = [i for i, c in enumerate(nomes) if c in colunas]
     contagem = {nomes[i]: 0 for i in idx}
+    alvo = condicao = -1
+    fica = b""
+    if por_linha:
+        alvo, condicao, fica = nomes.index(por_linha[0]), nomes.index(por_linha[1]), por_linha[2].encode("latin1")
+        contagem[por_linha[0]] = 0
     out = [linhas[0]]
     for n, linha in enumerate(linhas[1:], start=2):
         if not linha:
@@ -137,12 +164,15 @@ def esvazia(bruto: bytes, colunas: Sequence[str], nome: str = "") -> tuple[bytes
             if campos[i]:
                 contagem[nomes[i]] += 1
                 campos[i] = b""
+        if por_linha and campos[condicao] != fica and campos[alvo]:
+            contagem[nomes[alvo]] += 1
+            campos[alvo] = b""
         out.append(b";".join(campos) + (b"\r" if cr else b""))
     return b"\n".join(out), contagem
 
 
 def sem_nomes(nome: str, bruto: bytes) -> tuple[bytes, dict[str, dict[str, int]]]:
-    """A versão sem nomes de um arquivo da DFP, do FCA ou do cadastro, e o que ficou vazio (tabela -> coluna ->
+    """A versão sem nomes de um arquivo da DFP, do ITR, do FCA ou do cadastro, e o que ficou vazio (tabela -> coluna ->
     campos). Num zip, só os membros com regra mudam; os outros são copiados byte a byte."""
     conjunto(nome)
     if not nome.endswith(".zip"):
@@ -152,9 +182,9 @@ def sem_nomes(nome: str, bruto: bytes) -> tuple[bytes, dict[str, dict[str, int]]
     with zipfile.ZipFile(io.BytesIO(bruto)) as zin, zipfile.ZipFile(saida, "w") as zout:
         for info in zin.infolist():
             dados = zin.read(info)
-            regra = REGRA.get(tabela(info.filename))
-            if regra:
-                dados, cont = esvazia(dados, regra, f"{nome}:{info.filename}")
+            regra, por_linha = REGRA.get(tabela(info.filename), ()), regra_por_linha(info.filename, dados)
+            if regra or por_linha:
+                dados, cont = esvazia(dados, regra, f"{nome}:{info.filename}", por_linha)
                 relato[tabela(info.filename)] = cont
             membro = zipfile.ZipInfo(info.filename, date_time=info.date_time)
             membro.compress_type = info.compress_type
@@ -176,21 +206,46 @@ def _le(b: bytes, aspas: int) -> pd.DataFrame:
     return pd.read_csv(io.BytesIO(b), sep=";", encoding="latin1", dtype=str, quoting=aspas, keep_default_na=False)
 
 
+def _confere_linhas(membro: str, a: bytes, b: bytes, regra: tuple[str, str, str]) -> dict[str, Any]:
+    """A tabela com regra por linha, conferida linha a linha: a coluna está vazia onde a condição não vale, igual onde
+    vale, e nenhum outro byte mudou."""
+    coluna, condicao, fica = regra
+    la, lb, cab = a.split(b"\n"), b.split(b"\n"), _cabecalho(a)
+    if len(la) != len(lb) or la[0] != lb[0]:
+        raise AssertionError(f"{membro}: a linha do cabeçalho ou o número de linhas mudou")
+    i, c, valor, linhas = cab.index(coluna), cab.index(condicao), fica.encode("latin1"), 0
+    for n, (x, y) in enumerate(zip(la[1:], lb[1:], strict=True), start=2):
+        if not x and not y:
+            continue
+        linhas += 1
+        campos = x.removesuffix(b"\r").split(b";")
+        if campos[c] != valor:
+            campos[i] = b""
+        if y != b";".join(campos) + (b"\r" if x.endswith(b"\r") else b""):
+            raise AssertionError(f"{membro}: a linha {n} não é a do original com a regra por linha")
+    return {"linhas": linhas, "colunas": len(cab), "vazias": [coluna]}
+
+
 def confere(nome: str, original: bytes, novo: bytes) -> dict[str, Any]:
     """Para se a versão sem nomes não for o original com as colunas da regra vazias: os mesmos membros na mesma ordem,
     as mesmas linhas e colunas, as colunas da regra vazias e as outras iguais, lidas como o estudo 1 lê (pandas, com o
-    padrão de aspas) e como os leitores versionados leem (sem aspas). Devolve as contagens, sem nenhum valor."""
+    padrão de aspas) e como os leitores versionados leem (sem aspas); o ITR, só sem aspas, e as contas dele, linha a
+    linha. Devolve as contagens, sem nenhum valor."""
     a, b = _membros(nome, original), _membros(nome, novo)
     if list(a) != list(b):
         raise AssertionError(f"{nome}: os membros mudaram")
     out: dict[str, Any] = {}
+    aspas_lidas = (csv.QUOTE_NONE,) if conjunto(nome) == "itr" else (csv.QUOTE_MINIMAL, csv.QUOTE_NONE)
     for membro in a:
-        regra = REGRA.get(tabela(membro), ())
+        regra, por_linha = REGRA.get(tabela(membro), ()), regra_por_linha(membro, a[membro])
+        if por_linha:
+            out[tabela(membro)] = _confere_linhas(f"{nome}:{membro}", a[membro], b[membro], por_linha)
+            continue
         if not regra:
             if a[membro] != b[membro]:
                 raise AssertionError(f"{nome}:{membro} mudou sem regra")
             continue
-        for aspas in (csv.QUOTE_MINIMAL, csv.QUOTE_NONE):
+        for aspas in aspas_lidas:
             x, y = _le(a[membro], aspas), _le(b[membro], aspas)
             if list(x.columns) != list(y.columns) or len(x) != len(y):
                 raise AssertionError(f"{nome}:{membro}: as linhas ou as colunas mudaram")

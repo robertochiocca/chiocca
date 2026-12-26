@@ -217,6 +217,7 @@ Só citação: nenhum código nem dado dessas fontes entra no repositório. As r
 - Karpoff, J. M., Koester, A., Lee, D. S. e Martin, G. S. (2017). Proxies and Databases in Financial Misconduct Research. *The Accounting Review* 92(6):129-163. DOI `10.2308/accr-51766`.
 - Kothari, S. P., Leone, A. J. e Wasley, C. E. (2005). Performance matched discretionary accrual measures. *Journal of Accounting and Economics* 39(1):163-197. DOI `10.1016/j.jacceco.2004.11.002`.
 - Collins, D. W., Pungaliya, R. S. e Vijh, A. M. (2017). The Effects of Firm Growth and Model Specification Choices on Tests of Earnings Management in Quarterly Settings. *The Accounting Review* 92(2):69-100. DOI `10.2308/accr-51551`.
+- Le, O., Macalister, H., Marshall, B. R., Nguyen, N. H., Truong, C., Zhao, Q. e Visaltanachoti, N. (2026). Detecting Accounting Fraud with AI. Texto de trabalho, versão de 15/09/2026; em revisão por pares, segundo a página da Transparently.AI. [PDF](https://www.transparently.ai/papers/detecting-accounting-fraud-with-ai.pdf). Trabalho com pergunta parecida, incluído por decisão de Roberto de 25/12/2026: se uma nota de risco calculada antes antecipa republicações e processos da SEC, em 49.267 empresa-anos dos EUA de 2007 a 2024 (p. 1). Duas diferenças: a empresa não publica o cálculo da nota, e um dos autores é ligado a ela (p. 29); e os exercícios que ele usa já tinham acontecido, enquanto esta confirmação é escrita antes de abrir os dados. Nada dele muda este plano.
 
 ## Anexo A. Os arquivos do laboratório citados pelo commit atual (seção 4)
 

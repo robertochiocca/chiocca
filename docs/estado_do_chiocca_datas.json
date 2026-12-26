@@ -1,7 +1,12 @@
 {
  "descricao": {
-  "pt": "As datas da página Estado do Chiocca que não estavam em outro JSON, com o documento, a seção e o trecho literal de onde cada uma sai (decisão de Roberto de 24/12/2026). O teste tests/test_v2_estado.py confere cada trecho no documento e na seção indicados.",
-  "en": "The dates on the State of Chiocca page that were not in another JSON, with the document, the section and the literal excerpt each one comes from (Roberto's decision of 2026-12-24). The test tests/test_v2_estado.py checks each excerpt in the document and section given."
+  "pt": "As datas da página Estado do Chiocca que não estavam em outro JSON e, desde 25/12/2026, a contagem das republicações de 2024 vistas antes do lacre, com o documento, a seção e o trecho literal de onde cada uma sai (decisões de Roberto de 24/12/2026 e de 25/12/2026). O teste tests/test_v2_estado.py confere cada trecho no documento e na seção indicados.",
+  "en": "The dates on the State of Chiocca page that were not in another JSON and, since 2026-12-25, the count of the 2024 restatements seen before the sealing, with the document, the section and the literal excerpt each one comes from (Roberto's decisions of 2026-12-24 and of 2026-12-25). The test tests/test_v2_estado.py checks each excerpt in the document and section given."
+ },
+ "republicacoes_vistas_antes_do_lacre": {
+  "quantas": 2,
+  "pt": {"documento": "docs/pre-registro-estudo-2.md", "secao": "## 13. Emendas", "trecho": "mostra duas companhias que reapresentaram números de 2024.", "por_extenso": "Duas"},
+  "en": {"documento": "docs/en/study-2-preregistration.md", "secao": "## 13. Amendments", "trecho": "shows two companies that restated 2024 numbers.", "por_extenso": "Two"}
  },
  "datas": [
   {

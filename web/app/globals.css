@@ -388,3 +388,27 @@ body:has(.faixa-previa){padding-bottom:56px}
 .mapa-desenho{max-width:100%;height:auto;display:block}
 .mapa-rolagem{overflow-x:auto} .mapa-rolagem .mapa-desenho{min-width:680px;max-width:none} /* no celular, o desenho rola na caixa */
 .mapa-fonte{overflow-wrap:anywhere} /* o SHA-256 do arquivo não alarga a página no celular */
+
+/* ---- texto corrido (a autópsia da Americanas, 26/12/2026): largura de leitura, o quadro do resumo e as tabelas do
+   texto; no celular, a tabela só de texto vira fichas, com o nome da coluna antes de cada valor ---- */
+.texto-corrido{max-width:48rem;line-height:1.6}
+.texto-corrido p{margin:12px 0}
+.texto-corrido p>em:only-child{color:var(--ink-2);font-size:.92rem}
+.texto-corrido ul{margin:12px 0}
+.texto-corrido li{margin:8px 0}
+.texto-corrido h2{margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+.texto-corrido .quadro{background:var(--card);border-left:4px solid var(--ink);padding:14px 18px;margin:20px 0}
+.texto-corrido .quadro p,.texto-corrido .quadro ul{margin:0}
+.texto-corrido .tabela{margin:16px 0}
+.texto-corrido thead th{border-bottom:2px solid var(--ink);color:var(--ink)}
+.texto-corrido th,.texto-corrido td{padding:9px 10px 9px 0}
+.texto-corrido .num{text-align:right;white-space:nowrap;padding:9px 0 9px 10px}
+.texto-corrido .fonte-do-texto{border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
+@media (max-width:640px){
+  .fichas,.fichas tbody,.fichas tr,.fichas td{display:block}
+  .fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fichas tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .texto-corrido .fichas td{border:0;padding:2px 0}
+  .fichas td:first-child{font-weight:600}
+  .fichas td:nth-child(n+3)::before{content:attr(data-rotulo) " ";color:var(--ink-2)}
+}

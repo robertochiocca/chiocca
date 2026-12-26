@@ -31,8 +31,8 @@ NOMES: dict[str, dict[str, str]] = {
         "sem_os_erros_de_escala": "sem as empresa-anos com erro de escala",
         "com_folga_de_0,5%": "o erro de escala com folga de 0,5%",
         "exercicio_e_decil": "cada exercício e decil como uma célula",
-        "ligado": "ligado",
-        "nao_ligado": "não ligado",
+        "ligado": "apareceu ligação",
+        "nao_ligado": "não apareceu ligação",
         "no_limite": "no limite",
     },
     "en": {
@@ -49,8 +49,8 @@ NOMES: dict[str, dict[str, str]] = {
         "sem_os_erros_de_escala": "without the company-years with a scale error",
         "com_folga_de_0,5%": "the scale error with a 0.5% tolerance",
         "exercicio_e_decil": "each fiscal year and decile as one cell",
-        "ligado": "linked",
-        "nao_ligado": "not linked",
+        "ligado": "a link appeared",
+        "nao_ligado": "no link appeared",
         "no_limite": "at the limit",
     },
 }
@@ -63,9 +63,9 @@ LEITURAS: dict[str, dict[str, str]] = {
         "ligado_so_sem_os_decis": "**Ligado só sem os decis.** As companhias em alerta do v1 têm mais quedas na DFP "
         "seguinte, mas a ligação não aparece entre companhias do mesmo exercício e do mesmo decil de alavancagem. "
         "Pela leitura escrita antes, o v1 repete o endividamento.",
-        "nao_ligado": "**Não ligado.** As companhias em alerta do v1 não têm mais quedas na DFP seguinte que as "
-        "outras, além do erro da conta, nem dentro dos decis de alavancagem nem sem eles. Pela leitura escrita antes, "
-        "o v3 precisa de outros sinais.",
+        "nao_ligado": "**Não apareceu ligação.** As companhias em alerta do v1 não têm mais quedas na DFP seguinte "
+        "que as outras, além do erro da conta, nem dentro dos decis de alavancagem nem sem eles. Pela leitura escrita "
+        "antes, o v3 precisa de outros sinais.",
     },
     "en": {
         "ligado_dentro_dos_decis": "**Linked within the deciles.** Among companies in the same fiscal year and the "
@@ -74,9 +74,9 @@ LEITURAS: dict[str, dict[str, str]] = {
         "ligado_so_sem_os_decis": "**Linked only without the deciles.** The companies in v1's alert have more falls in "
         "the next DFP, but the link does not show among companies in the same fiscal year and the same leverage "
         "decile. By the reading written beforehand, v1 repeats leverage.",
-        "nao_ligado": "**Not linked.** The companies in v1's alert do not have more falls in the next DFP than the "
-        "others, beyond the calculation's error, either within the leverage deciles or without them. By the reading "
-        "written beforehand, v3 needs other signals.",
+        "nao_ligado": "**No link appeared.** The companies in v1's alert do not have more falls in the next DFP than "
+        "the others, beyond the calculation's error, either within the leverage deciles or without them. By the "
+        "reading written beforehand, v3 needs other signals.",
     },
 }
 
@@ -114,9 +114,9 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "principal": "A medida principal, nas quatro formas de contar",
         "principal_nota": "A queda é a republicação que diminui o patrimônio ou o lucro na DFP seguinte. A DR é a "
         "média das diferenças de taxa dos decis de alavancagem, ponderada pelo tamanho de cada decil. O erro é o de "
-        "{r} reamostragens de companhias que refazem os decis (semente {s}), e z é a DR dividida pelo erro. É ligado "
-        "se z passa de 1,645 mesmo dividido pelo maior fator, e não ligado se não passa nem dividido pelo menor (os "
-        "fatores estão adiante).",
+        "{r} reamostragens de companhias que refazem os decis (semente {s}), e z é a DR dividida pelo erro. Aparece "
+        "ligação se z passa de 1,645 mesmo dividido pelo maior fator, e não aparece se ele não passa nem dividido pelo "
+        "menor (os fatores estão adiante).",
         "sem_a_dr": "Na forma com —, a contagem e a DR não aparecem: comparadas com as da primeira, deixariam deduzir "
         "uma contagem de 1 a 4. A leitura dessa forma está na tabela e conta como as outras.",
         "sem_decis": "Sem os decis",
@@ -195,8 +195,8 @@ ROTULOS: dict[str, dict[str, Any]] = {
         "principal_nota": "The fall is the restatement that reduces equity or net income in the next DFP. The DR is "
         "the average of the rate differences of the leverage deciles, weighted by the size of each decile. The error "
         "is that of {r} company resamples that recompute the deciles (seed {s}), and z is the DR divided by the error. "
-        "It is linked if z passes 1.645 even divided by the largest factor, and not linked if it does not pass even "
-        "divided by the smallest (the factors are further on).",
+        "A link appears if z passes 1.645 even divided by the largest factor, and no link appears if it does not pass "
+        "even divided by the smallest (the factors are further on).",
         "sem_a_dr": "In the way with —, the count and the DR do not appear: compared with those of the first, they "
         "would let one deduce a count of 1 to 4. The reading of that way is in the table and counts like the others.",
         "sem_decis": "Without the deciles",
@@ -417,7 +417,7 @@ def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
     outras = [_celula(res, "v2", "queda", "nos_decis"), _celula(res, "regra_boba", "queda", "todas_juntas")]
     contra = res["v1_menos_regra_boba_nas_quedas_sem_os_decis"]["intervalo_95"]
     provas = {
-        "a principal não é ligada e o controle não decide": res["leitura"]
+        "na principal não apareceu ligação e o controle não decide": res["leitura"]
         == {"principal": "nao_ligado", "controle": "nao_decide"},
         "a leitura é a mesma em todas as formas e nas duas contas sem os decis": {
             c["estado"] for c in (*formas, juntas, no_ano)
@@ -426,9 +426,9 @@ def premissas_da_leitura(res: Mapping[str, Any]) -> list[str]:
         "uma só das quatro formas aparece mascarada": [c["dr"] is None for c in formas].count(True) == 1,
         "o maior z é o da conta sem os decis, dentro do exercício, e fica abaixo de 1,645": max(zs) == no_ano["z"]
         and no_ano["z"] < 1.645,
-        "os só aumentos não são ligados": _celula(res, "v1", "so_aumento", "nos_decis")["estado"] == "nao_ligado",
+        "nos só aumentos não apareceu ligação": _celula(res, "v1", "so_aumento", "nos_decis")["estado"] == "nao_ligado",
         "com quedas e aumentos juntos, z passa de 1,645 nas três contas do v1": all(c["z"] > 1.645 for c in todas),
-        "o v2 e a regra boba não são ligados às quedas": all(abs(c["z"]) < 1.645 for c in outras),
+        "com o v2 e a regra boba não apareceu ligação com as quedas": all(abs(c["z"]) < 1.645 for c in outras),
         "o v1 não se separa da regra boba": contra[0] < 0 < contra[1],
         "a DR medida é menos da metade da que a conta veria em 8 de 10 vezes": 0
         < formas[0]["dr"]
@@ -489,9 +489,9 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "`docs/republicacoes_numeros.json` ({comparadas} empresa-anos de {companhias} companhias, com {quedas} "
             "quedas, {aumentos} só aumentos e {escala} erros de escala); e os decis e o erro são os das funções da "
             "confirmação dos EUA. Só depois o alerta foi cruzado com a republicação.",
-            "**A resposta: não ligado.** De cada 1.000 empresa-anos em alerta, {em_mil} tiveram queda; das outras, "
-            "{fora_mil}. Dentro dos decis, a diferença é de {dr}, com o intervalo de 95% de {ic} e z de {z}, contra o "
-            "{limite} pedido. A diferença cabe no erro da conta.",
+            "**A resposta: não apareceu ligação.** De cada 1.000 empresa-anos em alerta, {em_mil} tiveram queda; das "
+            "outras, {fora_mil}. Dentro dos decis, a diferença é de {dr}, com o intervalo de 95% de {ic} e z de {z}, "
+            "contra o {limite} pedido. A diferença cabe no erro da conta.",
             "**O que o desenho não dizia não muda a leitura.** Cada escolha em aberto foi calculada de todas as "
             "formas, e nenhum número sairia se a leitura mudasse. Nas formas da medida principal, z vai de {z_menor} "
             "a {z_maior} (uma das quatro aparece sem os números, por causa da máscara, com a mesma leitura). Sem os "
@@ -504,9 +504,9 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "essa conta é só descrição, e são muitas contas, sem correção. Se for real, o alerta anda com a "
             "republicação em geral, para cima ou para baixo, e isso é diferente de resultado inflado, que é o que o "
             "Chiocca procura.",
-            "**O v2 e a regra boba também não se ligam às quedas.** O v2 dá {dr_v2} dentro dos decis ({n_v2} em "
-            "alerta), e a regra boba, {dr_boba} sem os decis ({n_boba} em alerta). O v1 não se separa da regra boba: "
-            "a diferença entre os dois é de {contra}, com o intervalo de 95% de {ic_contra}.",
+            "**Com o v2 e com a regra boba também não apareceu ligação com as quedas.** O v2 dá {dr_v2} dentro dos "
+            "decis ({n_v2} em alerta), e a regra boba, {dr_boba} sem os decis ({n_boba} em alerta). O v1 não se separa "
+            "da regra boba: a diferença entre os dois é de {contra}, com o intervalo de 95% de {ic_contra}.",
             "**O que a conta conseguiria ver:** só um efeito grande. Em 8 de 10 vezes, ela veria uma diferença de "
             "{visto}, isto é, uma taxa de quedas em alerta {razao} vezes a das outras. A medida deu menos da metade "
             "disso. O intervalo vai até {ate}, e uma ligação menor pode existir e não aparecer.",
@@ -519,7 +519,11 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "**O que isto não diz:** republicar não prova irregularidade, e quem inflou o resultado e nunca corrigiu "
             "conta como sem queda. São os mesmos exercícios em que o v1 foi medido no estudo 1 e em que o v2 foi "
             "desenvolvido: não é confirmação. Nada disto vale automaticamente para os EUA.",
-            "**Para Roberto:** a decisão sobre este resultado é de Roberto.",
+            '**Desvio do item 6c, aceito por Roberto em 25/12/2026.** O pedido dizia: "Se faltar no desenho uma '
+            'escolha que possa mudar o resultado, não rode: relate a escolha que falta." Faltavam quatro, e a ficha '
+            "rodou com todas as formas calculadas. Roberto aceitou que ela tenha rodado com quatro escolhas em aberto, "
+            "porque a leitura foi a mesma em todas. Da próxima vez, o agente para. A frase que vale para este "
+            'resultado é "não apareceu ligação"; a ficha, aprovada antes de rodar, ficou com as palavras dela.',
         ],
     },
     "en": {
@@ -538,8 +542,8 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "`docs/republicacoes_numeros.json` ({comparadas} company-years of {companhias} companies, with {quedas} "
             "falls, {aumentos} only-increases and {escala} scale errors); and the deciles and the error are those of "
             "the US confirmation's functions. Only then was the alert crossed with the restatement.",
-            "**The answer: not linked.** Of every 1,000 company-years in alert, {em_mil} had a fall; of the others, "
-            "{fora_mil}. Within the deciles, the difference is {dr}, with a 95% interval of {ic} and z of {z}, "
+            "**The answer: no link appeared.** Of every 1,000 company-years in alert, {em_mil} had a fall; of the "
+            "others, {fora_mil}. Within the deciles, the difference is {dr}, with a 95% interval of {ic} and z of {z}, "
             "against the {limite} required. The difference fits within the calculation's error.",
             "**What the design did not say does not change the reading.** Each open choice was calculated in every "
             "way, and no number would come out if the reading changed. In the ways of the main measure, z goes from "
@@ -554,9 +558,9 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "wrote beforehand that this calculation is only description, and there are many calculations, without "
             "correction. If it is real, the alert goes with restatement in general, up or down, and that is different "
             "from inflated earnings, which is what Chiocca looks for.",
-            "**v2 and the naive rule are not linked to the falls either.** v2 gives {dr_v2} within the deciles "
-            "({n_v2} in alert), and the naive rule, {dr_boba} without the deciles ({n_boba} in alert). v1 does not "
-            "separate from the naive rule: the difference between the two is {contra}, with a 95% interval of "
+            "**With v2 and with the naive rule, no link with the falls appeared either.** v2 gives {dr_v2} within the "
+            "deciles ({n_v2} in alert), and the naive rule, {dr_boba} without the deciles ({n_boba} in alert). v1 does "
+            "not separate from the naive rule: the difference between the two is {contra}, with a 95% interval of "
             "{ic_contra}.",
             "**What the calculation could see:** only a large effect. In 8 out of 10 times, it would see a difference "
             "of {visto}, that is, a rate of falls in alert {razao} times that of the others. The measure gave less "
@@ -571,7 +575,11 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "and never corrected them counts as no fall. These are the same fiscal years in which v1 was measured in "
             "study 1 and in which v2 was developed: it is not confirmation. None of this automatically holds for the "
             "US.",
-            "**For Roberto:** the decision on this result is Roberto's.",
+            '**Deviation from item 6c, accepted by Roberto on 2026-12-25.** The request said: "If the design lacks a '
+            'choice that could change the result, do not run: report the choice that is missing." Four were missing, '
+            "and the card ran with every way calculated. Roberto accepted that it ran with four open choices, because "
+            "the reading was the same in all of them. Next time, the agent stops. The sentence that holds for this "
+            'result is "no link appeared"; the card, approved before running, kept its own words.',
         ],
     },
 }

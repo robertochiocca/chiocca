@@ -28,6 +28,11 @@ automático. Os limites, conferidos por `tests/test_v2_reproducao_manual.py`:
   (`documentos_do_leitor` em `docs/auditoria/inventario_dados_brutos.json`, decisão de Roberto de 21/12/2026: os
   documentos baixados de novo em 21/12/2026 com os bytes de 11/11/2026, guardados no `chiocca-dados-privados` e no
   `dados-brutos`); se algum não bater ou não estiver na lista, o passo falha e diz qual (número do documento e tipo).
+- **Cada documento do leitor por uma conexão só (decisão de Roberto de 25/12/2026).** O site da CVM recusa parte das
+  conexões na hora, e na 6ª execução (25/12/2026) 47 dos 192 arquivos não vieram. `baixar_leitor` pede cada um como as
+  100 notas explicativas do mesmo dia foram pedidas (`enet_guardado.uma_conexao_por_sessao`): uma conexão só, pausa
+  entre um e outro, e o que for recusado volta no fim da lista, até `VOLTAS` passadas. O leitor registrado
+  (`chiocca.v2.leitor.enet_documentos`: o que ele pede, lê e confere) não muda. O log diz o motivo de cada falha.
 - **Sem dado de pessoa no Actions (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à
   noite).** O `dados-brutos` só tem a versão sem nomes da DFP, do FCA e do cadastro (as colunas de pessoa, de contato e
   de texto livre esvaziadas, `chiocca/sem_nomes.py`); os originais, o FRE e o IPE ficam só no `chiocca-dados-privados`.
@@ -47,6 +52,7 @@ Uso (no workflow):
   python -m chiocca.v2.reproducao_manual copiar <cópia do branch dados-brutos> [--privados <clone do privado>]
   python -m chiocca.v2.reproducao_manual conferir
   python -m chiocca.v2.reproducao_manual passo montar|enet|sinais|armazem|buscar_enet|leitor
+  python -m chiocca.v2.reproducao_manual baixar-leitor   (o passo `leitor`)
   python -m chiocca.v2.reproducao_manual conferir-leitor
   python -m chiocca.v2.reproducao_manual dados-do-dia <cópia do branch dados-brutos>   (o modo à parte)
   python -m chiocca.v2.reproducao_manual demonstracao <pasta demo/ do gh-pages>
@@ -66,14 +72,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 import pandas as pd
 
-from chiocca import base, dados, sem_nomes
+from chiocca import base, dados, enet_guardado, sem_nomes
 from chiocca.reproducao_estudo_1 import DATA_DAS_TROCAS, cadeia_sem_nomes
 from chiocca.v2.lacre import DATA_REFERENCIA_MAXIMA, ULTIMO_EXERCICIO_LIBERADO
 
@@ -106,8 +114,11 @@ PASSOS: dict[str, list[str]] = {
     "armazem": ["-m", "chiocca.v2.armazem"],
     "buscar_enet": ["-m", "chiocca.v2.buscar_enet", DATA_REFERENCIA_MAXIMA.isoformat(), *(str(a) for a in EXERCICIOS),
                     "--dados-brutos", DADOS_BRUTOS_DO_JOB, "--so-guardadas"],  # fmt: skip
-    "leitor": ["-m", "chiocca.v2.leitor.baixar"],
+    "leitor": ["-m", "chiocca.v2.reproducao_manual", "baixar-leitor"],
 }
+FALHAS_DO_LEITOR = "falhas.txt"  # na pasta do cache: número, tipo e motivo de cada documento do leitor que não veio
+LIMITE_DO_LEITOR = 4 * 3600.0  # segundos: o job tem 6 horas, e os testes ainda rodam depois deste passo
+MAIOR_MOTIVO = 160
 
 
 def guarda(ultimo: str) -> None:
@@ -374,13 +385,72 @@ def documentos_esperados(raiz: Path = base.RAIZ) -> dict[str, dict[str, str]]:
     return out
 
 
-def conferir_leitor(demo: Path = DEMO, cache: Path | None = None, raiz: Path = base.RAIZ) -> tuple[int, list[str]]:
-    """Cada documento que o passo do leitor baixou, conferido com o SHA-256 da lista do inventário
-    (`documentos_esperados`): (quantos conferem, os que não conferem, com o número do documento e o tipo)."""
+def motivo_da_falha(erro: Exception) -> str:
+    """O motivo que o log pode mostrar, numa linha só: o do leitor registrado; de um erro de outro lugar, só o tipo."""
+    from chiocca.v2.leitor import enet_documentos
+
+    if not isinstance(erro, enet_documentos.FalhaDocumento):
+        return f"erro do programa ({type(erro).__name__})"
+    texto = " ".join(str(erro).split())
+    return "o site da CVM recusou o pedido (HTTP 403)" if texto == "HTTP 403" else texto[:MAIOR_MOTIVO]
+
+
+def grava_falhas(falhas: Mapping[tuple[str, str], str], cache: Path) -> None:
+    """O motivo de cada documento que não veio, para a conferência seguinte dizer; vazio, se todos vieram."""
+    cache.mkdir(parents=True, exist_ok=True)
+    texto = "".join(f"{num}\t{tipo}\t{motivo}\n" for (num, tipo), motivo in falhas.items())
+    (cache / FALHAS_DO_LEITOR).write_text(texto, encoding="utf-8")
+
+
+def falhas_do_leitor(cache: Path) -> dict[tuple[str, str], str]:
+    arquivo = cache / FALHAS_DO_LEITOR
+    linhas = arquivo.read_text(encoding="utf-8").splitlines() if arquivo.exists() else []
+    return {(num, tipo): motivo for num, tipo, motivo in (x.split("\t", 2) for x in linhas)}
+
+
+def baixar_leitor(demo: Path = DEMO, cache: Path | None = None, espera: Callable[[float], None] = time.sleep,
+                  relogio: Callable[[], float] = time.monotonic) -> dict[str, Any]:  # fmt: skip
+    """Os documentos do leitor da demonstração, com o leitor registrado, cada um por uma conexão só, com pausa e novas
+    tentativas (o que é recusado volta no fim da lista). Devolve só contagens; o motivo de cada falha fica no cache."""
     from chiocca.v2.leitor import baixar, enet_documentos
 
     cache = enet_documentos.CACHE if cache is None else cache
-    esperados = documentos_esperados(raiz)
+    pede = {"notas": enet_documentos.notas, "relatorio": enet_documentos.relatorio_do_auditor}
+    nums = baixar.documentos_da_demonstracao(demo)
+    contas = dict.fromkeys(("notas", "relatorio", "sem_notas", "sem_relatorio"), 0)
+    faltam = [(num, tipo) for num in nums for tipo in TIPOS_DO_LEITOR]
+    falhas: dict[tuple[str, str], str] = {}
+    fim, passadas = relogio() + LIMITE_DO_LEITOR, 0
+    nao_pedido = f"não chegou a ser pedido: o passo passou do limite de {LIMITE_DO_LEITOR / 3600:.0f} horas"
+    while faltam and passadas < enet_guardado.VOLTAS and relogio() <= fim:
+        passadas, antes, falhas = passadas + 1, falhas, {}
+        for num, tipo in faltam:
+            if relogio() > fim:
+                falhas[num, tipo] = antes.get((num, tipo), nao_pedido)
+                continue
+            try:
+                with enet_guardado.uma_conexao_por_sessao(espera):
+                    conteudo, _ = pede[tipo](num, cache)
+            except Exception as e:  # um documento com erro não para a lista: o motivo vai para o log
+                falhas[num, tipo] = motivo_da_falha(e)
+                espera(enet_guardado.PAUSA_DA_RECUSA)
+                continue
+            contas[tipo if conteudo is not None else f"sem_{tipo}"] += 1
+            espera(enet_guardado.PAUSA_DAS_NOTAS)
+        faltam = list(falhas)
+    grava_falhas(falhas, cache)
+    return {"documentos": len(nums), **contas, "falhas": len(falhas), "passadas": passadas,
+            "motivos": dict(Counter(falhas.values()))}  # fmt: skip
+
+
+def conferir_leitor(demo: Path = DEMO, cache: Path | None = None, raiz: Path = base.RAIZ) -> tuple[int, list[str]]:
+    """Cada documento que o passo do leitor baixou, conferido com o SHA-256 da lista do inventário
+    (`documentos_esperados`): (quantos conferem, os que não conferem, com o número do documento, o tipo e, no que não
+    foi baixado, o motivo)."""
+    from chiocca.v2.leitor import baixar, enet_documentos
+
+    cache = enet_documentos.CACHE if cache is None else cache
+    esperados, falhas = documentos_esperados(raiz), falhas_do_leitor(cache)
     conferem, problemas = 0, []
     for num in baixar.documentos_da_demonstracao(demo):
         for tipo in TIPOS_DO_LEITOR:
@@ -389,7 +459,8 @@ def conferir_leitor(demo: Path = DEMO, cache: Path | None = None, raiz: Path = b
             if esperado is None:
                 problemas.append(f"documento {num} ({tipo}): sem SHA-256 no inventário")
             elif meta is None or not (cache / num / str(meta.get("arquivo", ""))).is_file():
-                motivo = "o ENET não tem o grupo" if meta and meta.get("sem_conteudo") else "não baixado"
+                falha = falhas.get((num, tipo), "o passo do leitor não guardou o motivo")
+                motivo = "o ENET não tem o grupo" if meta and meta.get("sem_conteudo") else f"não baixado ({falha})"
                 problemas.append(f"documento {num} ({tipo}): {motivo}")
             elif dados.sha256(cache / num / meta["arquivo"]) != esperado:
                 problemas.append(f"documento {num} ({tipo}): SHA-256 diferente do do inventário")
@@ -564,6 +635,9 @@ def main(argv: list[str] | None = None) -> int:
     if comando == "copiar" and len(resto) in (1, 3) and (len(resto) == 1 or resto[1] == "--privados"):
         privados = Path(resto[2]) if len(resto) == 3 else None
         print("cópias guardadas, conferidas e copiadas:", json.dumps(copiar(Path(resto[0]), privados=privados)))
+        return 0
+    if comando == "baixar-leitor" and not resto:
+        print(json.dumps(baixar_leitor(), ensure_ascii=False))
         return 0
     if comando == "conferir-leitor" and not resto:
         conferem, problemas = conferir_leitor()

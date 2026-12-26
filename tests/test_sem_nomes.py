@@ -16,6 +16,7 @@ import pytest
 
 from chiocca import inventario_dados_brutos as inv_mod
 from chiocca import sem_nomes as sn
+from chiocca import varredura_itr
 
 RAIZ = Path(__file__).resolve().parents[1]
 SINAIS = ("nome_conhecido", "cpf", "email", "telefone", "crc")
@@ -58,6 +59,40 @@ def test_a_regra_cobre_as_colunas_de_pessoa_e_os_sinais_da_varredura() -> None:
     assert {"LOGRADOURO", "LOGRADOURO_RESP"} <= set(sn.REGRA["cad_cia_aberta"])
 
 
+def test_a_regra_cobre_os_sinais_da_varredura_do_itr() -> None:
+    """O mesmo para o ITR, na varredura de 25/12/2026, feita antes de a versão sem nomes ir para o público: todo sinal
+    está no texto do relatório do auditor (vazio) ou no nome das contas (só o das padronizadas fica). A varredura lê só
+    as linhas entregues até 31/12/2024; a regra vale para todas, também as que ela não leu."""
+    d = json.loads((RAIZ / varredura_itr.JSON).read_text(encoding="utf-8"))
+    assert [x["arquivo"] for x in d["arquivos"]] == [f"itr_cia_aberta_{a}.zip" for a in range(2011, 2024)]
+    com_sinal = {(c["tabela"], c["coluna"]) for c in d["colunas"] if any(c[k] for k in SINAIS)}
+    assert ("itr_cia_aberta_parecer", "TXT_PARECER_DECL") in com_sinal
+    for tabela, coluna in com_sinal:
+        por_linha = {r[0] for padrao, r in sn.REGRA_POR_LINHA.items() if fnmatchcase(tabela, padrao)}
+        assert coluna in set(sn.REGRA.get(tabela, ())) | por_linha, (tabela, coluna)
+    # o que decidiu a regra por linha: há nome conhecido no nome de uma conta
+    assert sum(c["nome_conhecido"] for c in d["colunas"] if c["coluna"] == "DS_CONTA") > 0
+    assert set(d) == {"o_que_e", "gerado_por", "data", "nomes_conhecidos", "linhas", "arquivos", "colunas"}
+
+
+def test_a_varredura_do_itr_so_leva_contagens(tmp_path: Path) -> None:
+    cab = b"CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CATEG_DOC;ID_DOC;DT_RECEB;LINK_DOC\r\n"
+    indice = cab + (b"1;2013-03-31;1;CIA FICTICIA;1;ITR;10;2013-05-10;x\r\n"
+                    b"2;2013-03-31;2;CIA TARDIA;2;ITR;11;2025-02-01;x\r\n")  # fmt: skip
+    contas = b"CNPJ_CIA;DT_REFER;VERSAO;DENOM_CIA;CD_CVM;CD_CONTA;DS_CONTA;VL_CONTA;ST_CONTA_FIXA\r\n" + (
+        b"1;2013-03-31;1;CIA FICTICIA;1;2.03;Patrim\xf4nio L\xedquido;10;S\r\n"
+        b"1;2013-03-31;1;CIA FICTICIA;1;2.02.09;M\xfatuo Pessoa Inventada Ficticia;3;N\r\n"
+        b"2;2013-03-31;2;CIA TARDIA;2;2.02.09;M\xfatuo Pessoa Inventada Ficticia;3;N\r\n")  # fmt: skip
+    z = tmp_path / "itr_cia_aberta_2013.zip"
+    z.write_bytes(_zip({"itr_cia_aberta_2013.csv": indice, "itr_cia_aberta_BPP_ind_2013.csv": contas}))
+    nomes = varredura_itr.varredura_de_nomes.Nomes([("PESSOA", "INVENTADA", "FICTICIA")])
+    linhas, colunas = varredura_itr.varre(z, 2013, nomes)
+    assert linhas == 3  # uma do índice e duas de contas: o documento entregue depois de 31/12/2024 não é lido
+    alvo = [c for c in colunas if c["coluna"] == "DS_CONTA"]
+    assert [(c["tabela"], c["nome_conhecido"], c["cpf"]) for c in alvo] == [("itr_cia_aberta_BPP_ind", 1, 0)]
+    assert "INVENTADA" not in json.dumps(colunas).upper()
+
+
 def test_esvazia_so_as_colunas_da_regra_no_mesmo_formato() -> None:
     bruto = _cad([["1", "CIA A", "10", "ATIVO", "Energia", "RUA X 1", "Fulano", "a@b.c", ""],
                   ["2", "CIA B", "20", "CANCELADA", "", "", "", "", "FIRMA"]])  # fmt: skip
@@ -89,6 +124,42 @@ def test_zip_mesmos_membros_ordem_data_e_bytes_fora_da_regra() -> None:
     assert tabelas["dfp_cia_aberta_parecer"]["vazias"] == ["TXT_PARECER_DECL"]
 
 
+CAB_ITR = b"CNPJ_CIA;DT_REFER;CD_CONTA;DS_CONTA;VL_CONTA;ST_CONTA_FIXA\r\n"
+
+
+def test_nas_contas_do_itr_so_fica_o_nome_das_padronizadas() -> None:
+    """A varredura de 25/12/2026 achou nome de pessoa no nome de uma conta escrita pela companhia (ITR de 2013): na
+    versão pública do ITR, o nome da conta só fica nas padronizadas da CVM (ST_CONTA_FIXA = S)."""
+    contas = CAB_ITR + (b"1;2013-03-31;2.03;Patrim\xf4nio L\xedquido;10;S\r\n"
+                        b'1;2013-03-31;2.02.09;Mutuo "PESSOA FICTICIA;3;N\r\n'
+                        b"1;2013-03-31;2.02.10;;0;N\r\n")  # fmt: skip
+    capital = b"CNPJ_CIA;DT_REFER;QT_ACAO_TOTAL_TESOURO\r\n1;2013-03-31;5\r\n"
+    membros = {"itr_cia_aberta_BPP_ind_2013.csv": contas, "itr_cia_aberta_composicao_capital_2013.csv": capital}
+    original = _zip(membros)
+    novo, relato = sn.sem_nomes("itr_cia_aberta_2013.zip", original)
+    assert relato == {"itr_cia_aberta_BPP_ind": {"DS_CONTA": 1}}
+    with zipfile.ZipFile(io.BytesIO(novo)) as z:
+        assert z.read("itr_cia_aberta_BPP_ind_2013.csv") == CAB_ITR + (
+            b"1;2013-03-31;2.03;Patrim\xf4nio L\xedquido;10;S\r\n1;2013-03-31;2.02.09;;3;N\r\n"
+            b"1;2013-03-31;2.02.10;;0;N\r\n")  # fmt: skip
+        assert z.read("itr_cia_aberta_composicao_capital_2013.csv") == capital
+    tabelas = sn.confere("itr_cia_aberta_2013.zip", original, novo)
+    assert tabelas == {"itr_cia_aberta_BPP_ind": {"linhas": 3, "colunas": 6, "vazias": ["DS_CONTA"]}}
+    # a conferência para se o nome ficar numa conta da companhia, se sair de uma padronizada ou se outro campo mudar
+    ficou = _zip({**membros, "itr_cia_aberta_BPP_ind_2013.csv": contas})
+    saiu = _zip({**membros, "itr_cia_aberta_BPP_ind_2013.csv": CAB_ITR + (
+        b"1;2013-03-31;2.03;;10;S\r\n1;2013-03-31;2.02.09;;3;N\r\n1;2013-03-31;2.02.10;;0;N\r\n")})  # fmt: skip
+    mudou = _zip({**membros, "itr_cia_aberta_BPP_ind_2013.csv": CAB_ITR + (
+        b"1;2013-03-31;2.03;Patrim\xf4nio L\xedquido;11;S\r\n1;2013-03-31;2.02.09;;3;N\r\n"
+        b"1;2013-03-31;2.02.10;;0;N\r\n")})  # fmt: skip
+    for errado in (ficou, saiu, mudou):
+        with pytest.raises(AssertionError, match="a linha"):
+            sn.confere("itr_cia_aberta_2013.zip", original, errado)
+    # a DFP, que o estudo 1 lê, continua com o nome de todas as contas (conferido na varredura de 21/12/2026)
+    dfp = _zip({"dfp_cia_aberta_BPP_ind_2013.csv": contas})
+    assert sn.sem_nomes("dfp_cia_aberta_2013.zip", dfp)[1] == {}
+
+
 def test_confere_para_se_uma_coluna_fora_da_regra_mudar() -> None:
     bruto = _cad([["1", "CIA A", "10", "ATIVO", "Energia", "RUA X 1", "Fulano", "a@b.c", ""]])
     errado = _cad([["1", "CIA A", "11", "ATIVO", "Energia", "", "", "", ""]])
@@ -100,6 +171,8 @@ def test_confere_para_se_uma_coluna_fora_da_regra_mudar() -> None:
 
 def test_o_que_tem_pessoa_e_onde_fica() -> None:
     assert sn.com_pessoa("brutos/2026-11-23/fre_cia_aberta_2020.zip")
+    assert sn.com_pessoa("cvm/dados-abertos/itr/2026-12-25/itr_cia_aberta_2011.zip")
+    assert not sn.com_pessoa("cvm/sem-nomes/itr/2026-12-25/itr_cia_aberta_2011.zip")
     assert sn.com_pessoa("cvm/enet/textos/2026-12-21/enet_5157_relatorio.txt")
     assert sn.com_pessoa("brutos/2026-12-14/resol080consolid.docx")
     assert not sn.com_pessoa("brutos/2026-11-23/fca_cia_aberta.zip")  # o dicionário do FCA
@@ -114,6 +187,9 @@ def test_o_que_tem_pessoa_e_onde_fica() -> None:
     assert sn.no_privado("brutos/2026-12-14/resol080consolid.docx") == "cvm/legislacao/2026-12-14/resol080consolid.docx"
     assert sn.caminho_sem_nomes("dfp_cia_aberta_2010.zip", "2026-12-22") == (
         "cvm/sem-nomes/dfp/2026-12-22/dfp_cia_aberta_2010.zip")  # fmt: skip
+    assert sn.no_privado("cvm/dados-abertos/itr/2026-12-25/itr_cia_aberta_2011.zip") == (
+        "cvm/dados-abertos/itr/2026-12-25/itr_cia_aberta_2011.zip")  # fmt: skip
+    assert sn.REGRA["itr_cia_aberta_parecer"] == sn.REGRA["dfp_cia_aberta_parecer"] == ("TXT_PARECER_DECL",)
 
 
 def _git(pasta: Path, *args: str) -> str:

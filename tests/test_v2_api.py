@@ -8,6 +8,7 @@ ordenadas por alerta, percentil ou escore; a busca é só por nome, código CVM 
 from __future__ import annotations
 
 import json
+import re
 import socket
 from collections.abc import Iterator
 from pathlib import Path
@@ -83,7 +84,8 @@ def test_nenhuma_rota_ordena_empresas_por_sinal(cliente: TestClient) -> None:
     for r in rotas:
         parametros = {p.alias for p in r.dependant.query_params} | {p.alias for p in r.dependant.path_params}
         assert not parametros & proibidos, r.path
-        assert not any(x in r.path for x in ("ranking", "top", "alertas", "maiores", "piores", "percentis")), r.path
+        assert not any(x in r.path for x in ("ranking", "alertas", "maiores", "piores", "percentis")), r.path
+        assert "top" not in re.findall("[a-z]+", r.path), r.path  # "top" só como palavra: "autopsia" não é ranking
     openapi = json.dumps(cliente.get(f"{V1}/openapi.json").json()).lower()
     assert '"name": "sort"' not in openapi and '"name": "ordem"' not in openapi
     base = cliente.get(f"{V1}/empresas", params={"busca": "empresa", "data_referencia": D}).json()["resultados"]

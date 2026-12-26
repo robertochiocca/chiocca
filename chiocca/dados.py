@@ -12,14 +12,14 @@ SHA-256. Um caminho do dia que já existe no `dados-brutos` não é regravado: o
 baixar: commit e envio do `dados-brutos` no mesmo dia, sem force push, com o SHA do commit relatado.
 
 Dado de pessoa física (BR-19, opção A, decisão de Roberto em resposta ao relatório de 21/12/2026, à noite): desde
-22/12/2026, todo arquivo com dado de pessoa (`chiocca.sem_nomes.com_pessoa`: a DFP, o FCA, o FRE, o IPE de cada ano e o
-cadastro) vai direto para uma cópia de trabalho do `chiocca-dados-privados` (`--privados`), na mesma pasta de conjunto
-(`cvm/dados-abertos/<conjunto>/<data do download>/<nome>`), com a linha no manifesto da pasta do privado e a linha no
-manifesto da raiz do `dados-brutos` que diz onde está; nunca para o `dados-brutos`. Para o `dados-brutos` vai só a
-versão sem nomes (`cvm/sem-nomes/<conjunto>/<data>/<nome>`), e só da DFP e do FCA de exercícios liberados pelo lacre
-(até 2023) e do cadastro, os arquivos que o estudo 1 lê; os outros não são abertos (o lacre) e não têm versão pública.
-A linha da versão sem nomes diz o SHA-256 do original e o do script. Os dicionários (`metadados`) não têm dado de
-pessoa e vão para o `dados-brutos` como antes. A pasta de uso (`data/brutos/cvm/`) recebe o original, do privado.
+22/12/2026, todo arquivo com dado de pessoa (`chiocca.sem_nomes.com_pessoa`: a DFP, o ITR, o FCA, o FRE, o IPE de cada
+ano e o cadastro) vai direto para uma cópia de trabalho do `chiocca-dados-privados` (`--privados`), na mesma pasta de
+conjunto (`cvm/dados-abertos/<conjunto>/<data do download>/<nome>`), com a linha no manifesto da pasta do privado e a
+linha no manifesto da raiz do `dados-brutos` que diz onde está; nunca para o `dados-brutos`. Para o `dados-brutos` vai
+só a versão sem nomes (`cvm/sem-nomes/<conjunto>/<data>/<nome>`), e só da DFP, do ITR e do FCA de exercícios liberados
+pelo lacre (até 2023) e do cadastro; os outros não são abertos (o lacre) e não têm versão pública. A linha da versão sem
+nomes diz o SHA-256 do original e o do script. Os dicionários (`metadados`) não têm dado de pessoa e vão para o
+`dados-brutos` como antes. A pasta de uso (`data/brutos/cvm/`) recebe o original, do privado.
 
 O `data/manifesto_brutos.csv` é o registro das cópias de 07/11/2026 (citado pelo pré-registro do estudo 2 e pela ficha
 do BR-EXP-001) e nenhum comando o reescreve; `verificar` confere os arquivos de `data/brutos/cvm/` contra ele. A CVM
@@ -35,10 +35,14 @@ documento entregue no ano: data de entrega, categoria, assunto, protocolo e link
 baixado) entram por um comando próprio, como o Formulário de Referência. O de 2025 em diante não é baixado aqui: só o
 monitor (chiocca.v2.monitor) olha os metadados, sem guardar o assunto.
 
+Informações trimestrais (25/12/2026, item 5 da decisão de Roberto): os zips do ITR de 2011 a 2023, todos dentro do
+lacre, entram por um comando próprio. O de 2024 em diante não é baixado.
+
 Uso:
   python -m chiocca.dados baixar --dados-brutos PASTA --privados CLONE      # DFP, FCA, cadastro e dicionários
   python -m chiocca.dados baixar-fre --dados-brutos PASTA --privados CLONE  # só o Formulário de Referência, 2010 a 2024
   python -m chiocca.dados baixar-ipe --dados-brutos PASTA --privados CLONE  # só os índices do IPE de 2010 a 2024
+  python -m chiocca.dados baixar-itr --dados-brutos PASTA --privados CLONE  # só o ITR de 2011 a 2023
   python -m chiocca.dados verificar   # confere data/brutos/cvm contra o registro de 07/11/2026 (sem rede)
 `PASTA` é uma cópia de trabalho do branch `dados-brutos` (`git worktree add ../dados-brutos dados-brutos`); `CLONE`, uma
 do `chiocca-dados-privados`.
@@ -67,11 +71,11 @@ BASE = "https://dados.cvm.gov.br/dados/CIA_ABERTA"
 ANOS = range(2010, 2027)
 AGENTE = "Mozilla/5.0 (compatible; chiocca-system/0.1)"
 DADOS_ABERTOS = "cvm/dados-abertos"  # no `dados-brutos` (mudança b do mapa dos arquivos)
-CONJUNTOS = ("dfp", "fca", "fre", "ipe", "cadastro", "metadados")
+CONJUNTOS = ("dfp", "itr", "fca", "fre", "ipe", "cadastro", "metadados")
 FONTE_DA_HORA = "hora do download, gravada pelo código (chiocca.dados)"
 NOTA = "dados abertos da CVM, gravados por chiocca.dados antes do uso (mudança b do mapa dos arquivos)"
 NOTA_PRIVADO = "; dado de pessoa física: só no chiocca-dados-privados (BR-19, opção A)"
-ULTIMO_COM_VERSAO_SEM_NOMES = 2023  # o lacre: a DFP e o FCA de 2024 em diante não são abertos para gerar nada
+ULTIMO_COM_VERSAO_SEM_NOMES = 2023  # o lacre: a DFP, o ITR e o FCA de 2024 em diante não são abertos para gerar nada
 
 
 def urls() -> list[str]:
@@ -93,6 +97,10 @@ def urls_fre() -> list[str]:
 
 def urls_ipe() -> list[str]:
     return [f"{BASE}/DOC/IPE/DADOS/ipe_cia_aberta_{a}.zip" for a in range(2010, 2025)]
+
+
+def urls_itr() -> list[str]:
+    return [f"{BASE}/DOC/ITR/DADOS/itr_cia_aberta_{a}.zip" for a in range(2011, ULTIMO_COM_VERSAO_SEM_NOMES + 1)]
 
 
 def sha256(caminho: Path) -> str:
@@ -140,14 +148,14 @@ def _agora() -> datetime:
 
 
 def tem_versao_sem_nomes(nome: str) -> bool:
-    """Só a DFP e o FCA de exercícios liberados pelo lacre e o cadastro: os arquivos que o estudo 1 lê. Os outros com
-    dado de pessoa não são abertos aqui."""
+    """Só a DFP, o ITR e o FCA de exercícios liberados pelo lacre e o cadastro. Os outros com dado de pessoa não são
+    abertos aqui."""
     m = sem_nomes.DADO_DA_CVM.search(nome)
     if m is None:
         return False
     if m.group(1):
         return True
-    return m.group(2) in ("dfp", "fca") and int(nome.rsplit("_", 1)[1][:4]) <= ULTIMO_COM_VERSAO_SEM_NOMES
+    return m.group(2) in ("dfp", "fca", "itr") and int(nome.rsplit("_", 1)[1][:4]) <= ULTIMO_COM_VERSAO_SEM_NOMES
 
 
 def guarda(url: str, dados_brutos: Path, baixa: Callable[[str], bytes] = _baixa,
@@ -265,7 +273,7 @@ def verificar(pasta: Path = BRUTOS, manifesto: Path = MANIFESTO) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m chiocca.dados", description=(__doc__ or "").split("\n", 1)[0])
-    ap.add_argument("comando", choices=("baixar", "baixar-fre", "baixar-ipe", "verificar"))
+    ap.add_argument("comando", choices=("baixar", "baixar-fre", "baixar-ipe", "baixar-itr", "verificar"))
     ap.add_argument("--dados-brutos", type=Path, help="cópia de trabalho do branch dados-brutos (para baixar)")
     ap.add_argument("--privados", type=Path, help="cópia de trabalho do chiocca-dados-privados (dado de pessoa)")
     a = ap.parse_args(argv)
@@ -275,7 +283,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1 if p else 0
     if a.dados_brutos is None:
         ap.error("o download guarda no dados-brutos antes do uso: passe --dados-brutos PASTA")
-    lista = {"baixar": urls, "baixar-fre": urls_fre, "baixar-ipe": urls_ipe}[a.comando]()
+    lista = {"baixar": urls, "baixar-fre": urls_fre, "baixar-ipe": urls_ipe, "baixar-itr": urls_itr}[a.comando]()
     baixar(lista, a.dados_brutos, privados=a.privados)
     return 0
 

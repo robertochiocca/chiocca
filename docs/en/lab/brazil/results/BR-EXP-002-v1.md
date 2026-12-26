@@ -4,7 +4,7 @@
 
 ## The answer
 
-**Not linked.** The companies in v1's alert do not have more falls in the next DFP than the others, beyond the calculation's error, either within the leverage deciles or without them. By the reading written beforehand, v3 needs other signals.
+**No link appeared.** The companies in v1's alert do not have more falls in the next DFP than the others, beyond the calculation's error, either within the leverage deciles or without them. By the reading written beforehand, v3 needs other signals.
 
 **The control does not decide.** With 71 only-increases, the calculation does not say whether the alert is linked to them as much as to the falls.
 
@@ -12,14 +12,14 @@ Within the deciles, the rate of falls among those in alert minus that of the oth
 
 ## The main measure, in the four ways of counting
 
-The fall is the restatement that reduces equity or net income in the next DFP. The DR is the average of the rate differences of the leverage deciles, weighted by the size of each decile. The error is that of 10,000 company resamples that recompute the deciles (seed `20261225`), and z is the DR divided by the error. It is linked if z passes 1.645 even divided by the largest factor, and not linked if it does not pass even divided by the smallest (the factors are further on).
+The fall is the restatement that reduces equity or net income in the next DFP. The DR is the average of the rate differences of the leverage deciles, weighted by the size of each decile. The error is that of 10,000 company resamples that recompute the deciles (seed `20261225`), and z is the DR divided by the error. A link appears if z passes 1.645 even divided by the largest factor, and no link appears if it does not pass even divided by the smallest (the factors are further on).
 
 | Way of counting | Company-years | Companies | In alert | Restatements | Restatements in alert | Strata left out | DR | 95% interval | z | Reading |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| the US confirmation's | 5,623 | 807 | 2,816 | 169 | 93 | 0 | +0.58 pp | [-0.28 pp; +1.45 pp] | 1.32 | not linked |
-| without the company-years with a scale error | 5,588 | 806 | 2,801 | 169 | 93 | 0 | +0.58 pp | [-0.31 pp; +1.46 pp] | 1.28 | not linked |
-| the scale error with a 0.5% tolerance | 5,623 | 807 | 2,816 | 166 | — | 0 | — | — | — | not linked |
-| each fiscal year and decile as one cell | 5,623 | 807 | 2,816 | 169 | 93 | 0 | +0.71 pp | [-0.20 pp; +1.63 pp] | 1.53 | not linked |
+| the US confirmation's | 5,623 | 807 | 2,816 | 169 | 93 | 0 | +0.58 pp | [-0.28 pp; +1.45 pp] | 1.32 | no link appeared |
+| without the company-years with a scale error | 5,588 | 806 | 2,801 | 169 | 93 | 0 | +0.58 pp | [-0.31 pp; +1.46 pp] | 1.28 | no link appeared |
+| the scale error with a 0.5% tolerance | 5,623 | 807 | 2,816 | 166 | — | 0 | — | — | — | no link appeared |
+| each fiscal year and decile as one cell | 5,623 | 807 | 2,816 | 169 | 93 | 0 | +0.71 pp | [-0.20 pp; +1.63 pp] | 1.53 | no link appeared |
 
 A stratum (the decile, the fiscal year or the pair of the two) is left out when all of its company-years are in alert or none is.
 
@@ -31,8 +31,8 @@ The same calculation without separating by leverage: with all the company-years 
 
 | Rule | Restatement | Comparison | In alert | Restatements | Restatements in alert | Rate in alert | Rate outside alert | DR | 95% interval | z | Reading |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | falls | without the deciles, all together | 2,816 | 169 | 93 | 3.30% | 2.71% | +0.60 pp | [-0.27 pp; +1.46 pp] | 1.35 | not linked |
-| v1 | falls | without the deciles, within the fiscal year | 2,816 | 169 | 93 | 3.30% | 2.71% | +0.72 pp | [-0.16 pp; +1.60 pp] | 1.60 | not linked |
+| v1 | falls | without the deciles, all together | 2,816 | 169 | 93 | 3.30% | 2.71% | +0.60 pp | [-0.27 pp; +1.46 pp] | 1.35 | no link appeared |
+| v1 | falls | without the deciles, within the fiscal year | 2,816 | 169 | 93 | 3.30% | 2.71% | +0.72 pp | [-0.16 pp; +1.60 pp] | 1.60 | no link appeared |
 
 ## The control: the only-increases
 
@@ -40,9 +40,9 @@ Inflated earnings appear as a fall in the restatement. If the alert is linked to
 
 | Rule | Restatement | Comparison | In alert | Restatements | Restatements in alert | Rate in alert | Rate outside alert | DR | 95% interval | z | Reading |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| v1 | only increases | within the deciles | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.52 pp | [-0.10 pp; +1.14 pp] | 1.63 | not linked |
-| v1 | only increases | without the deciles, all together | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.46 pp | [-0.15 pp; +1.06 pp] | 1.49 | not linked |
-| v1 | only increases | without the deciles, within the fiscal year | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.45 pp | [-0.17 pp; +1.08 pp] | 1.42 | not linked |
+| v1 | only increases | within the deciles | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.52 pp | [-0.10 pp; +1.14 pp] | 1.63 | no link appeared |
+| v1 | only increases | without the deciles, all together | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.46 pp | [-0.15 pp; +1.06 pp] | 1.49 | no link appeared |
+| v1 | only increases | without the deciles, within the fiscal year | 2,816 | 71 | 42 | 1.49% | 1.03% | +0.45 pp | [-0.17 pp; +1.08 pp] | 1.42 | no link appeared |
 
 ## As description
 

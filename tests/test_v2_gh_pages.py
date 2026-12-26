@@ -5,12 +5,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 from typing import Any
 
 import pytest
 
+from chiocca.base import RAIZ
 from chiocca.v2 import gh_pages, mapa_do_dinheiro
 
 DEMO = {"empresas": 2, "investigacoes": 3, "arquivos": 9, "bytes": 100, "segundos": 1.0}
@@ -374,6 +376,155 @@ def test_estado_novo_so_acrescenta_o_arquivo_da_rota_e_a_contagem(tmp_path: Path
     assert (destino / "demo" / "manifesto.json").read_bytes() == contado
 
 
+def test_paginas_trocadas_so_mudam_os_arquivos_das_paginas_e_a_contagem(tmp_path: Path) -> None:
+    """Com --paginas-trocadas (a autópsia como página do site e as frases novas do estado, 26/12/2026), os arquivos das
+    páginas (`gh_pages.PAGINAS`) passam a ser o que as rotas devolvem agora, novos ou trocados, e o manifesto da
+    demonstração muda só na contagem de arquivos e no total de bytes; qualquer outra mudança recusa, antes da troca."""
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo(DEMO))
+    velho = site / "demo" / "estado-do-chiocca.json"
+    velho.write_text('{"de": "antes"}', encoding="utf-8")
+    antigo = hashlib.sha256(velho.read_bytes()).hexdigest()
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    shutil.copytree(site / "mapa", destino / "mapa")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    origem, pub = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}, "d" * 40
+    with pytest.raises(SystemExit, match="--paginas-trocadas só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, paginas_trocadas=True)
+    with pytest.raises(SystemExit, match="--paginas-trocadas só vale com"):
+        gh_pages.montar(
+            site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True, paginas_trocadas=True
+        )
+    with pytest.raises(SystemExit, match="nenhum arquivo das páginas mudou"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    r = gh_pages.trocar_paginas(site / "demo")
+
+    def sha(p: Path) -> str:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+
+    assert sorted(gh_pages.PAGINAS) == ["autopsia-da-americanas.json", "estado-do-chiocca.json"]
+    nova = site / "demo" / "autopsia-da-americanas.json"
+    for p, conteudo in ((velho, gh_pages.conteudo_do_estado()), (nova, gh_pages.conteudo_da_autopsia())):
+        assert p.read_bytes() == conteudo and len(conteudo) > 1000
+    total = sum(p.stat().st_size for p in (site / "demo").rglob("*") if p.is_file() and p.name != "manifesto.json")
+    assert r == {
+        "paginas": {
+            "demo/autopsia-da-americanas.json": {"antes": None, "depois": sha(nova)},
+            "demo/estado-do-chiocca.json": {"antes": antigo, "depois": sha(velho)},
+        },
+        "arquivos_antes": 9, "arquivos_depois": 10, "bytes_antes": 100, "bytes_depois": total,
+    }  # fmt: skip
+    contado = (site / "demo" / "manifesto.json").read_bytes()
+    assert json.loads(contado) == {**DEMO, "arquivos": 10, "bytes": total}
+    with pytest.raises(SystemExit, match="já são os das rotas"):
+        gh_pages.trocar_paginas(site / "demo")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a opção, os arquivos trocados recusam
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub)
+    bom = nova.read_bytes()
+    nova.write_bytes(b"{}\n")
+    with pytest.raises(SystemExit, match="não é o que a rota devolve"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    nova.write_bytes(bom)
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo({**json.loads(contado), "segundos": 2.0}))
+    with pytest.raises(SystemExit, match="só a contagem"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    (site / "demo" / "manifesto.json").write_bytes(contado)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 outro")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # outro arquivo mudado recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 teste")
+    (site / "demo" / "outro.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(SystemExit, match="só a contagem"):  # um arquivo novo que não é de página recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    (site / "demo" / "outro.json").unlink()
+    mapa_publicado = destino / "mapa" / "manifesto.json"
+    igual = mapa_publicado.read_bytes()
+    mapa_publicado.write_bytes(igual + b"\n")
+    with pytest.raises(SystemExit, match="o mapa do dinheiro não é o publicado"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, paginas_trocadas=True)
+    mapa_publicado.write_bytes(igual)
+    m = gh_pages.montar(site, destino, origem, "2026-12-26T00:00:00+00:00", VARREDURA, publicada=pub,
+                        paginas_trocadas=True)  # fmt: skip
+    resumo = m["demonstracao_publicada"]
+    assert resumo["paginas_trocadas"] == r
+    assert resumo["arquivos_identicos"] == 2  # o índice e o PDF
+    assert m["comandos"] == gh_pages.comandos_da_rota(True, paginas_trocadas=True)
+    assert m["comandos"][:2] == ["cp -a DESTINO/demo DESTINO/mapa web/public/", gh_pages.TROCAR_PAGINAS]
+    assert not any("mapa_do_dinheiro" in c for c in m["comandos"])
+    assert m["comandos"][-1].endswith("--demonstracao-publicada --paginas-trocadas")
+    assert (destino / "demo" / "autopsia-da-americanas.json").read_bytes() == bom
+    assert (destino / "demo" / "manifesto.json").read_bytes() == contado
+
+
+def test_estado_trocado_so_troca_o_arquivo_da_rota_e_o_total(tmp_path: Path) -> None:
+    """Com --estado-trocado (os números novos da página, 25/12/2026), o `estado-do-chiocca.json` já publicado passa a
+    ser o que a rota devolve agora e o `demo/manifesto.json` muda só no total de bytes; qualquer outra mudança recusa,
+    antes da troca."""
+    site, destino = _site(tmp_path), tmp_path / "gh-pages"
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo(DEMO))
+    with pytest.raises(SystemExit, match="ainda não tem o estado"):
+        gh_pages.trocar_estado(site / "demo")
+    publicado = site / "demo" / "estado-do-chiocca.json"
+    publicado.write_text('{"de": "antes"}', encoding="utf-8")
+    antigo = hashlib.sha256(publicado.read_bytes()).hexdigest()
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    shutil.copytree(site / "demo", destino / "demo")
+    shutil.copytree(site / "mapa", destino / "mapa")
+    (destino / "manifesto.json").write_text(json.dumps({"origem": {"commit": "a" * 40}}), encoding="utf-8")
+    origem, pub = {"repositorio": "robertochiocca/chiocca", "branch": "b", "commit": "c" * 40}, "d" * 40
+    with pytest.raises(SystemExit, match="--estado-trocado só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, estado_trocado=True)
+    with pytest.raises(SystemExit, match="--estado-trocado só vale com"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_novo=True, estado_trocado=True)
+    with pytest.raises(SystemExit, match="não mudou"):  # sem a troca, a opção não vale
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    r = gh_pages.trocar_estado(site / "demo")
+    total = sum(p.stat().st_size for p in (site / "demo").rglob("*") if p.is_file() and p.name != "manifesto.json")
+    assert publicado.read_bytes() == gh_pages.conteudo_do_estado()
+    assert r == {"arquivo": "demo/estado-do-chiocca.json", "sha256_antes": antigo,
+                 "sha256_depois": hashlib.sha256(publicado.read_bytes()).hexdigest(),
+                 "bytes_antes": 100, "bytes_depois": total}  # fmt: skip
+    contado = (site / "demo" / "manifesto.json").read_bytes()
+    assert json.loads(contado) == {**DEMO, "bytes": total}
+    with pytest.raises(SystemExit, match="já é o da rota"):
+        gh_pages.trocar_estado(site / "demo")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # sem a opção, o arquivo trocado recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub)
+    bom = publicado.read_bytes()
+    publicado.write_bytes(b"{}\n")
+    with pytest.raises(SystemExit, match="não é o que a rota"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    publicado.write_bytes(bom)
+    (site / "demo" / "manifesto.json").write_bytes(gh_pages._json_da_demo({**json.loads(contado), "segundos": 2.0}))
+    with pytest.raises(SystemExit, match="só o total de bytes"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    (site / "demo" / "manifesto.json").write_bytes(contado)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 outro")
+    with pytest.raises(SystemExit, match="não é a publicada"):  # outro arquivo mudado recusa
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    (site / "demo" / "investigacoes" / "pt.pdf").write_bytes(b"%PDF-1.4 teste")
+    mapa_publicado = destino / "mapa" / "manifesto.json"
+    igual = mapa_publicado.read_bytes()
+    mapa_publicado.write_bytes(igual + b"\n")
+    with pytest.raises(SystemExit, match="o mapa do dinheiro não é o publicado"):
+        gh_pages.montar(site, destino, origem, "d", VARREDURA, publicada=pub, estado_trocado=True)
+    mapa_publicado.write_bytes(igual)
+    m = gh_pages.montar(site, destino, origem, "2026-12-25T00:00:00+00:00", VARREDURA, publicada=pub,
+                        estado_trocado=True)  # fmt: skip
+    resumo = m["demonstracao_publicada"]
+    assert resumo["estado_trocado"] == r
+    assert resumo["arquivos_identicos"] == 2  # o índice e o PDF
+    assert m["comandos"] == gh_pages.comandos_da_rota(True, estado_trocado=True)
+    assert m["comandos"][:2] == ["cp -a DESTINO/demo DESTINO/mapa web/public/", gh_pages.TROCAR_ESTADO]
+    assert not any("mapa_do_dinheiro" in c for c in m["comandos"])
+    assert m["comandos"][-1].endswith("--demonstracao-publicada --estado-trocado")
+    assert (destino / "demo" / "estado-do-chiocca.json").read_bytes() == bom
+    assert (destino / "demo" / "manifesto.json").read_bytes() == contado
+
+
 def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
     """O mesmo teste de endereço de `web/lib/fonte.mjs`; no gabarito, só a fonte principal de `fibam` e de
     `jb_duarte` é uma citação (BR-19), o processo pelo número e pela data."""
@@ -389,3 +540,67 @@ def test_endereco_e_as_fontes_citadas_do_gabarito() -> None:
     web = (gh_pages.base.RAIZ / "web" / "lib" / "fonte.mjs").read_text(encoding="utf-8")
     assert "/^" + gh_pages.ENDERECO.pattern.replace("/", "\\/") + "$/.test(fonte)" in web  # a mesma regra no site
     assert "/^" + gh_pages.CITACAO.pattern.replace("/", "\\/") + "$/.exec(fonte)" in web
+
+
+JOBS = ("auditoria-python", "demo", "python (3.12)", "python (3.13)", "web")
+
+
+def _ci(**trocas: tuple[str, str]) -> list[dict[str, str]]:
+    """Os cinco jobs do CI verdes, com os trocados (o nome com `_` no lugar do que não cabe num argumento)."""
+    jobs = {n: ("completed", "success") for n in JOBS} | {n.replace("py_", "python ("): t for n, t in trocas.items()}
+    return [{"nome": n, "status": s, "conclusao": c} for n, (s, c) in jobs.items()]
+
+
+def test_os_jobs_da_trava_sao_os_do_arquivo_do_ci() -> None:
+    texto = (RAIZ / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")
+    versoes = re.findall(r'"([\d.]+)"', re.findall(r"^        python: \[(.*?)\]", texto, re.M)[0])
+    jobs = re.findall(r"^  ([\w-]+):\n    runs-on:", texto, re.M)
+    nomes = [n for j in jobs for n in ([f"python ({v})" for v in versoes] if j == "python" else [j])]
+    assert sorted(nomes) == sorted(gh_pages.JOBS_DO_CI) == list(JOBS)
+
+
+def test_o_site_oficial_so_sai_de_um_commit_com_o_ci_todo_verde() -> None:
+    """Item 1b da resposta de Roberto de 25/12/2026: em 25/12/2026, o site saiu de um commit antes do fim do CI dele."""
+    certo = dict.fromkeys(JOBS, "success")
+    assert gh_pages.conferir_ci("c" * 40, lambda sha: _ci()) == certo
+    # um job de outro workflow (o manual, por exemplo) não é do CI; o CI que rodou duas vezes tem de passar nas duas
+    outro = {"nome": "reproducao", "status": "completed", "conclusao": "failure"}
+    assert gh_pages.conferir_ci("c" * 40, lambda sha: [*_ci(), *_ci(), outro]) == certo
+    casos = {
+        "web: ainda não terminou": _ci(web=("in_progress", "")),
+        "demo: failure": _ci(demo=("completed", "failure")),
+        "auditoria-python: cancelled": [*_ci(), *_ci(**{"auditoria-python": ("completed", "cancelled")})],
+        "python (3.12): não rodou": [j for j in _ci() if j["nome"] != "python (3.12)"],
+    }
+    for motivo, jobs in casos.items():
+        with pytest.raises(SystemExit, match="ccccccc não está todo verde") as erro:
+            gh_pages.conferir_ci("c" * 40, lambda sha, jobs=jobs: jobs)  # type: ignore[misc]
+        assert str(erro.value).endswith(f": {motivo}")
+    with pytest.raises(SystemExit, match="não rodou.*não rodou"):
+        gh_pages.conferir_ci("c" * 40, lambda sha: [])
+
+
+def test_a_montagem_confere_o_ci_antes_de_tocar_no_site(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    destino, varredura = tmp_path / "gh-pages", tmp_path / "varredura.json"
+    destino.mkdir()
+    (destino / ".git").write_text("gitdir: x", encoding="utf-8")
+    (destino / "velho.html").write_text("fica", encoding="utf-8")
+    varredura.write_text(json.dumps(VARREDURA), encoding="utf-8")
+    pedidos: list[str] = []
+    jobs = _ci(web=("completed", "failure"))
+    respostas = {"status": "", "rev-parse": "d" * 40}
+    monkeypatch.setattr(gh_pages, "_git", lambda *a: "ramo" if "--abbrev-ref" in a else respostas[a[0]])
+    monkeypatch.setattr(gh_pages, "SITE", _site(tmp_path))
+
+    def le(sha: str) -> list[dict[str, str]]:
+        pedidos.append(sha)
+        return jobs
+
+    monkeypatch.setattr(gh_pages, "le_o_ci", le)
+    with pytest.raises(SystemExit, match="ddddddd não está todo verde"):
+        gh_pages.main([str(destino), "--varredura", str(varredura)])
+    assert pedidos == ["d" * 40] and (destino / "velho.html").exists() and not (destino / "manifesto.json").exists()
+    jobs = _ci()
+    gh_pages.main([str(destino), "--varredura", str(varredura)])
+    manifesto = json.loads((destino / "manifesto.json").read_text(encoding="utf-8"))
+    assert manifesto["ci"] == dict.fromkeys(JOBS, "success") and not (destino / "velho.html").exists()

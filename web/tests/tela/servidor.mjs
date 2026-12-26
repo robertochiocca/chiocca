@@ -95,6 +95,7 @@ export function montarDados(raiz, { ficticias = true } = {}) {
   grava(raiz, "indice.json", { ...demonstracao, empresas: ficticias ? [americanas, ...demonstracao.empresas] : [americanas] });
   cpSync(join(web, "tests", "contrato", "como_testado.json"), join(raiz, "demo", "como-o-motor-foi-testado.json"));
   cpSync(join(web, "tests", "contrato", "estado.json"), join(raiz, "demo", "estado-do-chiocca.json"));
+  cpSync(join(web, "tests", "contrato", "autopsia.json"), join(raiz, "demo", "autopsia-da-americanas.json"));
   if (!ficticias) return;
   // Fase F1: uma investigação com a seção de leitura de documentos (a da Americanas em 31/12/2024 com a seção gerada
   // pelo Python a partir de documentos fictícios, tests/test_v2_leitor.py), num código à parte, fora do índice.

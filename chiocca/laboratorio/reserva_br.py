@@ -11,8 +11,14 @@ O laboratório do Brasil só lê:
 - o alerta do motor v2 congelado em cada empresa-ano (`resultados/motor_v2_por_empresa_ano.csv`, saída de `python -m
   chiocca.v2.motor_v2_por_empresa_ano`, fora do Git), de 2010 a 2023, para o BR-EXP-002: o laboratório não importa o
   código do v2;
-- a republicação de cada empresa-ano na DFP seguinte, para o BR-EXP-002, pela contagem versionada de
-  docs/republicacoes_numeros.json (`chiocca.v2.republicacoes`), que lê esta mesma base com o mesmo lacre;
+- a republicação de cada empresa-ano na DFP seguinte, para o BR-EXP-002 e o BR-EXP-003, pela contagem versionada de
+  docs/republicacoes_numeros.json (`chiocca.v2.republicacoes`), que lê esta mesma base com o mesmo lacre. Desde o
+  BR-EXP-003, a republicação anual de 2018 a 2022 está gasta (decisão de Roberto de 25/12/2026): nenhum outro
+  experimento a lê (`JA_MEDIRAM_A_REPUBLICACAO_ANUAL`, com teste);
+- desde as fichas BR-EXP-006 a BR-EXP-008 (aprovadas por Roberto em 25/12/2026), as cópias da CVM guardadas no
+  repositório privado: os acontecimentos de cada empresa-ano, antes e depois da regra dos motivos, e o que se sabia até
+  o corte (`chiocca.v2.acontecimentos`), e os saldos do balanço em cada trimestre (`chiocca.v2.saldos_do_itr`), pelos
+  leitores versionados, com o mesmo lacre. Da republicação anual gasta, só sai quem republicou o ano;
 - para conferir os SHA-256 da ficha, os arquivos que a montagem lê (a DFP e o FCA de 2010 a 2023 e o cadastro), a série
   do CDI e os gerados já guardados no repositório privado (`GUARDADAS`: a base, o resultado do estudo 1 e o alerta do
   v2), sem abrir o conteúdo.
@@ -25,7 +31,10 @@ a leitura devolve é conferido de novo; se aparecer algo fora do lacre, recusa.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping
+import json
+import os
+from collections.abc import Iterable, Mapping, Sequence
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -33,7 +42,7 @@ import pandas as pd
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import procedencia
-from chiocca.v2 import lacre, republicacoes
+from chiocca.v2 import acontecimentos, dados_novos, lacre, motivos, republicacoes, saldos_do_itr
 
 BASE = RAIZ / "data" / "base"
 BRUTOS = RAIZ / "data" / "brutos" / "cvm"
@@ -53,6 +62,16 @@ GUARDADAS = {
     "alertas_do_v2": ("resultados/motor_v2_por_empresa_ano.csv",
                       "resultados/motor-v2/2026-12-25/motor_v2_por_empresa_ano.csv"),
 }  # fmt: skip
+# As cópias da CVM e as tabelas das leituras dos motivos, no repositório privado: só no ambiente do agente.
+PRIVADOS = Path(os.environ.get("CHIOCCA_PRIVADOS") or RAIZ.parent / "chiocca-dados-privados")
+COPIAS = acontecimentos.arquivos_lidos(PRIVADOS)
+MOTIVOS = motivos.DESTINO  # as contagens públicas, que registram o arquivo e o SHA-256 de cada leitura
+ACONTECIMENTOS = acontecimentos.DESTINO  # as contagens públicas dos acontecimentos, com o SHA-256 de cada cópia lida
+LEITURAS = {f"leitura_{q}": q for q in motivos.LEITURAS_DE}
+# Os pesos e as constantes congelados pelo BR-EXP-008, com o SHA-256 no resultado dele: a entrada do BR-EXP-006.
+INDICE_CONGELADO = RAIZ / "docs" / "laboratorio" / "brasil" / "congelados" / "indice_de_pesos_aprendidos.json"
+RESULTADO_DO_INDICE = RAIZ / "docs" / "laboratorio" / "brasil" / "resultados" / "BR-EXP-008-v1.json"
+JA_MEDIRAM_A_REPUBLICACAO_ANUAL = ("br_exp_002", "br_exp_003")
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main
 TIPOS_DAS_CONTAS = {"cd_cvm": str, "cd_conta": str, "ds_conta": str}  # como em sinais_amostra.calcula
 
@@ -126,17 +145,106 @@ def le_alertas_do_v2(caminho: Path = ALERTAS_DO_V2) -> pd.DataFrame:
 def le_republicacoes(avaliadas: pd.DataFrame, base: Path = BASE) -> pd.DataFrame:
     """A DFP seguinte de cada empresa-ano dada (exercício, código da CVM e data de referência), com a situação dela, a
     republicação e o grupo, pela contagem versionada (`republicacoes.empresa_anos`). O exercício sem a DFP seguinte
-    dentro do lacre é recusado antes de abrir qualquer arquivo."""
+    dentro do lacre é recusado antes de abrir qualquer arquivo. Gasta: só os experimentos de
+    `JA_MEDIRAM_A_REPUBLICACAO_ANUAL` a chamam."""
     if fora := sorted({int(a) for a in avaliadas.exercicio} - set(republicacoes.EXERCICIOS)):
         raise SystemExit(f"reserva_br: exercício sem a DFP seguinte dentro do lacre: {fora[:5]}")
     return republicacoes.empresa_anos(avaliadas, le_empresa_ano(base), base)
 
 
+def leitura_registrada(qual: str) -> dict[str, Any]:
+    """O arquivo (no privado) e o SHA-256 de uma leitura dos motivos, como as contagens públicas a registram."""
+    d = json.loads(MOTIVOS.read_text(encoding="utf-8")) if MOTIVOS.exists() else {"leituras": {}}
+    if qual not in d["leituras"]:
+        raise SystemExit(f"reserva_br: a leitura de {qual} ainda não está em {MOTIVOS.name}")
+    return dict(d["leituras"][qual])
+
+
+def le_acontecimentos(leituras: Sequence[str], conduta: bool) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Os acontecimentos de cada empresa-ano avaliada de 2010 a 2022, antes e depois da regra dos motivos, com as
+    leituras pedidas ("dfp", "correcoes"); com `conduta`, também o que se sabia até o corte. Vem junto o que as
+    contagens públicas dizem (docs/acontecimentos_numeros.json); se a tabela não der as mesmas, nada sai."""
+    caminhos = {q: PRIVADOS / str(leitura_registrada(q)["arquivo"]) for q in leituras}
+    t, serve = acontecimentos.tabela(PRIVADOS, caminhos, conduta)
+    if fora := sorted({int(a) for a in t.exercicio} - set(republicacoes.EXERCICIOS)):
+        raise SystemExit(f"reserva_br: exercício sem o ano seguinte dentro do lacre: {fora[:5]}")
+    publicado = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8"))
+    feito = {n: acontecimentos.conta_o_desfecho(t, n) for n in acontecimentos.DESFECHOS if n in t}
+    iguais = feito == {n: publicado.get(n) for n in feito}
+    if not iguais or serve != {q: publicado["leituras"][q]["serve"] for q in leituras}:
+        raise SystemExit("reserva_br: os acontecimentos não são os das contagens públicas; nada é medido")
+    return t, publicado
+
+
+def anos_do_aprendizado() -> list[int]:
+    """Os exercícios do aprendizado do BR-EXP-008: de 2010 a 2016, sem 2012 se a leitura das correções não serviu em
+    algum dos três conjuntos (complemento de Roberto de 25/12/2026, item 2e)."""
+    d = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8")) if ACONTECIMENTOS.exists() else {"leituras": {}}
+    if "correcoes" not in d["leituras"]:
+        raise SystemExit(f"reserva_br: a leitura das correções ainda não está em {ACONTECIMENTOS.name}")
+    serve = bool(d["leituras"]["correcoes"]["serve"])
+    return [a for a in acontecimentos.EXERCICIOS_DO_APRENDIZADO if serve or a != acontecimentos.REFEITO]
+
+
+def le_aprendizado() -> tuple[pd.DataFrame, dict[str, Any]]:
+    """O acontecimento do aprendizado do BR-EXP-008 em cada empresa-ano avaliada de 2010 a 2016 (a queda do ano ou a do
+    trimestre, depois da regra dos motivos) e se dá para vê-lo, com a contagem pública dele. Nada de 2017 em diante é
+    lido com o acontecimento (`acontecimentos.monta_o_aprendizado`)."""
+    anos, nome = anos_do_aprendizado(), acontecimentos.APRENDIZADO
+    serve = acontecimentos.REFEITO in anos
+    leitura = PRIVADOS / str(leitura_registrada("correcoes")["arquivo"])
+    t = acontecimentos.monta_o_aprendizado(PRIVADOS, leitura, serve)
+    if fora := sorted({int(a) for a in t.exercicio} - set(acontecimentos.EXERCICIOS_DO_APRENDIZADO)):
+        raise SystemExit(f"reserva_br: exercício fora do aprendizado: {fora[:5]}")
+    publicado = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8"))[nome]
+    if acontecimentos.conta_o_desfecho(t, nome) != publicado:
+        raise SystemExit("reserva_br: os acontecimentos do aprendizado não são os das contagens públicas")
+    t = t[t.exercicio.isin(anos)].reset_index(drop=True)
+    return t[["exercicio", "cd_cvm", "dt_refer", acontecimentos.COM_UM_DOS_DOIS, nome]], dict(publicado)
+
+
+def datas_do_exercicio(fim: str) -> tuple[list[str], str]:
+    """Os três trimestres do exercício que termina em `fim` (o último não tem ITR) e o fim do exercício anterior, um ano
+    antes."""
+    f = date.fromisoformat(fim)
+    return dados_novos.trimestres(fim), dados_novos._fim_do_mes(f.year, f.month - 12).isoformat()
+
+
+def le_saldos_do_itr(ano: int) -> pd.DataFrame:
+    """Os saldos do balanço nos trimestres de um ano, na versão guardada, com o dia da entrega dela. O ano sem ITR
+    dentro do lacre é recusado antes de abrir qualquer arquivo."""
+    if ano not in range(dados_novos.PRIMEIRO_ITR, lacre.ULTIMO_EXERCICIO_LIBERADO + 1):
+        raise SystemExit(f"reserva_br: não há ITR de {ano} dentro do lacre")
+    t = saldos_do_itr.le_saldos(ano, PRIVADOS / dados_novos.COPIAS["itr"])
+    confere_datas(t.receb)
+    return t
+
+
+def sha_do_indice() -> str:
+    """O SHA-256 do índice congelado, pelo resultado do BR-EXP-008."""
+    if not RESULTADO_DO_INDICE.exists():
+        raise SystemExit("reserva_br: o BR-EXP-008 ainda não tem resultado; não há índice congelado")
+    return str(json.loads(RESULTADO_DO_INDICE.read_text(encoding="utf-8"))["indice_congelado"]["sha256"])
+
+
+def le_indice_congelado() -> dict[str, Any]:
+    """Os pesos e as constantes do índice de pesos aprendidos, e se ele passou pela porta."""
+    if procedencia.sha256(INDICE_CONGELADO) != sha_do_indice():
+        raise SystemExit("reserva_br: o índice congelado não tem o SHA-256 do resultado do BR-EXP-008")
+    return dict(json.loads(INDICE_CONGELADO.read_text(encoding="utf-8")))
+
+
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:
-    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI e os gerados já
-    guardados; recusa outro."""
+    """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI, os gerados já
+    guardados, as cópias da CVM no privado, as leituras dos motivos e o índice congelado; recusa outro."""
     if entrada == "cdi_sgs4389":
         return cdi
+    if entrada == "indice_congelado":
+        return INDICE_CONGELADO
+    if entrada in COPIAS:
+        return COPIAS[entrada]
+    if entrada in LEITURAS:
+        return PRIVADOS / str(leitura_registrada(LEITURAS[entrada])["arquivo"])
     if entrada in GUARDADAS:
         return RAIZ / GUARDADAS[entrada][0]
     if entrada == "cad_cia_aberta":

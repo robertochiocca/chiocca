@@ -12,4 +12,4 @@
 - **Delay to suppliers: the DPO sees it, if the delay is large.** With 10 more days of cost, 5% of those that did not fire start to fire; with 30, 47%; with 60, 88%. The implied interest does not change. The M-score moves the wrong way, because operating cash flow rises: no company-year starts to fire and, with 60 days, 231 of the 774 that fired stop firing.
 - **Seeing is not telling apart.** Before any injection, v1 already fired in 3,347 of the 6,710 company-years. These calculations show what each signal sees, not how many false alarms come with it.
 - **What this does not say:** how many real manipulations each signal finds. The injections are simple, go in one at a time, and the financial expense stays the same by design: whoever also hides the interest does not appear here. The result does not choose, discard or change any signal. None of this automatically holds for the US.
-- **For Roberto:** the decision on this result is Roberto's.
+- **Roberto's decision of 2026-12-25:** no mark of "reacting" is set. The numbers appear side by side, because choosing the mark after the result does not count.

@@ -26,6 +26,8 @@ It computes the Beneish M-score and Brazil-specific signals and shows a company'
 
 **Stack:** Python 3.12+ (pandas, DuckDB over Parquet, FastAPI), Next.js with TypeScript and GitHub Actions; open data from the CVM, under the [ODbL](https://opendatacommons.org/licenses/odbl/) license, and from Banco Central.
 
+**Code license:** [AGPL-3.0-only](LICENSE); the versions published up to the `estado-do-chiocca` release remain MIT.
+
 **Demo:** [robertochiocca.github.io/chiocca](https://robertochiocca.github.io/chiocca/). **What is tested and what is not:** the [State of Chiocca](https://robertochiocca.github.io/chiocca/estado-do-chiocca/) page and the [signal policy](docs/en/signal-policy.md).
 
 ## The problem
@@ -85,7 +87,7 @@ To see the demo on your computer, `make demo` (Node.js 22 or later): it serves t
 
 The study 1 invariant (9,474 of 9,474 company-years equal to the study) runs locally, with the store and the redone result. From the kept copies alone, study 1 also came out equal: 3,884 of 3,884 compared numbers ([check](docs/en/audit/study-1-reproduction.md)). CI does not have the downloaded data, and a code-only clone does not have the data branches: the tests that depend on them are skipped, with the reason written.
 
-The full commands (CVM download, base, signals, API, interface and static demo) and the repository structure are in [`docs/en/how-to-reproduce.md`](docs/en/how-to-reproduce.md). Besides the development branch, there are `gh-pages` (the site), `dados-brutos` (the kept copies of the data) and `estudo-2-dados` (the CVM files used in study 2); to clone only the code, `git clone --single-branch --branch main <repository address>`.
+The full commands (download, base, signals, API, interface and demo) and the repository structure are in [`docs/en/how-to-reproduce.md`](docs/en/how-to-reproduce.md). There are also `gh-pages` (the site), `dados-brutos` (the kept copies of the data) and `estudo-2-dados` (the CVM files used in study 2); to clone only the code, `git clone --single-branch --branch main <repository address>`.
 
 ## How this project was built
 

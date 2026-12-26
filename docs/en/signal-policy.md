@@ -36,7 +36,7 @@ Everything is recorded, including what did not pass:
 | Signal or rule | Test | Result | Document |
 | --- | --- | --- | --- |
 | Engine v1 | Study 1, fiscal years 2010 to 2023, with the rules fixed before the data | Did not beat chance in a descriptive test done after the result and gave more alarms per hit than the naive rule | [Study 1 results](results.md); [post-study 1 analyses](post-study-1-analyses.md) |
-| Engine v1 | Study 2, fiscal years 2024 and 2025, forward; list sealed on 2026-11-21. The 2024 restatements were already public on that date, but, under the pre-registration's rule, no one on the project computes or looks at them before the evaluation. Those of 2025 only appear in the 2026 financial statements. | Under test | [Study 2 pre-registration](study-2-preregistration.md) |
+| Engine v1 | Study 2, fiscal years 2024 and 2025, forward; list sealed on 2026-11-21. The 2024 restatements were already public on that date. Two of them were seen in public documents during the search for cases, before the sealing, and none was computed. Those of 2025 only appear in the 2026 financial statements. | Under test | [Study 2 pre-registration](study-2-preregistration.md) |
 | Engine v2 (outside the product) | Study 2 arm (amendment 5); list sealed on 2026-11-23 | Under test; the numbers inside the development sample are not a test | [Engine v2 pre-registration](engine-v2-preregistration.md); [in-sample](engine-v2-in-sample.md) |
 
 ## 6. The proof badge

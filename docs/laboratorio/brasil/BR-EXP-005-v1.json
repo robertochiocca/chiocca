@@ -168,8 +168,8 @@
     "en": "What was already known on this date"
    },
    "decisao": {
-    "pt": "Esta ficha foi escrita depois do resultado do BR-EXP-002: nas quedas de 2010 a 2022 juntas, dentro dos decis de alavancagem, o alerta do v1 saiu como não ligado. Ele não mediu nenhum período separado, nem o crescimento, nem o alerta repetido. Também já se sabia que quem republicou um exercício republica mais o seguinte (11,8% contra 4,3%). Nos EUA, no US-EXP-009, a ligação do R2a e da C1 não sumiu dentro dos decis de crescimento.",
-    "en": "This card was written after the result of BR-EXP-002: on the falls of 2010 to 2022 together, within leverage deciles, v1's alert came out as not linked. It measured no separate period, nor growth, nor the repeated alert. It was also already known that whoever restated one fiscal year restates the next one more (11.8% against 4.3%). In the US, in US-EXP-009, the link of R2a and C1 did not disappear within growth deciles."
+    "pt": "Esta ficha foi escrita depois do resultado do BR-EXP-002: nas quedas de 2010 a 2022 juntas, dentro dos decis de alavancagem, não apareceu ligação com o alerta do v1. Ele não mediu nenhum período separado, nem o crescimento, nem o alerta repetido. Também já se sabia que quem republicou um exercício republica mais o seguinte (11,8% contra 4,3%). Nos EUA, no US-EXP-009, a ligação do R2a e da C1 não sumiu dentro dos decis de crescimento.",
+    "en": "This card was written after the result of BR-EXP-002: on the falls of 2010 to 2022 together, within leverage deciles, no link with v1's alert appeared. It measured no separate period, nor growth, nor the repeated alert. It was also already known that whoever restated one fiscal year restates the next one more (11.8% against 4.3%). In the US, in US-EXP-009, the link of R2a and C1 did not disappear within growth deciles."
    }
   },
   {
@@ -237,5 +237,12 @@
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": null,
+ "nao_roda": {
+  "data": "2026-12-25",
+  "motivo": {
+   "pt": "Fica engavetada: ela explica os alarmes do v1, e o v3 não parte dele. O texto abaixo é o do rascunho, escrito antes desta decisão.",
+   "en": "It is shelved: it explains v1's alarms, and v3 does not start from it. The text below is the draft's, written before this decision."
+  }
+ }
 }

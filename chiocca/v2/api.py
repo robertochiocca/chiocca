@@ -9,7 +9,8 @@ Rotas (todas GET, todas com a data de referência e o aviso fixo):
 - `/investigacoes/{cd_cvm}/{exercicio}/pdf`: o PDF gerado só desse JSON;
 - `/investigacoes/{cd_cvm}/{exercicio}/linhagem/{sinal}`: a linhagem de um número, com as evidências;
 - `/como-o-motor-foi-testado`: os números do estudo 1, do mesmo JSON do resumo (`chiocca.v2.ficha_do_motor`);
-- `/estado-do-chiocca`: os números da página "Estado do Chiocca" e o selo de cada regra (`chiocca.v2.estado`).
+- `/estado-do-chiocca`: os números da página "Estado do Chiocca" e o selo de cada regra (`chiocca.v2.estado`);
+- `/autopsia-da-americanas`: o texto da autópsia da Americanas, em blocos (`chiocca.v2.autopsia`).
 
 Modo demonstração (Fase E, ligado por `CHIOCCA_MODO_DEMONSTRACAO=1` ou por `criar_app(modo_demonstracao=True)`):
 a busca e as rotas por empresa só aceitam as companhias dos casos do gabarito (`data/gabarito_casos.csv`, todos com
@@ -40,7 +41,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 
 from chiocca import base
-from chiocca.v2 import busca, ficha_do_motor, investigacao, limites, modelos, na_data, pdf_investigacao
+from chiocca.v2 import autopsia, busca, ficha_do_motor, investigacao, limites, modelos, na_data, pdf_investigacao
 from chiocca.v2 import demonstracao as dados_da_demonstracao
 from chiocca.v2 import estado as pagina_do_estado
 from chiocca.v2.lacre import (
@@ -344,6 +345,11 @@ def criar_app(
     def estado_do_chiocca() -> dict[str, Any]:
         """Os números da página "Estado do Chiocca" e o selo de cada regra do estudo 1, dos JSON versionados."""
         return modelos.EstadoDoChioccaApi.model_validate(pagina_do_estado.dados_da_rota()).model_dump(mode="json")
+
+    @app.get(f"{PREFIXO}/autopsia-da-americanas", response_model=modelos.AutopsiaApi)
+    def autopsia_da_americanas() -> dict[str, Any]:
+        """O texto da autópsia da Americanas, em blocos, nas duas línguas (decisão de Roberto de 25/12/2026)."""
+        return modelos.AutopsiaApi.model_validate(autopsia.dados_da_rota()).model_dump(mode="json")
 
     return app
 

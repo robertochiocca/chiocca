@@ -13,7 +13,8 @@ from typing import Any
 import pytest
 
 from chiocca.base import RAIZ
-from chiocca.laboratorio import ficha_br, registro, reserva_br
+from chiocca.laboratorio import ficha_br, procedencia, registro, reserva_br
+from chiocca.laboratorio.brasil import br_exp_008
 
 FILA = {"pt": RAIZ / "docs" / "laboratorio-brasil.md", "en": RAIZ / "docs" / "en" / "brazil-lab.md"}
 
@@ -122,6 +123,70 @@ def test_as_entradas_guardadas_tem_o_sha_do_inventario() -> None:
             assert base[Path(local).name] == item["sha256"], nome
     assert ficha_br.sha_registrado("sinais_do_estudo_1") == ficha_br.sha_do_resultado_regerado()
     assert not [n for n in reserva_br.GUARDADAS if n.endswith(("2024", "2025", "2026"))]
+
+
+def test_os_dados_novos_so_entram_na_ficha_e_a_reserva_ainda_os_recusa() -> None:
+    """O ITR e o IPE (item 5 da decisão de Roberto de 25/12/2026) podem ser entrada de uma ficha em rascunho, com o
+    SHA-256 registrado; o laboratório só passa a abri-los com o código de uma ficha aprovada."""
+    itr, ipe = [f"itr_{a}" for a in range(2011, 2024)], [f"ipe_{a}" for a in range(2010, 2025)]
+    assert ficha_br.DADOS_NOVOS == (*itr, *ipe)
+    numeros = json.loads((RAIZ / "docs" / "dados_novos_numeros.json").read_text(encoding="utf-8"))
+    assert {ficha_br.sha_registrado(e) for e in itr} == set(numeros["itr"]["arquivos"].values())
+    for e in ficha_br.DADOS_NOVOS:
+        assert registro.SHA.match(ficha_br.sha_registrado(e)), e
+        with pytest.raises(SystemExit, match="entrada desconhecida"):
+            reserva_br.arquivo_da_entrada(e)
+
+
+def test_as_copias_e_as_leituras_tem_o_sha_das_contagens(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """As cópias da CVM que as fichas novas leem e as tabelas das leituras dos motivos: o SHA-256 é o que o código das
+    contagens gravou ao ler cada uma."""
+    contagem, motivos = tmp_path / "acontecimentos.json", tmp_path / "motivos.json"
+    contagem.write_text(json.dumps({"arquivos": {"copia_dfp_2022": "a" * 64}}))
+    motivos.write_text(json.dumps({"leituras": {"dfp": {"arquivo": "x/dfp.csv", "sha256": "b" * 64}}}))
+    monkeypatch.setattr(ficha_br, "CONTAGEM_DOS_ACONTECIMENTOS", contagem)
+    monkeypatch.setattr(ficha_br.reserva_br, "MOTIVOS", motivos)
+    assert ficha_br.sha_registrado("copia_dfp_2022") == "a" * 64
+    assert ficha_br.sha_registrado("leitura_dfp") == "b" * 64
+    for entrada in ("copia_dfp_2010", "leitura_correcoes"):
+        with pytest.raises((KeyError, SystemExit)):
+            ficha_br.sha_registrado(entrada)
+    assert {"copia_dfp_2022", "copia_cadastro", "leitura_dfp", "leitura_correcoes"} < set(ficha_br.ENTRADAS_DE_FICHA)
+
+
+def test_as_duas_entradas_dos_eua_tem_o_sha_dos_registros_deles() -> None:
+    """O BR-EXP-008 aprende também com os EUA (decisão de Roberto de 25/12/2026, item 3d), e só ele. A reserva do Brasil
+    recusa essas entradas: quem as lê é a dos EUA."""
+    assert ficha_br.DOS_EUA == ("tabela_eua", "fsds") and set(ficha_br.DOS_EUA) < set(ficha_br.ENTRADAS_DE_FICHA)
+    for e in ficha_br.DOS_EUA:
+        assert ficha_br.sha_registrado(e) == procedencia.sha_registrado(e)
+        with pytest.raises(SystemExit, match="entrada desconhecida"):
+            ficha_br.reserva_br.arquivo_da_entrada(e)
+    f = registro.le(ficha_br.PASTA / "BR-EXP-007-v1.json")
+    com_os_eua = {**f, "entradas": {**f["entradas"], "tabela_eua": procedencia.sha_registrado("tabela_eua")}}
+
+    def das_entradas(ident: str) -> list[str]:
+        return [p for p in ficha_br.problemas_da_ficha({**com_os_eua, "id": ident}) if p.startswith("entradas")]
+
+    assert das_entradas("BR-EXP-007") and das_entradas(ficha_br.COM_OS_EUA) == []
+
+
+def test_o_indice_congelado_tem_o_sha_do_resultado_do_br_exp_008(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Item 3j da decisão de Roberto de 25/12/2026: os pesos e as constantes ficam congelados num JSON com SHA-256."""
+    resultado = tmp_path / "BR-EXP-008-v1.json"
+    resultado.write_text(json.dumps({"indice_congelado": {"arquivo": "x.json", "sha256": "c" * 64}}))
+    monkeypatch.setattr(ficha_br.reserva_br, "RESULTADO_DO_INDICE", resultado)
+    assert "indice_congelado" in ficha_br.ENTRADAS_DE_FICHA
+    assert ficha_br.sha_registrado("indice_congelado") == "c" * 64
+
+
+def test_a_pasta_das_fichas_so_tem_fichas() -> None:
+    """A fila lê todo JSON da pasta como ficha. O índice que o BR-EXP-008 congela não é uma: fica em outra pasta."""
+    assert all({"id", "versao", "sequencia"} <= set(f) for _, f in ficha_br.fichas())
+    assert br_exp_008.CONGELADO == reserva_br.INDICE_CONGELADO
+    assert br_exp_008.CONGELADO.parent == ficha_br.PASTA / "congelados"
 
 
 def test_as_regras_da_fila_no_documento() -> None:
