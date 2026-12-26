@@ -67,6 +67,7 @@ li{margin:8px 0}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:16px 0}
 th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
 thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td em{color:var(--ink-2);font-size:.82rem;font-style:normal}
 .num{text-align:right;white-space:nowrap;padding-right:0;padding-left:10px}
 footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0;color:var(--ink-2);font-size:.88rem}
 footer p{margin:6px 0}
