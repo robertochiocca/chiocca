@@ -1,0 +1,283 @@
+{
+ "id": "BR-EXP-008",
+ "versao_da_ficha": 1,
+ "usa_desfecho": false,
+ "gerado_por": "python -m chiocca.laboratorio.brasil.br_exp_008 --conferencia",
+ "inicio": "2026-12-26T19:48:46+00:00",
+ "cobertura_das_contas": {
+  "exercicios": [
+   2010,
+   2022
+  ],
+  "empresa_anos": 6108,
+  "sem_a_conta": {
+   "ativo_total": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "caixa_equivalentes": {
+    "t": "menos de 5",
+    "t_menos_1": "menos de 5"
+   },
+   "aplicacoes_financeiras": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "contas_a_receber": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "estoques": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "fornecedores": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "emprestimos_cp": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "emprestimos_lp": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "receita_liquida": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "custo_vendas": {
+    "t": 0,
+    "t_menos_1": 0
+   },
+   "receitas_financeiras": {
+    "t": 0
+   },
+   "despesas_financeiras": {
+    "t": 0
+   },
+   "lucro_liquido": {
+    "t": 0
+   },
+   "caixa_operacional": {
+    "t": 0
+   }
+  }
+ },
+ "repeticao": {
+  "exercicios": [
+   2010,
+   2016
+  ],
+  "empresa_anos": 3014,
+  "pares": [
+   {
+    "par": [
+     "juros",
+     "fornecedores"
+    ],
+    "pearson": 0.1268596036914161,
+    "spearman": 0.07727674305761091
+   },
+   {
+    "par": [
+     "juros",
+     "recebiveis"
+    ],
+    "pearson": -0.016716938452001083,
+    "spearman": -0.0045541039506344794
+   },
+   {
+    "par": [
+     "juros",
+     "estoques"
+    ],
+    "pearson": -0.005433604456978154,
+    "spearman": -0.0012098110477066356
+   },
+   {
+    "par": [
+     "juros",
+     "resto_do_lucro"
+    ],
+    "pearson": 0.003727557671738956,
+    "spearman": -0.07734138345492379
+   },
+   {
+    "par": [
+     "juros",
+     "caixa"
+    ],
+    "pearson": -0.1028120243889442,
+    "spearman": -0.27222438987657427
+   },
+   {
+    "par": [
+     "fornecedores",
+     "recebiveis"
+    ],
+    "pearson": 0.17034385886287814,
+    "spearman": 0.1704860779922923
+   },
+   {
+    "par": [
+     "fornecedores",
+     "estoques"
+    ],
+    "pearson": -0.014661866043825602,
+    "spearman": -0.09800127456500564
+   },
+   {
+    "par": [
+     "fornecedores",
+     "resto_do_lucro"
+    ],
+    "pearson": 0.027727746512542204,
+    "spearman": -0.0814251425947298
+   },
+   {
+    "par": [
+     "fornecedores",
+     "caixa"
+    ],
+    "pearson": 0.055696253397133,
+    "spearman": -0.020124439840326063
+   },
+   {
+    "par": [
+     "recebiveis",
+     "estoques"
+    ],
+    "pearson": 0.18414060023825768,
+    "spearman": 0.06421323179317319
+   },
+   {
+    "par": [
+     "recebiveis",
+     "resto_do_lucro"
+    ],
+    "pearson": -0.013697892935801008,
+    "spearman": -0.04519065890631932
+   },
+   {
+    "par": [
+     "recebiveis",
+     "caixa"
+    ],
+    "pearson": 0.02600312517791069,
+    "spearman": -0.025793742110694913
+   },
+   {
+    "par": [
+     "estoques",
+     "resto_do_lucro"
+    ],
+    "pearson": -0.004592771396735257,
+    "spearman": -0.0151078644731069
+   },
+   {
+    "par": [
+     "estoques",
+     "caixa"
+    ],
+    "pearson": -0.02089425122592714,
+    "spearman": -0.04597997551340973
+   },
+   {
+    "par": [
+     "resto_do_lucro",
+     "caixa"
+    ],
+    "pearson": 0.10358263534251493,
+    "spearman": 0.04412032363828925
+   }
+  ],
+  "maior": {
+   "pearson": {
+    "par": [
+     "recebiveis",
+     "estoques"
+    ],
+    "valor": 0.18414060023825768
+   },
+   "spearman": {
+    "par": [
+     "fornecedores",
+     "recebiveis"
+    ],
+    "valor": 0.1704860779922923
+   }
+  }
+ },
+ "ingredientes": {
+  "brasil": {
+   "exercicios": [
+    2010,
+    2016
+   ],
+   "empresa_anos": 3014,
+   "sem_valor": 0,
+   "por_ingrediente": {
+    "juros": {
+     "zero_por_falta": 0,
+     "acima_de_zero": 2354
+    },
+    "fornecedores": {
+     "zero_por_falta": 165,
+     "acima_de_zero": 1439
+    },
+    "recebiveis": {
+     "zero_por_falta": 41,
+     "acima_de_zero": 1461
+    },
+    "estoques": {
+     "zero_por_falta": 165,
+     "acima_de_zero": 699
+    },
+    "resto_do_lucro": {
+     "zero_por_falta": 0,
+     "acima_de_zero": 606
+    },
+    "caixa": {
+     "zero_por_falta": 0,
+     "acima_de_zero": 607
+    }
+   }
+  },
+  "eua": {
+   "exercicios": [
+    2011,
+    2016
+   ],
+   "empresa_anos": 15638,
+   "sem_valor": 765,
+   "por_ingrediente": {
+    "juros": {
+     "zero_por_falta": 9836,
+     "acima_de_zero": 5023
+    },
+    "fornecedores": {
+     "zero_por_falta": 2162,
+     "acima_de_zero": 6323
+    },
+    "recebiveis": {
+     "zero_por_falta": 1755,
+     "acima_de_zero": 6446
+    },
+    "estoques": {
+     "zero_por_falta": 4384,
+     "acima_de_zero": 3744
+    },
+    "resto_do_lucro": {
+     "zero_por_falta": 0,
+     "acima_de_zero": 1885
+    },
+    "caixa": {
+     "zero_por_falta": 0,
+     "acima_de_zero": 0
+    }
+   }
+  }
+ }
+}

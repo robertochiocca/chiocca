@@ -69,7 +69,7 @@ MOTIVOS = motivos.DESTINO  # as contagens públicas, que registram o arquivo e o
 ACONTECIMENTOS = acontecimentos.DESTINO  # as contagens públicas dos acontecimentos, com o SHA-256 de cada cópia lida
 LEITURAS = {f"leitura_{q}": q for q in motivos.LEITURAS_DE}
 # Os pesos e as constantes congelados pelo BR-EXP-008, com o SHA-256 no resultado dele: a entrada do BR-EXP-006.
-INDICE_CONGELADO = RAIZ / "docs" / "laboratorio" / "brasil" / "indice_de_pesos_aprendidos.json"
+INDICE_CONGELADO = RAIZ / "docs" / "laboratorio" / "brasil" / "congelados" / "indice_de_pesos_aprendidos.json"
 RESULTADO_DO_INDICE = RAIZ / "docs" / "laboratorio" / "brasil" / "resultados" / "BR-EXP-008-v1.json"
 JA_MEDIRAM_A_REPUBLICACAO_ANUAL = ("br_exp_002", "br_exp_003")
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main

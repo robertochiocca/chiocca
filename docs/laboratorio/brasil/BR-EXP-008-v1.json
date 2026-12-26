@@ -1,0 +1,308 @@
+{
+ "id": "BR-EXP-008",
+ "versao": 1,
+ "sequencia": 10,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "o índice de pesos aprendidos: seis ingredientes do balanço, em dinheiro sobre o ativo (só aprende, não mede)",
+  "en": "the learned-weights index: six ingredients of the statements, in money over assets (it only learns, it does not measure)"
+ },
+ "objetivo": {
+  "pt": "Aprender com os dados quanto pesa cada um de seis ingredientes do balanço, em vez de escolher os pesos à mão (decisão de Roberto de 25/12/2026, item 3). Cada ingrediente é uma quantia que destoa do resto do balanço, dividida pelo ativo. Os pesos saem das correções para menos dos exercícios de 2010 a 2016 no Brasil e de 2011 a 2016 nos EUA. Ao lado, uma versão simples dá o mesmo peso a todos. A que acertar mais em companhias fora do aprendizado segue, se passar por uma porta, e os pesos e as constantes ficam congelados num arquivo. Esta ficha só aprende: nada de 2017 em diante é lido com o acontecimento. O resultado não muda o v1, o v2, o estudo 2, a confirmação dos EUA, a política de sinais nem o produto.",
+  "en": "To learn from the data how much each of six ingredients of the statements weighs, instead of picking the weights by hand (Roberto's decision of 2026-12-25, item 3). Each ingredient is an amount that does not match the rest of the statements, divided by assets. The weights come from the downward corrections of fiscal years 2010 to 2016 in Brazil and 2011 to 2016 in the US. Beside it, a simple version gives all of them the same weight. The one that hits more in companies outside the learning goes on, if it passes a gate, and the weights and constants are frozen in a file. This card only learns: nothing from 2017 on is read with the event. The result does not change v1, v2, study 2, the US confirmation, the signal policy or the product."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente, escrita antes de aprender: com poucos acontecimentos no Brasil, os pesos aprendidos devem mudar bastante de uma dobra para outra, e a soma com pesos iguais deve acertar quase o mesmo. Não há expectativa numérica.",
+  "en": "The agent's hypothesis, written before learning: with few events in Brazil, the learned weights should change a lot from one fold to another, and the sum with equal weights should hit almost the same. There is no numeric expectation."
+ },
+ "universo": {
+  "pt": "No Brasil, as empresa-anos não financeiras avaliadas pelo v1 no estudo 1, de 2010 a 2016: 3.014. O acontecimento pode ser visto em 2.947 delas: as que têm a DFP seguinte comparável ou, desde 2011, um trimestre comparável com o do ano seguinte. A lista de alertas é feita entre todas as avaliadas do exercício, como seria na época. Nos EUA, as não financeiras avaliadas do estudo americano, de 2011 a 2016: 15.638.",
+  "en": "In Brazil, the non-financial company-years evaluated by v1 in study 1, from 2010 to 2016: 3,014. The event can be seen in 2,947 of them: those with a comparable next DFP or, since 2011, a quarter comparable with that of the next year. The list of alerts is made among all those evaluated in the fiscal year, as it would have been at the time. In the US, the evaluated non-financial company-years of the US study, from 2011 to 2016: 15,638."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2010,
+  "ate": 2016
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A regra boba, com o mesmo orçamento: as empresa-anos com a maior alavancagem do exercício, (ativo total − patrimônio líquido) ÷ ativo total (a coluna `alavancagem` do estudo 1).",
+   "en": "The naive rule, on the same budget: the company-years with the highest leverage of the fiscal year, (total assets − equity) ÷ total assets (study 1's `alavancagem` column)."
+  },
+  {
+   "pt": "O sorteio com o mesmo orçamento: a precisão esperada é a taxa de base (os acontecimentos ÷ as empresa-anos em que dá para vê-los), sem semente.",
+   "en": "The draw on the same budget: the expected precision is the base rate (events ÷ company-years in which they can be seen), with no seed."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "O acontecimento no Brasil: a queda na republicação anual, como em docs/republicacoes_numeros.json, ou o trimestre reapresentado para menos, como em docs/dados-novos.md, este desde 2011. Basta um dos dois. A correção só por norma ou política contábil nova não conta (docs/regra-dos-motivos.md); com os dois no mesmo exercício, só deixa de contar se os dois forem dessa classe.",
+   "en": "The event in Brazil: the fall in the annual restatement, as in docs/republicacoes_numeros.json, or the quarter restated downward, as in docs/dados-novos.md, the latter since 2011. Either one is enough. The correction made only because of a new accounting standard or policy does not count (docs/regra-dos-motivos.md); with both in the same fiscal year, it only stops counting if both are of that class."
+  },
+  {
+   "pt": "O acontecimento nos EUA: o desfecho do estudo americano, sem nenhuma mudança.",
+   "en": "The event in the US: the outcome of the US study, with no change."
+  },
+  {
+   "pt": "A perda fora da dobra: a perda logarítmica média das empresa-anos do aprendizado, nos dois países juntos, com o mesmo peso total para cada um. Ela só escolhe a penalidade; no empate, vale a maior.",
+   "en": "The out-of-fold loss: the average log loss of the learning's company-years, both countries together, with the same total weight for each. It only picks the penalty; in a tie, the larger one."
+  },
+  {
+   "pt": "A precisão fora da dobra no Brasil, com 10% de alertas por exercício: os acontecimentos em alerta ÷ as empresa-anos em alerta em que dá para vê-los. Ela escolhe a versão que segue e decide a porta.",
+   "en": "The out-of-fold precision in Brazil, with 10% of alerts per fiscal year: events in alert ÷ company-years in alert in which they can be seen. It picks the version that goes on and decides the gate."
+  },
+  {
+   "pt": "Só como descrição: o mesmo modelo com um sétimo item, o menor valor entre caixa e dívida ÷ ativo médio. Ele não vai para a medida. Nos EUA, o caixa dele é só o caixa e equivalentes.",
+   "en": "Only as description: the same model with a seventh item, the smaller of cash and debt ÷ average assets. It does not go to the measurement. In the US, its cash is only cash and equivalents."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "Os seis ingredientes são quantias ÷ ativo médio de t e t−1, e o valor negativo conta zero. As contas são as do mapa congelado (`variaveis.CONTAS`, por `variaveis.le_ordem`), nas colunas de t e de t−1 da mesma DFP, na versão pública no corte. J, F e R são as partes da D1 do BR-EXP-003, com o mesmo código.",
+   "en": "The six ingredients are amounts ÷ average assets of t and t−1, and a negative value counts as zero. The accounts are those of the frozen map (`variaveis.CONTAS`, through `variaveis.le_ordem`), in the columns of t and t−1 of the same DFP, in the version public at the cutoff. J, F and R are the parts of BR-EXP-003's D1, with the same code."
+  },
+  {
+   "pt": "1) Juros, a parte J: |despesas financeiras em t| − CDI médio do ano × dívida média. Nos EUA, a taxa é a do juro implícito do estudo americano.",
+   "en": "1) Interest, part J: |financial expenses at t| − the year's average CDI × average debt. In the US, the rate is that of the US study's implied interest."
+  },
+  {
+   "pt": "2) Fornecedores, a parte F: (fornecedores em t − fornecedores em t−1) − fornecedores em t−1 × crescimento do custo.",
+   "en": "2) Payables, part F: (payables at t − payables at t−1) − payables at t−1 × growth of cost."
+  },
+  {
+   "pt": "3) Recebíveis, a parte R: (contas a receber em t − contas a receber em t−1) − contas a receber em t−1 × crescimento da receita.",
+   "en": "3) Receivables, part R: (receivables at t − receivables at t−1) − receivables at t−1 × growth of revenue."
+  },
+  {
+   "pt": "4) Estoques: primeiro o estoque bruto = (estoques em t − estoques em t−1) − estoques em t−1 × crescimento do custo, com o negativo contando zero. O ingrediente é o estoque bruto − F, também com o negativo contando zero. Assim, o estoque comprado a prazo entra uma vez só, nos fornecedores.",
+   "en": "4) Inventories: first the gross inventory = (inventories at t − inventories at t−1) − inventories at t−1 × growth of cost, with a negative counting as zero. The ingredient is the gross inventory − F, also with a negative counting as zero. So inventory bought on credit enters only once, in the payables."
+  },
+  {
+   "pt": "5) Resto do lucro sem caixa: lucro líquido em t − caixa operacional em t + F − R − estoque bruto.",
+   "en": "5) The rest of the income without cash: net income at t − operating cash flow at t + F − R − gross inventory."
+  },
+  {
+   "pt": "6) Caixa que não rende: CDI médio do ano × média de t e t−1 de (caixa e equivalentes + aplicações financeiras) − receitas financeiras. Nos EUA, ele conta zero, porque o juro da época era quase zero: o peso dele sai só do Brasil.",
+   "en": "6) Cash that does not earn: the year's average CDI × the average of t and t−1 of (cash and equivalents + financial investments) − financial income. In the US it counts as zero, because interest at the time was almost zero: its weight comes only from Brazil."
+  },
+  {
+   "pt": "Conta que falta, ou divisor igual a zero: o ingrediente conta zero, e as contagens estão na conferência abaixo. Sem lucro líquido, caixa operacional ou ativo: sem valor, fora do aprendizado e nunca em alerta.",
+   "en": "Missing account, or divisor equal to zero: the ingredient counts as zero, and the counts are in the check below. Without net income, operating cash flow or assets: no value, outside the learning and never in alert."
+  },
+  {
+   "pt": "Tratamento: cada ingrediente é limitado ao percentil 99 e dividido pelo desvio-padrão dos anos de aprendizado do próprio país. As constantes são publicadas.",
+   "en": "Treatment: each ingredient is capped at percentile 99 and divided by the standard deviation of the learning years of its own country. The constants are published."
+  },
+  {
+   "pt": "O modelo: regressão logística que aprende só seis pesos, nenhum negativo. Os controles não entram na nota: país × exercício e decil de alavancagem. Os dois países entram com o mesmo peso total.",
+   "en": "The model: a logistic regression that learns only six weights, none negative. The controls do not enter the score: country × fiscal year and leverage decile. The two countries enter with the same total weight."
+  },
+  {
+   "pt": "Penalidade L2 com λ em 0,01, 0,1, 1, 10 e 100, escolhida pela perda fora da dobra, em 5 dobras por companhia, semente 20261225.",
+   "en": "L2 penalty with λ at 0.01, 0.1, 1, 10 and 100, picked by the out-of-fold loss, in 5 folds by company, seed 20261225."
+  },
+  {
+   "pt": "A versão simples: a soma dos seis ingredientes tratados, com pesos iguais. Ela não aprende nada.",
+   "en": "The simple version: the sum of the six treated ingredients, with equal weights. It learns nothing."
+  },
+  {
+   "pt": "Orçamento: em cada exercício, as ⌈10% × n⌉ primeiras, com n = as avaliadas do exercício. O maior valor primeiro; no empate, a maior alavancagem e, depois, o menor código da CVM; sem valor, nunca em alerta.",
+   "en": "Budget: in each fiscal year, the first ⌈10% × n⌉, with n = those evaluated in the fiscal year. The largest value first; in a tie, the highest leverage and then the smallest CVM code; without a value, never in alert."
+  },
+  {
+   "pt": "Células: nenhuma célula publicada com menos de 5 companhias; as contagens de 1 a 4 aparecem como \"menos de 5\".",
+   "en": "Cells: no published cell with fewer than 5 companies; counts of 1 to 4 appear as \"fewer than 5\"."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "Corrigir um número não prova irregularidade: pode ser um erro, uma reorganização ou uma exigência do regulador. Um alerta não é acusação.",
+   "en": "Correcting a number does not prove an irregularity: it can be an error, a reorganization or a demand from the regulator. An alert is not an accusation."
+  },
+  {
+   "pt": "A porta não é um teste: os exercícios são os mesmos do aprendizado, e só as companhias são outras. O teste é a medida única do BR-EXP-006.",
+   "en": "The gate is not a test: the fiscal years are the same as those of the learning, and only the companies are others. The test is BR-EXP-006's single measurement."
+  },
+  {
+   "pt": "A melhor das duas versões é escolhida com o mesmo dado da porta, o que favorece quem teve sorte.",
+   "en": "The better of the two versions is picked with the same data as the gate, which favors whoever was lucky."
+  },
+  {
+   "pt": "O percentil 99 e o desvio-padrão saem de todas as avaliadas do país, também das companhias da dobra que é julgada. Eles não usam o acontecimento.",
+   "en": "Percentile 99 and the standard deviation come from all those evaluated in the country, including the companies of the fold being judged. They do not use the event."
+  },
+  {
+   "pt": "O acontecimento não é o mesmo nos dois países: no Brasil, a correção para menos do ano ou de um trimestre; nos EUA, o desfecho do estudo americano.",
+   "en": "The event is not the same in the two countries: in Brazil, the downward correction of the year or of a quarter; in the US, the outcome of the US study."
+  },
+  {
+   "pt": "As despesas e as receitas financeiras incluem a variação cambial, que mexe nos juros e no caixa que não rende em anos de real fraco. A fórmula não muda.",
+   "en": "Financial expenses and financial income include exchange-rate variation, which moves the interest and the cash that does not earn in years of a weak real. The formula does not change."
+  },
+  {
+   "pt": "Nos EUA, o ingrediente dos juros conta zero em 9.836 das 15.638 empresa-anos, porque falta alguma das contas. O peso dele aprende menos com os EUA que os dos outros.",
+   "en": "In the US, the interest ingredient counts as zero in 9,836 of the 15,638 company-years, because one of the accounts is missing. Its weight learns less from the US than those of the others."
+  },
+  {
+   "pt": "Quem inflou o resultado e nunca corrigiu entra como quem não teve o acontecimento, e o resultado não mede o tamanho desse efeito.",
+   "en": "Whoever inflated earnings and never corrected them enters as having had no event, and the result does not measure the size of this effect."
+  },
+  {
+   "pt": "O índice só vê o que passa por juros, fornecedores, recebíveis, estoques, lucro e caixa, e só na DFP anual. Trimestre, nota explicativa e parte relacionada ficam fora.",
+   "en": "The index only sees what goes through interest, payables, receivables, inventories, income and cash, and only in the annual DFP. Quarters, explanatory notes and related parties are left out."
+  },
+  {
+   "pt": "Companhias abertas não financeiras, em exercícios antigos. Os pesos podem não valer para os de hoje.",
+   "en": "Non-financial listed companies, in old fiscal years. The weights may not hold for those of today."
+  }
+ ],
+ "semente": 20261225,
+ "reamostragens": null,
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2010": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "base_contas_2017": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+  "base_contas_2018": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+  "base_contas_2019": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+  "base_contas_2020": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+  "base_contas_2021": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+  "base_contas_2022": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "copia_dfp_2010": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+  "copia_dfp_2011": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+  "copia_dfp_2012": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+  "copia_dfp_2013": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+  "copia_dfp_2014": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+  "copia_dfp_2015": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+  "copia_dfp_2016": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+  "copia_dfp_2017": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+  "copia_itr_2011": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+  "copia_itr_2012": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+  "copia_itr_2013": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+  "copia_itr_2014": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+  "copia_itr_2015": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+  "copia_itr_2016": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+  "copia_itr_2017": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+  "leitura_correcoes": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b",
+  "cdi_sgs4389": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "O que já se sabia nesta data",
+    "en": "What was already known on this date"
+   },
+   "decisao": {
+    "pt": "A lista dos seis ingredientes foi escrita em 25/12/2026, às 11h57, antes de o BR-EXP-003 rodar, às 12h14 (horário de Brasília). Quando a ficha foi aprovada, já se sabia que o R2a não tinha passado na medida única e que a D1 tinha acertado 10 quedas em 271 alertas na escolha. Os três primeiros ingredientes são partes da D1.",
+    "en": "The list of the six ingredients was written on 2026-12-25, at 11:57, before BR-EXP-003 ran, at 12:14 (Brasília time). When the card was approved, it was already known that R2a had not passed the single measurement and that D1 had hit 10 falls in 271 alerts in the choice. The first three ingredients are parts of D1."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A conferência do Claude, antes da ficha",
+    "en": "Claude's check, before the card"
+   },
+   "decisao": {
+    "pt": "O Claude (claude.ai) conferiu, sem usar republicação nenhuma, a cobertura das contas na DFP pública de 2010 a 2022 e a repetição entre os ingredientes de 2010 a 2016: nenhuma conta falta, e a maior correlação entre dois ingredientes foi 0,18.",
+    "en": "Claude (claude.ai) checked, without using any restatement, the coverage of the accounts in the public DFP of 2010 to 2022 and the repetition among the ingredients of 2010 to 2016: no account is missing, and the largest correlation between two ingredients was 0.18."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A mesma conferência, no universo desta ficha",
+    "en": "The same check, in this card's universe"
+   },
+   "decisao": {
+    "pt": "Refeita antes de aprender e sem ler nenhum acontecimento (docs/laboratorio/brasil/conferencias/BR-EXP-008-v1.json). Nas 6.108 empresa-anos avaliadas de 2010 a 2022, falta: caixa e equivalentes em t (menos de 5) e caixa e equivalentes em t−1 (menos de 5). A maior correlação entre dois ingredientes nos anos do aprendizado foi 0,18, entre “contas a receber que crescem mais que a receita” e “estoques que crescem mais que o custo, sem os fornecedores”; pela ordem dos valores, foi 0,17, entre “fornecedores que crescem mais que o custo” e “contas a receber que crescem mais que a receita”. O ingrediente conta zero por falta de conta ou divisor igual a zero, nas 3.014 empresa-anos do Brasil: juros acima do CDI, 0; fornecedores que crescem mais que o custo, 165; contas a receber que crescem mais que a receita, 41; estoques que crescem mais que o custo, sem os fornecedores, 165; caixa que não rende, 0. Nas 15.638 dos EUA: juros acima do CDI, 9.836; fornecedores que crescem mais que o custo, 2.162; contas a receber que crescem mais que a receita, 1.755; estoques que crescem mais que o custo, sem os fornecedores, 4.384. Sem valor: 0 no Brasil e 765 nos EUA.",
+    "en": "Redone before learning and without reading any event (docs/laboratorio/brasil/conferencias/BR-EXP-008-v1.json). In the 6,108 company-years evaluated from 2010 to 2022, missing: cash and equivalents at t (fewer than 5) and cash and equivalents at t−1 (fewer than 5). The largest correlation between two ingredients in the learning years was 0.18, between “receivables that grow more than revenue” and “inventories that grow more than cost, without the payables”; by the order of the values, it was 0.17, between “payables that grow more than cost” and “receivables that grow more than revenue”. The ingredient counts as zero for lack of an account or a divisor equal to zero, in the 3,014 company-years of Brazil: interest above the CDI rate, 0; payables that grow more than cost, 165; receivables that grow more than revenue, 41; inventories that grow more than cost, without the payables, 165; cash that does not earn, 0. In the 15,638 of the US: interest above the CDI rate, 9,836; payables that grow more than cost, 2,162; receivables that grow more than revenue, 1,755; inventories that grow more than cost, without the payables, 4,384. Without a value: 0 in Brazil and 765 in the US."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O complemento: a correção por norma nova",
+    "en": "The complement: the correction because of a new standard"
+   },
+   "decisao": {
+    "pt": "O exercício de 2012 tem 60 das 275 republicações, e a causa provável era a adoção de normas novas em 2013. Por decisão de Roberto de 25/12/2026, o motivo de cada correção foi lido nas notas explicativas, antes de calcular qualquer ingrediente, por uma regra enviada antes. Os três conjuntos passaram dos 80%, e só a classe “norma ou política contábil nova” deixa de contar: no aprendizado, os acontecimentos passam de 171 para 139 (docs/motivos.md).",
+    "en": "Fiscal year 2012 has 60 of the 275 restatements, and the likely cause was the adoption of new standards in 2013. By Roberto's decision of 2026-12-25, the reason of each correction was read in the explanatory notes, before computing any ingredient, under a rule sent beforehand. The three sets passed the 80%, and only the class “new accounting standard or policy” stops counting: in the learning, the events go from 171 to 139 (docs/motivos.md)."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Qual versão segue, e a porta",
+    "en": "Which version goes on, and the gate"
+   },
+   "decisao": {
+    "pt": "Segue a versão de maior precisão fora da dobra no Brasil, com 10% de alertas por exercício; no empate, a simples. Ela só vai para a medida se, fora da dobra no Brasil, acertar mais que o sorteio e mais que a regra boba. Se não acertar, o índice para aqui, e isso é publicado.",
+    "en": "The version with the highest out-of-fold precision in Brazil goes on, with 10% of alerts per fiscal year; in a tie, the simple one. It only goes to the measurement if, out of fold in Brazil, it hits more than the draw and more than the naive rule. If it does not, the index stops here, and this is published."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Detalhes fechados antes de rodar",
+    "en": "Details settled before running"
+   },
+   "decisao": {
+    "pt": "O desenho aprovado não os dizia, e o agente os escreveu antes de rodar. Entra no aprendizado quem deixa ver pelo menos um dos dois acontecimentos. O percentil 99 e o desvio-padrão saem de todas as avaliadas com valor e são os mesmos nas 5 dobras. A penalidade vale só para os seis pesos, e não para os controles. Cada dobra é julgada pelos pesos das outras quatro. No empate da lista de alertas, vale a maior alavancagem e, depois, o menor código da CVM.",
+    "en": "The approved design did not state them, and the agent wrote them before running. Whoever lets at least one of the two events be seen enters the learning. Percentile 99 and the standard deviation come from all those evaluated with a value and are the same in the 5 folds. The penalty applies only to the six weights, not to the controls. Each fold is judged by the weights of the other four. In a tie in the list of alerts, the highest leverage wins and then the smallest CVM code."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que cada resultado manda fazer",
+    "en": "What each result orders"
+   },
+   "decisao": {
+    "pt": "Se a versão que segue passar pela porta, ela é a candidata B do BR-EXP-006 versão 2, já congelada, e é medida uma vez só, em 2018 a 2022. Se não passar, o BR-EXP-006 mede só a candidata de conduta, com os cortes da versão 1 dele. Nenhum resultado muda o v1, o v2, o estudo 2, a política de sinais nem o produto.",
+    "en": "If the version that goes on passes the gate, it is candidate B of BR-EXP-006 version 2, already frozen, and is measured only once, in 2018 to 2022. If it does not, BR-EXP-006 measures only the conduct candidate, with the cuts of its version 1. No result changes v1, v2, study 2, the signal policy or the product."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que não é lido",
+    "en": "What is not read"
+   },
+   "decisao": {
+    "pt": "Nenhum exercício de 2017 em diante é lido com o acontecimento: a DFP e o ITR de 2017 entram só como o ano seguinte de 2016. Nada muda na confirmação dos EUA, nas secundárias dela nem nos arquivos registrados. O gabarito, os casos em observação e as listas lacradas do estudo 2 não são lidos.",
+    "en": "No fiscal year from 2017 on is read with the event: the DFP and the ITR of 2017 enter only as the year after 2016. Nothing changes in the US confirmation, its secondaries or the registered files. The ground truth, the cases under observation and the sealed lists of study 2 are not read."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando roda e o que sai",
+    "en": "When it runs and what comes out"
+   },
+   "decisao": {
+    "pt": "Depois de enviada. O código foi escrito depois da aprovação, testado só com dados inventados e enviado antes desta ficha. Os pesos e as constantes ficam congelados em docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json, com o SHA-256 no resultado, e são enviados antes de o BR-EXP-006 versão 2 rodar. Saem só agregados, em PT e EN, com um relatório curto; os valores por empresa-ano vão para o repositório privado no mesmo dia.",
+    "en": "After it is sent. The code was written after the approval, tested only with invented data and sent before this card. The weights and constants are frozen in docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json, with the SHA-256 in the result, and are sent before BR-EXP-006 version 2 runs. Only aggregates come out, in PT and EN, with a short report; the company-year values go to the private repository on the same day."
+   }
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-12-25",
+  "mensagem": {
+   "pt": "o item 3 da mensagem, com estas palavras: “Desenho aprovado. Escreva a ficha, envie e depois rode. Chame de “índice de pesos aprendidos”. O nome “Índice Chiocca” fica guardado para uma versão que passe num teste. a) Seis ingredientes, em reais ÷ ativo médio, com valor negativo contando zero: 1) juros: a parte J da D1; 2) fornecedores: a parte F da D1; 3) recebíveis: a parte R da D1; 4) estoques: primeiro o estoque bruto = (estoques em t − estoques em t−1) − estoques em t−1 × crescimento do custo, com o negativo contando zero. O ingrediente é o estoque bruto menos F, também com o negativo contando zero; 5) resto do lucro sem caixa: lucro líquido − caixa operacional + F − R − estoque bruto; 6) caixa que não rende: CDI médio do ano × média de t e t−1 de (caixa e equivalentes + aplicações financeiras) − receitas financeiras. b) A lista foi escrita em 25/12/2026, às 11h57, antes de o BR-EXP-003 rodar (12h14). Registre isso na ficha, e também o que já se sabia ao aprová-la: o R2a não passou, e a D1 acertou 10 em 271 na escolha. Registre ainda que o Claude (claude.ai) conferiu, sem usar republicação nenhuma, a cobertura das contas na DFP pública de 2010 a 2022 e a repetição entre os ingredientes de 2010 a 2016: nenhuma conta falta, e a maior correlação entre dois ingredientes foi 0,18. Refaça essa conferência no universo exato, antes de aprender os pesos. c) Conta que falta, ou divisor igual a zero: o ingrediente conta zero, e a ficha diz em quantos casos. Sem lucro, caixa operacional ou ativo: sem valor. d) Dados de aprendizado, e nenhum outro: - Brasil, 2010 a 2016. O acontecimento é a queda na republicação anual ou o trimestre reapresentado para menos (este desde 2011). - EUA, 2011 a 2016, com o desfecho do estudo americano. Nos EUA, a taxa do ingrediente 1 é a mesma do juro implícito do estudo americano, e o ingrediente 6 fica fora, porque o juro da época era quase zero: o peso dele sai só do Brasil. - Os dois países entram com o mesmo peso total. e) O modelo: regressão logística que aprende só seis pesos, nenhum negativo. Cada ingrediente é limitado ao percentil 99 e dividido pelo desvio-padrão dos anos de aprendizado do próprio país, com essas constantes publicadas. Controles que não entram na nota: país × exercício e decil de alavancagem. Penalidade L2 com λ em 0,01, 0,1, 1, 10 e 100, escolhida pela perda fora da dobra, em 5 dobras por companhia, semente 20261225. f) A versão simples: a soma dos seis, com pesos iguais. g) Qual versão segue: a de maior precisão fora da dobra no Brasil, com 10% de alertas por exercício. No empate, a simples. h) A porta: a versão que segue só vai para a medida se, fora da dobra no Brasil, acertar mais que o sorteio e mais que a regra boba. Se não acertar, o índice para aqui, e isso é publicado. i) Só como descrição: o modelo com e sem um sétimo item, o menor valor entre caixa e dívida ÷ ativo médio. Ele não vai para a medida. j) Congele os pesos e as constantes num JSON com SHA-256 e envie antes do item 4. Nenhum exercício de 2017 em diante é lido com desfecho nesta ficha. k) Nada muda na confirmação dos EUA, nas secundárias dela nem nos arquivos registrados. Essa parte americana fica fora do README, do site e da API.”",
+   "en": "item 3 of the message, in these words (translated): “Design approved. Write the card, send it and then run it. Call it the “learned-weights index”. The name “Chiocca Index” is kept for a version that passes a test. a) Six ingredients, in reais ÷ average assets, with a negative value counting as zero: 1) interest: part J of D1; 2) payables: part F of D1; 3) receivables: part R of D1; 4) inventories: first the gross inventory = (inventories at t − inventories at t−1) − inventories at t−1 × growth of cost, with a negative counting as zero. The ingredient is the gross inventory minus F, also with a negative counting as zero; 5) the rest of the income without cash: net income − operating cash flow + F − R − gross inventory; 6) cash that does not earn: the year's average CDI × the average of t and t−1 of (cash and equivalents + financial investments) − financial income. b) The list was written on 2026-12-25, at 11:57, before BR-EXP-003 ran (12:14). Record this in the card, and also what was already known when approving it: R2a did not pass, and D1 hit 10 in 271 in the choice. Record as well that Claude (claude.ai) checked, without using any restatement, the coverage of the accounts in the public DFP of 2010 to 2022 and the repetition among the ingredients of 2010 to 2016: no account is missing, and the largest correlation between two ingredients was 0.18. Redo this check in the exact universe, before learning the weights. c) Missing account, or divisor equal to zero: the ingredient counts as zero, and the card says in how many cases. Without net income, operating cash flow or assets: no value. d) Learning data, and nothing else: - Brazil, 2010 to 2016. The event is the fall in the annual restatement or the quarter restated downward (the latter since 2011). - US, 2011 to 2016, with the outcome of the US study. In the US, the rate of ingredient 1 is the same as that of the US study's implied interest, and ingredient 6 is left out, because interest at the time was almost zero: its weight comes only from Brazil. - The two countries enter with the same total weight. e) The model: a logistic regression that learns only six weights, none negative. Each ingredient is capped at percentile 99 and divided by the standard deviation of the learning years of its own country, with these constants published. Controls that do not enter the score: country × fiscal year and leverage decile. L2 penalty with λ at 0.01, 0.1, 1, 10 and 100, picked by the out-of-fold loss, in 5 folds by company, seed 20261225. f) The simple version: the sum of the six, with equal weights. g) Which version goes on: the one with the highest out-of-fold precision in Brazil, with 10% of alerts per fiscal year. In a tie, the simple one. h) The gate: the version that goes on only goes to the measurement if, out of fold in Brazil, it hits more than the draw and more than the naive rule. If it does not, the index stops here, and this is published. i) Only as description: the model with and without a seventh item, the smaller of cash and debt ÷ average assets. It does not go to the measurement. j) Freeze the weights and the constants in a JSON with SHA-256 and send it before item 4. No fiscal year from 2017 on is read with an outcome in this card. k) Nothing changes in the US confirmation, its secondaries or the registered files. This US part stays out of the README, the site and the API.”"
+  }
+ }
+}

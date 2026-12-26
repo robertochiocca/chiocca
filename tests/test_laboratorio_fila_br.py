@@ -14,6 +14,7 @@ import pytest
 
 from chiocca.base import RAIZ
 from chiocca.laboratorio import ficha_br, procedencia, registro, reserva_br
+from chiocca.laboratorio.brasil import br_exp_008
 
 FILA = {"pt": RAIZ / "docs" / "laboratorio-brasil.md", "en": RAIZ / "docs" / "en" / "brazil-lab.md"}
 
@@ -179,6 +180,13 @@ def test_o_indice_congelado_tem_o_sha_do_resultado_do_br_exp_008(
     monkeypatch.setattr(ficha_br.reserva_br, "RESULTADO_DO_INDICE", resultado)
     assert "indice_congelado" in ficha_br.ENTRADAS_DE_FICHA
     assert ficha_br.sha_registrado("indice_congelado") == "c" * 64
+
+
+def test_a_pasta_das_fichas_so_tem_fichas() -> None:
+    """A fila lê todo JSON da pasta como ficha. O índice que o BR-EXP-008 congela não é uma: fica em outra pasta."""
+    assert all({"id", "versao", "sequencia"} <= set(f) for _, f in ficha_br.fichas())
+    assert br_exp_008.CONGELADO == reserva_br.INDICE_CONGELADO
+    assert br_exp_008.CONGELADO.parent == ficha_br.PASTA / "congelados"
 
 
 def test_as_regras_da_fila_no_documento() -> None:

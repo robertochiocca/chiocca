@@ -9,8 +9,8 @@ A ordem:
 2. a execução (`rodar`): as entradas pelo SHA-256; as avaliadas e a alavancagem são as do estudo 1; os acontecimentos,
    os das contagens públicas; as contas, as da conferência. Depois, os pesos dos dois países
    (`indice_de_pesos.aprende`), as listas de 10% fora da dobra no Brasil, e a porta;
-3. os pesos e as constantes ficam congelados em docs/laboratorio/brasil/indice_de_pesos_aprendidos.json, com o SHA-256
-   no resultado.
+3. os pesos e as constantes ficam congelados em docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json, com
+   o SHA-256 no resultado.
 
 Os dados chegam só pelas reservas do laboratório (`reserva_br` e, nos EUA, `eua.para_o_br_exp_008`). A conta do modelo
 está em `indice_de_pesos`.
@@ -53,7 +53,7 @@ SO_EM_T = ("receitas_financeiras", "despesas_financeiras", "lucro_liquido", "cai
 CONTAS_LIDAS = (*NOS_DOIS, *SO_EM_T)
 COBERTURA = range(2010, 2023)
 CONFERENCIA = ficha_br.PASTA / "conferencias" / f"{ID}-v{VERSAO}.json"
-CONGELADO = ficha_br.PASTA / "indice_de_pesos_aprendidos.json"
+CONGELADO = reserva_br.INDICE_CONGELADO  # fora da pasta das fichas, em que todo JSON é lido como ficha
 INTERMEDIARIA = f"{ID}-v{VERSAO}_empresa_anos.csv"
 DOCUMENTOS = {
     "pt": ficha_br.RESULTADOS / f"{ID}-v{VERSAO}.md",
