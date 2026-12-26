@@ -73,11 +73,29 @@ def _008(r: dict[str, Any]) -> dict[str, str]:
                   "description."}  # fmt: skip
 
 
+def _006(r: dict[str, Any]) -> dict[str, str]:
+    rivais = {"regra_boba", "historico"}
+    escolha = {c["regra"] for c in r["escolha"]["medidas"]["celulas"]}
+    medidas = {k: {c["regra"] for c in x["medida"]["medidas"]["celulas"]} for k, x in r["candidatas"].items()}
+    assert rivais <= escolha and all(rivais <= m and len(m - rivais) == 1 for m in medidas.values())
+    assert medidas["conduta"] - rivais == {r["escolha"]["escolhida"]} and ("indice" in medidas) == r["indice"]["entra"]
+    n, m, v = len(escolha - rivais), len(medidas), len(rivais)
+    na_medida = {
+        "pt": f"{m} na medida (a escolhida e o índice)" if m > 1 else f"{m} na medida",
+        "en": f"{m} in the measurement (the chosen one and the index)" if m > 1 else f"{m} in the measurement",
+    }
+    return {"pt": f"{n} candidatas de conduta na escolha e {na_medida['pt']}, ao lado de {v} rivais (a regra boba e o "
+                  "histórico de republicações).",
+            "en": f"{n} conduct candidates in the choice and {na_medida['en']}, beside {v} rivals (the naive rule and "
+                  "the restatement history)."}  # fmt: skip
+
+
 FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
     "BR-EXP-001-v1": _001,
     "BR-EXP-002-v1": _002,
     "BR-EXP-003-v2": _escolha_e_medida,
     "BR-EXP-004-v1": _004,
+    "BR-EXP-006-v2": _006,
     "BR-EXP-007-v2": _escolha_e_medida,
     "BR-EXP-008-v1": _008,
 }

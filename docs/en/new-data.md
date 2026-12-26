@@ -98,7 +98,7 @@ Across all companies, not only those evaluated, the FCA shows 1,901 changes of a
 
 ## 5. Two new outcomes
 
-An outcome is what is used to measure whether an alert is right. Each one serves for a single measurement: after it, it is spent. Two come out of these data. When the count was made, on 2026-12-25, neither had been measured against anything. The problem in the filing was measured on 2026-12-26 ([BR-EXP-007](lab/brazil/reports/BR-EXP-007-v2.md)): that of 2018 to 2022 is spent.
+An outcome is what is used to measure whether an alert is right. Each one serves for a single measurement: after it, it is spent. Two come out of these data. When the count was made, on 2026-12-25, neither had been measured against anything. The problem in the filing was measured on 2026-12-26 ([BR-EXP-007](lab/brazil/reports/BR-EXP-007-v2.md)): that of 2018 to 2022 is spent. The quarter restated downward was measured on the same day ([BR-EXP-006](lab/brazil/reports/BR-EXP-006-v2.md)), and that of 2018 to 2022 is spent too.
 
 - **The quarter restated downward:** some quarter of the fiscal year has its net income or equity reduced in the next year's ITR.
 - **The problem in the filing:** in the 12 months after the cutoff, any of five things: the DFP filed again (181), the next DFP late (77), an ITR of the next fiscal year late (172), a notice of a restatement (38) or a notice of a delay (65). The ITR filed again is left out, because the CVM keeps only its last version, and a signal made with the ITR would not have the number of the time.

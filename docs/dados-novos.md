@@ -98,7 +98,7 @@ Em todas as companhias, e não só nas avaliadas, o FCA mostra 1.901 trocas de f
 
 ## 5. Dois desfechos novos
 
-Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois dela, está gasto. Destes dados saem dois. Quando a conta foi feita, em 25/12/2026, nenhum dos dois tinha sido medido contra nada. O problema no documento foi medido em 26/12/2026 ([BR-EXP-007](laboratorio/brasil/relatorios/BR-EXP-007-v2.md)): o de 2018 a 2022 está gasto.
+Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois dela, está gasto. Destes dados saem dois. Quando a conta foi feita, em 25/12/2026, nenhum dos dois tinha sido medido contra nada. O problema no documento foi medido em 26/12/2026 ([BR-EXP-007](laboratorio/brasil/relatorios/BR-EXP-007-v2.md)): o de 2018 a 2022 está gasto. O trimestre reapresentado para menos foi medido no mesmo dia ([BR-EXP-006](laboratorio/brasil/relatorios/BR-EXP-006-v2.md)), e o de 2018 a 2022 também está gasto.
 
 - **O trimestre reapresentado para menos:** algum trimestre do exercício tem o lucro ou o patrimônio diminuído no ITR do ano seguinte.
 - **O problema no documento:** nos 12 meses depois do corte, qualquer uma de cinco coisas: a DFP entregue de novo (181), a DFP seguinte com atraso (77), um ITR do exercício seguinte com atraso (172), um aviso de refazimento (38) ou um aviso de adiamento (65). O ITR entregue de novo fica fora, porque a CVM só guarda a última versão dele, e um sinal feito com o ITR não teria o número da época.

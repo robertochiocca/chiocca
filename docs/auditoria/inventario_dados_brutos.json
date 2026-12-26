@@ -4286,6 +4286,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "3467f2cb900b2e7cdfa176c3dcc68a11abe3cb04528db03858408dbda561ca90",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-006-v2/2026-12-26/BR-EXP-006-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-006, versão 2: a alavancagem, as três candidatas de conduta, a nota do índice congelado nos exercícios de 2018 a 2022, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2011 a 2022, sem o acontecimento do próprio exercício",
+    "en": "the company-year table of BR-EXP-006, version 2: the leverage, the three conduct candidates, the score of the frozen index in fiscal years 2018 to 2022, whether the company had already restated and the alert of each rule in each company-year from 2011 to 2022, without the event of the fiscal year itself"
+   }
+  },
+  {
    "sha256": "35442297cf883e17194d026ec459b406ed14162048f88d8373333ac691404154",
    "citado_em": [
     "data/manifesto_brutos.csv",

@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 179 |
+| no `chiocca-dados-privados` | 180 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **458** |
+| **Total** | **459** |
 
 ## Os perdidos
 
@@ -284,6 +284,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `resultados/base/2026-12-15/contas_2010.csv.gz` | no `chiocca-dados-privados` | `2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2010.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `resultados/motivos/2026-12-26/correcoes.csv` | no `chiocca-dados-privados` | `2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b` | a leitura das notas explicativas dos números corrigidos (complemento de Roberto de 25/12/2026): a classe, o trecho e a página de cada documento, e a classe por palavras |
 | `data/armazem_mudanca5/fca.parquet` | regerável, refeito com o mesmo SHA-256 | `303e94010ea30f21cc8715f2247b42735e511ead12f6d1f683a9dc94b91445e1` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
+| `resultados/laboratorio/BR-EXP-006-v2/2026-12-26/BR-EXP-006-v2_empresa_anos.csv` | no `chiocca-dados-privados` | `3467f2cb900b2e7cdfa176c3dcc68a11abe3cb04528db03858408dbda561ca90` | a tabela por empresa-ano do BR-EXP-006, versão 2: a alavancagem, as três candidatas de conduta, a nota do índice congelado nos exercícios de 2018 a 2022, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2011 a 2022, sem o acontecimento do próprio exercício |
 | `historico/dados-brutos/2026-12-25/varredura_do_historico_novo.json` | no `chiocca-dados-privados` | `38e83cc2a3177d81738985dbed947f774b33467eb58add2707c5605ac114ceab` | O resultado da varredura de nomes nos 11 commits novos do `dados-brutos` (25/12/2026): só contagens, sem nenhum nome. |
 | `resultados/base/2026-12-15/contas_2020.csv.gz` | no `chiocca-dados-privados` | `3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2020.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_primeira_execucao.json` | no `chiocca-dados-privados` | `3d78f128ba1cf3f24aa40ccb0f9047204f83c2893eb443ef06d74c8c558bf318` | a saída da primeira execução do BR-EXP-002 (25/12/2026, 06:44 UTC), que deixava deduzir duas contagens de 1 a 4 e por isso não foi publicada; a segunda, com a mesma semente, só mudou a máscara |
