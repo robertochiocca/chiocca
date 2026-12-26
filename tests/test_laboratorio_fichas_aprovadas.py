@@ -12,6 +12,7 @@ import pytest
 from chiocca.formato import decimal, inteiro, pct
 from chiocca.laboratorio import brasil, ficha_br, registro, saida
 from chiocca.laboratorio.brasil import br_exp_003 as e3
+from chiocca.laboratorio.brasil import br_exp_006 as e6
 from chiocca.laboratorio.brasil import br_exp_008 as e8
 from chiocca.laboratorio.brasil import indice_de_pesos as ip
 from chiocca.laboratorio.brasil import simulacao_v2 as s2
@@ -22,7 +23,7 @@ from tests.test_laboratorio_decisoes_br import _bloco
 from tests.test_laboratorio_fichas_dados_novos import HISTORICO, LEITURA, NOVOS, _decisao, _texto
 from tests.test_v2_docs import numeros
 
-SEQUENCIA = {"BR-EXP-007": (2, 9), "BR-EXP-008": (1, 10)}
+SEQUENCIA = {"BR-EXP-007": (2, 9), "BR-EXP-008": (1, 10), "BR-EXP-006": (2, 11)}
 FICHAS = {i: registro.le(ficha_br.PASTA / f"{i}-v{v}.json") for i, (v, _) in SEQUENCIA.items()}
 A = json.loads(acontecimentos.DESTINO.read_text(encoding="utf-8"))
 M = json.loads(motivos.DESTINO.read_text(encoding="utf-8"))
@@ -227,3 +228,92 @@ def test_a_008_nao_le_nada_de_2017_em_diante_com_o_acontecimento() -> None:
     for lang in ("pt", "en"):
         assert valor(p["acontecimentos"], lang) in complemento[lang]
         assert inteiro(p["empresa_anos"], lang) in f["universo"][lang]
+
+
+# ---- BR-EXP-006, versão 2 ----
+
+
+def _indice() -> dict[str, Any]:
+    d: dict[str, Any] = json.loads(e8.CONGELADO.read_text(encoding="utf-8"))
+    return d
+
+
+def _quantos(x: dict[str, Any], lang: str) -> str:
+    """O total escondido, porque saíram menos de 5, aparece como a faixa que as contagens públicas já dão."""
+    if x["acontecimentos"] != "oculto":
+        return valor(x["acontecimentos"], lang)
+    assert x["sairam"] == "menos de 5"
+    a, b = x["antes"] - 4, x["antes"] - 1
+    return f"de {a} a {b}" if lang == "pt" else f"{a} to {b}"
+
+
+def test_no_006_so_muda_o_que_roberto_mandou() -> None:
+    """ "O resto fica como na versão 1" (item 4f)."""
+    v1, v2 = registro.le(ficha_br.PASTA / "BR-EXP-006-v1.json"), FICHAS["BR-EXP-006"]
+    entra = bool(_indice()["passou_pela_porta"])
+    for c in ("hipotese", "exercicios", "linhas_de_base", "semente", "reamostragens", "ambiente"):
+        assert v1[c] == v2[c], c
+    assert (v1["titulo"] == v2["titulo"]) == (not entra)
+    novos = [x["pt"] for x in v2["parametros"] if x not in v1["parametros"]]
+    assert len(novos) == (2 if entra else 1)
+    [orcamento] = [x for x in novos if x.startswith("Orçamento:")]
+    assert "na reentrega e nas marcas juntas, o empate vai antes disso para a maior demora" in orcamento
+    if entra:
+        [indice] = [x for x in novos if x.startswith("O índice:")]
+        assert "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json" in indice
+    de_v1 = {d["tema"]["pt"] for d in v1["decisoes"]}
+    de_v2 = {d["tema"]["pt"] for d in v2["decisoes"]}
+    assert de_v2 - de_v1 == {"O complemento: a correção por norma nova",
+                             "As duas candidatas" if entra else "O índice, que não entrou"}  # fmt: skip
+    assert de_v1 <= de_v2
+
+
+def test_os_cortes_do_006_sao_os_do_codigo() -> None:
+    f, entra = FICHAS["BR-EXP-006"], bool(_indice()["passou_pela_porta"])
+    p = e6.plano(entra)
+    leitura = _decisao(f, "Leitura escrita antes")
+    assert (p.z, p.percentil) == ((1.96, 2.5) if entra else (1.645, 5))
+    assert f"com DR ÷ erro de {'1,96' if entra else '1,645'} ou mais" in leitura["pt"]
+    assert f"with DR ÷ error of {'1.96' if entra else '1.645'} or more" in leitura["en"]
+    assert ("percentil 2,5 das reamostragens" in leitura["pt"]) == entra
+    for lang in ("pt", "en"):
+        com = [x for x in frases(_texto(f, lang)) if LEITURA[lang].search(x)]
+        assert com and [x for x in com if HISTORICO["BR-EXP-006"][lang] not in x] == [], lang
+
+
+def test_os_numeros_do_006_sao_os_das_contagens() -> None:
+    f, p = FICHAS["BR-EXP-006"], A["trimestre_para_menos"]["periodos"]
+    escolha, medida = p["2011-2016"], p["2018-2022"]
+    dado = _decisao(f, "O dado da escolha e o dado da medida")
+    for lang, partes in {
+        "pt": (f"{_quantos(escolha, 'pt')} acontecimentos em "
+               f"{inteiro(escolha['empresa_anos'], 'pt')} empresa-anos",
+               f"uma vez só: {_quantos(medida, 'pt')} em {inteiro(medida['empresa_anos'], 'pt')}"),
+        "en": (f"{_quantos(escolha, 'en')} events in "
+               f"{inteiro(escolha['empresa_anos'], 'en')} company-years",
+               f"only once: {_quantos(medida, 'en')} in {inteiro(medida['empresa_anos'], 'en')}"),
+    }.items():  # fmt: skip
+        for x in partes:
+            assert x in dado[lang], x
+        assert decimal(medida["menor_razao_que_o_teste_veria"], lang) in "".join(x[lang] for x in f["limites"])
+        complemento = _decisao(f, "O complemento: a correção por norma nova")[lang]
+        saem, ficam = valor(medida["sairam"], lang), _quantos(medida, lang)
+        frase = {"pt": f"saem {saem} dos {medida['antes']}, e ficam {ficam}",
+                 "en": f"{saem} of the {medida['antes']} leave, and {ficam} remain"}[lang]  # fmt: skip
+        assert frase in complemento, lang
+        for x in p.values():
+            assert inteiro(x["empresa_anos"], lang) in f["universo"][lang]
+
+
+def test_a_tabela_da_simulacao_do_006_e_a_do_json() -> None:
+    s, j = FICHAS["BR-EXP-006"]["simulacao"], json.loads(s2.destino("BR-EXP-006").read_text(encoding="utf-8"))
+    entra = bool(_indice()["passou_pela_porta"])
+    assert j["candidatas_medidas_juntas"] == (2 if entra else 1)
+    anual, outra = j["quem_ja_teve_tem_quantas_vezes_a_chance"]
+    nomes = {anual: f"{decimal(anual, 'pt', 2)} vezes", outra: f"{decimal(outra, 'pt', 0)} vezes"}
+    campos = [*e3.LEITURAS, *(["alguma_vence"] if entra else [])]
+    assert [(i["rotulo"][0]["pt"], i["rotulo"][1]["pt"], i["valores"]) for i in s["linhas"]] == [
+        (nomes[i["persistencia"]], VEZES[i["efeito"]], [i[k] for k in campos]) for i in j["linhas"]
+    ]
+    texto = "\n".join(i["pt"] for i in s["explicacao"])
+    assert f"{faixa(j['linhas'], 3.0)} das simulações" in texto and faixa(j["linhas"], 2.0) in texto

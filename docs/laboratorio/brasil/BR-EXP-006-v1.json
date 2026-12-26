@@ -502,5 +502,12 @@
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": null,
+ "nao_roda": {
+  "data": "2026-12-25",
+  "motivo": {
+   "pt": "Roberto aprovou a ficha numa versão 2, com mudanças: o índice de pesos aprendidos entra na mesma medida, se passar pela porta dele, e o desempate da reentrega e das marcas juntas é outro. Quem roda é ela. O texto abaixo é o da versão 1, escrito antes desta decisão.",
+   "en": "Roberto approved the card in a version 2, with changes: the learned-weights index enters the same measurement, if it passes its gate, and the tie-break of the refiling and of the marks together is another. That is the one that runs. The text below is version 1's, written before this decision."
+  }
+ }
 }

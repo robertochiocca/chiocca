@@ -26,6 +26,7 @@ EXPERIMENTOS: dict[str, str] = {
     "BR-EXP-002": "br_exp_002",
     "BR-EXP-003": "br_exp_003",
     "BR-EXP-004": "br_exp_004",
+    "BR-EXP-006": "br_exp_006",
     "BR-EXP-007": "br_exp_007",
     "BR-EXP-008": "br_exp_008",
 }

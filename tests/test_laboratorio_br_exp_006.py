@@ -223,6 +223,20 @@ def test_o_documento_de_cada_leitura_em_pt_e_en_com_os_mesmos_numeros(com_indice
     assert len(respostas) == len(pares) * (2 if com_indice else 1)
 
 
+def test_o_titulo_e_a_pergunta_so_falam_do_que_foi_medido() -> None:
+    """Se o índice parou na porta, o título e a pergunta do documento falam só da conduta."""
+    dos_dois = {
+        "pt": ("medidos juntos", "ou o índice de pesos aprendidos acha"),
+        "en": ("measured together", "or the learned-weights index find"),
+    }
+    for com_indice in (True, False):
+        _, r, _ = x.experimento(_u(com_indice=com_indice), 60, 5, VISIVEIS)
+        res = _forcada(r, (mu.NENHUMA,) * (2 if com_indice else 1), True, ip.SIMPLES)
+        for lang, (juntos, pergunta) in dos_dois.items():
+            titulo, aviso = textos.documento(res, lang).split("\n\n")[:2]
+            assert (juntos in titulo) == com_indice and (pergunta in aviso) == com_indice, (lang, com_indice)
+
+
 def test_o_documento_mostra_os_cortes_de_cada_caso() -> None:
     for com_indice, z, percentil in ((True, "z de 1,96 ou mais", "(o percentil 2,5)"),
                                      (False, "z de 1,645 ou mais", "(o percentil 5)")):  # fmt: skip

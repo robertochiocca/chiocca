@@ -1,6 +1,6 @@
 # Ficha BR-EXP-006, versão 1: a conduta da companhia antes do corte, contra o trimestre reapresentado para menos, com 10% de alertas por exercício
 
-> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-006-v1.json`; ficha 7 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Ainda sem a aprovação de Roberto: nada roda antes dela.
+> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-006-v1.json`; ficha 7 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). **Não roda (decisão de Roberto de 25/12/2026).** Roberto aprovou a ficha numa versão 2, com mudanças: o índice de pesos aprendidos entra na mesma medida, se passar pela porta dele, e o desempate da reentrega e das marcas juntas é outro. Quem roda é ela. O texto abaixo é o da versão 1, escrito antes desta decisão.
 
 - **Classificação:** exploratório
 - **Usa o desfecho:** sim

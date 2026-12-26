@@ -70,13 +70,16 @@ LEITURAS: dict[str, dict[str, str]] = {
 ROTULOS: dict[str, dict[str, Any]] = {
     "pt": {
         "titulo": "Resultado do BR-EXP-006: a conduta e o índice, medidos juntos, com 10% de alertas por exercício",
+        "titulo_sozinha": "Resultado do BR-EXP-006: a conduta da companhia antes do corte, com 10% de alertas por "
+        "exercício",
         "aviso": "**Exploratório, não registrado.** Gerado de `docs/laboratorio/brasil/resultados/{id}-v{v}.json` "
         "([ficha {id}, versão {v}](../{id}-v{v}.md), aprovada por Roberto em 25/12/2026). A pergunta: com 10% das "
-        "empresa-anos em alerta em cada exercício, a conduta da companhia até o corte ou o índice de pesos aprendidos "
+        "empresa-anos em alerta em cada exercício, a conduta da companhia até o corte{ou_o_indice} "
         "acha os trimestres reapresentados para menos melhor que a regra boba e que o histórico de republicações? O "
         "trimestre para menos é o que o ITR do ano seguinte mostra com o lucro ou o patrimônio menor. {motivos} Tudo "
         "dentro do lacre do produto (versões entregues até 31/12/2024). Corrigir um número não prova irregularidade, e "
         "um alerta não é acusação. O resultado não muda o v1, o v2, o estudo 2, a política de sinais nem o produto.",
+        "ou_o_indice": " ou o índice de pesos aprendidos",
         "com_motivos": "A correção só por norma ou política contábil nova não conta "
         "([regra](../../../regra-dos-motivos.md)).",
         "sem_2012": "A leitura dos motivos não alcançou os 80% ([regra](../../../regra-dos-motivos.md)): ela não é "
@@ -123,14 +126,17 @@ ROTULOS: dict[str, dict[str, Any]] = {
     "en": {
         "titulo": "Result of BR-EXP-006: the conduct and the index, measured together, with 10% of alerts per fiscal "
         "year",
+        "titulo_sozinha": "Result of BR-EXP-006: the company's conduct before the cutoff, with 10% of alerts per "
+        "fiscal year",
         "aviso": "**Exploratory, not registered.** Generated from `docs/laboratorio/brasil/resultados/{id}-v{v}.json` "
         "([card {id}, version {v}](../{id}-v{v}.md), approved by Roberto on 2026-12-25). The question: with 10% of the "
-        "company-years in alert in each fiscal year, does the company's conduct up to the cutoff or the "
-        "learned-weights index find the quarters restated downward better than the naive rule and than the restatement "
+        "company-years in alert in each fiscal year, does the company's conduct up to the cutoff{ou_o_indice} "
+        "find the quarters restated downward better than the naive rule and than the restatement "
         "history? A downward quarter is one that the next year's ITR shows with a smaller net income or equity. "
         "{motivos} Everything within the product seal (versions delivered by 2024-12-31). Correcting a number does not "
         "prove an irregularity, and an alert is not an accusation. The result does not change v1, v2, study 2, the "
         "signal policy or the product.",
+        "ou_o_indice": " or the learned-weights index",
         "com_motivos": "A correction only for a new accounting standard or policy does not count "
         "([rule](../../../reasons-rule.md)).",
         "sem_2012": "The reading of the reasons did not reach the 80% ([rule](../../../reasons-rule.md)): it is not "
@@ -201,6 +207,7 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
     nome = p.regras[res["escolha"]["escolhida"]]
     quem = {"id": res["id"], "v": res["versao_da_ficha"]}
     motivos = r["sem_2012" if res["sem_2012"] else "com_motivos"]
+    titulo_geral, ou_o_indice = (r["titulo"], r["ou_o_indice"]) if len(feitas) == 2 else (r["titulo_sozinha"], "")
     condicoes: list[str] = []
     for k, c in feitas.items():
         titulo = r["da_conduta" if k == "conduta" else "do_indice"].format(nome=p.regras[c["candidata"]])
@@ -214,8 +221,8 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         novas += [antes + mt.novas(c, lang), ""]
     sem_valor = {c: _i(n, lang) for c, n in u["sem_valor"].items()}
     linhas = [
-        f"# {r['titulo']}", "",
-        "> " + r["aviso"].format(**quem, motivos=motivos), "",
+        f"# {titulo_geral}", "",
+        "> " + r["aviso"].format(**quem, motivos=motivos, ou_o_indice=ou_o_indice), "",
         f"## {r['resposta']}", "",
         *resposta(res, p, lang),
         *condicoes,
