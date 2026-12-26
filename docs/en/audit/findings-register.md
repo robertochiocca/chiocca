@@ -218,7 +218,7 @@ No rule in the last category can change a registered number: the repeated accoun
 
 # Pass 2: the rest (BR-nn)
 
-No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-19, of 2026-12-21, is about privacy (personal data of natural persons in public places of the repository), HIGH by Roberto's decision, with no effect on any number. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the LOW severities of BR-14 and BR-15 were accepted by Roberto on the same day. BR-17, of 2026-12-14, is a procedural breach of the seal in an exploration, reported by the agent and recorded by Roberto's decision, with the LOW severity given by Roberto. BR-18, of 2026-12-15, comes from the study 1 reproduction check Roberto asked for on the same day: the ENET tables used on 2026-11-07 were never kept; the MEDIUM severity was given by Roberto on the same day, and it was corrected on 2026-12-21, by Roberto's decision of the same day. BR-20, of 2026-12-22, is the known vulnerability in pypdf 6.21.4, kept by the registered lock, with the CI exception by Roberto's decision of 2026-12-22 and the LOW severity given by Roberto on 2026-12-23.
+No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-19, of 2026-12-21, is about privacy (personal data of natural persons in public places of the repository), HIGH by Roberto's decision, with no effect on any number. BR-12 could not be verified in this environment (without the Brazilian base). The gate 2a sweeps are in annex C. BR-14 to BR-16 come from the code reading Roberto asked for on 2026-12-09: whether every v2 and study 2 path that reads BPA, BPP, DRE and DFC goes through the repeated-accounts rule (amendment 8 of study 1), without opening any data or running anything on it. BR-14 and BR-15 were read and counted on the same day, also at Roberto's request, with reading and counting only, for 2010 to 2023 (in each one's section): no case changes a number, and the LOW severities of BR-14 and BR-15 were accepted by Roberto on the same day. BR-17, of 2026-12-14, is a procedural breach of the seal in an exploration, reported by the agent and recorded by Roberto's decision, with the LOW severity given by Roberto. BR-18, of 2026-12-15, comes from the study 1 reproduction check Roberto asked for on the same day: the ENET tables used on 2026-11-07 were never kept; the MEDIUM severity was given by Roberto on the same day, and it was corrected on 2026-12-21, by Roberto's decision of the same day. BR-20, of 2026-12-22, is the known vulnerability in pypdf 6.21.4, kept by the registered lock, with the CI exception by Roberto's decision of 2026-12-22 and the LOW severity given by Roberto on 2026-12-23. BR-21, of 2026-12-25, is the auditor's report crossed with the corrections without a card, in an external review, with a second occurrence, registered by Roberto's decision of 2026-12-26; the MEDIUM severity is proposed by the agent. BR-22, of 2026-12-26, is a reading against the seal, also in an external review, with no effect on any number; the LOW severity is proposed by the agent.
 
 ## HIGH severity
 
@@ -383,7 +383,8 @@ No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-1
 - **Roberto's decision (2026-12-25):** the auditor's report can only be tested on new fiscal years.
 - **Where this is written for whoever writes a card:** in the [Brazil lab](../brazil-lab.md) queue, under "Parked, without a card".
 - **The fiscal years of the review (Roberto, 2026-12-25, in the reply to the report of the same day):** The external review covered fiscal years 2010 to 2022. New fiscal years are those from 2023 on.
-- **Status:** registered; a card with the auditor's report can only use fiscal years from 2023 on.
+- **Second occurrence (registered by Roberto's decision of 2026-12-26):** on 2026-12-25, in an external review made outside the repository, the type of the auditor's report was crossed again with the corrections of 2010 to 2022, and also with the study 1 cases, without a card. The result was not used and does not enter anything, and the agent did not receive it. From 2023 on, nothing was crossed. The rule still holds: the auditor's report can only be tested on fiscal years from 2023 on.
+- **Status:** registered, with the two occurrences; a card with the auditor's report can only use fiscal years from 2023 on.
 - **Frozen studies affected:** none.
 
 ## LOW severity
@@ -519,6 +520,17 @@ No pass 2 finding changes a registered Brazilian result. The only HIGH one, BR-1
 - **How to verify:** `pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off --ignore-vuln CVE-2026-150312` says "No known vulnerabilities found, 1 ignored"; without the exception, it reports this vulnerability. `python -m pytest tests/test_dependencias.py`.
 - **Status:** open, with the exception documented.
 - **Frozen studies affected:** no file changes.
+
+### BR-22 · DFP versions filed after the seal, read in an external review
+
+- **Classification:** CONFIRMED TEMPORAL INTEGRITY PROBLEM, procedural, with no effect on any number. It is a reading against the Brazil seal. LOW severity by this register's definition and as in BR-17, proposed by the agent.
+- **Where:** outside this repository, in the external review of 2026-12-25, the same one as the second occurrence of BR-21. The finding is Roberto's, in the message of 2026-12-26.
+- **Description:** a count of corrections per fiscal year read, in the 2023 DFP zip, versions of 14 companies filed after 2024-12-31. The agent neither made that count nor received it: this records what Roberto reported.
+- **Expected:** under the seal, only fiscal years up to 2023 enter, in the versions filed by 2024-12-31, and every reading goes through the versioned readers, which drop the other versions right after reading (BR-17). **Observed:** the count read the versions of those 14 companies.
+- **Impact:** the count was redone without them and did not change. No signal was computed, and nothing entered the repository. No registered or published number changes.
+- **Correction:** the count was redone in the review itself. The rule is the one of 2026-12-14, from BR-17, and it also covers explorations: read only through the versioned readers.
+- **Status:** registered.
+- **Frozen studies affected:** none.
 
 ## No finding (pass 2)
 

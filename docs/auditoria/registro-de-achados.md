@@ -218,7 +218,7 @@ Nenhuma regra da última categoria pode mudar um número registrado: a conta rep
 
 # Passada 2: o resto (BR-nn)
 
-Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de gravidade ALTA, o BR-19, de 21/12/2026, é de privacidade (dados de pessoas físicas em lugares públicos do repositório), ALTA por decisão de Roberto, sem efeito em número. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e as gravidades BAIXA do BR-14 e do BR-15 foram aceitas por Roberto no mesmo dia. BR-17, de 14/12/2026, é uma quebra de procedimento do lacre numa exploração, relatada pelo agente e registrada por decisão de Roberto, com a gravidade BAIXA dada por Roberto. BR-18, de 15/12/2026, vem da conferência de reprodução do estudo 1 pedida por Roberto no mesmo dia: as tabelas do ENET usadas em 07/11/2026 nunca foram guardadas; a gravidade MÉDIA foi dada por Roberto no mesmo dia, e ele foi corrigido em 21/12/2026, por decisão de Roberto do mesmo dia. BR-20, de 22/12/2026, é a vulnerabilidade conhecida no pypdf 6.21.4, mantido pelo lock registrado, com a exceção no CI por decisão de Roberto de 22/12/2026 e a gravidade BAIXA dada por Roberto em 23/12/2026.
+Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de gravidade ALTA, o BR-19, de 21/12/2026, é de privacidade (dados de pessoas físicas em lugares públicos do repositório), ALTA por decisão de Roberto, sem efeito em número. BR-12 não pôde ser verificado neste ambiente (sem a base brasileira). As varreduras do portão 2a estão no anexo C. BR-14 a BR-16 vêm da leitura de código pedida por Roberto em 09/12/2026: se todos os caminhos do v2 e do estudo 2 que leem BPA, BPP, DRE e DFC passam pela regra das contas repetidas (emenda 8 do estudo 1), sem abrir dados nem rodar nada sobre eles. BR-14 e BR-15 foram lidos e contados no mesmo dia, também a pedido de Roberto, só com leitura e contagem de 2010 a 2023 (na seção de cada um): nenhum caso muda um número, e as gravidades BAIXA do BR-14 e do BR-15 foram aceitas por Roberto no mesmo dia. BR-17, de 14/12/2026, é uma quebra de procedimento do lacre numa exploração, relatada pelo agente e registrada por decisão de Roberto, com a gravidade BAIXA dada por Roberto. BR-18, de 15/12/2026, vem da conferência de reprodução do estudo 1 pedida por Roberto no mesmo dia: as tabelas do ENET usadas em 07/11/2026 nunca foram guardadas; a gravidade MÉDIA foi dada por Roberto no mesmo dia, e ele foi corrigido em 21/12/2026, por decisão de Roberto do mesmo dia. BR-20, de 22/12/2026, é a vulnerabilidade conhecida no pypdf 6.21.4, mantido pelo lock registrado, com a exceção no CI por decisão de Roberto de 22/12/2026 e a gravidade BAIXA dada por Roberto em 23/12/2026. BR-21, de 25/12/2026, é o parecer do auditor cruzado com as correções sem ficha, numa revisão externa, com uma segunda ocorrência, registrada por decisão de Roberto de 26/12/2026; a gravidade MÉDIA é proposta do agente. BR-22, de 26/12/2026, é uma leitura contra o lacre, também numa revisão externa, sem efeito em número; a gravidade BAIXA é proposta do agente.
 
 ## Gravidade ALTA
 
@@ -383,7 +383,8 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
 - **Decisão de Roberto (25/12/2026):** o parecer só poderá ser testado em exercícios novos.
 - **Onde isso fica escrito para quem for fazer uma ficha:** na fila do [laboratório do Brasil](../laboratorio-brasil.md), em "Parado, sem ficha".
 - **Os exercícios da revisão (Roberto, 25/12/2026, na resposta ao relatório do mesmo dia):** A revisão externa cobriu os exercícios de 2010 a 2022. Exercícios novos são os de 2023 em diante.
-- **Situação:** registrado; uma ficha com o parecer só pode usar exercícios de 2023 em diante.
+- **Segunda ocorrência (registrada por decisão de Roberto de 26/12/2026):** em 25/12/2026, numa revisão externa feita fora do repositório, o tipo do parecer do auditor foi cruzado de novo com as correções de 2010 a 2022, e também com os casos do estudo 1, sem ficha. O resultado não foi usado nem entra em nada, e o agente não o recebeu. De 2023 em diante, nada foi cruzado. A regra continua: o parecer só pode ser testado em exercícios de 2023 em diante.
+- **Situação:** registrado, com as duas ocorrências; uma ficha com o parecer só pode usar exercícios de 2023 em diante.
 - **Estudos congelados afetados:** nenhum.
 
 ## Gravidade BAIXA
@@ -519,6 +520,17 @@ Nenhum achado da passada 2 muda um resultado registrado do Brasil. O único de g
 - **Como verificar:** `pip-audit -r requirements-lock.txt --no-deps --disable-pip --progress-spinner off --ignore-vuln CVE-2026-150312` diz "No known vulnerabilities found, 1 ignored"; sem a exceção, aponta esta vulnerabilidade. `python -m pytest tests/test_dependencias.py`.
 - **Situação:** aberto, com a exceção documentada.
 - **Estudos congelados afetados:** nenhum arquivo muda.
+
+### BR-22 · Versões da DFP entregues depois do lacre, lidas numa revisão externa
+
+- **Classificação:** CONFIRMED TEMPORAL INTEGRITY PROBLEM, de procedimento, sem efeito em número. É uma leitura contra o lacre do Brasil. Gravidade BAIXA pela definição deste registro e como no BR-17, proposta do agente.
+- **Onde:** fora deste repositório, na revisão externa de 25/12/2026, a mesma da segunda ocorrência do BR-21. O achado é de Roberto, na mensagem de 26/12/2026.
+- **Descrição:** uma contagem de correções por exercício leu, no zip da DFP de 2023, versões de 14 companhias entregues depois de 31/12/2024. O agente não fez essa contagem nem a recebeu: registra o que Roberto informou.
+- **Esperado:** pelo lacre, só entram os exercícios até 2023, nas versões entregues até 31/12/2024, e toda leitura passa pelos leitores versionados, que descartam as outras versões logo depois de ler (BR-17). **Observado:** a contagem leu as versões dessas 14 companhias.
+- **Impacto:** a contagem foi refeita sem elas e não mudou. Nenhum sinal foi calculado, e nada entrou no repositório. Nenhum número registrado nem publicado muda.
+- **Correção:** a contagem foi refeita na própria revisão. A regra é a de 14/12/2026, do BR-17, e vale também para as explorações: ler só pelos leitores versionados.
+- **Situação:** registrado.
+- **Estudos congelados afetados:** nenhum.
 
 ## Sem achado (passada 2)
 

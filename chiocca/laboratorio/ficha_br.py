@@ -80,6 +80,9 @@ REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
 REPRODUCAO = "docs/auditoria/reproducao_estudo_1.json"
 ARQUIVO_DO_ESTUDO_1 = "resultados/sinais_empresa_ano.csv"
 CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
+# Campo opcional de uma emenda: ela só corrige uma frase da ficha, depois do resultado (a primeira é a do BR-EXP-008, de
+# 26/12/2026). Não troca entrada nem resultado, a frase original fica na ficha, e a conta não muda.
+SO_TEXTO = "so_texto"
 # Campo opcional de uma ficha sem aprovação: Roberto decidiu que ela não roda (engavetada ou trocada por outra
 # versão), com a data e o motivo (25/12/2026). A ficha fica na fila como foi escrita, e `pode_rodar` a recusa.
 NAO_RODA = "nao_roda"
@@ -101,6 +104,8 @@ EMENDA = {
     "pt": {
         "cabecalho": "**Emenda de {data}, decidida por Roberto antes de rodar.** {mensagem}",
         "cabecalho_n": "**Emenda {n}, de {data}, decidida por Roberto antes de rodar.** {mensagem}",
+        "texto": "**Emenda de texto de {data}, decidida por Roberto depois do resultado.** {mensagem}",
+        "texto_n": "**Emenda {n}, de texto, de {data}, decidida por Roberto depois do resultado.** {mensagem}",
         "entradas": "Entradas da emenda de {data}",
         "entradas_n": "Entradas da emenda {n}, de {data}",
         "onde": "Onde o SHA-256 está registrado",
@@ -111,6 +116,8 @@ EMENDA = {
     "en": {
         "cabecalho": "**Amendment of {data}, decided by Roberto before running.** {mensagem}",
         "cabecalho_n": "**Amendment {n}, of {data}, decided by Roberto before running.** {mensagem}",
+        "texto": "**Text amendment of {data}, decided by Roberto after the result.** {mensagem}",
+        "texto_n": "**Amendment {n}, of text, of {data}, decided by Roberto after the result.** {mensagem}",
         "entradas": "Inputs of the amendment of {data}",
         "entradas_n": "Inputs of amendment {n}, of {data}",
         "onde": "Where the SHA-256 is registered",
@@ -198,15 +205,19 @@ def resultado_do_estudo_1(f: Mapping[str, Any]) -> dict[str, Any] | None:
 
 def problemas_das_emendas(f: Mapping[str, Any]) -> list[str]:
     """As emendas (campo opcional): cada uma com a data, a mensagem em PT e EN e as entradas que troca, cada uma com o
-    SHA-256 e o lugar onde ele está registrado. A série do CDI não é trocada por emenda."""
+    SHA-256 e o lugar onde ele está registrado. A série do CDI não é trocada por emenda. A emenda só de texto não troca
+    nada."""
     emendas = f.get("emendas", [])
     if not isinstance(emendas, list):
         return ["emendas: uma lista"]
     out = []
     for i, e in enumerate(emendas, 1):
-        if not (isinstance(e, Mapping) and set(e) - {RESULTADO_DO_ESTUDO_1} == CAMPOS_DA_EMENDA
+        if not (isinstance(e, Mapping) and set(e) - {RESULTADO_DO_ESTUDO_1, SO_TEXTO} == CAMPOS_DA_EMENDA
                 and registro._aprovacao({"data": e["data"], "mensagem": e["mensagem"]})):  # fmt: skip
             out.append(f"emenda {i}: data (AAAA-MM-DD), mensagem em PT e EN e entradas")
+            continue
+        if SO_TEXTO in e and (e[SO_TEXTO] is not True or e["entradas"] != {} or RESULTADO_DO_ESTUDO_1 in e):
+            out.append(f"emenda {i}: a emenda só de texto (verdadeiro) não troca entrada nem resultado")
             continue
         if RESULTADO_DO_ESTUDO_1 in e:
             r = e[RESULTADO_DO_ESTUDO_1]
@@ -481,7 +492,7 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
     # a primeira emenda sem número, como foi escrita; a partir da segunda, com o número
     cabecalho = "\n".join(
         "\n> "
-        + m["cabecalho" if n == 1 else "cabecalho_n"].format(
+        + m[("texto" if SO_TEXTO in e else "cabecalho") + ("" if n == 1 else "_n")].format(
             n=n, data=registro._data(e["data"], lang), mensagem=e["mensagem"][lang]
         )
         for n, e in enumerate(emendas, 1)
@@ -504,7 +515,7 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
     ambiente = f"## {r['ambiente']}\n"
     assert texto.count(ambiente) == 1
     texto = texto[:primeira] + "\n" + cabecalho + texto[primeira:]
-    return texto.replace(ambiente, "\n".join(tabelas) + "\n" + ambiente)
+    return texto.replace(ambiente, "\n".join(tabelas) + "\n" + ambiente) if tabelas else texto
 
 
 def caminhos_dos_documentos(f: Mapping[str, Any], pasta: Path = PASTA, pasta_en: Path = PASTA_EN) -> dict[str, Path]:
