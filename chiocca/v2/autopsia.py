@@ -1,7 +1,6 @@
-"""A autópsia da Americanas: os números, as citações e a linha de comando (decisão de Roberto de 25/12/2026, item 6).
+"""A autópsia da Americanas: os números, as citações e a rota da página do site (decisões de Roberto de 25/12/2026).
 
     python -m chiocca.v2.autopsia numeros --pdfs PASTA     # grava docs/autopsia_americanas_numeros.json
-    python -m chiocca.v2.autopsia pagina PASTA --commit SHA   # escreve a prévia em PASTA (previa-autopsia/ do gh-pages)
 
 O texto (`chiocca.v2.autopsia_pagina`) mostra o que era público em 30/04/2022 e, à parte, o que mudou depois. É só o que
 o produto já mostra: nenhuma candidata do laboratório é calculada para esta companhia, e nada aqui vira alerta. Os
@@ -31,7 +30,7 @@ import pandas as pd
 from chiocca import varredura_de_nomes
 from chiocca.base import RAIZ
 from chiocca.sinais import mscore
-from chiocca.v2 import autopsia_pagina, republicacoes
+from chiocca.v2 import autopsia_pagina, republicacoes, texto_em_blocos
 from chiocca.v2.leitor.nomes import sequencias
 
 COMPANHIA, EXERCICIO, CORTE, HOJE = "20990", 2021, "2022-04-30", "2024-12-31"
@@ -256,21 +255,29 @@ def numeros(pdfs: Path) -> dict[str, Any]:
     return {**n, "citacoes": {"documentos": somas, **{lang: citacoes(t) for lang, t in textos.items()}}}
 
 
+def dados_da_rota() -> dict[str, Any]:
+    """O JSON da rota `/api/v1/autopsia-da-americanas` e do arquivo `demo/autopsia-da-americanas.json`: o título e o
+    texto em blocos, nas duas línguas, e o arquivo dos números, no commit que o mudou por último."""
+    from chiocca.v2.investigacao import AVISO
+
+    n = _le(DESTINO)
+    return {
+        "titulo": {lang: autopsia_pagina.titulo(n, lang) for lang in ("pt", "en")},
+        "data": n["data"],
+        "texto": {lang: texto_em_blocos.blocos(autopsia_pagina.texto(n, CITADOS, lang)) for lang in ("pt", "en")},
+        "numeros": {"arquivo": autopsia_pagina.NUMEROS, "commit": autopsia_pagina.COMMIT_DOS_NUMEROS},
+        "aviso": AVISO,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     comandos = ap.add_subparsers(dest="comando", required=True)
     um = comandos.add_parser("numeros")
     um.add_argument("--pdfs", type=Path, required=True, help="a pasta dos fatos relevantes no chiocca-dados-privados")
-    dois = comandos.add_parser("pagina")
-    dois.add_argument("pasta", type=Path)
-    dois.add_argument("--commit", required=True, help="o commit de onde a página é feita")
     a = ap.parse_args(argv)
-    if a.comando == "numeros":
-        DESTINO.write_text(json.dumps(numeros(a.pdfs), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"gravado: {DESTINO.relative_to(RAIZ).as_posix()}")
-        return 0
-    for nome in autopsia_pagina.escreve(_le(DESTINO), CITADOS, a.pasta, a.commit):
-        print(nome)
+    DESTINO.write_text(json.dumps(numeros(a.pdfs), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"gravado: {DESTINO.relative_to(RAIZ).as_posix()}")
     return 0
 
 

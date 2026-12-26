@@ -534,11 +534,65 @@ class EstadoDoChioccaApi(Modelo):
     estudo_1: dict[str, Any]
     estudo_2: dict[str, Any]
     teste_exploratorio: dict[str, str | int]
+    candidatas_a_sinal_novo: dict[str, Any]
     regras: list[RegraComSelo]
     datas: list[DataDoEstado]
     selos: list[Literal["em_teste", "exploratorio", "testado"]]
     documentos: dict[Idioma, dict[str, str]]
     fontes: dict[str, str]
+    aviso: dict[Idioma, str]
+
+
+class TrechoDoTexto(Modelo):
+    texto: str
+    forte: bool
+    enfase: bool
+    link: str | None
+
+
+class ColunaDoTexto(Modelo):
+    trechos: list[TrechoDoTexto]
+    numero: bool
+
+
+class TituloDoTexto(Modelo):
+    tipo: Literal["titulo"]
+    nivel: Literal[1, 2]
+    trechos: list[TrechoDoTexto]
+
+
+class ParagrafoDoTexto(Modelo):
+    tipo: Literal["paragrafo"]
+    trechos: list[TrechoDoTexto]
+
+
+class ListaDoTexto(Modelo):
+    tipo: Literal["lista"]
+    itens: list[list[TrechoDoTexto]]
+
+
+class TabelaDoTexto(Modelo):
+    tipo: Literal["tabela"]
+    colunas: list[ColunaDoTexto]
+    linhas: list[list[list[TrechoDoTexto]]]
+
+
+class ResumoDoTexto(Modelo):
+    tipo: Literal["resumo"]
+    blocos: list[ParagrafoDoTexto | ListaDoTexto]
+
+
+BlocoDoTexto = TituloDoTexto | ParagrafoDoTexto | ListaDoTexto | TabelaDoTexto | ResumoDoTexto
+
+
+class AutopsiaApi(Modelo):
+    """A autópsia da Americanas (decisão de Roberto de 25/12/2026): o texto em blocos, nas duas línguas, com o arquivo
+    versionado de onde os números saem (`chiocca.v2.autopsia`)."""
+
+    titulo: dict[Idioma, str]
+    data: str
+    texto: dict[Idioma, list[BlocoDoTexto]]
+    numeros: dict[str, str]
     aviso: dict[Idioma, str]
 
 

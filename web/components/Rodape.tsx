@@ -1,8 +1,8 @@
 "use client";
 
 // Rodapé de todas as telas: o aviso completo (o destino do "Saiba mais" do aviso curto do celular), a licença dos dados
-// com o pedido para avisar de erros (decisão de Roberto de 25/12/2026) e os links para a página "Estado do Chiocca", o
-// repositório e a ficha do motor, na língua escolhida.
+// com o pedido para avisar de erros (decisão de Roberto de 25/12/2026) e os links para a página "Estado do Chiocca", a
+// autópsia da Americanas, o repositório e a ficha do motor, na língua escolhida.
 import Link from "next/link";
 import { AVISO } from "@/lib/contrato.mjs";
 import { useIdioma } from "@/lib/idioma";
@@ -42,6 +42,7 @@ export default function Rodape() {
       <div className="wrap rodape">
         <span>Chiocca</span>
         <Link href="/estado-do-chiocca">{t.nav_estado}</Link>
+        <Link href="/autopsia-da-americanas">{t.nav_autopsia}</Link>
         <a href={GITHUB} rel="noopener noreferrer" target="_blank">
           {t.rodape_repositorio} ↗
         </a>

@@ -168,14 +168,16 @@ export function validaComoTestado(c) {
  * estudo 1. A regra que não está num teste pré-registrado (selo "exploratorio") nunca gera alerta. */
 export function validaEstado(e) {
   const problemas = [];
-  if (!tem(e, ["invariante", "reproducao_do_estudo_1", "estudo_1", "estudo_2", "teste_exploratorio", "regras", "datas",
-    "selos", "aviso"], "estado", problemas)) return problemas;
+  if (!tem(e, ["invariante", "reproducao_do_estudo_1", "estudo_1", "estudo_2", "teste_exploratorio",
+    "candidatas_a_sinal_novo", "regras", "datas", "selos", "aviso"], "estado", problemas)) return problemas;
   tem(e.estudo_1, ["acertados", "acertaveis", "esperado_ao_acaso", "p_ao_acaso", "taxa_de_alerta_nao_financeiras",
     "alarmes_por_acerto_nf", "regra_boba"], "estado.estudo_1", problemas);
   tem(e.estudo_2, ["exercicios", "ano_das_demonstracoes_seguintes", "lista_lacrada_em",
     "republicacoes_vistas_antes_do_lacre", "simulacao"], "estado.estudo_2", problemas);
   tem(e.teste_exploratorio, ["data", "empresa_anos", "primeiro_exercicio", "ultimo_exercicio"],
     "estado.teste_exploratorio", problemas);
+  tem(e.candidatas_a_sinal_novo, ["data", "por_extenso", "primeiro_exercicio", "ultimo_exercicio"],
+    "estado.candidatas_a_sinal_novo", problemas);
   if (!Array.isArray(e.regras) || e.regras.length !== 4) problemas.push("estado: as quatro regras do estudo 1");
   else
     for (const r of e.regras) {
@@ -186,6 +188,51 @@ export function validaEstado(e) {
   if (!Array.isArray(e.datas) || e.datas.some((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d.data ?? "")))
     problemas.push("estado: datas fora do formato");
   avisoOk(e.aviso, problemas, "estado");
+  return problemas;
+}
+
+const TIPOS_DE_BLOCO = {
+  titulo: ["nivel", "trechos"], paragrafo: ["trechos"], lista: ["itens"], tabela: ["colunas", "linhas"], resumo: ["blocos"],
+};
+
+/** Os blocos de um texto (chiocca/v2/texto_em_blocos.py): só tipos conhecidos, as linhas de cada tabela com o número de
+ * colunas dela e links só de internet. Devolve a sequência dos tipos, para comparar as duas línguas. */
+function tiposDosBlocos(blocos, onde, problemas) {
+  if (!Array.isArray(blocos)) {
+    problemas.push(`${onde}: não é uma lista de blocos`);
+    return [];
+  }
+  return blocos.map((b, i) => {
+    const aqui = `${onde}[${i}]`;
+    const chaves = TIPOS_DE_BLOCO[b?.tipo];
+    if (!chaves) {
+      problemas.push(`${aqui}: tipo desconhecido`);
+      return "?";
+    }
+    if (!tem(b, chaves, aqui, problemas)) return b.tipo;
+    if (b.tipo === "resumo") return `resumo(${tiposDosBlocos(b.blocos, aqui, problemas).join()})`;
+    if (b.tipo === "tabela" && b.linhas.some((l) => l.length !== b.colunas.length)) problemas.push(`${aqui}: linha com outro número de colunas`);
+    const trechos =
+      b.tipo === "tabela" ? [...b.colunas.map((c) => c.trechos), ...b.linhas.flat()].flat() : b.tipo === "lista" ? b.itens.flat() : b.trechos;
+    for (const x of trechos) {
+      if (!tem(x, ["texto", "forte", "enfase", "link"], aqui, problemas)) continue;
+      if (x.link !== null && !/^https?:\/\/\S+$/.test(x.link)) problemas.push(`${aqui}: link que não é de internet`);
+    }
+    return b.tipo;
+  });
+}
+
+/** A autópsia da Americanas (decisão de Roberto de 25/12/2026): o texto em blocos, com os mesmos blocos nas duas
+ * línguas, e o arquivo dos números, num commit. */
+export function validaAutopsia(a) {
+  const problemas = [];
+  if (!tem(a, ["titulo", "data", "texto", "numeros", "aviso"], "autopsia", problemas)) return problemas;
+  const [pt, en] = ["pt", "en"].map((i) => tiposDosBlocos(a.texto?.[i], `autopsia.${i}`, problemas));
+  if (!pt.length || pt.join() !== en.join()) problemas.push("autopsia: os blocos não são os mesmos nas duas línguas");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.data ?? "")) problemas.push("autopsia: data fora do formato");
+  if (!/^[0-9a-f]{40}$/.test(a.numeros?.commit ?? "") || !/^docs\/[\w.-]+\.json$/.test(a.numeros?.arquivo ?? ""))
+    problemas.push("autopsia: o arquivo dos números sem o caminho ou o commit");
+  avisoOk(a.aviso, problemas, "autopsia");
   return problemas;
 }
 

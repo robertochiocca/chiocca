@@ -1,35 +1,24 @@
-"""O texto da autópsia da Americanas, PT e EN, e a página da prévia (decisão de Roberto de 25/12/2026, item 6).
+"""O texto da autópsia da Americanas, PT e EN (decisão de Roberto de 25/12/2026): a página do site em
+`/autopsia-da-americanas/`.
 
 Tudo sai de `docs/autopsia_americanas_numeros.json` (`python -m chiocca.v2.autopsia numeros`): nenhum número é escrito à
 mão aqui, salvo os quatro que só os fatos relevantes trazem (`autopsia.CITADOS`), conferidos com os documentos. O que o
 texto fixo afirma tem de valer nos números: se eles mudarem e o desmentirem, a página não sai (`desmentidos`).
 
-O texto é um Markdown simples (títulos, parágrafos, listas, tabelas, negrito, itálico e links), e `html_do_texto` o
-passa para a página: um arquivo por idioma, sem JavaScript, com as cores e as letras do site, tiradas do CSS dele.
+O texto é um Markdown simples (títulos, parágrafos, listas, tabelas, negrito, itálico e links). A rota
+`/api/v1/autopsia-da-americanas` o devolve em blocos (`chiocca.v2.texto_em_blocos`), que o site desenha.
 """
 
 from __future__ import annotations
 
-import html
-import re
-import shutil
 from collections.abc import Mapping, Sequence
 from datetime import date
-from pathlib import Path
 from typing import Any
 
 from chiocca import formato
-from chiocca.base import RAIZ
-from chiocca.v2.investigacao import AVISO
 
-PREVIA_DE = "2026-12-25"
-CSS_DO_SITE = RAIZ / "web" / "app" / "globals.css"
-FONTES = RAIZ / "web" / "fontes"
-ARQUIVOS_DAS_FONTES = ("inter-400.woff2", "inter-600.woff2", "inter-700.woff2", "chiocca-serif-600.woff2",
-                       "chiocca-serif-700.woff2", "OFL-Inter.txt", "OFL-SourceSerif4.txt")  # fmt: skip
-GITHUB = "https://github.com/robertochiocca/chiocca"
-ODBL = "https://opendatacommons.org/licenses/odbl/"
 NUMEROS = "docs/autopsia_americanas_numeros.json"
+COMMIT_DOS_NUMEROS = "f07e94108671523c5f7db016a77798c4bf1f2825"  # o último que mudou esse arquivo: o link não muda
 DOCUMENTO = (
     "http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&NumeroSequencialDocumento={}"
 )
@@ -162,7 +151,7 @@ def texto(n: Mapping[str, Any], citados: Mapping[str, float], lang: str) -> str:
     if lang == "pt":
         return f"""# {titulo(n, lang)}
 
-*Prévia de {d(PREVIA_DE)}, fora do site oficial e à espera de aprovação. Um alerta diz onde olhar; não é acusação.*
+*Um alerta diz onde olhar; não é acusação.*
 
 Em {data_do(revelacao)}, a Americanas comunicou ao mercado "inconsistências em lançamentos contábeis" de cerca de {citado["inconsistencias"]}. Este texto volta a {na_data}, mais de {meses} meses antes, e mostra só o que já era público naquele dia. O que mudou depois vem separado. As contas foram feitas em 2026, e as regras do motor foram escritas com o caso já conhecido: ninguém recebeu este alerta na época.
 
@@ -242,14 +231,14 @@ Com os números refeitos, o M-score ficaria em {x(refeitos["mscore"], 2)} (em al
 ## 6. O que o Chiocca viu e o que não viu
 
 - **Viu:** um sinal em alerta mais de {meses} meses antes do fato relevante de {data_do(revelacao)}, e contas a receber que cresciam bem mais que a receita, com ou sem a fusão.
-- **Acertou por outro motivo.** O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa. Ele disparou principalmente pela receita e pelas contas a receber, em parte por causa da fusão.
+- **Acertou por outro motivo.** O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa e pela piora na qualidade dos ativos. Ele disparou principalmente pela receita e pelas contas a receber, em parte por causa da fusão.
 - **Não viu a dívida.** A companhia escreveu depois que a contabilização desses financiamentos "não permitiu a correta determinação do grau de endividamento da Companhia ao longo do tempo" (fato relevante de {data_do(propaganda)}). Os sinais de fornecedores e de juro ficaram quietos, como o pré-registro do estudo 1 previa.
 - **Não disse o tamanho nem o começo do problema.** A companhia, ainda como B2W, já tinha ficado em alerta {em_alerta}: um alerta que quase nunca apaga ajuda pouco.
 - **Um caso não prova que o motor funciona.** No estudo 1, ele acertou {acertou["acertados"]} de {acertou["acertaveis"]} casos, e o acaso acertaria {acaso}.
 """  # noqa: E501
     return f"""# {titulo(n, lang)}
 
-*Preview of {d(PREVIA_DE)}, outside the official site and awaiting approval. An alert says where to look; it is not an accusation.*
+*An alert says where to look; it is not an accusation.*
 
 On {data_do(revelacao)}, Americanas told the market about "inconsistencies" in accounting entries of about {citado["inconsistencias"]}. This text goes back to {na_data}, more than {meses} months earlier, and shows only what was already public on that day. What changed later comes separately. The calculations were made in 2026, and the engine's rules were written with the case already known: nobody received this alert at the time.
 
@@ -329,232 +318,8 @@ With the restated numbers, the M-score would be {x(refeitos["mscore"], 2)} (in a
 ## 6. What Chiocca saw and what it did not
 
 - **It saw** one signal in alert more than {meses} months before the material fact of {data_do(revelacao)}, and receivables growing far more than revenue, with or without the merger.
-- **It was right for another reason.** The pre-registration expected the M-score to fire because of net income that had not turned into cash. It fired mainly because of revenue and receivables, partly because of the merger.
+- **It was right for another reason.** The pre-registration expected the M-score to fire because of net income that had not turned into cash and because of a decline in asset quality. It fired mainly because of revenue and receivables, partly because of the merger.
 - **It did not see the debt.** The company later wrote that the accounting of these financings "did not allow the correct determination of the Company's indebtedness level over time" (material fact of {data_do(propaganda)}). The supplier and interest signals stayed quiet, as study 1's pre-registration predicted.
 - **It did not say how large the problem was or when it began.** The company, then still B2W, had already been in alert {em_alerta}: an alert that almost never goes out helps little.
 - **One case does not prove that the engine works.** In study 1 it got {acertou["acertados"]} of {acertou["acertaveis"]} cases right, and chance would get {acaso}.
 """  # noqa: E501
-
-
-# ----------------------------------------------------------------------------------------------------------------------
-# A página
-
-_SEM_QUEBRA = (
-    (re.compile(r"R\$ (?=\d)"), "R$\u00a0"),
-    (re.compile(r"(?<=\d) (?=(?:bilh|milh|billion|million|dias|days|pontos?\b|points?\b|vezes|times))"), "\u00a0"),
-    (re.compile(r"CDI \+ (?=\d)"), "CDI\u00a0+\u00a0"),
-)
-
-
-def _linha(t: str) -> str:
-    """Uma linha do texto em HTML: o que veio dos números é escapado, e só negrito, itálico e links viram marcação."""
-    for padrao, troca in _SEM_QUEBRA:
-        t = padrao.sub(troca, t)
-    t = html.escape(t, quote=False)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s\"]+)\)", r'<a href="\2" rel="noopener noreferrer">\1</a>', t)
-    t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
-    return re.sub(r"\*([^*]+)\*", r"<em>\1</em>", t)
-
-
-def _celulas(linha: str) -> list[str]:
-    return [c.strip() for c in linha.strip().strip("|").split("|")]
-
-
-def _tabela(linhas: Sequence[str]) -> str:
-    """A tabela. A de texto (nenhuma coluna de número) vira uma lista de fichas na tela estreita: a primeira célula é o
-    título, a segunda vem sem rótulo e as outras, com o nome da coluna antes."""
-    cabeca, lados, corpo = _celulas(linhas[0]), _celulas(linhas[1]), [_celulas(x) for x in linhas[2:]]
-    if any(len(x) != len(cabeca) for x in (lados, *corpo)):
-        raise ValueError("tabela com linhas de tamanhos diferentes")
-    direita = [x.endswith(":") for x in lados]
-    classes = [' class="num"' if x else "" for x in direita]
-    fichas = "" if any(direita) else ' class="fichas"'
-    fora = [f'<table role="table"{fichas}>', '<thead role="rowgroup"><tr role="row">']
-    fora += [f'<th role="columnheader" scope="col"{k}>{_linha(c)}</th>' for k, c in zip(classes, cabeca, strict=True)]
-    fora += ["</tr></thead>", '<tbody role="rowgroup">']
-    for x in corpo:
-        celulas = "".join(
-            f'<td role="cell"{k} data-rotulo="{html.escape(rotulo if rotulo.endswith("?") else rotulo + ":")}">'
-            f"{_linha(c)}</td>"
-            for k, rotulo, c in zip(classes, cabeca, x, strict=True)
-        )
-        fora.append(f'<tr role="row">{celulas}</tr>')
-    return "\n".join([*fora, "</tbody></table>"])
-
-
-def html_do_texto(t: str) -> str:
-    """O Markdown simples do texto em HTML."""
-    fora = []
-    for bloco in re.split(r"\n\s*\n", t.strip()):
-        linhas = bloco.split("\n")
-        if all(x.startswith(">") for x in linhas):
-            dentro = html_do_texto("\n".join(x[1:].removeprefix(" ") for x in linhas))
-            fora.append(f'<div class="resumo">\n{dentro}\n</div>')
-        elif titulo_ := re.fullmatch(r"(#{1,2}) (.+)", bloco):
-            nivel = len(titulo_.group(1))
-            fora.append(f"<h{nivel}>{_linha(titulo_.group(2))}</h{nivel}>")
-        elif linhas[0].startswith("|"):
-            fora.append(_tabela(linhas))
-        elif all(x.startswith("- ") for x in linhas):
-            fora.append("<ul>\n" + "\n".join(f"<li>{_linha(x[2:])}</li>" for x in linhas) + "\n</ul>")
-        elif len(linhas) == 1:
-            fora.append(f"<p>{_linha(bloco)}</p>")
-        else:
-            raise ValueError(f"bloco que a página não sabe escrever: {linhas[0][:60]!r}")
-    return "\n".join(fora)
-
-
-def _do_css_do_site(pasta_das_fontes: str) -> str:
-    """As fontes e as cores do site, do CSS dele; o tema escuro segue a preferência do aparelho."""
-    css = CSS_DO_SITE.read_text(encoding="utf-8")
-    fontes = [f.replace("../fontes/", pasta_das_fontes) for f in re.findall(r"@font-face\{[^}]*\}", css)]
-    claro, escuro = (re.search(p, css, re.S | re.M) for p in (r"^:root\{(.*?)^\}", r'^\[data-theme="dark"\]\{(.*?)^\}'))
-    if len(fontes) != 5 or not claro or not escuro:
-        raise ValueError("o CSS do site mudou: confira as fontes e as cores da página")
-    cores = [":root{" + claro.group(1) + "}", "@media (prefers-color-scheme:dark){:root{" + escuro.group(1) + "}}"]
-    return "\n".join([*fontes, *(re.sub(r"\s*\n\s*", "", re.sub(r"/\*.*?\*/", "", c, flags=re.S)) for c in cores)])
-
-
-CSS = """
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;color-scheme:light dark}
-body{background:var(--card);color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.6;
-  -webkit-font-smoothing:antialiased;padding-bottom:64px}
-.wrap{max-width:780px;margin:0 auto;padding:0 16px}
-a{color:var(--ink);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
-.topo{background:var(--faixa);color:var(--faixa-texto);border-bottom:1px solid var(--cinza-borda)}
-.topo :focus-visible{outline-color:var(--faixa-texto)}
-.topo .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
-.topo a{color:var(--faixa-texto);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px}
-.logo{font-family:var(--serif);font-weight:700;font-size:1.08rem;gap:.45em}
-.ovo{display:inline-block;width:.8em;height:1em;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:currentColor}
-.idiomas{display:flex;border:1px solid var(--faixa-texto);border-radius:var(--radius)}
-.idiomas a{min-width:46px;font-weight:600}
-.idiomas a[aria-current]{background:var(--faixa-texto);color:var(--faixa)}
-.aviso{background:var(--paper);border-bottom:1px solid var(--line);font-size:.8rem;line-height:1.35;padding:6px 0}
-h1,h2{font-family:var(--serif);font-weight:600;line-height:1.25}
-h1{font-size:2rem;margin:36px 0 12px}
-h2{font-size:1.35rem;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
-p{margin:12px 0}
-p>em:only-child{color:var(--ink-2);font-size:.92rem}
-ul{padding-left:20px;margin:12px 0}
-li{margin:8px 0}
-.resumo{background:var(--paper);border-left:4px solid var(--ink);padding:14px 18px;margin:20px 0}
-.resumo p,.resumo ul{margin:0}
-table{border-collapse:collapse;width:100%;font-size:.92rem;margin:16px 0}
-th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
-thead th{border-bottom:2px solid var(--ink);font-weight:600}
-.num{text-align:right;white-space:nowrap;padding-right:0;padding-left:10px}
-footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0;color:var(--ink-2);font-size:.88rem}
-footer p{margin:6px 0}
-.faixa-previa{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--card);text-align:center;
-  font-weight:600;font-size:.9rem;line-height:1.3;padding:8px 16px}
-@media (max-width:640px){
-  h1{font-size:1.55rem;margin-top:26px}
-  h2{font-size:1.2rem}
-  .fichas,.fichas tbody,.fichas tr,.fichas td{display:block}
-  .fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .fichas tr{border-bottom:1px solid var(--line);padding:10px 0}
-  .fichas td{border:0;padding:2px 0}
-  .fichas td:first-child{font-weight:600}
-  .fichas td:nth-child(n+3)::before{content:attr(data-rotulo) " ";color:var(--ink-2)}
-}
-@media (max-width:380px){table{font-size:.8rem}.num{padding-left:6px}}
-@media print{.faixa-previa{position:static}body{padding-bottom:0}}
-"""
-POLITICA = "default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'"
-MOLDURA: dict[str, dict[str, str]] = {
-    "pt": {
-        "codigo": "pt-BR",
-        "idioma": "Idioma",
-        "inicio": "Chiocca: o site oficial",
-        "aviso": "Aviso",
-        "previa": "Prévia, não é o site oficial: um texto à espera de aprovação.",
-        "resumo": "O que o Chiocca mostra com o que era público em {data}, e o que mudou depois.",
-        "licenca": 'Dados abertos da CVM, sob a licença <a href="{odbl}">ODbL</a>. Achou um erro? '
-        '<a href="{github}/issues">Abra uma Issue no GitHub</a>.',
-        "fonte": 'Os números saem de <a href="{fonte}">um arquivo público</a>, com a lista das fontes, e são '
-        "conferidos por testes.",
-    },
-    "en": {
-        "codigo": "en",
-        "idioma": "Language",
-        "inicio": "Chiocca: the official site",
-        "aviso": "Notice",
-        "previa": "Preview, not the official site: a text awaiting approval.",
-        "resumo": "What Chiocca shows with what was public on {data}, and what changed later.",
-        "licenca": 'CVM open data, under the <a href="{odbl}">ODbL</a> license. Found an error? '
-        '<a href="{github}/issues">Open an issue on GitHub</a>.',
-        "fonte": 'The numbers come from <a href="{fonte}">a public file</a>, with the list of sources, and are '
-        "checked by tests.",
-    },
-}
-
-
-def pagina(n: Mapping[str, Any], citados: Mapping[str, float], lang: str, commit: str) -> str:
-    """A página inteira no idioma, com o endereço dos números no commit de onde ela foi feita."""
-    raiz = "" if lang == "pt" else "../"
-    t = MOLDURA[lang]
-    outros = "\n".join(
-        f'<a href="{endereco}" lang="{MOLDURA[x]["codigo"]}" hreflang="{MOLDURA[x]["codigo"]}"{atual}>{x.upper()}</a>'
-        for x, endereco, atual in (
-            ("pt", raiz or "./", ' aria-current="page"' if lang == "pt" else ""),
-            ("en", "./" if raiz else "en/", ' aria-current="page"' if lang == "en" else ""),
-        )
-    )
-    rodape = "\n".join(
-        f"<p>{t[k].format(odbl=ODBL, github=GITHUB, fonte=f'{GITHUB}/blob/{commit}/{NUMEROS}')}</p>"
-        for k in ("licenca", "fonte")
-    )
-    return f"""<!DOCTYPE html>
-<html lang="{t["codigo"]}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="{POLITICA}">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>{html.escape(titulo(n, lang))} · Chiocca</title>
-<meta name="description" content="{html.escape(t["resumo"].format(data=dia(n["data"], lang)))}">
-<style>
-{_do_css_do_site(f"{raiz}fontes/")}
-{CSS.strip()}
-</style>
-</head>
-<body>
-<header class="topo"><div class="wrap">
-<a class="logo" href="{raiz}../" aria-label="{t["inicio"]}"><span class="ovo" aria-hidden="true"></span>Chiocca</a>
-<nav class="idiomas" aria-label="{t["idioma"]}">
-{outros}
-</nav>
-</div></header>
-<div class="aviso" role="note"><div class="wrap"><strong>{t["aviso"]}:</strong> {html.escape(AVISO[lang])}</div></div>
-<main class="wrap">
-{html_do_texto(texto(n, citados, lang))}
-</main>
-<footer><div class="wrap">
-{rodape}
-</div></footer>
-<div class="faixa-previa" role="note">{t["previa"]}</div>
-</body>
-</html>
-"""
-
-
-def escreve(n: Mapping[str, Any], citados: Mapping[str, float], pasta: Path, commit: str) -> list[str]:
-    """Escreve a prévia em `pasta` e devolve os arquivos, com o caminho a partir dela. A pasta só pode ter a prévia."""
-    paginas = {"index.html": pagina(n, citados, "pt", commit), "en/index.html": pagina(n, citados, "en", commit)}
-    fontes = {f"fontes/{a}": FONTES / a for a in ARQUIVOS_DAS_FONTES}
-    esperados = sorted([*paginas, *fontes])
-    a_mais = [p for p in pasta.rglob("*") if p.is_file() and p.relative_to(pasta).as_posix() not in esperados]
-    if a_mais:
-        raise SystemExit(f"{pasta} tem {len(a_mais)} arquivos que não são da prévia da autópsia")
-    for nome, conteudo in paginas.items():
-        (pasta / nome).parent.mkdir(parents=True, exist_ok=True)
-        (pasta / nome).write_text(conteudo, encoding="utf-8")
-    (pasta / "fontes").mkdir(exist_ok=True)
-    for nome, origem in fontes.items():
-        shutil.copyfile(origem, pasta / nome)
-    return esperados

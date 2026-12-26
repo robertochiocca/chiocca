@@ -3,8 +3,8 @@
 // Página inicial (Fase E2, com a mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026): o título, com a
 // frase do tema do projeto (decisão de Roberto de 25/12/2026); a busca
 // (só por nome, código CVM ou CNPJ, em ordem alfabética, sem nenhum sinal), com a nota da demonstração; "O que é um
-// alerta, em 30 segundos", em três passos; "Comece por aqui", com um exemplo em um clique, a investigação na época, o
-// resultado do motor e o caminho para o método; e as companhias da demonstração em ordem alfabética pelo nome do caso
+// alerta, em 30 segundos", em três passos; "Comece por aqui", com um exemplo em um clique, a investigação na época (com
+// o caminho para a autópsia da Americanas), o resultado do motor e o caminho para o método; e as companhias da demonstração em ordem alfabética pelo nome do caso
 // no gabarito, com o tipo do caso, a data pública e o período afetado (e a etiqueta de caso anterior a 2010), nunca o
 // resultado dos sinais.
 // Os números vêm dos JSONs (rota da demonstração e "Como o motor foi testado").
@@ -20,6 +20,8 @@ import { fmt, TIPOS_DE_CASO } from "@/lib/textos";
 import type { Busca, ComoTestado, Demonstracao, EmpresaDaDemonstracao } from "@/lib/tipos";
 
 const PRIMEIRAS = 10;
+/** O código CVM da Americanas: o cartão "Na época" leva à autópsia dela, se o exemplo for esse caso. */
+const AMERICANAS = "20990";
 
 function LinhaDaLista({ e }: { e: EmpresaDaDemonstracao }) {
   const { idioma, t } = useIdioma();
@@ -166,6 +168,11 @@ export default function PaginaInicial() {
               <Link className="botao leve" href={`/investigacao?cd=${d.cd_cvm}&ex=${d.exercicio}&data=${d.na_epoca}`}>
                 {t.abrir_investigacao}
               </Link>
+              {d.cd_cvm === AMERICANAS && (
+                <p>
+                  <Link href="/autopsia-da-americanas">{t.epoca_autopsia}</Link>
+                </p>
+              )}
             </article>
             {testado && (
               <article className="cartao cartao-comece">

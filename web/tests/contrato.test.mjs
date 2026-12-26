@@ -8,6 +8,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import {
   AVISO,
+  validaAutopsia,
   validaBusca,
   validaComoTestado,
   validaDemonstracao,
@@ -38,6 +39,7 @@ test("as respostas da API geradas pelo Python seguem o contrato da interface", (
   assert.deepEqual(validaInvestigacao(ler("contrato", "investigacao.json")), []);
   assert.deepEqual(validaComoTestado(ler("contrato", "como_testado.json")), []);
   assert.deepEqual(validaEstado(ler("contrato", "estado.json")), []);
+  assert.deepEqual(validaAutopsia(ler("contrato", "autopsia.json")), []);
   assert.deepEqual(validaDemonstracao(ler("contrato", "demonstracao.json")), []);
   for (const e of ["erro_lacre", "erro_data"]) assert.deepEqual(validaErro(ler("contrato", `${e}.json`)), [], e);
   assert.equal(ler("contrato", "erro_lacre.json").erro, "exercicio_lacrado");
@@ -67,6 +69,21 @@ test("a demonstração lista o caso, nunca o resultado dos sinais, e sempre em o
   assert.ok(validaDemonstracao(comPercentil).some((p) => p.includes("percentil")));
   const fora = { ...d, empresas: [{ ...d.empresas[0], nome_do_caso: "Zeta" }, { ...d.empresas[0], nome_do_caso: "Alfa" }] };
   assert.ok(validaDemonstracao(fora).some((p) => p.includes("alfabética")));
+});
+
+test("a autópsia: os mesmos blocos nas duas línguas, só tipos conhecidos e links de internet", () => {
+  const a = ler("contrato", "autopsia.json");
+  const com = (muda) => {
+    const c = JSON.parse(JSON.stringify(a));
+    muda(c);
+    return validaAutopsia(c);
+  };
+  assert.ok(com((c) => c.texto.en.pop()).some((p) => p.includes("não são os mesmos")));
+  assert.ok(com((c) => (c.texto.pt[3].tipo = "html")).some((p) => p.includes("tipo desconhecido")));
+  assert.ok(com((c) => (c.texto.pt[1].trechos[0].link = "javascript:alert(1)")).some((p) => p.includes("link")));
+  assert.ok(com((c) => c.texto.pt.find((b) => b.tipo === "tabela").linhas[0].pop()).some((p) => p.includes("colunas")));
+  assert.ok(com((c) => (c.numeros.commit = "main")).some((p) => p.includes("commit")));
+  assert.ok(com((c) => (c.aviso.pt = "outro")).some((p) => p.includes("aviso fixo")));
 });
 
 test("o contrato recusa o que a regra recusa", () => {

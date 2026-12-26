@@ -8,11 +8,12 @@ cada um desses exercícios cuja DFP já tinha sido entregue até ela. Companhia 
 2010 a 2023 (ou não está informado) entra só com 31/12/2024 e o último exercício entregue até essa data.
 
 Os arquivos são a própria saída da API (`chiocca.v2.api`, chamada em processo, com o modo demonstração ligado), nas
-duas línguas: a investigação em JSON e em PDF, a empresa na data, "como o motor foi testado" e, num arquivo próprio,
-o selo de cada regra e os números da página "Estado do Chiocca" (`estado-do-chiocca.json`). O `indice.json` é a
-rota /api/v1/demonstracao (`chiocca.v2.demonstracao`): em ordem alfabética, as companhias com o caso do gabarito,
-os nomes conhecidos até 31/12/2024 (para a busca por nome), as datas com o rótulo de cada uma e os destaques da
-página inicial; o plano da geração sai dela.
+duas línguas: a investigação em JSON e em PDF, a empresa na data, "como o motor foi testado" e, cada um num arquivo
+próprio, o selo de cada regra com os números da página "Estado do Chiocca" (`estado-do-chiocca.json`) e o texto da
+autópsia da Americanas (`autopsia-da-americanas.json`). O `indice.json` é a rota /api/v1/demonstracao
+(`chiocca.v2.demonstracao`): em ordem alfabética, as companhias com o caso do gabarito, os nomes conhecidos até
+31/12/2024 (para a busca por nome), as datas com o rótulo de cada uma e os destaques da página inicial; o plano da
+geração sai dela.
 Um teste confere que os arquivos são iguais à saída da API para as mesmas entradas. As investigações saem sem
 carimbo de tempo (decisão de 12/11/2026): a data da geração e o commit ficam no manifesto.json, e duas gerações do
 mesmo conteúdo dão os mesmos bytes (o histórico do gh-pages só cresce com o que mudou).
@@ -45,6 +46,7 @@ from chiocca.v2.lacre import DATA_REFERENCIA_MAXIMA, DATA_REFERENCIA_MINIMA, ULT
 DESTINO = base.RAIZ / "web" / "public" / "demo"
 LINGUAS = ("pt", "en")
 ESTADO = "estado-do-chiocca.json"  # o arquivo próprio do selo e da página Estado do Chiocca (decisão 5 de 24/12/2026)
+AUTOPSIA = "autopsia-da-americanas.json"  # a autópsia como página do site (decisão de Roberto de 25/12/2026)
 PRIMEIRO = 2010
 Plano = dict[str, dict[str, list[int]]]  # cd_cvm -> data -> exercícios
 
@@ -176,6 +178,7 @@ def gerar(destino: Path = DESTINO, processos: int = 1, fabrica: Callable[[], Any
     # próprio, sem mudar os JSON das investigações)
     estado = _json(c.get("/api/v1/estado-do-chiocca"))
     escritos.append((ESTADO, _grava(destino, ESTADO, estado)))
+    escritos.append((AUTOPSIA, _grava(destino, AUTOPSIA, _json(c.get("/api/v1/autopsia-da-americanas")))))
     # investigações, agrupadas por exercício e data
     grupos: dict[tuple[str, int], list[str]] = defaultdict(list)
     for cd, datas in plano_pronto.items():

@@ -1,5 +1,5 @@
-"""A autópsia da Americanas e a página da prévia (decisão de Roberto de 25/12/2026, item 6): os números saem do JSON, as
-frases dele estão no texto, as citações são as conferidas com os documentos, e a página fica fora do site oficial."""
+"""A autópsia da Americanas (decisões de Roberto de 25/12/2026): os números saem do JSON, as frases dele estão no texto,
+as citações são as conferidas com os documentos, e o texto vira uma página do site, em blocos, sem aviso de prévia."""
 
 from __future__ import annotations
 
@@ -13,12 +13,11 @@ import pytest
 
 from chiocca.base import RAIZ
 from chiocca.inventario_dados_brutos import _git
-from chiocca.v2 import autopsia, autopsia_pagina
+from chiocca.v2 import autopsia, autopsia_pagina, modelos
 from tests.test_v2_docs import AVISO_EN, AVISO_PT, numeros
 
 N: dict[str, Any] = json.loads(autopsia.DESTINO.read_text(encoding="utf-8"))
 TEXTO = {lang: autopsia_pagina.texto(N, autopsia.CITADOS, lang) for lang in ("pt", "en")}
-PAGINA = {lang: autopsia_pagina.pagina(N, autopsia.CITADOS, lang, "0" * 40) for lang in ("pt", "en")}
 AVISO = {"pt": AVISO_PT, "en": AVISO_EN}
 
 
@@ -114,11 +113,15 @@ def test_as_frases_decididas_por_roberto() -> None:
     ) in parte_2
     parte_6 = pt[pt.index("## 6. ") :].replace("**", "")
     assert (
-        "Acertou por outro motivo. O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa. "
-        "Ele disparou principalmente pela receita e pelas contas a receber, em parte por causa da fusão."
+        "Acertou por outro motivo. O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa e "
+        "pela piora na qualidade dos ativos. Ele disparou principalmente pela receita e pelas contas a receber, em "
+        "parte por causa da fusão."
     ) in parte_6
     assert 'found no mention of "risco sacado" (supplier finance)' in en[en.index("## 2. ") : en.index("## 3. ")]
-    assert "It was right for another reason." in en[en.index("## 6. ") :]
+    assert (
+        "It was right for another reason.** The pre-registration expected the M-score to fire because of net income "
+        "that had not turned into cash and because of a decline in asset quality. It fired mainly"
+    ) in en[en.index("## 6. ") :]
     assert "já tinha ficado em alerta em todos os exercícios de 2010 a 2020, menos o de 2018" in pt
     assert "had already been in alert in every fiscal year from 2010 to 2020 except 2018" in en
 
@@ -196,68 +199,41 @@ def test_a_conferencia_das_citacoes_acusa_o_que_nao_esta_no_documento() -> None:
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-# A página
+# A página do site
 
 
-@pytest.mark.parametrize("lang", ["pt", "en"])
-def test_a_pagina_e_previa_fora_dos_buscadores_e_sem_javascript(lang: str) -> None:
-    p = PAGINA[lang]
-    assert '<meta name="robots" content="noindex, nofollow">' in p and p.startswith("<!DOCTYPE html>")
-    assert "<script" not in p and "default-src 'none'" in p and "script-src" not in p
-    assert {"pt": "Prévia, não é o site oficial", "en": "Preview, not the official site"}[lang] in p
-    assert AVISO[lang] in p and f"/blob/{'0' * 40}/docs/autopsia_americanas_numeros.json" in p
-    assert f'<html lang="{ {"pt": "pt-BR", "en": "en"}[lang] }">' in p
-    assert {"pt": 'href="en/"', "en": 'href="../" lang="pt-BR"'}[lang] in p
-    assert p.count("<h1>") == 1 and p.count("<h2>") == 6 and p.count("<table") == 4 and p.count('class="fichas"') == 2
-    assert "**" not in p and not re.search(r"\]\(|\*\w", p[p.index("<main") : p.index("</main>")])
-    externos = {m for m in re.findall(r'(?:href|src)="(https?://[^/"]+)', p)}
-    assert externos <= {"http://www.rad.cvm.gov.br", "https://www.rad.cvm.gov.br", "https://github.com",
-                        "https://opendatacommons.org"}  # fmt: skip
-    assert not re.search(r"url\(\"?https?:", p)  # nada de fora é carregado
+def test_o_que_o_pre_registro_esperava_da_americanas() -> None:
+    """A frase de Roberto: o lucro que não virou caixa (TATA) e a qualidade dos ativos (AQI)."""
+    registro = (RAIZ / "docs" / "pre-registro.md").read_text(encoding="utf-8")
+    assert "espero que o M-score dispare em pelo menos um ano antes de 2023, puxado por TATA e AQI" in registro
+    somou = N["quanto_cada_indice_somou_ao_mscore"]
+    assert max(somou["TATA"], somou["AQI"]) < min(somou["SGI"], somou["DSRI"])
 
 
-def test_as_cores_e_as_letras_sao_as_do_site() -> None:
-    for lang, pasta in (("pt", "fontes/"), ("en", "../fontes/")):
-        assert PAGINA[lang].count("@font-face{") == 5 and f'url("{pasta}inter-400.woff2")' in PAGINA[lang]
-        assert (
-            "--preto:#0a0a0a" in PAGINA[lang]
-            and "@media (prefers-color-scheme:dark){:root{--preto:#f5f5f5" in PAGINA[lang]
-        )
-        cores = set(re.findall(r"#[0-9a-fA-F]{3,8}\b", PAGINA[lang]))
-        assert cores and all(len(set(re.findall("..", c[1:]))) == 1 for c in cores)  # só preto, branco e cinzas
+def test_a_rota_devolve_o_texto_em_blocos_sem_aviso_de_previa() -> None:
+    r = autopsia.dados_da_rota()
+    assert modelos.AutopsiaApi.model_validate(r).model_dump(mode="json") == r and r["aviso"] == AVISO
+    assert r["data"] == "2022-04-30" and r["titulo"]["pt"].startswith("Americanas: o que os balanços mostravam oito")
+    for lang, blocos in r["texto"].items():
+        tipos = [b["tipo"] for b in blocos]
+        assert tipos.count("tabela") == 4 and tipos.count("resumo") == 1
+        assert [b["nivel"] for b in blocos if b["tipo"] == "titulo"] == [1, *[2] * 6]
+        assert "".join(x["texto"] for x in blocos[0]["trechos"]) == r["titulo"][lang]
+        assert blocos[1]["trechos"][0] == {
+            "texto": {"pt": "Um alerta diz onde olhar; não é acusação.",
+                      "en": "An alert says where to look; it is not an accusation."}[lang],
+            "forte": False, "enfase": True, "link": None,
+        }  # fmt: skip
+        inteiro = json.dumps(blocos, ensure_ascii=False)
+        assert not re.search(r"prévia|preview|à espera|awaiting", inteiro, re.IGNORECASE) and "**" not in inteiro
+        externos = {re.sub(r"^(https?://[^/]+).*", r"\1", x) for x in re.findall(r'"link": "([^"]+)"', inteiro)}
+        assert externos == {"http://www.rad.cvm.gov.br", "https://www.rad.cvm.gov.br"}
 
 
-def test_na_tela_estreita_a_tabela_de_texto_vira_ficha_com_os_nomes_das_colunas() -> None:
-    p = PAGINA["pt"]
-    assert 'data-rotulo="Disparou?"><strong>Sim</strong></td>' in p and 'data-rotulo="Documento:"><a ' in p
-    assert ".fichas td:nth-child(n+3)::before{content:attr(data-rotulo)" in p
-
-
-def test_o_que_vem_dos_dados_e_escapado() -> None:
-    assert autopsia_pagina.html_do_texto('Um <script> & "aspas"') == '<p>Um &lt;script&gt; &amp; "aspas"</p>'
-    assert "<a " not in autopsia_pagina.html_do_texto("[x](javascript:alert(1))")
-    assert autopsia_pagina.html_do_texto("R$ 20 bilhões") == "<p>R$\u00a020\u00a0bilhões</p>"
-    with pytest.raises(ValueError, match="tamanhos diferentes"):
-        autopsia_pagina.html_do_texto("| a | b |\n| --- | --- |\n| 1 |")
-    with pytest.raises(ValueError, match="não sabe escrever"):
-        autopsia_pagina.html_do_texto("uma linha\noutra")
-
-
-def test_escreve_so_os_arquivos_da_previa(tmp_path: Path) -> None:
-    arquivos = autopsia_pagina.escreve(N, autopsia.CITADOS, tmp_path, "0" * 40)
-    no_disco = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("*") if p.is_file())
-    assert arquivos == no_disco and len(arquivos) == 9
-    assert (tmp_path / "index.html").read_text(encoding="utf-8") == PAGINA["pt"]
-    assert (tmp_path / "fontes" / "OFL-Inter.txt").read_bytes() == (RAIZ / "web/fontes/OFL-Inter.txt").read_bytes()
-    assert autopsia_pagina.escreve(N, autopsia.CITADOS, tmp_path, "1" * 40) == arquivos  # de novo, por cima
-    (tmp_path / "outro.html").write_text("x", encoding="utf-8")
-    with pytest.raises(SystemExit, match="não são da prévia"):
-        autopsia_pagina.escreve(N, autopsia.CITADOS, tmp_path, "0" * 40)
-
-
-def test_a_autopsia_nao_esta_no_site_oficial() -> None:
-    """O site oficial espera a aprovação de Roberto."""
-    for pasta in ("app", "components", "lib"):
-        for p in (RAIZ / "web" / pasta).rglob("*"):
-            if p.suffix in (".ts", ".tsx", ".mjs", ".js", ".css"):
-                assert "autopsia" not in p.read_text(encoding="utf-8").lower(), p
+def test_o_link_dos_numeros_abre_o_arquivo_de_agora() -> None:
+    """O link é por commit, para abrir desde já e não mudar: o arquivo nesse commit tem de ser o de agora."""
+    r = autopsia.dados_da_rota()["numeros"]
+    assert r["arquivo"] == autopsia.DESTINO.relative_to(RAIZ).as_posix()
+    no_commit = _git(RAIZ, "show", f"{r['commit']}:{r['arquivo']}")
+    assert no_commit is not None, "este clone não tem o commit dos números"
+    assert no_commit == autopsia.DESTINO.read_bytes()

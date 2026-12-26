@@ -34,6 +34,7 @@ export default function PaginaEstado() {
   const quando = Object.fromEntries(e.datas.map((x) => [x.id, x.data]));
   const e1 = e.estudo_1;
   const teste = e.teste_exploratorio;
+  const novas = e.candidatas_a_sinal_novo;
   const [a2, b2] = [e.estudo_2.exercicios[0], e.estudo_2.exercicios[e.estudo_2.exercicios.length - 1]];
   const c2 = e.estudo_2.ano_das_demonstracoes_seguintes;
   // Onde está cada selo hoje: as regras com ele, pelo grupo; nenhuma, "Nenhum alerta, hoje".
@@ -112,6 +113,14 @@ export default function PaginaEstado() {
             b: teste.ultimo_exercicio,
           })}
         </p>
+        <p>
+          {fmt(t.estado_nc_candidatas, {
+            d: d(novas.data),
+            v: novas.por_extenso[idioma],
+            a: novas.primeiro_exercicio,
+            b: novas.ultimo_exercicio,
+          })}
+        </p>
       </section>
 
       <section className="secao" aria-labelledby="titulo-em-teste">
@@ -130,7 +139,12 @@ export default function PaginaEstado() {
           <li>{t.estado_et_3}</li>
           <li>{t.estado_et_4}</li>
         </ul>
-        <p>{fmt(t.estado_et_sim, { p: pct(e.estudo_2.simulacao.as_duas_conclusoes_juntas, idioma, 0) })}</p>
+        <p>
+          {fmt(t.estado_et_sim, {
+            p: pct(e.estudo_2.simulacao.as_duas_conclusoes_juntas, idioma, 0),
+            q: pct(e.estudo_2.simulacao.com_a_regra_boba_tambem_ligada, idioma, 0),
+          })}
+        </p>
         <p>{fmt(t.estado_et_5, { d: d(quando.gabarito_parte_2), f: d(quando.ultimo_dia_dos_casos) })}</p>
       </section>
 

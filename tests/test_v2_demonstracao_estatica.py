@@ -78,6 +78,10 @@ def test_arquivos_estaticos_iguais_a_saida_da_api(
         # byte a byte, o mesmo que `gh_pages acrescentar-estado` grava na demonstração publicada
         assert (demo / "estado-do-chiocca.json").read_bytes() == gh_pages.conteudo_do_estado()
         assert {r["sinal"]: r["selo"] for r in estado["regras"]}["peso_nao_recorrente"] == "exploratorio"
+        # a autópsia da Americanas: arquivo próprio, a própria saída da rota (decisão de Roberto de 25/12/2026)
+        autopsia = json.loads((demo / "autopsia-da-americanas.json").read_text(encoding="utf-8"))
+        assert autopsia == c.get("/api/v1/autopsia-da-americanas").json()
+        assert (demo / "autopsia-da-americanas.json").read_bytes() == gh_pages.conteudo_da_autopsia()
     (e,) = indice["empresas"]
     assert e["rotulos_datas"] == {"2021-04-30": "exercicio_anterior", "2022-04-30": "periodo_afetado",
                                   "2024-12-31": "depois_da_revelacao"}  # fmt: skip

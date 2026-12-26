@@ -1,6 +1,6 @@
 # State of Chiocca: proposal for the page and the badge
 
-> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f). In the next reply, also of 2026-12-25, he gave three new sentences for the page and approved publishing them (section g).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
+> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f). In the next reply, also of 2026-12-25, he gave three new sentences for the page and approved publishing them (section g). On the evening of 2026-12-25, he gave two more, and the page of the Americanas autopsy (section h).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
 
 ## a) The page text
 
@@ -48,6 +48,8 @@ The rules, the cases, the lead time and the limits are in "How the engine was te
 
 In an exploratory test of 2026-12-25, with 5,623 company-years from 2010 to 2022, no link appeared between the alert and the restatements that reduce equity or net income. The test would only see a large effect.
 
+In an exploratory test of 2026-12-25, the best of three candidates for a new signal did not pass: from 2018 to 2022, it got fewer right than a random draw would get on average.
+
 #### What is under test
 
 Study 2 tests the same engine (v1), without any change, on fiscal years 2024 and 2025, which were left out of study 1. The list of alerts was sealed on 2026-11-21, and only its SHA-256 is public. The 2024 restatements were already public on that date. Two of them were seen in public documents during the search for cases, before the sealing, and none was computed. Those of 2025 only appear in the 2026 financial statements.
@@ -57,7 +59,7 @@ The test that decides what the product shows is study 2's secondary evaluation, 
 - If the result has both conclusions together, "positive association" and "the engine separates better than the naive rule", v1 stays as an alert, with the test's numbers alongside.
 - In any other result, v1 stops being an alert when the result is published. The signals stay visible as description, with this sentence: "It was not shown that the engine separates better than a simple leverage rule." There is an edge case: if the result is "the engine separates better than the naive rule" without "positive association", the sentence is different: "It was not shown that the companies in alert restate their financial statements more than the others."
 
-By the simulation made after the pre-registration, even if the companies in alert restate twice as often as the others, the chance that the two conclusions come out together is 24%. The most likely outcome is that v1 stops being an alert.
+By the simulation made after the pre-registration, even if the companies in alert restate twice as often as the others, the chance that the two conclusions come out together is 24%. If the naive rule also has a link of its own with the restatements, the chance is smaller: about 2% when its link is of the same size. The most likely outcome is that v1 stops being an alert.
 
 The primary evaluation, which is descriptive, comes after 2030-01-01, with the cases public by 2029-12-31, and does not change this rule. Study 2 also tests, separately, a second version of the engine (v2), which is not in the product.
 
@@ -97,7 +99,9 @@ An alert, not an accusation. Not investment advice.
 | 6 and 26.8 | `docs/resultados_numeros.json`: `acerto.acertados_boba` and `alarmes.nf_boba.inteiro.alarmes_por_acerto` |
 | 2026-11-21 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
 | 2026-12-25, 5,623 and 2010 to 2022 (the exploratory test) | `docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`: `execucao.fim`, `universo.empresa_anos` and `exercicios` |
+| 2026-12-25, three and 2018 to 2022 (the candidates for a new signal) | `docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`: `execucao.fim`, `escolha.medidas.celulas` and `medida.exercicios` |
 | twice and 24% | `docs/republicacoes_numeros.json`: `poder.simulacao.resultados`, `razao` and `as_duas_juntas`, in the row of the corrected rate of all restatements, with the naive rule without an effect of its own (the same as in item 1 of amendment 7) |
+| 2% | The same file, in the same row, with the naive rule with the same effect as the engine |
 | Two (2024 restatements seen) | `docs/estado_do_chiocca_datas.json`: `republicacoes_vistas_antes_do_lacre`, with the excerpt from amendment 7 of study 2's pre-registration |
 
 **The dates that were not in JSON** go into a JSON of their own, `docs/estado_do_chiocca_datas.json`, with each one's document, section and literal excerpt (Roberto's decision of 2026-12-24), and a test checks each excerpt in its document:
@@ -260,5 +264,15 @@ By Roberto's decision in the reply to the report of 2026-12-25, with the text gi
 - in "What is under test", the sentence on the 2024 restatements says how many were seen before the sealing and that none was computed, in place of "no one on the project computes or looks at them before the evaluation"; the [signal policy](signal-policy.md), section 5, has the same text;
 - in "What is not shown", the exploratory test [BR-EXP-002](lab/brazil/results/BR-EXP-002-v1.md);
 - in "What is under test", the chance that the two conclusions come out together, by the simulation of `python -m chiocca.v2.republicacoes`.
+
+Nothing else changes on the site with this publication.
+
+## h) The two new sentences of the evening of 2026-12-25 and the Americanas autopsy
+
+By Roberto's decision in the reply to the report of the evening of 2026-12-25, with the text given by Roberto:
+
+- in "What is not shown", the exploratory test [BR-EXP-003](lab/brazil/results/BR-EXP-003-v2.md), of the candidates for a new signal;
+- in "What is under test", beside the 24%, the smaller chance if the naive rule also has a link of its own with the restatements;
+- the Americanas autopsy goes from the preview to a page of the site, at `/autopsia-da-americanas/`, with one sentence changed: "The pre-registration expected the M-score to fire because of net income that had not turned into cash and because of a decline in asset quality."
 
 Nothing else changes on the site with this publication.

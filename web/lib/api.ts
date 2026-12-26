@@ -2,6 +2,7 @@
 // arquivos pré-gerados (public/demo/, saída da própria API para as mesmas entradas). Nos dois casos, cada resposta
 // passa pela mesma conferência do contrato (lib/contrato.mjs) antes de ir para a tela.
 import {
+  validaAutopsia,
   validaBusca,
   validaComoTestado,
   validaDemonstracao,
@@ -11,7 +12,18 @@ import {
   validaSaude,
 } from "./contrato.mjs";
 import { DATA_MAXIMA } from "./limites.mjs";
-import type { Busca, ComoTestado, Demonstracao, EmpresaNaData, ErroApi, EstadoDoChiocca, Idioma, Investigacao, Saude } from "./tipos";
+import type {
+  AutopsiaDaAmericanas,
+  Busca,
+  ComoTestado,
+  Demonstracao,
+  EmpresaNaData,
+  ErroApi,
+  EstadoDoChiocca,
+  Idioma,
+  Investigacao,
+  Saude,
+} from "./tipos";
 
 /** Demonstração estática: ligada no build por NEXT_PUBLIC_MODO_ESTATICO=1 (sem API rodando). */
 export const MODO_ESTATICO = process.env.NEXT_PUBLIC_MODO_ESTATICO === "1";
@@ -140,6 +152,10 @@ export const api = {
           throw e instanceof FalhaApi && e.status === 404 ? new FalhaApi(404, "fora_da_demonstracao", SEM_ARQUIVO) : e;
         })
       : pegar<EstadoDoChiocca>(`${BASE}/estado-do-chiocca`, validaEstado),
+  autopsia: () =>
+    MODO_ESTATICO
+      ? pegarDemo<AutopsiaDaAmericanas>("autopsia-da-americanas.json", validaAutopsia, SEM_ARQUIVO)
+      : pegar<AutopsiaDaAmericanas>(`${BASE}/autopsia-da-americanas`, validaAutopsia),
   pdf: (cd: string, exercicio: number, data: string, idioma: Idioma) =>
     MODO_ESTATICO
       ? `${DEMO}/investigacoes/${cd}/${exercicio}/${data}/${idioma}.pdf`

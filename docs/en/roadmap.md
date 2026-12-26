@@ -24,7 +24,7 @@ Chiocca exists to find accounting fraud. From here on: relentless in the search,
 | 6 | There were people's names in the history of `dados-brutos`. | Clean the history. | Clean. GitHub support still has to delete the old commits. |
 | 7 | Outsiders could not repeat the tests. | Tests pinned to the inventory's commit. | Done. |
 | 8 | The proof of the sealed lists depends on a Python environment that was not stored. | Store the environment and rehearse with study 1. | Stored in the private repository and rehearsed: 3,884 of 3,884 study 1 numbers equal, from these copies alone ([inventory](audit/raw-data-inventory.md)). |
-| 9 | There is too much process and nobody outside using it. | Fewer documents, autopsies of public cases and outside readers. | Roberto approved the first autopsy for a preview on 2026-12-25. It is on a separate page, outside search engines; the official site awaits his approval. |
+| 9 | There is too much process and nobody outside using it. | Fewer documents, autopsies of public cases and outside readers. | Roberto approved the first autopsy, of Americanas, for a preview and then for the official site, on 2026-12-25. |
 
 The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for v1.
 

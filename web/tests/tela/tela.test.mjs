@@ -32,6 +32,7 @@ const INV_2022 = "/investigacao/?cd=20990&ex=2021&data=2022-04-30";
 const EMPRESA = "/empresa/?cd=20990";
 const TESTADO = "/como-o-motor-foi-testado/";
 const ESTADO = "/estado-do-chiocca/";
+const AUTOPSIA = "/autopsia-da-americanas/";
 const METODO = "/metodo/";
 const REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/main/";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -84,6 +85,7 @@ for (const idioma of ["pt", "en"]) {
       [INV_LEITURA, "#trechos"],
       [EMPRESA, "nav.datas"],
       [TESTADO, "table"],
+      [AUTOPSIA, "table"],
       ["/", ".linha-companhia"],
       ...(pt ? [[INV_FIXTURE, "#mudancas"]] : []), // a resposta guardada da fixture só existe em PT
     ];
@@ -646,6 +648,17 @@ for (const idioma of ["pt", "en"]) {
     // a palavra do tema só nas frases listadas (web/tests/contrato/frases_do_tema.json), uma vez cada
     const semTema = Object.values(TEMA[idioma]).reduce((s, frase) => s.replace(frase, ""), main);
     assert.doesNotMatch(semTema, /fraude|fraud|\{[a-z]\}/i);
+    // as duas frases de Roberto da noite de 25/12/2026, com os números do JSON
+    assert.ok(main.includes(
+      pt
+        ? "Num teste exploratório de 25/12/2026, a melhor de três candidatas a novo sinal não passou: em 2018 a 2022, acertou menos do que um sorteio acertaria em média."
+        : "In an exploratory test of 2026-12-25, the best of three candidates for a new signal did not pass: from 2018 to 2022, it got fewer right than a random draw would get on average.",
+    ));
+    assert.ok(main.includes(
+      pt
+        ? "saírem juntas é de 24%. Se a regra boba também tiver ligação própria com as republicações, a chance é menor: cerca de 2% quando a ligação dela é do mesmo tamanho."
+        : "come out together is 24%. If the naive rule also has a link of its own with the restatements, the chance is smaller: about 2% when its link is of the same size.",
+    ));
     assert.match(main, pt ? /O objetivo Chegar a um detector comprovado/ : /The goal To reach a proven detector/);
     // o caso de borda da política, com a frase dele
     assert.match(
@@ -675,6 +688,58 @@ for (const idioma of ["pt", "en"]) {
     assert.deepEqual(await violacoesSerias(p, ESTADO), []);
     assert.deepEqual(erros, []);
     await contexto.close();
+  });
+
+  test(`"A autópsia da Americanas": o texto da rota, os links do rodapé e da página inicial, sem aviso de prévia (${idioma})`, async () => {
+    const { p, contexto, erros } = await pagina(idioma);
+    const nome = pt ? "A autópsia da Americanas" : "The Americanas autopsy";
+    // o link do rodapé e o do cartão "Na época", que é o da Americanas; no menu de cima ela não entra
+    await abrir(p, "/", ".linha-companhia");
+    assert.equal(await p.locator("header.topo").getByText(nome).count(), 0);
+    assert.equal(await p.locator('footer a[href$="/autopsia-da-americanas/"], footer a[href$="/autopsia-da-americanas"]').count(), 1);
+    await p.locator(".cartao-comece a", { hasText: nome }).click();
+    await p.waitForURL(/autopsia-da-americanas/);
+    await p.locator("main table").first().waitFor();
+    assert.equal(
+      await texto(p.locator("main h1")),
+      pt ? "Americanas: o que os balanços mostravam oito meses antes" : "Americanas: what the statements showed eight months earlier",
+    );
+    assert.equal(await p.locator("main h1").count(), 1);
+    assert.equal(await p.locator("main h2").count(), 6);
+    assert.equal(await p.locator("main table").count(), 4);
+    assert.equal(await p.locator("main .quadro").count(), 1);
+    const main = await texto(p.locator("main"));
+    assert.ok(main.includes(
+      pt
+        ? "O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa e pela piora na qualidade dos ativos. Ele disparou principalmente pela receita"
+        : "The pre-registration expected the M-score to fire because of net income that had not turned into cash and because of a decline in asset quality. It fired mainly",
+    ));
+    assert.ok(main.includes(pt ? "Um alerta diz onde olhar; não é acusação." : "An alert says where to look; it is not an accusation."));
+    assert.doesNotMatch(main, /prévia|preview|\*\*|\{\w+\}/i);
+    // a palavra só dentro de aspas, na citação da companhia
+    assert.doesNotMatch(main.replace(/"[^"]*"/g, ""), /fraude|fraud|suspeit|suspect/i);
+    // os links dos documentos são da CVM e abrem fora; o dos números é o do repositório, por commit
+    const links = await p.locator("main a").evaluateAll((as) => as.map((a) => [a.href, a.target, a.rel]));
+    assert.ok(links.length > 8);
+    for (const [href, alvo, rel] of links) {
+      assert.match(href, /^https?:\/\/www\.rad\.cvm\.gov\.br\/|^https:\/\/github\.com\/robertochiocca\/chiocca\/blob\/[0-9a-f]{40}\/docs\/autopsia_americanas_numeros\.json$/);
+      assert.equal(alvo, "_blank");
+      assert.equal(rel, "noopener noreferrer");
+    }
+    assert.deepEqual(erros, []);
+    await contexto.close();
+    // no celular, nada passa da largura, e a tabela só de texto vira fichas, com o rótulo de cada coluna
+    for (const width of [390, 320]) {
+      const c = await pagina(idioma, { ...CELULAR, viewport: { width, height: 844 } });
+      await abrir(c.p, AUTOPSIA, "main table");
+      assert.ok((await c.p.evaluate(() => document.documentElement.scrollWidth)) <= width, `a página passa da largura em ${width} px`);
+      const cabecalho = c.p.locator("main table.fichas thead").first();
+      assert.ok((await cabecalho.boundingBox()).width <= 1);
+      const rotulo = await c.p.locator("main table.fichas tbody tr").first().locator("td").nth(2)
+        .evaluate((n) => getComputedStyle(n, "::before").content);
+      assert.match(rotulo, /[A-Za-z]/);
+      await c.contexto.close();
+    }
   });
 
   test(`a regra das financeiras acima do corte nunca aparece como "Em alerta": selo "Exploratório" e "Descrição" (${idioma})`, async () => {
@@ -1009,7 +1074,9 @@ for (const idioma of ["pt", "en"]) {
         [INV_2022, ".cartao-mscore", COMPUTADOR],
         [INV_LEITURA, "#trechos", COMPUTADOR],
         [TESTADO, "table", COMPUTADOR],
+        [AUTOPSIA, "table", COMPUTADOR],
         [METODO, ".destinos", COMPUTADOR],
+        [AUTOPSIA, "table", CELULAR],
         ["/", ".linha-companhia", CELULAR],
         [INV_2024, ".cartao-mscore", CELULAR],
         // o mapa do dinheiro desenhado e o link da empresa (a companhia fictícia 100, só em PT)

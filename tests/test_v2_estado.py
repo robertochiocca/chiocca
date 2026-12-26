@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from chiocca import formato
 from chiocca.base import RAIZ
 from chiocca.v2 import estado, pdf_investigacao, textos_readme
@@ -52,7 +54,8 @@ def test_numeros_iguais_aos_json_versionados() -> None:
         "exercicios": [2024, 2025], "ano_das_demonstracoes_seguintes": 2026,
         "lista_lacrada_em": _json(estado.LISTA_LACRADA)["calculada_em"],
         "republicacoes_vistas_antes_do_lacre": {"quantas": 2, "por_extenso": {"pt": "Duas", "en": "Two"}},
-        "simulacao": {"razao_das_taxas": 2.0, "as_duas_conclusoes_juntas": 0.244},
+        "simulacao": {"razao_das_taxas": 2.0, "as_duas_conclusoes_juntas": 0.244,
+                      "com_a_regra_boba_tambem_ligada": 0.023},
     }  # fmt: skip
 
 
@@ -73,6 +76,27 @@ def test_o_teste_exploratorio_e_a_simulacao_saem_dos_json_registrados() -> None:
     for lang, dobro in (("pt", "o dobro das outras"), ("en", "twice as often as the others")):
         assert dobro in _textos(lang)["estado_et_sim"]
     assert n["estudo_2"]["simulacao"]["razao_das_taxas"] == 2
+
+
+def test_as_candidatas_a_sinal_novo_saem_do_resultado_do_laboratorio(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A frase de Roberto da noite de 25/12/2026 só vale se a melhor das três não passou e acertou menos que o acaso."""
+    n = estado.numeros()["candidatas_a_sinal_novo"]
+    assert n == {"data": "2026-12-25", "quantas": 3, "por_extenso": {"pt": "três", "en": "three"},
+                 "primeiro_exercicio": 2018, "ultimo_exercicio": 2022}  # fmt: skip
+    r = _json(estado.BR_EXP_003)
+    escolhida = r["escolha"]["escolhida"]
+    [celula] = [c for c in r["medida"]["medidas"]["celulas"] if (c["regra"], c["desfecho"]) == (escolhida, "queda")]
+    assert celula["eventos_em_alerta"] == "menos de 5" and celula["em_alerta"] * celula["taxa_de_base"] > 5
+    outro = copy.deepcopy(r)
+    outro["leitura"] = "vence"
+    monkeypatch.setattr(estado, "_json", lambda p: outro if p == estado.BR_EXP_003 else _json(p))
+    with pytest.raises(SystemExit, match="não é a que a página diz"):
+        estado.candidatas_a_sinal_novo()
+    outro["leitura"] = "nenhuma"
+    for c in outro["medida"]["medidas"]["celulas"]:
+        c["em_alerta"] = 100  # o sorteio acertaria 2,2: "menos de 5" não diz se ela acertou menos
+    with pytest.raises(SystemExit, match="não é a que a página diz"):
+        estado.candidatas_a_sinal_novo()
 
 
 def test_as_republicacoes_vistas_antes_do_lacre_estao_na_emenda_7() -> None:
@@ -192,7 +216,7 @@ def _textos(lang: str) -> dict[str, str]:
 def _valores(lang: str) -> dict[str, dict[str, Any]]:
     """Os números de cada texto, como a página os preenche (web/app/estado-do-chiocca/page.tsx)."""
     n = estado.numeros()
-    e1, e2, lab = n["estudo_1"], n["estudo_2"], n["teste_exploratorio"]
+    e1, e2, lab, cand = n["estudo_1"], n["estudo_2"], n["teste_exploratorio"], n["candidatas_a_sinal_novo"]
     q = {d["id"]: d["data"] for d in n["datas"]}
 
     def i(v: int) -> str:
@@ -220,7 +244,10 @@ def _valores(lang: str) -> dict[str, dict[str, Any]]:
         "estado_et_1": {"a": e2["exercicios"][0], "b": e2["exercicios"][-1], "c": e2["ano_das_demonstracoes_seguintes"],
                         "d": d(e2["lista_lacrada_em"]),
                         "v": e2["republicacoes_vistas_antes_do_lacre"]["por_extenso"][lang]},
-        "estado_et_sim": {"p": formato.pct(e2["simulacao"]["as_duas_conclusoes_juntas"], lang, 0)},
+        "estado_nc_candidatas": {"d": d(cand["data"]), "v": cand["por_extenso"][lang], "a": cand["primeiro_exercicio"],
+                               "b": cand["ultimo_exercicio"]},
+        "estado_et_sim": {"p": formato.pct(e2["simulacao"]["as_duas_conclusoes_juntas"], lang, 0),
+                          "q": formato.pct(e2["simulacao"]["com_a_regra_boba_tambem_ligada"], lang, 0)},
         "estado_et_2": {"d": d(q["avaliacao_secundaria"])},
         "estado_et_5": {"d": d(q["gabarito_parte_2"]), "f": d(q["ultimo_dia_dos_casos"])},
         "selo_prova_frase.em_teste": {"d": d(q["avaliacao_secundaria"])},
@@ -280,7 +307,8 @@ def test_textos_da_pagina_com_fraude_so_nas_frases_do_tema_sem_eua_sem_data_escr
 
 
 def test_as_frases_de_roberto_de_25_12_2026_estao_na_pagina() -> None:
-    """As três frases do item 2 da resposta de Roberto de 25/12/2026, com os números, na proposta e no site."""
+    """As frases de Roberto de 25/12/2026 (as três do item 2 e, à noite, a das candidatas e a ressalva dos 24%), com os
+    números, na proposta e no site."""
     frases = {
         "pt": (
             "As republicações de 2024 já eram públicas nessa data. Duas delas foram vistas em documentos públicos "
@@ -289,8 +317,11 @@ def test_as_frases_de_roberto_de_25_12_2026_estao_na_pagina() -> None:
             "Num teste exploratório de 25/12/2026, com 5.623 empresa-anos de 2010 a 2022, não apareceu ligação entre "
             "o alerta e as republicações que diminuem o patrimônio ou o lucro. O teste só veria um efeito grande.",
             "Pela simulação feita depois do pré-registro, mesmo que as empresas em alerta republiquem o dobro das "
-            "outras, a chance de as duas conclusões saírem juntas é de 24%. O mais provável é o v1 deixar de ser "
-            "alerta.",
+            "outras, a chance de as duas conclusões saírem juntas é de 24%. Se a regra boba também tiver ligação "
+            "própria com as republicações, a chance é menor: cerca de 2% quando a ligação dela é do mesmo tamanho. O "
+            "mais provável é o v1 deixar de ser alerta.",
+            "Num teste exploratório de 25/12/2026, a melhor de três candidatas a novo sinal não passou: em 2018 a "
+            "2022, acertou menos do que um sorteio acertaria em média.",
         ),
         "en": (
             "The 2024 restatements were already public on that date. Two of them were seen in public documents during "
@@ -300,14 +331,18 @@ def test_as_frases_de_roberto_de_25_12_2026_estao_na_pagina() -> None:
             "between the alert and the restatements that reduce equity or net income. The test would only see a large "
             "effect.",
             "By the simulation made after the pre-registration, even if the companies in alert restate twice as often "
-            "as the others, the chance that the two conclusions come out together is 24%. The most likely outcome is "
-            "that v1 stops being an alert.",
+            "as the others, the chance that the two conclusions come out together is 24%. If the naive rule also has "
+            "a link of its own with the restatements, the chance is smaller: about 2% when its link is of the same "
+            "size. The most likely outcome is that v1 stops being an alert.",
+            "In an exploratory test of 2026-12-25, the best of three candidates for a new signal did not pass: from "
+            "2018 to 2022, it got fewer right than a random draw would get on average.",
         ),
     }
     for lang in ("pt", "en"):
         doc = PROPOSTA[lang].read_text(encoding="utf-8")
         textos, valores = _textos(lang), _valores(lang)
-        for chave, frase in zip(("estado_et_1", "estado_nc_teste", "estado_et_sim"), frases[lang], strict=True):
+        chaves = ("estado_et_1", "estado_nc_teste", "estado_et_sim", "estado_nc_candidatas")
+        for chave, frase in zip(chaves, frases[lang], strict=True):
             texto = textos[chave]
             for a, b in valores[chave].items():
                 texto = texto.replace("{" + a + "}", str(b))

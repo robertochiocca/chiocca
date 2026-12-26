@@ -403,9 +403,16 @@ export interface EstadoDoChiocca {
     ano_das_demonstracoes_seguintes: number;
     lista_lacrada_em: string;
     republicacoes_vistas_antes_do_lacre: { quantas: number; por_extenso: Record<Idioma, string> };
-    simulacao: { razao_das_taxas: number; as_duas_conclusoes_juntas: number };
+    simulacao: { razao_das_taxas: number; as_duas_conclusoes_juntas: number; com_a_regra_boba_tambem_ligada: number };
   };
   teste_exploratorio: { data: string; empresa_anos: number; primeiro_exercicio: number; ultimo_exercicio: number };
+  candidatas_a_sinal_novo: {
+    data: string;
+    quantas: number;
+    por_extenso: Record<Idioma, string>;
+    primeiro_exercicio: number;
+    ultimo_exercicio: number;
+  };
   regras: RegraComSelo[];
   datas: DataDoEstado[];
   selos: SeloDeProva[];
@@ -427,4 +434,29 @@ export interface Saude {
 export interface ErroApi {
   erro: string;
   motivo: string;
+}
+
+/** Um texto em blocos (chiocca/v2/texto_em_blocos.py): o que uma página escrita por script mostra, sem HTML. */
+export interface TrechoDoTexto {
+  texto: string;
+  forte: boolean;
+  enfase: boolean;
+  link: string | null;
+}
+
+export type BlocoDoTexto =
+  | { tipo: "titulo"; nivel: 1 | 2; trechos: TrechoDoTexto[] }
+  | { tipo: "paragrafo"; trechos: TrechoDoTexto[] }
+  | { tipo: "lista"; itens: TrechoDoTexto[][] }
+  | { tipo: "tabela"; colunas: { trechos: TrechoDoTexto[]; numero: boolean }[]; linhas: TrechoDoTexto[][][] }
+  | { tipo: "resumo"; blocos: BlocoDoTexto[] };
+
+/** A rota /autopsia-da-americanas (na demonstração estática, demo/autopsia-da-americanas.json): o texto nas duas
+ * línguas e o arquivo versionado de onde os números saem. */
+export interface AutopsiaDaAmericanas {
+  titulo: Record<Idioma, string>;
+  data: string;
+  texto: Record<Idioma, BlocoDoTexto[]>;
+  numeros: { arquivo: string; commit: string };
+  aviso: Record<Idioma, string>;
 }
