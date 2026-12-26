@@ -1,0 +1,5 @@
+:HL["/chiocca/_next/static/chunks/1u8o20o6krymo.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"autopsia-da-americanas","h":96,"c":"$Q2"}]]
+0:{"b":"A3v-PVrY3Buv4KwKTk0M_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

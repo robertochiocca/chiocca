@@ -1,5 +1,5 @@
-:HL["/chiocca/_next/static/chunks/2sx6otlzxtjfh.css","style"]
+:HL["/chiocca/_next/static/chunks/1u8o20o6krymo.css","style"]
 :HC["/",""]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"estado-do-chiocca","h":96,"c":"$Q2"}]]
-0:{"b":"dTJq3so_hhKM_ufLHY9Si","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"A3v-PVrY3Buv4KwKTk0M_","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

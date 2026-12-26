@@ -40,13 +40,24 @@
   },
   "simulacao": {
    "razao_das_taxas": 2.0,
-   "as_duas_conclusoes_juntas": 0.244
+   "as_duas_conclusoes_juntas": 0.244,
+   "com_a_regra_boba_tambem_ligada": 0.023
   }
  },
  "teste_exploratorio": {
   "data": "2026-12-25",
   "empresa_anos": 5623,
   "primeiro_exercicio": 2010,
+  "ultimo_exercicio": 2022
+ },
+ "candidatas_a_sinal_novo": {
+  "data": "2026-12-25",
+  "quantas": 3,
+  "por_extenso": {
+   "pt": "três",
+   "en": "three"
+  },
+  "primeiro_exercicio": 2018,
   "ultimo_exercicio": 2022
  },
  "regras": [
@@ -206,8 +217,9 @@
   "estudo_2.exercicios": "docs/estudo_2_lista_lacrada.json (exercicios)",
   "estudo_2.lista_lacrada_em": "docs/estudo_2_lista_lacrada.json (calculada_em)",
   "estudo_2.republicacoes_vistas_antes_do_lacre": "docs/estado_do_chiocca_datas.json",
-  "estudo_2.simulacao": "docs/republicacoes_numeros.json (poder.simulacao.resultados: taxa todas, razao 2,0, regra_boba sem_efeito_proprio)",
+  "estudo_2.simulacao": "docs/republicacoes_numeros.json (poder.simulacao.resultados: taxa todas, razao 2,0, regra_boba sem_efeito_proprio e com_o_mesmo_efeito_do_motor)",
   "teste_exploratorio": "docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json (execucao.fim, universo.empresa_anos e exercicios)",
+  "candidatas_a_sinal_novo": "docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json (execucao.fim, escolha.medidas.celulas e medida.exercicios)",
   "datas": "docs/estado_do_chiocca_datas.json"
  },
  "aviso": {
