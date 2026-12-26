@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 178 |
+| no `chiocca-dados-privados` | 179 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **457** |
+| **Total** | **458** |
 
 ## Os perdidos
 
@@ -326,6 +326,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `população de textos do assunto da auditoria` | não guardada (gerada pelo código) | `ca2fcbc5d63263a8e4cb643f7e8c836f1784c1a673cf30d1c1e38616533b6181` | SHA-256 da população de textos de `docs/assunto_auditoria.json`, gerada pelo código; não foi guardada como arquivo. |
 | `resultados/laboratorio/US-EXP-006-v1/2026-12-01/US-EXP-006-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `cca0fc261ef3f2ac9cebe6ab41a0069a9de269d324d6569de7179eb267fead77` | Tabela por empresa-ano do US-EXP-006 v1, gerada pelo laboratório dos EUA na execução de 2026-12-01 (commit 728b21f); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 | `resultados/laboratorio/BR-EXP-001-v1/2026-12-20/BR-EXP-001-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `e58fbbcc8006ddcadda0b9699e09b7e413bff5bf43a8065128b4a021da02c220` | Tabela por empresa-ano do BR-EXP-001 v1 (os valores limpos dos sinais, m, a proporção de fornecedores e o motivo de cada mecânica), gerada pelo laboratório do Brasil na execução de 2026-12-20 (commit 038caf1); guardada no mesmo dia. |
+| `resultados/laboratorio/BR-EXP-008-v1/2026-12-26/BR-EXP-008-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `ed1f210128932e6e6f36e8a66d93edf66832eca01078cadf89305b59bb0feeed` | a tabela por empresa-ano do BR-EXP-008, versão 1: os seis ingredientes, o sétimo item, as contas que faltam, a alavancagem, a dobra, a nota das duas versões do índice e o alerta de cada regra em cada empresa-ano do Brasil de 2010 a 2016, sem o acontecimento |
 | `resultados/laboratorio/US-EXP-010-v1/2026-12-14/US-EXP-010-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `ef6dd2ff58470b50dae921b687bb7387bbe93f0f8dca52e61c997a52e79d41ba` | Tabela por empresa-ano do US-EXP-010 v1, gerada pelo laboratório dos EUA na execução de 2026-12-14 (commit e60f1e5); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 | `resultados/laboratorio/US-EXP-006-v2/2026-12-06/US-EXP-006-v2_empresa_anos.csv` | no `chiocca-dados-privados` | `f62e14372407441f117d82be181633aabbaba1a4a559677305b1b7e0c259604c` | Tabela por empresa-ano do US-EXP-006 v2, gerada pelo laboratório dos EUA na execução de 2026-12-06 (commit c8e40fe); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 

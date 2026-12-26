@@ -1,0 +1,492 @@
+{
+ "id": "BR-EXP-008",
+ "versao_da_ficha": 1,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "usa_desfecho": true,
+ "exercicios": [
+  2010,
+  2016
+ ],
+ "sem_2012": false,
+ "aprendizado": {
+  "paises": {
+   "brasil": {
+    "exercicios": [
+     2010,
+     2016
+    ],
+    "empresa_anos": 3014,
+    "companhias": 595,
+    "com_a_medida": 2947,
+    "no_aprendizado": 2947,
+    "acontecimentos": 139,
+    "peso_de_cada_uma": 3.001526976586359
+   },
+   "eua": {
+    "exercicios": [
+     2011,
+     2016
+    ],
+    "empresa_anos": 15638,
+    "companhias": 4207,
+    "com_a_medida": 15638,
+    "no_aprendizado": 14744,
+    "acontecimentos": 303,
+    "peso_de_cada_uma": 0.599938958220293
+   }
+  },
+  "por_exercicio_no_brasil": [
+   {
+    "exercicio": 2010,
+    "avaliadas": 408,
+    "orcamento": 41,
+    "com_a_medida": 361
+   },
+   {
+    "exercicio": 2011,
+    "avaliadas": 427,
+    "orcamento": 43,
+    "com_a_medida": 421
+   },
+   {
+    "exercicio": 2012,
+    "avaliadas": 427,
+    "orcamento": 43,
+    "com_a_medida": 420
+   },
+   {
+    "exercicio": 2013,
+    "avaliadas": 445,
+    "orcamento": 45,
+    "com_a_medida": 444
+   },
+   {
+    "exercicio": 2014,
+    "avaliadas": 434,
+    "orcamento": 44,
+    "com_a_medida": 432
+   },
+   {
+    "exercicio": 2015,
+    "avaliadas": 441,
+    "orcamento": 45,
+    "com_a_medida": 437
+   },
+   {
+    "exercicio": 2016,
+    "avaliadas": 432,
+    "orcamento": 44,
+    "com_a_medida": 432
+   }
+  ],
+  "ingredientes": {
+   "brasil": {
+    "exercicios": [
+     2010,
+     2016
+    ],
+    "empresa_anos": 3014,
+    "sem_valor": 0,
+    "por_ingrediente": {
+     "juros": {
+      "zero_por_falta": 0,
+      "acima_de_zero": 2354
+     },
+     "fornecedores": {
+      "zero_por_falta": 165,
+      "acima_de_zero": 1439
+     },
+     "recebiveis": {
+      "zero_por_falta": 41,
+      "acima_de_zero": 1461
+     },
+     "estoques": {
+      "zero_por_falta": 165,
+      "acima_de_zero": 699
+     },
+     "resto_do_lucro": {
+      "zero_por_falta": 0,
+      "acima_de_zero": 606
+     },
+     "caixa": {
+      "zero_por_falta": 0,
+      "acima_de_zero": 607
+     }
+    }
+   },
+   "eua": {
+    "exercicios": [
+     2011,
+     2016
+    ],
+    "empresa_anos": 15638,
+    "sem_valor": 765,
+    "por_ingrediente": {
+     "juros": {
+      "zero_por_falta": 9836,
+      "acima_de_zero": 5023
+     },
+     "fornecedores": {
+      "zero_por_falta": 2162,
+      "acima_de_zero": 6323
+     },
+     "recebiveis": {
+      "zero_por_falta": 1755,
+      "acima_de_zero": 6446
+     },
+     "estoques": {
+      "zero_por_falta": 4384,
+      "acima_de_zero": 3744
+     },
+     "resto_do_lucro": {
+      "zero_por_falta": 0,
+      "acima_de_zero": 1885
+     },
+     "caixa": {
+      "zero_por_falta": 0,
+      "acima_de_zero": 0
+     }
+    }
+   }
+  },
+  "validacao": [
+   {
+    "lambda": 0.01,
+    "perda_media": 0.14582988394527105
+   },
+   {
+    "lambda": 0.1,
+    "perda_media": 0.14582977029825425
+   },
+   {
+    "lambda": 1.0,
+    "perda_media": 0.14582863807219523
+   },
+   {
+    "lambda": 10.0,
+    "perda_media": 0.14581773065661707
+   },
+   {
+    "lambda": 100.0,
+    "perda_media": 0.14574236279701452
+   }
+  ],
+  "lambda": 100.0,
+  "violacao": 1.2789769243681803e-13,
+  "pesos": {
+   "aprendida": {
+    "juros": 0.035804931081618835,
+    "fornecedores": 0.08379394217537779,
+    "recebiveis": 0.14697363553034398,
+    "estoques": 0.04022008117646718,
+    "resto_do_lucro": 0.1348158038892203,
+    "caixa": 0.062099879137571624
+   },
+   "simples": {
+    "juros": 1.0,
+    "fornecedores": 1.0,
+    "recebiveis": 1.0,
+    "estoques": 1.0,
+    "resto_do_lucro": 1.0,
+    "caixa": 1.0
+   }
+  },
+  "constantes": {
+   "brasil": {
+    "percentil_99": {
+     "juros": 0.34710591947049346,
+     "fornecedores": 0.10798245204791382,
+     "recebiveis": 0.2058965001106723,
+     "estoques": 0.08829954989474063,
+     "resto_do_lucro": 0.3279164349436377,
+     "caixa": 0.035279716460403246
+    },
+    "desvio": {
+     "juros": 0.05496857641070302,
+     "fornecedores": 0.016886921475918606,
+     "recebiveis": 0.03052912519257336,
+     "estoques": 0.013531969117708105,
+     "resto_do_lucro": 0.04757002517136235,
+     "caixa": 0.004922213710932635
+    }
+   },
+   "eua": {
+    "percentil_99": {
+     "juros": 0.09942724140973423,
+     "fornecedores": 0.8511532012898129,
+     "recebiveis": 0.1620683844628747,
+     "estoques": 0.11122080724684383,
+     "resto_do_lucro": 0.4067860496191708,
+     "caixa": 0.0
+    },
+    "desvio": {
+     "juros": 0.016673766471436896,
+     "fornecedores": 0.10313733191222117,
+     "recebiveis": 0.025073405999112185,
+     "estoques": 0.017089249061676907,
+     "resto_do_lucro": 0.054771631273838065,
+     "caixa": 0.0
+    }
+   }
+  },
+  "pesos_por_dobra": [
+   {
+    "juros": 0.04007717593699464,
+    "fornecedores": 0.10582907801858803,
+    "recebiveis": 0.1407342511261117,
+    "estoques": 0.06387147544146404,
+    "resto_do_lucro": 0.13765007084598962,
+    "caixa": 0.031161063754971904
+   },
+   {
+    "juros": 0.05564042101991627,
+    "fornecedores": 0.0072821531517612325,
+    "recebiveis": 0.15513141466784214,
+    "estoques": 0.01956346900302177,
+    "resto_do_lucro": 0.11826367674229539,
+    "caixa": 0.06305607255019176
+   },
+   {
+    "juros": 0.02591446147109799,
+    "fornecedores": 0.08805451918326183,
+    "recebiveis": 0.15858903513219497,
+    "estoques": 0.06603230711891471,
+    "resto_do_lucro": 0.1327245755828897,
+    "caixa": 0.03734212360794662
+   },
+   {
+    "juros": 0.021046896369027433,
+    "fornecedores": 0.13485372977191262,
+    "recebiveis": 0.12915366330425168,
+    "estoques": 0.028699277161529174,
+    "resto_do_lucro": 0.14776347003849682,
+    "caixa": 0.08180710170853407
+   },
+   {
+    "juros": 0.029573946624542883,
+    "fornecedores": 0.0638418873043746,
+    "recebiveis": 0.1428729096188447,
+    "estoques": 0.016653781612439245,
+    "resto_do_lucro": 0.12078225375443889,
+    "caixa": 0.07280081596928727
+   }
+  ]
+ },
+ "fora_da_dobra": {
+  "exercicios": [
+   2010,
+   2016
+  ],
+  "medidas": {
+   "celulas": [
+    {
+     "regra": "aprendida",
+     "desfecho": "acontecimento",
+     "companhias": 566,
+     "empresa_anos": 2947,
+     "em_alerta": 296,
+     "eventos": 139,
+     "eventos_em_alerta": 20,
+     "precisao": 0.06756756756756757,
+     "alarmes_por_acerto": 13.8,
+     "parte_dos_eventos": 0.14388489208633093,
+     "taxa_de_base": 0.047166610111978285
+    },
+    {
+     "regra": "simples",
+     "desfecho": "acontecimento",
+     "companhias": 566,
+     "empresa_anos": 2947,
+     "em_alerta": 295,
+     "eventos": 139,
+     "eventos_em_alerta": 24,
+     "precisao": 0.08135593220338982,
+     "alarmes_por_acerto": 11.291666666666666,
+     "parte_dos_eventos": 0.17266187050359713,
+     "taxa_de_base": 0.047166610111978285
+    },
+    {
+     "regra": "regra_boba",
+     "desfecho": "acontecimento",
+     "companhias": 566,
+     "empresa_anos": 2947,
+     "em_alerta": 294,
+     "eventos": 139,
+     "eventos_em_alerta": 14,
+     "precisao": 0.047619047619047616,
+     "alarmes_por_acerto": 20.0,
+     "parte_dos_eventos": 0.10071942446043165,
+     "taxa_de_base": 0.047166610111978285
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "porta": {
+  "segue": "simples",
+  "acima_do_sorteio": true,
+  "acima_da_regra_boba": true,
+  "passa": true
+ },
+ "setimo_item": {
+  "perda_media_sem": 0.14574236279701452,
+  "perda_media_com": 0.14574236279701452,
+  "lambda": 100.0,
+  "pesos": {
+   "juros": 0.035804931081618835,
+   "fornecedores": 0.08379394217537779,
+   "recebiveis": 0.14697363553034398,
+   "estoques": 0.04022008117646718,
+   "resto_do_lucro": 0.1348158038892203,
+   "caixa": 0.062099879137571624,
+   "menor_entre_caixa_e_divida": 0.0
+  },
+  "medidas": {
+   "celulas": [
+    {
+     "regra": "aprendida_com_o_setimo",
+     "desfecho": "acontecimento",
+     "companhias": 566,
+     "empresa_anos": 2947,
+     "em_alerta": 296,
+     "eventos": 139,
+     "eventos_em_alerta": 20,
+     "precisao": 0.06756756756756757,
+     "alarmes_por_acerto": 13.8,
+     "parte_dos_eventos": 0.14388489208633093,
+     "taxa_de_base": 0.047166610111978285
+    }
+   ],
+   "celulas_em_outros": 0,
+   "celulas_suprimidas": 0
+  }
+ },
+ "conferencias": {
+  "entradas": "bate",
+  "avaliadas_e_alavancagem_do_estudo_1": "bate",
+  "contagem_dos_acontecimentos": "bate",
+  "contagens_dos_eua": "bate",
+  "conferencia_das_contas": "bate"
+ },
+ "indice_congelado": {
+  "arquivo": "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+  "sha256": "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+ },
+ "execucao": {
+  "commit": "f03d7d8d93ed4c0d2a1d7275bbeb2f88931a8a1c",
+  "python": "3.13.18",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148",
+  "inicio": "2026-12-26T20:18:37+00:00",
+  "semente": 20261225,
+  "reamostragens": 0,
+  "fim": "2026-12-26T20:24:47+00:00",
+  "entradas": {
+   "base_empresa_ano": {
+    "sha256": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb"
+   },
+   "base_contas_2010": {
+    "sha256": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2"
+   },
+   "base_contas_2011": {
+    "sha256": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417"
+   },
+   "base_contas_2012": {
+    "sha256": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786"
+   },
+   "base_contas_2013": {
+    "sha256": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a"
+   },
+   "base_contas_2014": {
+    "sha256": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a"
+   },
+   "base_contas_2015": {
+    "sha256": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074"
+   },
+   "base_contas_2016": {
+    "sha256": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b"
+   },
+   "base_contas_2017": {
+    "sha256": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8"
+   },
+   "base_contas_2018": {
+    "sha256": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd"
+   },
+   "base_contas_2019": {
+    "sha256": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537"
+   },
+   "base_contas_2020": {
+    "sha256": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b"
+   },
+   "base_contas_2021": {
+    "sha256": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4"
+   },
+   "base_contas_2022": {
+    "sha256": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7"
+   },
+   "sinais_do_estudo_1": {
+    "sha256": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+   },
+   "copia_dfp_2010": {
+    "sha256": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff"
+   },
+   "copia_dfp_2011": {
+    "sha256": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34"
+   },
+   "copia_dfp_2012": {
+    "sha256": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849"
+   },
+   "copia_dfp_2013": {
+    "sha256": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224"
+   },
+   "copia_dfp_2014": {
+    "sha256": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28"
+   },
+   "copia_dfp_2015": {
+    "sha256": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e"
+   },
+   "copia_dfp_2016": {
+    "sha256": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5"
+   },
+   "copia_dfp_2017": {
+    "sha256": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58"
+   },
+   "copia_itr_2011": {
+    "sha256": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a"
+   },
+   "copia_itr_2012": {
+    "sha256": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842"
+   },
+   "copia_itr_2013": {
+    "sha256": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea"
+   },
+   "copia_itr_2014": {
+    "sha256": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9"
+   },
+   "copia_itr_2015": {
+    "sha256": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b"
+   },
+   "copia_itr_2016": {
+    "sha256": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21"
+   },
+   "copia_itr_2017": {
+    "sha256": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26"
+   },
+   "leitura_correcoes": {
+    "sha256": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b"
+   },
+   "cdi_sgs4389": {
+    "sha256": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+   },
+   "tabela_eua": {
+    "sha256": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+   },
+   "fsds": {
+    "sha256": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c"
+   }
+  }
+ }
+}

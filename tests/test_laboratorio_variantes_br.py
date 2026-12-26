@@ -61,12 +61,25 @@ def _004(r: dict[str, Any]) -> dict[str, str]:
             "en": f"{n} injections ({f} forms × {t // 2} sizes), each read in {s} signals."}  # fmt: skip
 
 
+def _008(r: dict[str, Any]) -> dict[str, str]:
+    c, penalidades = r["fora_da_dobra"]["medidas"]["celulas"], r["aprendizado"]["validacao"]
+    versoes = {x["regra"] for x in c} - {"regra_boba"}
+    n, k, s = len(versoes), _valores(penalidades, "lambda"), len(r["setimo_item"]["medidas"]["celulas"])
+    assert versoes == {"aprendida", "simples"} and len(c) == n + 1 and len(penalidades) == k
+    return {"pt": f"{n} versões do índice (pesos aprendidos e pesos iguais), ao lado da regra boba; {k} penalidades na "
+                  f"escolha dos pesos; e {s} modelo com um sétimo item, só como descrição.",
+            "en": f"{n} versions of the index (learned weights and equal weights), beside the naive rule; {k} "
+                  f"penalties in the choice of the weights; and {s} model with a seventh item, only as a "
+                  "description."}  # fmt: skip
+
+
 FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
     "BR-EXP-001-v1": _001,
     "BR-EXP-002-v1": _002,
     "BR-EXP-003-v2": _escolha_e_medida,
     "BR-EXP-004-v1": _004,
     "BR-EXP-007-v2": _escolha_e_medida,
+    "BR-EXP-008-v1": _008,
 }
 
 
