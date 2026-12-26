@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Como funciona · Chiocca</title>
+<meta name="description" content="O caminho de um alerta, do balanço à resposta, para quem nunca leu um balanço. Um exemplo só: a Americanas.">
+<style>
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url("fontes/inter-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url("fontes/inter-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:Inter;font-style:normal;font-weight:700;font-display:swap;src:url("fontes/inter-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:"Chiocca Serif";font-style:normal;font-weight:600;font-display:swap;src:url("fontes/chiocca-serif-600.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+@font-face{font-family:"Chiocca Serif";font-style:normal;font-weight:700;font-display:swap;src:url("fontes/chiocca-serif-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+0394,U+2192,U+2197,U+2264-2265}
+:root{--preto:#0a0a0a; --branco:#ffffff; --cinza-fundo:#f5f5f5; --cinza-borda:#d9d9d9; --cinza-texto:#595959;--ink:var(--preto); --ink-2:var(--cinza-texto); --paper:var(--cinza-fundo); --card:var(--branco);--line:var(--cinza-borda);--brand:var(--preto); --brand-soft:var(--cinza-fundo); --alert:var(--preto); --alert-soft:var(--cinza-fundo);--warn:var(--preto); --warn-soft:var(--cinza-fundo); --dead:var(--cinza-texto);--selo-alerta-fundo:var(--preto); --selo-alerta-texto:var(--branco);--faixa:#0a0a0a; --faixa-texto:#ffffff;--foco:var(--preto); --radius:2px;--shadow:none;--serif:"Chiocca Serif","Source Serif 4",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--esp-1:4px; --esp-2:8px; --esp-3:12px; --esp-4:16px; --esp-5:24px; --esp-6:32px;}
+@media (prefers-color-scheme:dark){:root{--preto:#f5f5f5; --branco:#0a0a0a; --cinza-fundo:#141414; --cinza-borda:#3d3d3d; --cinza-texto:#b3b3b3;--foco:#ffffff;}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;color-scheme:light dark}
+body{background:var(--card);color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;line-height:1.6;
+  -webkit-font-smoothing:antialiased;padding-bottom:64px}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+a{color:var(--ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.topo{background:var(--faixa);color:var(--faixa-texto);border-bottom:1px solid var(--cinza-borda)}
+.topo :focus-visible{outline-color:var(--faixa-texto)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.topo a{color:var(--faixa-texto);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.08rem;gap:.45em}
+.ovo{display:inline-block;width:.8em;height:1em;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:currentColor}
+.idiomas{display:flex;border:1px solid var(--faixa-texto);border-radius:var(--radius)}
+.idiomas a{min-width:46px;font-weight:600}
+.idiomas a[aria-current]{background:var(--faixa-texto);color:var(--faixa)}
+.aviso{background:var(--paper);border-bottom:1px solid var(--line);font-size:.8rem;line-height:1.35;padding:6px 0}
+h1,h2{font-family:var(--serif);font-weight:600;line-height:1.25}
+h1{font-size:2rem;margin:36px 0 12px}
+h2{font-size:1.35rem;margin:40px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+p{margin:12px 0}
+p>em:only-child{color:var(--ink-2);font-size:.92rem}
+ul{padding-left:20px;margin:12px 0}
+li{margin:8px 0}
+.resumo{background:var(--paper);border-left:4px solid var(--ink);padding:14px 18px;margin:20px 0}
+.resumo p,.resumo ul{margin:0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:16px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+thead th{border-bottom:2px solid var(--ink);font-weight:600}
+td em{color:var(--ink-2);font-size:.82rem;font-style:normal}
+.num{text-align:right;white-space:nowrap;padding-right:0;padding-left:10px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:18px 0;color:var(--ink-2);font-size:.88rem}
+footer p{margin:6px 0}
+.faixa-previa{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--card);text-align:center;
+  font-weight:600;font-size:.9rem;line-height:1.3;padding:8px 16px}
+@media (max-width:640px){
+  h1{font-size:1.55rem;margin-top:26px}
+  h2{font-size:1.2rem}
+  .fichas,.fichas tbody,.fichas tr,.fichas td{display:block}
+  .fichas thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .fichas tr{border-bottom:1px solid var(--line);padding:10px 0}
+  .fichas td{border:0;padding:2px 0}
+  .fichas td:first-child{font-weight:600}
+  .fichas td:nth-child(n+3)::before{content:attr(data-rotulo) " ";color:var(--ink-2)}
+}
+@media (max-width:380px){table{font-size:.8rem}.num{padding-left:6px}}
+@media print{.faixa-previa{position:static}body{padding-bottom:0}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="logo" href="../" aria-label="Chiocca: o site oficial"><span class="ovo" aria-hidden="true"></span>Chiocca</a>
+<nav class="idiomas" aria-label="Idioma">
+<a href="./" lang="pt-BR" hreflang="pt-BR" aria-current="page">PT</a>
+<a href="en/" lang="en" hreflang="en">EN</a>
+</nav>
+</div></header>
+<div class="aviso" role="note"><div class="wrap"><strong>Aviso:</strong> Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento.</div></div>
+<main class="wrap">
+<h1>Como funciona</h1>
+<p><em>Para quem nunca leu um balanço. Um exemplo só, do começo ao fim: a Americanas.</em></p>
+<div class="resumo">
+<p><strong>Em resumo</strong></p>
+<ul>
+<li>O Chiocca lê as contas que as companhias entregam à CVM, o órgão que fiscaliza o mercado de ações.</li>
+<li>Ele faz três perguntas a essas contas. Quando uma resposta passa do limite, acende um alerta.</li>
+<li>O alerta diz onde olhar. Um alerta não prova fraude.</li>
+</ul>
+</div>
+<h2>1. A companhia entrega o balanço</h2>
+<p>Toda companhia com ações na bolsa conta, todo ano, quanto vendeu, quanto ganhou, o que tem e o que deve. Essas contas vão para a CVM, e qualquer pessoa pode ler. A Americanas entregou as contas de 2021 em 24/02/2022 (<a href="http://www.rad.cvm.gov.br/ENETCONSULTA/frmDownloadDocumento.aspx?CodigoInstituicao=1&amp;NumeroSequencialDocumento=112049" rel="noopener noreferrer">o documento na CVM</a>). Nelas, a companhia declarou:</p>
+<table role="table">
+<thead role="rowgroup"><tr role="row">
+<th role="columnheader" scope="col">O que a companhia declarou</th>
+<th role="columnheader" scope="col" class="num">Em 2021</th>
+</tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-rotulo="O que a companhia declarou:">Quanto vendeu <em>(receita)</em></td><td role="cell" class="num" data-rotulo="Em 2021:">R$ 22,7 bilhões</td></tr>
+<tr role="row"><td role="cell" data-rotulo="O que a companhia declarou:">Quanto sobrou, depois de todos os gastos <em>(lucro líquido)</em></td><td role="cell" class="num" data-rotulo="Em 2021:">R$ 0,54 bilhão</td></tr>
+<tr role="row"><td role="cell" data-rotulo="O que a companhia declarou:">Quanto dinheiro o dia a dia deixou <em>(caixa das operações)</em></td><td role="cell" class="num" data-rotulo="Em 2021:">−R$ 0,83 bilhão</td></tr>
+<tr role="row"><td role="cell" data-rotulo="O que a companhia declarou:">Quanto devia a quem vende para ela <em>(fornecedores)</em></td><td role="cell" class="num" data-rotulo="Em 2021:">R$ 8,6 bilhões</td></tr>
+<tr role="row"><td role="cell" data-rotulo="O que a companhia declarou:">Quanto devia em empréstimos <em>(dívida)</em></td><td role="cell" class="num" data-rotulo="Em 2021:">R$ 12,3 bilhões</td></tr>
+</tbody></table>
+<p>Lucro e dinheiro são coisas diferentes. Naquele ano, a companhia declarou lucro, mas o dia a dia gastou mais dinheiro do que trouxe.</p>
+<h2>2. O Chiocca guarda o número como era naquele dia</h2>
+<p>As companhias às vezes refazem contas antigas. Em 16/11/2023, a Americanas refez as de 2021, e o lucro de R$ 0,54 bilhão virou prejuízo de R$ 6,24 bilhões. Quem olha hoje vê o número novo.</p>
+<p>Por isso o Chiocca guarda cada entrega com a data dela. Para olhar um dia do passado, ele usa só o que já era público naquele dia. No nosso exemplo, o dia é 30/04/2022, e o prejuízo ainda não era público. O que veio depois fica separado, para não parecer adivinhação.</p>
+<h2>3. Ele confere se as contas fecham</h2>
+<p>Num balanço, o que a companhia tem precisa ser igual ao que ela deve mais o que é dos donos. O dinheiro do começo do ano, mais o que entrou, menos o que saiu, precisa dar o dinheiro do fim. É como conferir um extrato. No documento da Americanas, o Chiocca fez 53 conferências, e nenhuma falhou.</p>
+<p>Conta que fecha não é número certo: só mostra que os números combinam entre si. A própria companhia refez depois essas contas, que fechavam.</p>
+<h2>4. Ele faz três perguntas</h2>
+<table role="table" class="fichas">
+<thead role="rowgroup"><tr role="row">
+<th role="columnheader" scope="col">A pergunta</th>
+<th role="columnheader" scope="col">O que ela procura</th>
+</tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">As contas deste ano lembram as de empresas que manipularam o lucro? <em>(M-score de Beneish)</em></td><td role="cell" data-rotulo="O que ela procura:">Oito medidas juntas, entre elas o salto das vendas e dos valores a receber e a queda da margem</td></tr>
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">A companhia passou a demorar muito mais para pagar quem vende para ela? <em>(prazo dos fornecedores, DPO)</em></td><td role="cell" data-rotulo="O que ela procura:">Dívida que cresce dentro da conta dos fornecedores</td></tr>
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">Ela paga juros altos demais para a dívida que mostra? <em>(juro implícito)</em></td><td role="cell" data-rotulo="O que ela procura:">Dívida que ficou fora da conta de empréstimos</td></tr>
+</tbody></table>
+<p>Cada pergunta tem um limite, e a regra dele foi escrita antes de olhar os dados.</p>
+<h2>5. O que deu em cada pergunta</h2>
+<p>Estas são as respostas em 30/04/2022, com as contas de 2021. Ninguém recebeu este alerta na época: a conta foi feita em 2026, com o caso já conhecido.</p>
+<table role="table" class="fichas">
+<thead role="rowgroup"><tr role="row">
+<th role="columnheader" scope="col">A pergunta</th>
+<th role="columnheader" scope="col">O que deu</th>
+<th role="columnheader" scope="col">O alerta acende quando</th>
+<th role="columnheader" scope="col">Acendeu?</th>
+</tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">Lembra empresas que manipularam o lucro? <em>(M-score)</em></td><td role="cell" data-rotulo="O que deu:">−0,24</td><td role="cell" data-rotulo="O alerta acende quando:">passa de −1,78</td><td role="cell" data-rotulo="Acendeu?"><strong>Sim</strong></td></tr>
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">Demora muito mais para pagar? <em>(DPO)</em></td><td role="cell" data-rotulo="O que deu:">o prazo caiu 6,8 dias</td><td role="cell" data-rotulo="O alerta acende quando:">o prazo sobe 28,9 dias ou mais</td><td role="cell" data-rotulo="Acendeu?">Não</td></tr>
+<tr role="row"><td role="cell" data-rotulo="A pergunta:">Paga juros altos demais? <em>(juro implícito)</em></td><td role="cell" data-rotulo="O que deu:">9,4 pontos acima do CDI, o juro de referência</td><td role="cell" data-rotulo="O alerta acende quando:">passa de 10 pontos acima</td><td role="cell" data-rotulo="Acendeu?">Não</td></tr>
+</tbody></table>
+<p><strong>Um alerta pode ter explicação legítima.</strong> Aqui havia uma, já pública: em 2021, a companhia recebeu as operações da Lojas Americanas. Parte do salto das vendas e dos valores a receber vem dessa união. Crescer depressa também empurra essa conta para cima. As outras duas perguntas têm explicações comuns. No prazo, a força para negociar e a troca do que se compra. Nos juros, a dívida cara, o câmbio e os aluguéis.</p>
+<p><strong>E depois?</strong> Em 11/01/2023, a companhia comunicou "inconsistências em lançamentos contábeis" de cerca de R$ 20 bilhões, na conta dos fornecedores. Com as contas de 2021, as duas perguntas que olham fornecedores e dívida não tinham acendido. O caso inteiro, com o que o Chiocca viu e o que não viu, está em <a href="https://robertochiocca.github.io/chiocca/autopsia-da-americanas/" rel="noopener noreferrer">A autópsia da Americanas</a>.</p>
+<h2>6. Quanto ele acerta hoje</h2>
+<p>No primeiro teste, o Chiocca acertou 7 dos 13 casos que podia acertar. Um sorteio com a mesma quantidade de alertas acertaria, em média, 7,4. Ou seja: não está comprovado que ele acerte mais que o acaso. E o alerta acende muito: em 49,9% das contas anuais avaliadas, sem contar bancos, seguradoras e outras financeiras.</p>
+<p>Por isso, um alerta não prova fraude. Ele é um convite para abrir o documento e olhar. Um teste novo já está travado: os alertas das contas de 2024 e 2025 foram lacrados em 21/11/2026 e serão conferidos a partir de 31/05/2027.</p>
+<p>Como os testes foram feitos está em <a href="https://robertochiocca.github.io/chiocca/metodo/" rel="noopener noreferrer">Método</a>. O que está comprovado e o que não está, em <a href="https://robertochiocca.github.io/chiocca/estado-do-chiocca/" rel="noopener noreferrer">Estado do Chiocca</a>.</p>
+</main>
+<footer><div class="wrap">
+<p>Dados abertos da CVM, sob a licença <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>. Achou um erro? <a href="https://github.com/robertochiocca/chiocca/issues">Abra uma Issue no GitHub</a>.</p>
+<p>Os números saem de arquivos versionados: <a href="https://github.com/robertochiocca/chiocca/blob/f07e94108671523c5f7db016a77798c4bf1f2825/docs/autopsia_americanas_numeros.json" rel="noopener noreferrer">os da Americanas</a> e <a href="https://github.com/robertochiocca/chiocca/blob/main/docs/resultados_numeros.json" rel="noopener noreferrer">os do primeiro teste</a>.</p>
+</div></footer>
+<div class="faixa-previa" role="note">Prévia, não é o site oficial: um texto à espera de aprovação.</div>
+</body>
+</html>
