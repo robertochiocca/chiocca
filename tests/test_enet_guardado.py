@@ -286,12 +286,55 @@ def test_os_motivos_de_uma_lista_vao_para_o_privado(tmp_path: Path) -> None:
     assert g.guarda_motivos(["2", "3"], db, priv, raiz, pagina=pagina)["ja_guardadas"] == ["2", "3"]
 
 
+def test_a_pagina_sem_o_campo_do_motivo_e_pedida_de_novo(tmp_path: Path) -> None:
+    """Em 26/12/2026 o ENET entregou páginas sem o campo do motivo, de documentos que na véspera o traziam. A página sem
+    o campo é recusada, e o documento, pedido de novo; a que já estava guardada fica, e a boa entra ao lado dela."""
+    _, raiz, priv = _pastas(tmp_path)
+    sem_campo = (MENU + MARCA.replace('value="R" ', "") + CAMPO.format("")).encode()
+    velha = priv / "cvm/enet-motivos/2026-12-15/enet_2_motivo.html"
+    velha.parent.mkdir(parents=True)
+    velha.write_bytes(sem_campo)
+    assert g.motivos_guardados(priv) == {}
+    vezes = {"2": 1, "3": 99}
+
+    def pagina(num: str) -> bytes:
+        if vezes[num] > 0:
+            vezes[num] -= 1
+            return sem_campo
+        return (MENU + MARCA + CAMPO.format(f"motivo inventado {num}")).encode()
+
+    r = g.guarda_motivos(["2", "3"], None, priv, raiz, pagina=pagina, espera=lambda s: None, agora=lambda: HORA)
+    assert r["novas"] == ["2"] and r["recusadas"] == [{"num_doc": "3", "erro": "página sem o campo do motivo"}]
+    boa = velha.with_name("enet_2_motivo_2.html")
+    assert g.motivos_guardados(priv) == {"2": boa} and velha.read_bytes() == sem_campo
+    [linha] = _csv(priv / "cvm/enet-motivos/manifesto.csv")
+    assert (linha["arquivo"], linha["sha256"]) == (boa.name, hashlib.sha256(boa.read_bytes()).hexdigest())
+    assert not (velha.parent / "enet_3_motivo.html").exists()
+
+
+def test_a_primeira_pagina_incompleta_e_pedida_de_novo_na_hora(monkeypatch: pytest.MonkeyPatch) -> None:
+    """O ENET entrega às vezes a página sem o menu ou sem o campo do motivo: cada uma é pedida de novo, numa sessão
+    nova, com as esperas do leitor registrado."""
+    sem_campo = MENU + MARCA.replace('value="R" ', "") + CAMPO.format("")
+    boa = MENU + MARCA + CAMPO.format("motivo inventado")
+    respostas, esperas = [MARCA + CAMPO.format("sem menu"), sem_campo, boa], []  # type: ignore[var-annotated]
+    monkeypatch.setattr(enet_documentos, "_abre", lambda: "sessão")
+    monkeypatch.setattr(enet_documentos, "_pede", lambda sessao, url: respostas.pop(0).encode())
+    monkeypatch.setattr(enet_documentos.time, "sleep", esperas.append)
+    assert g._primeira_pagina("2") == boa.encode()
+    assert esperas == list(enet_documentos.ESPERAS[:2]) and respostas == []
+    respostas += [sem_campo] * (len(enet_documentos.ESPERAS) + 1)
+    with pytest.raises(enet_documentos.FalhaDocumento, match="sem o campo do motivo"):
+        g._primeira_pagina("2")
+
+
 def test_a_lista_dos_casos_fica_so_no_manifesto_da_pasta_do_privado(tmp_path: Path) -> None:
     """Item 2a da decisão de Roberto de 25/12/2026, "no público, só contagens": a linha de cada documento diria quais
     companhias são os casos. Sem o dados-brutos, o motivo e as notas ganham só a linha da pasta do privado."""
     db, raiz, priv = _pastas(tmp_path)
     antes = {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()}
-    g.guarda_motivos(["2"], None, priv, raiz, pagina=lambda num: b"pagina", espera=lambda s: None, agora=lambda: HORA)
+    boa = (MENU + MARCA + CAMPO.format("motivo inventado")).encode()
+    g.guarda_motivos(["2"], None, priv, raiz, pagina=lambda num: boa, espera=lambda s: None, agora=lambda: HORA)
     g.guarda_notas(["3"], None, priv, raiz, leitor=_Recusa({}), espera=lambda s: None)
     assert {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()} == antes
     for pasta, arquivo in (("cvm/enet-motivos", "enet_2_motivo.html"), ("cvm/enet-documentos", "enet_3_notas.pdf")):

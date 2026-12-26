@@ -84,7 +84,7 @@ ESCALA = re.compile(r"cvm/enet/tabelas/[0-9]{4}-[0-9]{2}-[0-9]{2}/([0-9]+)_escal
 PRIVADOS = "chiocca-dados-privados"
 TENTATIVAS = 3
 NOTAS = re.compile(r"enet_([0-9]+)_notas\.pdf")
-MOTIVO = re.compile(r"enet_([0-9]+)_motivo\.html")
+MOTIVO = re.compile(r"enet_([0-9]+)_motivo(?:_[0-9]+)?\.html")
 MARCA_DA_REAPRESENTACAO = re.compile(r'name="hdnReapresentacaoCancelamento"[^>]*\bvalue="R"')
 CAMPO_DO_MOTIVO = re.compile(r'<span id="lblMotivoCancelamentoReapresentacao"[^>]*>(.*?)</span>', re.S)
 VOLTAS = 3  # passadas por uma lista de notas: o que o ENET recusar é pedido de novo só no fim dela
@@ -353,13 +353,14 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path | None, privado
                      privados=privados, nota=nota)  # fmt: skip
 
 
-def _no_privado(privados: Path, glob: str, padrao: re.Pattern[str]) -> dict[str, Path]:
-    """NumeroSequencialDocumento -> o arquivo já guardado no privado (o mais antigo, se houver dois)."""
+def _no_privado(privados: Path, glob: str, padrao: re.Pattern[str],
+                serve: Callable[[Path], bool] = lambda p: True) -> dict[str, Path]:  # fmt: skip
+    """NumeroSequencialDocumento -> o arquivo já guardado no privado (o mais antigo que serve, se houver mais de um)."""
     out: dict[str, Path] = {}
     for p in sorted((privados / "cvm").glob(glob)):
         m = padrao.fullmatch(p.name)
-        if m:
-            out.setdefault(m.group(1), p)
+        if m and m.group(1) not in out and serve(p):
+            out[m.group(1)] = p
     return out
 
 
@@ -368,7 +369,12 @@ def notas_guardadas(privados: Path) -> dict[str, Path]:
 
 
 def motivos_guardados(privados: Path) -> dict[str, Path]:
-    return _no_privado(privados, "enet-motivos/*/enet_*_motivo.html", MOTIVO)
+    """As páginas guardadas com o campo do motivo; a que veio sem ele não conta, e o documento é pedido de novo."""
+    return _no_privado(privados, "enet-motivos/*/enet_*_motivo*.html", MOTIVO, _tem_o_motivo)
+
+
+def _tem_o_motivo(caminho: Path) -> bool:
+    return motivo_da_pagina(caminho.read_text(encoding="utf-8", errors="replace")) is not None
 
 
 class _UmaConexao(urllib.request.BaseHandler):
@@ -487,31 +493,45 @@ def motivo_da_pagina(pagina: str) -> str | None:
 
 
 def _primeira_pagina(num_doc: str) -> bytes:
-    """A primeira página do documento, com as tentativas do leitor registrado; a reduzida (sem o menu) é recusada."""
+    """A primeira página do documento, com as tentativas do leitor registrado. A incompleta (sem o menu ou sem o campo
+    do motivo) é recusada e pedida de novo, numa sessão nova."""
     from chiocca.v2.leitor import enet_documentos
 
     def pede() -> bytes:
         b = enet_documentos._pede(enet_documentos._abre(), PAGINA.format(num_doc))
         if not enet_documentos._opcoes(b.decode("utf-8", "replace"), "cmbGrupo"):
             raise enet_documentos.FalhaDocumento("página do documento sem o menu (sessão reduzida)")
-        return b
+        return _com_o_motivo(b)
 
     return bytes(enet_documentos._com_tentativas(pede))
+
+
+def _com_o_motivo(b: bytes) -> bytes:
+    """A própria página, se ela traz o campo do motivo."""
+    from chiocca.v2.leitor import enet_documentos
+
+    if motivo_da_pagina(b.decode("utf-8", "replace")) is None:
+        raise enet_documentos.FalhaDocumento("página sem o campo do motivo")
+    return b
 
 
 def guarda_motivos(numeros: Sequence[str], dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
                    pagina: Callable[[str], bytes] | None = None, espera: Callable[[float], None] = time.sleep,
                    voltas: int = VOLTAS, agora: Callable[[], datetime] = _agora) -> dict[str, Any]:  # fmt: skip
     """Guarda no privado a primeira página de cada documento da lista, onde o ENET mostra o motivo da reapresentação.
-    Sem o `dados_brutos`, a linha fica só no manifesto da pasta do privado."""
+    Sem o `dados_brutos`, a linha fica só no manifesto da pasta do privado. A lista só tem versões novas, que sempre
+    trazem o campo do motivo: a página que vem sem ele (o ENET às vezes a entrega incompleta) é uma recusa, e o
+    documento volta no fim da lista."""
 
     def guarda(num: str) -> dict[str, str]:
-        b, hora = (pagina or _primeira_pagina)(num), agora()
-        arquivo = f"enet_{num}_motivo.html"
-        caminho = f"{MOTIVOS}/{hora.date().isoformat()}/{arquivo}"
+        b, hora = _com_o_motivo((pagina or _primeira_pagina)(num)), agora()
+        pasta, arquivo = f"{MOTIVOS}/{hora.date().isoformat()}", f"enet_{num}_motivo.html"
+        i = 2
+        # uma página sem o campo, do mesmo dia, fica; a boa entra ao lado dela
+        while (privados / pasta / arquivo).exists():
+            arquivo, i = f"enet_{num}_motivo_{i}.html", i + 1
+        caminho = f"{pasta}/{arquivo}"
         destino = privados / caminho
-        if destino.exists():
-            raise JaGuardado(caminho)
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(b)
         return _registra(dados_brutos, raiz, num_doc=num, versao="", conteudo="motivo", caminho=caminho, onde=PRIVADOS,
