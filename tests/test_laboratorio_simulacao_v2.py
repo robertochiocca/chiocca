@@ -4,6 +4,7 @@ dele; as taxas são as das contagens de depois da regra dos motivos; nada de ver
 from __future__ import annotations
 
 import ast
+import json
 from pathlib import Path
 from typing import Any
 
@@ -29,16 +30,32 @@ def _contagem(depois: Any = 120) -> dict[str, Any]:
     return {"problema_no_documento": {"empresa_anos_por_exercicio": por, "periodos": periodos}}
 
 
-def test_as_taxas_sao_as_de_depois_da_regra() -> None:
+def test_as_taxas_sao_as_de_depois_da_regra_pela_media_de_cada_janela_da_versao_1() -> None:
     avaliadas = {str(a): 100 for a in range(2010, 2023)}
     taxas, cobertura = x.taxas(_contagem(88), avaliadas, "problema_no_documento", outras=0.01)
-    assert taxas[2010] == taxas[2011] == {e3.QUEDA: 40 / 160, "outras": 0.01}
-    assert taxas[2012] == taxas[2016] == {e3.QUEDA: 88 / 400, "outras": 0.01}
+    assert taxas[2010] == taxas[2012] == taxas[2016] == {e3.QUEDA: (40 + 88) / 560, "outras": 0.01}
     assert taxas[2017][e3.QUEDA] == 16 / 80 and taxas[2022][e3.QUEDA] == 50 / 400
     assert set(cobertura.values()) == {0.8} and set(cobertura) == set(range(2010, 2023))
     # a contagem escondida pela máscara difere da de antes em menos de 5: vale a de antes
     escondida, _ = x.taxas(_contagem("oculto"), avaliadas, "problema_no_documento", outras=0.0)
-    assert escondida[2012][e3.QUEDA] == 100 / 400
+    assert escondida[2012][e3.QUEDA] == (40 + 100) / 560
+
+
+@pytest.mark.skipif(not x.CONTAGEM.exists(), reason="as contagens de depois da regra ainda não foram gravadas")
+@pytest.mark.parametrize("ficha", ["BR-EXP-006", "BR-EXP-007"])
+def test_com_as_contagens_publicadas_nenhuma_chance_passa_de_100_por_cento(ficha: str) -> None:
+    """O maior efeito e a maior persistência da ficha cabem nas taxas dela; as empresa-anos são inventadas."""
+    contagem, dados_novos = (json.loads(p.read_text(encoding="utf-8")) for p in (x.CONTAGEM, v1.CONTAGEM))
+    avaliadas = dados_novos["universo"]["por_exercicio"]
+    do_007 = ficha == "BR-EXP-007"
+    taxas, cobertura = x.do_007(contagem, avaliadas) if do_007 else x.do_006(contagem, avaliadas, dados_novos)
+    e = v1.estrutura(_estudo_1(300), cobertura, np.random.default_rng(1))
+    fator = np.where(e[v1.SORTEADA].to_numpy(bool), max(e3.EFEITOS), 1.0)
+    if not do_007:  # as duas candidatas juntas, na mesma empresa-ano
+        outra = v1.estrutura(_estudo_1(300), cobertura, np.random.default_rng(2))[v1.SORTEADA].to_numpy(bool)
+        fator = fator * np.where(outra, max(e3.EFEITOS), 1.0)
+    eventos, _ = x.sorteia(e, fator, taxas, v1.OUTRA_PERSISTENCIA, 200, np.random.default_rng(4))
+    assert eventos.any()
 
 
 def test_o_sorteio_com_um_fator_e_o_do_br_exp_003() -> None:

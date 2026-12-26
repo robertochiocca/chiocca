@@ -17,9 +17,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import zipfile
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -41,6 +42,7 @@ NORMA, ERRO, OUTRO = "norma_ou_politica_nova", "correcao_de_erro", "outro_motivo
 CLASSES_DA_DFP = (MUDA, SO_FORMA, NAO_DECLARADO)
 CLASSES_DA_CORRECAO = (NORMA, ERRO, OUTRO, NAO_DECLARADO)
 DEIXAM_DE_CONTAR = (SO_FORMA, NORMA)
+REFEITO = 2012  # o exercício refeito para comparação quando as normas de 2013 entraram
 NAO_LIDO, TOTAL = "nao_lido", "total"
 NOMES = {
     "pt": {MUDA: "Muda número, nota ou relatório do auditor", SO_FORMA: "Só forma",
@@ -337,54 +339,95 @@ def paginas_das_notas(privados: Path, numeros: Sequence[str]) -> dict[str, list[
 
 
 Celula = tuple[str, str]
-Conta = tuple[list[Celula], Celula | None, int, int]  # a soma das células, menos o total delas, cai entre os dois
+# as duas perguntas de Roberto: o que explicou as DFPs de 2022 entregues de novo e as correções do exercício de 2012
+PERGUNTAS: tuple[Celula, ...] = (("2022", SO_FORMA), (str(REFEITO), NORMA))
+Contagens = Mapping[str, Mapping[str, int]]
 
 
-def _presas(out: Mapping[str, Mapping[str, int | str]], contas: Sequence[Conta], teto: int) -> set[Celula]:
-    """As células "menos de 5" que as contas da tabela deixam deduzir."""
-    faixas = {(i, j): [v, v] if isinstance(v, int) else [1, 4] if v == MENOS_DE_5 else [5, max(5, teto)]
-              for i, linha in out.items() for j, v in linha.items()}  # fmt: skip
-    mudou = True
-    while mudou:
-        mudou = False
-        for celulas, total, menor, maior in contas:
-            sinais = [(k, 1) for k in celulas] + ([(total, -1)] if total else [])
-            for k, s in sinais:
-                resto = [(faixas[x], y) for x, y in sinais if x != k]
-                baixo = menor - sum(f[1] if y > 0 else -f[0] for f, y in resto)
-                alto = maior - sum(f[0] if y > 0 else -f[1] for f, y in resto)
-                nova = [max(faixas[k][0], baixo if s > 0 else -alto), min(faixas[k][1], alto if s > 0 else -baixo)]
-                if nova != faixas[k]:
-                    faixas[k], mudou = nova, True
-    return {(i, j) for (i, j), (a, b) in faixas.items() if a == b and out[i][j] == MENOS_DE_5}
+def com_os_totais(t: Contagens) -> dict[str, dict[str, int]]:
+    """A tabela com uma linha a mais, a dos totais."""
+    return {
+        **{i: dict(c) for i, c in t.items()},
+        TOTAL: {j: sum(c[j] for c in t.values()) for j in next(iter(t.values()))},
+    }
 
 
-def mascara_da_tabela(t: Mapping[str, Mapping[str, int]]) -> dict[str, dict[str, int | str]]:
-    """A tabela com uma linha a mais, a dos totais (`TOTAL`), e a máscara: de 1 a 4 vira "menos de 5". Quem lê já sabe
-    quantos casos há em cada exercício. Enquanto um dos escondidos puder ser deduzido, um dos visíveis também é
-    escondido ("oculto", que é 5 ou mais): o menor dos que resolvem ou, se nenhum resolve sozinho, o menor de todos."""
-    linhas, colunas = list(t), list(next(iter(t.values())))
-    cheia = {**{i: dict(t[i]) for i in linhas}, TOTAL: {j: sum(t[i][j] for i in linhas) for j in colunas}}
+def deduzidas(cheia: Contagens, out: Mapping[str, Mapping[str, int | str]]) -> set[Celula]:
+    """As contagens de 1 a 4 que a tabela com a máscara deixa deduzir, juntando todas as contas dela.
+
+    A tabela é uma rede: os casos de cada linha se dividem pelas colunas, e os de cada coluna somam o total dela. Outra
+    tabela que caiba no que está à vista é a verdadeira mais voltas fechadas nessa rede, cada uma somando 1 num trecho e
+    tirando 1 de outro. A contagem por onde não passa nenhuma volta só pode ter o valor que tem."""
+    linhas = [i for i in cheia if i != TOTAL]
+    casos = {i: sum(cheia[i].values()) for i in cheia}
+
+    def faixa(e: int | str) -> tuple[float, float]:
+        return (e, e) if isinstance(e, int) else (1, 4) if e == MENOS_DE_5 else (5, math.inf)
+
+    arcos: list[tuple[str, str, int, tuple[float, float], Celula]] = []  # de, para, quanto passa, a faixa e a célula
+    for i in linhas:  # quem lê sabe quantos casos há na linha; de 1 a 4, só sabe isso
+        arcos.append(("todos", f"l {i}", casos[i], faixa(dados_novos.mascara(casos[i])), (i, "")))
+        arcos += [(f"l {i}", f"c {j}", n, faixa(out[i][j]), (i, j)) for j, n in cheia[i].items()]
+    arcos += [(f"c {j}", "total", n, faixa(out[TOTAL][j]), (TOTAL, j)) for j, n in cheia[TOTAL].items()]
+    arcos.append(("total", "todos", casos[TOTAL], faixa(dados_novos.mascara(casos[TOTAL])), (TOTAL, "")))
+
+    vizinhos: dict[str, list[tuple[str, int]]] = {}  # por onde dá para somar 1 ou tirar 1
+    for x, (de, para, n, (menor, maior), _) in enumerate(arcos):
+        if n < maior:
+            vizinhos.setdefault(de, []).append((para, x))
+        if n > menor:
+            vizinhos.setdefault(para, []).append((de, x))
+
+    def fecha(de: str, ate: str, sem: int) -> bool:
+        vistos, fila = {de}, [de]
+        while fila:
+            for y, x in vizinhos.get(fila.pop(), []):
+                if x != sem and y not in vistos:
+                    vistos.add(y)
+                    fila.append(y)
+        return ate in vistos
+
+    presas = set()
+    for x, (de, para, n, faixa_dela, celula) in enumerate(arcos):
+        menor, maior = faixa_dela
+        if (menor, maior) == (1, 4) and not ((n < maior and fecha(para, de, x)) or (n > menor and fecha(de, para, x))):
+            presas.add(celula)
+    return presas
+
+
+def _esconde(cheia: Contagens, fora: Collection[Celula]) -> dict[str, dict[str, int | str]] | None:
+    """A máscara de uma tabela, sem esconder nenhuma célula de `fora` com 5 ou mais (None: assim não dá)."""
     out: dict[str, dict[str, int | str]] = {
         i: {j: dados_novos.mascara(n) for j, n in c.items()} for i, c in cheia.items()
     }
-    contas: list[Conta] = []
-    for i, c in cheia.items():  # o número de casos de cada linha; de 1 a 4, só se sabe isso
-        n = sum(c.values())
-        contas.append(([(i, j) for j in colunas], None, *((1, 4) if 0 < n < 5 else (n, n))))
-    contas += [([(i, j) for i in linhas], (TOTAL, j), 0, 0) for j in colunas]
-    teto = sum(cheia[TOTAL].values())
-    while presas := _presas(out, contas, teto):
-        visiveis = sorted((n, i, j) for i, c in cheia.items() for j, n in c.items() if out[i][j] == n and n >= 5)
+
+    def com(celula: Celula, v: int | str) -> dict[str, dict[str, int | str]]:
+        return {i: {**c, celula[1]: v} if i == celula[0] else c for i, c in out.items()}
+
+    celulas = [(n, (i, j)) for i, c in cheia.items() for j, n in c.items() if n >= 5]
+    while presas := deduzidas(cheia, out):
+        visiveis = sorted((n, k) for n, k in celulas if out[k[0]][k[1]] == n and k not in fora)
         if not visiveis:
-            raise ValueError("motivos: a máscara não consegue esconder uma contagem de 1 a 4")
-        for _, i, j in visiveis:
-            tentativa = {x: {**c, j: OCULTO} if x == i else c for x, c in out.items()}
-            if len(_presas(tentativa, contas, teto)) < len(presas):
-                break
-        else:
-            _, i, j = visiveis[0]
-        out[i][j] = OCULTO
+            return None
+        resolvem = (k for _, k in visiveis if len(deduzidas(cheia, com(k, OCULTO))) < len(presas))
+        out = com(next(resolvem, visiveis[0][1]), OCULTO)
+    for n, k in sorted(celulas, reverse=True):  # o que foi escondido no caminho e não faz falta volta a aparecer
+        if out[k[0]][k[1]] == OCULTO and not deduzidas(cheia, com(k, n)):
+            out = com(k, n)
+    return out
+
+
+def mascara_da_tabela(
+    t: Mapping[str, Mapping[str, int]], por_ultimo: Collection[Celula] = ()
+) -> dict[str, dict[str, int | str]]:
+    """A tabela com uma linha a mais, a dos totais (`TOTAL`), e a máscara: de 1 a 4 vira "menos de 5". Quem lê já sabe
+    quantos casos há em cada exercício. Enquanto um dos escondidos puder ser deduzido, um dos visíveis também é
+    escondido ("oculto", que é 5 ou mais): o menor dos que resolvem ou, se nenhum resolve sozinho, o menor de todos. As
+    células de `por_ultimo`, que respondem à pergunta da página, só são escondidas se de outro jeito não der."""
+    cheia = com_os_totais(t)
+    out = _esconde(cheia, por_ultimo) or _esconde(cheia, ())
+    if out is None:
+        raise ValueError("motivos: a máscara não consegue esconder uma contagem de 1 a 4")
     return out
 
 
@@ -404,7 +447,7 @@ def _tabela(casos: pd.DataFrame, anos: Iterable[int], classes: Sequence[str]) ->
     contagem = {str(a): dict.fromkeys(colunas, 0) for a in anos}
     for c in casos.itertuples():
         contagem[str(c.exercicio)][str(c.classe) if isinstance(c.classe, str) else NAO_LIDO] += 1
-    return mascara_da_tabela(contagem)
+    return mascara_da_tabela(contagem, PERGUNTAS)
 
 
 def _parte(menos: Sequence[int | str], total: int) -> float | None:
@@ -430,14 +473,16 @@ def _conta(
     leituras: pd.DataFrame, anos: Iterable[int], classes: Sequence[str]
 ) -> tuple[tuple[int, int], dict[str, Any]]:
     """Os casos lidos e os casos (só para os 80%) e o que é público. O resumo sai todo da linha dos totais da tabela."""
-    casos = _por_caso(leituras)
+    casos, anos = _por_caso(leituras), list(anos)
     tabela = _tabela(casos, anos, classes)
     nao_lidos, sem_motivo = tabela[TOTAL][NAO_LIDO], tabela[TOTAL][NAO_DECLARADO]
     n = len(casos)
     return (int(casos.classe.notna().sum()), n), {
         "casos": n, "documentos": len(leituras), "nao_lidos": nao_lidos, "parte_lida": _parte([nao_lidos], n),
         "parte_com_motivo_declarado": _parte([nao_lidos, sem_motivo], n),
-        "duas_leituras": _duas_leituras(leituras), "por_exercicio": tabela,
+        "duas_leituras": _duas_leituras(leituras),
+        "casos_por_exercicio": {str(a): dados_novos.mascara(int((casos.exercicio == a).sum())) for a in anos},
+        "por_exercicio": tabela,
     }  # fmt: skip
 
 
@@ -452,6 +497,84 @@ def conta_correcoes(leituras: pd.DataFrame) -> dict[str, Any]:
     feitas = {c: _conta(leituras[leituras.conjunto == c], anos, CLASSES_DA_CORRECAO) for c, anos in CORRECOES.items()}
     return {"serve": serve({c: lidos for c, (lidos, _) in feitas.items()}),
             "conjuntos": {c: d for c, (_, d) in feitas.items()}}  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A causa comum das reentregas de 2022 (decisão de Roberto de 25/12/2026, item 2e)
+
+COMITE, BOLSA = r"comit[êe] de auditoria", r"\bB3\b"
+CORTE_DE_2022, DE_AGOSTO_A_NOVEMBRO = "2023-04-30", ("2023-08-01", "2023-11-30")
+
+
+def _linha(partes: Mapping[str, int], total_visivel: bool = True) -> dict[str, int | str]:
+    """Contagens que somam um total. Com ele à vista, nenhuma de 1 a 4 sai pela diferença; com ele escondido, também não
+    saem as de 5 ou mais, porque a soma o mostraria."""
+    if total_visivel:
+        return mascara_da_tabela({"": partes})[""]
+    return {k: OCULTO if n >= 5 else dados_novos.mascara(n) for k, n in partes.items()}
+
+
+def causa_de_2022(leituras: pd.DataFrame, versoes: pd.DataFrame) -> dict[str, Any]:
+    """Em quantos casos de 2022 da classe "só forma" o motivo cita o relatório do comitê de auditoria e a bolsa, e
+    quando essas DFPs foram entregues; ao lado, as entregas novas de todas as companhias no índice público."""
+    t = leituras[(leituras.conjunto == DFP) & (leituras.exercicio == 2022)]
+    casos = _por_caso(t)
+    forma = set(casos[casos.classe == SO_FORMA].cd_cvm)
+    citam = t[t.cd_cvm.isin(forma) & t.trecho.fillna("").str.contains(COMITE, case=False)]
+    com = citam.cd_cvm.nunique()
+    da_bolsa = citam[citam.trecho.str.contains(BOLSA)].cd_cvm.nunique()
+    na_tabela = conta_dfp(leituras)["por_exercicio"]["2022"][SO_FORMA]  # se ela o esconde, aqui também não sai
+    so_forma = _linha({"citam_o_comite": com, "nao_citam": len(forma) - com}, isinstance(na_tabela, int))
+    a_vista = isinstance(so_forma["citam_o_comite"], int)
+
+    do_ano = versoes[versoes.dt_refer.astype(str) == "2022-12-31"].sort_values(["cd_cvm", "versao", "receb"])
+    novas = do_ano[do_ano.duplicated("cd_cvm")]
+    novas = novas[novas.receb.astype(str).between(CORTE_DE_2022, dados_novos.um_ano_depois(CORTE_DE_2022))]
+    novas = novas[novas.receb.astype(str) > CORTE_DE_2022]
+    no_periodo = novas.receb.astype(str).between(*DE_AGOSTO_A_NOVEMBRO)
+    delas = novas.num_doc.isin(set(citam.num_doc))
+    return {
+        "so_forma": so_forma,
+        "maior_parte_dos_casos": bool(2 * com > len(casos)),
+        "dos_que_citam": _linha({"citam_a_b3": da_bolsa, "nao_citam": com - da_bolsa}, a_vista),
+        "entregas_dos_que_citam": _linha({"de_agosto_a_novembro_de_2023": int((delas & no_periodo).sum()),
+                                          "noutros_meses": int((delas & ~no_periodo).sum())}, a_vista),
+        "indice_publico": {"entregas_novas": len(novas), "de_agosto_a_novembro_de_2023": int(no_periodo.sum())},
+    }  # fmt: skip
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# A causa comum de 2012 (complemento de Roberto de 25/12/2026, item 1)
+
+NORMAS_DE_2013 = {  # que a CVM mandou usar nos exercícios iniciados a partir de 1º de janeiro de 2013
+    "beneficios_a_empregados": r"\bCPC\s*(?:n[ºo.]{0,2}\s*)?33\b|\bIAS\s*19\b",
+    "negocios_em_conjunto": r"\bCPC\s*(?:n[ºo.]{0,2}\s*)?19\b|\bIFRS\s*11\b",
+    "demonstracoes_consolidadas": r"\bCPC\s*(?:n[ºo.]{0,2}\s*)?36\b|\bIFRS\s*10\b",
+    "coligadas": r"\bCPC\s*(?:n[ºo.]{0,2}\s*)?18\b|\bIAS\s*28\b",
+}
+
+
+def causa_de_2012(leituras: pd.DataFrame, paginas: Mapping[str, list[str] | None]) -> dict[str, Any]:
+    """Dos casos de 2012 por norma ou política nova, em quantos a nota cita, na página do trecho ou numa vizinha, a
+    norma de benefícios a empregados e uma das quatro normas que passaram a valer em 2013."""
+    out: dict[str, Any] = {}
+    for conjunto in (ANUAL, TRIMESTRE_ANTES):
+        t = leituras[leituras.conjunto == conjunto]
+        na_tabela = _tabela(_por_caso(t), CORRECOES[conjunto], CLASSES_DA_CORRECAO)[str(REFEITO)][NORMA]
+        textos = []
+        for c in t[(t.exercicio == REFEITO) & (t.classe == NORMA)].itertuples():
+            n = int(str(c.pagina))
+            textos.append(" ".join((paginas[str(c.num_doc)] or [])[max(0, n - 2) : n + 1]))
+        conta = {
+            "citam_a_de_beneficios_a_empregados": NORMAS_DE_2013["beneficios_a_empregados"],
+            "citam_uma_das_quatro": "|".join(NORMAS_DE_2013.values()),
+        }
+        out[conjunto] = {}
+        for nome, padrao in conta.items():
+            citam = sum(re.search(padrao, x) is not None for x in textos)
+            partes = {"citam": citam, "nao_citam": len(textos) - citam}
+            out[conjunto][nome] = _linha(partes, isinstance(na_tabela, int))
+    return out
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -502,6 +625,13 @@ def conta(privados: Path) -> dict[str, Any]:
         if caminho is not None:
             d["leituras"][qual] = {"arquivo": caminho.relative_to(privados).as_posix(), "sha256": _sha256(caminho)}
             d[nome] = f(le_leituras(caminho))
+    if "dfp" in d["leituras"]:
+        versoes = le_versoes("dfp", 2022, privados / dados_novos.COPIAS["dfp"])
+        d["causa_de_2022"] = causa_de_2022(le_leituras(privados / d["leituras"]["dfp"]["arquivo"]), versoes)
+    if "correcoes" in d["leituras"]:
+        t = le_leituras(privados / d["leituras"]["correcoes"]["arquivo"])
+        de_2012 = t[(t.exercicio == REFEITO) & (t.classe == NORMA)].num_doc.tolist()
+        d["causa_de_2012"] = causa_de_2012(t, paginas_das_notas(privados, de_2012))
     return d
 
 

@@ -224,3 +224,18 @@ The count is in [`new-data.md`](new-data.md).
   - `deli852.pdf`: SHA256 `f6c3cdd3b9c4a75641bc886f0676587cd030ef896c1da9fd1e20d858d9498942`.
   - `deli862.pdf`: SHA256 `92db032861b1ca2ccd355a9cc5b7936e9d028806754c98eb05275e1e81c5e50a`.
 - **Explanatory notes, the sample of 100 DFPs:** from ENET, through `python -m chiocca.v2.dados_novos_notas baixar`, on 2026-12-25, between 16h08 and 17h20 UTC. The site refused about two in every three connections at once; with pauses and new attempts, all 100 came (195,987,538 bytes). The rule and the seed of the draw are in the module itself (`chiocca/v2/dados_novos_notas.py`), sent before the draw; the list of those drawn is in [`dados_novos_notas.json`](../dados_novos_notas.json), and the SHA-256 of each PDF, in [`enet_manifesto.csv`](../../data/enet_manifesto.csv). Only the notes, without the auditor's report (finding BR-21). The PDFs stay only in `chiocca-dados-privados`, in `cvm/enet-documentos/<date>/`.
+
+## 2026-12-25 and 2026-12-26 · The reason for each correction: the page of the DFP filed again and the explanatory notes
+
+The count is in [`reasons.md`](reasons.md), and the rule, in [`reasons-rule.md`](reasons-rule.md).
+
+- **The field "Motivo de Reapresentação" (reason for filing again):** the first page of 217 DFPs filed again, on ENET, through `python -m chiocca.v2.motivos baixar dfp`: the pages were requested on 2026-12-25 and on 2026-12-26. Fewer than 5 did not come: the site refused them in every attempt. ENET sometimes delivers the page without this field; it counts as a refusal and is requested again, with a pause and in a new session.
+- **The explanatory notes of the document that brought the corrected number:** 311 documents (DFP and ITR), on ENET, through `python -m chiocca.v2.motivos baixar correcoes`: 89 PDFs on 2026-12-25 or before and 222 on 2026-12-26. Only the notes, without the auditor's report (finding BR-21).
+- **Where they are:** the pages and the notes may carry people's names and stay only in `chiocca-dados-privados`, in `cvm/enet-motivos/<date>/` and in `cvm/enet-documentos/<date>/`. The address, time and SHA-256 of each file are in the manifest of each folder. The class and the passage of each case also stay only there, in `resultados/motivos/<date>/`.
+- **Part of it was downloaded twice:** the environment stopped on the night of 2026-12-25, with pages and notes not yet kept in the private repository. Since the rule is to keep each file on the same day, those copies were not used, and the same documents were downloaded again on 2026-12-26.
+- **The rules cited as a cause:** four CVM Deliberations of 2012 and the B3 Novo Mercado listing rules, in force since 2018-01-02, downloaded on 2026-12-26. The B3 site refused automated access, and the listing rules came from a copy kept at another address. The PDFs stay only in `chiocca-dados-privados`, in `referencias/2026-12-26/`; the address and time of each one are in the `dados-brutos` manifest.
+  - `cvm-deliberacao-694-2012-cpc-19-r2.pdf`: SHA256 `d61666c7e23a17d129af69a2379f575603e8ccf1b977ca4d556786251d2fcdbe`.
+  - `cvm-deliberacao-695-2012-cpc-33-r1.pdf`: SHA256 `1fa29c72869db205a3c637aa90cb84a6ca0157a1819ef1ed0e208ade154e647c`.
+  - `cvm-deliberacao-696-2012-cpc-18-r2.pdf`: SHA256 `7796494f9fddcf55ddfaf7c3c17b484b3cb86e51835e12d585639f2f8929efc3`.
+  - `cvm-deliberacao-698-2012-cpc-36-r3.pdf`: SHA256 `a830bf1bea3006777b19bd2276692ebd56f4b19078acd53542cd37d1231af834`.
+  - `regulamento-do-novo-mercado-em-vigor-desde-2018-01-02.pdf`: SHA256 `1ba1259992334dad102afd39dcec9cfc4c31a1e99011ed2d05435b036226f16d`.

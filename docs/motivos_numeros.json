@@ -1,0 +1,377 @@
+{
+ "o_que_e": "por que as DFPs foram entregues de novo e por que os números foram corrigidos, contado pela regra de docs/regra-dos-motivos.md; nenhum sinal, alerta ou ingrediente entra na conta",
+ "gerado_por": "python -m chiocca.v2.motivos contar",
+ "regra": {
+  "arquivo": "docs/regra-dos-motivos.md",
+  "sha256": "7f65328f3bc727d1def7dbc8e87abb81fd30c9893d4fe0a90cd4988b93779988"
+ },
+ "leituras": {
+  "dfp": {
+   "arquivo": "resultados/motivos/2026-12-26/dfp.csv",
+   "sha256": "95be3bac6596aba308779ec6e2006896f093b96012ff23e42656e484df1b45c1"
+  },
+  "correcoes": {
+   "arquivo": "resultados/motivos/2026-12-26/correcoes.csv",
+   "sha256": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b"
+  }
+ },
+ "dfp_entregue_de_novo": {
+  "serve": true,
+  "casos": 172,
+  "documentos": 217,
+  "nao_lidos": "menos de 5",
+  "parte_lida": null,
+  "parte_com_motivo_declarado": null,
+  "duas_leituras": {
+   "discordam": 38,
+   "parte_que_concorda": 0.78,
+   "discordam_sobre_contar": 21
+  },
+  "casos_por_exercicio": {
+   "2012": 18,
+   "2013": 13,
+   "2014": 6,
+   "2015": 13,
+   "2016": 15,
+   "2017": 13,
+   "2018": 13,
+   "2019": 13,
+   "2020": 12,
+   "2021": 13,
+   "2022": 43
+  },
+  "por_exercicio": {
+   "2012": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": 5,
+    "nao_declarado": "menos de 5",
+    "nao_lido": 0
+   },
+   "2013": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": "menos de 5",
+    "nao_declarado": 0,
+    "nao_lido": 0
+   },
+   "2014": {
+    "muda_numero_nota_ou_relatorio": "menos de 5",
+    "so_forma": "menos de 5",
+    "nao_declarado": "menos de 5",
+    "nao_lido": 0
+   },
+   "2015": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": 0,
+    "nao_declarado": "menos de 5",
+    "nao_lido": 0
+   },
+   "2016": {
+    "muda_numero_nota_ou_relatorio": 11,
+    "so_forma": "menos de 5",
+    "nao_declarado": "menos de 5",
+    "nao_lido": 0
+   },
+   "2017": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": "menos de 5",
+    "nao_declarado": 0,
+    "nao_lido": "menos de 5"
+   },
+   "2018": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": "menos de 5",
+    "nao_declarado": 0,
+    "nao_lido": 0
+   },
+   "2019": {
+    "muda_numero_nota_ou_relatorio": 8,
+    "so_forma": "menos de 5",
+    "nao_declarado": "menos de 5",
+    "nao_lido": 0
+   },
+   "2020": {
+    "muda_numero_nota_ou_relatorio": 12,
+    "so_forma": 0,
+    "nao_declarado": 0,
+    "nao_lido": 0
+   },
+   "2021": {
+    "muda_numero_nota_ou_relatorio": "oculto",
+    "so_forma": "menos de 5",
+    "nao_declarado": 0,
+    "nao_lido": 0
+   },
+   "2022": {
+    "muda_numero_nota_ou_relatorio": 15,
+    "so_forma": 21,
+    "nao_declarado": 7,
+    "nao_lido": 0
+   },
+   "total": {
+    "muda_numero_nota_ou_relatorio": 115,
+    "so_forma": 42,
+    "nao_declarado": "oculto",
+    "nao_lido": "menos de 5"
+   }
+  }
+ },
+ "numero_corrigido": {
+  "serve": true,
+  "conjuntos": {
+   "anual_2010_2016": {
+    "casos": 106,
+    "documentos": 106,
+    "nao_lidos": "menos de 5",
+    "parte_lida": null,
+    "parte_com_motivo_declarado": null,
+    "duas_leituras": {
+     "discordam": 45,
+     "parte_que_concorda": 0.57,
+     "discordam_sobre_contar": 24
+    },
+    "casos_por_exercicio": {
+     "2010": 12,
+     "2011": 16,
+     "2012": 40,
+     "2013": 8,
+     "2014": 10,
+     "2015": 7,
+     "2016": 13
+    },
+    "por_exercicio": {
+     "2010": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": 7,
+      "outro_motivo": "menos de 5",
+      "nao_declarado": "menos de 5",
+      "nao_lido": "menos de 5"
+     },
+     "2011": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": 6,
+      "outro_motivo": 5,
+      "nao_declarado": 5,
+      "nao_lido": 0
+     },
+     "2012": {
+      "norma_ou_politica_nova": 23,
+      "correcao_de_erro": "oculto",
+      "outro_motivo": 5,
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "2013": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": "oculto",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "2014": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": 6,
+      "outro_motivo": 0,
+      "nao_declarado": "menos de 5",
+      "nao_lido": "menos de 5"
+     },
+     "2015": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": "oculto",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": 0,
+      "nao_lido": 0
+     },
+     "2016": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": 8,
+      "outro_motivo": "menos de 5",
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "total": {
+      "norma_ou_politica_nova": 27,
+      "correcao_de_erro": 49,
+      "outro_motivo": 15,
+      "nao_declarado": "oculto",
+      "nao_lido": "menos de 5"
+     }
+    }
+   },
+   "trimestre_2011_2016": {
+    "casos": 101,
+    "documentos": 101,
+    "nao_lidos": 0,
+    "parte_lida": 1.0,
+    "parte_com_motivo_declarado": 0.703,
+    "duas_leituras": {
+     "discordam": 35,
+     "parte_que_concorda": 0.65,
+     "discordam_sobre_contar": 14
+    },
+    "casos_por_exercicio": {
+     "2011": 16,
+     "2012": 29,
+     "2013": 18,
+     "2014": 9,
+     "2015": 15,
+     "2016": 14
+    },
+    "por_exercicio": {
+     "2011": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": 7,
+      "outro_motivo": "oculto",
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "2012": {
+      "norma_ou_politica_nova": 12,
+      "correcao_de_erro": 5,
+      "outro_motivo": 7,
+      "nao_declarado": 5,
+      "nao_lido": 0
+     },
+     "2013": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": 5,
+      "outro_motivo": 6,
+      "nao_declarado": "oculto",
+      "nao_lido": 0
+     },
+     "2014": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": "oculto",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "2015": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": "oculto",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": 6,
+      "nao_lido": 0
+     },
+     "2016": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": "menos de 5",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": 8,
+      "nao_lido": 0
+     },
+     "total": {
+      "norma_ou_politica_nova": "oculto",
+      "correcao_de_erro": 32,
+      "outro_motivo": "oculto",
+      "nao_declarado": 30,
+      "nao_lido": 0
+     }
+    }
+   },
+   "trimestre_2018_2022": {
+    "casos": 104,
+    "documentos": 104,
+    "nao_lidos": "menos de 5",
+    "parte_lida": null,
+    "parte_com_motivo_declarado": null,
+    "duas_leituras": {
+     "discordam": 30,
+     "parte_que_concorda": 0.71,
+     "discordam_sobre_contar": 13
+    },
+    "casos_por_exercicio": {
+     "2018": 16,
+     "2019": 20,
+     "2020": 24,
+     "2021": 16,
+     "2022": 28
+    },
+    "por_exercicio": {
+     "2018": {
+      "norma_ou_politica_nova": 6,
+      "correcao_de_erro": "menos de 5",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": "menos de 5",
+      "nao_lido": 0
+     },
+     "2019": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": "menos de 5",
+      "outro_motivo": "menos de 5",
+      "nao_declarado": 13,
+      "nao_lido": 0
+     },
+     "2020": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": 6,
+      "outro_motivo": "menos de 5",
+      "nao_declarado": 12,
+      "nao_lido": 0
+     },
+     "2021": {
+      "norma_ou_politica_nova": 0,
+      "correcao_de_erro": "menos de 5",
+      "outro_motivo": 0,
+      "nao_declarado": 12,
+      "nao_lido": "menos de 5"
+     },
+     "2022": {
+      "norma_ou_politica_nova": "menos de 5",
+      "correcao_de_erro": 7,
+      "outro_motivo": 8,
+      "nao_declarado": "oculto",
+      "nao_lido": 0
+     },
+     "total": {
+      "norma_ou_politica_nova": "oculto",
+      "correcao_de_erro": 21,
+      "outro_motivo": 19,
+      "nao_declarado": 52,
+      "nao_lido": "menos de 5"
+     }
+    }
+   }
+  }
+ },
+ "causa_de_2022": {
+  "so_forma": {
+   "citam_o_comite": "oculto",
+   "nao_citam": "menos de 5"
+  },
+  "maior_parte_dos_casos": false,
+  "dos_que_citam": {
+   "citam_a_b3": "oculto",
+   "nao_citam": "oculto"
+  },
+  "entregas_dos_que_citam": {
+   "de_agosto_a_novembro_de_2023": "oculto",
+   "noutros_meses": "menos de 5"
+  },
+  "indice_publico": {
+   "entregas_novas": 69,
+   "de_agosto_a_novembro_de_2023": 44
+  }
+ },
+ "causa_de_2012": {
+  "anual_2010_2016": {
+   "citam_a_de_beneficios_a_empregados": {
+    "citam": "oculto",
+    "nao_citam": "menos de 5"
+   },
+   "citam_uma_das_quatro": {
+    "citam": "oculto",
+    "nao_citam": "menos de 5"
+   }
+  },
+  "trimestre_2011_2016": {
+   "citam_a_de_beneficios_a_empregados": {
+    "citam": "oculto",
+    "nao_citam": "menos de 5"
+   },
+   "citam_uma_das_quatro": {
+    "citam": 12,
+    "nao_citam": 0
+   }
+  }
+ }
+}

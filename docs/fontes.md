@@ -222,3 +222,18 @@ A contagem está em [`dados-novos.md`](dados-novos.md).
   - `deli852.pdf`: SHA256 `f6c3cdd3b9c4a75641bc886f0676587cd030ef896c1da9fd1e20d858d9498942`.
   - `deli862.pdf`: SHA256 `92db032861b1ca2ccd355a9cc5b7936e9d028806754c98eb05275e1e81c5e50a`.
 - **Notas explicativas, a amostra de 100 DFPs:** do ENET, por `python -m chiocca.v2.dados_novos_notas baixar`, em 25/12/2026, entre 16h08 e 17h20 UTC. O site recusava na hora cerca de duas em cada três conexões; com pausas e novas tentativas, vieram as 100 (195.987.538 bytes). A regra e a semente do sorteio estão no próprio módulo (`chiocca/v2/dados_novos_notas.py`), enviadas antes de sortear; a lista das sorteadas está em [`dados_novos_notas.json`](dados_novos_notas.json), e o SHA-256 de cada PDF, em [`enet_manifesto.csv`](../data/enet_manifesto.csv). Só as notas, sem o relatório do auditor (achado BR-21). Os PDFs ficam só no `chiocca-dados-privados`, em `cvm/enet-documentos/<data>/`.
+
+## 25/12/2026 e 26/12/2026 · O motivo de cada correção: a página da DFP entregue de novo e as notas explicativas
+
+A contagem está em [`motivos.md`](motivos.md), e a regra, em [`regra-dos-motivos.md`](regra-dos-motivos.md).
+
+- **O campo "Motivo de Reapresentação":** a primeira página de 217 DFPs entregues de novo, no ENET, por `python -m chiocca.v2.motivos baixar dfp`: as páginas foram pedidas em 25/12/2026 e em 26/12/2026. Menos de 5 não vieram: o site as recusou em todas as tentativas. O ENET às vezes entrega a página sem esse campo; ela conta como recusa e é pedida de novo, com pausa e numa sessão nova.
+- **As notas explicativas do documento que trouxe o número corrigido:** 311 documentos (DFP e ITR), no ENET, por `python -m chiocca.v2.motivos baixar correcoes`: 89 PDFs em 25/12/2026 ou antes e 222 em 26/12/2026. Só as notas, sem o relatório do auditor (achado BR-21).
+- **Onde ficam:** as páginas e as notas podem trazer nome de pessoa e ficam só no `chiocca-dados-privados`, em `cvm/enet-motivos/<data>/` e em `cvm/enet-documentos/<data>/`. O endereço, a hora e o SHA-256 de cada arquivo estão no manifesto de cada pasta. A classe e o trecho de cada caso também ficam só lá, em `resultados/motivos/<data>/`.
+- **Uma parte foi baixada duas vezes:** o ambiente parou na noite de 25/12/2026, com páginas e notas ainda não guardadas no privado. Como a regra é guardar no mesmo dia, essas cópias não foram usadas, e os mesmos documentos foram baixados de novo em 26/12/2026.
+- **As normas citadas como causa:** quatro deliberações da CVM de 2012 e o Regulamento do Novo Mercado da B3, que está em vigor desde 02/01/2018, baixados em 26/12/2026. O site da B3 recusou o acesso automático, e o regulamento veio de uma cópia guardada noutro endereço. Os PDFs ficam só no `chiocca-dados-privados`, em `referencias/2026-12-26/`; o endereço e a hora de cada um estão no manifesto do `dados-brutos`.
+  - `cvm-deliberacao-694-2012-cpc-19-r2.pdf`: SHA256 `d61666c7e23a17d129af69a2379f575603e8ccf1b977ca4d556786251d2fcdbe`.
+  - `cvm-deliberacao-695-2012-cpc-33-r1.pdf`: SHA256 `1fa29c72869db205a3c637aa90cb84a6ca0157a1819ef1ed0e208ade154e647c`.
+  - `cvm-deliberacao-696-2012-cpc-18-r2.pdf`: SHA256 `7796494f9fddcf55ddfaf7c3c17b484b3cb86e51835e12d585639f2f8929efc3`.
+  - `cvm-deliberacao-698-2012-cpc-36-r3.pdf`: SHA256 `a830bf1bea3006777b19bd2276692ebd56f4b19078acd53542cd37d1231af834`.
+  - `regulamento-do-novo-mercado-em-vigor-desde-2018-01-02.pdf`: SHA256 `1ba1259992334dad102afd39dcec9cfc4c31a1e99011ed2d05435b036226f16d`.

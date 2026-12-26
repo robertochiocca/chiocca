@@ -17,6 +17,7 @@ from chiocca.base import RAIZ
 from chiocca.laboratorio.brasil.br_exp_001_textos import _cabecalho, _data, _i, _linha, _num, _pct, _pp
 
 REPUBLICACOES = RAIZ / "docs" / "republicacoes_numeros.json"
+MOTIVOS = RAIZ / "docs" / "motivos_numeros.json"
 EXERCICIO_CONCENTRADO = "2012"
 
 NOMES: dict[str, dict[str, str]] = {
@@ -460,6 +461,17 @@ def republicacoes_de_2012() -> dict[str, int]:
     return {"de_2012": n[EXERCICIO_CONCENTRADO], "todas": sum(n.values()), "menor": min(outros), "maior": max(outros)}
 
 
+def quedas_de_2012() -> dict[str, int]:
+    """As quedas de 2012 e em quantas a única razão escrita na nota explicativa é uma norma ou política contábil nova
+    (a leitura está em docs/motivos.md)."""
+    d = json.loads(MOTIVOS.read_text(encoding="utf-8"))
+    anual = d["numero_corrigido"]["conjuntos"]["anual_2010_2016"]
+    if d["causa_de_2012"]["anual_2010_2016"]["citam_uma_das_quatro"]["nao_citam"] not in (0, "menos de 5"):
+        raise ValueError("BR-EXP-003: nem quase todas citam as normas de 2013, e o texto diz que sim")
+    return {"quedas": int(anual["casos_por_exercicio"][EXERCICIO_CONCENTRADO]),
+            "por_norma": int(anual["por_exercicio"][EXERCICIO_CONCENTRADO]["norma_ou_politica_nova"])}  # fmt: skip
+
+
 def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], lang: str) -> str:
     """O relatório curto, com os números do resultado e, da simulação da ficha, a chance de cada leitura com a escolhida
     em 3 vezes."""
@@ -471,7 +483,7 @@ def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], la
     r2a, base = depois["r2a"], depois["r2a"]["taxa_de_base"]
     esperado = {k: acertos_esperados(r2a["empresa_anos"], r2a["em_alerta"], r2a["eventos"], k) for k in (1, 2, 3)}
     ja, lugares = [p["ja_republicaram"] for p in exercicios], [p["orcamento"] for p in exercicios]
-    prazo, em_2012 = estoque_a_prazo(), republicacoes_de_2012()
+    prazo, em_2012, quedas_em_2012 = estoque_a_prazo(), republicacoes_de_2012(), quedas_de_2012()
     n = {
         "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{x['commit'][:7]}`",
         "avaliadas": _i(res["universo"]["empresa_anos"], lang), "com": _i(res["universo"]["com_a_medida"], lang),
@@ -496,6 +508,7 @@ def relatorio(res: Mapping[str, Any], simulacao: Sequence[Mapping[str, Any]], la
         "prazo_f": _i(prazo["F"], lang), "prazo_l": _i(prazo["L"], lang), "prazo": _i(sum(prazo.values()), lang),
         "r2012": _i(em_2012["de_2012"], lang), "r_todas": _i(em_2012["todas"], lang),
         "r_menor": _i(em_2012["menor"], lang), "r_maior": _i(em_2012["maior"], lang),
+        "q2012": _i(quedas_em_2012["quedas"], lang), "q_norma": _i(quedas_em_2012["por_norma"], lang),
     }  # fmt: skip
     r = RELATORIO[lang]
     return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
@@ -555,9 +568,11 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "custo das vendas. A conta dá F = {prazo_f} e L = {prazo_l}, ou seja, {prazo}. A ficha aprovada não muda, "
             "e o teste não é refeito.",
             "**Limitação achada depois do resultado: o exercício de 2012 pesa mais que os outros.** O exercício de "
-            "2012 tem {r2012} das {r_todas} republicações; os outros têm de {r_menor} a {r_maior}. A causa provável é "
-            "a adoção de normas contábeis novas em 2013, com 2012 refeito para comparação, e isso não é erro nem "
-            "manipulação. Este teste contou essas republicações como as outras, e não é refeito.",
+            "2012 tem {r2012} das {r_todas} republicações; os outros têm de {r_menor} a {r_maior}. Pelas [notas "
+            "explicativas](../../../motivos.md), das {q2012} quedas desse exercício, {q_norma} têm como única razão "
+            "uma norma ou política contábil nova, quase sempre as normas adotadas em 2013, com 2012 refeito para "
+            "comparação. Isso não é erro nem manipulação. Este teste contou essas republicações como as outras, e "
+            "não é refeito.",
         ],
     },
     "en": {
@@ -613,9 +628,11 @@ RELATORIO: dict[str, dict[str, Any]] = {
             "cost of sales. The calculation gives F = {prazo_f} and L = {prazo_l}, that is, {prazo}. The approved card "
             "does not change, and the test is not redone.",
             "**Limitation found after the result: fiscal year 2012 weighs more than the others.** Fiscal year 2012 has "
-            "{r2012} of the {r_todas} restatements; the others have {r_menor} to {r_maior}. The likely cause is the "
-            "adoption of new accounting standards in 2013, with 2012 redone for comparison, and that is neither an "
-            "error nor manipulation. This test counted those restatements like the others, and it is not redone.",
+            "{r2012} of the {r_todas} restatements; the others have {r_menor} to {r_maior}. According to the "
+            "[explanatory notes](../../../reasons.md), of that fiscal year's {q2012} falls, {q_norma} have a new "
+            "accounting standard or policy as the only reason, almost always the standards adopted in 2013, with 2012 "
+            "redone for comparison. That is neither an error nor manipulation. This test counted those restatements "
+            "like the others, and it is not redone.",
         ],
     },
 }

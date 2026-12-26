@@ -176,8 +176,8 @@
   {
    "id": "referencias",
    "funcao": {
-    "pt": "Artigos de referência guardados (PDF)",
-    "en": "Kept reference articles (PDF)"
+    "pt": "Artigos e normas de referência guardados (PDF)",
+    "en": "Kept reference articles and rules (PDF)"
    },
    "onde": {
     "pt": "privado, em `referencias/<data do download>/`, desde 25/12/2026, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`",
@@ -192,8 +192,8 @@
     "en": "SHA-256 in the folder manifest and in the `dados-brutos` one; the private repository without force push"
    },
    "quem_le": {
-    "pt": "Roberto e quem ele autorizar; a citação, com a página de cada número, está em `docs/referencias.md`",
-    "en": "Roberto and whoever he authorizes; the citation, with the page of each number, is in `docs/en/references.md`"
+    "pt": "Roberto e quem ele autorizar; a citação dos artigos, com a página de cada número, está em `docs/referencias.md`; a das normas, em `docs/motivos.md`",
+    "en": "Roberto and whoever he authorizes; the citation of the articles, with the page of each number, is in `docs/en/references.md`; that of the rules, in `docs/en/reasons.md`"
    }
   },
   {
@@ -675,8 +675,8 @@
      "en": "referencias/<download date>/"
     },
     "nota": {
-     "pt": "PDF de artigos citados, desde 25/12/2026",
-     "en": "PDF of cited articles, since 2026-12-25"
+     "pt": "PDF de artigos e de normas citados, desde 25/12/2026",
+     "en": "PDF of cited articles and rules, since 2026-12-25"
     }
    },
    {
@@ -1062,8 +1062,8 @@
    "conjunto": "referencias",
    "funcao": "referencias",
    "nome": {
-    "pt": "artigos de referência (PDF)",
-    "en": "reference articles (PDF)"
+    "pt": "artigos e normas de referência (PDF)",
+    "en": "reference articles and rules (PDF)"
    }
   },
   {
@@ -1354,7 +1354,7 @@
    "funcao": "cvm-enet",
    "conjunto": "enet-motivos",
    "repositorio": "chiocca-dados-privados",
-   "caminho": "cvm/enet-motivos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_motivo\\.html"
+   "caminho": "cvm/enet-motivos/[0-9]{4}-[0-9]{2}-[0-9]{2}/enet_[0-9]+_motivo(?:_[0-9]+)?\\.html"
   },
   {
    "funcao": "cvm-legislacao",
@@ -1891,6 +1891,7 @@
   "chiocca/v2/mapa_do_dinheiro_relatorio.py",
   "chiocca/v2/monitor.py",
   "chiocca/v2/motivos.py",
+  "chiocca/v2/motivos_textos.py",
   "chiocca/v2/motor_v2/avaliacao.py",
   "chiocca/v2/motor_v2/lista.py",
   "chiocca/v2/motor_v2/registro.py",

@@ -2,7 +2,7 @@
  "data": "2026-12-15",
  "commit_varrido": "86b176043a33b704099c871069e6bbda03d02a32",
  "dados_brutos": {
-  "commit": "b98a661f46007db644e0c6bd7db774264dec106b",
+  "commit": "078424d6af9d249b499580561c003811863735c6",
   "arquivos": 414,
   "bytes": 425047394,
   "maior": {
@@ -104,8 +104,8 @@
  },
  "privados": {
   "commit": "381ab499491761089dac577c3961caf1b2716bb8",
-  "arquivos": 502,
-  "bytes": 6692772583
+  "arquivos": 507,
+  "bytes": 6694035482
  },
  "ambiente": {
   "data": "2026-12-25",
@@ -4074,6 +4074,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motivos/2026-12-26/correcoes.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a leitura das notas explicativas dos números corrigidos (complemento de Roberto de 25/12/2026): a classe, o trecho e a página de cada documento, e a classe por palavras",
+    "en": "the reading of the explanatory notes of the corrected numbers (Roberto's complement of 2026-12-25): the class, passage and page of each document, and the class by words"
+   }
+  },
+  {
    "sha256": "2e9b901cda19867fd2ec1643b699f899519a70ecb6d5764ba4375f83a2876998",
    "citado_em": [
     "docs/confirmacao-eua-ensaio.md",
@@ -6575,6 +6587,21 @@
    "afeta": {
     "pt": "a tabela por empresa-ano do BR-EXP-003: a alavancagem, as três candidatas, as partes da D1, se a companhia já tinha republicado e o alerta de cada regra em cada empresa-ano de 2010 a 2022, sem a republicação do próprio exercício",
     "en": "the company-year table of BR-EXP-003: the leverage, the three candidates, the parts of D1, whether the company had already restated and the alert of each rule in each company-year from 2010 to 2022, without the restatement of the fiscal year itself"
+   }
+  },
+  {
+   "sha256": "95be3bac6596aba308779ec6e2006896f093b96012ff23e42656e484df1b45c1",
+   "citado_em": [
+    "docs/acontecimentos_numeros.json",
+    "docs/motivos_numeros.json"
+   ],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/motivos/2026-12-26/dfp.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a leitura do campo do motivo das DFPs entregues de novo (item 2 da decisão de Roberto de 25/12/2026): a classe e o trecho de cada documento, e a classe por palavras",
+    "en": "the reading of the reason field of the DFPs filed again (item 2 of Roberto's decision of 2026-12-25): the class and the passage of each document, and the class by words"
    }
   },
   {

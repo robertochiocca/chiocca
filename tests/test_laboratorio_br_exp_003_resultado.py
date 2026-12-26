@@ -106,6 +106,18 @@ def test_as_limitacoes_achadas_depois_do_resultado(res: Any) -> None:
     for lang, esperadas in frases.items():
         texto = x.relatorio(res, lang)
         assert all(f in texto for f in esperadas), lang
+    # a causa de 2012, conferida depois nas notas explicativas (complemento de Roberto de 25/12/2026, item 1)
+    anual = json.loads((RAIZ / "docs" / "motivos_numeros.json").read_text(encoding="utf-8"))
+    anual = anual["numero_corrigido"]["conjuntos"]["anual_2010_2016"]
+    quedas, por_norma = anual["casos_por_exercicio"]["2012"], anual["por_exercicio"]["2012"]["norma_ou_politica_nova"]
+    assert textos.quedas_de_2012() == {"quedas": quedas, "por_norma": por_norma}
+    conferida = {
+        "pt": (f"das {quedas} quedas desse exercício, {por_norma} têm como única razão uma norma", "motivos.md"),
+        "en": (f"of that fiscal year's {quedas} falls, {por_norma} have a new accounting standard", "reasons.md"),
+    }
+    for lang, esperadas in conferida.items():
+        texto = x.relatorio(res, lang)
+        assert all(f in texto for f in esperadas) and not re.search("causa provável|likely cause", texto), lang
     # a ficha aprovada continua com a frase, porque só muda por emenda
     ficha = (ficha_br.PASTA / f"{x.ID}-v{x.VERSAO}.md").read_text(encoding="utf-8")
     assert "Cada real entra uma vez só" in ficha

@@ -49,15 +49,21 @@ def _exercicios(periodo: str) -> range:
 def taxas(
     contagem: Mapping[str, Any], avaliadas: Mapping[str, int], desfecho: str, outras: float
 ) -> tuple[v1.Taxas, dict[int, float]]:
-    """A taxa do acontecimento em cada período, depois da regra dos motivos, e a parte das avaliadas em que dá para
-    medir. A contagem escondida pela máscara difere da de antes em menos de 5: ali vale a de antes."""
+    """A taxa do acontecimento em cada exercício, depois da regra dos motivos, pela média da janela dele, como na versão
+    1 (2010 a 2016, 2017 e 2018 a 2022), e a parte das avaliadas em que dá para medir. A contagem escondida pela máscara
+    difere da de antes em menos de 5: ali vale a de antes."""
     d = contagem[desfecho]
-    por, cobertura = {}, {}
+    janela = {a: next((nome for nome, anos in v1.JANELAS.items() if a in anos), "") for a in range(2010, 2023)}
+    somas: dict[str, tuple[int, int]] = {}
     for nome, p in d["periodos"].items():
         n = p["acontecimentos"] if isinstance(p["acontecimentos"], int) else p["antes"]
-        for a in _exercicios(nome):
-            por[a] = {e3.QUEDA: n / p["empresa_anos"], "outras": outras}
-            cobertura[a] = d["empresa_anos_por_exercicio"][str(a)] / avaliadas[str(a)]
+        eventos, empresa_anos = somas.get(janela[_exercicios(nome)[0]], (0, 0))
+        somas[janela[_exercicios(nome)[0]]] = (eventos + n, empresa_anos + p["empresa_anos"])
+    por, cobertura = {}, {}
+    for a in (a for nome in d["periodos"] for a in _exercicios(nome)):
+        eventos, empresa_anos = somas[janela[a]]
+        por[a] = {e3.QUEDA: eventos / empresa_anos, "outras": outras}
+        cobertura[a] = d["empresa_anos_por_exercicio"][str(a)] / avaliadas[str(a)]
     return por, cobertura
 
 
