@@ -102,6 +102,108 @@ def test_so_a_norma_nova_deixa_de_contar_nos_tres_conjuntos() -> None:
     assert r[x.TRIMESTRE].equals(r[x.TRIMESTRE + x.ANTES]) and r[x.ANUAL].equals(r[x.ANUAL + x.ANTES])
 
 
+# ---- o aprendizado do BR-EXP-008: um dos dois, de 2010 a 2016 ----
+
+
+def test_o_aprendizado_conta_quem_teve_um_dos_dois() -> None:
+    """A empresa-ano com os dois só deixa de contar se os dois forem por norma nova; quem republicou o ano entra."""
+    t = _t([
+        {"cd_cvm": "1", "exercicio": 2012, "trimestre_para_menos": True, "queda_anual": True, "sem_anual": False},
+        {"cd_cvm": "2", "exercicio": 2012, "trimestre_para_menos": True, "queda_anual": True, "sem_anual": False},
+        {"cd_cvm": "3", "exercicio": 2010, "queda_anual": True, "sem_anual": False, "com_o_trimestre": False},
+        {"cd_cvm": "4", "exercicio": 2014, "trimestre_para_menos": True, "anual_comparavel": False},
+        {"cd_cvm": "5", "exercicio": 2014, "anual_comparavel": False, "com_o_trimestre": False},
+        {"cd_cvm": "6", "exercicio": 2015},
+        {"cd_cvm": "7", "exercicio": 2018, "trimestre_para_menos": True},  # depois do aprendizado
+    ])  # fmt: skip
+    lidas = _correcoes([(m.TRIMESTRE_ANTES, "1", 2012, m.NORMA), (m.ANUAL, "1", 2012, m.NORMA),
+                        (m.TRIMESTRE_ANTES, "2", 2012, m.NORMA), (m.ANUAL, "2", 2012, m.OUTRO),
+                        (m.ANUAL, "3", 2010, m.ERRO), (m.TRIMESTRE_ANTES, "4", 2014, m.NAO_DECLARADO),
+                        (m.TRIMESTRE_DEPOIS, "7", 2018, m.ERRO)])  # fmt: skip
+    r, serve = x.com_os_motivos(t, None, lidas)
+    assert serve == {"correcoes": True}
+    assert r[x.APRENDIZADO + x.ANTES].tolist() == [True, True, True, True, False, False, False]
+    assert r[x.APRENDIZADO].tolist() == [False, True, True, True, False, False, False]
+    assert r[x.COM_UM_DOS_DOIS].tolist() == [True, True, True, True, False, True, False]
+    # abaixo dos 80% em algum conjunto: 2012 sai inteiro do aprendizado
+    lidas.loc[lidas.cd_cvm.isin(["1", "2"]), "classe"] = None
+    r, serve = x.com_os_motivos(t, None, lidas)
+    assert serve == {"correcoes": False}
+    assert r[x.COM_UM_DOS_DOIS].tolist() == [False, False, True, True, False, True, False]
+    assert r[x.APRENDIZADO].tolist() == [False, False, True, True, False, False, False]
+    so_a_dfp = _t([{"cd_cvm": "1", "exercicio": 2012, "dfp_reentregue": True}])
+    assert x.APRENDIZADO not in x.com_os_motivos(so_a_dfp, _dfp([("1", 2012, "a", m.MUDA)]), None)[0]
+
+
+def test_o_total_do_aprendizado_nao_deixa_deduzir_uma_contagem_pequena() -> None:
+    """As quedas do ano e os trimestres de quem não republicou o ano já saem em separado: a diferença não pode mostrar
+    de 1 a 4 empresa-anos."""
+
+    def total(os_dois: int, republicou: int) -> object:
+        do_ano: list[dict[str, object]] = [
+            {"queda_anual": True, "sem_anual": False, "trimestre_para_menos": i < os_dois} for i in range(20)
+        ]
+        do_trimestre: list[dict[str, object]] = [
+            {"trimestre_para_menos": True, "sem_anual": i >= republicou} for i in range(30)
+        ]
+        sem: list[dict[str, object]] = [{} for _ in range(50)]
+        linhas = [*do_ano, *do_trimestre, *sem]
+        t = _t([{"cd_cvm": str(i), "exercicio": 2012, **c} for i, c in enumerate(linhas)])
+        casos = [(conj, str(c.cd_cvm), 2012, m.ERRO) for conj, evento in ((m.ANUAL, "queda_anual"),
+                 (m.TRIMESTRE_ANTES, "trimestre_para_menos")) for c in t[t[evento]].itertuples()]  # fmt: skip
+        lidas = _correcoes([*casos, (m.TRIMESTRE_DEPOIS, "x", 2018, m.ERRO)])
+        t = pd.concat([t, _t([{"cd_cvm": "x", "exercicio": 2018, "trimestre_para_menos": True}])], ignore_index=True)
+        c = x.conta_o_desfecho(x.com_os_motivos(t, None, lidas)[0], x.APRENDIZADO)
+        assert c["empresa_anos_por_exercicio"]["2012"] == 100 and "acontecimentos_por_exercicio" not in c
+        return c["periodos"]["2010-2016"]["acontecimentos"]
+
+    assert total(0, 0) == total(5, 0) == total(8, 9) == 50
+    assert total(3, 0) == total(0, 2) == total(8, 4) == x.OCULTO
+
+
+def test_a_leitura_do_aprendizado_para_em_2016(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Nada de 2017 em diante é lido com o acontecimento: nem as DFPs, nem os trimestres, nem os casos lidos."""
+    anos_do_itr: list[int] = []
+    pedidos: list[object] = []
+    avaliadas = pd.DataFrame({"exercicio": [2010, 2016, 2017, 2022], "cd_cvm": "1",
+                              "dt_refer": [f"{a}-12-31" for a in (2010, 2016, 2017, 2022)]})  # fmt: skip
+    tabela = avaliadas.assign(data_corte=[f"{a + 1}-04-30" for a in avaliadas.exercicio], ativo_total=1.0,
+                              tipo="con", status="ok")  # fmt: skip
+
+    def le_itr(ano: int, pasta: Path) -> pd.DataFrame:
+        anos_do_itr.append(ano)
+        return pd.DataFrame({"cd_cvm": ["1"], "ano": [ano]})
+
+    def compara(t: pd.DataFrame, seguinte: pd.DataFrame) -> pd.DataFrame:
+        a = int(t.ano.iloc[0])
+        assert int(seguinte.ano.iloc[0]) == a + 1
+        linha = ("1", f"{a}-03-31", dn.COMPARADO, dn.QUEDA if a == 2016 else None, False)
+        return pd.DataFrame([linha], columns=["cd_cvm", "dt_refer", "situacao", "grupo", "acima_da_tolerancia"])
+
+    def anuais(a: pd.DataFrame, t: pd.DataFrame, exercicios: range) -> pd.DataFrame:
+        pedidos.append((sorted(a.exercicio), exercicios))
+        return a.assign(situacao="ok", grupo=["queda", None])
+
+    monkeypatch.setattr(x.republicacoes, "confere_entradas", lambda _: None)
+    monkeypatch.setattr(x.republicacoes, "entradas_guardadas", dict)
+    monkeypatch.setattr(x.republicacoes, "le_avaliadas", lambda: avaliadas)
+    monkeypatch.setattr(x.republicacoes, "le_empresa_ano", lambda: tabela)
+    monkeypatch.setattr(x.republicacoes, "empresa_anos", anuais)
+    monkeypatch.setattr(dn, "le_itr", le_itr)
+    monkeypatch.setattr(dn, "_todos", lambda f, anos, pasta: [f(a, pasta) for a in anos])
+    monkeypatch.setattr(dn, "compara_trimestres", compara)
+    monkeypatch.setattr(dn, "UNIVERSO", ["exercicio", "cd_cvm", "dt_refer", "data_corte"])
+    caminho = tmp_path / "correcoes.csv"
+    _correcoes([(m.ANUAL, "1", 2010, m.NORMA), (m.TRIMESTRE_ANTES, "1", 2016, m.ERRO),
+                (m.TRIMESTRE_DEPOIS, "1", 2022, m.ERRO)]).to_csv(caminho, index=False)  # fmt: skip
+    t = x.monta_o_aprendizado(tmp_path, caminho, serve=True)
+    assert t.exercicio.tolist() == [2010, 2016] and t[x.APRENDIZADO].tolist() == [False, True]
+    assert t[x.APRENDIZADO + x.ANTES].tolist() == [True, True] and t[x.COM_UM_DOS_DOIS].all()
+    assert anos_do_itr == list(range(2011, 2018)) and pedidos == [([2010, 2016], range(2010, 2017))]
+    sem = x.monta_o_aprendizado(tmp_path, caminho, serve=False)  # a leitura não serve: tudo conta, e 2012 sai
+    assert sem[x.APRENDIZADO].tolist() == [True, True]
+
+
 # ---- o que se sabia até o corte ----
 
 

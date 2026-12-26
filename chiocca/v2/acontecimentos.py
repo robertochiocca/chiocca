@@ -7,7 +7,9 @@ do laboratório, e a fonte das contagens públicas.
 **Os acontecimentos** são os de docs/dados-novos.md: o "problema no documento" e o "trimestre reapresentado para menos".
 Para o aprendizado do BR-EXP-008 entra também a queda na republicação anual, só dos exercícios de 2010 a 2016. A de 2018
 a 2022 está gasta: dela só sai quem republicou o ano, para ficar fora da conta dos dois desfechos novos, e se a
-companhia já tinha republicado antes; nunca o grupo.
+companhia já tinha republicado antes; nunca o grupo. O acontecimento do aprendizado é a queda do ano ou a do trimestre
+(esta desde 2011), e entra quem deixa ver pelo menos uma das duas. `monta_o_aprendizado` só abre o que esses exercícios
+pedem: nada de 2017 em diante é lido com o acontecimento.
 
 **A regra dos motivos** (docs/regra-dos-motivos.md): a DFP entregue de novo só por forma deixa de contar no problema no
 documento; o número corrigido só por norma ou política contábil nova deixa de contar no trimestre e na queda anual. As
@@ -42,7 +44,10 @@ RAIZ = base.RAIZ
 DESTINO = RAIZ / "docs" / "acontecimentos_numeros.json"
 PUBLICADOS = dados_novos.DESTINO
 PROBLEMA, TRIMESTRE, ANUAL = "problema_no_documento", "trimestre_para_menos", "queda_anual"
-DESFECHOS = (PROBLEMA, TRIMESTRE, ANUAL)
+APRENDIZADO = "aprendizado"  # a queda do ano ou a do trimestre, no aprendizado do BR-EXP-008
+DESFECHOS = (PROBLEMA, TRIMESTRE, ANUAL, APRENDIZADO)
+COM_UM_DOS_DOIS = "com_um_dos_dois"  # dá para ver pelo menos um dos dois, num exercício do aprendizado
+REFEITO = 2012  # sai inteiro do aprendizado e da escolha se a leitura das correções não servir (complemento, 2e)
 ANTES = "_antes"
 REENTREGUE = "dfp_reentregue"
 PARTES = dados_novos.PARTES_DO_PROBLEMA
@@ -52,7 +57,9 @@ PERIODOS = {
                "2018-2022": range(2018, 2023)},
     TRIMESTRE: {"2011-2016": range(2011, 2017), "2017": range(2017, 2018), "2018-2022": range(2018, 2023)},
     ANUAL: {"2010-2016": range(2010, 2017)},
+    APRENDIZADO: {"2010-2016": range(2010, 2017)},
 }  # fmt: skip
+EXERCICIOS_DO_APRENDIZADO = PERIODOS[APRENDIZADO]["2010-2016"]
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -155,7 +162,18 @@ def com_os_motivos(
         do_trimestre = _contam(t, TRIMESTRE, {c: por[c] for c in dos_trimestres})
         out[ANUAL] = do_ano if serve["correcoes"] else t[ANUAL].astype(bool)
         out[TRIMESTRE] = do_trimestre if serve["correcoes"] else t[TRIMESTRE].astype(bool)
+        out = com_o_aprendizado(out, serve["correcoes"])
     return out, serve
+
+
+def com_o_aprendizado(t: pd.DataFrame, serve: bool) -> pd.DataFrame:
+    """O acontecimento do aprendizado do BR-EXP-008, antes e depois da regra: a queda do ano ou a do trimestre, nos
+    exercícios de 2010 a 2016, em quem deixa ver pelo menos uma das duas. A empresa-ano com as duas só deixa de contar
+    se as duas forem por norma nova. Se a leitura não serve, o exercício de 2012 sai inteiro."""
+    anos = [a for a in EXERCICIOS_DO_APRENDIZADO if serve or a != REFEITO]
+    dentro = t.exercicio.isin(anos) & (t.anual_comparavel.astype(bool) | t.com_o_trimestre.astype(bool))
+    um = {f: t[ANUAL + f].astype(bool) | t[TRIMESTRE + f].astype(bool) for f in (ANTES, "")}
+    return t.assign(**{COM_UM_DOS_DOIS: dentro}, **{APRENDIZADO + f: dentro & v for f, v in um.items()})
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -186,20 +204,56 @@ def do_ano(universo: pd.DataFrame, anual: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(d).set_axis(universo.index)
 
 
+def _universo(anos: Iterable[int]) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """As avaliadas dos exercícios dados, a tabela da base e as mesmas avaliadas com o corte de cada uma."""
+    republicacoes.confere_entradas(republicacoes.entradas_guardadas())
+    avaliadas, tabela = republicacoes.le_avaliadas(), republicacoes.le_empresa_ano()
+    avaliadas = avaliadas[avaliadas.exercicio.isin(list(anos))]
+    universo = avaliadas.merge(tabela, on=["exercicio", "cd_cvm", "dt_refer"], how="left")[dados_novos.UNIVERSO]
+    return avaliadas, tabela, universo.astype({"cd_cvm": str}).reset_index(drop=True)
+
+
+def _trimestres(
+    universo: pd.DataFrame, privados: Path, anos: range
+) -> tuple[pd.DataFrame, dict[int, pd.DataFrame], dict[int, pd.DataFrame]]:
+    """Os trimestres comparados de cada empresa-ano, com os ITRs dos anos dados, os pares e os ITRs lidos."""
+    lidos = dados_novos._todos(dados_novos.le_itr, anos, privados / dados_novos.COPIAS["itr"])
+    itrs = dict(zip(anos, lidos, strict=True))
+    pares = {a: dados_novos.compara_trimestres(itrs[a], itrs[a + 1]) for a in anos if a + 1 in itrs}
+    return dados_novos.por_empresa_ano(universo, pd.concat(pares.values())), pares, itrs
+
+
+def _do_trimestre(itr: pd.DataFrame) -> dict[str, pd.Series]:
+    return {"com_o_trimestre": itr.trimestres_comparados > 0, TRIMESTRE: itr.grupo.eq(dados_novos.QUEDA)}
+
+
+def monta_o_aprendizado(privados: Path, leitura: Path, serve: bool) -> pd.DataFrame:
+    """O acontecimento do aprendizado do BR-EXP-008, só dos exercícios de 2010 a 2016. As DFPs vão até a de 2017 e os
+    ITRs até os de 2017, que trazem os números refeitos de 2016. As linhas da leitura dos motivos de outros exercícios
+    saem logo depois da leitura; se ela serve nos três conjuntos, quem conta é `conta`. Fica só na memória."""
+    anos = EXERCICIOS_DO_APRENDIZADO
+    avaliadas, tabela, universo = _universo(anos)
+    itr, _, _ = _trimestres(universo, privados, range(dados_novos.PRIMEIRO_ITR, anos.stop + 1))
+    anual = republicacoes.empresa_anos(avaliadas, tabela, exercicios=anos).astype({"cd_cvm": str})
+    t = universo.assign(**{c: s for c, s in do_ano(universo, anual).items() if c != "republicou"}, **_do_trimestre(itr))
+    lidas = motivos.le_leituras(leitura)
+    lidas = lidas[lidas.conjunto.isin([motivos.ANUAL, motivos.TRIMESTRE_ANTES])]
+    out = t.rename(columns={c: c + ANTES for c in (TRIMESTRE, ANUAL)})
+    for evento, conjunto in ((ANUAL, motivos.ANUAL), (TRIMESTRE, motivos.TRIMESTRE_ANTES)):
+        do_conjunto = {conjunto: (lidas[lidas.conjunto == conjunto], motivos.CORRECOES[conjunto])}
+        conta = _contam(t, evento, do_conjunto)
+        out[evento] = conta if serve else t[evento].astype(bool)
+    return com_o_aprendizado(out, serve)
+
+
 def monta(privados: Path, conduta: bool = True) -> pd.DataFrame:
     """Uma linha por empresa-ano avaliada de 2010 a 2022: os acontecimentos de antes da regra dos motivos e, com
     `conduta`, o que se sabia até o corte. Fica só na memória."""
-    republicacoes.confere_entradas(republicacoes.entradas_guardadas())
-    avaliadas, tabela = republicacoes.le_avaliadas(), republicacoes.le_empresa_ano()
-    universo = avaliadas.merge(tabela, on=["exercicio", "cd_cvm", "dt_refer"], how="left")[dados_novos.UNIVERSO]
-    universo = universo.astype({"cd_cvm": str}).reset_index(drop=True)
+    avaliadas, tabela, universo = _universo(republicacoes.EXERCICIOS)
     pastas = {k: privados / v for k, v in dados_novos.COPIAS.items()}
     ultimo = lacre.ULTIMO_EXERCICIO_LIBERADO
     anos_do_itr = range(dados_novos.PRIMEIRO_ITR, ultimo + 1)
-
-    itrs = dict(zip(anos_do_itr, dados_novos._todos(dados_novos.le_itr, anos_do_itr, pastas["itr"]), strict=True))
-    pares = {a: dados_novos.compara_trimestres(itrs[a], itrs[a + 1]) for a in anos_do_itr if a < ultimo}
-    itr = dados_novos.por_empresa_ano(universo, pd.concat(pares.values()))
+    itr, pares, itrs = _trimestres(universo, privados, anos_do_itr)
 
     ano = do_ano(universo, republicacoes.empresa_anos(avaliadas, tabela).astype({"cd_cvm": str}))
 
@@ -216,8 +270,7 @@ def monta(privados: Path, conduta: bool = True) -> pd.DataFrame:
         return dados_novos.na_janela(universo, avisos[avisos.assunto == assunto], depois)
 
     t = universo.assign(
-        **{c: ano[c] for c in ("sem_anual", "anual_comparavel", ANUAL)}, com_o_trimestre=itr.trimestres_comparados > 0,
-        **{TRIMESTRE: itr.grupo.eq(dados_novos.QUEDA)},
+        **{c: ano[c] for c in ("sem_anual", "anual_comparavel", ANUAL)}, **_do_trimestre(itr),
         **dados_novos.partes_do_problema(e, aviso("refazimento"), aviso("adiamento")),
     )  # fmt: skip
     if not conduta:
@@ -267,18 +320,33 @@ def depois_publico(antes: Mapping[str, int], depois: Mapping[str, int]) -> dict[
 
 
 def _com_a_medida(t: pd.DataFrame, nome: str) -> pd.DataFrame:
-    """As empresa-anos em que dá para ver o acontecimento: nos dois desfechos novos, sem quem republicou o ano."""
+    """As empresa-anos em que dá para ver o acontecimento: nos dois desfechos novos, sem quem republicou o ano; no
+    aprendizado, quem deixa ver pelo menos um dos dois."""
+    if nome == APRENDIZADO:
+        return t[t[COM_UM_DOS_DOIS].astype(bool)]
     visivel = {PROBLEMA: t.sem_anual, TRIMESTRE: t.com_o_trimestre & t.sem_anual, ANUAL: t.anual_comparavel}[nome]
     return t[visivel.astype(bool)]
 
 
+def _deduzivel(d: pd.DataFrame, fim: str) -> bool:
+    """O total do aprendizado, comparado com as quedas do ano e com os trimestres para menos, que já saem em separado,
+    mostraria de 1 a 4 empresa-anos: as que tiveram os dois, ou as do trimestre que republicaram o ano sem queda."""
+    ano, trimestre = d[ANUAL + fim].astype(bool), d[TRIMESTRE + fim].astype(bool)
+    os_dois, sem_queda = int((ano & trimestre).sum()), int((trimestre & ~ano & ~d.sem_anual.astype(bool)).sum())
+    return 0 < os_dois < 5 or 0 < sem_queda < 5
+
+
 def _periodo(d: pd.DataFrame, nome: str) -> dict[str, Any]:
     n, a, k = len(d), int(d[nome + ANTES].sum()), int(d[nome].sum())
-    visivel = not 0 < a - k < 5 and (k == 0 or k >= 5)
+    sem_antes, sem_depois = (nome == APRENDIZADO and _deduzivel(d, f) for f in (ANTES, ""))
+    sem_depois |= 0 < a - k < 5 and not sem_antes
+    visivel = not sem_depois and (k == 0 or k >= 5)
     return {
-        "empresa_anos": n, "companhias": int(d.cd_cvm.nunique()), "antes": dados_novos.mascara(a),
-        "acontecimentos": dados_novos.mascara(k) if not 0 < a - k < 5 else OCULTO,
-        "sairam": dados_novos.mascara(a - k), "taxa": round(k / n, 4) if visivel and n else None,
+        "empresa_anos": n, "companhias": int(d.cd_cvm.nunique()),
+        "antes": OCULTO if sem_antes else dados_novos.mascara(a),
+        "acontecimentos": OCULTO if sem_depois else dados_novos.mascara(k),
+        "sairam": OCULTO if sem_antes or (nome == APRENDIZADO and sem_depois) else dados_novos.mascara(a - k),
+        "taxa": round(k / n, 4) if visivel and n else None,
         "menor_razao_que_o_teste_veria": dados_novos.menor_razao(n, k) if visivel else None,
     }  # fmt: skip
 
@@ -293,7 +361,9 @@ def conta_o_desfecho(t: pd.DataFrame, nome: str) -> dict[str, Any]:
         cobertura |= {str(a): len(g) for a, g in do_ano.items()}
         serie |= depois_publico({str(a): int(g[nome + ANTES].sum()) for a, g in do_ano.items()},
                                 {str(a): int(g[nome].sum()) for a, g in do_ano.items()})  # fmt: skip
-    return {"empresa_anos_por_exercicio": cobertura, "acontecimentos_por_exercicio": serie,
+    # no aprendizado, só o total: por exercício, ele deixaria deduzir quantas tiveram os dois acontecimentos
+    por_exercicio = {} if nome == APRENDIZADO else {"acontecimentos_por_exercicio": serie}
+    return {"empresa_anos_por_exercicio": cobertura, **por_exercicio,
             "periodos": {p: _periodo(d[d.exercicio.isin(list(anos))], nome)
                          for p, anos in PERIODOS[nome].items()}}  # fmt: skip
 

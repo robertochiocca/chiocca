@@ -13,7 +13,7 @@ from typing import Any
 import pytest
 
 from chiocca.base import RAIZ
-from chiocca.laboratorio import ficha_br, registro, reserva_br
+from chiocca.laboratorio import ficha_br, procedencia, registro, reserva_br
 
 FILA = {"pt": RAIZ / "docs" / "laboratorio-brasil.md", "en": RAIZ / "docs" / "en" / "brazil-lab.md"}
 
@@ -151,6 +151,23 @@ def test_as_copias_e_as_leituras_tem_o_sha_das_contagens(tmp_path: Path, monkeyp
         with pytest.raises((KeyError, SystemExit)):
             ficha_br.sha_registrado(entrada)
     assert {"copia_dfp_2022", "copia_cadastro", "leitura_dfp", "leitura_correcoes"} < set(ficha_br.ENTRADAS_DE_FICHA)
+
+
+def test_as_duas_entradas_dos_eua_tem_o_sha_dos_registros_deles() -> None:
+    """O BR-EXP-008 aprende também com os EUA (decisão de Roberto de 25/12/2026, item 3d), e só ele. A reserva do Brasil
+    recusa essas entradas: quem as lê é a dos EUA."""
+    assert ficha_br.DOS_EUA == ("tabela_eua", "fsds") and set(ficha_br.DOS_EUA) < set(ficha_br.ENTRADAS_DE_FICHA)
+    for e in ficha_br.DOS_EUA:
+        assert ficha_br.sha_registrado(e) == procedencia.sha_registrado(e)
+        with pytest.raises(SystemExit, match="entrada desconhecida"):
+            ficha_br.reserva_br.arquivo_da_entrada(e)
+    f = registro.le(ficha_br.PASTA / "BR-EXP-007-v1.json")
+    com_os_eua = {**f, "entradas": {**f["entradas"], "tabela_eua": procedencia.sha_registrado("tabela_eua")}}
+
+    def das_entradas(ident: str) -> list[str]:
+        return [p for p in ficha_br.problemas_da_ficha({**com_os_eua, "id": ident}) if p.startswith("entradas")]
+
+    assert das_entradas("BR-EXP-007") and das_entradas(ficha_br.COM_OS_EUA) == []
 
 
 def test_as_regras_da_fila_no_documento() -> None:

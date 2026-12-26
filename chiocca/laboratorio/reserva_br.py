@@ -173,6 +173,33 @@ def le_acontecimentos(leituras: Sequence[str], conduta: bool) -> tuple[pd.DataFr
     return t, publicado
 
 
+def anos_do_aprendizado() -> list[int]:
+    """Os exercícios do aprendizado do BR-EXP-008: de 2010 a 2016, sem 2012 se a leitura das correções não serviu em
+    algum dos três conjuntos (complemento de Roberto de 25/12/2026, item 2e)."""
+    d = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8")) if ACONTECIMENTOS.exists() else {"leituras": {}}
+    if "correcoes" not in d["leituras"]:
+        raise SystemExit(f"reserva_br: a leitura das correções ainda não está em {ACONTECIMENTOS.name}")
+    serve = bool(d["leituras"]["correcoes"]["serve"])
+    return [a for a in acontecimentos.EXERCICIOS_DO_APRENDIZADO if serve or a != acontecimentos.REFEITO]
+
+
+def le_aprendizado() -> tuple[pd.DataFrame, dict[str, Any]]:
+    """O acontecimento do aprendizado do BR-EXP-008 em cada empresa-ano avaliada de 2010 a 2016 (a queda do ano ou a do
+    trimestre, depois da regra dos motivos) e se dá para vê-lo, com a contagem pública dele. Nada de 2017 em diante é
+    lido com o acontecimento (`acontecimentos.monta_o_aprendizado`)."""
+    anos, nome = anos_do_aprendizado(), acontecimentos.APRENDIZADO
+    serve = acontecimentos.REFEITO in anos
+    leitura = PRIVADOS / str(leitura_registrada("correcoes")["arquivo"])
+    t = acontecimentos.monta_o_aprendizado(PRIVADOS, leitura, serve)
+    if fora := sorted({int(a) for a in t.exercicio} - set(acontecimentos.EXERCICIOS_DO_APRENDIZADO)):
+        raise SystemExit(f"reserva_br: exercício fora do aprendizado: {fora[:5]}")
+    publicado = json.loads(ACONTECIMENTOS.read_text(encoding="utf-8"))[nome]
+    if acontecimentos.conta_o_desfecho(t, nome) != publicado:
+        raise SystemExit("reserva_br: os acontecimentos do aprendizado não são os das contagens públicas")
+    t = t[t.exercicio.isin(anos)].reset_index(drop=True)
+    return t[["exercicio", "cd_cvm", "dt_refer", acontecimentos.COM_UM_DOS_DOIS, nome]], dict(publicado)
+
+
 def datas_do_exercicio(fim: str) -> tuple[list[str], str]:
     """Os três trimestres do exercício que termina em `fim` (o último não tem ITR) e o fim do exercício anterior, um ano
     antes."""

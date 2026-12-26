@@ -54,7 +54,10 @@ DADOS_NOVOS = (*(f"itr_{a}" for a in range(2011, lacre.ULTIMO_EXERCICIO_LIBERADO
                *(f"ipe_{a}" for a in range(2010, 2025)))  # fmt: skip
 CONTAGEM_DOS_DADOS_NOVOS = "docs/dados_novos_numeros.json"
 CONTAGEM_DOS_ACONTECIMENTOS = acontecimentos.DESTINO
-ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS)
+# As duas entradas dos EUA do BR-EXP-008 (os exercícios de 2011 a 2016, só para aprender os pesos), com o SHA-256 dos
+# registros dos EUA; quem as lê é a reserva dos EUA. Nenhuma outra ficha do Brasil pode tê-las.
+DOS_EUA, COM_OS_EUA = ("tabela_eua", "fsds"), "BR-EXP-008"
+ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS, *DOS_EUA)
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
@@ -120,7 +123,10 @@ EMENDA = {
 def sha_registrado(entrada: str) -> str:
     """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA, IPE e cadastro), o do registro congelado do
     estudo 2 (CDI), o da contagem dos dados novos (ITR), o da cópia guardada, pelo inventário (os gerados), o da
-    contagem dos acontecimentos (as cópias da CVM) ou o da contagem dos motivos (as leituras)."""
+    contagem dos acontecimentos (as cópias da CVM), o da contagem dos motivos (as leituras) ou o dos registros dos EUA
+    (`procedencia`)."""
+    if entrada in DOS_EUA:
+        return procedencia.sha_registrado(entrada)
     if entrada in reserva_br.COPIAS:
         contagem = json.loads(CONTAGEM_DOS_ACONTECIMENTOS.read_text(encoding="utf-8"))
         return str(contagem["arquivos"][entrada])
@@ -300,8 +306,9 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     ):
         out.append(f"exercícios fora de {PRIMEIRO_EXERCICIO} a {lacre.ULTIMO_EXERCICIO_LIBERADO} (lacre do produto)")
     ent = f["entradas"]
-    if not isinstance(ent, Mapping) or not ent or any(k not in ENTRADAS_DE_FICHA for k in ent):
-        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {ENTRADAS_DE_FICHA}")
+    possiveis = [e for e in ENTRADAS_DE_FICHA if e not in DOS_EUA or f["id"] == COM_OS_EUA]
+    if not isinstance(ent, Mapping) or not ent or any(k not in possiveis for k in ent):
+        out.append(f"entradas: o SHA-256 registrado de cada uma, entre {possiveis}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
         out.append("entradas: o SHA-256 de cada uma é o do manifesto versionado ou, nos gerados, o do inventário")
     return out + problemas_das_emendas(f) + problemas_do_nao_roda(f) + problemas_da_simulacao(f)

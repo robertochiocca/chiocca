@@ -169,12 +169,15 @@ def compara(lt: base.Leitura, seg: base.Leitura) -> dict[str, Any]:
     return linha
 
 
-def empresa_anos(avaliadas: pd.DataFrame, tabela: pd.DataFrame, pasta: Path = BASE) -> pd.DataFrame:
+def empresa_anos(
+    avaliadas: pd.DataFrame, tabela: pd.DataFrame, pasta: Path = BASE, exercicios: range = EXERCICIOS
+) -> pd.DataFrame:
     """Uma linha por empresa-ano avaliada: se há a DFP seguinte do mesmo tipo no corte dela e, se houver, a republicação
-    e o grupo. Fica só na memória: por companhia, nada é gravado."""
+    e o grupo. Fica só na memória: por companhia, nada é gravado. Com menos exercícios, as DFPs dos outros nem são
+    abertas."""
     linhas = []
-    atual = leituras_do_exercicio(EXERCICIOS.start, tabela, pasta)
-    for ano in EXERCICIOS:
+    atual = leituras_do_exercicio(exercicios.start, tabela, pasta)
+    for ano in exercicios:
         seguinte = leituras_do_exercicio(ano + 1, tabela, pasta)
         ultima: dict[str, str] = {}  # como em `base.como_era`: a maior data de referência do exercício
         for cd, dt in seguinte:
