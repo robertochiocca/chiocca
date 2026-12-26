@@ -1,6 +1,6 @@
 # Ficha BR-EXP-007, versão 1: a virada do ano que os trimestres mostram, contra o problema no documento seguinte, com 10% de alertas por exercício
 
-> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-007-v1.json`; ficha 8 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Ainda sem a aprovação de Roberto: nada roda antes dela.
+> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-007-v1.json`; ficha 8 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). **Não roda (decisão de Roberto de 25/12/2026).** Roberto aprovou a ficha numa versão 2, com uma emenda: a DFP entregue de novo só por causa da forma não conta. Quem roda é ela. O texto abaixo é o da versão 1, escrito antes desta decisão.
 
 - **Classificação:** exploratório
 - **Usa o desfecho:** sim

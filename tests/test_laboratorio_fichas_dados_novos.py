@@ -1,6 +1,6 @@
-"""As duas fichas em rascunho dos dados novos (decisão de Roberto de 25/12/2026, item 5g): BR-EXP-006 e BR-EXP-007.
-Cada uma diz o dado ainda não gasto em que o sinal é escolhido e o dado em que é medido uma vez só. Não rodam sem a
-aprovação de Roberto."""
+"""A versão 1 das duas fichas dos dados novos (decisão de Roberto de 25/12/2026, item 5g): BR-EXP-006 e BR-EXP-007.
+Cada uma diz o dado ainda não gasto em que o sinal é escolhido e o dado em que é medido uma vez só. São rascunhos: não
+rodam sem a aprovação de Roberto, e, quando ele aprova a versão 2, quem roda é ela."""
 
 from __future__ import annotations
 
@@ -49,15 +49,20 @@ def _janela(ficha: str, de: int, ate: int) -> tuple[int, int]:
 
 
 @pytest.mark.parametrize("id_", list(FICHAS))
-def test_o_rascunho_vale_e_nao_roda_sem_a_aprovacao(id_: str) -> None:
+def test_a_versao_1_vale_e_nao_roda(id_: str) -> None:
     f = FICHAS[id_]
     assert ficha_br.problemas_da_ficha(f, f"{id_}-v1.json") == []
     assert (f["id"], f["versao"], f["sequencia"]) == (id_, 1, {"BR-EXP-006": 7, "BR-EXP-007": 8}[id_])
-    assert f["aprovacao"] is None and ficha_br.NAO_RODA not in f
+    assert f["aprovacao"] is None
     assert f["usa_desfecho"] is True and f["usa_aaer"] is False
     assert (f["semente"], f["reamostragens"]) == (20261225, 10000)
-    assert id_ not in brasil.EXPERIMENTOS and not ficha_br.resultado_de(f).exists()
-    assert "a ficha não tem a aprovação de Roberto registrada" in ficha_br.pode_rodar(id_, 1)
+    trocada = ficha_br.NAO_RODA in f  # Roberto aprovou a versão 2
+    assert trocada == (id_ in brasil.EXPERIMENTOS) and not ficha_br.resultado_de(f).exists()
+    sem_aprovacao, decidida = (
+        "não tem a aprovação de Roberto registrada",
+        "não roda, por decisão de Roberto de 2026-12-25",
+    )
+    assert f"a ficha {decidida if trocada else sem_aprovacao}" in ficha_br.pode_rodar(id_, 1)
     assert "São propostas, e Roberto pode trocar qualquer uma antes de aprovar" in _texto(f, "pt")
     assert "They are proposals, and Roberto can change any of them before approving" in _texto(f, "en")
 
@@ -183,7 +188,9 @@ def test_os_documentos_e_a_fila_em_pt_e_en(id_: str) -> None:
         assert textos[lang] == ficha_br.documento(f, lang), lang
         assert any(caminho.is_relative_to(p) for p in saida.PUBLICADOS)
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
-    for lang, partes in {"pt": ("espera a decisão de Roberto", "dados-novos.md"),
-                         "en": ("waits for Roberto's decision", "new-data.md")}.items():  # fmt: skip
+    for lang, nao_roda, contagem in (
+        ("pt", "a versão 1 não roda", "dados-novos.md"),
+        ("en", "version 1 does not run", "new-data.md"),
+    ):
         bloco = _bloco(lang, id_)
-        assert f"{id_}-v1.md" in bloco and all(p in bloco for p in partes), (id_, lang)
+        assert all(p in bloco for p in (f"{id_}-v1.md", contagem, nao_roda)), (id_, lang)
