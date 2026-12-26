@@ -57,7 +57,8 @@ CONTAGEM_DOS_ACONTECIMENTOS = acontecimentos.DESTINO
 # As duas entradas dos EUA do BR-EXP-008 (os exercícios de 2011 a 2016, só para aprender os pesos), com o SHA-256 dos
 # registros dos EUA; quem as lê é a reserva dos EUA. Nenhuma outra ficha do Brasil pode tê-las.
 DOS_EUA, COM_OS_EUA = ("tabela_eua", "fsds"), "BR-EXP-008"
-ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS, *DOS_EUA)
+ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS, *DOS_EUA,
+                     "indice_congelado")  # fmt: skip
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
 GERADA = {
     "pt": "Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `{arquivo}`; ficha {sequencia} "
@@ -123,10 +124,12 @@ EMENDA = {
 def sha_registrado(entrada: str) -> str:
     """O SHA-256 de uma entrada: o do manifesto versionado (DFP, FCA, IPE e cadastro), o do registro congelado do
     estudo 2 (CDI), o da contagem dos dados novos (ITR), o da cópia guardada, pelo inventário (os gerados), o da
-    contagem dos acontecimentos (as cópias da CVM), o da contagem dos motivos (as leituras) ou o dos registros dos EUA
-    (`procedencia`)."""
+    contagem dos acontecimentos (as cópias da CVM), o da contagem dos motivos (as leituras), o do resultado do
+    BR-EXP-008 (o índice congelado) ou o dos registros dos EUA (`procedencia`)."""
     if entrada in DOS_EUA:
         return procedencia.sha_registrado(entrada)
+    if entrada == "indice_congelado":
+        return reserva_br.sha_do_indice()
     if entrada in reserva_br.COPIAS:
         contagem = json.loads(CONTAGEM_DOS_ACONTECIMENTOS.read_text(encoding="utf-8"))
         return str(contagem["arquivos"][entrada])

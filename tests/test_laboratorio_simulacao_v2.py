@@ -73,9 +73,53 @@ def test_o_corte_mais_duro_so_tira_leituras() -> None:
     assert (solto[:, 0] == vence).sum() > (solto[:, 1] == vence).sum()
 
 
+# ---- o BR-EXP-006: uma ou duas candidatas ----
+
+
+def test_no_006_o_que_so_entra_no_historico_e_o_resto_das_republicacoes() -> None:
+    """Toda reapresentação e toda republicação anual contam no histórico, também as que a regra dos motivos tirou do
+    acontecimento."""
+    periodos = {"2011-2016": {"empresa_anos": 500, "antes": 60, "acontecimentos": 40},
+                "2017": {"empresa_anos": 100, "antes": 12, "acontecimentos": 12},
+                "2018-2022": {"empresa_anos": 400, "antes": 30, "acontecimentos": "oculto"}}  # fmt: skip
+    cobertura = {str(a): 80 for a in range(2011, 2023)}
+    contagem = {"trimestre_para_menos": {"empresa_anos_por_exercicio": cobertura, "periodos": periodos}}
+    todas = {"empresa_anos": 1000, "reapresentou_o_itr": 150, "republicou_o_ano": 70, "tambem_republicou_o_ano": 20}
+    dados_novos = {"itr": {"com_a_republicacao_anual": {"todas": todas}}}
+    taxas, cob = x.do_006(contagem, {str(a): 100 for a in range(2010, 2023)}, dados_novos)
+    assert taxas[2012][e3.QUEDA] == 40 / 500 and taxas[2020][e3.QUEDA] == 30 / 400
+    [outras] = {t["outras"] for t in taxas.values()}
+    assert outras == pytest.approx((150 + 70 - 20 - 40 - 12 - 30) / 1000)
+    assert set(cob) == set(range(2011, 2023)) and set(cob.values()) == {0.8}
+
+
+def test_com_uma_candidata_a_simulacao_e_a_da_versao_1() -> None:
+    d = _estudo_1(120)
+    opcoes: dict[str, Any] = {"efeitos": (1.0, 3.0), "simulacoes": 6, "reamostragens": 40, "semente": 9}
+    dela = v1.simula(d, TAXAS, COBERTURA, (2.7,), **opcoes)
+    minha = x.simula(d, TAXAS, COBERTURA, (2.7,), x.Cortes(1, 1.645, 5), **opcoes)
+    assert [{k: v for k, v in i.items() if k != "alguma_vence"} for i in minha] == dela
+    assert all(i["alguma_vence"] == i["vence"] for i in minha)
+
+
+def test_com_duas_a_chance_de_cada_uma_e_a_media_e_a_de_alguma_vencer_nao_e_menor() -> None:
+    d = _estudo_1(120)
+    opcoes: dict[str, Any] = {"efeitos": (2.5,), "simulacoes": 20, "reamostragens": 40, "semente": 9}
+    [r] = x.simula(d, TAXAS, COBERTURA, (2.7,), x.Cortes(2, 1.96, 2.5), **opcoes)
+    assert r["vence"] + r["acrescenta"] + r["nenhuma"] == pytest.approx(1, abs=0.002)
+    assert r["vence"] <= r["alguma_vence"] <= 2 * r["vence"] + 0.001
+    [de_novo] = x.simula(d, TAXAS, COBERTURA, (2.7,), x.Cortes(2, 1.96, 2.5), **opcoes, processos=2)
+    assert de_novo == r  # não depende do número de processos
+
+
+def test_os_cortes_do_006_dependem_da_porta() -> None:
+    assert x.cortes_do_006(passou=True) == x.Cortes(2, 1.96, 2.5)
+    assert x.cortes_do_006(passou=False) == x.Cortes(1, 1.645, 5)
+
+
 def test_nenhum_dado_novo_e_lido() -> None:
     arvore = ast.parse(Path(x.__file__).read_text(encoding="utf-8"))
     importados = {a.name for n in ast.walk(arvore) if isinstance(n, ast.ImportFrom | ast.Import) for a in n.names}
     assert not importados & {"dados_novos", "zipfile", "tabelas_cvm", "ipe", "acontecimentos", "motivos"}
     lidos = {n.attr for n in ast.walk(arvore) if isinstance(n, ast.Attribute) and n.attr.startswith("le_")}
-    assert lidos == {"le_sinais_do_estudo_1"}
+    assert lidos == {"le_sinais_do_estudo_1", "le_indice_congelado"}  # do índice, só se passou pela porta

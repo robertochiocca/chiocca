@@ -68,6 +68,9 @@ COPIAS = acontecimentos.arquivos_lidos(PRIVADOS)
 MOTIVOS = motivos.DESTINO  # as contagens públicas, que registram o arquivo e o SHA-256 de cada leitura
 ACONTECIMENTOS = acontecimentos.DESTINO  # as contagens públicas dos acontecimentos, com o SHA-256 de cada cópia lida
 LEITURAS = {f"leitura_{q}": q for q in motivos.LEITURAS_DE}
+# Os pesos e as constantes congelados pelo BR-EXP-008, com o SHA-256 no resultado dele: a entrada do BR-EXP-006.
+INDICE_CONGELADO = RAIZ / "docs" / "laboratorio" / "brasil" / "indice_de_pesos_aprendidos.json"
+RESULTADO_DO_INDICE = RAIZ / "docs" / "laboratorio" / "brasil" / "resultados" / "BR-EXP-008-v1.json"
 JA_MEDIRAM_A_REPUBLICACAO_ANUAL = ("br_exp_002", "br_exp_003")
 TIPOS_DA_TABELA = {"cd_cvm": str, "num_doc": str}  # como em sinais_amostra.main
 TIPOS_DAS_CONTAS = {"cd_cvm": str, "cd_conta": str, "ds_conta": str}  # como em sinais_amostra.calcula
@@ -217,11 +220,27 @@ def le_saldos_do_itr(ano: int) -> pd.DataFrame:
     return t
 
 
+def sha_do_indice() -> str:
+    """O SHA-256 do índice congelado, pelo resultado do BR-EXP-008."""
+    if not RESULTADO_DO_INDICE.exists():
+        raise SystemExit("reserva_br: o BR-EXP-008 ainda não tem resultado; não há índice congelado")
+    return str(json.loads(RESULTADO_DO_INDICE.read_text(encoding="utf-8"))["indice_congelado"]["sha256"])
+
+
+def le_indice_congelado() -> dict[str, Any]:
+    """Os pesos e as constantes do índice de pesos aprendidos, e se ele passou pela porta."""
+    if procedencia.sha256(INDICE_CONGELADO) != sha_do_indice():
+        raise SystemExit("reserva_br: o índice congelado não tem o SHA-256 do resultado do BR-EXP-008")
+    return dict(json.loads(INDICE_CONGELADO.read_text(encoding="utf-8")))
+
+
 def arquivo_da_entrada(entrada: str, brutos: Path = BRUTOS, cdi: Path = CDI) -> Path:
     """O arquivo de cada entrada da ficha: a DFP e o FCA de 2010 a 2023, o cadastro, a série do CDI, os gerados já
-    guardados, as cópias da CVM no privado e as leituras dos motivos; recusa outro."""
+    guardados, as cópias da CVM no privado, as leituras dos motivos e o índice congelado; recusa outro."""
     if entrada == "cdi_sgs4389":
         return cdi
+    if entrada == "indice_congelado":
+        return INDICE_CONGELADO
     if entrada in COPIAS:
         return COPIAS[entrada]
     if entrada in LEITURAS:

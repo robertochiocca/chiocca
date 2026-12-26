@@ -170,6 +170,17 @@ def test_as_duas_entradas_dos_eua_tem_o_sha_dos_registros_deles() -> None:
     assert das_entradas("BR-EXP-007") and das_entradas(ficha_br.COM_OS_EUA) == []
 
 
+def test_o_indice_congelado_tem_o_sha_do_resultado_do_br_exp_008(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Item 3j da decisão de Roberto de 25/12/2026: os pesos e as constantes ficam congelados num JSON com SHA-256."""
+    resultado = tmp_path / "BR-EXP-008-v1.json"
+    resultado.write_text(json.dumps({"indice_congelado": {"arquivo": "x.json", "sha256": "c" * 64}}))
+    monkeypatch.setattr(ficha_br.reserva_br, "RESULTADO_DO_INDICE", resultado)
+    assert "indice_congelado" in ficha_br.ENTRADAS_DE_FICHA
+    assert ficha_br.sha_registrado("indice_congelado") == "c" * 64
+
+
 def test_as_regras_da_fila_no_documento() -> None:
     frases = {
         "pt": (

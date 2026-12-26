@@ -162,10 +162,11 @@ def novas(res: Mapping[str, Any], lang: str) -> str:
                              z=_num(d["z"], lang, 2))  # fmt: skip
 
 
-def quem_entrou(por_exercicio: Sequence[Mapping[str, Any]], lang: str) -> list[str]:
+def quem_entrou(por_exercicio: Sequence[Mapping[str, Any]], lang: str, ja_tiveram: str = "") -> list[str]:
+    """Quem entrou em cada exercício; `ja_tiveram`, o título da coluna de quem já tinha tido o acontecimento."""
     r, colunas = ROTULOS[lang], ("exercicio", "avaliadas", "orcamento", "com_a_medida", "ja_tiveram")
     return [
-        *_cabecalho([r[k] for k in colunas]),
+        *_cabecalho([*(r[k] for k in colunas[:-1]), ja_tiveram or r["ja_tiveram"]]),
         *(_linha([e["exercicio"], *(_i(e[k], lang) for k in colunas[1:])]) for e in por_exercicio),
         "",
         r["mascara"],

@@ -6,7 +6,7 @@ BR-EXP-007, a conta de cada simulação é a do BR-EXP-003 (`br_exp_003._lote`),
 duas candidatas na mesma execução, com cortes mais duros: `leituras_do_lote` faz a mesma conta para quantas candidatas a
 ficha tiver e com os cortes dela; com uma candidata e os cortes do BR-EXP-003, o resultado é o dele (há teste).
 
-Uso: python -m chiocca.laboratorio.brasil.simulacao_v2 BR-EXP-007
+Uso: python -m chiocca.laboratorio.brasil.simulacao_v2 BR-EXP-006 | BR-EXP-007
 """
 
 from __future__ import annotations
@@ -15,8 +15,10 @@ import json
 import math
 import os
 import sys
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from multiprocessing import get_context
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +28,7 @@ import pandas as pd
 from chiocca.base import RAIZ
 from chiocca.laboratorio import ficha_br, reserva_br, saida
 from chiocca.laboratorio.brasil import br_exp_003 as e3
+from chiocca.laboratorio.brasil import br_exp_006 as e6
 from chiocca.laboratorio.brasil import simulacao_dados_novos as v1
 
 CONTAGEM = RAIZ / "docs" / "acontecimentos_numeros.json"
@@ -160,6 +163,62 @@ def leituras_do_lote(
     return out
 
 
+@dataclass(frozen=True)
+class Cortes:
+    """Quantas candidatas são medidas juntas e os cortes de cada uma."""
+
+    quantas: int  # 1 ou 2
+    z: float
+    percentil: float
+
+
+def _um_lote(x: tuple[pd.DataFrame, Caso, v1.Taxas, int, int, np.random.SeedSequence]) -> np.ndarray:
+    return leituras_do_lote(*x)
+
+
+def simula(
+    estudo_1: pd.DataFrame,
+    taxas_: v1.Taxas,
+    cobertura: Mapping[int, float],
+    persistencias: Sequence[float],
+    cortes: Cortes,
+    efeitos: Sequence[float] = e3.EFEITOS,
+    simulacoes: int = e3.SIMULACOES,
+    reamostragens: int = e3.REAMOSTRAGENS_DA_SIMULACAO,
+    semente: int = SEMENTE,
+    processos: int = 1,
+) -> list[dict[str, Any]]:
+    """A chance de cada leitura em cada caso, com o mesmo efeito para todas as candidatas. Com duas, as listas são
+    sorteadas em separado, e a chance é a média das duas; ao lado, a de alguma vencer. Com uma e os cortes da versão 1,
+    o resultado é o de `simulacao_dados_novos.simula` (há teste), e não depende do número de processos."""
+    candidatas = (v1.SORTEADA, SEGUNDA)[: cortes.quantas]
+    casos = [(p, f) for p in persistencias for f in efeitos]
+    lotes = [min(e3.LOTE, simulacoes - i) for i in range(0, simulacoes, e3.LOTE)]
+    sementes = iter(np.random.SeedSequence(semente).spawn(2 * len(casos) * len(lotes)))
+    da_segunda = iter(np.random.SeedSequence((semente, 2)).spawn(len(casos) * len(lotes)))
+    pedidos = []
+    for p, f in casos:
+        for k in lotes:
+            e = v1.estrutura(estudo_1, cobertura, np.random.default_rng(next(sementes)))
+            outra = next(da_segunda)
+            if cortes.quantas == 2:
+                e[SEGUNDA] = v1.estrutura(estudo_1, cobertura, np.random.default_rng(outra))[v1.SORTEADA]
+            caso = Caso(candidatas, (f,) * cortes.quantas, p, cortes.z, cortes.percentil)
+            pedidos.append((e, caso, taxas_, k, reamostragens, next(sementes)))
+    if processos == 1:
+        feitos = [_um_lote(x) for x in pedidos]
+    else:
+        with ProcessPoolExecutor(processos, mp_context=get_context("spawn")) as ex:
+            feitos = list(ex.map(_um_lote, pedidos))
+    out = []
+    for i, (p, f) in enumerate(casos):
+        lidas = np.concatenate(feitos[i * len(lotes) : (i + 1) * len(lotes)])
+        chances = {q: round(float((lidas == j).mean()), 3) for j, q in enumerate(e3.LEITURAS)}
+        alguma = round(float((lidas == e3.LEITURAS.index(e3.VENCE)).any(axis=1).mean()), 3)
+        out.append({"persistencia": round(p, 2), "efeito": f, **chances, "alguma_vence": alguma})
+    return out
+
+
 # ---- o que vai para cada ficha ----
 
 
@@ -205,8 +264,45 @@ def grava_007() -> Path:
                                   linhas=linhas, entradas=entradas), destino(ficha))  # fmt: skip
 
 
+def cortes_do_006(passou: bool) -> Cortes:
+    """Os da ficha: com o índice, duas candidatas e o corte mais duro para cada uma; sem ele, os da versão 1."""
+    p = e6.plano(com_o_indice=passou)
+    return Cortes(2 if passou else 1, p.z, p.percentil)
+
+
+def do_006(
+    contagem: Mapping[str, Any], avaliadas: Mapping[str, int], dados_novos: Mapping[str, Any]
+) -> tuple[v1.Taxas, dict[int, float]]:
+    """O histórico do BR-EXP-006 conta toda reapresentação e toda republicação anual, também as que a regra dos motivos
+    tirou do acontecimento: é o que sobra depois das que contam."""
+    periodos = contagem["trimestre_para_menos"]["periodos"].values()
+    contam = sum(p["acontecimentos"] if isinstance(p["acontecimentos"], int) else p["antes"] for p in periodos)
+    t = dados_novos["itr"]["com_a_republicacao_anual"]["todas"]
+    qualquer = t["reapresentou_o_itr"] + t["republicou_o_ano"] - t["tambem_republicou_o_ano"]
+    return taxas(contagem, avaliadas, "trimestre_para_menos", outras=(qualquer - contam) / t["empresa_anos"])
+
+
+def grava_006() -> Path:
+    ficha = "BR-EXP-006"
+    entradas = _entradas(ficha)
+    dados_novos = json.loads(v1.CONTAGEM.read_text(encoding="utf-8"))
+    avaliadas = dados_novos["universo"]["por_exercicio"]
+    taxas_, cobertura = do_006(json.loads(CONTAGEM.read_text(encoding="utf-8")), avaliadas, dados_novos)
+    cortes = cortes_do_006(bool(reserva_br.le_indice_congelado()["passou_pela_porta"]))
+    persistencias = (v1.persistencia_anual(), v1.OUTRA_PERSISTENCIA)
+    linhas = simula(reserva_br.le_sinais_do_estudo_1(), taxas_, cobertura, persistencias, cortes,
+                    processos=os.cpu_count() or 1)  # fmt: skip
+    vezes = [round(p, 2) for p in persistencias]
+    return saida.grava(
+        _resultado(ficha, taxas_, cobertura, candidatas_medidas_juntas=cortes.quantas, corte_de_z=cortes.z,
+                   percentil=cortes.percentil, quem_ja_teve_tem_quantas_vezes_a_chance=vezes, linhas=linhas,
+                   entradas=entradas), destino(ficha))  # fmt: skip
+
+
+GRAVA = {"BR-EXP-006": grava_006, "BR-EXP-007": grava_007}
+
 if __name__ == "__main__":
-    if sys.argv[1:] == ["BR-EXP-007"]:
-        print(grava_007().relative_to(RAIZ))
+    if len(sys.argv) == 2 and sys.argv[1] in GRAVA:
+        print(GRAVA[sys.argv[1]]().relative_to(RAIZ))
     else:
         print(__doc__)

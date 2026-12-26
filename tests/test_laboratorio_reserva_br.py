@@ -324,6 +324,7 @@ PASTA = RAIZ / "chiocca" / "laboratorio" / "brasil"
 EXPERIMENTO = [PASTA / n for n in ("br_exp_001.py", "br_exp_001_textos.py")]
 EXPERIMENTO_2 = [PASTA / n for n in ("br_exp_002.py", "br_exp_002_textos.py")]
 EXPERIMENTO_4 = [PASTA / n for n in ("br_exp_004.py", "br_exp_004_textos.py")]
+EXPERIMENTO_6 = [PASTA / n for n in ("br_exp_006.py", "br_exp_006_textos.py", "medida_unica_textos.py")]
 EXPERIMENTO_7 = [PASTA / n for n in ("br_exp_007.py", "br_exp_007_textos.py", "medida_unica.py")]
 EXPERIMENTO_8 = [PASTA / n for n in ("br_exp_008.py", "br_exp_008_textos.py", "indice_de_pesos.py")]
 
@@ -334,7 +335,7 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     proibidos = {"read_csv", "read_parquet", "read_table", "read_json", "ZipFile", "sinais_amostra.calcula",
                  "sinais_amostra.main", "sinais_amostra.BASE", "monta", "BASE", "BRUTOS", "Fontes", "armazem",
                  "tabelas_cvm", "montar_base", "montar_base_ate_2023", "como_era"}  # fmt: skip
-    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, *EXPERIMENTO_7, *EXPERIMENTO_8]:
+    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, *EXPERIMENTO_6, *EXPERIMENTO_7, *EXPERIMENTO_8]:
         importados, usados, textos = _nomes(p)
         assert not usados & proibidos, (p.name, usados & proibidos)
         assert "zipfile" not in importados and not any("data/base" in x or "brutos" in x for x in textos), p.name
@@ -350,6 +351,10 @@ def test_o_experimento_so_le_a_base_pela_reserva_do_brasil() -> None:
     assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
             "reserva_br.le_sinais_do_estudo_1"} <= usados  # fmt: skip
     assert "reserva_br.le_republicacoes" not in usados  # só injeção: sem cruzar com nenhum caso nem republicação
+    _, usados, _ = _nomes(EXPERIMENTO_6[0])
+    assert {"reserva_br.confere_entradas", "reserva_br.le_sinais_do_estudo_1", "reserva_br.le_acontecimentos",
+            "reserva_br.le_indice_congelado"} <= usados  # fmt: skip
+    assert "reserva_br.le_republicacoes" not in usados  # a republicação anual de 2018 a 2022 está gasta
     _, usados, _ = _nomes(EXPERIMENTO_7[0])
     assert {"reserva_br.le_empresa_ano", "reserva_br.le_contas", "reserva_br.confere_entradas",
             "reserva_br.le_sinais_do_estudo_1", "reserva_br.le_acontecimentos",
@@ -374,7 +379,8 @@ def test_o_aprendizado_dos_eua_so_le_pela_reserva_dos_eua_e_so_de_2011_a_2016() 
 def test_o_experimento_nao_importa_o_estudo_2_nem_o_motor_v2() -> None:
     """Ficha, decisão 1: o módulo do experimento não importa nada do estudo 2 (chiocca.v2.estudo2) nem do motor v2."""
     reserva = RAIZ / "chiocca" / "laboratorio" / "reserva_br.py"
-    for p in [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, *EXPERIMENTO_7, *EXPERIMENTO_8, reserva]:
+    todos = [*EXPERIMENTO, *EXPERIMENTO_2, *EXPERIMENTO_4, *EXPERIMENTO_6, *EXPERIMENTO_7, *EXPERIMENTO_8]
+    for p in [*todos, reserva]:
         importados, _, _ = _nomes(p)
         assert not [m for m in importados if "estudo2" in m or "motor_v2" in m or m.startswith("chiocca.eua")], p.name
 
