@@ -1,0 +1,82 @@
+"""Ao lado de cada resultado, a página do laboratório do Brasil diz quantas variantes foram testadas (item 10a da
+decisão de Roberto de 25/12/2026). Os números saem do JSON de cada resultado, em PT e EN."""
+
+from __future__ import annotations
+
+import json
+import re
+from collections.abc import Callable
+from typing import Any
+
+import pytest
+
+from chiocca.base import RAIZ
+
+RESULTADOS = RAIZ / "docs" / "laboratorio" / "brasil" / "resultados"
+FILA = {"pt": RAIZ / "docs" / "laboratorio-brasil.md", "en": RAIZ / "docs" / "en" / "brazil-lab.md"}
+ROTULO = {"pt": "  - **Variantes testadas:** ", "en": "  - **Variants tested:** "}
+
+
+def _valores(celulas: list[dict[str, Any]], *campos: str) -> int:
+    return len({tuple(c.get(k) for k in campos) for c in celulas})
+
+
+def _001(r: dict[str, Any]) -> dict[str, str]:
+    c = r["medidas"]["celulas"]
+    n, m, t, s = (_valores(c, *k) for k in (("mecanica", "tamanho"), ("mecanica",), ("tamanho",), ("sinal",)))
+    assert n == m * t and len(c) == n * s
+    return {"pt": f"{n} injeções ({m} mecânicas × {t} tamanhos), cada uma lida em {s} sinais.",
+            "en": f"{n} injections ({m} mechanics × {t} sizes), each read in {s} signals."}  # fmt: skip
+
+
+def _002(r: dict[str, Any]) -> dict[str, str]:
+    f = r["formas_da_principal"]
+    n, regras = _valores(f, "forma"), _valores(f, "regra")
+    assert regras == 1 and len(f) == n
+    return {"pt": f"{regras} sinal, contado de {n} formas.", "en": f"{regras} signal, counted in {n} ways."}
+
+
+def _003(r: dict[str, Any]) -> dict[str, str]:
+    rivais = {"regra_boba", "historico"}
+    escolha, medida = ({c["regra"] for c in r[k]["medidas"]["celulas"]} for k in ("escolha", "medida"))
+    assert rivais <= escolha and rivais <= medida and medida - rivais == {r["escolha"]["escolhida"]}
+    n, m, v = len(escolha - rivais), len(medida - rivais), len(rivais)
+    return {"pt": f"{n} candidatas na escolha e {m} na medida, ao lado de {v} rivais (a regra boba e o histórico de "
+                  "republicações).",
+            "en": f"{n} candidates in the choice and {m} in the measurement, beside {v} rivals (the naive rule and the "
+                  "restatement history)."}  # fmt: skip
+
+
+def _004(r: dict[str, Any]) -> dict[str, str]:
+    c = r["medidas"]["celulas"]
+    forma = ("mecanica", "destino", "anos")
+    n, f, t, s = (_valores(c, *k) for k in ((*forma, "tamanho"), forma, ("mecanica", "tamanho"), ("sinal",)))
+    assert t % 2 == 0 and n == f * t // 2 and len(c) == n * s  # cada mecânica tem a sua lista de tamanhos
+    return {"pt": f"{n} injeções ({f} formas × {t // 2} tamanhos), cada uma lida em {s} sinais.",
+            "en": f"{n} injections ({f} forms × {t // 2} sizes), each read in {s} signals."}  # fmt: skip
+
+
+FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
+    "BR-EXP-001-v1": _001,
+    "BR-EXP-002-v1": _002,
+    "BR-EXP-003-v2": _003,
+    "BR-EXP-004-v1": _004,
+}
+
+
+def _bloco(texto: str, ficha: str) -> str:
+    assert texto.count(f"\n- **{ficha} · ") == 1, ficha
+    return re.split(r"\n(?=- |\n|#)", texto.split(f"\n- **{ficha} · ")[1])[0]
+
+
+def test_todo_resultado_guardado_tem_a_sua_contagem() -> None:
+    assert {p.stem for p in RESULTADOS.glob("BR-EXP-*.json")} == set(FRASES)
+
+
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_ao_lado_de_cada_resultado_quantas_variantes_foram_testadas(lang: str) -> None:
+    texto = FILA[lang].read_text(encoding="utf-8")
+    for nome, conta in FRASES.items():
+        frase = conta(json.loads((RESULTADOS / f"{nome}.json").read_text(encoding="utf-8")))[lang]
+        assert f"\n{ROTULO[lang]}{frase}\n" in _bloco(texto, nome.rsplit("-", 1)[0]) + "\n", nome
+    assert texto.count(f"\n{ROTULO[lang]}") == len(FRASES)

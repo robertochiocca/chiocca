@@ -39,6 +39,7 @@ The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for 
 - **Phase 6, from 2027-05-31:** the secondary evaluation of study 2, published however it comes out, with the exit rule applied.
 - **Phase 7, from June to December 2027:** the sealed list of fiscal year 2026 and the check of gate A of the metamorphosis.
 - **From 2028 on:** one sealed list and one reading per year.
+- **No date:** the presentation to professors waits until Roberto is in college. The test with three people, planned for January 2027, left the plan (Roberto's decisions of 2026-12-25).
 
 ## Ideas without a date
 

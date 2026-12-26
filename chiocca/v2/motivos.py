@@ -3,7 +3,7 @@
 contas dela, os casos de cada leitura e os trechos que o agente lê.
 
     python -m chiocca.v2.motivos casos --privados CLONE     # quantos casos e documentos há em cada conjunto
-    python -m chiocca.v2.motivos baixar dfp|correcoes --privados CLONE --dados-brutos PASTA
+    python -m chiocca.v2.motivos baixar dfp|correcoes --privados CLONE   # a linha de cada um fica só no privado
     python -m chiocca.v2.motivos registrar dfp|correcoes --privados CLONE --escolhas CSV   # confere a leitura
     python -m chiocca.v2.motivos contar --privados CLONE    # as contagens públicas, das tabelas das leituras
 
@@ -510,7 +510,6 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("comando", choices=("casos", "baixar", "registrar", "contar"))
     ap.add_argument("o_que", nargs="?", choices=LEITURAS_DE)
     ap.add_argument("--privados", type=Path, required=True)
-    ap.add_argument("--dados-brutos", type=Path)
     ap.add_argument("--escolhas", type=Path)
     a = ap.parse_args(argv)
     if a.comando == "contar":
@@ -522,15 +521,15 @@ def main(argv: list[str] | None = None) -> int:
         for conjunto, g in casos.groupby("conjunto", sort=False):
             print(f"{conjunto}: {len(g.drop_duplicates(['cd_cvm', 'exercicio']))} casos, {len(g)} documentos")
         return 0
-    if a.o_que is None or (a.dados_brutos if a.comando == "baixar" else a.escolhas) is None:
-        ap.error("diga qual leitura (dfp ou correcoes) e passe --dados-brutos PASTA (baixar) ou --escolhas CSV")
+    if a.o_que is None or (a.comando == "registrar" and a.escolhas is None):
+        ap.error("diga qual leitura (dfp ou correcoes) e, para registrar, passe --escolhas CSV")
     da_leitura = casos[(casos.conjunto == DFP) == (a.o_que == "dfp")].reset_index(drop=True)
     if a.comando == "registrar":
         destino = registra(a.o_que, a.privados, a.escolhas, da_leitura)
         print(f"gravado no ambiente: {destino.relative_to(RAIZ)}; guarde no privado com chiocca.guarda_privado")
         return 0
     guarda = enet_guardado.guarda_motivos if a.o_que == "dfp" else enet_guardado.guarda_notas
-    r = guarda(da_leitura.num_doc.tolist(), a.dados_brutos, a.privados)
+    r = guarda(da_leitura.num_doc.tolist(), None, a.privados)  # no público, só contagens: nenhuma linha por documento
     print(json.dumps({k: len(v) if isinstance(v, list) else v for k, v in r.items()}))
     return 0
 

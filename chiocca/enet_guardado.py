@@ -189,7 +189,7 @@ def registrando_escala() -> Iterator[dict[str, str]]:
         enet.parse_tabela = original  # type: ignore[assignment]
 
 
-def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
+def _registra(dados_brutos: Path | None, raiz: Path, *, num_doc: str, versao: int | str, conteudo: str, caminho: str,
               onde: str, arquivo: str, url: str, b: bytes, hora: datetime, nota: str,
               privados: Path | None = None) -> dict[str, str]:  # fmt: skip
     sha, quando = _sha(b), _iso(hora)
@@ -198,13 +198,15 @@ def _registra(dados_brutos: Path, raiz: Path, *, num_doc: str, versao: int | str
         pasta = caminho.rsplit("/", 2)[0]
         da_pasta = {"arquivo": arquivo, "url": url, "baixado_em_utc": quando, "bytes": len(b), "sha256": sha}
         acrescenta(repositorio / pasta / "manifesto.csv", COLUNAS_DA_PASTA, da_pasta)
+    linha = {"num_doc": num_doc, "versao": str(versao), "conteudo": conteudo, "caminho": caminho, "onde": onde,
+             "bytes": str(len(b)), "sha256": sha, "baixado_em_utc": quando}  # fmt: skip
+    if dados_brutos is None:  # os casos de uma contagem: a lista dos documentos diria quais são as companhias
+        return linha
     acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
         "caminho": caminho if onde == "dados-brutos" else "", "arquivo": arquivo, "url": url, "baixado_em_utc": quando,
         "fonte_da_hora": FONTE_DA_HORA, "bytes": len(b), "sha256": sha,
         "onde": onde if onde == "dados-brutos" else f"{PRIVADOS}: {caminho}", "registrado_em": MANIFESTO, "nota": nota,
     })  # fmt: skip
-    linha = {"num_doc": num_doc, "versao": str(versao), "conteudo": conteudo, "caminho": caminho, "onde": onde,
-             "bytes": str(len(b)), "sha256": sha, "baixado_em_utc": quando}  # fmt: skip
     acrescenta(raiz / MANIFESTO, COLUNAS, linha)
     return linha
 
@@ -311,9 +313,10 @@ def guarda_tabelas(lista: Sequence[tuple[str, int]], dados_brutos: Path, raiz: P
 # Notas explicativas e relatório do auditor
 
 
-def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path, raiz: Path = RAIZ,
+def guarda_documento(num_doc: str, nome: str, dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
                      leitor: Any = None) -> dict[str, str] | None:  # fmt: skip
-    """Baixa as notas (`nome="notas"`) ou o relatório do auditor (`nome="relatorio"`) e guarda; None sem o grupo."""
+    """Baixa as notas (`nome="notas"`) ou o relatório do auditor (`nome="relatorio"`) e guarda; None sem o grupo. Sem o
+    `dados_brutos`, a linha fica só no manifesto da pasta do privado (os casos de uma contagem)."""
     if leitor is None:
         from chiocca.v2.leitor import enet_documentos as leitor
     f = {"notas": leitor.notas, "relatorio": leitor.relatorio_do_auditor}[nome]
@@ -330,6 +333,8 @@ def guarda_documento(num_doc: str, nome: str, dados_brutos: Path, privados: Path
     elif sem_nomes.com_pessoa(f"enet_{num_doc}_{nome}.txt"):  # o texto do relatório do auditor (BR-19, opção A)
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", PRIVADOS
         caminho, raiz_destino = f"{sem_nomes.TEXTOS_NO_PRIVADO}/{data}/{arquivo}", privados
+    elif dados_brutos is None:
+        raise ValueError(f"o documento {num_doc} não é PDF nem texto com nome de pessoa: não vai para o privado")
     else:
         arquivo, onde = f"enet_{num_doc}_{nome}.txt", "dados-brutos"
         caminho, raiz_destino = f"{TEXTOS}/{data}/{arquivo}", dados_brutos
@@ -459,9 +464,11 @@ def _em_passadas(numeros: Sequence[str], antes: set[str], guarda: Callable[[str]
             "recusadas": [{"num_doc": n, "erro": e} for n, e in recusadas.items()]}  # fmt: skip
 
 
-def guarda_notas(numeros: Sequence[str], dados_brutos: Path, privados: Path, raiz: Path = RAIZ, leitor: Any = None,
-                 espera: Callable[[float], None] = time.sleep, voltas: int = VOLTAS) -> dict[str, Any]:  # fmt: skip
-    """Guarda só as notas explicativas de uma lista de documentos (o relatório do auditor não é pedido)."""
+def guarda_notas(numeros: Sequence[str], dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
+                 leitor: Any = None, espera: Callable[[float], None] = time.sleep,
+                 voltas: int = VOLTAS) -> dict[str, Any]:  # fmt: skip
+    """Guarda só as notas explicativas de uma lista de documentos (o relatório do auditor não é pedido). Sem o
+    `dados_brutos`, a linha fica só no manifesto da pasta do privado."""
     return _em_passadas(numeros, set(notas_guardadas(privados)),
                         lambda n: guarda_documento(n, "notas", dados_brutos, privados, raiz, leitor), espera,
                         voltas)  # fmt: skip
@@ -492,10 +499,11 @@ def _primeira_pagina(num_doc: str) -> bytes:
     return bytes(enet_documentos._com_tentativas(pede))
 
 
-def guarda_motivos(numeros: Sequence[str], dados_brutos: Path, privados: Path, raiz: Path = RAIZ,
+def guarda_motivos(numeros: Sequence[str], dados_brutos: Path | None, privados: Path, raiz: Path = RAIZ,
                    pagina: Callable[[str], bytes] | None = None, espera: Callable[[float], None] = time.sleep,
                    voltas: int = VOLTAS, agora: Callable[[], datetime] = _agora) -> dict[str, Any]:  # fmt: skip
-    """Guarda no privado a primeira página de cada documento da lista, onde o ENET mostra o motivo da reapresentação."""
+    """Guarda no privado a primeira página de cada documento da lista, onde o ENET mostra o motivo da reapresentação.
+    Sem o `dados_brutos`, a linha fica só no manifesto da pasta do privado."""
 
     def guarda(num: str) -> dict[str, str]:
         b, hora = (pagina or _primeira_pagina)(num), agora()

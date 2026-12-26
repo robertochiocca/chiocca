@@ -135,7 +135,7 @@ Das 98 lidas, 9 ficaram sem a nota de partes relacionadas. Em 3 delas o texto fa
 
 Nas 89 com a nota, o leitor acha trechos sobre o valor das operações em 78, sobre os saldos em 75, sobre prazos, juros e outras condições em 73 e sobre garantias em 27. Ele entrega o trecho, e não um número pronto para a conta de um sinal.
 
-Se as notas das 2.311 empresa-anos de 2018 a 2022 do desfecho do trimestre (seção 5) fossem todas baixadas e lidas na mesma proporção, sobrariam cerca de 75 acontecimentos, e um teste veria uma diferença de 2,5 vezes. Sem as notas, vê uma de 2,4.
+Se as notas das 2.311 empresa-anos de 2018 a 2022 do desfecho do trimestre (seção 5) fossem todas baixadas e lidas na mesma proporção, sobrariam cerca de 75 acontecimentos, e um teste veria uma diferença de 2,5 vezes. Sem as notas, vê uma de 2,4. Baixar mais notas para um sinal, só depois do resultado das fichas (decisão de Roberto de 25/12/2026).
 
 ## 7. Cuidados
 

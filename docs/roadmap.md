@@ -39,6 +39,7 @@ A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
 - **Fase 6, a partir de 31/05/2027:** a avaliação secundária do estudo 2, publicada como sair, com a regra de saída aplicada.
 - **Fase 7, de junho a dezembro de 2027:** a lista lacrada do exercício de 2026 e a conferência do portão A da metamorfose.
 - **De 2028 em diante:** uma lista lacrada e uma leitura por ano.
+- **Sem data:** a apresentação a professores fica para quando Roberto estiver na faculdade. O teste com três pessoas, previsto para janeiro de 2027, saiu do plano (decisões de Roberto de 25/12/2026).
 
 ## Ideias sem data
 

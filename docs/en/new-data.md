@@ -135,7 +135,7 @@ Of the 98 read, 9 were left without the related-party note. In 3 of them the tex
 
 In the 89 with the note, the reader finds passages about the amount of the transactions in 78, about the balances in 75, about terms, interest and other conditions in 73 and about guarantees in 27. It returns the passage, not a number ready for the calculation of a signal.
 
-If the notes of the 2,311 company-years from 2018 to 2022 of the quarter outcome (section 5) were all downloaded and read in the same proportion, about 75 events would be left, and a test would see a difference of 2.5 times. Without the notes, it sees one of 2.4.
+If the notes of the 2,311 company-years from 2018 to 2022 of the quarter outcome (section 5) were all downloaded and read in the same proportion, about 75 events would be left, and a test would see a difference of 2.5 times. Without the notes, it sees one of 2.4. More notes are downloaded for a signal only after the result of the cards (Roberto's decision of 2026-12-25).
 
 ## 7. Cautions
 

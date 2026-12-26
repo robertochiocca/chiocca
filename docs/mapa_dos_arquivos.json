@@ -65,8 +65,8 @@
     "en": "CVM, ENET (consolidated tables)"
    },
    "onde": {
-    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); a primeira página do documento, com o motivo da reapresentação, só no privado, em `cvm/enet-motivos/<data>/`; o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
-    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the document's first page, with the reason for refiling, only in the private repository, in `cvm/enet-motivos/<data>/`; the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
+    "pt": "`dados-brutos`, em `brutos/<data>/enet/` (as cópias de antes da mudança a) e em `cvm/enet/tabelas/<data>/` (a tabela e, desde a mudança c, a escala da página); a primeira página do documento, com o motivo da reapresentação, só no privado, em `cvm/enet-motivos/<data>/`; a dos casos de uma contagem (as DFPs entregues de novo, desde 25/12/2026) tem a linha só no manifesto da pasta do privado, porque a lista diria quais companhias são os casos; o manifesto do ENET no `main` (`data/enet_manifesto.csv`); a cópia de trabalho em `data/cache/enet/`",
+    "en": "`dados-brutos`, in `brutos/<data>/enet/` (the copies from before change a) and in `cvm/enet/tabelas/<data>/` (the table and, since change c, the page scale); the document's first page, with the reason for refiling, only in the private repository, in `cvm/enet-motivos/<data>/`; the one of the cases of a count (the annual filings filed again, since 2026-12-25) has its row only in the folder manifest of the private repository, because the list would say which companies are the cases; the ENET manifest on `main` (`data/enet_manifesto.csv`); the working copy in `data/cache/enet/`"
    },
    "quem_escreve": {
     "pt": "`python -m chiocca.enet_guardado` e `python -m chiocca.v2.buscar_enet` (que passa por ele desde a mudança c), que guardam no mesmo dia e só depois copiam para o cache; o job manual do BR-03 não baixa tabela do ENET: copia as guardadas, lidas só com permissão de leitura, e falha se faltar alguma",
@@ -88,8 +88,8 @@
     "en": "CVM, IPE and ENET documents and votes in sanctioning proceedings (PDF)"
    },
    "onde": {
-    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; os votos de processos sancionadores, desde 22/12/2026, em `cvm/processos-sancionadores/<data do download>/`, com o manifesto da pasta sem o endereço (que traz nome de pessoa e fica só no README do privado); cada um com uma linha no manifesto do `dados-brutos` que diz onde está (a dos votos também sem o endereço)",
-    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; the votes in sanctioning proceedings, since 2026-12-22, in `cvm/processos-sancionadores/<data do download>/`, with the folder manifest without the address (which carries a person's name and is only in the private repository's README); each with a row in the `dados-brutos` manifest that says where it is (the votes' row also without the address)"
+    "pt": "privado: os de antes da mudança e em `cvm/<data>/`; desde ela, em `cvm/ipe-documentos/<data do download>/` e `cvm/enet-documentos/<data do download>/`, com o manifesto da pasta; os votos de processos sancionadores, desde 22/12/2026, em `cvm/processos-sancionadores/<data do download>/`, com o manifesto da pasta sem o endereço (que traz nome de pessoa e fica só no README do privado); cada um com uma linha no manifesto do `dados-brutos` que diz onde está (a dos votos também sem o endereço); as notas dos casos de uma contagem (os números corrigidos, desde 25/12/2026) têm a linha só no manifesto da pasta do privado, porque a lista diria quais companhias são os casos",
+    "en": "private: the ones from before change e in `cvm/<data>/`; since then, in `cvm/ipe-documentos/<data do download>/` and `cvm/enet-documentos/<data do download>/`, with the folder manifest; the votes in sanctioning proceedings, since 2026-12-22, in `cvm/processos-sancionadores/<data do download>/`, with the folder manifest without the address (which carries a person's name and is only in the private repository's README); each with a row in the `dados-brutos` manifest that says where it is (the votes' row also without the address); the notes of the cases of a count (the corrected numbers, since 2026-12-25) have their row only in the folder manifest of the private repository, because the list would say which companies are the cases"
    },
    "quem_escreve": {
     "pt": "`chiocca.enet_guardado` (as notas do ENET) e `chiocca.recuperacao` (o que bate, com `--dados-brutos` e `--privados`), direto nas pastas novas desde a mudança e; o job manual do BR-03 baixa os documentos do leitor no runner, sem guardar (não podem ir para o público, e o job não lê o privado), e confere cada um com o SHA-256 da lista do inventário (os bytes de 11/11/2026, guardados em 21/12/2026); se algum não bater, o job para; os votos de processos sancionadores, à parte, no dia do download (o primeiro, o voto do relator de um processo de 2023, baixado e guardado em 22/12/2026)",
@@ -171,6 +171,29 @@
    "quem_le": {
     "pt": "Roberto e quem ele autorizar; a frente dos EUA fica fora do README, do site e da API",
     "en": "Roberto and whoever he authorizes; the US front stays out of the README, the site and the API"
+   }
+  },
+  {
+   "id": "referencias",
+   "funcao": {
+    "pt": "Artigos de referência guardados (PDF)",
+    "en": "Kept reference articles (PDF)"
+   },
+   "onde": {
+    "pt": "privado, em `referencias/<data do download>/`, desde 25/12/2026, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`",
+    "en": "private, in `referencias/<download date>/`, since 2026-12-25, with the folder manifest; one row per file in the `dados-brutos` manifest"
+   },
+   "quem_escreve": {
+    "pt": "a cópia é feita à parte, no dia do download (o primeiro, em 25/12/2026)",
+    "en": "the copy is made separately, on the day of the download (the first one, on 2026-12-25)"
+   },
+   "protege": {
+    "pt": "SHA-256 no manifesto da pasta e no do `dados-brutos`; o privado sem force push",
+    "en": "SHA-256 in the folder manifest and in the `dados-brutos` one; the private repository without force push"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar; a citação, com a página de cada número, está em `docs/referencias.md`",
+    "en": "Roberto and whoever he authorizes; the citation, with the page of each number, is in `docs/en/references.md`"
    }
   },
   {
@@ -648,6 +671,16 @@
    },
    {
     "pasta": {
+     "pt": "referencias/<data do download>/",
+     "en": "referencias/<download date>/"
+    },
+    "nota": {
+     "pt": "PDF de artigos citados, desde 25/12/2026",
+     "en": "PDF of cited articles, since 2026-12-25"
+    }
+   },
+   {
+    "pasta": {
      "pt": "ferramentas/<data do download>/",
      "en": "ferramentas/<download date>/"
     },
@@ -1023,6 +1056,14 @@
    "nome": {
     "pt": "histórico de entregas do EDGAR",
     "en": "EDGAR filing history"
+   }
+  },
+  {
+   "conjunto": "referencias",
+   "funcao": "referencias",
+   "nome": {
+    "pt": "artigos de referência (PDF)",
+    "en": "reference articles (PDF)"
    }
   },
   {
@@ -1428,6 +1469,12 @@
    "conjunto": "copia-do-dados-brutos",
    "repositorio": "chiocca-dados-privados",
    "caminho": "historico/dados-brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
+  },
+  {
+   "funcao": "referencias",
+   "conjunto": "referencias",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "referencias/[0-9]{4}-[0-9]{2}-[0-9]{2}/[a-z0-9-]+\\.pdf"
   },
   {
    "funcao": "estudo-2",

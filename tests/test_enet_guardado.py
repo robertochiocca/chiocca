@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import csv
+import hashlib
 import http.server
 import threading
 import urllib.error
@@ -283,6 +284,21 @@ def test_os_motivos_de_uma_lista_vao_para_o_privado(tmp_path: Path) -> None:
     assert inv_mod.problemas_do_enet(linhas, _csv(db / "manifesto.csv"), {}) == []
     # o que já está guardado não é pedido de novo
     assert g.guarda_motivos(["2", "3"], db, priv, raiz, pagina=pagina)["ja_guardadas"] == ["2", "3"]
+
+
+def test_a_lista_dos_casos_fica_so_no_manifesto_da_pasta_do_privado(tmp_path: Path) -> None:
+    """Item 2a da decisão de Roberto de 25/12/2026, "no público, só contagens": a linha de cada documento diria quais
+    companhias são os casos. Sem o dados-brutos, o motivo e as notas ganham só a linha da pasta do privado."""
+    db, raiz, priv = _pastas(tmp_path)
+    antes = {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()}
+    g.guarda_motivos(["2"], None, priv, raiz, pagina=lambda num: b"pagina", espera=lambda s: None, agora=lambda: HORA)
+    g.guarda_notas(["3"], None, priv, raiz, leitor=_Recusa({}), espera=lambda s: None)
+    assert {p: p.read_bytes() for p in (*db.rglob("*"), *raiz.rglob("*")) if p.is_file()} == antes
+    for pasta, arquivo in (("cvm/enet-motivos", "enet_2_motivo.html"), ("cvm/enet-documentos", "enet_3_notas.pdf")):
+        [linha] = _csv(priv / pasta / "manifesto.csv")
+        b = (priv / pasta / linha["baixado_em_utc"][:10] / arquivo).read_bytes()
+        assert linha["arquivo"] == arquivo and linha["url"].startswith("https://")
+        assert (linha["bytes"], linha["sha256"]) == (str(len(b)), hashlib.sha256(b).hexdigest())
 
 
 class _Servidor(http.server.BaseHTTPRequestHandler):
