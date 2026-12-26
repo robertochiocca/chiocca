@@ -36,15 +36,20 @@ def _002(r: dict[str, Any]) -> dict[str, str]:
     return {"pt": f"{regras} sinal, contado de {n} formas.", "en": f"{regras} signal, counted in {n} ways."}
 
 
-def _003(r: dict[str, Any]) -> dict[str, str]:
-    rivais = {"regra_boba", "historico"}
+HISTORICO = {
+    "BR-EXP-003": {"pt": "histórico de republicações", "en": "restatement history"},
+    "BR-EXP-007": {"pt": "histórico de problemas", "en": "history of problems"},
+}
+
+
+def _escolha_e_medida(r: dict[str, Any]) -> dict[str, str]:
+    rivais, h = {"regra_boba", "historico"}, HISTORICO[r["id"]]
     escolha, medida = ({c["regra"] for c in r[k]["medidas"]["celulas"]} for k in ("escolha", "medida"))
     assert rivais <= escolha and rivais <= medida and medida - rivais == {r["escolha"]["escolhida"]}
     n, m, v = len(escolha - rivais), len(medida - rivais), len(rivais)
-    return {"pt": f"{n} candidatas na escolha e {m} na medida, ao lado de {v} rivais (a regra boba e o histórico de "
-                  "republicações).",
+    return {"pt": f"{n} candidatas na escolha e {m} na medida, ao lado de {v} rivais (a regra boba e o {h['pt']}).",
             "en": f"{n} candidates in the choice and {m} in the measurement, beside {v} rivals (the naive rule and the "
-                  "restatement history)."}  # fmt: skip
+                  f"{h['en']})."}  # fmt: skip
 
 
 def _004(r: dict[str, Any]) -> dict[str, str]:
@@ -59,8 +64,9 @@ def _004(r: dict[str, Any]) -> dict[str, str]:
 FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
     "BR-EXP-001-v1": _001,
     "BR-EXP-002-v1": _002,
-    "BR-EXP-003-v2": _003,
+    "BR-EXP-003-v2": _escolha_e_medida,
     "BR-EXP-004-v1": _004,
+    "BR-EXP-007-v2": _escolha_e_medida,
 }
 
 

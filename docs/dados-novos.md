@@ -96,9 +96,9 @@ Os mesmos dados também existem antes do corte. É o que poderia servir de sinal
 
 Em todas as companhias, e não só nas avaliadas, o FCA mostra 1.901 trocas de firma, 848 delas antes do rodízio (menos de 4,5 anos de casa). Nos avisos ao mercado, pelo assunto: 102 de refazimento (89 companhias), 192 de adiamento (101), 235 de mudança de data (116) e 1.462 de troca de auditor (683).
 
-## 5. Dois desfechos ainda não gastos
+## 5. Dois desfechos novos
 
-Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois dela, está gasto. Destes dados saem dois que ainda não foram medidos contra nada.
+Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois dela, está gasto. Destes dados saem dois. Quando a conta foi feita, em 25/12/2026, nenhum dos dois tinha sido medido contra nada. O problema no documento foi medido em 26/12/2026 ([BR-EXP-007](laboratorio/brasil/relatorios/BR-EXP-007-v2.md)): o de 2018 a 2022 está gasto.
 
 - **O trimestre reapresentado para menos:** algum trimestre do exercício tem o lucro ou o patrimônio diminuído no ITR do ano seguinte.
 - **O problema no documento:** nos 12 meses depois do corte, qualquer uma de cinco coisas: a DFP entregue de novo (181), a DFP seguinte com atraso (77), um ITR do exercício seguinte com atraso (172), um aviso de refazimento (38) ou um aviso de adiamento (65). O ITR entregue de novo fica fora, porque a CVM só guarda a última versão dele, e um sinal feito com o ITR não teria o número da época.

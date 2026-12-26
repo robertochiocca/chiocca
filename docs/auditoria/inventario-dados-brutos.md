@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 177 |
+| no `chiocca-dados-privados` | 178 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **456** |
+| **Total** | **457** |
 
 ## Os perdidos
 
@@ -288,6 +288,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `resultados/base/2026-12-15/contas_2020.csv.gz` | no `chiocca-dados-privados` | `3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2020.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_primeira_execucao.json` | no `chiocca-dados-privados` | `3d78f128ba1cf3f24aa40ccb0f9047204f83c2893eb443ef06d74c8c558bf318` | a saída da primeira execução do BR-EXP-002 (25/12/2026, 06:44 UTC), que deixava deduzir duas contagens de 1 a 4 e por isso não foi publicada; a segunda, com a mesma semente, só mudou a máscara |
 | `resultados/armazem-mudanca5/2026-12-09/contas.parquet` | no `chiocca-dados-privados` | `4095dee9b9061fae61c926cb5ea809803135e48c1b3dd5ae50eac86f45b52f02` | Tabela de contas do armazém da mudança 5 (valores por companhia), gerada em 09/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem` a partir das cópias guardadas e citada pela contagem do BR-14 e do BR-15. Refeita em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com outro SHA-256 (7.550.288 linhas, contra 7.445.012), porque as tabelas do ENET no ambiente (`data/cache/enet/`) passaram de 139 para 341 documentos depois de 09/12/2026; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/armazem-mudanca5/2026-12-09/contas.parquet`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-09. |
+| `resultados/laboratorio/BR-EXP-007-v2/2026-12-26/BR-EXP-007-v2_empresa_anos.csv` | no `chiocca-dados-privados` | `4206948e8c78f7a8c324bfa71cf0efbec10fcb7a1abd136430f629b9e5b42d65` | a tabela por empresa-ano do BR-EXP-007, versão 2: a alavancagem, as três candidatas, se a companhia já tinha tido o problema no documento e o alerta de cada regra em cada empresa-ano de 2012 a 2022, sem o acontecimento do próprio exercício |
 | `data/armazem_mudanca5/escalas.parquet` | regerável, refeito com o mesmo SHA-256 | `43f681375fdbe230ff72ff043ec7ae5b3d670c4db53ddbd4ee2b47702ecd5a63` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `resultados/base/2026-12-15/contas_2012.csv.gz` | no `chiocca-dados-privados` | `4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2012.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `resultados/laboratorio/US-EXP-009-v1/2026-12-14/US-EXP-009-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `49d920d3ae194bae67f8373bbd6a962faa73aa05b69c5138894fe72d6b3c4731` | Tabela por empresa-ano do US-EXP-009 v1, gerada pelo laboratório dos EUA na execução de 2026-12-14 (commit 8835f62); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |

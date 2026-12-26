@@ -51,6 +51,8 @@ DOCUMENTOS = {
     "pt": ficha_br.RESULTADOS / f"{ID}-v{VERSAO}.md",
     "en": ficha_br.RESULTADOS_EN / f"{ID}-v{VERSAO}.md",
 }
+RELATORIOS = {"pt": ficha_br.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": ficha_br.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+SIMULACAO = ficha_br.PASTA / "simulacoes" / f"{ID}-v{VERSAO}.json"
 
 Contas = Mapping[str, float | None]
 Fins = Mapping[tuple[str, str], tuple[str, Contas]]  # (companhia, data) -> o tipo da DFP e as contas do fim
@@ -249,7 +251,7 @@ def rodar(caminho_ficha: Path) -> int:
     resultado["execucao"] = e1._execucao(inicio, semente, r, {k: {"sha256": v} for k, v in entradas.items()})
     saida.grava_intermediario(por_empresa_ano, INTERMEDIARIA)
     destino = saida.grava(resultado, ficha_br.resultado_de(ficha))
-    gera_documentos()
+    gera_documentos(relatorio_curto=False)
     print(f"{ID}: resultado gravado em {destino.relative_to(RAIZ)}")
     return 0
 
@@ -257,11 +259,28 @@ def rodar(caminho_ficha: Path) -> int:
 # ---- os documentos gerados do resultado (PT e EN) ----
 
 
-def gera_documentos() -> list[Path]:
+def documento(res: Mapping[str, Any], lang: str) -> str:
     from chiocca.laboratorio.brasil import br_exp_007_textos as textos
 
+    return textos.documento(res, lang)
+
+
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto, escrito depois do resultado, com os números do JSON e os da simulação da ficha; as afirmações
+    que não são só números são conferidas no resultado (`premissas_da_leitura`)."""
+    from chiocca.laboratorio.brasil import br_exp_007_textos as textos
+
+    if falhas := textos.premissas_da_leitura(res):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    return textos.relatorio(res, json.loads(SIMULACAO.read_text(encoding="utf-8"))["linhas"], lang)
+
+
+def gera_documentos(relatorio_curto: bool = True) -> list[Path]:
     res = json.loads((ficha_br.RESULTADOS / f"{ID}-v{VERSAO}.json").read_text(encoding="utf-8"))
-    return [saida.grava_documento(textos.documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    if relatorio_curto:
+        feitos += [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
+    return feitos
 
 
 if __name__ == "__main__":

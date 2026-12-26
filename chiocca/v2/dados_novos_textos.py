@@ -149,9 +149,11 @@ TEXTOS = {
         "antes do rodízio (menos de {casa} anos de casa). Nos avisos ao mercado, pelo assunto: {refazimento} de "
         "refazimento ({refazimento_c} companhias), {adiamento} de adiamento ({adiamento_c}), {mudanca_de_data} de "
         "mudança de data ({mudanca_de_data_c}) e {troca_de_auditor} de troca de auditor ({troca_de_auditor_c}).",
-        "t5": "## 5. Dois desfechos ainda não gastos",
+        "t5": "## 5. Dois desfechos novos",
         "p5": "Um desfecho é o que se usa para medir se um alerta acerta. Cada um serve para uma medida só: depois "
-        "dela, está gasto. Destes dados saem dois que ainda não foram medidos contra nada.",
+        "dela, está gasto. Destes dados saem dois. Quando a conta foi feita, em 25/12/2026, nenhum dos dois tinha sido "
+        "medido contra nada. O problema no documento foi medido em 26/12/2026 "
+        "([BR-EXP-007](laboratorio/brasil/relatorios/BR-EXP-007-v2.md)): o de 2018 a 2022 está gasto.",
         "p5a": "- **O trimestre reapresentado para menos:** algum trimestre do exercício tem o lucro ou o patrimônio "
         "diminuído no ITR do ano seguinte.\n- **O problema no documento:** nos 12 meses depois do corte, qualquer uma "
         "de cinco coisas: {partes}. O ITR entregue de novo fica fora, porque a CVM só guarda a última versão dele, e "
@@ -268,10 +270,11 @@ TEXTOS = {
         "{refazimento} about a restatement ({refazimento_c} companies), {adiamento} about a delay "
         "({adiamento_c}), {mudanca_de_data} about a changed date ({mudanca_de_data_c}) and {troca_de_auditor} about an "
         "auditor change ({troca_de_auditor_c}).",
-        "t5": "## 5. Two outcomes not yet spent",
+        "t5": "## 5. Two new outcomes",
         "p5": "An outcome is what is used to measure whether an alert is right. Each one serves for a single "
-        "measurement: after it, it is spent. Two outcomes that have not been measured against anything come out of "
-        "these data.",
+        "measurement: after it, it is spent. Two come out of these data. When the count was made, on 2026-12-25, "
+        "neither had been measured against anything. The problem in the filing was measured on 2026-12-26 "
+        "([BR-EXP-007](lab/brazil/reports/BR-EXP-007-v2.md)): that of 2018 to 2022 is spent.",
         "p5a": "- **The quarter restated downward:** some quarter of the fiscal year has its net income or equity "
         "reduced in the next year's ITR.\n- **The problem in the filing:** in the 12 months after the cutoff, any of "
         "five things: {partes}. The ITR filed again is left out, because the CVM keeps only its last version, and a "

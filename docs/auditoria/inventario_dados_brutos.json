@@ -4576,6 +4576,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "4206948e8c78f7a8c324bfa71cf0efbec10fcb7a1abd136430f629b9e5b42d65",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-007-v2/2026-12-26/BR-EXP-007-v2_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-007, versão 2: a alavancagem, as três candidatas, se a companhia já tinha tido o problema no documento e o alerta de cada regra em cada empresa-ano de 2012 a 2022, sem o acontecimento do próprio exercício",
+    "en": "the company-year table of BR-EXP-007, version 2: the leverage, the three candidates, whether the company had already had the problem in the filing and the alert of each rule in each company-year from 2012 to 2022, without the event of the fiscal year itself"
+   }
+  },
+  {
    "sha256": "42566ad170dff6f1c8948ee3d59aa1d4c62565eb1c8108a13bff62abe96d843c",
    "citado_em": [
     "docs/auditoria/contagem_eua_19.json"
