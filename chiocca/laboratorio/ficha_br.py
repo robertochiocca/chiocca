@@ -54,9 +54,10 @@ DADOS_NOVOS = (*(f"itr_{a}" for a in range(2011, lacre.ULTIMO_EXERCICIO_LIBERADO
                *(f"ipe_{a}" for a in range(2010, 2025)))  # fmt: skip
 CONTAGEM_DOS_DADOS_NOVOS = "docs/dados_novos_numeros.json"
 CONTAGEM_DOS_ACONTECIMENTOS = acontecimentos.DESTINO
-# As duas entradas dos EUA do BR-EXP-008 (os exercícios de 2011 a 2016, só para aprender os pesos), com o SHA-256 dos
-# registros dos EUA; quem as lê é a reserva dos EUA. Nenhuma outra ficha do Brasil pode tê-las.
-DOS_EUA, COM_OS_EUA = ("tabela_eua", "fsds"), "BR-EXP-008"
+# As duas entradas dos EUA (os exercícios de 2011 a 2016), com o SHA-256 dos registros dos EUA; quem as lê é a reserva
+# dos EUA. Só duas fichas do Brasil podem tê-las: o BR-EXP-008, para aprender os pesos, e o BR-EXP-009, a do índice
+# versão 2, para a escolha (pedido de Roberto de 26/12/2026).
+DOS_EUA, COM_OS_EUA = ("tabela_eua", "fsds"), ("BR-EXP-008", "BR-EXP-009")
 ENTRADAS_DE_FICHA = (*ENTRADAS, *GUARDADAS, *DADOS_NOVOS, *reserva_br.COPIAS, *reserva_br.LEITURAS, *DOS_EUA,
                      "indice_congelado")  # fmt: skip
 INVENTARIO = "docs/auditoria/inventario_dados_brutos.json"
@@ -316,7 +317,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     ):
         out.append(f"exercícios fora de {PRIMEIRO_EXERCICIO} a {lacre.ULTIMO_EXERCICIO_LIBERADO} (lacre do produto)")
     ent = f["entradas"]
-    possiveis = [e for e in ENTRADAS_DE_FICHA if e not in DOS_EUA or f["id"] == COM_OS_EUA]
+    possiveis = [e for e in ENTRADAS_DE_FICHA if e not in DOS_EUA or f["id"] in COM_OS_EUA]
     if not isinstance(ent, Mapping) or not ent or any(k not in possiveis for k in ent):
         out.append(f"entradas: o SHA-256 registrado de cada uma, entre {possiveis}")
     elif any(v != sha_registrado(k) for k, v in ent.items()):
