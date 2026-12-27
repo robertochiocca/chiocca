@@ -19,8 +19,9 @@ import sys
 
 from chiocca.laboratorio import ficha_br
 
-# O módulo de cada experimento, em chiocca/laboratorio/brasil/, só depois da aprovação da ficha: o BR-EXP-001, aprovado
-# por Roberto em 14/12/2026 com dois ajustes, e os outros, aprovados em 25/12/2026.
+# O módulo de cada experimento, em chiocca/laboratorio/brasil/, só depois da aprovação da ficha por Roberto: a do
+# BR-EXP-001, em 14/12/2026, com dois ajustes; a do BR-EXP-009, em 27/12/2026, com dois acréscimos; e as outras, em
+# 25/12/2026.
 EXPERIMENTOS: dict[str, str] = {
     "BR-EXP-001": "br_exp_001",
     "BR-EXP-002": "br_exp_002",
@@ -29,6 +30,7 @@ EXPERIMENTOS: dict[str, str] = {
     "BR-EXP-006": "br_exp_006",
     "BR-EXP-007": "br_exp_007",
     "BR-EXP-008": "br_exp_008",
+    "BR-EXP-009": "br_exp_009",
 }
 
 

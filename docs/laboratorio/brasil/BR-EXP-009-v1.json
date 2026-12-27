@@ -11,8 +11,8 @@
   "en": "exploratory"
  },
  "titulo": {
-  "pt": "o índice de pesos iguais na versão 2, com três mudanças, cada uma sozinha e as três juntas (rascunho, nada rodou)",
-  "en": "the equal-weights index in version 2, with three changes, each one alone and all three together (draft, nothing has run)"
+  "pt": "o índice de pesos iguais na versão 2, com três mudanças, cada uma sozinha e as três juntas",
+  "en": "the equal-weights index in version 2, with three changes, each one alone and all three together"
  },
  "objetivo": {
   "pt": "Escolher, só com dados antigos, uma versão 2 do índice de pesos iguais, para ser provada depois em exercícios que ninguém olhou (pedido de Roberto de 26/12/2026). As mudanças são três, todas pedidas por Roberto: comparar cada ingrediente com o das companhias do mesmo setor e exercício; somar a alavancagem à nota, em vez de só competir com ela; e trocar o valor de cada ingrediente pela posição dele na fila do exercício, para um só não mandar na nota. Cada uma é medida sozinha, e depois as três juntas. Esta ficha só escolhe, não prova nada. O resultado não muda o v1, o v2, o estudo 2, a confirmação dos EUA, a política de sinais nem o produto, e a parte americana fica fora do README, do site e da API.",
@@ -234,8 +234,8 @@
     "en": "The proof"
    },
    "decisao": {
-    "pt": "Só do exercício de 2026 em diante, nos dois países, com um pré-registro próprio, aprovado por Roberto e congelado com a fórmula e o código antes de qualquer lista. Para entrar já no exercício de 2026, esta ficha tem de rodar antes de 31/03/2027.",
-    "en": "Only from fiscal year 2026 on, in both countries, with a pre-registration of its own, approved by Roberto and frozen with the formula and the code before any list. To enter already in fiscal year 2026, this card has to run before 2027-03-31."
+    "pt": "Só do exercício de 2026 em diante, nos dois países, com um pré-registro próprio, aprovado por Roberto e congelado com a fórmula e o código antes de qualquer lista. Para entrar já no exercício de 2026, esta ficha tem de rodar antes de 31/03/2027. Antes disso, a primeira prova possível é a Europa, com ficha própria, se o reconhecimento dos dados dela mostrar que eles servem (acréscimo de Roberto de 27/12/2026; a regra da reserva está em docs/europa-reserva.md).",
+    "en": "Only from fiscal year 2026 on, in both countries, with a pre-registration of its own, approved by Roberto and frozen with the formula and the code before any list. To enter already in fiscal year 2026, this card has to run before 2027-03-31. Before that, the first possible proof is Europe, with a card of its own, if the reconnaissance of its data shows that they serve (Roberto's addition of 2026-12-27; the reserve rule is in docs/en/europe-reserve.md)."
    }
   },
   {
@@ -274,14 +274,202 @@
     "en": "When it runs and what comes out"
    },
    "decisao": {
-    "pt": "Só com a aprovação de Roberto gravada na ficha. O código é escrito depois da aprovação, testado só com dados inventados e enviado antes de rodar. Antes de rodar, uma simulação com acontecimentos sorteados diz em quantas vezes a melhor das quatro passaria pela porta só por sorte. Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.",
-    "en": "Only with Roberto's approval recorded in the card. The code is written after the approval, tested only with made-up data and sent before running. Before running, a simulation with drawn events says how often the best of the four would pass the gate just by luck. Only aggregates come out, in PT and EN, with a short report; the table by company-year goes to the private repository on the same day."
+    "pt": "Só com a aprovação de Roberto gravada na ficha. O código é escrito depois da aprovação, testado só com dados inventados e enviado antes de rodar. Antes de rodar, uma simulação com acontecimentos sorteados diz em quantas vezes a melhor das quatro passaria pela porta só por sorte. Ela diz também em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, se ela acertasse 1,25 e 1,5 vez o que a versão 1 acerta (acréscimo de Roberto de 27/12/2026). Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.",
+    "en": "Only with Roberto's approval recorded in the card. The code is written after the approval, tested only with made-up data and sent before running. Before running, a simulation with drawn events says how often the best of the four would pass the gate just by luck. It also says how often a variant that is really better would be the chosen one and pass the gate, if it hit 1.25 and 1.5 times what version 1 hits (Roberto's addition of 2026-12-27). Only aggregates come out, in PT and EN, with a short report; the table by company-year goes to the private repository on the same day."
    }
   }
  ],
+ "simulacao": {
+  "arquivo": "docs/laboratorio/brasil/simulacoes/BR-EXP-009-v1.json",
+  "sha256": "9389730e2538aa139a0dced798b0f8056b7bce9093198a9c8d443f3745625ded",
+  "explicacao": [
+   {
+    "pt": "Nenhum acontecimento de verdade entrou. As seis listas dos dois países são as de verdade, feitas só com as contas. Os acontecimentos foram sorteados, em 20.000 simulações (`python -m chiocca.laboratorio.brasil.simulacao_indice_v2`).",
+    "en": "No real event entered. The six lists of the two countries are the real ones, made only with the accounts. The events were drawn, in 20,000 simulations (`python -m chiocca.laboratorio.brasil.simulacao_indice_v2`)."
+   },
+   {
+    "pt": "O que se supõe. No Brasil, a versão 1 acerta 24 em média, e a regra boba, 14, como já publicado. Nos EUA, os acertos de 2011 a 2016 não estão publicados, e vale a proporção sobre o sorteio de 2018 a 2024: 71,8 e 59,1. Cada variante acerta o mesmo que a versão 1, menos a que a linha diz ser melhor, nos dois países.",
+    "en": "What is assumed. In Brazil, version 1 hits 24 on average, and the naive rule, 14, as already published. In the US, the hits of 2011 to 2016 are not published, and the proportion over the draw of 2018 to 2024 is used: 71.8 and 59.1. Each variant hits the same as version 1, except the one the row says is better, in the two countries."
+   },
+   {
+    "pt": "Só por sorte: se nenhuma das quatro for melhor que a versão 1, a escolhida passa pela porta em 41,1% das simulações. Por isso, passar pela porta não prova que a variante seja melhor.",
+    "en": "Just by luck: if none of the four is better than version 1, the chosen one passes the gate in 41.1% of the simulations. So passing the gate does not prove that the variant is better."
+   },
+   {
+    "pt": "Se uma for melhor de verdade (acréscimo de Roberto): com 1,25 vez os acertos da versão 1, ela é a escolhida e passa em 83,3% a 97,2% das simulações; com 1,5 vez, em 98,6% a 100,0%.",
+    "en": "If one is really better (Roberto's addition): with 1.25 times the hits of version 1, it is the chosen one and passes in 83.3% to 97.2% of the simulations; with 1.5 times, in 98.6% to 100.0%."
+   },
+   {
+    "pt": "As listas de (a) e de (b) repetem quase toda a da versão 1 (258 e 285 de 305 no Brasil; 1.468 e 1.441 de 1.566 nos EUA). Para acertarem 1,25 vez, as poucas empresa-anos que mudam teriam de ter uma chance de até 46,3% cada uma. É um caso pouco provável: a tabela diz o que aconteceria nele, e não que ele é de esperar.",
+    "en": "The lists of (a) and (b) repeat almost all of version 1's (258 and 285 of 305 in Brazil; 1,468 and 1,441 of 1,566 in the US). To hit 1.25 times, the few company-years that change would need a chance of up to 46.3% each. It is an unlikely case: the table says what would happen in it, not that it is to be expected."
+   },
+   {
+    "pt": "O sorteio trata cada acontecimento como separado. De verdade, a mesma companhia às vezes repete, e isso deixa a escolha mais ao acaso do que a tabela mostra.",
+    "en": "The draw treats each event as separate. In fact, the same company sometimes repeats, and that leaves the choice more to chance than the table shows."
+   },
+   {
+    "pt": "O resultado desta simulação não muda nenhuma condição.",
+    "en": "The result of this simulation changes no condition."
+   }
+  ],
+  "colunas": [
+   {
+    "pt": "Variante melhor de verdade",
+    "en": "Really better variant"
+   },
+   {
+    "pt": "Acertos, em relação à versão 1",
+    "en": "Hits, against version 1"
+   },
+   {
+    "pt": "É a escolhida",
+    "en": "It is the chosen one"
+   },
+   {
+    "pt": "É a escolhida e passa pela porta",
+    "en": "It is the chosen one and passes the gate"
+   }
+  ],
+  "linhas": [
+   {
+    "rotulo": [
+     {
+      "pt": "(a) comparada com o setor",
+      "en": "(a) compared with the sector"
+     },
+     {
+      "pt": "1,25 vez",
+      "en": "1.25 times"
+     }
+    ],
+    "valores": [
+     0.9797,
+     0.9657
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "(a) comparada com o setor",
+      "en": "(a) compared with the sector"
+     },
+     {
+      "pt": "1,5 vez",
+      "en": "1.5 times"
+     }
+    ],
+    "valores": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "(b) com a alavancagem na soma",
+      "en": "(b) with leverage in the sum"
+     },
+     {
+      "pt": "1,25 vez",
+      "en": "1.25 times"
+     }
+    ],
+    "valores": [
+     0.9728,
+     0.9717
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "(b) com a alavancagem na soma",
+      "en": "(b) with leverage in the sum"
+     },
+     {
+      "pt": "1,5 vez",
+      "en": "1.5 times"
+     }
+    ],
+    "valores": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "(c) pela posição na fila",
+      "en": "(c) by the place in the queue"
+     },
+     {
+      "pt": "1,25 vez",
+      "en": "1.25 times"
+     }
+    ],
+    "valores": [
+     0.9759,
+     0.8329
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "(c) pela posição na fila",
+      "en": "(c) by the place in the queue"
+     },
+     {
+      "pt": "1,5 vez",
+      "en": "1.5 times"
+     }
+    ],
+    "valores": [
+     1.0,
+     0.9859
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "as três juntas",
+      "en": "the three together"
+     },
+     {
+      "pt": "1,25 vez",
+      "en": "1.25 times"
+     }
+    ],
+    "valores": [
+     0.9817,
+     0.8566
+    ]
+   },
+   {
+    "rotulo": [
+     {
+      "pt": "as três juntas",
+      "en": "the three together"
+     },
+     {
+      "pt": "1,5 vez",
+      "en": "1.5 times"
+     }
+    ],
+    "valores": [
+     1.0,
+     0.9878
+    ]
+   }
+  ]
+ },
  "ambiente": {
   "python": "3.13",
   "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
  },
- "aprovacao": null
+ "aprovacao": {
+  "data": "2026-12-27",
+  "mensagem": {
+   "pt": "o item 3 da mensagem, com estas palavras: “BR-EXP-009: APROVADA. Com dois acréscimos na ficha, antes de rodar: a) a simulação diz também em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, se ela acertasse 1,25 e 1,5 vez o que a versão 1 acerta; b) em “A prova”, entra a Europa como primeira prova possível, com ficha própria, se o item 4 mostrar que os dados servem. O resto do texto da prova fica. Depois: o código testado só com dados inventados e enviado; a simulação; a ficha enviada; e roda uma vez. Se a escolhida não passar pela porta, a versão 2 para ali, e isso é publicado. Se passar, congele a fórmula com SHA-256 e pare: não meça em lugar nenhum.”",
+   "en": "item 3 of the message, in these words (translated): “BR-EXP-009: APPROVED. With two additions to the card, before running: a) the simulation also says how often a variant that is really better would be the chosen one and pass the gate, if it hit 1.25 and 1.5 times what version 1 hits; b) in “The proof”, Europe enters as the first possible proof, with a card of its own, if item 4 shows that the data serve. The rest of the text of the proof stays. Then: the code tested only with made-up data and sent; the simulation; the card sent; and it runs once. If the chosen one does not pass the gate, version 2 stops there, and that is published. If it passes, freeze the formula with SHA-256 and stop: do not measure it anywhere.”"
+  }
+ }
 }
