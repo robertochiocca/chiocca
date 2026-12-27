@@ -135,15 +135,16 @@ def nota(z: np.ndarray, pesos: np.ndarray) -> np.ndarray:
     return out
 
 
-def nota_congelada(x: np.ndarray, indice: Mapping[str, Any]) -> np.ndarray:
-    """A nota da versão que segue, com os pesos e as constantes do Brasil do arquivo congelado (BR-EXP-006 v2)."""
+def nota_congelada(x: np.ndarray, indice: Mapping[str, Any], pais: str = PAISES[0]) -> np.ndarray:
+    """A nota da versão que segue, com os pesos e as constantes do país no arquivo congelado: as do Brasil
+    (BR-EXP-006 v2), salvo se for pedido outro (os EUA, no US-EXP-011)."""
     if tuple(indice["ingredientes"]) != INGREDIENTES:
         raise ValueError("o índice congelado não tem os seis ingredientes, na ordem do código")
 
     def valores(d: Mapping[str, float]) -> np.ndarray:
         return np.array([d[k] for k in INGREDIENTES], dtype=float)
 
-    c = {k: valores(v) for k, v in indice["constantes"][PAISES[0]].items()}
+    c = {k: valores(v) for k, v in indice["constantes"][pais].items()}
     return nota(trata(x, c), valores(indice["pesos"][indice["segue"]]))
 
 

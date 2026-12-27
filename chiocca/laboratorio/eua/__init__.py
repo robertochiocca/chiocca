@@ -21,7 +21,8 @@ from chiocca.laboratorio import ficha_br, registro
 
 # O módulo de cada experimento, em chiocca/laboratorio/eua/, só depois da aprovação da ficha (vazio no portão 4; o
 # EUA-03, o US-EXP-005, o US-EXP-008 e o US-EXP-006 entraram depois das aprovações de Roberto de 30/11/2026; o
-# US-EXP-007, depois da de 07/12/2026; o US-EXP-009, depois da de 13/12/2026; o US-EXP-010, depois da de 14/12/2026).
+# US-EXP-007, depois da de 07/12/2026; o US-EXP-009, depois da de 13/12/2026; o US-EXP-010, depois da de 14/12/2026;
+# o US-EXP-011, depois do desenho aprovado por Roberto em 26/12/2026).
 EXPERIMENTOS: dict[str, str] = {
     "EUA-03": "eua_03",
     "US-EXP-005": "us_exp_005",
@@ -30,6 +31,7 @@ EXPERIMENTOS: dict[str, str] = {
     "US-EXP-007": "us_exp_007",
     "US-EXP-009": "us_exp_009",
     "US-EXP-010": "us_exp_010",
+    "US-EXP-011": "us_exp_011",
 }
 # Uma versão da ficha com módulo próprio (a avaliação do rastro, aprovada por Roberto em 01/12/2026); as outras versões
 # usam o módulo do experimento.
