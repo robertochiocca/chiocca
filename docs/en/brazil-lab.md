@@ -43,7 +43,7 @@
 
 ## Proposal, undecided
 
-- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26): the equal-weights index and the delay in filing the DFP, each with its own sealed list, starting with fiscal year 2026. Nothing is decided, and nothing runs because of it.
+- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26): the equal-weights index and the delay in filing the DFP, each with its own sealed list, starting with fiscal year 2026. On the same day, Roberto asked for two more calculations, by simulation only: two readings instead of one, and a wider event. Nothing is decided, and nothing runs because of it. Roberto decides by 2027-03-15.
 
 ## Parked, without a card
 

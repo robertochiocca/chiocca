@@ -37,7 +37,7 @@ A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
 - **Fase 4:** a confirmação dos EUA (o [resultado do primeiro estudo](eua-resultado.md) é de 29/11/2026). Roberto lê até 15/03/2027; congelamento e carimbo até 31/03/2027.
 - **Fase 5, de março a 15/05/2027:** era a do motor v3 e do pré-registro do estudo 3, e fica sem eles: nenhuma candidata das fichas 003, 006 e 007 passou. Por decisão de Roberto de 25/12/2026, nesse caso o v3 não é escrito, e nenhum outro desfecho é procurado em 2010 a 2022. Sobram a lista lacrada do exercício de 2026 (fase 7) e os exercícios novos.
 - **Fase 6, a partir de 31/05/2027:** a avaliação secundária do estudo 2, publicada como sair, com a regra de saída aplicada.
-- **Fase 7, de junho a dezembro de 2027:** a lista lacrada do exercício de 2026 e a conferência do portão A da metamorfose.
+- **Fase 7, de maio a dezembro de 2027:** a lista lacrada do exercício de 2026, gravada de 03/05/2027 a 07/05/2027, antes dos primeiros ITRs de 2027, que já mostram correções; e, de junho a dezembro, a conferência do portão A da metamorfose. (O plano punha a lista de junho em diante. Roberto pediu o acerto da data em 26/12/2026.)
 - **De 2028 em diante:** uma lista lacrada e uma leitura por ano.
 - **Sem data:** a apresentação a professores fica para quando Roberto estiver na faculdade. O teste com três pessoas, previsto para janeiro de 2027, saiu do plano (decisões de Roberto de 25/12/2026).
 

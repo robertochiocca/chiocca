@@ -43,7 +43,7 @@
 
 ## Proposta, sem decisão
 
-- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026): o índice de pesos iguais e a demora para entregar a DFP, cada um com a própria lista lacrada, a partir do exercício de 2026. Nada está decidido, e nada roda por causa dela.
+- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026): o índice de pesos iguais e a demora para entregar a DFP, cada um com a própria lista lacrada, a partir do exercício de 2026. No mesmo dia, Roberto pediu mais duas contas, só com simulação: duas leituras no lugar de uma, e um acontecimento mais largo. Nada está decidido, e nada roda por causa dela. Roberto decide até 15/03/2027.
 
 ## Parado, sem ficha
 
