@@ -327,7 +327,8 @@ Todos com o rótulo "exploratório, não registrado". Universo padrão, salvo ou
 - **Decisões de 26/12/2026, sobre o US-EXP-011:**
   - o desenho aprovado: o índice de pesos iguais, congelado pelo BR-EXP-008, medido uma vez nos exercícios de 2018 a 2024, com as duas condições escritas antes;
   - se a leitura for "acrescenta", uma proposta curta diz como o índice entraria no rascunho da confirmação, sem mudar o rascunho, e Roberto decide até 26/02/2027; se não for, ele não entra;
-  - nos dois casos, nada muda no Brasil, no README, no site nem na API.
+  - nos dois casos, nada muda no Brasil, no README, no site nem na API;
+  - depois do resultado, na segunda mensagem da mesma noite, Roberto aceitou o relatório e as decisões do agente. A regra escrita antes vale: o índice não entra na confirmação dos EUA. A ficha ganhou uma emenda de texto, que cita o ensaio com os dados de verdade, sem o desfecho.
 - **Ainda para a decisão de Roberto:** em cada ficha, as decisões listadas na seção 6, antes de qualquer execução.
 
 ## 9. Validação empírica: o ponto de partida e a pergunta central (30/11/2026)

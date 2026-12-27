@@ -165,24 +165,27 @@ def test_os_exercicios_da_revisao_externa_do_parecer_do_auditor() -> None:
 
 def test_a_segunda_ocorrencia_do_parecer_e_a_leitura_contra_o_lacre() -> None:
     """Item 1, c e d, da mensagem de Roberto de 26/12/2026: o BR-21 ganha uma segunda ocorrência, e a leitura das
-    versões entregues depois de 31/12/2024, na mesma revisão externa, é um achado novo."""
+    versões entregues depois de 31/12/2024, na mesma revisão externa, é um achado novo. As gravidades são de Roberto, na
+    segunda mensagem da mesma noite (item 1a)."""
     segunda = {
         "pt": ("Segunda ocorrência (registrada por decisão de Roberto de 26/12/2026)",
                "e também com os casos do estudo 1", "O resultado não foi usado nem entra em nada",
                "De 2023 em diante, nada foi cruzado",
-               "o parecer só pode ser testado em exercícios de 2023 em diante"),
+               "o parecer só pode ser testado em exercícios de 2023 em diante",
+               "Gravidade MÉDIA (decisão de Roberto de 26/12/2026)"),
         "en": ("Second occurrence (registered by Roberto's decision of 2026-12-26)", "also with the study 1 cases",
                "The result was not used and does not enter anything", "From 2023 on, nothing was crossed",
-               "the auditor's report can only be tested on fiscal years from 2023 on"),
+               "the auditor's report can only be tested on fiscal years from 2023 on",
+               "MEDIUM severity (Roberto's decision of 2026-12-26)"),
     }  # fmt: skip
     novo = {
         "pt": ("no zip da DFP de 2023, versões de 14 companhias entregues depois de 31/12/2024",
                "foi refeita sem elas e não mudou", "Nenhum sinal foi calculado, e nada entrou no repositório",
-               "Gravidade BAIXA pela definição deste registro e como no BR-17, proposta do agente"),
+               "Gravidade BAIXA (decisão de Roberto de 26/12/2026)"),
         "en": ("in the 2023 DFP zip, versions of 14 companies filed after 2024-12-31",
                "was redone without them and did not change",
                "No signal was computed, and nothing entered the repository",
-               "LOW severity by this register's definition and as in BR-17, proposed by the agent"),
+               "LOW severity (Roberto's decision of 2026-12-26)"),
     }  # fmt: skip
     for lang in ("pt", "en"):
         texto = _le(ACHADOS[lang])
@@ -191,6 +194,7 @@ def test_a_segunda_ocorrencia_do_parecer_e_a_leitura_contra_o_lacre() -> None:
         assert [f for f in novo[lang] if f not in br22] == [], lang
         resumo = texto.split("# Passada 2" if lang == "pt" else "# Pass 2")[1].split("\n## ")[0]
         assert "BR-21" in resumo and "BR-22" in resumo, lang
+        assert "é proposta do agente" not in resumo and "is proposed by the agent" not in resumo, lang
 
 
 def test_o_conserto_do_job_manual_foi_aceito() -> None:

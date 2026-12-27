@@ -79,10 +79,8 @@ REGISTROS_DAS_EMENDAS = (CONTAGEM_BR14_BR15, MANIFESTO_ESTUDO_2, None)
 # opcional `resultado_do_estudo_1` de uma emenda); só vale o de uma reprodução que bateu em tudo.
 REPRODUCAO = "docs/auditoria/reproducao_estudo_1.json"
 ARQUIVO_DO_ESTUDO_1 = "resultados/sinais_empresa_ano.csv"
-CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
-# Campo opcional de uma emenda: ela só corrige uma frase da ficha, depois do resultado (a primeira é a do BR-EXP-008, de
-# 26/12/2026). Não troca entrada nem resultado, a frase original fica na ficha, e a conta não muda.
-SO_TEXTO = "so_texto"
+CAMPOS_DA_EMENDA = registro.CAMPOS_DA_EMENDA
+SO_TEXTO = registro.SO_TEXTO  # a emenda que só corrige uma frase, como na fila dos EUA
 # Campo opcional de uma ficha sem aprovação: Roberto decidiu que ela não roda (engavetada ou trocada por outra
 # versão), com a data e o motivo (25/12/2026). A ficha fica na fila como foi escrita, e `pode_rodar` a recusa.
 NAO_RODA = "nao_roda"
@@ -104,8 +102,7 @@ EMENDA = {
     "pt": {
         "cabecalho": "**Emenda de {data}, decidida por Roberto antes de rodar.** {mensagem}",
         "cabecalho_n": "**Emenda {n}, de {data}, decidida por Roberto antes de rodar.** {mensagem}",
-        "texto": "**Emenda de texto de {data}, decidida por Roberto depois do resultado.** {mensagem}",
-        "texto_n": "**Emenda {n}, de texto, de {data}, decidida por Roberto depois do resultado.** {mensagem}",
+        **registro.EMENDA_DE_TEXTO["pt"],
         "entradas": "Entradas da emenda de {data}",
         "entradas_n": "Entradas da emenda {n}, de {data}",
         "onde": "Onde o SHA-256 está registrado",
@@ -116,8 +113,7 @@ EMENDA = {
     "en": {
         "cabecalho": "**Amendment of {data}, decided by Roberto before running.** {mensagem}",
         "cabecalho_n": "**Amendment {n}, of {data}, decided by Roberto before running.** {mensagem}",
-        "texto": "**Text amendment of {data}, decided by Roberto after the result.** {mensagem}",
-        "texto_n": "**Amendment {n}, of text, of {data}, decided by Roberto after the result.** {mensagem}",
+        **registro.EMENDA_DE_TEXTO["en"],
         "entradas": "Inputs of the amendment of {data}",
         "entradas_n": "Inputs of amendment {n}, of {data}",
         "onde": "Where the SHA-256 is registered",
@@ -302,7 +298,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     out = [
         p
         for p in registro.problemas_da_ficha(f, nome_do_arquivo)
-        if not p.startswith(("exercícios fora da reserva", "entradas:"))
+        if not p.startswith(("exercícios fora da reserva", "entradas:", "emenda"))
     ]
     if out and out[0].startswith("faltam campos"):
         return out
@@ -469,7 +465,7 @@ def _simulacao(s: Mapping[str, Any], lang: str) -> list[str]:
 
 def documento(f: Mapping[str, Any], lang: str) -> str:
     """O documento da ficha, como o dos EUA, com a linha de origem do Brasil e sem a linha dos AAERs."""
-    texto = registro.documento(f, lang)
+    texto = registro.documento({k: v for k, v in f.items() if k != "emendas"}, lang)
     r = registro.ROTULOS_DO_DOCUMENTO[lang]
     dos_eua = r["gerada"].format(
         arquivo=f"{registro._nome(f)}.json", sequencia=f["sequencia"], proposta=registro.PROPOSTA[lang]
@@ -490,13 +486,12 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
         return texto
     m = EMENDA[lang]
     # a primeira emenda sem número, como foi escrita; a partir da segunda, com o número
-    cabecalho = "\n".join(
-        "\n> "
-        + m[("texto" if SO_TEXTO in e else "cabecalho") + ("" if n == 1 else "_n")].format(
+    cabecalhos = [
+        m[("texto" if SO_TEXTO in e else "cabecalho") + ("" if n == 1 else "_n")].format(
             n=n, data=registro._data(e["data"], lang), mensagem=e["mensagem"][lang]
         )
         for n, e in enumerate(emendas, 1)
-    )
+    ]
     tabelas = []
     for n, e in enumerate(emendas, 1):
         data_ = registro._data(e["data"], lang)
@@ -511,10 +506,9 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
             tabelas += [f"### {m['resultado'].format(n=n, data=data_)}", "",
                         f"| {m['arquivo']} | {r['sha']} | {m['onde']} |", "| --- | --- | --- |",
                         f"| `{x['arquivo']}` | `{x['sha256']}` | `{x['registro']}` |", ""]  # fmt: skip
-    primeira = texto.index("\n\n", texto.index("\n> **"))
     ambiente = f"## {r['ambiente']}\n"
     assert texto.count(ambiente) == 1
-    texto = texto[:primeira] + "\n" + cabecalho + texto[primeira:]
+    texto = registro.com_as_emendas(texto, cabecalhos)
     return texto.replace(ambiente, "\n".join(tabelas) + "\n" + ambiente) if tabelas else texto
 
 

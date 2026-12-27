@@ -82,6 +82,46 @@ def test_ficha_com_problema(mudancas: dict[str, Any], trecho: str) -> None:
     assert any(trecho in p for p in registro.problemas_da_ficha(_ficha(**mudancas)))
 
 
+def _emenda(**mudancas: Any) -> dict[str, Any]:
+    return {"data": "2026-12-26", "mensagem": _b("Corrige.", "Fixes."), "entradas": {}, "so_texto": True} | mudancas
+
+
+def test_emenda_de_texto_numa_ficha_dos_eua() -> None:
+    """Item 1c da segunda mensagem de Roberto da noite de 26/12/2026: a ficha dos EUA também recebe emenda de texto. Ela
+    só corrige uma frase, e o resto do documento fica igual."""
+    aprovada = _ficha(aprovacao={"data": "2026-12-01", "mensagem": _b("Aprovada.", "Approved.")})
+    com = aprovada | {"emendas": [_emenda(), _emenda(mensagem=_b("De novo.", "Again."))]}
+    assert registro.problemas_da_ficha(com, "EUA-03-v1.json") == []
+    quadros = {
+        "pt": ("> **Emenda de texto de 26/12/2026, decidida por Roberto depois do resultado.** Corrige.",
+               "> **Emenda 2, de texto, de 26/12/2026, decidida por Roberto depois do resultado.** De novo."),
+        "en": ("> **Text amendment of 2026-12-26, decided by Roberto after the result.** Fixes.",
+               "> **Amendment 2, of text, of 2026-12-26, decided by Roberto after the result.** Again."),
+    }  # fmt: skip
+    for lang, (um, dois) in quadros.items():
+        antes, depois = registro.documento(aprovada, lang), registro.documento(com, lang)
+        assert f"\n\n{um}\n\n{dois}\n\n" in depois, lang
+        assert depois.replace(f"\n\n{um}\n\n{dois}", "") == antes, lang
+
+
+@pytest.mark.parametrize(
+    "mudancas,trecho",
+    [
+        ({"emendas": {}}, "emendas: uma lista"),
+        ({"emendas": [_emenda(so_texto=False)]}, "emenda 1: só de texto"),
+        ({"emendas": [_emenda(entradas={"fsds": SHA})]}, "emenda 1: só de texto"),
+        ({"emendas": [_emenda(mensagem={"pt": "Só PT."})]}, "emenda 1: só de texto"),
+        ({"emendas": [_emenda(), _emenda(data="26/12/2026")]}, "emenda 2: só de texto"),
+        ({"emendas": [{"data": "2026-12-26", "mensagem": _b("x", "x"), "entradas": {}}]}, "emenda 1: só de texto"),
+        ({"emendas": [_emenda()], "aprovacao": None}, "emendas só depois da aprovação"),
+    ],
+)
+def test_emenda_dos_eua_com_problema(mudancas: dict[str, Any], trecho: str) -> None:
+    aprovada = _ficha(aprovacao={"data": "2026-12-01", "mensagem": _b("Aprovada.", "Approved.")})
+    [problema] = registro.problemas_da_ficha(aprovada | mudancas)
+    assert problema.startswith(trecho)
+
+
 def test_2009_e_2010_so_com_os_aaers() -> None:
     assert registro.problemas_da_ficha(_ficha(usa_aaer=True, exercicios={"de": 2009, "ate": 2024})) == []
     assert registro.problemas_da_ficha(_ficha(usa_aaer=True, exercicios={"de": 2008, "ate": 2024}))

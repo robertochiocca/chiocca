@@ -84,6 +84,30 @@ def test_a_ficha_diz_o_que_enfraquece_e_como_se_le(lingua: str) -> None:
     assert not re.search(r"fraud", texto + f["aprovacao"]["mensagem"][lingua], re.IGNORECASE)
 
 
+def test_a_emenda_de_texto_cita_o_ensaio_com_os_dados_de_verdade() -> None:
+    """Item 1c da segunda mensagem de Roberto da noite de 26/12/2026: a ficha passa a citar o ensaio com os dados de
+    verdade, sem o desfecho. Nenhum número muda, e a frase original fica."""
+    f = registro.le(FICHA)
+    [emenda] = f["emendas"]
+    assert (emenda["data"], emenda["entradas"], emenda[registro.SO_TEXTO]) == ("2026-12-26", {}, True)
+    partes = {
+        "pt": ("> **Emenda de texto de 26/12/2026, decidida por Roberto depois do resultado.**",
+               ("num ensaio", "sem o desfecho, duas vezes", "O desfecho só foi lido na execução",
+                "Nenhum número muda, e a frase original fica na ficha"), "testado só com dados inventados antes desta"),
+        "en": ("> **Text amendment of 2026-12-26, decided by Roberto after the result.**",
+               ("in a rehearsal", "without the outcome, twice", "The outcome was only read in the run",
+                "No number changes, and the original sentence stays in the card"),
+               "tested only with invented data before this"),
+    }  # fmt: skip
+    for lingua, (quadro, frases, original) in partes.items():
+        texto = emenda["mensagem"][lingua]
+        assert [x for x in frases if x not in texto] == [], lingua
+        documento = registro.caminhos_dos_documentos(f)[lingua].read_text(encoding="utf-8")
+        assert documento == registro.documento(f, lingua) and f"{quadro} {texto}" in documento, lingua
+        assert original in documento.replace(texto, ""), lingua
+    assert sorted(numeros(emenda["mensagem"]["pt"], "pt")) == sorted(numeros(emenda["mensagem"]["en"], "en"))
+
+
 def test_os_numeros_da_ficha_sao_os_da_simulacao_e_os_publicados() -> None:
     f = registro.le(FICHA)
     por = contas.publicado(e5.MEDIDA)
@@ -125,3 +149,8 @@ def test_as_paginas_do_laboratorio_citam_a_ficha_no_lugar_certo() -> None:
         assert f"]({ficha})" in secao and documentos[lingua].is_file()
         assert f"]({simulacao})" in secao and (caminho.parent / simulacao).is_file()
         assert decisoes in texto
+        depois = {"pt": "Roberto aceitou o relatório e as decisões do agente. A regra escrita antes vale: o índice não "
+                        "entra na confirmação dos EUA.",
+                  "en": "Roberto accepted the report and the agent's decisions. The rule written beforehand holds: the "
+                        "index does not enter the US confirmation."}[lingua]  # fmt: skip
+        assert depois in texto[texto.index(decisoes) :]

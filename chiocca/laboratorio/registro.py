@@ -20,7 +20,7 @@ import json
 import re
 import subprocess
 import sys
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -59,6 +59,21 @@ CAMPOS = (
     "ambiente",
     "aprovacao",
 )
+# Campo opcional de uma ficha aprovada: as emendas de texto, decididas por Roberto depois do resultado (no Brasil, a
+# primeira é a do BR-EXP-008; nos EUA, a do US-EXP-011, as duas de 26/12/2026). Cada uma só corrige uma frase: não troca
+# entrada nem resultado, a frase original fica na ficha, e a conta não muda.
+SO_TEXTO = "so_texto"
+CAMPOS_DA_EMENDA = {"data", "mensagem", "entradas"}
+EMENDA_DE_TEXTO = {
+    "pt": {
+        "texto": "**Emenda de texto de {data}, decidida por Roberto depois do resultado.** {mensagem}",
+        "texto_n": "**Emenda {n}, de texto, de {data}, decidida por Roberto depois do resultado.** {mensagem}",
+    },
+    "en": {
+        "texto": "**Text amendment of {data}, decided by Roberto after the result.** {mensagem}",
+        "texto_n": "**Amendment {n}, of text, of {data}, decided by Roberto after the result.** {mensagem}",
+    },
+}
 
 Git = Callable[[list[str]], tuple[int, str]]
 
@@ -85,6 +100,27 @@ def _aprovacao(a: Any) -> bool:
         and bool(DATA.match(a["data"]))
         and _bilingue(a["mensagem"])
     )
+
+
+def _problemas_das_emendas_de_texto(f: Mapping[str, Any]) -> list[str]:
+    """As emendas da fila dos EUA: só de texto, com a data e a mensagem em PT e EN, numa ficha já aprovada."""
+    emendas = f.get("emendas", [])
+    if not isinstance(emendas, list):
+        return ["emendas: uma lista"]
+    out = [
+        f"emenda {i}: só de texto, com a data (AAAA-MM-DD), a mensagem em PT e EN e nenhuma entrada"
+        for i, e in enumerate(emendas, 1)
+        if not (
+            isinstance(e, Mapping)
+            and set(e) == CAMPOS_DA_EMENDA | {SO_TEXTO}
+            and e[SO_TEXTO] is True
+            and e["entradas"] == {}
+            and _aprovacao({"data": e["data"], "mensagem": e["mensagem"]})
+        )
+    ]
+    if emendas and f["aprovacao"] is None:
+        out.append("emendas só depois da aprovação")
+    return out
 
 
 def le(caminho: Path) -> dict[str, Any]:
@@ -148,7 +184,7 @@ def problemas_da_ficha(f: Mapping[str, Any], nome_do_arquivo: str | None = None)
     a = f["aprovacao"]
     if a is not None and not _aprovacao(a):
         out.append("aprovacao: nula ou {data (AAAA-MM-DD), mensagem em PT e EN}")
-    return out
+    return out + _problemas_das_emendas_de_texto(f)
 
 
 def fichas(pasta: Path = PASTA) -> list[tuple[Path, dict[str, Any]]]:
@@ -309,6 +345,12 @@ def _data(iso: str, lang: str) -> str:
     return iso if lang == "en" else f"{iso[8:10]}/{iso[5:7]}/{iso[:4]}"
 
 
+def com_as_emendas(texto: str, emendas: Sequence[str]) -> str:
+    """O documento da ficha com as emendas, cada uma num quadro próprio, depois do quadro da aprovação."""
+    fim = texto.index("\n\n", texto.index("\n> **"))
+    return texto[:fim] + "".join(f"\n\n> {e}" for e in emendas) + texto[fim:]
+
+
 def documento(f: Mapping[str, Any], lang: str) -> str:
     """O documento gerado da ficha, em PT ou EN."""
     r = ROTULOS_DO_DOCUMENTO[lang]
@@ -371,7 +413,12 @@ def documento(f: Mapping[str, Any], lang: str) -> str:
         "",
     ]
     linhas += [f"## {r['limites']}", "", *[f"- {x[lang]}" for x in f["limites"]], ""]
-    return "\n".join(linhas)
+    m = EMENDA_DE_TEXTO[lang]
+    emendas = [
+        m["texto" if n == 1 else "texto_n"].format(n=n, data=_data(e["data"], lang), mensagem=e["mensagem"][lang])
+        for n, e in enumerate(f.get("emendas", []), 1)
+    ]
+    return com_as_emendas("\n".join(linhas), emendas)
 
 
 def caminhos_dos_documentos(f: Mapping[str, Any], pasta: Path = PASTA, pasta_en: Path = PASTA_EN) -> dict[str, Path]:

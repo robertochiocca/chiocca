@@ -327,7 +327,8 @@ All with the label "exploratory, not registered". Default universe, unless the c
 - **Decisions of 2026-12-26, about US-EXP-011:**
   - the design approved: the equal-weights index, frozen by BR-EXP-008, measured once in fiscal years 2018 to 2024, with the two conditions written beforehand;
   - if the reading is "adds", a short proposal says how the index would enter the draft of the confirmation, without changing the draft, and Roberto decides by 2027-02-26; if it is not, it does not enter;
-  - in both cases, nothing changes in Brazil, in the README, on the site or in the API.
+  - in both cases, nothing changes in Brazil, in the README, on the site or in the API;
+  - after the result, in the second message of the same evening, Roberto accepted the report and the agent's decisions. The rule written beforehand holds: the index does not enter the US confirmation. The card got a text amendment, which mentions the rehearsal with the real data, without the outcome.
 - **Still for Roberto to decide:** in each card, the decisions listed in section 6, before any run.
 
 ## 9. Empirical validation: the starting point and the central question (2026-11-30)
