@@ -154,10 +154,10 @@ def test_a_fila_e_o_roadmap_dizem_o_resultado_com_os_numeros_do_json(res: Any, l
 
 def test_o_trimestre_para_menos_de_2018_a_2022_esta_gasto() -> None:
     """A ficha aprovada diz: depois da medida única, nenhum outro sinal é medido contra ele. No laboratório, só o
-    BR-EXP-006 mede com esse desfecho; os outros três módulos que o citam só leem as contagens públicas."""
+    BR-EXP-006 mede com esse desfecho; os outros quatro módulos que o citam só leem as contagens públicas."""
     pasta = RAIZ / "chiocca" / "laboratorio" / "brasil"
     citam = {p.stem for p in pasta.glob("*.py") if '"trimestre_para_menos"' in p.read_text(encoding="utf-8")}
-    assert citam == {"br_exp_006", "br_exp_006_textos", "simulacao_dados_novos", "simulacao_v2"}
+    assert citam == {"br_exp_006", "br_exp_006_textos", "bracos_proprios", "simulacao_dados_novos", "simulacao_v2"}
     assert x.plano(com_o_indice=True).desfecho == "trimestre_para_menos"
     gasto = {
         "pt": "**O trimestre reapresentado para menos de 2018 a 2022 está gasto**",

@@ -1,0 +1,527 @@
+{
+ "gerado_por": "python -m chiocca.laboratorio.brasil.bracos_proprios duas-leituras",
+ "o_que_e": "a chance de cada leitura dos dois braços próprios com duas leituras e com um acontecimento mais largo, com listas e acontecimentos sorteados e contagens já publicadas; nenhum arquivo de demonstrações de 2024 em diante é aberto, e nada é cruzado com correções",
+ "empresa_anos_avaliadas": {
+  "1": 597,
+  "3": 1739,
+  "5": 2640
+ },
+ "cobertura": 0.977770404777704,
+ "qualquer_dos_tres": {
+  "problema_no_documento": {
+   "acontecimentos": 128,
+   "empresa_anos": 2352
+  },
+  "trimestres_para_menos": 141,
+  "trimestres_com_o_problema_no_documento": 16,
+  "taxa": 0.09623613937413042
+ },
+ "forca": {
+  "igual_nos_tres": {
+   "demora": 2.43,
+   "indice": 1.8
+  },
+  "so_nas_correcoes": {
+   "demora": 1.65,
+   "indice": 1.38
+  }
+ },
+ "duas_leituras": {
+  "listas": [
+   3,
+   5
+  ],
+  "corte_de_z": 2.16,
+  "percentil": 1.5
+ },
+ "simulacoes": 2000,
+ "reamostragens": 1000,
+ "semente": 20261227,
+ "taxas": {
+  "correcao_do_ano_ou_de_um_trimestre": {
+   "queda": 0.04717,
+   "outras": 0.05812
+  },
+  "qualquer_dos_tres": {
+   "queda": 0.09624,
+   "outras": 0.05812
+  }
+ },
+ "quem_ja_teve_tem_quantas_vezes_a_chance": [
+  2.73,
+  4.0
+ ],
+ "uma_leitura_qualquer_dos_tres": [
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.013,
+   "acima_da_regra_boba": 0.021,
+   "acima_do_historico": 0.003,
+   "vence": 0.001
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.568,
+   "acima_da_regra_boba": 0.38,
+   "acima_do_historico": 0.166,
+   "vence": 0.138
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.23,
+   "acima_da_regra_boba": 0.164,
+   "acima_do_historico": 0.04,
+   "vence": 0.025
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.65,
+   "ligacao": 0.17,
+   "acima_da_regra_boba": 0.14,
+   "acima_do_historico": 0.032,
+   "vence": 0.018
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.38,
+   "ligacao": 0.059,
+   "acima_da_regra_boba": 0.065,
+   "acima_do_historico": 0.015,
+   "vence": 0.007
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.016,
+   "acima_da_regra_boba": 0.016,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 0.589,
+   "acima_da_regra_boba": 0.401,
+   "acima_do_historico": 0.104,
+   "vence": 0.09
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.242,
+   "acima_da_regra_boba": 0.152,
+   "acima_do_historico": 0.018,
+   "vence": 0.015
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.65,
+   "ligacao": 0.15,
+   "acima_da_regra_boba": 0.115,
+   "acima_do_historico": 0.006,
+   "vence": 0.004
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.38,
+   "ligacao": 0.058,
+   "acima_da_regra_boba": 0.056,
+   "acima_do_historico": 0.003,
+   "vence": 0.001
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.009,
+   "acima_da_regra_boba": 0.011,
+   "acima_do_historico": 0.001,
+   "vence": 0.001
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.984,
+   "acima_da_regra_boba": 0.8,
+   "acima_do_historico": 0.369,
+   "vence": 0.364
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.697,
+   "acima_da_regra_boba": 0.366,
+   "acima_do_historico": 0.053,
+   "vence": 0.05
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.65,
+   "ligacao": 0.51,
+   "acima_da_regra_boba": 0.248,
+   "acima_do_historico": 0.024,
+   "vence": 0.022
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.38,
+   "ligacao": 0.216,
+   "acima_da_regra_boba": 0.101,
+   "acima_do_historico": 0.008,
+   "vence": 0.007
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.011,
+   "acima_da_regra_boba": 0.009,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 0.988,
+   "acima_da_regra_boba": 0.798,
+   "acima_do_historico": 0.147,
+   "vence": 0.147
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.682,
+   "acima_da_regra_boba": 0.307,
+   "acima_do_historico": 0.007,
+   "vence": 0.007
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.65,
+   "ligacao": 0.528,
+   "acima_da_regra_boba": 0.226,
+   "acima_do_historico": 0.005,
+   "vence": 0.005
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.38,
+   "ligacao": 0.207,
+   "acima_da_regra_boba": 0.082,
+   "acima_do_historico": 0.001,
+   "vence": 0.001
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.018,
+   "acima_da_regra_boba": 0.013,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.999,
+   "acima_da_regra_boba": 0.953,
+   "acima_do_historico": 0.555,
+   "vence": 0.553
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.865,
+   "acima_da_regra_boba": 0.528,
+   "acima_do_historico": 0.069,
+   "vence": 0.069
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.65,
+   "ligacao": 0.752,
+   "acima_da_regra_boba": 0.371,
+   "acima_do_historico": 0.042,
+   "vence": 0.04
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.38,
+   "ligacao": 0.323,
+   "acima_da_regra_boba": 0.143,
+   "acima_do_historico": 0.004,
+   "vence": 0.004
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.018,
+   "acima_da_regra_boba": 0.011,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 1.0,
+   "acima_da_regra_boba": 0.922,
+   "acima_do_historico": 0.202,
+   "vence": 0.202
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.872,
+   "acima_da_regra_boba": 0.494,
+   "acima_do_historico": 0.015,
+   "vence": 0.015
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.65,
+   "ligacao": 0.779,
+   "acima_da_regra_boba": 0.366,
+   "acima_do_historico": 0.007,
+   "vence": 0.007
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.38,
+   "ligacao": 0.393,
+   "acima_da_regra_boba": 0.159,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  }
+ ],
+ "linhas_das_duas": {
+  "correcao_do_ano_ou_de_um_trimestre": [
+   {
+    "persistencia": 2.73,
+    "efeito": 1.0,
+    "na_primeira": {
+     "ligacao": 0.002,
+     "vence": 0.001
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.004,
+     "vence": 0.001
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 2.43,
+    "na_primeira": {
+     "ligacao": 0.635,
+     "vence": 0.07
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.885,
+     "vence": 0.175
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 1.8,
+    "na_primeira": {
+     "ligacao": 0.21,
+     "vence": 0.013
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.419,
+     "vence": 0.028
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.0,
+    "na_primeira": {
+     "ligacao": 0.006,
+     "vence": 0.0
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.011,
+     "vence": 0.0
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 2.43,
+    "na_primeira": {
+     "ligacao": 0.64,
+     "vence": 0.03
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.892,
+     "vence": 0.066
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.8,
+    "na_primeira": {
+     "ligacao": 0.249,
+     "vence": 0.001
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.45,
+     "vence": 0.005
+    }
+   }
+  ],
+  "qualquer_dos_tres": [
+   {
+    "persistencia": 2.73,
+    "efeito": 1.0,
+    "na_primeira": {
+     "ligacao": 0.004,
+     "vence": 0.0
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.009,
+     "vence": 0.0
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 2.43,
+    "na_primeira": {
+     "ligacao": 0.976,
+     "vence": 0.285
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.999,
+     "vence": 0.547
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 1.8,
+    "na_primeira": {
+     "ligacao": 0.587,
+     "vence": 0.035
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.839,
+     "vence": 0.09
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 1.65,
+    "na_primeira": {
+     "ligacao": 0.451,
+     "vence": 0.021
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.694,
+     "vence": 0.054
+    }
+   },
+   {
+    "persistencia": 2.73,
+    "efeito": 1.38,
+    "na_primeira": {
+     "ligacao": 0.146,
+     "vence": 0.004
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.295,
+     "vence": 0.006
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.0,
+    "na_primeira": {
+     "ligacao": 0.008,
+     "vence": 0.0
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.014,
+     "vence": 0.0
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 2.43,
+    "na_primeira": {
+     "ligacao": 0.978,
+     "vence": 0.112
+    },
+    "ate_a_segunda": {
+     "ligacao": 1.0,
+     "vence": 0.274
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.8,
+    "na_primeira": {
+     "ligacao": 0.654,
+     "vence": 0.005
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.87,
+     "vence": 0.019
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.65,
+    "na_primeira": {
+     "ligacao": 0.462,
+     "vence": 0.005
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.739,
+     "vence": 0.011
+    }
+   },
+   {
+    "persistencia": 4.0,
+    "efeito": 1.38,
+    "na_primeira": {
+     "ligacao": 0.205,
+     "vence": 0.0
+    },
+    "ate_a_segunda": {
+     "ligacao": 0.343,
+     "vence": 0.001
+    }
+   }
+  ]
+ },
+ "entradas": {
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ }
+}

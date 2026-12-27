@@ -169,7 +169,8 @@ export function validaComoTestado(c) {
 export function validaEstado(e) {
   const problemas = [];
   if (!tem(e, ["invariante", "reproducao_do_estudo_1", "estudo_1", "estudo_2", "teste_exploratorio",
-    "candidatas_a_sinal_novo", "regras", "datas", "selos", "aviso"], "estado", problemas)) return problemas;
+    "candidatas_a_sinal_novo", "candidatas_medidas_depois", "regras", "datas", "selos", "aviso"], "estado", problemas))
+    return problemas;
   tem(e.estudo_1, ["acertados", "acertaveis", "esperado_ao_acaso", "p_ao_acaso", "taxa_de_alerta_nao_financeiras",
     "alarmes_por_acerto_nf", "regra_boba"], "estado.estudo_1", problemas);
   tem(e.estudo_2, ["exercicios", "ano_das_demonstracoes_seguintes", "lista_lacrada_em",
@@ -178,6 +179,8 @@ export function validaEstado(e) {
     "estado.teste_exploratorio", problemas);
   tem(e.candidatas_a_sinal_novo, ["data", "por_extenso", "primeiro_exercicio", "ultimo_exercicio"],
     "estado.candidatas_a_sinal_novo", problemas);
+  tem(e.candidatas_medidas_depois, ["data", "testes_por_extenso", "por_extenso", "primeiro_exercicio",
+    "ultimo_exercicio"], "estado.candidatas_medidas_depois", problemas);
   if (!Array.isArray(e.regras) || e.regras.length !== 4) problemas.push("estado: as quatro regras do estudo 1");
   else
     for (const r of e.regras) {

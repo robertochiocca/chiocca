@@ -272,13 +272,13 @@ def test_a_guarda_do_laboratorio_recusa_fora_da_execucao_sem_registro_e_sha_de_o
 
 
 def test_as_tabelas_do_laboratorio_dos_eua_estao_guardadas_no_privado_desde_a_mudanca_f() -> None:
-    """As 8 tabelas por empresa-ano dos experimentos dos EUA rodados até 14/12/2026 estão no inventário como guardadas
-    no privado, na pasta do experimento e da data da execução registrada."""
+    """As tabelas por empresa-ano dos experimentos dos EUA estão no inventário como guardadas no privado, na pasta do
+    experimento e da data da execução registrada: as 8 rodadas até 14/12/2026 e a do US-EXP-011, de 27/12/2026."""
     itens = inv_mod.le_inventario(inv_mod.RAIZ)["itens"]
     guardadas = {i["arquivo"] for i in itens if i["arquivo"].startswith(f"{gp.LABORATORIO}/")}
     feitos = sorted(p.stem for p in (inv_mod.RAIZ / gp.RESULTADOS_DO_LABORATORIO).glob("*.json")
                     if gp.TABELA_DO_LABORATORIO.fullmatch(f"{p.stem}_empresa_anos.csv"))  # fmt: skip
-    assert len(feitos) == 8
+    assert len(feitos) == 9
     for exp in feitos:
         execucao = json.loads((inv_mod.RAIZ / gp.RESULTADOS_DO_LABORATORIO / f"{exp}.json").read_text("utf-8"))
         dia = execucao["execucao"]["fim"][:10]

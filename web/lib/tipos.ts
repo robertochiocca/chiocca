@@ -413,6 +413,15 @@ export interface EstadoDoChiocca {
     primeiro_exercicio: number;
     ultimo_exercicio: number;
   };
+  candidatas_medidas_depois: {
+    data: string;
+    testes: number;
+    testes_por_extenso: Record<Idioma, string>;
+    quantas: number;
+    por_extenso: Record<Idioma, string>;
+    primeiro_exercicio: number;
+    ultimo_exercicio: number;
+  };
   regras: RegraComSelo[];
   datas: DataDoEstado[];
   selos: SeloDeProva[];
@@ -459,4 +468,11 @@ export interface AutopsiaDaAmericanas {
   texto: Record<Idioma, BlocoDoTexto[]>;
   numeros: { arquivo: string; commit: string };
   aviso: Record<Idioma, string>;
+}
+
+/** A página "Como funciona" (lib/como_funciona.json, escrito por chiocca/v2/como_funciona.py): o texto e a linha da
+ * fonte, em blocos, nas duas línguas. Não vem da API. */
+export interface ComoFunciona {
+  texto: Record<Idioma, BlocoDoTexto[]>;
+  fonte: Record<Idioma, BlocoDoTexto[]>;
 }

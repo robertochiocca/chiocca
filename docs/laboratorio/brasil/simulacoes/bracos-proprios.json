@@ -1,0 +1,234 @@
+{
+ "gerado_por": "python -m chiocca.laboratorio.brasil.bracos_proprios",
+ "o_que_e": "quantas listas lacradas até um teste do índice de pesos iguais e da demora dizer alguma coisa, com listas e correções sorteadas e contagens já publicadas; nenhum arquivo de demonstrações de 2024 em diante é aberto, e nada é cruzado com correções",
+ "publicados": {
+  "acontecimentos": 139,
+  "empresa_anos": 2947,
+  "taxa": 0.047166610111978285,
+  "cobertura": 0.977770404777704,
+  "avaliadas_por_exercicio": 597,
+  "na_lista_por_exercicio": 60,
+  "de_que_exercicio": 2022,
+  "corte_de_z": 1.96,
+  "percentil": 2.5,
+  "bracos": {
+   "demora": {
+    "acertos": 13,
+    "em_alerta": 195,
+    "acontecimentos": 71,
+    "empresa_anos": 2311,
+    "um_sorteio_acertaria": 6.0,
+    "vezes_a_chance_dos_outros": 2.43
+   },
+   "indice": {
+    "acertos": 11,
+    "em_alerta": 214,
+    "acontecimentos": 71,
+    "empresa_anos": 2311,
+    "um_sorteio_acertaria": 6.6,
+    "vezes_a_chance_dos_outros": 1.8
+   }
+  }
+ },
+ "tabela": [
+  {
+   "listas": 1,
+   "avaliadas": 597,
+   "na_lista": 60,
+   "correcoes_esperadas": 28,
+   "um_sorteio_acertaria": 2.8
+  },
+  {
+   "listas": 3,
+   "avaliadas": 1791,
+   "na_lista": 180,
+   "correcoes_esperadas": 84,
+   "um_sorteio_acertaria": 8.5
+  },
+  {
+   "listas": 5,
+   "avaliadas": 2985,
+   "na_lista": 300,
+   "correcoes_esperadas": 141,
+   "um_sorteio_acertaria": 14.1
+  }
+ ],
+ "simulacoes": 2000,
+ "reamostragens": 1000,
+ "semente": 20261227,
+ "taxas": {
+  "queda": 0.04717,
+  "outras": 0.05812
+ },
+ "quem_ja_teve_tem_quantas_vezes_a_chance": [
+  2.73,
+  4.0
+ ],
+ "linhas": [
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.004,
+   "acima_da_regra_boba": 0.024,
+   "acima_do_historico": 0.003,
+   "vence": 0.0
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.207,
+   "acima_da_regra_boba": 0.235,
+   "acima_do_historico": 0.094,
+   "vence": 0.05
+  },
+  {
+   "listas": 1,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.068,
+   "acima_da_regra_boba": 0.106,
+   "acima_do_historico": 0.033,
+   "vence": 0.012
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.005,
+   "acima_da_regra_boba": 0.021,
+   "acima_do_historico": 0.003,
+   "vence": 0.001
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 0.203,
+   "acima_da_regra_boba": 0.21,
+   "acima_do_historico": 0.041,
+   "vence": 0.018
+  },
+  {
+   "listas": 1,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.057,
+   "acima_da_regra_boba": 0.1,
+   "acima_do_historico": 0.015,
+   "vence": 0.007
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.009,
+   "acima_da_regra_boba": 0.017,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.727,
+   "acima_da_regra_boba": 0.49,
+   "acima_do_historico": 0.129,
+   "vence": 0.123
+  },
+  {
+   "listas": 3,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.284,
+   "acima_da_regra_boba": 0.204,
+   "acima_do_historico": 0.024,
+   "vence": 0.019
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.006,
+   "acima_da_regra_boba": 0.013,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 0.753,
+   "acima_da_regra_boba": 0.43,
+   "acima_do_historico": 0.043,
+   "vence": 0.042
+  },
+  {
+   "listas": 3,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.329,
+   "acima_da_regra_boba": 0.203,
+   "acima_do_historico": 0.009,
+   "vence": 0.008
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "ligacao": 0.011,
+   "acima_da_regra_boba": 0.018,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 2.43,
+   "ligacao": 0.92,
+   "acima_da_regra_boba": 0.663,
+   "acima_do_historico": 0.177,
+   "vence": 0.172
+  },
+  {
+   "listas": 5,
+   "persistencia": 2.73,
+   "efeito": 1.8,
+   "ligacao": 0.553,
+   "acima_da_regra_boba": 0.326,
+   "acima_do_historico": 0.04,
+   "vence": 0.036
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "ligacao": 0.013,
+   "acima_da_regra_boba": 0.013,
+   "acima_do_historico": 0.0,
+   "vence": 0.0
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 2.43,
+   "ligacao": 0.912,
+   "acima_da_regra_boba": 0.654,
+   "acima_do_historico": 0.054,
+   "vence": 0.053
+  },
+  {
+   "listas": 5,
+   "persistencia": 4.0,
+   "efeito": 1.8,
+   "ligacao": 0.518,
+   "acima_da_regra_boba": 0.284,
+   "acima_do_historico": 0.004,
+   "vence": 0.004
+  }
+ ],
+ "entradas": {
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ }
+}

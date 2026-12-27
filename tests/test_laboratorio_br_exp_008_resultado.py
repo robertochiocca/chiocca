@@ -58,6 +58,30 @@ def test_nada_de_2017_em_diante(res: Any) -> None:
     }
 
 
+def test_a_emenda_de_texto_diz_a_maior_correlacao_em_tamanho() -> None:
+    """Item 1b da mensagem de Roberto de 26/12/2026: pela ordem dos valores, a maior em tamanho é negativa. A conta e a
+    frase original não mudam."""
+    ficha = registro.le(ficha_br.PASTA / f"{x.ID}-v{x.VERSAO}.json")
+    conferencia = json.loads((RAIZ / "docs/laboratorio/brasil/conferencias/BR-EXP-008-v1.json").read_text("utf-8"))
+    maior = max(conferencia["repeticao"]["pares"], key=lambda p: abs(p["spearman"]))
+    positiva = max(conferencia["repeticao"]["pares"], key=lambda p: p["spearman"])
+    [emenda] = ficha["emendas"]
+    assert (emenda["data"], emenda["entradas"], emenda[ficha_br.SO_TEXTO]) == ("2026-12-26", {}, True)
+    documentos = {"pt": ficha_br.PASTA, "en": ficha_br.PASTA_EN}
+    cabecalho = {"pt": "> **Emenda de texto de 26/12/2026, decidida por Roberto depois do resultado.**",
+                 "en": "> **Text amendment of 2026-12-26, decided by Roberto after the result.**"}  # fmt: skip
+    for lang, pasta in documentos.items():
+        texto, nomes = emenda["mensagem"][lang], textos.NOMES[lang]
+        assert all(f"“{nomes[k]}”" in texto for k in maior["par"]), lang
+        assert f"−{decimal(abs(maior['spearman']), lang, 2)}," in texto and maior["spearman"] < 0, lang
+        assert decimal(positiva["spearman"], lang, 2) in texto, lang
+        documento = (pasta / f"{x.ID}-v{x.VERSAO}.md").read_text(encoding="utf-8")
+        assert documento.count(f"{cabecalho[lang]} {texto}") == 1, lang
+        # a frase original continua na ficha
+        original = {"pt": "pela ordem dos valores, foi 0,17", "en": "by the order of the values, it was 0.17"}[lang]
+        assert original in documento, lang
+
+
 def test_a_versao_que_segue_e_a_porta_refeitas_das_contagens(res: Any) -> None:
     r = _regras(res)
     taxa = {k: c["eventos_em_alerta"] / c["em_alerta"] for k, c in r.items()}

@@ -1,6 +1,6 @@
 # State of Chiocca: proposal for the page and the badge
 
-> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f). In the next reply, also of 2026-12-25, he gave three new sentences for the page and approved publishing them (section g). On the evening of 2026-12-25, he gave two more, and the page of the Americanas autopsy (section h).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
+> **Written on 2026-12-24 as a draft, at Roberto's request in the reply to the report of 2026-12-23, under the [signal policy](signal-policy.md), sections 4 and 6. The page text and the badge sentences were approved by Roberto on 2026-12-24, with the changes of item 1 of his reply to the report of 2026-12-24, already made here. On 2026-12-25, he approved the publication of the page and the badge on the official site, with the text changes of the same date, also already made here (section f). In the next reply, also of 2026-12-25, he gave three new sentences for the page and approved publishing them (section g). On the evening of 2026-12-25, he gave two more, and the page of the Americanas autopsy (section h). On 2026-12-26, he approved one more sentence and the "How it works" page (section i).** His eight decisions of 2026-12-24 are in section e. He brought forward the badge code, which the policy left for January. The Portuguese text of the page and of the badges is in the matching section of the [Portuguese version](../estado-do-chiocca-proposta.md).
 
 ## a) The page text
 
@@ -49,6 +49,8 @@ The rules, the cases, the lead time and the limits are in "How the engine was te
 In an exploratory test of 2026-12-25, with 5,623 company-years from 2010 to 2022, no link appeared between the alert and the restatements that reduce equity or net income. The test would only see a large effect.
 
 In an exploratory test of 2026-12-25, the best of three candidates for a new signal did not pass: from 2018 to 2022, it got fewer right than a random draw would get on average.
+
+In two other exploratory tests, of 2026-12-26, the three candidates measured did not pass either: from 2018 to 2022, they got more right than a random draw would get on average, but did not meet the conditions written beforehand.
 
 #### What is under test
 
@@ -100,6 +102,7 @@ An alert, not an accusation. Not investment advice.
 | 2026-11-21 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
 | 2026-12-25, 5,623 and 2010 to 2022 (the exploratory test) | `docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`: `execucao.fim`, `universo.empresa_anos` and `exercicios` |
 | 2026-12-25, three and 2018 to 2022 (the candidates for a new signal) | `docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`: `execucao.fim`, `escolha.medidas.celulas` and `medida.exercicios` |
+| 2026-12-26, two, three and 2018 to 2022 (the other candidates) | `docs/laboratorio/brasil/resultados/BR-EXP-006-v2.json` (two candidates) and `BR-EXP-007-v2.json` (one): `execucao.fim`, `leitura`, `medida.medidas.celulas` and `medida.exercicios` |
 | twice and 24% | `docs/republicacoes_numeros.json`: `poder.simulacao.resultados`, `razao` and `as_duas_juntas`, in the row of the corrected rate of all restatements, with the naive rule without an effect of its own (the same as in item 1 of amendment 7) |
 | 2% | The same file, in the same row, with the naive rule with the same effect as the engine |
 | Two (2024 restatements seen) | `docs/estado_do_chiocca_datas.json`: `republicacoes_vistas_antes_do_lacre`, with the excerpt from amendment 7 of study 2's pre-registration |
@@ -274,5 +277,14 @@ By Roberto's decision in the reply to the report of the evening of 2026-12-25, w
 - in "What is not shown", the exploratory test [BR-EXP-003](lab/brazil/results/BR-EXP-003-v2.md), of the candidates for a new signal;
 - in "What is under test", beside the 24%, the smaller chance if the naive rule also has a link of its own with the restatements;
 - the Americanas autopsy goes from the preview to a page of the site, at `/autopsia-da-americanas/`, with one sentence changed: "The pre-registration expected the M-score to fire because of net income that had not turned into cash and because of a decline in asset quality."
+
+Nothing else changes on the site with this publication.
+
+## i) The new sentence of 2026-12-26 and the "How it works" page
+
+By Roberto's decision in the reply to the report of 2026-12-26, with the text proposed in the report and approved by Roberto:
+
+- in "What is not shown", a single sentence for the exploratory tests [BR-EXP-006](lab/brazil/results/BR-EXP-006-v2.md) and [BR-EXP-007](lab/brazil/results/BR-EXP-007-v2.md);
+- the "How it works" page goes from the preview to a page of the site, at `/como-funciona/`, with a link in the menu and on the home page and without the preview notice. Its text is the preview's, unchanged.
 
 Nothing else changes on the site with this publication.

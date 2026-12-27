@@ -266,6 +266,23 @@ def test_a_emenda_sem_mensagem_em_ingles() -> None:
     assert "emenda 1: data (AAAA-MM-DD), mensagem em PT e EN e entradas" in ficha_br.problemas_das_emendas(f)
 
 
+def test_a_emenda_so_de_texto_nao_troca_entrada_nem_resultado() -> None:
+    f = copy.deepcopy(_ficha())
+    texto = {"data": "2026-12-26", "mensagem": {"pt": "Corrige.", "en": "Fixes."}, "entradas": {}, "so_texto": True}
+    f["emendas"].append(texto)
+    assert ficha_br.problemas_das_emendas(f) == []
+    assert ficha_br.entradas_vigentes(f) == ficha_br.entradas_vigentes(_ficha())
+    assert "> **Emenda 4, de texto, de 26/12/2026, decidida por Roberto depois do resultado.** Corrige." in (
+        ficha_br.documento(f, "pt")
+    )
+    for troca in ({"so_texto": False}, {"entradas": f["emendas"][0]["entradas"]},
+                  {"resultado_do_estudo_1": f["emendas"][1]["resultado_do_estudo_1"]}):  # fmt: skip
+        f["emendas"][3] = texto | troca
+        assert ficha_br.problemas_das_emendas(f) == [
+            "emenda 4: a emenda só de texto (verdadeiro) não troca entrada nem resultado"
+        ], troca
+
+
 def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
     f = _ficha()
     caminhos = ficha_br.caminhos_dos_documentos(f)

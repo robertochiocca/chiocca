@@ -33,6 +33,7 @@ const EMPRESA = "/empresa/?cd=20990";
 const TESTADO = "/como-o-motor-foi-testado/";
 const ESTADO = "/estado-do-chiocca/";
 const AUTOPSIA = "/autopsia-da-americanas/";
+const COMO_FUNCIONA = "/como-funciona/";
 const METODO = "/metodo/";
 const REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/main/";
 const RAIZ = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
@@ -86,6 +87,7 @@ for (const idioma of ["pt", "en"]) {
       [EMPRESA, "nav.datas"],
       [TESTADO, "table"],
       [AUTOPSIA, "table"],
+      [COMO_FUNCIONA, "table"],
       ["/", ".linha-companhia"],
       ...(pt ? [[INV_FIXTURE, "#mudancas"]] : []), // a resposta guardada da fixture só existe em PT
     ];
@@ -742,6 +744,67 @@ for (const idioma of ["pt", "en"]) {
     }
   });
 
+  test(`"Como funciona": do menu e da página inicial, o texto aprovado, sem aviso de prévia (${idioma})`, async () => {
+    const { p, contexto, erros } = await pagina(idioma);
+    const nome = pt ? "Como funciona" : "How it works";
+    const chamada = pt ? "Para quem nunca leu um balanço. Um exemplo só, do começo ao fim: a Americanas." : "For anyone who has never read a balance sheet. One example only, from beginning to end: Americanas.";
+    await abrir(p, "/", ".linha-companhia");
+    assert.equal(await texto(p.locator("section[aria-labelledby=titulo-passos] .como-funciona")), `${nome} ${chamada}`);
+    await p.locator(".como-funciona a").click();
+    await p.waitForURL(/como-funciona/);
+    await p.locator("main table").first().waitFor();
+    // no menu, só o item dela acende (o de "Como o motor foi testado", que também começa com "como", não)
+    assert.equal(await texto(p.locator('nav.nav-principal a[aria-current="page"]')), nome);
+    assert.equal(await texto(p.locator("main h1")), nome);
+    assert.deepEqual([await p.locator("main h1").count(), await p.locator("main h2").count()], [1, 6]);
+    assert.deepEqual([await p.locator("main table").count(), await p.locator("main .quadro").count()], [3, 1]);
+    const main = await texto(p.locator("main"));
+    assert.ok(main.startsWith(`${nome} ${chamada}`));
+    assert.ok(main.includes(pt ? "Ninguém recebeu este alerta na época: a conta foi feita em 2026, com o caso já conhecido." : "Nobody received this alert at the time: the calculation was made in 2026, with the case already known."));
+    assert.ok(main.includes(pt ? "não está comprovado que ele acerte mais que o acaso" : "it is not proven that it does better than chance"));
+    assert.doesNotMatch(await texto(p.locator("body")), /prévia|preview|\*\*|\{\w+\}/i);
+    assert.equal(await p.locator('meta[name="robots"]').count(), 0);
+    // a palavra só na frase "um alerta não prova fraude"
+    assert.doesNotMatch(main.replace(new RegExp(TEMA.como_funciona[idioma], "gi"), ""), /fraude|fraud|suspeit|suspect/i);
+    // o nome técnico, entre parênteses, menor que a pergunta
+    const tamanhos = await p.locator("main td em").first().evaluate((n) => [n, n.parentElement].map((x) => parseFloat(getComputedStyle(x).fontSize)));
+    assert.ok(tamanhos[0] < tamanhos[1], `nome técnico do tamanho do texto: ${tamanhos}`);
+    // os links para o próprio site abrem nesta aba; os da CVM e do repositório, em outra
+    const links = await p.locator("main a").evaluateAll((as) => as.map((a) => [new URL(a.href), a.target, a.rel]).map(([u, alvo, rel]) => [u.host, u.pathname, alvo, rel]));
+    const aqui = new URL(servidor.url).host;
+    const internos = links.filter(([host]) => host === aqui).map(([, caminho, alvo]) => [caminho.split("/").filter(Boolean).at(-1), alvo]);
+    assert.deepEqual(internos, [["autopsia-da-americanas", ""], ["metodo", ""], ["estado-do-chiocca", ""]]);
+    const externos = links.filter(([host]) => host !== aqui);
+    assert.equal(externos.length, 3);
+    for (const [host, , alvo, rel] of externos) assert.deepEqual([/^www\.rad\.cvm\.gov\.br$|^github\.com$/.test(host), alvo, rel], [true, "_blank", "noopener noreferrer"]);
+    await p.locator("main a", { hasText: pt ? "Método" : "Method" }).click();
+    await p.waitForURL(/metodo/);
+    await p.locator(".destinos").waitFor();
+    assert.deepEqual(erros, []);
+    await contexto.close();
+    for (const width of [390, 320]) {
+      const c = await pagina(idioma, { ...CELULAR, viewport: { width, height: 844 } });
+      await abrir(c.p, COMO_FUNCIONA, "main table");
+      assert.ok((await c.p.evaluate(() => document.documentElement.scrollWidth)) <= width, `a página passa da largura em ${width} px`);
+      await c.contexto.close();
+    }
+  });
+
+  test(`no computador, o topo numa linha só em todas as páginas, com os seis itens do menu (${idioma})`, async () => {
+    // o item da página em que se está fica em negrito, mais largo: por isso, cada página do menu; e, abaixo de 1121 px,
+    // as duas linhas do tablet
+    for (const [width, altura] of [[1041, 112], [1120, 112], [1121, 64], [1280, 64]]) {
+      const { p, contexto } = await pagina(idioma, { viewport: { width, height: 900 } });
+      for (const [caminho, esperar] of [["/", ".linha-companhia"], [COMO_FUNCIONA, "table"], [METODO, ".destinos"], [TESTADO, "table"], [ESTADO, "table"]]) {
+        await abrir(p, caminho, esperar);
+        const topo = await p.locator("header.topo").boundingBox();
+        assert.ok(topo.height <= altura, `${caminho}: topo com ${topo.height} px em ${width} px`);
+        assert.ok((await p.evaluate(() => document.documentElement.scrollWidth)) <= width, `${caminho} passa da largura em ${width} px`);
+      }
+      await contexto.close();
+    }
+  });
+
   test(`a regra das financeiras acima do corte nunca aparece como "Em alerta": selo "Exploratório" e "Descrição" (${idioma})`, async () => {
     // Nenhuma financeira da demonstração publicada está acima do corte; a tela recebe uma investigação feita para o
     // teste (a do exemplo, com o grupo e o achado trocados), servida no lugar do arquivo da demonstração.
@@ -800,7 +863,7 @@ for (const idioma of ["pt", "en"]) {
       const partes = await p
         .locator("header.topo .logo, header.topo .nav-principal a, header.topo .controles > *")
         .evaluateAll((ns) => ns.map((n) => n.getBoundingClientRect()).map((r) => Math.round((r.top + r.bottom) / 2)));
-      assert.equal(partes.length, 1 + 5 + 2);
+      assert.equal(partes.length, 1 + 6 + 2);
       const linhas = partes.sort((a, b) => a - b).filter((y, i, ys) => i === 0 || y - ys[i - 1] > 12).length;
       assert.ok(linhas <= 2, `topo em ${linhas} linhas em ${width} px`);
       const topo = await p.locator("header.topo").boundingBox();
@@ -901,8 +964,8 @@ for (const idioma of ["pt", "en"]) {
     assert.deepEqual(
       itens,
       pt
-        ? ["Buscar", "Método", "Como o motor foi testado", "Estado do Chiocca", "Ficha do motor"]
-        : ["Search", "Method", "How the engine was tested", "State of Chiocca", "Engine card"],
+        ? ["Buscar", "Como funciona", "Método", "Como o motor foi testado", "Estado do Chiocca", "Ficha do motor"]
+        : ["Search", "How it works", "Method", "How the engine was tested", "State of Chiocca", "Engine card"],
     );
     assert.match(await texto(menu.locator(".aviso-menu")), pt ? /Não é acusação/ : /Not an accusation/);
     // idioma e tema como seletores lado a lado, com aria-pressed
@@ -924,7 +987,7 @@ for (const idioma of ["pt", "en"]) {
     await p.keyboard.press("Escape");
     assert.equal(await p.locator("#menu-celular").count(), 0);
     await botao.click();
-    await p.locator("#menu-celular .menu-celular-itens a").nth(2).click();
+    await p.locator("#menu-celular .menu-celular-itens a").nth(3).click();
     await p.waitForURL(/como-o-motor-foi-testado/);
     assert.equal(await p.locator("#menu-celular").count(), 0);
     assert.equal(await p.evaluate(() => document.documentElement.classList.contains("menu-aberto")), false);
@@ -1075,8 +1138,10 @@ for (const idioma of ["pt", "en"]) {
         [INV_LEITURA, "#trechos", COMPUTADOR],
         [TESTADO, "table", COMPUTADOR],
         [AUTOPSIA, "table", COMPUTADOR],
+        [COMO_FUNCIONA, "table", COMPUTADOR],
         [METODO, ".destinos", COMPUTADOR],
         [AUTOPSIA, "table", CELULAR],
+        [COMO_FUNCIONA, "table", CELULAR],
         ["/", ".linha-companhia", CELULAR],
         [INV_2024, ".cartao-mscore", CELULAR],
         // o mapa do dinheiro desenhado e o link da empresa (a companhia fictícia 100, só em PT)

@@ -123,21 +123,48 @@ def _so_entre_as_novas(ex: np.ndarray, alav: np.ndarray, cia: np.ndarray, x: np.
     return math.isfinite(dr) and erro > 0 and dr / erro >= z
 
 
-def leituras_do_lote(
-    e: pd.DataFrame, c: Caso, taxas_: v1.Taxas, k: int, reamostragens: int, semente: np.random.SeedSequence
-) -> np.ndarray:
-    """A leitura (o índice dela em `br_exp_003.LEITURAS`) de cada candidata em cada uma de k simulações, com as
-    candidatas medidas no mesmo sorteio de acontecimentos e de companhias."""
-    rng = np.random.default_rng(semente)
-    listas = {q: e[q].to_numpy(bool) for q in c.candidatas}
-    fator = np.prod([np.where(listas[q], f, 1.0) for q, f in zip(c.candidatas, c.efeitos, strict=True)], axis=0)
-    y_todas, antes_todas = sorteia(e, fator, taxas_, c.persistencia, k, rng)
-    h_todas = e3.alerta_do_historico(e, antes_todas)
-    m = np.flatnonzero((e.exercicio.between(*e3.MEDIDA) & e.comparavel).to_numpy(bool))
+@dataclass(frozen=True)
+class Sorteio:
+    """Um lote sorteado: em cada empresa-ano e em cada simulação, o acontecimento, se a companhia já tinha tido algum e
+    se ela está na lista do histórico."""
+
+    evento: np.ndarray
+    antes: np.ndarray
+    historico: np.ndarray
+
+
+def sorteia_o_lote(e: pd.DataFrame, c: Caso, taxas_: v1.Taxas, k: int, rng: np.random.Generator) -> Sorteio:
+    listas = [e[q].to_numpy(bool) for q in c.candidatas]
+    fator = np.prod([np.where(x, f, 1.0) for x, f in zip(listas, c.efeitos, strict=True)], axis=0)
+    evento, antes = sorteia(e, fator, taxas_, c.persistencia, k, rng)
+    return Sorteio(evento, antes, e3.alerta_do_historico(e, antes))
+
+
+@dataclass(frozen=True)
+class Medidas:
+    """O que decide as três condições de uma candidata, em cada simulação: o z da DR dentro dos decis e, em cada
+    percentil pedido (uma linha por percentil), a precisão dela menos a da regra boba e menos a do histórico."""
+
+    z: np.ndarray
+    contra_a_regra_boba: np.ndarray
+    contra_o_historico: np.ndarray
+
+
+def medidas_do_lote(
+    e: pd.DataFrame,
+    candidatas: Sequence[str],
+    s: Sorteio,
+    linhas_da_medida: np.ndarray,
+    percentis: Sequence[float],
+    reamostragens: int,
+    rng: np.random.Generator,
+) -> list[Medidas]:
+    """As medidas de cada candidata nas empresa-anos pedidas, com o mesmo sorteio de companhias para todas."""
+    m = linhas_da_medida
     ex, alav, codigo = e3._colunas(e.iloc[m])
     _, cia = np.unique(codigo, return_inverse=True)
     n, companhias = len(m), int(cia.max()) + 1
-    y, h, antes = y_todas[m].astype(float), h_todas[m].astype(float), antes_todas[m]
+    y, h = s.evento[m].astype(float), s.historico[m].astype(float)
     vezes = e3.republicacoes.pesos_do_sorteio(rng, companhias, reamostragens).astype(np.int64)
     d = e3.Decis(ex, alav, cia)
     sorteios = [d.reamostra(v) for v in vezes]
@@ -150,23 +177,51 @@ def leituras_do_lote(
 
     da_boba = precisao_de(e[e3.BOBA].to_numpy(bool)[m].astype(float))
     do_historico = (w @ (h * y)) / (w @ h)
-    out = np.empty((k, len(c.candidatas)), dtype=np.int64)
-    for j, q in enumerate(c.candidatas):
-        x = listas[q][m]
+    out = []
+    for q in candidatas:
+        x = e[q].to_numpy(bool)[m]
         pesos = np.stack([e3.pesos_da_dr(dec, x[linhas], linhas, n) for linhas, dec in sorteios])
         dr = e3.pesos_da_dr(inteira[1], x[inteira[0]], inteira[0], n) @ y
-        dentro = dr / np.nanstd(pesos @ y, axis=0, ddof=1) >= c.z
         dela = precisao_de(x.astype(float))
-        acima_da_boba = np.percentile(dela - da_boba, c.percentil, axis=0) > 0
-        acima_do_historico = np.percentile(dela - do_historico, c.percentil, axis=0) > 0
-        for s in range(k):
-            novas = False
-            if dentro[s] and acima_da_boba[s] and not acima_do_historico[s]:
-                i = np.flatnonzero(~antes[:, s])
-                novas = _so_entre_as_novas(ex[i], alav[i], cia[i], x[i], y[i, s], c.z, reamostragens, rng)
-            lida = e3.leitura(bool(dentro[s]), bool(acima_da_boba[s]), bool(acima_do_historico[s]), novas)
-            out[s, j] = e3.LEITURAS.index(lida)
+        out.append(
+            Medidas(
+                dr / np.nanstd(pesos @ y, axis=0, ddof=1),
+                np.percentile(dela - da_boba, percentis, axis=0),
+                np.percentile(dela - do_historico, percentis, axis=0),
+            )
+        )
     return out
+
+
+def condicoes_do_lote(
+    e: pd.DataFrame, c: Caso, taxas_: v1.Taxas, k: int, reamostragens: int, semente: np.random.SeedSequence
+) -> np.ndarray:
+    """As condições de cada candidata em cada uma de k simulações, na ordem em que `br_exp_003.leitura` as pede, com as
+    candidatas medidas no mesmo sorteio de acontecimentos e de companhias. A última, só entre as companhias novas, é
+    calculada quando decide a leitura; nos outros casos, fica falsa."""
+    rng = np.random.default_rng(semente)
+    s = sorteia_o_lote(e, c, taxas_, k, rng)
+    m = np.flatnonzero((e.exercicio.between(*e3.MEDIDA) & e.comparavel).to_numpy(bool))
+    medidas = medidas_do_lote(e, c.candidatas, s, m, (c.percentil,), reamostragens, rng)
+    ex, alav, cia = e3._colunas(e.iloc[m])
+    out = np.zeros((k, len(c.candidatas), 4), dtype=bool)
+    for j, (q, x) in enumerate(zip(c.candidatas, medidas, strict=True)):
+        dentro, acima_da_boba = x.z >= c.z, x.contra_a_regra_boba[0] > 0
+        acima_do_historico = x.contra_o_historico[0] > 0
+        out[:, j, :3] = np.stack([dentro, acima_da_boba, acima_do_historico], axis=1)
+        for i in np.flatnonzero(dentro & acima_da_boba & ~acima_do_historico):
+            novas = np.flatnonzero(~s.antes[m, i])
+            na_lista, y = e[q].to_numpy(bool)[m][novas], s.evento[m[novas], i].astype(float)
+            out[i, j, 3] = _so_entre_as_novas(ex[novas], alav[novas], cia[novas], na_lista, y, c.z, reamostragens, rng)
+    return out
+
+
+def leituras_do_lote(
+    e: pd.DataFrame, c: Caso, taxas_: v1.Taxas, k: int, reamostragens: int, semente: np.random.SeedSequence
+) -> np.ndarray:
+    """A leitura (o índice dela em `br_exp_003.LEITURAS`) de cada candidata em cada uma de k simulações."""
+    condicoes = condicoes_do_lote(e, c, taxas_, k, reamostragens, semente)
+    return np.array([[e3.LEITURAS.index(e3.leitura(*map(bool, uma))) for uma in s] for s in condicoes])
 
 
 @dataclass(frozen=True)

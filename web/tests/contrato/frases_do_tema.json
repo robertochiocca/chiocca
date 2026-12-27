@@ -1,6 +1,7 @@
 {
- "sobre": "As únicas frases do site com a palavra do tema, uma por chave de web/lib/textos.ts (decisão de Roberto de 25/12/2026, CLAUDE.md, seção Conteúdo). Só a página inicial e a página Estado do Chiocca as usam. Nas saídas do produto (investigação, alertas, selos, PDFs e API), a palavra continua proibida.",
+ "sobre": "As únicas frases do site com a palavra do tema, uma por chave de web/lib/textos.ts (decisão de Roberto de 25/12/2026, CLAUDE.md, seção Conteúdo). Só a página inicial e a página Estado do Chiocca as usam. A página Como funciona (web/lib/como_funciona.json) diz a palavra só na frase de `como_funciona` (aprovada por Roberto em 26/12/2026). Nas saídas do produto (investigação, alertas, selos, PDFs e API), a palavra continua proibida.",
  "paginas": ["app/page.tsx", "app/estado-do-chiocca/page.tsx"],
+ "como_funciona": { "pt": "um alerta não prova fraude", "en": "an alert does not prove fraud" },
  "pt": {
   "busca_tema": "Pesquisa em detecção de fraude contábil nas companhias abertas brasileiras.",
   "estado_e": "O Chiocca é um projeto de pesquisa em detecção de fraude contábil nas companhias abertas brasileiras, com os dados abertos da CVM.",

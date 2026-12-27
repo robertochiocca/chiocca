@@ -1,0 +1,219 @@
+{
+ "id": "US-EXP-011",
+ "versao": 1,
+ "sequencia": 9,
+ "rotulo": {
+  "pt": "exploratório, não registrado",
+  "en": "exploratory, not registered"
+ },
+ "classificacao": {
+  "pt": "exploratório",
+  "en": "exploratory"
+ },
+ "titulo": {
+  "pt": "o índice de pesos iguais, medido uma vez nos EUA",
+  "en": "the equal-weights index, measured once in the US"
+ },
+ "objetivo": {
+  "pt": "Medir, uma vez só, se o índice de pesos iguais acha melhor que o endividamento as empresa-anos dos EUA em que a companhia depois avisa que um balanço publicado não vale mais (o desfecho do estudo dos EUA: o 8-K com o item 4.02 nos 12 meses depois do corte). O índice é o que o BR-EXP-008 congelou, com as constantes dos EUA que já estão no arquivo. Nada é reajustado. O desenho é de Roberto, de 26/12/2026.",
+  "en": "Measure, only once, whether the equal-weights index finds better than leverage the US company-years in which the company later says that a published balance sheet is no longer reliable (the outcome of the US study: the 8-K with item 4.02 within 12 months after the cutoff). The index is the one BR-EXP-008 froze, with the US constants already in the file. Nothing is readjusted. The design is Roberto's, of 2026-12-26."
+ },
+ "hipotese": {
+  "pt": "Hipótese do agente, escrita depois da simulação e antes de rodar: o mais provável é “não acrescenta”. (1) O R2a, que é quase o ingrediente dos fornecedores, já ficou no meio do caminho nestes exercícios: nos 5% do topo, a DR dentro dos decis teve o limite inferior em +1,18 p.p., mas a diferença para a alavancagem, em -0,24 p.p. (US-EXP-006 v2). Com a C1 aconteceu o mesmo. A condição difícil é a primeira. (2) O ingrediente dos juros é maior que zero em só 4.486 das 16.723 empresa-anos com nota. (3) Pela simulação, mesmo que quem está na lista tivesse o dobro da taxa dos outros, “acrescenta” sairia em 5,3% das vezes.",
+  "en": "The agent's hypothesis, written after the simulation and before running: the most likely reading is “does not add”. (1) R2a, which is almost the payables ingredient, already stopped halfway in these fiscal years: in the top 5%, the RD within the deciles had its lower bound at +1.18 pp, but the difference from leverage, at -0.24 pp (US-EXP-006 v2). The same happened with C1. The hard condition is the first one. (2) The interest ingredient is above zero in only 4,486 of the 16,723 company-years with a score. (3) By the simulation, even if those on the list had twice the rate of the others, “adds” would come out in 5.3% of the cases."
+ },
+ "universo": {
+  "pt": "As 16.894 empresa-anos avaliadas pelo v1 nos exercícios de 2018 a 2024, de 3.924 companhias, com 309 positivas, como no US-EXP-005 e no US-EXP-006. O desfecho é o do estudo dos EUA, sem mudança. O exercício de 2017 é o intervalo entre o aprendizado (2011 a 2016) e a medida, e fica fora. Os de 2025 em diante continuam fechados.",
+  "en": "The 16,894 company-years evaluated by v1 in fiscal years 2018 to 2024, from 3,924 companies, with 309 positives, as in US-EXP-005 and US-EXP-006. The outcome is that of the US study, unchanged. Fiscal year 2017 is the gap between the learning (2011 to 2016) and the measure, and stays out. Those from 2025 on remain closed."
+ },
+ "usa_desfecho": true,
+ "usa_aaer": false,
+ "exercicios": {
+  "de": 2018,
+  "ate": 2024
+ },
+ "linhas_de_base": [
+  {
+   "pt": "A que decide: a alavancagem (passivo total ÷ ativo total), pela função congelada `secundaria.ordem_da_regra_boba`, com uma lista do mesmo tamanho em cada exercício.",
+   "en": "The one that decides: leverage (total liabilities ÷ total assets), by the frozen function `secundaria.ordem_da_regra_boba`, with a list of the same size in each fiscal year."
+  },
+  {
+   "pt": "Só como descrição: o R2a, a C1 e o v1, com o mesmo tamanho de lista em cada exercício, cada um na ordem em que o US-EXP-006 v2 o mediu.",
+   "en": "Only as description: R2a, C1 and v1, with the same list size in each fiscal year, each in the order in which US-EXP-006 v2 measured it."
+  },
+  {
+   "pt": "Só como descrição: o índice sem a parcela dos fornecedores, para ver se ele é só o R2a com outro nome.",
+   "en": "Only as description: the index without the payables part, to see whether it is just R2a under another name."
+  },
+  {
+   "pt": "Só como descrição: um sorteio do mesmo tamanho. Os acertos esperados são a soma, nos sete exercícios, do tamanho da lista vezes a taxa do desfecho (conta exata, sem semente).",
+   "en": "Only as description: a random draw of the same size. The expected hits are the sum, over the seven fiscal years, of the list size times the outcome rate (exact calculation, no seed)."
+  }
+ ],
+ "metricas": [
+  {
+   "pt": "Condição 1: a precisão da lista do índice menos a da lista da alavancagem. É pareada: as duas são medidas nas mesmas companhias sorteadas.",
+   "en": "Condition 1: the precision of the index's list minus that of the leverage list. It is paired: both are measured in the same resampled companies."
+  },
+  {
+   "pt": "Condição 2: a DR da lista do índice dentro dos decis de alavancagem. Em cada decil, é a taxa do desfecho de quem está na lista menos a de quem não está; os decis entram pelo tamanho.",
+   "en": "Condition 2: the RD of the index's list within the leverage deciles. In each decile, it is the outcome rate of those on the list minus that of those off it; the deciles are weighted by their size."
+  },
+  {
+   "pt": "Só como descrição: os acertos, a precisão e quantas vezes a taxa de base de cada ordenação; a DR da lista do índice dentro dos decis de ROA e de crescimento das vendas; os 5% do topo do período inteiro, com a medida do US-EXP-005 e do US-EXP-006 v2; e a cobertura de cada ingrediente.",
+   "en": "Only as description: the hits, the precision and how many times the base rate of each ranking; the RD of the index's list within the deciles of ROA and of sales growth; the top 5% of the whole period, with the measure of US-EXP-005 and US-EXP-006 v2; and the coverage of each ingredient."
+  }
+ ],
+ "parametros": [
+  {
+   "pt": "A lista: ⌈10% × n⌉ em cada exercício, 1.692 empresa-anos no total. Os 5% do topo do período: ⌈5% × 16.894⌉ = 845.",
+   "en": "The list: ⌈10% × n⌉ in each fiscal year, 1,692 company-years in all. The top 5% of the period: ⌈5% × 16,894⌉ = 845."
+  },
+  {
+   "pt": "O limite inferior: o percentil 5 do bootstrap por companhia (a função congelada `secundaria.bootstrap_por_companhia`), isto é, unilateral de 95%, com 10.000 reamostragens e a semente 20270430, como no US-EXP-005 e no US-EXP-006 v2.",
+   "en": "The lower bound: the 5th percentile of the bootstrap by company (the frozen function `secundaria.bootstrap_por_companhia`), that is, one-sided 95%, with 10,000 resamples and seed 20270430, as in US-EXP-005 and US-EXP-006 v2."
+  },
+  {
+   "pt": "Os decis: 10, dentro de cada exercício, por `us_exp_005.decis`. A empresa-ano sem o valor fica fora deles e é contada.",
+   "en": "The deciles: 10, within each fiscal year, by `us_exp_005.decis`. The company-year without the value stays out of them and is counted."
+  }
+ ],
+ "limites": [
+  {
+   "pt": "O que enfraquece a medida: o R2a, o TATA e o DSRI já foram medidos nestes exercícios, e o índice tem ingredientes parecidos. Por isso o resultado é exploratório, e só os exercícios de 2025 em diante podem confirmar.",
+   "en": "What weakens the measure: R2a, TATA and DSRI were already measured in these fiscal years, and the index has similar ingredients. That is why the result is exploratory, and only the fiscal years from 2025 on can confirm."
+  },
+  {
+   "pt": "Nos EUA, os juros contam zero por falta de conta em 11.720 das 16.723 empresa-anos com nota, e o caixa que não rende conta zero em todas. Na prática, para a maioria das companhias, o índice tem no máximo quatro ingredientes.",
+   "en": "In the US, interest counts zero for lack of an account in 11,720 of the 16,723 company-years with a score, and cash that yields nothing counts zero in all. In practice, for most companies, the index has at most four ingredients."
+  },
+  {
+   "pt": "Não acrescentar não prova que a ligação não existe. A simulação diz com que frequência este teste acharia uma ligação de cada tamanho.",
+   "en": "Not adding does not prove that there is no link. The simulation says how often this test would find a link of each size."
+  },
+  {
+   "pt": "A DR descreve associação, não causa. O desfecho é a companhia avisar que um balanço publicado não vale mais; a falta dele não prova que não houve problema. Um alerta não é acusação. Nada disto vale para o Brasil.",
+   "en": "The RD describes association, not cause. The outcome is the company saying that a published balance sheet is no longer reliable; its absence does not prove there was no problem. An alert is not an accusation. None of this carries over to Brazil."
+  }
+ ],
+ "semente": 20270430,
+ "reamostragens": 10000,
+ "entradas": {
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64"
+ },
+ "decisoes": [
+  {
+   "tema": {
+    "pt": "O índice",
+    "en": "The index"
+   },
+   "decisao": {
+    "pt": "O arquivo `docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json`, SHA-256 a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c, na versão de pesos iguais. São seis quantias que destoam do resto do balanço, sobre o ativo médio, nunca abaixo de zero: juros, fornecedores, recebíveis, estoques, resto do lucro e caixa que não rende. Cada uma para no percentil 99 e é dividida pelo desvio-padrão, os dois de 2011 a 2016 nos EUA e já no arquivo. A nota é a soma. O caixa que não rende conta zero nos EUA. As contas são as do aprendizado (`para_o_br_exp_008.calcula`), sem mudar nenhuma linha.",
+    "en": "The file `docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json`, SHA-256 a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c, in the equal-weights version. It has six amounts that are out of line with the rest of the balance sheet, over average assets, never below zero: interest, payables, receivables, inventories, rest of earnings and cash that yields nothing. Each one stops at the 99th percentile and is divided by the standard deviation, both from 2011 to 2016 in the US and already in the file. The score is the sum. Cash that yields nothing counts zero in the US. The calculations are those of the learning (`para_o_br_exp_008.calcula`), with no line changed."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Quando falta uma conta",
+    "en": "When an account is missing"
+   },
+   "decisao": {
+    "pt": "Como no BR-EXP-008: o ingrediente conta zero, e a empresa-ano continua na medida. Sem lucro líquido, caixa das operações ou ativo, não há nota: a empresa-ano conta no exercício, mas nunca entra na lista do índice.",
+    "en": "As in BR-EXP-008: the ingredient counts zero, and the company-year stays in the measure. Without net income, operating cash flow or assets, there is no score: the company-year counts in the fiscal year, but never enters the index's list."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A lista",
+    "en": "The list"
+   },
+   "decisao": {
+    "pt": "Em cada exercício, os 10% com a maior nota. No empate, a maior alavancagem e depois o menor CIK.",
+    "en": "In each fiscal year, the 10% with the highest score. On a tie, the highest leverage and then the lowest CIK."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As duas condições e a leitura",
+    "en": "The two conditions and the reading"
+   },
+   "decisao": {
+    "pt": "(1) A precisão da lista do índice menos a da alavancagem, com o limite inferior acima de zero. (2) A DR da lista dentro dos decis de alavancagem, com o limite inferior acima de zero. Só com as duas a leitura é “acrescenta”. Em qualquer outro caso, é “não acrescenta”. Nenhum outro número muda a leitura.",
+    "en": "(1) The precision of the index's list minus that of leverage, with the lower bound above zero. (2) The RD of the list within the leverage deciles, with the lower bound above zero. Only with both is the reading “adds”. In any other case, it is “does not add”. No other number changes the reading."
+   }
+  },
+  {
+   "tema": {
+    "pt": "O que o desenho não dizia",
+    "en": "What the design did not say"
+   },
+   "decisao": {
+    "pt": "Escolhas do agente, escritas antes de rodar; nenhuma muda o que Roberto fixou. (a) Os 10% são arredondados para cima, como nas outras fichas. (b) Na precisão, as duas listas são refeitas em cada reamostragem, exercício por exercício; na DR, a lista e os decis ficam fixos. É o que o US-EXP-005 e o US-EXP-006 v2 fizeram com os 5% do topo. (c) As outras ordenações usam o desempate que tinham no US-EXP-006 v2. (d) Os 5% do topo são os do período inteiro, como naquelas fichas. Só o índice é medido de novo: o R2a, a C1, o v1 e a alavancagem entram com os números já publicados. (e) “Sem os fornecedores” tira só a parcela deles da soma: os estoques e o resto do lucro continuam como no arquivo congelado, que desconta os fornecedores nas contas deles. (f) O ROA e o crescimento das vendas são os do US-EXP-009.",
+    "en": "The agent's choices, written before running; none changes what Roberto fixed. (a) The 10% are rounded up, as in the other cards. (b) In the precision, both lists are redone in each resample, fiscal year by fiscal year; in the RD, the list and the deciles stay fixed. This is what US-EXP-005 and US-EXP-006 v2 did with the top 5%. (c) The other rankings use the tie-breaking they had in US-EXP-006 v2. (d) The top 5% is that of the whole period, as in those cards. Only the index is measured anew: R2a, C1, v1 and leverage enter with the numbers already published. (e) “Without payables” removes only their part from the sum: inventories and rest of earnings stay as in the frozen file, which nets payables out in their calculations. (f) ROA and sales growth are those of US-EXP-009."
+   }
+  },
+  {
+   "tema": {
+    "pt": "As conferências antes de medir",
+    "en": "The checks before measuring"
+   },
+   "decisao": {
+    "pt": "O SHA-256 do índice; o universo e as DR registradas do estudo; as empresa-anos, as positivas e as que têm o R2a em cada exercício; e os 5% do topo do R2a, da C1, do v1 e da alavancagem, refeitos aqui, iguais aos do US-EXP-006 v2 também nos limites inferiores. Se uma falhar, nada é medido e vai a Roberto.",
+    "en": "The SHA-256 of the index; the universe and the registered RDs of the study; the company-years, the positives and those with R2a in each fiscal year; and the top 5% of R2a, C1, v1 and leverage, redone here, equal to those of US-EXP-006 v2 also in the lower bounds. If one fails, nothing is measured and it goes to Roberto."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A simulação, feita antes desta ficha",
+    "en": "The simulation, done before this card"
+   },
+   "decisao": {
+    "pt": "`docs/laboratorio/simulacoes/US-EXP-011-v1.json`, feita pelo código do commit `dc83108c7d18`. As notas, as listas e os decis são de verdade; o desfecho é sorteado, pelas taxas já publicadas de cada exercício e de cada decil de alavancagem. A coluna do desfecho não é lida. Em cada caso, são 2.000 desfechos sorteados e 1.000 reamostragens. A leitura “acrescenta” sairia em 0,0% das vezes se quem está na lista tivesse a mesma taxa dos outros, em 5,3% com o dobro e em 59,3% com o triplo. Se o desfecho se repetir nas mesmas companhias tanto quanto o histórico de 4.02 permite (1,81 vez a taxa média), são 0,0%, 6,3% e 58,5%. A condição difícil é a primeira: com o dobro da taxa e sem repetição, a segunda é cumprida em 98,9% das vezes, e a primeira, em 5,3%.",
+    "en": "`docs/laboratorio/simulacoes/US-EXP-011-v1.json`, made by the code of commit `dc83108c7d18`. The scores, the lists and the deciles are real; the outcome is drawn, by the rates already published for each fiscal year and each leverage decile. The outcome column is not read. In each case, there are 2,000 drawn outcomes and 1,000 resamples. The reading “adds” would come out in 0.0% of the cases if those on the list had the same rate as the others, in 5.3% with twice the rate and in 59.3% with three times. If the outcome repeats in the same companies as much as the history of 4.02 allows (1.81 times the average rate), they are 0.0%, 6.3% and 58.5%. The hard condition is the first one: with twice the rate and no repetition, the second is met in 98.9% of the cases, and the first, in 5.3%."
+   }
+  },
+  {
+   "tema": {
+    "pt": "Roda uma vez, e o que vem depois",
+    "en": "It runs once, and what comes next"
+   },
+   "decisao": {
+    "pt": "O código foi enviado e testado só com dados inventados antes desta ficha. Se a leitura for “acrescenta”, uma proposta curta diz como o índice entraria no rascunho da confirmação, sem mudar o rascunho, e Roberto decide até 26/02/2027. Se não for, ele não entra. Nos dois casos, nada muda no Brasil, no README, no site nem na API.",
+    "en": "The code was sent and tested only with invented data before this card. If the reading is “adds”, a short proposal says how the index would enter the draft of the confirmation, without changing the draft, and Roberto decides by 2027-02-26. If it is not, it does not enter. In both cases, nothing changes in Brazil, in the README, on the site or in the API."
+   }
+  },
+  {
+   "tema": {
+    "pt": "A saída",
+    "en": "The output"
+   },
+   "decisao": {
+    "pt": "Só agregados, com a máscara: de 1 a 4 aparece como “menos de 5”, também quando o número sairia por diferença. Nenhum acerto por exercício e nenhuma lista de companhias, nem no log. A tabela por empresa-ano, sem o desfecho, fica fora do Git e vai no mesmo dia para o repositório privado.",
+    "en": "Aggregates only, with the mask: from 1 to 4 appears as “fewer than 5”, also when the number could be found by subtraction. No hits by fiscal year and no list of companies, not even in the log. The table by company-year, without the outcome, stays out of Git and goes to the private repository the same day."
+   }
+  }
+ ],
+ "ambiente": {
+  "python": "3.13",
+  "lock_sha256": "86cae631e337d1bf1e9388acbc87e93db22098ccb267e58c489938a29e39b148"
+ },
+ "aprovacao": {
+  "data": "2026-12-26",
+  "mensagem": {
+   "pt": "o item 3 da mensagem, com estas palavras: “Desenho aprovado. Escreva a ficha, envie e depois rode. Se esse número já existir, use o próximo livre. a) O que é medido: o índice congelado no BR-EXP-008 (SHA-256 a694fe23…), na versão de pesos iguais, com as constantes dos EUA que já estão no arquivo. Nada é reajustado. O caixa que não rende continua contando zero nos EUA. b) Dados: as 16.894 empresa-anos avaliadas de 2018 a 2024, com o desfecho do estudo dos EUA, sem mudança. O exercício de 2017 fica fora. Os de 2025 em diante continuam fechados. c) Lista: em cada exercício, os 10% com a maior nota; no empate, a maior alavancagem e depois o menor CIK. Os 5% do topo saem só como descrição, para comparar com o US-EXP-005 e o US-EXP-006. d) Duas condições, com o mesmo limite inferior do US-EXP-005 e do US-EXP-006 versão 2: (1) a precisão menos a da ordenação pela alavancagem, pareada, com o limite inferior acima de zero; (2) a DR dentro dos decis de alavancagem, com o limite inferior acima de zero. Só com as duas a leitura é “acrescenta”. Em qualquer outro caso, é “não acrescenta”. e) Só como descrição: quantos um sorteio acertaria; o R2a, a C1 e o v1 com o mesmo orçamento; o índice sem o ingrediente dos fornecedores, para ver se ele é só o R2a com outro nome; a DR dentro dos decis de ROA e de crescimento das vendas; e a cobertura de cada ingrediente. f) Escreva na ficha o que enfraquece a medida: o R2a, o TATA e o DSRI já foram medidos nesses exercícios, e o índice tem ingredientes parecidos. Por isso o resultado é exploratório, e só os exercícios de 2025 em diante podem confirmar. g) Antes de rodar: a simulação da chance de cada leitura, com as taxas já publicadas e sem ler o desfecho por empresa; o código enviado e testado só com dados inventados; a ficha enviada. Roda uma vez. h) Depois: se a leitura for “acrescenta”, escreva uma proposta curta de como o índice entraria no rascunho da confirmação, sem mudar o rascunho. Eu decido até 26/02/2027. Se não for, ele não entra. Nos dois casos, nada muda no Brasil, no README, no site nem na API.”",
+   "en": "item 3 of the message, in these words (translated): “Design approved. Write the card, send it and then run it. If this number already exists, use the next free one. a) What is measured: the index frozen in BR-EXP-008 (SHA-256 a694fe23…), in the equal-weights version, with the US constants already in the file. Nothing is readjusted. Cash that yields nothing keeps counting zero in the US. b) Data: the 16,894 company-years evaluated from 2018 to 2024, with the outcome of the US study, unchanged. Fiscal year 2017 stays out. Those from 2025 on remain closed. c) List: in each fiscal year, the 10% with the highest score; on a tie, the highest leverage and then the lowest CIK. The top 5% comes out only as description, to compare with US-EXP-005 and US-EXP-006. d) Two conditions, with the same lower bound as US-EXP-005 and US-EXP-006 version 2: (1) the precision minus that of the ranking by leverage, paired, with the lower bound above zero; (2) the RD within the leverage deciles, with the lower bound above zero. Only with both is the reading “adds”. In any other case, it is “does not add”. e) Only as description: how many a random draw would hit; R2a, C1 and v1 with the same budget; the index without the payables ingredient, to see whether it is just R2a under another name; the RD within the deciles of ROA and of sales growth; and the coverage of each ingredient. f) Write in the card what weakens the measure: R2a, TATA and DSRI were already measured in these fiscal years, and the index has similar ingredients. That is why the result is exploratory, and only the fiscal years from 2025 on can confirm. g) Before running: the simulation of the chance of each reading, with the rates already published and without reading the outcome by company; the code sent and tested only with invented data; the card sent. It runs once. h) Afterwards: if the reading is “adds”, write a short proposal of how the index would enter the draft of the confirmation, without changing the draft. I decide by 2027-02-26. If it is not, it does not enter. In both cases, nothing changes in Brazil, in the README, on the site or in the API.”"
+  }
+ },
+ "emendas": [
+  {
+   "data": "2026-12-26",
+   "mensagem": {
+    "pt": "Item 1c da segunda mensagem de Roberto da noite de 26/12/2026. No item “Roda uma vez, e o que vem depois”, a ficha diz que o código foi testado só com dados inventados. Antes dela, os dados de verdade também passaram por ele, sem o desfecho, duas vezes: num ensaio, que calculou os ingredientes, as notas e as listas para ver se as contas corriam, e na simulação, que a ficha já conta. O desfecho só foi lido na execução. Nenhum número muda, e a frase original fica na ficha.",
+    "en": "Item 1c of Roberto's second message of the evening of 2026-12-26. In the item “It runs once, and what comes next”, the card says that the code was tested only with invented data. Before the card, the real data also went through it, without the outcome, twice: in a rehearsal, which calculated the ingredients, the scores and the lists to see whether the calculations ran, and in the simulation, which the card already describes. The outcome was only read in the run. No number changes, and the original sentence stays in the card."
+   },
+   "entradas": {},
+   "so_texto": true
+  }
+ ]
+}

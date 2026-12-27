@@ -96,6 +96,24 @@ test("textos em PT e EN com as mesmas chaves e, com a palavra 'fraude', só as f
   assert.match(t, /fraude_confirmada: "Irregularity admitted by the company"/);
 });
 
+test('"Como funciona": no menu e na página inicial, sem passar pela API, e com a palavra só na frase aprovada', () => {
+  // Aprovada por Roberto em 26/12/2026. O texto vem de lib/como_funciona.json (chiocca/v2/como_funciona.py).
+  const { como_funciona: frase } = JSON.parse(fonte("tests/contrato/frases_do_tema.json"));
+  const { texto, fonte: linha } = JSON.parse(fonte("lib/como_funciona.json"));
+  for (const i of ["pt", "en"]) {
+    const tudo = JSON.stringify([texto[i], linha[i]]);
+    assert.ok(tudo.toLowerCase().includes(frase[i]), i);
+    assert.ok(!/fraude|fraud|suspeit|suspect/i.test(tudo.replace(new RegExp(frase[i], "gi"), "")), i);
+  }
+  const topo = fonte("components/Topo.tsx");
+  assert.equal([...topo.matchAll(/href="\/como-funciona"/g)].length, 2, "no menu do computador e no do celular");
+  assert.match(topo, /startsWith\("\/como-o-motor"\)/, "o item de Como o motor foi testado não acende nela");
+  assert.match(fonte("app/page.tsx"), /href="\/como-funciona">\{t\.nav_como_funciona\}/);
+  const pagina = fonte("app/como-funciona/page.tsx");
+  assert.ok(!/@\/lib\/api/.test(pagina), "a página não pede nada à API");
+  assert.ok(!/como-funciona|como_funciona/.test(fonte("lib/api.ts")));
+});
+
 test("documentos gerados que o produto linka, sem 'fraude' (complemento do BR-02, decisão de Roberto de 30/11/2026)", () => {
   // Os documentos de "Como o motor foi testado" (chiocca/v2/api.py, como_o_motor_foi_testado), gerados por script.
   const documentos = ["docs/ficha-do-motor.md", "docs/en/engine-card.md", "docs/resumo.md", "docs/summary.md",

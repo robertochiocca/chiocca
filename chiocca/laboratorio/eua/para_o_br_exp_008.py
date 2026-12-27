@@ -15,7 +15,7 @@ exercício, têm de ser as dos resultados já publicados (`publicado`); senão, 
 from __future__ import annotations
 
 import json
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -40,15 +40,16 @@ RESULTADOS = RAIZ / "docs" / "laboratorio" / "resultados"
 POSITIVAS, COM_R2A = RESULTADOS / "PODER-ALERTA-v2.json", RESULTADOS / "US-EXP-006-v2.json"
 
 
-def publicado() -> dict[str, dict[str, int]]:
-    """Por exercício do aprendizado: as empresa-anos e as positivas (PODER-ALERTA-v2) e as que têm o R2a
-    (US-EXP-006 v2)."""
+def publicado(exercicios: Iterable[int] = EXERCICIOS) -> dict[str, dict[str, int]]:
+    """Por exercício (os do aprendizado, salvo se forem pedidos outros): as empresa-anos e as positivas
+    (PODER-ALERTA-v2) e as que têm o R2a (US-EXP-006 v2)."""
+    pedidos = set(exercicios)
     p = json.loads(POSITIVAS.read_text(encoding="utf-8"))["efeitos_por_exercicio"]["celulas"]
     c = json.loads(COM_R2A.read_text(encoding="utf-8"))["cobertura"]["por_exercicio"]["celulas"]
     r2a = {x["exercicio"]: x["R2a"] for x in c}
     return {str(x["exercicio"]): {"empresa_anos": x["empresa_anos"], "positivas": x["positivas"],
                                   "r2a": r2a[x["exercicio"]]}
-            for x in p if x["exercicio"] in EXERCICIOS}  # fmt: skip
+            for x in p if x["exercicio"] in pedidos}  # fmt: skip
 
 
 def origem_da_tabela() -> Path:

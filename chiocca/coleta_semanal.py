@@ -6,15 +6,22 @@ O job (`.github/workflows/coleta-semanal.yml`) só olha o cabeçalho de cada arq
 e não usa o repositório privado. O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem
 pessoa. A CVM costuma refazer os arquivos dos últimos anos no domingo; o job roda na segunda-feira.
 
-No começo de cada sessão, o agente lê o último resumo e baixa o que mudou, com data e SHA-256, no mesmo dia, pelo mesmo
-código dos outros downloads (`chiocca.dados.guarda`): o original no privado e, só da DFP, do ITR e do FCA até 2023, a
-versão sem nomes no `dados-brutos`. De 2024 em diante, o arquivo é guardado sem abrir. A coleta só avisa e guarda: não
-calcula sinal, não cruza nada e não escreve ficha.
+No começo de cada sessão, o agente lê o último resumo e guarda o que mudou, com data e SHA-256, no mesmo dia, pelo mesmo
+código dos outros downloads (`chiocca.dados.guarda`). Tudo fica só no privado, e nenhum arquivo é aberto; no
+`dados-brutos` entra só a linha com a data e o SHA-256. A regra de quando guardar (decisão de Roberto de 26/12/2026):
+
+- a DFP e o ITR dos dois exercícios mais recentes, quando mudarem, a cada duas semanas. A CVM só mantém a última versão
+  de cada um, e as cópias vão mostrar correções que hoje somem. Toda semana, com o resto, passaria de 5 GB por ano, e
+  a decisão manda guardar a cada duas nesse caso;
+- os outros, quando mudarem, uma vez por mês do calendário;
+- o que ainda não tem cópia, na hora.
+
+A coleta só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
 
 Uso:
   python -m chiocca.coleta_semanal olhar --manifesto dados-brutos/manifesto.csv [--anterior JSON] [--saida PASTA]
   python -m chiocca.coleta_semanal ultimo                                            # o resumo da última execução
-  python -m chiocca.coleta_semanal guardar --dados-brutos PASTA --privados CLONE     # baixa o que ele diz que mudou
+  python -m chiocca.coleta_semanal guardar --dados-brutos PASTA --privados CLONE     # guarda o que mudou, pela regra
 """
 
 from __future__ import annotations
@@ -29,7 +36,7 @@ import urllib.error
 import urllib.request
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
@@ -52,7 +59,11 @@ SEM_RESPOSTA = "que não responderam"
 FORA = "ainda não publicados"
 IGUAL = "iguais à última cópia guardada"
 COM_NOMES = (TAMANHO, DATA, SEM_COPIA, SAIU, SEM_RESPOSTA)  # os outros dois só têm a contagem
-A_GUARDAR = (TAMANHO, DATA, SEM_COPIA)
+MUDARAM = (TAMANHO, DATA, SEM_COPIA)
+
+DOS_RECENTES, EXERCICIOS_RECENTES = ("dfp", "itr"), 2
+INTERVALO = timedelta(days=14)
+ARQUIVO = re.compile(r"((dfp|itr|fca|fre|ipe)_cia_aberta_([0-9]{4})\.zip)")
 
 
 @dataclass(frozen=True)
@@ -73,6 +84,10 @@ def enderecos(hoje: date) -> list[str]:
         for tipo, primeiro in PRIMEIRO_ANO.items()
         for ano in range(primeiro, hoje.year + 1)
     ]
+
+
+def _agora() -> datetime:
+    return datetime.now(timezone.utc).replace(microsecond=0)
 
 
 def _hora(texto: str) -> datetime:
@@ -184,15 +199,44 @@ def resumo(
     return "\n".join(linhas), {"lido_em": _iso(agora), "conjuntos": sorted(hoje)}
 
 
-def a_guardar(texto: str) -> list[str]:
-    """Os endereços dos arquivos que o resumo diz que mudaram ou que não têm cópia guardada."""
+def que_mudaram(texto: str, copias: Mapping[str, Copia] | None = None) -> list[str]:
+    """Os endereços dos arquivos que o resumo diz que mudaram ou que não têm cópia guardada, menos os guardados depois
+    dele: a cópia deles já traz a mudança."""
+    olhado = re.search(r"^olhado em (\S+Z),", texto, re.MULTILINE)
+    if olhado is None:
+        raise SystemExit("coleta semanal: o resumo não diz quando os arquivos foram olhados")
     out, dentro = [], False
     for linha in texto.splitlines():
         if not linha.startswith("  "):
-            dentro = any(linha.startswith(f"arquivos {s}: ") for s in A_GUARDAR)
-        elif dentro and (m := re.match(r"  ((dfp|itr|fca|fre|ipe)_cia_aberta_[0-9]{4}\.zip)", linha)):
+            dentro = any(linha.startswith(f"arquivos {s}: ") for s in MUDARAM)
+        elif dentro and (m := ARQUIVO.match(linha, 2)):
             out.append(f"{BASE}/DOC/{m.group(2).upper()}/DADOS/{m.group(1)}")
-    return out
+    return [u for u in out if u not in (copias or {}) or (copias or {})[u][1] < _hora(olhado.group(1))]
+
+
+def mais_recentes(urls: Iterable[str]) -> set[str]:
+    """A DFP e o ITR dos dois exercícios mais recentes entre os arquivos que a CVM já publicou."""
+    por: dict[str, dict[int, str]] = {}
+    for url in urls:
+        if (m := ARQUIVO.fullmatch(url.rsplit("/", 1)[1])) and m.group(2) in DOS_RECENTES:
+            por.setdefault(m.group(2), {})[int(m.group(3))] = url
+    return {anos[a] for anos in por.values() for a in sorted(anos)[-EXERCICIOS_RECENTES:]}
+
+
+def a_guardar(mudaram: Sequence[str], copias: Mapping[str, Copia], agora: datetime) -> list[str]:
+    """Dos arquivos que mudaram, os que são guardados agora: a DFP e o ITR dos dois exercícios mais recentes, se a
+    última cópia tem duas semanas; os outros, se a última cópia não é deste mês; e os que não têm cópia."""
+    recentes = mais_recentes([*copias, *mudaram])
+
+    def agora_vai(url: str) -> bool:
+        if url not in copias:
+            return True
+        ultima = copias[url][1].date()
+        if url in recentes:
+            return agora.date() - ultima >= INTERVALO
+        return (ultima.year, ultima.month) != (agora.year, agora.month)
+
+    return [u for u in mudaram if agora_vai(u)]
 
 
 # ---- o que a sessão faz ----
@@ -225,23 +269,27 @@ def guarda(
     agora: Callable[[], datetime] | None = None,
     espera: Callable[[float], None] = time.sleep,
 ) -> list[dict[str, str]]:
-    """Baixa e guarda cada arquivo na pasta do dia, com data e SHA-256, sem o copiar para a pasta de uso e sem abrir os
-    de 2024 em diante (`chiocca.dados.guarda`)."""
+    """Baixa e guarda cada arquivo no privado, na pasta do dia, com data e SHA-256, sem o abrir nem o copiar para a
+    pasta de uso (`chiocca.dados.guarda`)."""
     from chiocca import dados
 
     feitos = []
     for i, url in enumerate(urls):
         if i:
             espera(1)
-        feitos.append(dados.guarda(url, dados_brutos, baixa or dados._baixa, agora or dados._agora, privados))
+        feitos.append(dados.guarda(url, dados_brutos, baixa or dados._baixa, agora or dados._agora, privados,
+                                   com_a_sem_nomes=False))  # fmt: skip
         print(feitos[-1]["caminho"], feitos[-1]["sha256"], flush=True)
     return feitos
 
 
-def _olha(manifesto: Path, anterior: Path | None, saida: Path | None) -> int:
-    agora = datetime.now(timezone.utc).replace(microsecond=0)
+def _copias(manifesto: Path) -> dict[str, Copia]:
     with manifesto.open(encoding="utf-8", newline="") as f:
-        copias = guardadas(csv.DictReader(f))
+        return guardadas(csv.DictReader(f))
+
+
+def _olha(manifesto: Path, anterior: Path | None, saida: Path | None) -> int:
+    agora, copias = _agora(), _copias(manifesto)
     antes = anterior if anterior is not None and anterior.is_file() else RAIZ / PRIMEIRA_LISTA
     respostas = {url: cabecalho(url) for url in enderecos(agora.date())}
     texto, lista = resumo(respostas, copias, conjuntos_do_portal(), json.loads(antes.read_text("utf-8")), agora)
@@ -270,7 +318,13 @@ def main(argv: list[str] | None = None) -> int:
     if a.comando == "guardar":
         if a.dados_brutos is None or a.privados is None:
             ap.error("passe --dados-brutos e --privados")
-        guarda(a_guardar(texto), a.dados_brutos, a.privados)
+        copias = _copias(a.dados_brutos / "manifesto.csv")
+        mudaram = que_mudaram(texto, copias)
+        agora_vao = a_guardar(mudaram, copias, _agora())
+        esperam = [u for u in mudaram if u not in agora_vao]
+        print(f"mudaram e esperam a próxima vez: {len(esperam)}", *(f"  {u.rsplit('/', 1)[1]}" for u in esperam),
+              f"guardados agora: {len(agora_vao)}", sep="\n", flush=True)  # fmt: skip
+        guarda(agora_vao, a.dados_brutos, a.privados)
     return 0
 
 

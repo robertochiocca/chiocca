@@ -117,3 +117,17 @@ def test_a_contagem_soma_a_amostra_inteira_com_a_mascara() -> None:
     assert c["por_periodo"]["2010-2013"] == {"documentos": 60, "lidas": 60, "com_a_nota_de_partes_relacionadas": 60}
     assert c["por_periodo"]["2014-2018"] == {"documentos": 14, "lidas": 0, "com_a_nota_de_partes_relacionadas": 0}
     assert not re.search(r"cd_cvm|cnpj|denominacao|num_doc", json.dumps(c))
+
+
+@pytest.mark.parametrize(
+    ("pagina", "frase"),
+    [
+        ("docs/dados-novos.md", "Em 26/12/2026, depois dele, Roberto decidiu não baixar mais notas."),
+        ("docs/en/new-data.md", "On 2026-12-26, after it, Roberto decided to download no more notes."),
+        ("docs/roadmap.md", "Em 26/12/2026, Roberto decidiu não baixar mais notas explicativas"),
+        ("docs/en/roadmap.md", "On 2026-12-26, Roberto decided to download no more notes to the statements"),
+    ],
+)
+def test_nenhuma_outra_nota_e_baixada(pagina: str, frase: str) -> None:
+    """Item 5 da mensagem de Roberto de 26/12/2026: "Não baixe mais."."""
+    assert frase in (RAIZ / pagina).read_text(encoding="utf-8")

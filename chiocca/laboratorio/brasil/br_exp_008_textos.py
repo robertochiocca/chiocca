@@ -10,6 +10,7 @@ from typing import Any
 
 from chiocca.laboratorio.brasil import indice_de_pesos as ip
 from chiocca.laboratorio.brasil import medida_unica_textos as mt
+from chiocca.laboratorio.brasil import nota_dos_motivos
 from chiocca.laboratorio.brasil.br_exp_001_textos import _cabecalho, _i, _linha, _num, _pct
 from chiocca.laboratorio.brasil.br_exp_003_textos import acertos_esperados
 
@@ -359,7 +360,8 @@ def relatorio(res: Mapping[str, Any], lang: str) -> str:
     }  # fmt: skip
     r = RELATORIO[lang]
     return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
-                      *("- " + p.format(**n) for p in r["pontos"]), ""])  # fmt: skip
+                      *("- " + p.format(**n) for p in r["pontos"]),
+                      "- " + nota_dos_motivos.nota(res["id"], lang), ""])  # fmt: skip
 
 
 RELATORIO: dict[str, dict[str, Any]] = {

@@ -24,7 +24,7 @@ Chiocca exists to find accounting fraud. From here on: relentless in the search,
 | 6 | There were people's names in the history of `dados-brutos`. | Clean the history. | Clean. GitHub support still has to delete the old commits. |
 | 7 | Outsiders could not repeat the tests. | Tests pinned to the inventory's commit. | Done. |
 | 8 | The proof of the sealed lists depends on a Python environment that was not stored. | Store the environment and rehearse with study 1. | Stored in the private repository and rehearsed: 3,884 of 3,884 study 1 numbers equal, from these copies alone ([inventory](audit/raw-data-inventory.md)). |
-| 9 | There is too much process and nobody outside using it. | Fewer documents, autopsies of public cases and outside readers. | Roberto approved the first autopsy, of Americanas, for a preview and then for the official site, on 2026-12-25. The "How it works" page, for anyone who has never read a balance sheet, is in preview, awaiting his approval. |
+| 9 | There is too much process and nobody outside using it. | Fewer documents, autopsies of public cases and outside readers. | Roberto approved the first autopsy, of Americanas, for a preview and then for the official site, on 2026-12-25. The "How it works" page, for anyone who has never read a balance sheet, was approved by Roberto on 2026-12-26 and became a page of the site. |
 
 The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for v1.
 
@@ -37,11 +37,13 @@ The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for 
 - **Phase 4:** the US confirmation (the [result of the first study](us-results.md) is of 2026-11-29). Roberto reads until 2027-03-15; freeze and stamp until 2027-03-31.
 - **Phase 5, from March to 2027-05-15:** it was the one for engine v3 and the study 3 pre-registration, and it is left without them: no candidate of cards 003, 006 and 007 passed. By Roberto's decision of 2026-12-25, in that case v3 is not written, and no other outcome is sought in 2010 to 2022. What remains is the sealed list of fiscal year 2026 (phase 7) and the new fiscal years.
 - **Phase 6, from 2027-05-31:** the secondary evaluation of study 2, published however it comes out, with the exit rule applied.
-- **Phase 7, from June to December 2027:** the sealed list of fiscal year 2026 and the check of gate A of the metamorphosis.
+- **Phase 7, from May to December 2027:** the sealed list of fiscal year 2026, written from 2027-05-03 to 2027-05-07, before the first ITRs of 2027, which already show corrections; and, from June to December, the check of gate A of the metamorphosis. (The plan put the list from June on. Roberto asked for the date to be fixed on 2026-12-26.)
 - **From 2028 on:** one sealed list and one reading per year.
 - **No date:** the presentation to professors waits until Roberto is in college. The test with three people, planned for January 2027, left the plan (Roberto's decisions of 2026-12-25).
 
 ## Ideas without a date
+
+On 2026-12-26, Roberto decided to download no more notes to the statements: the ideas below that need more of them are parked.
 
 For the engine, always with a pre-registration:
 

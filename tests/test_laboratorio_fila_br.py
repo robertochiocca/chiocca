@@ -155,8 +155,9 @@ def test_as_copias_e_as_leituras_tem_o_sha_das_contagens(tmp_path: Path, monkeyp
 
 
 def test_as_duas_entradas_dos_eua_tem_o_sha_dos_registros_deles() -> None:
-    """O BR-EXP-008 aprende também com os EUA (decisão de Roberto de 25/12/2026, item 3d), e só ele. A reserva do Brasil
-    recusa essas entradas: quem as lê é a dos EUA."""
+    """O BR-EXP-008 aprende também com os EUA (decisão de Roberto de 25/12/2026, item 3d), e o BR-EXP-009 escolhe também
+    com eles (pedido de 26/12/2026); nenhuma outra ficha. A reserva do Brasil recusa essas entradas: quem as lê é a dos
+    EUA."""
     assert ficha_br.DOS_EUA == ("tabela_eua", "fsds") and set(ficha_br.DOS_EUA) < set(ficha_br.ENTRADAS_DE_FICHA)
     for e in ficha_br.DOS_EUA:
         assert ficha_br.sha_registrado(e) == procedencia.sha_registrado(e)
@@ -168,7 +169,8 @@ def test_as_duas_entradas_dos_eua_tem_o_sha_dos_registros_deles() -> None:
     def das_entradas(ident: str) -> list[str]:
         return [p for p in ficha_br.problemas_da_ficha({**com_os_eua, "id": ident}) if p.startswith("entradas")]
 
-    assert das_entradas("BR-EXP-007") and das_entradas(ficha_br.COM_OS_EUA) == []
+    assert das_entradas("BR-EXP-007") and ficha_br.COM_OS_EUA == ("BR-EXP-008", "BR-EXP-009")
+    assert [das_entradas(i) for i in ficha_br.COM_OS_EUA] == [[], []]
 
 
 def test_o_indice_congelado_tem_o_sha_do_resultado_do_br_exp_008(

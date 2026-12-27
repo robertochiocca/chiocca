@@ -17,6 +17,7 @@ import pytest
 
 from chiocca import enet_guardado, sem_nomes
 from chiocca.base import RAIZ
+from chiocca.formato import inteiro
 from chiocca.v2 import motor_v2_br12
 from chiocca.v2 import reproducao_manual as r
 from chiocca.v2.leitor import enet_documentos
@@ -699,3 +700,61 @@ def test_a_execucao_de_25_12_2026_esta_no_achado_como_no_log() -> None:
         br_03 = achados.read_text(encoding="utf-8").split("### BR-03 · ")[1].split("\n### ")[0]
         assert no_achado in br_03 and "job-manual-2026-12-25.log" in br_03
         assert no_reproduzir in reproduzir.read_text(encoding="utf-8")
+
+
+def test_a_execucao_de_27_12_2026_passou_inteira_e_esta_no_achado_como_no_log() -> None:
+    """A 7ª execução do job (run 20, item 6 da mensagem de Roberto de 26/12/2026): todos os passos passaram. O BR-03 e o
+    "como reproduzir" contam isso com os números do log guardado; as tabelas do estudo 1 e a contagem do BR-12 são as
+    do ensaio."""
+    auditoria = RAIZ / "docs" / "auditoria"
+    log = (auditoria / "job-manual-2026-12-27.log").read_text(encoding="utf-8")
+    ensaio = (auditoria / "ensaio-job-manual-2026-12-25.log").read_text(encoding="utf-8")
+    passos = re.findall(r"^== (\d+) .* · (\w+)$", log, re.M)
+    assert [int(n) for n, _ in passos] == [5, *range(7, 15), *range(17, 24)] and {s for _, s in passos} == {"success"}
+    resumo = json.loads(next(x for x in log.splitlines() if x.startswith('{"documentos"')))
+    [vieram] = map(int, re.findall(r"SHA-256 do inventário: (\d+)", log))
+    assert (resumo["falhas"], resumo["notas"] + resumo["relatorio"], 2 * resumo["documentos"]) == (0, vieram, vieram)
+    tabelas = _tabelas(log)
+    assert [len(t) for t in tabelas] == [14, 14, 14] and tabelas == _tabelas(ensaio)
+    sinais = [[int(x) for x in linha.split()] for linha in tabelas[2]]
+    nao_financeiras, financeiras = sum(x[-1] for x in sinais), sum(x[1] for x in sinais)
+
+    def br_12(texto: str) -> list[int]:
+        return [int(n) for n in re.findall(r'^ "(?:candidatas|com)_.*": (\d+),$', texto, re.M)]
+
+    assert len(br_12(log)) == 3 and br_12(log) == br_12(ensaio) and "nada fora do lacre" in log
+    conta = {k: int(n) for k, n in re.findall(r"^(PASSED|FAILED|ERROR|SKIPPED) (\d+)$", log, re.M)}
+    assert (conta["FAILED"], conta["ERROR"]) == (0, 0)
+    assert conta["SKIPPED"] == sum(map(int, re.findall(r"^SKIPPED \[(\d+)\]", log, re.M)))
+    n = {k: (inteiro(v, "pt"), inteiro(v, "en")) for k, v in {
+        "vieram": vieram, "nf": nao_financeiras, "f": financeiras, "passaram": conta["PASSED"],
+        "pulados": conta["SKIPPED"], **dict(zip(("cand", "dva", "dif"), br_12(log), strict=True))}.items()}  # fmt: skip
+    frases = {
+        "pt": (0, auditoria / "registro-de-achados.md", RAIZ / "docs" / "como-reproduzir.md",
+               ("Os {vieram} arquivos dos documentos do leitor vieram", "em %d passadas, todos com o SHA-256 da lista",
+                "({nf} empresa-anos não financeiras e {f} financeiras)",
+                "({cand} candidatas, {dva} com a DVA nos dois anos e {dif} com contas diferentes)",
+                "{passaram} passaram, {pulados} foram pulados com o motivo escrito e nenhum falhou"),
+               ("passou inteira no GitHub é a de 27/12/2026", "os {vieram} documentos do leitor vieram")),
+        "en": (1, RAIZ / "docs" / "en" / "audit" / "findings-register.md", RAIZ / "docs" / "en" / "how-to-reproduce.md",
+               ("The {vieram} files of the reader's documents came", "in %d passes, all with the SHA-256 of the list",
+                "({nf} non-financial company-years and {f} financial)",
+                "({cand} candidates, {dva} with the DVA in both years and {dif} with different accounts)",
+                "{passaram} passed, {pulados} were skipped with the reason written and none failed"),
+               ("passed entirely on GitHub is that of 2026-12-27", "the {vieram} reader documents came")),
+    }  # fmt: skip
+    for i, achados, reproduzir, no_achado, no_reproduzir in frases.values():
+        valores = {k: v[i] for k, v in n.items()}
+        br_03 = achados.read_text(encoding="utf-8").split("### BR-03 · ")[1].split("\n### ")[0]
+        (setima,) = [x for x in br_03.splitlines() if x.startswith(("  - **7ª execução**", "  - **7th run**"))]
+        assert "run 20, `8ecef48`" in setima and "job-manual-2026-12-27.log" in setima
+        for frase in no_achado:
+            pronta = (frase % resumo["passadas"] if "%d" in frase else frase).format(**valores)
+            assert pronta in setima, pronta
+        texto = reproduzir.read_text(encoding="utf-8")
+        for frase in no_reproduzir:
+            assert frase.format(**valores) in texto, frase
+        # nenhuma página da auditoria nem de como reproduzir diz mais que falta uma execução inteira
+        for pagina in (*achados.parent.glob("*.md"), reproduzir):
+            texto = pagina.read_text(encoding="utf-8")
+            assert "falta uma execução inteira" not in texto and "a whole run on GitHub is still" not in texto, pagina

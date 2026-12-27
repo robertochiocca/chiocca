@@ -1,5 +1,5 @@
-"""A prévia da página "Como funciona" (item 9 da decisão de Roberto de 25/12/2026): seis passos, um exemplo só, a
-Americanas, em linguagem de quem nunca leu um balanço, com todo número tirado dos arquivos versionados."""
+"""A página "Como funciona" do site (aprovada por Roberto em 26/12/2026): seis passos, um exemplo só, a Americanas, em
+linguagem de quem nunca leu um balanço, com todo número tirado dos arquivos versionados."""
 
 from __future__ import annotations
 
@@ -11,13 +11,13 @@ from typing import Any
 
 import pytest
 
-from chiocca.v2 import autopsia_pagina, estado
+from chiocca.base import RAIZ
+from chiocca.v2 import api, autopsia_pagina, estado, texto_em_blocos
 from chiocca.v2 import como_funciona as cf
 from tests.test_v2_docs import numeros
 
 N: dict[str, Any] = cf.numeros()
 TEXTO = {lang: cf.texto(N, lang) for lang in ("pt", "en")}
-PAGINA = {lang: cf.pagina(N, lang) for lang in ("pt", "en")}
 SITE = "https://robertochiocca.github.io/chiocca/"
 
 
@@ -154,16 +154,47 @@ def test_os_numeros_que_desmentem_o_texto_sao_recusados(onde: tuple[str, ...], v
         cf.texto(n, "pt")
 
 
-def test_a_pagina_e_previa_com_o_nome_tecnico_pequeno() -> None:
+def test_o_site_le_o_que_o_script_escreve(tmp_path: Path) -> None:
+    """O arquivo do site é o texto e a linha da fonte, em blocos, nas duas línguas: o que o script grava, igual."""
+    conteudo = cf.conteudo(N)
+    assert list(conteudo) == ["texto", "fonte"]
     for lang in ("pt", "en"):
-        p = PAGINA[lang]
-        assert '<meta name="robots" content="noindex, nofollow">' in p and "<script" not in p
-        assert {"pt": "Prévia, não é o site oficial", "en": "Preview, not the official site"}[lang] in p
-        assert p.count("<h2>") == 6 and "**" not in p
-        assert re.search(r"td em\{[^}]*font-size:\.\d+rem", p) and "<em>(" in p
+        assert conteudo["texto"][lang] == texto_em_blocos.blocos(TEXTO[lang])
+        [fonte] = conteudo["fonte"][lang]
+        links = [x["link"] for x in fonte["trechos"] if x["link"]]
+        assert links == [
+            f"https://github.com/robertochiocca/chiocca/blob/{autopsia_pagina.COMMIT_DOS_NUMEROS}/{autopsia_pagina.NUMEROS}",
+            "https://github.com/robertochiocca/chiocca/blob/main/docs/resultados_numeros.json",
+        ]
+    assert [b["tipo"] for b in conteudo["texto"]["pt"]] == [b["tipo"] for b in conteudo["texto"]["en"]]
+    assert json.loads(cf.DESTINO.read_text(encoding="utf-8")) == conteudo
+    copia = tmp_path / "como_funciona.json"
+    assert cf.main([str(copia)]) == 0 and copia.read_bytes() == cf.DESTINO.read_bytes()
 
 
-def test_escreve_a_previa_na_pasta(tmp_path: Path) -> None:
-    assert cf.main([str(tmp_path / "previa-como-funciona")]) == 0
-    assert (tmp_path / "previa-como-funciona/index.html").read_text(encoding="utf-8") == PAGINA["pt"]
-    assert (tmp_path / "previa-como-funciona/en/index.html").read_text(encoding="utf-8") == PAGINA["en"]
+def test_sem_aviso_de_previa_e_sem_marcacao_solta() -> None:
+    tudo = json.dumps(cf.conteudo(N), ensure_ascii=False)
+    assert not re.search(r"pr[ée]via|preview|noindex|\*\*|\{\w*\}", tudo, re.IGNORECASE)
+
+
+def test_a_pagina_nao_passa_pela_api() -> None:
+    """A página diz "Um alerta não prova fraude", e a palavra não sai na API (CLAUDE.md, seção Conteúdo)."""
+    rotas = [getattr(r, "path", "") for r in api.criar_app().routes]
+    assert any(r.endswith("/autopsia-da-americanas") for r in rotas) and not any("como-funciona" in r for r in rotas)
+
+
+def test_cada_link_para_o_chiocca_e_de_uma_pagina_do_site() -> None:
+    for lang in ("pt", "en"):
+        internos = re.findall(rf"\]\({re.escape(SITE)}([^)]*)\)", TEXTO[lang])
+        assert sorted(internos) == ["autopsia-da-americanas/", "estado-do-chiocca/", "metodo/"]
+        assert all((RAIZ / "web" / "app" / x / "page.tsx").is_file() for x in internos)
+
+
+def test_a_chamada_da_pagina_inicial_e_a_primeira_frase_da_pagina() -> None:
+    """A página inicial não ganha texto novo: o link traz a frase que abre a página aprovada."""
+    textos = (RAIZ / "web/lib/textos.ts").read_text(encoding="utf-8")
+    chamadas = re.findall(r'^    como_funciona_chamada: "([^"]+)",$', textos, re.M)
+    titulos = re.findall(r'^    nav_como_funciona: "([^"]+)",$', textos, re.M)
+    assert titulos == [cf.TITULO["pt"], cf.TITULO["en"]] and len(chamadas) == 2
+    for lang, chamada in zip(("pt", "en"), chamadas, strict=True):
+        assert TEXTO[lang].split("\n\n")[1] == f"*{chamada}*"

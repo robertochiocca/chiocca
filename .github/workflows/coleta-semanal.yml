@@ -5,7 +5,9 @@
 # - O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem pessoa.
 # - Só avisa: não calcula nada e não grava em nenhum branch. O único artefato é a lista dos nomes dos conjuntos do
 #   portal, para a semana seguinte comparar; é por ela que o job pede actions: read.
-# No começo de cada sessão, o agente lê o último resumo e guarda o que mudou (python -m chiocca.coleta_semanal guardar).
+# No começo de cada sessão, o agente lê o último resumo e guarda o que mudou (python -m chiocca.coleta_semanal guardar),
+# só no repositório privado e sem abrir: a DFP e o ITR dos dois exercícios mais recentes a cada duas semanas, e os outros
+# uma vez por mês (decisão de Roberto de 26/12/2026). O job não guarda nada: ele não tem acesso ao privado.
 # O agendamento só vale no ramo padrão do repositório; o workflow_dispatch deixa Roberto rodar à mão.
 name: Coleta semanal
 

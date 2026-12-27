@@ -1,0 +1,184 @@
+{
+ "gerado_por": "python -m chiocca.laboratorio.brasil.grupos_de_setor",
+ "o_que_e": "o tamanho dos grupos de setor por exercício, sem acontecimento, sem ingrediente e sem nota",
+ "brasil": {
+  "2010-2016": {
+   "empresa_anos": 3014,
+   "setores": 32,
+   "por_minimo": [
+    {
+     "minimo": 10,
+     "empresa_anos_com_grupo": 2518,
+     "parte": 0.8354,
+     "grupos_por_exercicio": [
+      12,
+      14
+     ],
+     "sem_grupo_por_exercicio": [
+      66,
+      77
+     ]
+    },
+    {
+     "minimo": 15,
+     "empresa_anos_com_grupo": 2244,
+     "parte": 0.7445,
+     "grupos_por_exercicio": [
+      9,
+      11
+     ],
+     "sem_grupo_por_exercicio": [
+      93,
+      126
+     ]
+    },
+    {
+     "minimo": 20,
+     "empresa_anos_com_grupo": 2096,
+     "parte": 0.6954,
+     "grupos_por_exercicio": [
+      7,
+      9
+     ],
+     "sem_grupo_por_exercicio": [
+      122,
+      153
+     ]
+    },
+    {
+     "minimo": 30,
+     "empresa_anos_com_grupo": 1148,
+     "parte": 0.3809,
+     "grupos_por_exercicio": [
+      3,
+      3
+     ],
+     "sem_grupo_por_exercicio": [
+      254,
+      283
+     ]
+    }
+   ],
+   "setor_do_cadastro_de_hoje": 49
+  },
+  "2017-2022": {
+   "empresa_anos": 3094,
+   "setores": 31,
+   "por_minimo": [
+    {
+     "minimo": 10,
+     "empresa_anos_com_grupo": 2654,
+     "parte": 0.8578,
+     "grupos_por_exercicio": [
+      12,
+      17
+     ],
+     "sem_grupo_por_exercicio": [
+      57,
+      92
+     ]
+    },
+    {
+     "minimo": 15,
+     "empresa_anos_com_grupo": 2424,
+     "parte": 0.7835,
+     "grupos_por_exercicio": [
+      9,
+      15
+     ],
+     "sem_grupo_por_exercicio": [
+      80,
+      130
+     ]
+    },
+    {
+     "minimo": 20,
+     "empresa_anos_com_grupo": 2183,
+     "parte": 0.7056,
+     "grupos_por_exercicio": [
+      8,
+      10
+     ],
+     "sem_grupo_por_exercicio": [
+      128,
+      175
+     ]
+    },
+    {
+     "minimo": 30,
+     "empresa_anos_com_grupo": 1582,
+     "parte": 0.5113,
+     "grupos_por_exercicio": [
+      4,
+      5
+     ],
+     "sem_grupo_por_exercicio": [
+      240,
+      272
+     ]
+    }
+   ],
+   "setor_do_cadastro_de_hoje": 141
+  }
+ },
+ "eua": {
+  "2011-2016": {
+   "empresa_anos": 15638,
+   "setores": 64,
+   "por_minimo": [
+    {
+     "minimo": 10,
+     "empresa_anos_com_grupo": 15055,
+     "parte": 0.9627,
+     "grupos_por_exercicio": [
+      38,
+      45
+     ],
+     "sem_grupo_por_exercicio": [
+      74,
+      130
+     ]
+    },
+    {
+     "minimo": 15,
+     "empresa_anos_com_grupo": 14323,
+     "parte": 0.9159,
+     "grupos_por_exercicio": [
+      28,
+      34
+     ],
+     "sem_grupo_por_exercicio": [
+      203,
+      249
+     ]
+    },
+    {
+     "minimo": 20,
+     "empresa_anos_com_grupo": 13649,
+     "parte": 0.8728,
+     "grupos_por_exercicio": [
+      24,
+      27
+     ],
+     "sem_grupo_por_exercicio": [
+      313,
+      341
+     ]
+    },
+    {
+     "minimo": 30,
+     "empresa_anos_com_grupo": 12899,
+     "parte": 0.8248,
+     "grupos_por_exercicio": [
+      19,
+      21
+     ],
+     "sem_grupo_por_exercicio": [
+      404,
+      506
+     ]
+    }
+   ]
+  }
+ }
+}

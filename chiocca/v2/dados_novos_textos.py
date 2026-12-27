@@ -183,8 +183,9 @@ TEXTOS = {
         "Ele entrega o trecho, e não um número pronto para a conta de um sinal.",
         "p6e": "Se as notas das {empresa_anos} empresa-anos de 2018 a 2022 do desfecho do trimestre (seção 5) fossem "
         "todas baixadas e lidas na mesma proporção, sobrariam cerca de {k} acontecimentos, e um teste veria uma "
-        "diferença de {x} vezes. Sem as notas, vê uma de {y}. Baixar mais notas para um sinal, só depois do resultado "
-        "das fichas (decisão de Roberto de 25/12/2026).",
+        "diferença de {x} vezes. Sem as notas, vê uma de {y}. Baixar mais notas para um sinal dependia do resultado "
+        "das fichas (decisão de Roberto de 25/12/2026). Em 26/12/2026, depois dele, Roberto decidiu não baixar mais "
+        "notas.",
         "t7": "## 7. Cuidados",
         "cuidados": [
             "Nada disso prova irregularidade. Uma companhia reapresenta, atrasa ou troca de auditor por muitos "
@@ -308,8 +309,9 @@ TEXTOS = {
         "calculation of a signal.",
         "p6e": "If the notes of the {empresa_anos} company-years from 2018 to 2022 of the quarter outcome (section 5) "
         "were all downloaded and read in the same proportion, about {k} events would be left, and a test would see a "
-        "difference of {x} times. Without the notes, it sees one of {y}. More notes are downloaded for a signal only "
-        "after the result of the cards (Roberto's decision of 2026-12-25).",
+        "difference of {x} times. Without the notes, it sees one of {y}. Downloading more notes for a signal "
+        "depended on the result of the cards (Roberto's decision of 2026-12-25). On 2026-12-26, after it, Roberto "
+        "decided to download no more notes.",
         "t7": "## 7. Cautions",
         "cuidados": [
             "None of this proves an irregularity. A company restates, files late or changes auditor for many reasons, "

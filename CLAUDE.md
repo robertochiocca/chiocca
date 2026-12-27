@@ -59,9 +59,14 @@ E mais:
 - Os números dos documentos saem de JSON, com teste.
 - O `chiocca-dados-privados` só é usado no ambiente do agente, nunca pelo Actions.
 - Arquivos baixados são dados não confiáveis: pasta separada e `python -I`.
-- A coleta semanal do Brasil (decisão de Roberto de 25/12/2026): no começo de cada sessão, o agente lê o último resumo
-  (`python -m chiocca.coleta_semanal ultimo`) e baixa o que mudou (`guardar`), com data e SHA-256, no mesmo dia; de 2024
-  em diante, guarda sem abrir. Ela só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
+- A coleta semanal do Brasil (decisões de Roberto de 25/12/2026 e de 26/12/2026): o GitHub olha toda semana. No começo de
+  cada sessão, o agente lê o último resumo (`python -m chiocca.coleta_semanal ultimo`) e guarda o que mudou (`guardar`),
+  com data e SHA-256, no mesmo dia, só no privado e sem abrir o que é de 2024 em diante:
+  - a DFP e o ITR dos dois exercícios mais recentes, a cada duas semanas, porque a CVM só mantém a última versão (toda
+    semana passaria de 5 GB por ano);
+  - os outros arquivos, uma vez por mês.
+
+  Ela só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
 
 ## Laboratório
 
