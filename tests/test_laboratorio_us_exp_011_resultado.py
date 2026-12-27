@@ -132,6 +132,31 @@ def test_a_pagina_do_laboratorio_diz_o_resultado_com_os_numeros_do_json(res: Any
     assert not e5._positivo(i["dif_limite_inferior"]) and e5._positivo(d["dr_limite_inferior"])
 
 
+@pytest.mark.parametrize(
+    ("lang", "certo", "errado"),
+    [
+        (
+            "pt",
+            "os dados de verdade só passaram por ele sem o desfecho",
+            "só tinha sido testado com dados inventados",
+        ),
+        (
+            "en",
+            "the real data only went through it without the outcome",
+            "had only been tested with invented data",
+        ),
+    ],
+)
+def test_o_relatorio_curto_diz_o_que_o_programa_ja_tinha_lido_antes_de_rodar(
+    res: Any, lang: str, certo: str, errado: str
+) -> None:
+    """A simulação leu os dados de verdade (`o_que_e` do JSON dela); só o desfecho não foi lido antes."""
+    sim = json.loads(simulacao.DESTINO.read_text(encoding="utf-8"))
+    assert "a coluna do desfecho não é lida" in json.dumps(sim, ensure_ascii=False).lower()
+    curto = textos.relatorio(res, lang)
+    assert certo in curto and errado not in curto
+
+
 def test_o_rascunho_da_confirmacao_nao_ganhou_o_indice() -> None:
     """ "Se não for, ele não entra" (item 3h da decisão de Roberto de 26/12/2026)."""
     for nome in ("docs/pre-registro-confirmacao-eua-rascunho.md", "docs/en/us-confirmation-preregistration-draft.md"):

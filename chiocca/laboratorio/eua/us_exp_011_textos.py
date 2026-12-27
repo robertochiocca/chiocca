@@ -68,7 +68,7 @@ T: dict[str, dict[str, str]] = {
         "índice menos a da alavancagem tem o limite inferior em {d}; a DR da lista dentro dos decis de alavancagem tem "
         "o limite inferior em {r}. Só com os dois acima de zero a leitura seria “acrescenta”.",
         "h_lista": "A lista: os 10% de cada exercício com a maior nota",
-        "lista_nota": "Cada ordenação põe na lista as mesmas {k} empresa-anos em número. Um sorteio com esse tamanho "
+        "lista_nota": "Todas as listas têm o mesmo tamanho, {k} empresa-anos. Um sorteio com esse tamanho "
         "acertaria {s} em média ({taxa}). Só a primeira linha decide; as outras são descrição.",
         "ordenacao": "Ordenação",
         "acertos": "Com o desfecho",
@@ -306,7 +306,8 @@ R: dict[str, dict[str, Any]] = {
             "ingredientes parecidos. Por isso o resultado é exploratório, e só os exercícios de 2025 em diante podem "
             "confirmar. Nada disto vale para o Brasil.",
             "- **O que acontece agora:** {depois}",
-            "- **A execução:** rodou uma vez. Antes, o programa só tinha sido testado com dados inventados.",
+            "- **A execução:** rodou uma vez. Antes, o código foi testado com dados inventados, e os dados de verdade "
+            "só passaram por ele sem o desfecho, num ensaio e na simulação.",
         ],
         "cumprida": {True: "cumprida", False: "não cumprida"},
         "respostas": {"acrescenta": "o índice acrescenta", "nao_acrescenta": "o índice não acrescenta"},
@@ -352,7 +353,8 @@ R: dict[str, dict[str, Any]] = {
             "index has similar ingredients. That is why the result is exploratory, and only fiscal years from 2025 on "
             "can confirm. None of this carries over to Brazil.",
             "- **What happens now:** {depois}",
-            "- **The run:** it ran once. Before that, the program had only been tested with invented data.",
+            "- **The run:** it ran once. Before that, the code was tested with invented data, and the real data only "
+            "went through it without the outcome, in a rehearsal and in the simulation.",
         ],
         "cumprida": {True: "met", False: "not met"},
         "respostas": {"acrescenta": "the index adds", "nao_acrescenta": "the index does not add"},

@@ -12,7 +12,7 @@ O índice é o congelado pelo BR-EXP-008 (SHA-256 `a694fe23d599…`), na versão
 
 ## A lista: os 10% de cada exercício com a maior nota
 
-Cada ordenação põe na lista as mesmas 1.692 empresa-anos em número. Um sorteio com esse tamanho acertaria 30,9 em média (1,83%). Só a primeira linha decide; as outras são descrição.
+Todas as listas têm o mesmo tamanho, 1.692 empresa-anos. Um sorteio com esse tamanho acertaria 30,9 em média (1,83%). Só a primeira linha decide; as outras são descrição.
 
 | Ordenação | Com o desfecho | Precisão | Vezes a taxa de base | Menos a da alavancagem | Limite inferior |
 | --- | ---: | ---: | ---: | ---: | ---: |

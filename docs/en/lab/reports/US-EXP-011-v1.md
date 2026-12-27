@@ -13,4 +13,4 @@
 - **The strength of the test, computed beforehand** ([simulation](../../../laboratorio/simulacoes/US-EXP-011-v1.json)): if those on the index's list had twice the rate of the others, the reading “adds” would come out in 5.3% to 6.3% of the runs; with three times, in 58.5% to 59.3%; with no link at all, in 0.0%. Not adding does not prove that there is no link.
 - **What this does not say:** R2a, TATA and DSRI were already measured in these fiscal years, and the index has similar ingredients. That is why the result is exploratory, and only fiscal years from 2025 on can confirm. None of this carries over to Brazil.
 - **What happens now:** by the rule written beforehand, the index does not enter the US confirmation. Nothing changes in Brazil, the README, the site or the API.
-- **The run:** it ran once. Before that, the program had only been tested with invented data.
+- **The run:** it ran once. Before that, the code was tested with invented data, and the real data only went through it without the outcome, in a rehearsal and in the simulation.

@@ -13,4 +13,4 @@
 - **A força do teste, calculada antes** ([simulação](../simulacoes/US-EXP-011-v1.json)): se quem está na lista do índice tivesse o dobro da taxa dos outros, a leitura “acrescenta” sairia em 5,3% a 6,3% das vezes; com o triplo, em 58,5% a 59,3%; sem nenhuma ligação, em 0,0%. Não acrescentar não prova que a ligação não existe.
 - **O que isto não diz:** o R2a, o TATA e o DSRI já foram medidos nestes exercícios, e o índice tem ingredientes parecidos. Por isso o resultado é exploratório, e só os exercícios de 2025 em diante podem confirmar. Nada disto vale para o Brasil.
 - **O que acontece agora:** pela regra escrita antes, o índice não entra na confirmação dos EUA. Nada muda no Brasil, no README, no site nem na API.
-- **A execução:** rodou uma vez. Antes, o programa só tinha sido testado com dados inventados.
+- **A execução:** rodou uma vez. Antes, o código foi testado com dados inventados, e os dados de verdade só passaram por ele sem o desfecho, num ensaio e na simulação.
