@@ -1,0 +1,217 @@
+{
+ "id": "US-EXP-011",
+ "versao_da_ficha": 1,
+ "gerado_por": "python -m chiocca.laboratorio.eua.us_exp_011_simulacao",
+ "o_que_e": "a chance de cada leitura do US-EXP-011 com as listas de verdade e o desfecho sorteado por nós, pelas taxas já publicadas; a coluna do desfecho não é lida",
+ "simulacoes": 2000,
+ "reamostragens": 1000,
+ "semente": 20261226,
+ "empresa_anos": 16894,
+ "companhias": 3924,
+ "na_lista": 1692,
+ "cobertura": {
+  "empresa_anos": 16894,
+  "com_nota": 16723,
+  "sem_nota": 171,
+  "por_ingrediente": {
+   "juros": {
+    "acima_de_zero": 4486,
+    "zero_com_as_contas": 517,
+    "zero_por_falta": 11720
+   },
+   "fornecedores": {
+    "acima_de_zero": 7151,
+    "zero_com_as_contas": 7385,
+    "zero_por_falta": 2187
+   },
+   "recebiveis": {
+    "acima_de_zero": 6975,
+    "zero_com_as_contas": 7555,
+    "zero_por_falta": 2193
+   },
+   "estoques": {
+    "acima_de_zero": 4298,
+    "zero_com_as_contas": 6756,
+    "zero_por_falta": 5669
+   },
+   "resto_do_lucro": {
+    "acima_de_zero": 2246,
+    "zero_com_as_contas": 14477,
+    "zero_por_falta": 0
+   },
+   "caixa": {
+    "acima_de_zero": 0,
+    "zero_com_as_contas": 16723,
+    "zero_por_falta": 0
+   }
+  }
+ },
+ "taxa_por_exercicio": {
+  "2018": 0.01405,
+  "2019": 0.01207,
+  "2020": 0.01713,
+  "2021": 0.02214,
+  "2022": 0.02461,
+  "2023": 0.02587,
+  "2024": 0.01141
+ },
+ "vezes_a_taxa_de_base_em_cada_decil_de_alavancagem": [
+  1.109,
+  0.746,
+  0.965,
+  0.966,
+  0.819,
+  0.688,
+  0.834,
+  0.76,
+  1.302,
+  1.812
+ ],
+ "linhas": [
+  {
+   "repeticao": 1.0,
+   "efeito": 1.0,
+   "precisao_acima_de_zero": 0.0,
+   "dr_acima_de_zero": 0.042,
+   "acrescenta": 0.0,
+   "nao_acrescenta": 1.0,
+   "acertos_do_indice": 36.7,
+   "acertos_da_alavancagem": 55.9
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 1.5,
+   "precisao_acima_de_zero": 0.003,
+   "dr_acima_de_zero": 0.689,
+   "acrescenta": 0.003,
+   "nao_acrescenta": 0.997,
+   "acertos_do_indice": 51.7,
+   "acertos_da_alavancagem": 60.5
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 2.0,
+   "precisao_acima_de_zero": 0.053,
+   "dr_acima_de_zero": 0.989,
+   "acrescenta": 0.053,
+   "nao_acrescenta": 0.947,
+   "acertos_do_indice": 65.6,
+   "acertos_da_alavancagem": 64.4
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 2.5,
+   "precisao_acima_de_zero": 0.254,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.254,
+   "nao_acrescenta": 0.746,
+   "acertos_do_indice": 77.4,
+   "acertos_da_alavancagem": 67.8
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 3.0,
+   "precisao_acima_de_zero": 0.593,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.593,
+   "nao_acrescenta": 0.407,
+   "acertos_do_indice": 88.5,
+   "acertos_da_alavancagem": 70.9
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 3.5,
+   "precisao_acima_de_zero": 0.835,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.835,
+   "nao_acrescenta": 0.165,
+   "acertos_do_indice": 98.7,
+   "acertos_da_alavancagem": 73.9
+  },
+  {
+   "repeticao": 1.0,
+   "efeito": 4.0,
+   "precisao_acima_de_zero": 0.956,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.956,
+   "nao_acrescenta": 0.044,
+   "acertos_do_indice": 108.0,
+   "acertos_da_alavancagem": 76.5
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 1.0,
+   "precisao_acima_de_zero": 0.0,
+   "dr_acima_de_zero": 0.034,
+   "acrescenta": 0.0,
+   "nao_acrescenta": 1.0,
+   "acertos_do_indice": 36.5,
+   "acertos_da_alavancagem": 56.0
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 1.5,
+   "precisao_acima_de_zero": 0.002,
+   "dr_acima_de_zero": 0.683,
+   "acrescenta": 0.002,
+   "nao_acrescenta": 0.998,
+   "acertos_do_indice": 51.7,
+   "acertos_da_alavancagem": 60.3
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 2.0,
+   "precisao_acima_de_zero": 0.063,
+   "dr_acima_de_zero": 0.984,
+   "acrescenta": 0.063,
+   "nao_acrescenta": 0.937,
+   "acertos_do_indice": 65.3,
+   "acertos_da_alavancagem": 64.0
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 2.5,
+   "precisao_acima_de_zero": 0.264,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.264,
+   "nao_acrescenta": 0.736,
+   "acertos_do_indice": 77.8,
+   "acertos_da_alavancagem": 67.8
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 3.0,
+   "precisao_acima_de_zero": 0.585,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.585,
+   "nao_acrescenta": 0.415,
+   "acertos_do_indice": 88.7,
+   "acertos_da_alavancagem": 71.1
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 3.5,
+   "precisao_acima_de_zero": 0.834,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.834,
+   "nao_acrescenta": 0.166,
+   "acertos_do_indice": 98.8,
+   "acertos_da_alavancagem": 73.6
+  },
+  {
+   "repeticao": 1.81,
+   "efeito": 4.0,
+   "precisao_acima_de_zero": 0.95,
+   "dr_acima_de_zero": 1.0,
+   "acrescenta": 0.95,
+   "nao_acrescenta": 0.05,
+   "acertos_do_indice": 107.6,
+   "acertos_da_alavancagem": 76.4
+  }
+ ],
+ "entradas": {
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "indice_congelado": "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+ }
+}
