@@ -33,6 +33,7 @@ PARES = [
     ("docs/funcionarios-nos-dados-da-cvm.md", "docs/en/employees-in-cvm-data.md"),
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
+    ("docs/laboratorio/brasil/proposta-dos-bracos.md", "docs/en/lab/brazil/own-arms-proposal.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
     ("docs/mapa-do-dinheiro-regras.md", "docs/en/money-map-rules.md"),

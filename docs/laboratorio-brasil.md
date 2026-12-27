@@ -41,6 +41,10 @@
 - **BR-EXP-008 · O índice de pesos aprendidos: seis ingredientes do balanço (só aprende, não mede)** ([ficha v1](laboratorio/brasil/BR-EXP-008-v1.md)): desenho aprovado por Roberto em 25/12/2026; o texto da aprovação está na ficha. Seis quantias que destoam do resto do balanço, sobre o ativo, ganham pesos aprendidos nas correções para menos de 2010 a 2016 no Brasil e de 2011 a 2016 nos EUA. Ao lado, uma versão simples dá o mesmo peso a todas. A que acertar mais em companhias fora do aprendizado segue, se acertar mais que o sorteio e que a regra boba. Nada de 2017 em diante é lido com o acontecimento. A correção só por norma ou política contábil nova não conta (a leitura dos motivos está em [motivos.md](motivos.md)). Rodou em 26/12/2026, uma vez, depois de enviada: o [resultado](laboratorio/brasil/resultados/BR-EXP-008-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-008-v1.md). O índice passou pela porta na versão mais simples: com pesos iguais, pôs 295 empresa-anos do Brasil em alerta e acertou 24 das 139 correções, mais que um sorteio (8,14% contra 4,72%) e que a regra boba (14 em 294). Com os pesos aprendidos, acertou 20 em 296. A porta não é um teste, porque os exercícios são os mesmos do aprendizado. A versão de pesos iguais, já [congelada](laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json), foi para a medida única do BR-EXP-006 e não passou nela.
   - **Variantes testadas:** 2 versões do índice (pesos aprendidos e pesos iguais), ao lado da regra boba; 5 penalidades na escolha dos pesos; e 1 modelo com um sétimo item, só como descrição.
 
+## Proposta, sem decisão
+
+- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026): o índice de pesos iguais e a demora para entregar a DFP, cada um com a própria lista lacrada, a partir do exercício de 2026. Nada está decidido, e nada roda por causa dela.
+
 ## Parado, sem ficha
 
 ### Receita contra número de empregados

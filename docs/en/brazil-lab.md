@@ -41,6 +41,10 @@
 - **BR-EXP-008 · The learned-weights index: six ingredients of the statements (it only learns, it does not measure)** ([card v1](lab/brazil/BR-EXP-008-v1.md)): design approved by Roberto on 2026-12-25; the text of the approval is in the card. Six amounts that do not match the rest of the statements, over assets, get weights learned from the downward corrections of 2010 to 2016 in Brazil and 2011 to 2016 in the US. Beside it, a simple version gives them all the same weight. The one that hits more in companies outside the learning goes on, if it hits more than the draw and than the naive rule. Nothing from 2017 on is read with the event. The correction made only because of a new accounting standard or policy does not count (the reading of the reasons is in [reasons.md](reasons.md)). It ran on 2026-12-26, once, after it was sent: the [result](lab/brazil/results/BR-EXP-008-v1.md) and the [short report](lab/brazil/reports/BR-EXP-008-v1.md). The index passed the gate in the simplest version: with equal weights, it put 295 company-years of Brazil in alert and hit 24 of the 139 corrections, more than a draw (8.14% against 4.72%) and than the naive rule (14 in 294). With the learned weights, it hit 20 in 296. The gate is not a test, because the fiscal years are the same as those of the learning. The version with equal weights, already [frozen](../laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json), went to the single measurement of BR-EXP-006 and did not pass it.
   - **Variants tested:** 2 versions of the index (learned weights and equal weights), beside the naive rule; 5 penalties in the choice of the weights; and 1 model with a seventh item, only as a description.
 
+## Proposal, undecided
+
+- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26): the equal-weights index and the delay in filing the DFP, each with its own sealed list, starting with fiscal year 2026. Nothing is decided, and nothing runs because of it.
+
 ## Parked, without a card
 
 ### Revenue against the number of employees
