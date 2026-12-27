@@ -99,6 +99,38 @@ def test_as_candidatas_a_sinal_novo_saem_do_resultado_do_laboratorio(monkeypatch
         estado.candidatas_a_sinal_novo()
 
 
+def test_as_outras_candidatas_saem_dos_dois_resultados_do_laboratorio(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A frase aprovada por Roberto em 26/12/2026 só vale se as três candidatas dos dois testes, medidas uma a uma, não
+    passaram e, mesmo assim, acertaram mais do que o acaso."""
+    n = estado.numeros()["candidatas_medidas_depois"]
+    assert n == {
+        "data": "2026-12-26", "testes": 2, "testes_por_extenso": {"pt": "dois", "en": "two"},
+        "quantas": 3, "por_extenso": {"pt": "três", "en": "three"},
+        "primeiro_exercicio": 2018, "ultimo_exercicio": 2022,
+    }  # fmt: skip
+    r6, r7 = _json(estado.BR_EXP_006), _json(estado.BR_EXP_007)
+    medidas = [(c["leitura"], c["medida"]["medidas"]["celulas"][0]) for c in r6["candidatas"].values()]
+    medidas.append((r7["leitura"], r7["medida"]["medidas"]["celulas"][0]))
+    assert [c["regra"] for _, c in medidas] == ["demora", "indice", "divida_liquida"]
+    for leitura, c in medidas:
+        assert leitura == "nenhuma" and c["eventos_em_alerta"] > c["em_alerta"] * c["taxa_de_base"]
+
+    def com(muda: Any) -> None:
+        a, b = copy.deepcopy(r6), copy.deepcopy(r7)
+        muda(a, b)
+        trocados = {estado.BR_EXP_006: a, estado.BR_EXP_007: b}
+        monkeypatch.setattr(estado, "_json", lambda p: trocados[p] if p in trocados else _json(p))
+        with pytest.raises(SystemExit, match="não são os que a página diz"):
+            estado.candidatas_medidas_depois()
+
+    com(lambda a, b: b.update(leitura="acrescenta"))  # uma que passou
+    com(lambda a, b: a["candidatas"]["indice"].update(leitura="acrescenta"))
+    com(lambda a, b: b["medida"]["medidas"]["celulas"][0].update(eventos_em_alerta=12))  # o sorteio acertaria 12,1
+    com(lambda a, b: b["medida"]["medidas"]["celulas"][0].update(eventos_em_alerta="menos de 5"))
+    com(lambda a, b: b["medida"].update(exercicios=[2017, 2022]))
+    com(lambda a, b: b["execucao"].update(fim="2026-12-27T00:00:00+00:00"))
+
+
 def test_as_republicacoes_vistas_antes_do_lacre_estao_na_emenda_7() -> None:
     vistas = _json(estado.DATAS)["republicacoes_vistas_antes_do_lacre"]
     assert vistas["quantas"] == 2
@@ -217,6 +249,7 @@ def _valores(lang: str) -> dict[str, dict[str, Any]]:
     """Os números de cada texto, como a página os preenche (web/app/estado-do-chiocca/page.tsx)."""
     n = estado.numeros()
     e1, e2, lab, cand = n["estudo_1"], n["estudo_2"], n["teste_exploratorio"], n["candidatas_a_sinal_novo"]
+    outras = n["candidatas_medidas_depois"]
     q = {d["id"]: d["data"] for d in n["datas"]}
 
     def i(v: int) -> str:
@@ -246,6 +279,9 @@ def _valores(lang: str) -> dict[str, dict[str, Any]]:
                         "v": e2["republicacoes_vistas_antes_do_lacre"]["por_extenso"][lang]},
         "estado_nc_candidatas": {"d": d(cand["data"]), "v": cand["por_extenso"][lang], "a": cand["primeiro_exercicio"],
                                "b": cand["ultimo_exercicio"]},
+        "estado_nc_outras": {"t": outras["testes_por_extenso"][lang], "d": d(outras["data"]),
+                             "v": outras["por_extenso"][lang], "a": outras["primeiro_exercicio"],
+                             "b": outras["ultimo_exercicio"]},
         "estado_et_sim": {"p": formato.pct(e2["simulacao"]["as_duas_conclusoes_juntas"], lang, 0),
                           "q": formato.pct(e2["simulacao"]["com_a_regra_boba_tambem_ligada"], lang, 0)},
         "estado_et_2": {"d": d(q["avaliacao_secundaria"])},
@@ -347,3 +383,23 @@ def test_as_frases_de_roberto_de_25_12_2026_estao_na_pagina() -> None:
             for a, b in valores[chave].items():
                 texto = texto.replace("{" + a + "}", str(b))
             assert frase in texto and frase in doc, (lang, chave)
+
+
+def test_a_frase_aprovada_em_26_12_2026_esta_na_pagina_e_na_proposta() -> None:
+    frases = {
+        "pt": "Em outros dois testes exploratórios, de 26/12/2026, as três candidatas medidas também não passaram: em "
+        "2018 a 2022, acertaram mais do que um sorteio acertaria em média, mas não cumpriram as condições escritas "
+        "antes.",
+        "en": "In two other exploratory tests, of 2026-12-26, the three candidates measured did not pass either: from "
+        "2018 to 2022, they got more right than a random draw would get on average, but did not meet the conditions "
+        "written beforehand.",
+    }
+    for lang, frase in frases.items():
+        texto = _textos(lang)["estado_nc_outras"]
+        for a, b in _valores(lang)["estado_nc_outras"].items():
+            texto = texto.replace("{" + a + "}", str(b))
+        assert texto == frase and frase in PROPOSTA[lang].read_text(encoding="utf-8"), lang
+    # na página, logo depois da frase do teste anterior, na mesma seção
+    pagina = (RAIZ / "web/app/estado-do-chiocca/page.tsx").read_text(encoding="utf-8")
+    lugares = [pagina.index(x) for x in ("t.estado_nc_candidatas", "t.estado_nc_outras", 'id="titulo-em-teste"')]
+    assert lugares == sorted(lugares)

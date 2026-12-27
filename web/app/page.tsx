@@ -140,6 +140,9 @@ export default function PaginaInicial() {
             <strong>{t.passo3_t}</strong> {t.passo3}
           </li>
         </ol>
+        <p className="como-funciona">
+          <Link href="/como-funciona">{t.nav_como_funciona}</Link> {t.como_funciona_chamada}
+        </p>
       </section>
 
       {d && (

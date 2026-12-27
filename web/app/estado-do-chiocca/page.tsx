@@ -35,6 +35,7 @@ export default function PaginaEstado() {
   const e1 = e.estudo_1;
   const teste = e.teste_exploratorio;
   const novas = e.candidatas_a_sinal_novo;
+  const outras = e.candidatas_medidas_depois;
   const [a2, b2] = [e.estudo_2.exercicios[0], e.estudo_2.exercicios[e.estudo_2.exercicios.length - 1]];
   const c2 = e.estudo_2.ano_das_demonstracoes_seguintes;
   // Onde está cada selo hoje: as regras com ele, pelo grupo; nenhuma, "Nenhum alerta, hoje".
@@ -119,6 +120,15 @@ export default function PaginaEstado() {
             v: novas.por_extenso[idioma],
             a: novas.primeiro_exercicio,
             b: novas.ultimo_exercicio,
+          })}
+        </p>
+        <p>
+          {fmt(t.estado_nc_outras, {
+            t: outras.testes_por_extenso[idioma],
+            d: d(outras.data),
+            v: outras.por_extenso[idioma],
+            a: outras.primeiro_exercicio,
+            b: outras.ultimo_exercicio,
           })}
         </p>
       </section>

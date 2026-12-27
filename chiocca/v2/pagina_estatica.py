@@ -2,7 +2,7 @@
 CSS dele, fora dos buscadores e com a faixa "Prévia, não é o site oficial" fixa no pé.
 
 O corpo vem de um texto simples (`chiocca.v2.texto_em_blocos`). As páginas aprovadas viram páginas do site, em `web/`: a
-prévia só existe até lá. A primeira foi a da autópsia da Americanas, que virou página do site em 26/12/2026.
+prévia só existe até lá. As duas primeiras, a autópsia da Americanas e "Como funciona", já são páginas do site.
 """
 
 from __future__ import annotations

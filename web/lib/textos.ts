@@ -5,6 +5,8 @@ export const TEXTOS = {
   pt: {
     marca: "Chiocca",
     nav_buscar: "Buscar",
+    nav_como_funciona: "Como funciona",
+    como_funciona_chamada: "Para quem nunca leu um balanço. Um exemplo só, do começo ao fim: a Americanas.",
     nav_testado: "Como o motor foi testado",
     nav_estado: "Estado do Chiocca",
     nav_autopsia: "A autópsia da Americanas",
@@ -372,6 +374,7 @@ export const TEXTOS = {
     estado_nc_fecho: "As regras, os casos, a antecedência e os limites estão em {link}.",
     estado_nc_teste: "Num teste exploratório de {d}, com {n} empresa-anos de {a} a {b}, não apareceu ligação entre o alerta e as republicações que diminuem o patrimônio ou o lucro. O teste só veria um efeito grande.",
     estado_nc_candidatas: "Num teste exploratório de {d}, a melhor de {v} candidatas a novo sinal não passou: em {a} a {b}, acertou menos do que um sorteio acertaria em média.",
+    estado_nc_outras: "Em outros {t} testes exploratórios, de {d}, as {v} candidatas medidas também não passaram: em {a} a {b}, acertaram mais do que um sorteio acertaria em média, mas não cumpriram as condições escritas antes.",
     estado_h_em_teste: "O que está em teste",
     estado_et_1: "O estudo 2 testa o mesmo motor (v1), sem nenhuma mudança, nos exercícios de {a} e {b}, que ficaram fora do estudo 1. A lista de alertas foi lacrada em {d}, e só o SHA-256 dela é público. As republicações de {a} já eram públicas nessa data. {v} delas foram vistas em documentos públicos durante a busca de casos, antes do lacre, e nenhuma foi calculada. As de {b} só aparecem nas demonstrações de {c}.",
     estado_et_2: "O teste que decide o que o produto mostra é a avaliação secundária do estudo 2, a partir de {d}. Ela compara as empresas em alerta e as fora de alerta pela chance de republicar as demonstrações do ano com diferença relevante no patrimônio líquido ou no lucro, e faz a mesma conta com a regra boba. O teste tem um limite conhecido desde o começo: são poucas republicações esperadas, e uma diferença pequena pode não aparecer no resultado.",
@@ -550,6 +553,8 @@ export const TEXTOS = {
   en: {
     marca: "Chiocca",
     nav_buscar: "Search",
+    nav_como_funciona: "How it works",
+    como_funciona_chamada: "For anyone who has never read a balance sheet. One example only, from beginning to end: Americanas.",
     nav_testado: "How the engine was tested",
     nav_estado: "State of Chiocca",
     nav_autopsia: "The Americanas autopsy",
@@ -915,6 +920,7 @@ export const TEXTOS = {
     estado_nc_fecho: "The rules, the cases, the lead time and the limits are in {link}.",
     estado_nc_teste: "In an exploratory test of {d}, with {n} company-years from {a} to {b}, no link appeared between the alert and the restatements that reduce equity or net income. The test would only see a large effect.",
     estado_nc_candidatas: "In an exploratory test of {d}, the best of {v} candidates for a new signal did not pass: from {a} to {b}, it got fewer right than a random draw would get on average.",
+    estado_nc_outras: "In {t} other exploratory tests, of {d}, the {v} candidates measured did not pass either: from {a} to {b}, they got more right than a random draw would get on average, but did not meet the conditions written beforehand.",
     estado_h_em_teste: "What is under test",
     estado_et_1: "Study 2 tests the same engine (v1), without any change, on fiscal years {a} and {b}, which were left out of study 1. The list of alerts was sealed on {d}, and only its SHA-256 is public. The {a} restatements were already public on that date. {v} of them were seen in public documents during the search for cases, before the sealing, and none was computed. Those of {b} only appear in the {c} financial statements.",
     estado_et_2: "The test that decides what the product shows is study 2's secondary evaluation, from {d}. It compares companies in alert and out of alert by the chance of restating the year's financial statements with a material difference in equity or in net income, and does the same calculation for the naive rule. The test has a limit known from the start: few restatements are expected, and a small difference may not show up in the result.",

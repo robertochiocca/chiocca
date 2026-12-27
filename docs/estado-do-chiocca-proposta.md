@@ -1,6 +1,6 @@
 # Estado do Chiocca: proposta da página e do selo
 
-> **Escrita em 24/12/2026 como rascunho, a pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. O texto da página e as frases dos selos foram aprovados por Roberto em 24/12/2026, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026, já feitas aqui. Em 25/12/2026, ele aprovou a publicação da página e do selo no site oficial, com as mudanças de texto da mesma data, também já feitas aqui (seção f). Na resposta seguinte, também de 25/12/2026, ele deu três frases novas para a página e aprovou publicá-las (seção g). Na noite de 25/12/2026, ele deu mais duas, e a página da autópsia da Americanas (seção h).** As oito decisões dele de 24/12/2026 estão na seção e. Ele antecipou o código do selo, que a política deixava para janeiro. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
+> **Escrita em 24/12/2026 como rascunho, a pedido de Roberto na resposta ao relatório de 23/12/2026, pela [política de sinais](politica-de-sinais.md), seções 4 e 6. O texto da página e as frases dos selos foram aprovados por Roberto em 24/12/2026, com as mudanças do item 1 da resposta dele ao relatório de 24/12/2026, já feitas aqui. Em 25/12/2026, ele aprovou a publicação da página e do selo no site oficial, com as mudanças de texto da mesma data, também já feitas aqui (seção f). Na resposta seguinte, também de 25/12/2026, ele deu três frases novas para a página e aprovou publicá-las (seção g). Na noite de 25/12/2026, ele deu mais duas, e a página da autópsia da Americanas (seção h). Em 26/12/2026, ele aprovou mais uma frase e a página "Como funciona" (seção i).** As oito decisões dele de 24/12/2026 estão na seção e. Ele antecipou o código do selo, que a política deixava para janeiro. O texto em inglês da página e dos selos está na seção correspondente da [versão em inglês](en/state-of-chiocca-proposal.md).
 
 ## a) O texto da página
 
@@ -49,6 +49,8 @@ As regras, os casos, a antecedência e os limites estão em "Como o motor foi te
 Num teste exploratório de 25/12/2026, com 5.623 empresa-anos de 2010 a 2022, não apareceu ligação entre o alerta e as republicações que diminuem o patrimônio ou o lucro. O teste só veria um efeito grande.
 
 Num teste exploratório de 25/12/2026, a melhor de três candidatas a novo sinal não passou: em 2018 a 2022, acertou menos do que um sorteio acertaria em média.
+
+Em outros dois testes exploratórios, de 26/12/2026, as três candidatas medidas também não passaram: em 2018 a 2022, acertaram mais do que um sorteio acertaria em média, mas não cumpriram as condições escritas antes.
 
 #### O que está em teste
 
@@ -100,6 +102,7 @@ Alerta, não acusação. Não é recomendação de investimento.
 | 21/11/2026 | `docs/estudo_2_lista_lacrada.json`: `calculada_em` |
 | 25/12/2026, 5.623 e 2010 a 2022 (o teste exploratório) | `docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`: `execucao.fim`, `universo.empresa_anos` e `exercicios` |
 | 25/12/2026, três e 2018 a 2022 (as candidatas a novo sinal) | `docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`: `execucao.fim`, `escolha.medidas.celulas` e `medida.exercicios` |
+| 26/12/2026, dois, três e 2018 a 2022 (as outras candidatas) | `docs/laboratorio/brasil/resultados/BR-EXP-006-v2.json` (duas candidatas) e `BR-EXP-007-v2.json` (uma): `execucao.fim`, `leitura`, `medida.medidas.celulas` e `medida.exercicios` |
 | o dobro e 24% | `docs/republicacoes_numeros.json`: `poder.simulacao.resultados`, `razao` e `as_duas_juntas`, na linha da taxa refeita de todas as republicações, com a regra boba sem efeito próprio (a mesma do item 1 da emenda 7) |
 | 2% | O mesmo arquivo, na mesma linha, com a regra boba com o mesmo efeito do motor |
 | Duas (republicações de 2024 vistas) | `docs/estado_do_chiocca_datas.json`: `republicacoes_vistas_antes_do_lacre`, com o trecho da emenda 7 do pré-registro do estudo 2 |
@@ -274,5 +277,14 @@ Por decisão de Roberto na resposta ao relatório da noite de 25/12/2026, com o 
 - em "O que não está comprovado", o teste exploratório [BR-EXP-003](laboratorio/brasil/resultados/BR-EXP-003-v2.md), das candidatas a novo sinal;
 - em "O que está em teste", ao lado dos 24%, a chance menor se a regra boba também tiver ligação própria com as republicações;
 - a autópsia da Americanas passa da prévia a página do site, em `/autopsia-da-americanas/`, com uma frase trocada: "O pré-registro esperava que o M-score disparasse pelo lucro que não virou caixa e pela piora na qualidade dos ativos."
+
+Nada mais muda no site com esta publicação.
+
+## i) A frase nova de 26/12/2026 e a página "Como funciona"
+
+Por decisão de Roberto na resposta ao relatório de 26/12/2026, com o texto proposto no relatório e aprovado por Roberto:
+
+- em "O que não está comprovado", uma frase só para os testes exploratórios [BR-EXP-006](laboratorio/brasil/resultados/BR-EXP-006-v2.md) e [BR-EXP-007](laboratorio/brasil/resultados/BR-EXP-007-v2.md);
+- a página "Como funciona" passa da prévia a página do site, em `/como-funciona/`, com link no menu e na página inicial e sem o aviso de prévia. O texto dela é o da prévia, sem mudança.
 
 Nada mais muda no site com esta publicação.

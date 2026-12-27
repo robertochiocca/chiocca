@@ -4,9 +4,9 @@
 // ícone e rótulo acessível. Só o aviso fica fixo, numa linha compacta: no computador, o aviso e, na demonstração, a
 // nota curta dela, na mesma linha (mudança 1 da proposta de UX, aprovada por Roberto em 30/11/2026: a faixa separada da
 // demonstração saiu, e a nota completa fica na página inicial, junto da busca); no celular, a versão curta com "Saiba
-// mais", que leva ao texto completo no rodapé. No celular, o menu é um diálogo de tela cheia: Buscar, Método, Como o
-// motor foi testado, Ficha do motor, "Idioma: Português | English" e "Tema: Claro | Escuro", com o aviso no pé; fecha
-// ao navegar, ao tocar fora dos itens, com Esc e com o botão de fechar.
+// mais", que leva ao texto completo no rodapé. No celular, o menu é um diálogo de tela cheia: Buscar, Como funciona,
+// Método, Como o motor foi testado, Estado do Chiocca, Ficha do motor, "Idioma: Português | English" e "Tema: Claro |
+// Escuro", com o aviso no pé; fecha ao navegar, ao tocar fora dos itens, com Esc e com o botão de fechar.
 // Origem do padrão de tema e do menu compacto: DireitoAberto (github.com/robertochiocca/DireitoAberto),
 // web/components/Nav.tsx e web/app/layout.tsx, commit 102e3e2d9d70e87249d8df9215737e2d98b6358d, licença MIT.
 import Link from "next/link";
@@ -98,10 +98,13 @@ function Barra() {
             <Link href="/" aria-current={caminho === "/" ? "page" : undefined}>
               {t.nav_buscar}
             </Link>
+            <Link href="/como-funciona" aria-current={caminho?.startsWith("/como-funciona") ? "page" : undefined}>
+              {t.nav_como_funciona}
+            </Link>
             <Link href="/metodo" aria-current={caminho?.startsWith("/metodo") ? "page" : undefined}>
               {t.nav_metodo}
             </Link>
-            <Link href="/como-o-motor-foi-testado" aria-current={caminho?.startsWith("/como") ? "page" : undefined}>
+            <Link href="/como-o-motor-foi-testado" aria-current={caminho?.startsWith("/como-o-motor") ? "page" : undefined}>
               {t.nav_testado}
             </Link>
             <Link href="/estado-do-chiocca" aria-current={caminho?.startsWith("/estado") ? "page" : undefined}>
@@ -166,6 +169,9 @@ function Barra() {
           <nav className="menu-celular-itens" aria-label={t.menu}>
             <Link href="/" onClick={() => fechar()}>
               {t.nav_buscar}
+            </Link>
+            <Link href="/como-funciona" onClick={() => fechar()}>
+              {t.nav_como_funciona}
             </Link>
             <Link href="/metodo" onClick={() => fechar()}>
               {t.nav_metodo}

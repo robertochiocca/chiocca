@@ -5,7 +5,8 @@ Os números saem dos JSON versionados, os mesmos da proposta (`docs/estado-do-ch
 ficha do motor, `chiocca.v2.ficha_do_motor`) e `docs/estudo_2_lista_lacrada.json`. Desde 25/12/2026 (decisão de
 Roberto), também o teste exploratório BR-EXP-002 (`docs/laboratorio/brasil/resultados/BR-EXP-002-v1.json`), a
 simulação do estudo 2 (`docs/republicacoes_numeros.json`) e as candidatas a sinal novo do BR-EXP-003
-(`docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`). As datas e a contagem que não estavam em JSON ficam em
+(`docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json`). Desde 26/12/2026 (decisão de Roberto), também as candidatas
+do BR-EXP-006 e do BR-EXP-007, da mesma pasta. As datas e a contagem que não estavam em JSON ficam em
 `docs/estado_do_chiocca_datas.json`, com o documento, a seção e o trecho literal de cada uma; o teste
 `tests/test_v2_estado.py` confere cada trecho no documento.
 
@@ -31,6 +32,8 @@ RESULTADOS = DOCS / "resultados_numeros.json"
 LISTA_LACRADA = DOCS / "estudo_2_lista_lacrada.json"
 BR_EXP_002 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-002-v1.json"
 BR_EXP_003 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-003-v2.json"
+BR_EXP_006 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-006-v2.json"
+BR_EXP_007 = DOCS / "laboratorio" / "brasil" / "resultados" / "BR-EXP-007-v2.json"
 REPUBLICACOES = DOCS / "republicacoes_numeros.json"
 # A linha da simulação do estudo 2 que a página cita: a taxa refeita de todas as republicações, o dobro nas empresas em
 # alerta e a regra boba sem efeito próprio (a mesma do item 1 da emenda 7). Ao lado, a mesma linha com a regra boba
@@ -38,7 +41,7 @@ REPUBLICACOES = DOCS / "republicacoes_numeros.json"
 LINHA_DA_SIMULACAO = {"taxa": "todas", "razao": 2.0, "regra_boba": "sem_efeito_proprio"}
 COM_A_REGRA_BOBA_LIGADA = {**LINHA_DA_SIMULACAO, "regra_boba": "com_o_mesmo_efeito_do_motor"}
 RIVAIS_DO_BR_EXP_003 = {"regra_boba", "historico"}  # as outras regras dele são as candidatas
-POR_EXTENSO = {3: {"pt": "três", "en": "three"}}
+POR_EXTENSO = {2: {"pt": "dois", "en": "two"}, 3: {"pt": "três", "en": "three"}}  # testes e candidatas
 
 # A política de sinais, seção 4: o selo de cada grupo do estudo 1. "testado" fica para depois da avaliação secundária
 # do estudo 2, se as duas conclusões saírem juntas (decisão 3); em outro resultado, o v1 fica sem selo (decisão 4).
@@ -67,6 +70,8 @@ FONTES = {
     "universo.empresa_anos e exercicios)",
     "candidatas_a_sinal_novo": "docs/laboratorio/brasil/resultados/BR-EXP-003-v2.json (execucao.fim, "
     "escolha.medidas.celulas e medida.exercicios)",
+    "candidatas_medidas_depois": "docs/laboratorio/brasil/resultados/BR-EXP-006-v2.json (candidatas) e "
+    "BR-EXP-007-v2.json (leitura e medida): execucao.fim, medida.exercicios e medida.medidas.celulas",
     "datas": "docs/estado_do_chiocca_datas.json",
 }
 
@@ -149,6 +154,27 @@ def candidatas_a_sinal_novo() -> dict[str, Any]:
             "primeiro_exercicio": a, "ultimo_exercicio": b}  # fmt: skip
 
 
+def candidatas_medidas_depois() -> dict[str, Any]:
+    """Os números dos outros dois testes de candidatas (BR-EXP-006 e BR-EXP-007) que a página cita. Ela só diz que as
+    candidatas não passaram e acertaram mais que o sorteio se foi isso que saiu em cada uma: a leitura "nenhuma" e, no
+    mesmo dia e nos mesmos exercícios, mais acertos do que um sorteio com a mesma quantidade de alertas teria."""
+    r6, r7 = _json(BR_EXP_006), _json(BR_EXP_007)
+    medidas = [(c["leitura"], c["medida"], c["candidata"]) for c in r6["candidatas"].values()]
+    medidas.append((r7["leitura"], r7["medida"], r7["escolha"]["escolhida"]))
+    certas = []
+    for leitura, medida, regra in medidas:
+        [celula] = [c for c in medida["medidas"]["celulas"] if c["regra"] == regra]
+        acertou = 0 if celula["eventos_em_alerta"] == "menos de 5" else celula["eventos_em_alerta"]
+        certas.append(leitura == "nenhuma" and acertou > celula["em_alerta"] * celula["taxa_de_base"])
+    dias = {r["execucao"]["fim"][:10] for r in (r6, r7)}
+    exercicios = {tuple(medida["exercicios"]) for _, medida, _ in medidas}
+    if not all(certas) or len(dias) != 1 or len(exercicios) != 1:
+        raise SystemExit("os resultados do BR-EXP-006 e do BR-EXP-007 não são os que a página diz")
+    [(a, b)] = exercicios
+    return {"data": dias.pop(), "testes": 2, "testes_por_extenso": POR_EXTENSO[2], "quantas": len(medidas),
+            "por_extenso": POR_EXTENSO[len(medidas)], "primeiro_exercicio": a, "ultimo_exercicio": b}  # fmt: skip
+
+
 def numeros() -> dict[str, Any]:
     """Os números da página Estado do Chiocca, todos lidos dos JSON versionados e das constantes que os testes já
     conferem contra os pré-registros."""
@@ -188,6 +214,7 @@ def numeros() -> dict[str, Any]:
                      "simulacao": simulacao_do_estudo_2()},
         "teste_exploratorio": teste_exploratorio(),
         "candidatas_a_sinal_novo": candidatas_a_sinal_novo(),
+        "candidatas_medidas_depois": candidatas_medidas_depois(),
         "regras": regras(),
         "datas": datas(),
     }  # fmt: skip

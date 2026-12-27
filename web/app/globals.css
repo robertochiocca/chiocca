@@ -68,7 +68,7 @@ ul{padding-left:20px}
 .ovo{display:inline-block;width:.8em;height:1em;margin-right:.15em;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;
   background:currentColor}
 .nav-principal{display:flex;gap:4px;margin-left:auto;align-items:center}
-.nav-principal a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--radius);text-decoration:none;color:var(--faixa-texto)}
+.nav-principal a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;border-radius:var(--radius);text-decoration:none;color:var(--faixa-texto)}
 .nav-principal a:hover{text-decoration:underline;text-underline-offset:6px}
 .nav-principal a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .controles{display:flex;gap:8px;align-items:center}
@@ -114,11 +114,12 @@ footer{border-top:1px solid var(--line);padding:18px 0;color:var(--dead);font-si
 .rodape{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 .rodape a{display:inline-flex;align-items:center;min-height:44px}
 
-/* no tablet, o topo em duas linhas: a marca e os controles na primeira, a navegação inteira na segunda (25/12/2026) */
-@media (min-width:761px) and (max-width:1040px){
+/* no tablet e na janela estreita, o topo em duas linhas: a marca e os controles na primeira, a navegação inteira na
+   segunda (25/12/2026); com seis itens no menu, uma linha só a partir de 1121 px */
+@media (min-width:761px) and (max-width:1120px){
   .topo-in{row-gap:0;padding-top:6px}
   .controles{margin-left:auto}
-  .nav-principal{order:3;flex-basis:100%;margin-left:-10px}
+  .nav-principal{order:3;flex-basis:100%;margin-left:-8px}
 }
 
 @media (max-width:760px){
@@ -338,6 +339,8 @@ details>summary::-webkit-details-marker{margin-right:6px}
 .passos{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
 .passos li{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
 .passos strong{display:block;margin-bottom:4px}
+.como-funciona{margin:12px 0 0}
+.como-funciona a{font-weight:600}
 .cartao-exemplo{border-color:var(--brand);border-width:2px}
 @media (max-width:760px){.passos{grid-template-columns:1fr}}
 /* 2. "Resumo em 30 segundos": o selo e a frase, uma régua por sinal (valor contra o limite, com o texto ao lado) e
@@ -403,6 +406,7 @@ body:has(.faixa-previa){padding-bottom:56px}
 .texto-corrido thead th{border-bottom:2px solid var(--ink);color:var(--ink)}
 .texto-corrido th,.texto-corrido td{padding:9px 10px 9px 0}
 .texto-corrido .num{text-align:right;white-space:nowrap;padding:9px 0 9px 10px}
+.texto-corrido td em{color:var(--ink-2);font-size:.82rem;font-style:normal}
 .texto-corrido .fonte-do-texto{border-top:1px solid var(--line);margin-top:40px;padding-top:12px}
 @media (max-width:640px){
   .fichas,.fichas tbody,.fichas tr,.fichas td{display:block}

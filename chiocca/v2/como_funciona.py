@@ -1,12 +1,14 @@
-"""A prévia da página "Como funciona" (item 9 da decisão de Roberto de 25/12/2026), PT e EN: para quem nunca leu um
-balanço, com um exemplo só, do começo ao fim, a Americanas.
+"""A página "Como funciona" do site (aprovada por Roberto em 26/12/2026), PT e EN: para quem nunca leu um balanço, com
+um exemplo só, do começo ao fim, a Americanas.
 
-Só a prévia, em `/previa-como-funciona/`, fora dos buscadores: ela não entra no site oficial sem a aprovação dele. Os
-números saem dos arquivos versionados (`numeros`): os da autópsia, o exemplo da Americanas com a data de 30/04/2022 e o
-resultado do estudo 1. O que o texto fixo afirma tem de valer nos números (`desmentidos`). A página não repete a página
-Método: aponta para ela.
+Os números saem dos arquivos versionados (`numeros`): os da autópsia, o exemplo da Americanas com a data de 30/04/2022
+e o resultado do estudo 1. O que o texto fixo afirma tem de valer nos números (`desmentidos`). A página não repete a
+página Método: aponta para ela.
 
-Uso: python -m chiocca.v2.como_funciona PASTA
+O site lê o texto, em blocos, de `web/lib/como_funciona.json`, escrito por este módulo e conferido por teste. Ele não
+passa pela API: a página diz "Um alerta não prova fraude", e essa palavra não sai na API (CLAUDE.md, seção Conteúdo).
+
+Uso: python -m chiocca.v2.como_funciona [ARQUIVO]
 """
 
 from __future__ import annotations
@@ -20,17 +22,14 @@ from typing import Any
 
 from chiocca import formato
 from chiocca.base import RAIZ
-from chiocca.v2 import autopsia, estado, pagina_estatica
+from chiocca.v2 import autopsia, estado, texto_em_blocos
 from chiocca.v2.autopsia_pagina import COMMIT_DOS_NUMEROS, DOCUMENTO, NUMEROS, bilhoes, dia, numero
 
+DESTINO = RAIZ / "web" / "lib" / "como_funciona.json"
 EXEMPLO = "docs/exemplos/americanas_2021_em_2022-04-30_pt.json"
-SITE = "https://robertochiocca.github.io/chiocca/"
+SITE = "https://robertochiocca.github.io/chiocca/"  # o mesmo de web/components/TextoEmBlocos.tsx
+REPOSITORIO = "https://github.com/robertochiocca/chiocca/blob/"
 TITULO = {"pt": "Como funciona", "en": "How it works"}
-RESUMO = {
-    "pt": "O caminho de um alerta, do balanço à resposta, para quem nunca leu um balanço. Um exemplo só: a Americanas.",
-    "en": "The path of an alert, from the statements to the answer, for anyone who has never read a balance sheet. One "
-    "example only: Americanas.",
-}
 FONTE = {
     "pt": "Os números saem de arquivos versionados: [os da Americanas]({}) e [os do primeiro teste]({}).",
     "en": "The figures come from versioned files: [the ones on Americanas]({}) and [the ones of the first test]({}).",
@@ -242,24 +241,21 @@ How the tests were made is in [Method]({SITE}metodo/). What is proven and what i
 """  # noqa: E501
 
 
-def pagina(n: Mapping[str, Any], lang: str) -> str:
-    """A prévia inteira no idioma, na moldura das páginas estáticas."""
-    base = f"{pagina_estatica.GITHUB}/blob/"
-    fonte = FONTE[lang].format(
-        base + f"{COMMIT_DOS_NUMEROS}/{NUMEROS}",
-        base + "main/docs/resultados_numeros.json",
-    )
-    return pagina_estatica.pagina(TITULO[lang], RESUMO[lang], texto(n, lang), lang, fonte)
+def conteudo(n: Mapping[str, Any]) -> dict[str, Any]:
+    """O que o site lê: o texto e a linha da fonte, em blocos, nas duas línguas."""
+    enderecos = (f"{REPOSITORIO}{COMMIT_DOS_NUMEROS}/{NUMEROS}", f"{REPOSITORIO}main/docs/resultados_numeros.json")
+    return {
+        "texto": {lang: texto_em_blocos.blocos(texto(n, lang)) for lang in TITULO},
+        "fonte": {lang: texto_em_blocos.blocos(FONTE[lang].format(*enderecos)) for lang in TITULO},
+    }
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n", 1)[0])
-    ap.add_argument("pasta", type=Path, help="a pasta da prévia, na cópia do gh-pages")
-    pasta = ap.parse_args(argv).pasta
-    n = numeros()
-    pasta.mkdir(parents=True, exist_ok=True)
-    for a in pagina_estatica.escreve({lang: pagina(n, lang) for lang in ("pt", "en")}, pasta):
-        print(pasta / a)
+    ap.add_argument("arquivo", type=Path, nargs="?", default=DESTINO, help="o arquivo que o site lê")
+    arquivo = ap.parse_args(argv).arquivo
+    arquivo.write_text(json.dumps(conteudo(numeros()), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(arquivo)
     return 0
 
 

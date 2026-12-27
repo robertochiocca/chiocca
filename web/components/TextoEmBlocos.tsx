@@ -1,12 +1,17 @@
 // Um texto em blocos (chiocca/v2/texto_em_blocos.py), como o da autópsia da Americanas: títulos, parágrafos, listas,
 // tabelas e o quadro do resumo, com negrito, ênfase e links. Tudo é texto: nada do JSON é lido como HTML.
+import Link from "next/link";
 import { Fragment } from "react";
 import type { BlocoDoTexto, TrechoDoTexto } from "@/lib/tipos";
+
+/** O site oficial: um link do texto para outra página dele abre nesta aba; os outros abrem numa aba nova. */
+const SITE = "https://robertochiocca.github.io/chiocca/";
 
 function Trechos({ trechos }: { trechos: TrechoDoTexto[] }) {
   return trechos.map((x, i) => {
     let no: React.ReactNode = x.texto;
-    if (x.link)
+    if (x.link?.startsWith(SITE)) no = <Link href={`/${x.link.slice(SITE.length).replace(/\/$/, "")}`}>{no}</Link>;
+    else if (x.link)
       no = (
         <a href={x.link} rel="noopener noreferrer" target="_blank">
           {no}
