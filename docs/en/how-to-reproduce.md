@@ -96,7 +96,15 @@ The workflow `.github/workflows/checagem-mensal.yml` (Roberto's decision of 2026
 
 ### Weekly collection
 
-The workflow `.github/workflows/coleta-semanal.yml` (Roberto's decision of 2026-12-25) runs every Monday, with read permission only, and can be triggered by hand in Actions. It compares the size and the date of the CVM files (DFP, ITR, FCA, FRE and IPE) with the kept copies, through the `dados-brutos` manifest, and the portal's list of datasets with the previous week's. It only looks at the files' headers: it does not download, does not open and does not use the private repository. The summary only says which files changed and which datasets are new, with no company and no person. At the start of each session, the agent reads the last summary (`python -m chiocca.coleta_semanal ultimo`) and downloads what changed, with date and SHA-256, on the same day (`python -m chiocca.coleta_semanal guardar --dados-brutos FOLDER --privados CLONE`); the files from 2024 onward are kept without opening. The collection only warns and keeps: it computes no signal, crosses nothing and writes no card.
+The workflow `.github/workflows/coleta-semanal.yml` (Roberto's decision of 2026-12-25) runs every Monday, with read permission only, and can be triggered by hand in Actions. It compares the size and the date of the CVM files (DFP, ITR, FCA, FRE and IPE) with the kept copies, through the `dados-brutos` manifest, and the portal's list of datasets with the previous week's. It only looks at the files' headers: it does not download, does not open and does not use the private repository. The summary only says which files changed and which datasets are new, with no company and no person. At the start of each session, the agent reads the last summary (`python -m chiocca.coleta_semanal ultimo`) and keeps what changed, with date and SHA-256, on the same day (`python -m chiocca.coleta_semanal guardar --dados-brutos FOLDER --privados CLONE`).
+
+The rule on when to keep is Roberto's decision of 2026-12-26:
+
+- **The DFP and the ITR of the two most recent fiscal years:** every two weeks, if they changed. The CVM only keeps the latest version of each one, and these copies will show corrections that disappear today. Every week, with the rest, it would pass 5 GB a year.
+- **The other files:** once a month, if they changed.
+- **What has no copy yet:** right away.
+
+Everything stays only in `chiocca-dados-privados`, and no file is opened; `dados-brutos` receives only the manifest line, with the date and the SHA-256. The job keeps nothing, because it has no access to the private repository: the keeping depends on an open session. The collection only warns and keeps: it computes no signal, crosses nothing and writes no card.
 
 ## Structure
 

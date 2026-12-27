@@ -96,7 +96,15 @@ O workflow `.github/workflows/checagem-mensal.yml` (decisão de Roberto de 21/12
 
 ### Coleta semanal
 
-O workflow `.github/workflows/coleta-semanal.yml` (decisão de Roberto de 25/12/2026) roda toda segunda-feira, só com permissão de leitura, e pode ser acionado à mão em Actions. Ele compara o tamanho e a data dos arquivos da CVM (DFP, ITR, FCA, FRE e IPE) com as cópias guardadas, pelo manifesto do `dados-brutos`, e a lista de conjuntos de dados do portal com a da semana anterior. Só olha o cabeçalho dos arquivos: não baixa, não abre e não usa o repositório privado. O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem pessoa. No começo de cada sessão, o agente lê o último resumo (`python -m chiocca.coleta_semanal ultimo`) e baixa o que mudou, com data e SHA-256, no mesmo dia (`python -m chiocca.coleta_semanal guardar --dados-brutos PASTA --privados CLONE`); os arquivos de 2024 em diante são guardados sem abrir. A coleta só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
+O workflow `.github/workflows/coleta-semanal.yml` (decisão de Roberto de 25/12/2026) roda toda segunda-feira, só com permissão de leitura, e pode ser acionado à mão em Actions. Ele compara o tamanho e a data dos arquivos da CVM (DFP, ITR, FCA, FRE e IPE) com as cópias guardadas, pelo manifesto do `dados-brutos`, e a lista de conjuntos de dados do portal com a da semana anterior. Só olha o cabeçalho dos arquivos: não baixa, não abre e não usa o repositório privado. O resumo diz só quais arquivos mudaram e quais conjuntos são novos, sem companhia nem pessoa. No começo de cada sessão, o agente lê o último resumo (`python -m chiocca.coleta_semanal ultimo`) e guarda o que mudou, com data e SHA-256, no mesmo dia (`python -m chiocca.coleta_semanal guardar --dados-brutos PASTA --privados CLONE`).
+
+A regra de quando guardar é a decisão de Roberto de 26/12/2026:
+
+- **A DFP e o ITR dos dois exercícios mais recentes:** a cada duas semanas, se mudaram. A CVM só mantém a última versão de cada um, e essas cópias vão mostrar correções que hoje somem. Toda semana, com o resto, passaria de 5 GB por ano.
+- **Os outros arquivos:** uma vez por mês, se mudaram.
+- **O que ainda não tem cópia:** na hora.
+
+Tudo fica só no `chiocca-dados-privados`, e nenhum arquivo é aberto; o `dados-brutos` recebe só a linha do manifesto, com a data e o SHA-256. O job não guarda nada, porque não tem acesso ao privado: a guarda depende de uma sessão aberta. A coleta só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
 
 ## Estrutura
 

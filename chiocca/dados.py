@@ -36,7 +36,8 @@ baixado) entram por um comando próprio, como o Formulário de Referência. O de
 monitor (chiocca.v2.monitor) olha os metadados, sem guardar o assunto.
 
 Informações trimestrais (25/12/2026, item 5 da decisão de Roberto): os zips do ITR de 2011 a 2023, todos dentro do
-lacre, entram por um comando próprio. O de 2024 em diante não é baixado.
+lacre, entram por um comando próprio. O de 2024 em diante não é baixado aqui: só a coleta semanal
+(chiocca.coleta_semanal) o guarda no privado, sem abrir (decisões de Roberto de 25/12/2026 e de 26/12/2026).
 
 Uso:
   python -m chiocca.dados baixar --dados-brutos PASTA --privados CLONE      # DFP, FCA, cadastro e dicionários
@@ -159,10 +160,12 @@ def tem_versao_sem_nomes(nome: str) -> bool:
 
 
 def guarda(url: str, dados_brutos: Path, baixa: Callable[[str], bytes] = _baixa,
-           agora: Callable[[], datetime] = _agora, privados: Path | None = None) -> dict[str, str]:  # fmt: skip
+           agora: Callable[[], datetime] = _agora, privados: Path | None = None,
+           com_a_sem_nomes: bool = True) -> dict[str, str]:  # fmt: skip
     """Baixa um arquivo e o grava na pasta do dia do conjunto, com a linha no manifesto da pasta do conjunto e a do
     manifesto da raiz do `dados-brutos`: no `dados-brutos` se não tem dado de pessoa; senão, no privado, e no
-    `dados-brutos` só a versão sem nomes, quando houver (`tem_versao_sem_nomes`)."""
+    `dados-brutos` só a versão sem nomes, quando houver (`tem_versao_sem_nomes`). A coleta semanal passa
+    `com_a_sem_nomes=False`: tudo fica no privado, e o arquivo não é aberto (decisão de Roberto de 26/12/2026)."""
     b = baixa(url)
     hora = agora()
     nome = url.rsplit("/", 1)[1]
@@ -192,7 +195,7 @@ def guarda(url: str, dados_brutos: Path, baixa: Callable[[str], bytes] = _baixa,
         "nota": NOTA + (NOTA_PRIVADO if pessoa else ""),
     })  # fmt: skip
     out = {"caminho": caminho, "arquivo": nome, "sha256": sha, "onde": PRIVADOS if pessoa else "dados-brutos"}
-    if pessoa and tem_versao_sem_nomes(nome):
+    if pessoa and com_a_sem_nomes and tem_versao_sem_nomes(nome):
         out["sem_nomes"] = guarda_sem_nomes(destino, caminho, url, quando, dados_brutos, agora)
     return out
 
