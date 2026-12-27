@@ -106,6 +106,8 @@ The rule on when to keep is Roberto's decision of 2026-12-26:
 
 Everything stays only in `chiocca-dados-privados`, and no file is opened; `dados-brutos` receives only the manifest line, with the date and the SHA-256. The job keeps nothing, because it has no access to the private repository: the keeping depends on an open session. The collection only warns and keeps: it computes no signal, crosses nothing and writes no card.
 
+At Roberto's request (2026-12-27), a scheduled session also does this every two weeks, from 2027-01-10 on: on days 10 and 24 of each month, so that at least 14 days always pass between one storage and the next. It only runs `bash scripts/guarda_a_coleta.sh`, which keeps what changed, sends only that and says on the last line whether it worked. It does nothing else and only gives notice if it fails.
+
 ## Structure
 
 ```

@@ -106,6 +106,8 @@ A regra de quando guardar é a decisão de Roberto de 26/12/2026:
 
 Tudo fica só no `chiocca-dados-privados`, e nenhum arquivo é aberto; o `dados-brutos` recebe só a linha do manifesto, com a data e o SHA-256. O job não guarda nada, porque não tem acesso ao privado: a guarda depende de uma sessão aberta. A coleta só avisa e guarda: não calcula sinal, não cruza nada e não escreve ficha.
 
+A pedido de Roberto (27/12/2026), uma sessão agendada também faz isso a cada duas semanas, a partir de 10/01/2027: nos dias 10 e 24 de cada mês, para que passem sempre pelo menos 14 dias entre uma guarda e a outra. Ela só roda `bash scripts/guarda_a_coleta.sh`, que guarda o que mudou, envia só isso e diz na última linha se deu certo. Não faz mais nada e só avisa se falhar.
+
 ## Estrutura
 
 ```
