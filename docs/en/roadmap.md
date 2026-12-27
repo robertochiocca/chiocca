@@ -43,6 +43,8 @@ The yardstick to beat is the naive rule: 26.8 alarms per hit, against 108.3 for 
 
 ## Ideas without a date
 
+On 2026-12-26, Roberto decided to download no more notes to the statements: the ideas below that need more of them are parked.
+
 For the engine, always with a pre-registration:
 
 - Implied interest rate: separate exchange differences and lease interest from finance costs, using the notes to the financial statements, before comparing with the CDI rate.

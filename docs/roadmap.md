@@ -43,6 +43,8 @@ A régua a vencer é a regra boba: 26,8 alarmes por acerto, contra 108,3 do v1.
 
 ## Ideias sem data
 
+Em 26/12/2026, Roberto decidiu não baixar mais notas explicativas: as ideias abaixo que precisam de mais delas ficam paradas.
+
 Para o motor, sempre com pré-registro:
 
 - Juro implícito: separar da despesa financeira a variação cambial e os juros de arrendamento, pelas notas explicativas, antes de comparar com o CDI.
