@@ -167,6 +167,11 @@ def _n(x: int | str, lang: str) -> str:
     return MASCARAS[x][lang == "en"] if isinstance(x, str) else e5._n(x, lang)
 
 
+def _junta(linhas: list[str]) -> str:
+    """O texto inteiro; no fim de uma frase, "p.p." já traz o ponto final."""
+    return "\n".join(linhas).replace("p.p..", "p.p.")
+
+
 def documento(res: Mapping[str, Any], lang: str) -> str:
     t, nome = T[lang], NOMES[lang]
     pp, pct, vezes = (lambda x: e5._pp(x, lang)), (lambda x: e5._pct(x, lang)), (lambda x: e5._f(x, lang, 2))
@@ -261,7 +266,7 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         for x in res["por_exercicio"]["celulas"]
     ]
     linhas += ["", f"## {t['h_limites']}", "", t["limites"], ""]
-    return "\n".join(linhas)
+    return _junta(linhas)
 
 
 # ---- o relatório curto ----
@@ -407,4 +412,4 @@ def relatorio(res: Mapping[str, Any], lang: str) -> str:
         "sim": SIMULACAO if lang == "pt" else "../../../laboratorio/simulacoes/US-EXP-011-v1.json",
         "depois": r["depois"][c["leitura"]],
     }  # fmt: skip
-    return "\n".join([r["titulo"], "", r["aviso"], "", *(x.format(**v) for x in r["linhas"]), ""])
+    return _junta([r["titulo"], "", r["aviso"], "", *(x.format(**v) for x in r["linhas"]), ""])

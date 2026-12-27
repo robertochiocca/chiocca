@@ -112,7 +112,7 @@ A ordem decidida por Roberto em 15/12/2026: primeiro (g) e (h); logo depois (b),
 
 ## 6. Índice por função
 
-Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 1.023 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
+Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (inclusive as linhas que apontam para o `chiocca-dados-privados`), os dois manifestos do `estudo-2-dados` e, para os resultados guardados no privado, o inventário dos dados brutos (`docs/auditoria/inventario_dados_brutos.json`). Cada arquivo guardado, inclusive os antigos em `brutos/<data>/`, aparece uma vez, sob a sua função e o seu conjunto, com a pasta onde está; os nomes estão em ordem. São 1.024 arquivos. Um arquivo novo num manifesto sem regra no mapa para a geração e o teste.
 
 ### Downloads brutos da CVM, dados abertos (DFP, ITR, FCA, FRE, IPE, cadastro) (128 arquivos)
 
@@ -214,7 +214,7 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 arquivo: `manifesto.json` |
 | gerados sem valor por companhia que não saem iguais quando refeitos (o manifesto do armazém da mudança 5), pela regra do regerável de 21/12/2026 | `dados-brutos` | `gerados/recuperacao-leitor/2026-12-21/` | 1 arquivo: `recuperacao.json` |
 
-### Resultados gerados, por companhia (37 arquivos)
+### Resultados gerados, por companhia (38 arquivos)
 
 | Conjunto | Onde | Pasta | Arquivos |
 | --- | --- | --- | --- |
@@ -235,6 +235,7 @@ Gerado dos manifestos, sem mover nada: o `manifesto.csv` do `dados-brutos` (incl
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-008-v1/2026-11-30/` | 1 arquivo: `US-EXP-008-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-009-v1/2026-12-14/` | 1 arquivo: `US-EXP-009-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-010-v1/2026-12-14/` | 1 arquivo: `US-EXP-010-v1_empresa_anos.csv` |
+| resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/laboratorio/US-EXP-011-v1/2026-12-27/` | 1 arquivo: `US-EXP-011-v1_empresa_anos.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/motivos/2026-12-26/` | 2 arquivos: `correcoes.csv`, `dfp.csv` |
 | resultados por companhia guardados no dia da execução (mudança d) | privado | `resultados/motor-v2/2026-12-25/` | 1 arquivo: `motor_v2_por_empresa_ano.csv` |
 | gerados com valor por companhia que não saem iguais quando refeitos (a base do Brasil, a tabela de contas do armazém da mudança 5), pela regra do regerável de 21/12/2026 | privado | `resultados/armazem-mudanca5/2026-12-09/` | 1 arquivo: `contas.parquet` |

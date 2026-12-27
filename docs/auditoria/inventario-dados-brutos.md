@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 180 |
+| no `chiocca-dados-privados` | 181 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **459** |
+| **Total** | **460** |
 
 ## Os perdidos
 
@@ -310,6 +310,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `resultados/base/2026-12-15/contas_2014.csv.gz` | no `chiocca-dados-privados` | `98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2014.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
 | `historico/dados-brutos/2026-12-25/reescrita.json` | no `chiocca-dados-privados` | `9948e8b3ca7268aa84d07ddc80914cea2439652c523e77d9c4890f9dd4dff11a` | A tabela do commit antigo para o novo do `dados-brutos`, saída do script da reescrita (25/12/2026). |
 | `resultados/base/2026-12-15/contas_2023.csv.gz` | no `chiocca-dados-privados` | `9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001` | Arquivo da base do Brasil de 2010 a 2023, gerado em 15/12/2026 por `python -m chiocca.montar_base_ate_2023` a partir das cópias guardadas e lido pelo BR-EXP-001 v1 na execução de 20/12/2026; o SHA-256 é o citado pelo resultado do BR-EXP-001. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com o mesmo conteúdo descomprimido e outro SHA-256, porque o gzip grava a hora no cabeçalho; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `chiocca-dados-privados` (`resultados/base/2026-12-15/contas_2023.csv.gz`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-15. |
+| `resultados/laboratorio/US-EXP-011-v1/2026-12-27/US-EXP-011-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `9bed3ecad39a659aeb90b0ce83808cff2283e09d525f0931452e1cb08633b3b2` | Tabela por empresa-ano do US-EXP-011 v1, gerada pelo laboratório dos EUA na execução de 2026-12-27 (commit f82e7ec); guardada no chiocca-dados-privados em 2026-12-27 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 | `gerados/armazem-mudanca5/2026-12-09/manifesto.json` | guardada no `dados-brutos` | `9db00fb532ee8ff43facf85d32f384bfb045018440c779b10547f7f6e83105c7` | Manifesto do armazém da mudança 5 (as contagens de linhas e os SHA-256 das fontes, sem valor por companhia), gerado em 09/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem` e citado pela cobertura do mapa do dinheiro. Refeito em 21/12/2026 pelo mesmo comando (commit `7437a23`), saiu com outro SHA-256, porque registra as contagens, e as tabelas do ENET no ambiente passaram de 139 para 341 documentos; por isso não é regerável pela regra de 21/12/2026. Guardado em 2026-12-21 no `dados-brutos` (`gerados/armazem-mudanca5/2026-12-09/manifesto.json`), pela exceção única à regra do mesmo dia aprovada por Roberto em 2026-12-21; gerado em 2026-12-09. |
 | `historico/dados-brutos/2026-12-25/reescreve_dados_brutos.py` | no `chiocca-dados-privados` | `a3f9256d50efeefd0c13927b2e275b32622fbd2f961679c0dba1e0b28d12a1d2` | O script de uma vez só que reescreveu o histórico do `dados-brutos` em 25/12/2026: os mesmos 11 commits, sem os 167 originais. |
 | `data/armazem_mudanca5/nomes.parquet` | regerável, refeito com o mesmo SHA-256 | `a87e6124f08bf914cc1ec5fab6b103050216bbb61f1b60c900bc4bb6b9fbe1fb` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |

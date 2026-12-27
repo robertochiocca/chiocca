@@ -112,7 +112,7 @@ The order decided by Roberto on 2026-12-15: first (g) and (h); right after, (b),
 
 ## 6. Index by function
 
-Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 1,023 files. A new file in a manifest without a rule in the map stops the generation and the test.
+Generated from the manifests, without moving anything: the `dados-brutos` `manifesto.csv` (including the rows that point to `chiocca-dados-privados`), the two `estudo-2-dados` manifests and, for the results kept in the private repository, the raw-data inventory (`docs/auditoria/inventario_dados_brutos.json`). Each kept file, including the old ones in `brutos/<data>/`, appears once, under its function and its set, with the folder where it is; the names are in order. There are 1,024 files. A new file in a manifest without a rule in the map stops the generation and the test.
 
 ### Raw CVM downloads, open data (DFP, ITR, FCA, FRE, IPE, register) (128 files)
 
@@ -214,7 +214,7 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21 | `dados-brutos` | `gerados/armazem-mudanca5/2026-12-09/` | 1 file: `manifesto.json` |
 | generated files with no per-company value that do not come out the same when rebuilt (the manifest of the change 5 store), under the regenerable rule of 2026-12-21 | `dados-brutos` | `gerados/recuperacao-leitor/2026-12-21/` | 1 file: `recuperacao.json` |
 
-### Generated results, per company (37 files)
+### Generated results, per company (38 files)
 
 | Set | Where | Folder | Files |
 | --- | --- | --- | --- |
@@ -235,6 +235,7 @@ Generated from the manifests, without moving anything: the `dados-brutos` `manif
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-008-v1/2026-11-30/` | 1 file: `US-EXP-008-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-009-v1/2026-12-14/` | 1 file: `US-EXP-009-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-010-v1/2026-12-14/` | 1 file: `US-EXP-010-v1_empresa_anos.csv` |
+| per-company results kept on the run day (change d) | private | `resultados/laboratorio/US-EXP-011-v1/2026-12-27/` | 1 file: `US-EXP-011-v1_empresa_anos.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/motivos/2026-12-26/` | 2 files: `correcoes.csv`, `dfp.csv` |
 | per-company results kept on the run day (change d) | private | `resultados/motor-v2/2026-12-25/` | 1 file: `motor_v2_por_empresa_ano.csv` |
 | generated files with per-company values that do not come out the same when rebuilt (the Brazil base, the accounts table of the change 5 store), under the regenerable rule of 2026-12-21 | private | `resultados/armazem-mudanca5/2026-12-09/` | 1 file: `contas.parquet` |
