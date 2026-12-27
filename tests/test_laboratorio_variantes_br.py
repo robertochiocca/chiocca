@@ -90,6 +90,18 @@ def _006(r: dict[str, Any]) -> dict[str, str]:
                   "the restatement history)."}  # fmt: skip
 
 
+def _009(r: dict[str, Any]) -> dict[str, str]:
+    listas = [{c["regra"] for c in d["medidas"]["celulas"]} for d in r["paises"].values()]
+    variantes = listas[0] - {"versao_1", "regra_boba"}
+    assert all(x == listas[0] for x in listas) and set(r["escolha"]["media_de_vezes_o_sorteio"]) == variantes
+    n, m = len(variantes), len(variantes - {"as_tres"})
+    assert m == n - 1 == 3
+    return {"pt": f"{n} variantes do índice ({m} mudanças, cada uma sozinha, e as três juntas), ao lado da versão 1 e "
+                  "da regra boba.",
+            "en": f"{n} variants of the index ({m} changes, each one alone, and the three together), beside version 1 "
+                  "and the naive rule."}  # fmt: skip
+
+
 FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
     "BR-EXP-001-v1": _001,
     "BR-EXP-002-v1": _002,
@@ -98,6 +110,7 @@ FRASES: dict[str, Callable[[dict[str, Any]], dict[str, str]]] = {
     "BR-EXP-006-v2": _006,
     "BR-EXP-007-v2": _escolha_e_medida,
     "BR-EXP-008-v1": _008,
+    "BR-EXP-009-v1": _009,
 }
 
 

@@ -1,11 +1,12 @@
-"""Os textos do documento gerado do BR-EXP-009 (PT e EN), escritos antes de rodar para cada resultado possível da
-porta."""
+"""Os textos do BR-EXP-009 (PT e EN): os do documento gerado, escritos antes de rodar para cada resultado possível da
+porta, e os do relatório curto, escritos depois do resultado."""
 
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from chiocca.formato import pct
 from chiocca.laboratorio.brasil import indice_de_pesos as ip
 from chiocca.laboratorio.brasil import indice_v2 as v2
 from chiocca.laboratorio.brasil import medida_unica_textos as mt
@@ -276,3 +277,190 @@ def documento(res: Mapping[str, Any], lang: str) -> str:
         mt.execucao(x, lang), "",
     ]  # fmt: skip
     return "\n".join(linhas)
+
+
+# ---- o relatório curto, escrito depois do resultado ----
+
+
+def _por_regra(res: Mapping[str, Any]) -> dict[str, dict[str, Mapping[str, Any]]]:
+    return {p: {c["regra"]: c for c in res["paises"][p]["medidas"]["celulas"]} for p in ip.PAISES}
+
+
+def _acertos(por: Mapping[str, Mapping[str, Mapping[str, Any]]], regra: str) -> list[int]:
+    return [int(por[p][regra]["acertos"]) for p in ip.PAISES]
+
+
+def premissas_da_leitura(res: Mapping[str, Any], sim: Mapping[str, Any]) -> list[str]:
+    """As afirmações do relatório curto que não são só números; a lista das que não valem no resultado."""
+    por, porta, (br, eua) = _por_regra(res), res["porta"], ip.PAISES
+    v1, boba, setor, alav, fila, tres = (_acertos(por, r) for r in (
+        v2.VERSAO_1, v2.BOBA, v2.SETOR, v2.COM_ALAVANCAGEM, v2.FILA, v2.AS_TRES))  # fmt: skip
+    naos = [(p, c) for p in ip.PAISES for c in CONDICOES if not porta[p][c]]
+    comum = {p: sim["listas"][p]["em_comum_com_a_versao_1"] for p in ip.PAISES}
+    metade = {p: sim["listas"][p]["na_lista"] / 2 for p in ip.PAISES}
+    outras = [_acertos(por, r)[0] for r in (v2.VERSAO_1, v2.BOBA, v2.SETOR, v2.COM_ALAVANCAGEM, v2.FILA)]
+    provas = {
+        "a escolhida é a do setor e só falta acertar mais que a versão 1 no Brasil, onde as duas empatam": (
+            res["escolha"]["escolhida"] == v2.SETOR and naos == [(br, CONDICOES[0])] and setor[0] == v1[0]
+        ),
+        "a escolhida acertou mais que a versão 1 nos EUA": setor[1] > v1[1],
+        "a alavancagem na soma acerta o mesmo no Brasil e pouco mais nos EUA": (
+            alav[0] == v1[0] and 0 < alav[1] - v1[1] < setor[1] - v1[1]
+        ),
+        "o setor e a alavancagem mudam pouco a lista, e a fila troca mais da metade dela": (
+            all(comum[p][r] > 1.6 * metade[p] for p in ip.PAISES for r in (v2.SETOR, v2.COM_ALAVANCAGEM))
+            and all(comum[p][v2.FILA] < metade[p] for p in ip.PAISES)
+        ),
+        "a posição na fila acerta menos nos dois países, e só nos EUA o intervalo não inclui o zero": (
+            fila[0] < v1[0] and fila[1] < v1[1] and por[eua][v2.FILA]["dif_ate"] < 0 < por[br][v2.FILA]["dif_ate"]
+        ),
+        "nos EUA, a fila e as três juntas acertam menos que a regra boba": max(fila[1], tres[1]) < boba[1],
+        "as três juntas têm o maior número do Brasil": tres[0] > max(outras),
+        "nada foi congelado": res["formula_congelada"] is None and not porta["passa"],
+    }
+    return [k for k, vale in provas.items() if not vale]
+
+
+def relatorio(res: Mapping[str, Any], sim: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto, com os números do resultado e os da simulação feita antes."""
+    por, x, (br, eua), r = _por_regra(res), res["execucao"], ip.PAISES, RELATORIO[lang]
+    medias, listas = res["escolha"]["media_de_vezes_o_sorteio"], sim["listas"][br]
+    passa = {f: [li["escolhida_e_passa"] for li in sim["linhas"] if li["fator"] == f] for f in (1.25, 1.5)}
+    na_fila = por[eua][v2.FILA]
+    siglas = {"v1": v2.VERSAO_1, "boba": v2.BOBA, "setor": v2.SETOR, "alav": v2.COM_ALAVANCAGEM, "fila": v2.FILA,
+              "tres": v2.AS_TRES}  # fmt: skip
+    n = {
+        "id": res["id"], "v": res["versao_da_ficha"], "commit": f"`{x['commit'][:7]}`",
+        "br_n": _i(res["paises"][br]["com_a_medida"], lang), "br_e": _i(res["paises"][br]["acontecimentos"], lang),
+        "eua_n": _i(res["paises"][eua]["com_a_medida"], lang), "eua_e": _i(res["paises"][eua]["acontecimentos"], lang),
+        **{f"{k}_{onde}": _i(por[p][regra]["acertos"], lang)
+           for k, regra in siglas.items() for onde, p in (("br", br), ("eua", eua))},
+        "media": _num(medias[v2.SETOR], lang, 2),
+        "lista": _i(listas["na_lista"], lang),
+        "comum_setor": _i(listas["em_comum_com_a_versao_1"][v2.SETOR], lang),
+        "comum_alav": _i(listas["em_comum_com_a_versao_1"][v2.COM_ALAVANCAGEM], lang),
+        "a_mais": _i(por[eua][v2.COM_ALAVANCAGEM]["acertos"] - por[eua][v2.VERSAO_1]["acertos"], lang),
+        "queda": _pp(na_fila["dif_da_versao_1"], lang), "de": _pp(na_fila["dif_de"], lang),
+        "ate": _pp(na_fila["dif_ate"], lang),
+        **{f"{k}_{ponta}": pct(f(passa[fator]), lang, 1)
+           for k, fator in (("um_quarto", 1.25), ("metade", 1.5)) for ponta, f in (("de", min), ("ate", max))},
+        "sorte": pct(sim["nenhuma_melhor"]["passa"], lang, 1),
+    }  # fmt: skip
+    tabela = [
+        [NOMES[lang][v], *(celula for p in ip.PAISES for celula in (
+            r["em"].format(a=_i(por[p][v]["acertos"], lang), n=_i(por[p][v]["em_alerta"], lang)),
+            _num(por[p][v]["vezes_o_sorteio"], lang, 2))), _num(medias[v], lang, 2) if v in medias else "—"]
+        for v in (v2.VERSAO_1, v2.BOBA, *v2.VARIANTES)
+    ]  # fmt: skip
+    return "\n".join([f"# {r['titulo'].format(**n)}", "", "> " + r["aviso"].format(**n), "",
+                      *("- " + p.format(**n) for p in r["pontos"]), "",
+                      f"## {r['tabela']}", "", *_tabela(r["colunas"], tabela), ""])  # fmt: skip
+
+
+RELATORIO: dict[str, dict[str, Any]] = {
+    "pt": {
+        "titulo": "Relatório curto do {id}, versão {v}",
+        "aviso": "**exploratório, não registrado.** Gerado por `python -m chiocca.laboratorio.brasil.br_exp_009 "
+        "--documentos` a partir do resultado ([`BR-EXP-009-v1.json`](../resultados/BR-EXP-009-v1.json); "
+        "[documento](../resultados/BR-EXP-009-v1.md)), pela [ficha](../BR-EXP-009-v1.md) aprovada por Roberto em "
+        "27/12/2026. Não muda o v1, o v2, o estudo 2, a confirmação dos EUA, a política de sinais nem o produto. Só "
+        "agregados, sem nenhuma lista de companhias. Um alerta não é acusação.",
+        "pontos": [
+            "**A pergunta:** três mudanças fazem o índice de pesos iguais achar mais correções que a versão 1? As "
+            "mudanças são comparar cada ingrediente com o das companhias do mesmo setor, somar a alavancagem à nota e "
+            "trocar o valor de cada ingrediente pela posição dele na fila do exercício. Cada uma foi medida sozinha, e "
+            "depois as três juntas, em 2010 a 2016 no Brasil e em 2011 a 2016 nos EUA. É uma escolha com dados "
+            "antigos, e não uma prova.",
+            "**Conferências antes de medir** (execução no commit {commit}): as entradas têm os SHA-256 da ficha; as "
+            "avaliadas do Brasil e a alavancagem delas são as do estudo 1; os acontecimentos dos dois países são os já "
+            "publicados; os ingredientes e as constantes são os do BR-EXP-008; e, no Brasil, a versão 1 e a regra boba "
+            "acertaram o que ele publicou. Dá para ver o acontecimento em {br_n} empresa-anos do Brasil, com {br_e} "
+            "correções para menos, e em {eua_n} dos EUA, com {eua_e}.",
+            "**A resposta: a escolhida não passou pela porta, e a versão 2 para aqui.** A escolhida é a (a), comparada "
+            "com o setor, que teve a maior média dos dois países: {media} vez o sorteio. Nos EUA, ela acertou "
+            "{setor_eua}, e a versão 1, {v1_eua}. No Brasil, as duas acertaram {setor_br}, e a porta pedia mais. Pela "
+            "regra escrita antes, nenhuma outra variante entra no lugar dela.",
+            "**O setor e a alavancagem quase não mudam nada.** Das {lista} empresa-anos da lista do Brasil, "
+            "{comum_setor} são as mesmas da versão 1 quando se compara com o setor, e {comum_alav} quando a "
+            "alavancagem entra na soma. A hipótese escrita antes dizia que a alavancagem era a que mais ajudaria, e "
+            "isso não se confirmou: foram {alav_br} acertos no Brasil, os mesmos, e {alav_eua} nos EUA, {a_mais} a "
+            "mais.",
+            "**A posição na fila piora o índice.** Ela troca mais da metade da lista e acerta menos: {fila_br} no "
+            "Brasil e {fila_eua} nos EUA, abaixo até da regra boba ({boba_eua}). No Brasil, a diferença pode ser só "
+            "sorte. Nos EUA, a precisão muda {queda} em relação à versão 1, com intervalo de 95% de {de} a {ate}, que "
+            "não inclui o zero.",
+            "**As três juntas** tiveram o maior número do Brasil, {tres_br} acertos, mas nos EUA acertaram {tres_eua}, "
+            "também abaixo da regra boba. Ficar com elas só no Brasil, depois de ver os números, seria escolher a "
+            "sorte.",
+            "**Dava para ver um ganho?** Um ganho grande, sim. Na simulação feita antes, uma variante que acertasse "
+            "1,25 vez o que a versão 1 acerta seria a escolhida e passaria pela porta em {um_quarto_de} a "
+            "{um_quarto_ate} das vezes; com 1,5 vez, em {metade_de} a {metade_ate}. Um ganho menor pode existir e não "
+            "ter aparecido. E a porta era fácil: mesmo sem nenhum ganho, ela deixaria passar em {sorte} das vezes.",
+            "**O que acontece agora:** nada foi congelado nem medido depois. O índice continua na versão 1, a que já "
+            "foi medida uma vez no Brasil e uma vez nos EUA, e a [proposta dos dois braços](../proposta-dos-bracos.md) "
+            "não muda. A prova que a ficha previa para a versão 2 não se aplica mais.",
+            "**O que isto não diz:** corrigir um número não prova irregularidade. O acontecimento dos EUA não é o do "
+            "Brasil, e a média trata os dois como iguais. A versão 1 foi escolhida nestes mesmos exercícios do Brasil, "
+            "e isso pode favorecê-la na comparação.",
+            "**A execução:** rodou uma vez, sem desvio da ficha. Antes, o programa só tinha sido testado com dados "
+            "inventados.",
+        ],
+        "tabela": "As quatro variantes nos dois países",
+        "colunas": ["Lista", "Brasil: acertos", "Brasil: vezes o sorteio", "EUA: acertos", "EUA: vezes o sorteio",
+                    "Média dos dois"],
+        "em": "{a} em {n}",
+    },
+    "en": {
+        "titulo": "Short report of {id}, version {v}",
+        "aviso": "**exploratory, not registered.** Generated by `python -m chiocca.laboratorio.brasil.br_exp_009 "
+        "--documentos` from the result "
+        "([`BR-EXP-009-v1.json`](../../../../laboratorio/brasil/resultados/BR-EXP-009-v1.json); "
+        "[document](../results/BR-EXP-009-v1.md)), under the [card](../BR-EXP-009-v1.md) approved by Roberto on "
+        "2026-12-27. It does not change v1, v2, study 2, the US confirmation, the signal policy or the product. Only "
+        "aggregates, with no list of companies. An alert is not an accusation.",
+        "pontos": [
+            "**The question:** do three changes make the equal-weights index find more corrections than version 1? The "
+            "changes are comparing each ingredient with that of the companies of the same sector, adding leverage to "
+            "the score, and replacing the value of each ingredient with its place in the fiscal year's queue. Each one "
+            "was measured alone, and then the three together, in 2010 to 2016 in Brazil and in 2011 to 2016 in the US. "
+            "It is a choice with old data, not a proof.",
+            "**Checks before measuring** (run at commit {commit}): the inputs have the card's SHA-256; those evaluated "
+            "in Brazil and their leverage are those of study 1; the events of the two countries are the ones already "
+            "published; the ingredients and the constants are those of BR-EXP-008; and, in Brazil, version 1 and the "
+            "naive rule hit what it published. The event can be seen in {br_n} company-years of Brazil, with {br_e} "
+            "downward corrections, and in {eua_n} of the US, with {eua_e}.",
+            "**The answer: the chosen one did not pass the gate, and version 2 stops here.** The chosen one is (a), "
+            "compared with the sector, which had the highest average of the two countries: {media} times the draw. In "
+            "the US, it hit {setor_eua}, and version 1, {v1_eua}. In Brazil, both hit {setor_br}, and the gate asked "
+            "for more. By the rule written beforehand, no other variant takes its place.",
+            "**The sector and leverage change almost nothing.** Of the {lista} company-years on Brazil's list, "
+            "{comum_setor} are the same as version 1's when the comparison is with the sector, and {comum_alav} when "
+            "leverage enters the sum. The hypothesis written beforehand said that leverage would help most, and that "
+            "was not confirmed: there were {alav_br} hits in Brazil, the same, and {alav_eua} in the US, {a_mais} "
+            "more.",
+            "**The place in the queue makes the index worse.** It replaces more than half of the list and hits less: "
+            "{fila_br} in Brazil and {fila_eua} in the US, below even the naive rule ({boba_eua}). In Brazil, the "
+            "difference may be just luck. In the US, the precision changes by {queda} against version 1, with a 95% "
+            "interval from {de} to {ate}, which does not include zero.",
+            "**The three together** had the highest number in Brazil, {tres_br} hits, but in the US they hit "
+            "{tres_eua}, also below the naive rule. Keeping them only in Brazil, after seeing the numbers, would be "
+            "choosing luck.",
+            "**Could a gain be seen?** A large one, yes. In the simulation made beforehand, a variant that hit 1.25 "
+            "times what version 1 hits would be the chosen one and pass the gate {um_quarto_de} to {um_quarto_ate} of "
+            "the time; with 1.5 times, {metade_de} to {metade_ate}. A smaller gain may exist and not have shown up. "
+            "And the gate was easy: even with no gain at all, it would let one through {sorte} of the time.",
+            "**What happens now:** nothing was frozen or measured afterwards. The index stays at version 1, the one "
+            "already measured once in Brazil and once in the US, and the [two-arms proposal](../own-arms-proposal.md) "
+            "does not change. The proof the card planned for version 2 no longer applies.",
+            "**What this does not say:** correcting a number does not prove an irregularity. The US event is not "
+            "Brazil's, and the average treats the two as equal. Version 1 was chosen in these same fiscal years of "
+            "Brazil, and this may favor it in the comparison.",
+            "**The run:** it ran once, with no deviation from the card. Before that, the program had only been tested "
+            "with invented data.",
+        ],
+        "tabela": "The four variants in the two countries",
+        "colunas": ["List", "Brazil: hits", "Brazil: times the draw", "US: hits", "US: times the draw",
+                    "Average of the two"],
+        "em": "{a} in {n}",
+    },
+}  # fmt: skip

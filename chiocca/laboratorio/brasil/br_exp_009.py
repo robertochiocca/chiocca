@@ -56,6 +56,8 @@ DOCUMENTOS = {
     "pt": ficha_br.RESULTADOS / f"{ID}-v{VERSAO}.md",
     "en": ficha_br.RESULTADOS_EN / f"{ID}-v{VERSAO}.md",
 }
+RELATORIOS = {"pt": ficha_br.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": ficha_br.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
+SIMULACAO = ficha_br.PASTA / "simulacoes" / f"{ID}-v{VERSAO}.json"  # gravada antes de rodar; o relatório a cita
 CONFERENCIAS = ("entradas", "avaliadas_e_alavancagem_do_estudo_1", "contagem_dos_acontecimentos", "contagens_dos_eua",
                 "conferencia_das_contas", "constantes_congeladas", "versao_1_e_regra_boba_no_brasil")  # fmt: skip
 
@@ -300,16 +302,30 @@ def rodar(caminho_ficha: Path) -> int:
 # ---- os documentos gerados do resultado (PT e EN) ----
 
 
-def gera_documentos() -> list[Path]:
+def relatorio(res: Mapping[str, Any], lang: str) -> str:
+    """O relatório curto, escrito depois do resultado, com os números do JSON dele e da simulação feita antes.
+    As afirmações que não são só números são conferidas neles (`premissas_da_leitura`)."""
+    from chiocca.laboratorio.brasil import br_exp_009_textos as textos
+
+    sim = registro.le(SIMULACAO)
+    if falhas := textos.premissas_da_leitura(res, sim):
+        raise ValueError("a leitura do relatório não vale para este resultado: " + "; ".join(falhas))
+    return textos.relatorio(res, sim, lang)
+
+
+def gera_documentos(relatorio_curto: bool = False) -> list[Path]:
     from chiocca.laboratorio.brasil import br_exp_009_textos as textos
 
     res = json.loads(RESULTADO.read_text(encoding="utf-8"))
-    return [saida.grava_documento(textos.documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    feitos = [saida.grava_documento(textos.documento(res, lang), destino) for lang, destino in DOCUMENTOS.items()]
+    if relatorio_curto:
+        feitos += [saida.grava_documento(relatorio(res, lang), destino) for lang, destino in RELATORIOS.items()]
+    return feitos
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--documentos"]:
-        for p in gera_documentos():
+        for p in gera_documentos(relatorio_curto=True):
             print(p.relative_to(RAIZ))
     else:
         print(__doc__)
