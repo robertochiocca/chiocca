@@ -180,8 +180,8 @@
     "en": "Europe (filings.xbrl.org): the terms of use, the index and the sample"
    },
    "onde": {
-    "pt": "privado, em `europa/filings-xbrl-org/<data do download>/`, com o manifesto da pasta; as contagens, sem nenhum valor lido, no público (`docs/europa_numeros.json`)",
-    "en": "private, in `europa/filings-xbrl-org/<download date>/`, with the folder manifest; the counts, with no value read, in the public repository (`docs/europa_numeros.json`)"
+    "pt": "privado, em `europa/filings-xbrl-org/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; as contagens, sem nenhum valor lido, no público (`docs/europa_numeros.json`)",
+    "en": "private, in `europa/filings-xbrl-org/<download date>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the counts, with no value read, in the public repository (`docs/europa_numeros.json`)"
    },
    "quem_escreve": {
     "pt": "`python -m chiocca.europa`: primeiro as condições de uso, depois o índice e, por fim, a amostra, cada um guardado antes de ser lido",

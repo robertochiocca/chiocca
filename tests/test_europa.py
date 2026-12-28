@@ -15,6 +15,7 @@ from typing import Any
 import pytest
 
 from chiocca import europa as e
+from chiocca.enet_guardado import COLUNAS_DADOS_BRUTOS, le_csv
 from chiocca.laboratorio.brasil import indice_de_pesos as ip
 
 AGORA = datetime(2026, 12, 28, 21, 0, 0, tzinfo=timezone.utc)
@@ -118,6 +119,18 @@ def test_as_condicoes_de_uso_sao_guardadas_como_vieram(tmp_path: Path) -> None:
     caminho, linha = e.guardado(tmp_path, e.CONDICOES)
     assert pedidos == ["https://filings.xbrl.org/docs/about"] == [linha["url"]]
     assert caminho.read_bytes() == b"<h2>Terms of use</h2>" and linha["bytes"] == "21"
+
+
+def test_cada_arquivo_ganha_a_linha_no_manifesto_do_dados_brutos(tmp_path: Path) -> None:
+    pasta, brutos = tmp_path / "privado", tmp_path / "brutos"
+    brutos.mkdir()
+    (brutos / "manifesto.csv").write_text(",".join(COLUNAS_DADOS_BRUTOS) + "\n", encoding="utf-8")
+    e.baixa_as_condicoes(pasta, lambda url: b"x", lambda: AGORA)
+    e.registra(pasta, e.CONDICOES, brutos)
+    (linha,) = le_csv(brutos / "manifesto.csv")
+    assert linha["caminho"] == "" and linha["sha256"] == e.guardado(pasta, e.CONDICOES)[1]["sha256"]
+    assert linha["onde"] == "chiocca-dados-privados: europa/filings-xbrl-org/2026-12-28/condicoes-de-uso.html"
+    assert set(e.NOTAS) == {e.CONDICOES, e.INDICE, e.AMOSTRA} and all(linha[c] for c in COLUNAS_DADOS_BRUTOS[1:])
 
 
 def test_o_indice_incompleto_ou_em_circulo_para(tmp_path: Path) -> None:

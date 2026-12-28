@@ -14,9 +14,9 @@ ingrediente, índice, alavancagem ou razão é calculado, e o valor do ano anter
 Europa entra no README, no site nem na API.
 
 O índice e a amostra são guardados no `chiocca-dados-privados`, em `europa/filings-xbrl-org/<data>/`, com a data e o
-SHA-256 no manifesto da pasta, antes de serem lidos.
+SHA-256 no manifesto da pasta, antes de serem lidos. Cada um ganha também a linha no manifesto do `dados-brutos`.
 
-Uso, com PASTA = `europa/filings-xbrl-org` no clone do privado:
+Uso, com PASTA = `europa/filings-xbrl-org` no clone do privado, e nos três primeiros `--dados-brutos CLONE`:
 
     python -m chiocca.europa condicoes PASTA  (guarda a página das condições de uso, para ler antes de tudo)
     python -m chiocca.europa indice PASTA     (baixa e guarda o índice)
@@ -44,7 +44,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
-from chiocca.enet_guardado import COLUNAS_DA_PASTA, acrescenta, le_csv
+from chiocca.enet_guardado import COLUNAS_DA_PASTA, COLUNAS_DADOS_BRUTOS, acrescenta, le_csv
 
 RAIZ = Path(__file__).resolve().parents[1]
 SITE = "https://filings.xbrl.org"
@@ -53,6 +53,12 @@ REGRA = "docs/europa-reserva.md"
 JSON = "docs/europa_numeros.json"
 PAGINA_DAS_CONDICOES = f"{SITE}/docs/about"
 CONDICOES, INDICE, AMOSTRA = "condicoes-de-uso.html", "indice.zip", "amostra.zip"
+NOTAS = {
+    CONDICOES: "a página da fonte com as condições de uso, guardada antes do primeiro download de dados",
+    INDICE: "as páginas do índice da API, de onde sai a contagem por país e por exercício",
+    AMOSTRA: "os 200 relatórios sorteados, em formato de dados; só se conta se cada conta existe",
+}
+GUARDA = "chiocca-dados-privados: europa/filings-xbrl-org"
 POR_PAGINA, PAUSA, TENTATIVAS = 200, 1.0, 5
 SORTEADOS, SEMENTE = 200, 20261227
 UCRANIA = "UA"
@@ -200,6 +206,16 @@ def guardado(pasta: Path, nome: str) -> tuple[Path, dict[str, str]]:
     if hashlib.sha256(caminho.read_bytes()).hexdigest() != linha["sha256"]:
         raise SystemExit(f"europa: {caminho} não tem o SHA-256 do manifesto")
     return caminho, linha
+
+
+def registra(pasta: Path, nome: str, dados_brutos: Path) -> None:
+    """A linha do arquivo guardado no `manifesto.csv` do `dados-brutos`, o índice de tudo o que o projeto guarda."""
+    linha = guardado(pasta, nome)[1]
+    acrescenta(dados_brutos / "manifesto.csv", COLUNAS_DADOS_BRUTOS, {
+        **linha, "fonte_da_hora": "hora do download, gravada pelo código (chiocca.europa)",
+        "onde": f"{GUARDA}/{linha['baixado_em_utc'][:10]}/{nome}", "registrado_em": f"{GUARDA}/manifesto.csv",
+        "nota": f"Europa: {NOTAS[nome]} (docs/europa-reserva.md); só no privado; guardado no mesmo dia",
+    })  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -477,6 +493,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("passo", choices=(*baixa, "conta"))
     ap.add_argument("pasta", type=Path)
     ap.add_argument("--parcial", type=Path, help="onde guardar cada resposta do site, para poder continuar depois")
+    ap.add_argument("--dados-brutos", type=Path, help="a cópia do dados-brutos, para a linha no manifesto dele")
     a = ap.parse_args(argv)
     if a.passo == "conta":
         destino = RAIZ / JSON
@@ -486,6 +503,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(JSON)
         return 0
     destino = baixa[a.passo](a.pasta, com_parcial(pede_do_site, a.parcial) if a.parcial else pede_do_site)
+    if a.dados_brutos:
+        registra(a.pasta, destino.name, a.dados_brutos)
     print(f"guardado: {destino.name}, {destino.stat().st_size} bytes")
     return 0
 
