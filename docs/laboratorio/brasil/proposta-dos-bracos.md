@@ -1,6 +1,6 @@
 # Proposta: dois braços próprios nos exercícios novos
 
-> **exploratório, não registrado.** Proposta do agente, pedida por Roberto em 26/12/2026. Nada aqui está decidido, e nada roda por causa dela. Roberto decide até 15/03/2027. Nenhum arquivo de demonstrações de 2024 em diante foi aberto para escrevê-la, e nada foi cruzado com correções. [English](../../en/lab/brazil/own-arms-proposal.md)
+> **exploratório, não registrado.** Proposta do agente, pedida por Roberto em 26/12/2026 e decidida em 28/12/2026: a decisão está no fim da página. As regras passaram para o [rascunho do pré-registro](../../pre-registro-dois-bracos-rascunho.md), e esta página fica como o registro das contas. Nada roda por causa dela. Nenhum arquivo de demonstrações de 2024 em diante foi aberto para escrevê-la, e nada foi cruzado com correções. [English](../../en/lab/brazil/own-arms-proposal.md)
 
 ## Por que
 
@@ -88,10 +88,10 @@ Ninguém mediu se estas duas listas acham o problema no documento. Por isso a ta
 
 **Sem 2024 e 2025.** Foi a recomendação do agente, e Roberto a aceitou em 26/12/2026. O lacre ainda fecha esses dois exercícios. Com eles, a leitura única sairia em 2030, dois anos antes. Mas as correções de 2024 e as dos trimestres de 2025 já são públicas, e quem lê de fora teria de confiar só na nossa palavra. Eles também são os únicos exercícios fechados que sobram para outro sinal, como o parecer do auditor.
 
-## O que falta Roberto decidir, até 15/03/2027
+## O que Roberto decidiu, em 28/12/2026
 
-1. Se os dois braços entram, ao lado do v2, a partir do exercício de 2026.
-2. Qual é o acontecimento: a correção para menos do ano ou de um trimestre, que é o que proponho, ou qualquer um dos três. A do ano sozinha é mais rara.
-3. Se "apareceu ligação" vale como leitura. No BR-EXP-006, cumprir só essa condição não bastava para nenhuma leitura.
-4. Uma leitura, em 2032, ou duas, em 2030 e em 2032: proponho duas.
-5. Se o lacre abre para dois programas: o das listas, que lê só a DFP do exercício, e o da leitura, que só roda depois da data. Hoje ele só abre para o script do estudo 2.
+1. Os dois braços entram, a partir do exercício de 2026: a versão 1 do índice, a congelada, e a demora para entregar.
+2. O acontecimento é a correção para menos do ano ou de um trimestre. O mais largo não entra.
+3. "Apareceu ligação" vale como leitura, com esse nome, e nunca como "venceu".
+4. São duas leituras: depois de 30/04/2030 e depois de 30/04/2032.
+5. O agente escreve o [rascunho do pré-registro](../../pre-registro-dois-bracos-rascunho.md), em PT e EN, sem congelar. Roberto lê e aprova até 31/03/2027, e o lacre só abre para os dois programas depois dessa aprovação.

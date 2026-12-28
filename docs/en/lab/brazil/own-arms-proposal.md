@@ -1,6 +1,6 @@
 # Proposal: two arms of their own in the new fiscal years
 
-> **exploratory, not registered.** The agent's proposal, requested by Roberto on 2026-12-26. Nothing here is decided, and nothing runs because of it. Roberto decides by 2027-03-15. No file of financial statements from 2024 on was opened to write it, and nothing was crossed with corrections. [Português](../../../laboratorio/brasil/proposta-dos-bracos.md)
+> **exploratory, not registered.** The agent's proposal, requested by Roberto on 2026-12-26 and decided on 2026-12-28: the decision is at the end of the page. The rules moved to the [draft pre-registration](../../two-arms-preregistration-draft.md), and this page stays as the record of the calculations. Nothing runs because of it. No file of financial statements from 2024 on was opened to write it, and nothing was crossed with corrections. [Português](../../../laboratorio/brasil/proposta-dos-bracos.md)
 
 ## Why
 
@@ -88,10 +88,10 @@ Nobody has measured whether these two lists find the problem in the filing. So t
 
 **Without 2024 and 2025.** That was the agent's recommendation, and Roberto accepted it on 2026-12-26. The seal still closes these two fiscal years. With them, the single reading would come out in 2030, two years earlier. But the corrections of 2024 and those of the quarters of 2025 are already public, and an outside reader would have to rely only on our word. They are also the only closed fiscal years left for another signal, such as the auditor's report.
 
-## What Roberto still has to decide, by 2027-03-15
+## What Roberto decided, on 2026-12-28
 
-1. Whether the two arms enter, beside v2, starting with fiscal year 2026.
-2. Which event: the downward correction of the year or of a quarter, which is what I propose, or any one of the three. That of the year alone is rarer.
-3. Whether "a link appeared" counts as a reading. In BR-EXP-006, meeting only that condition was not enough for any reading.
-4. One reading, in 2032, or two, in 2030 and in 2032: I propose two.
-5. Whether the seal opens for two programs: the lists' one, which reads only the DFP of the fiscal year, and the reading's one, which only runs after the date. Today it only opens for the script of study 2.
+1. Both arms enter, from fiscal year 2026 on: version 1 of the index, the frozen one, and the delay in filing.
+2. The event is the downward correction of the year or of a quarter. The wider one does not enter.
+3. "A link appeared" counts as a reading, under that name, and never as "it won".
+4. There are two readings: after 2030-04-30 and after 2032-04-30.
+5. The agent writes the [draft pre-registration](../../two-arms-preregistration-draft.md), in PT and EN, without freezing it. Roberto reads and approves it by 2027-03-31, and the seal only opens for the two programs after that approval.

@@ -15,6 +15,7 @@
 - **O problema no documento de 2018 a 2022 está gasto** (ficha BR-EXP-007, versão 2, aprovada por Roberto em 25/12/2026): depois da medida única de 26/12/2026, nenhum outro sinal é medido contra ele, em nenhuma ficha.
 - **O trimestre reapresentado para menos de 2018 a 2022 está gasto** (ficha BR-EXP-006, versão 2, aprovada por Roberto em 25/12/2026): depois da medida única de 26/12/2026, nenhum outro sinal é medido contra ele, em nenhuma ficha.
 - **Nenhum outro desfecho é procurado em 2010 a 2022** (decisão de Roberto de 25/12/2026, para o caso de nenhuma candidata passar): nas fichas 003, 006 e 007, nenhuma passou. O v3 não é escrito agora. Sobram a lista lacrada do exercício de 2026 e os exercícios novos.
+- **Nenhuma outra mudança na fórmula do índice é testada nos exercícios já usados do Brasil e dos EUA** (decisão de Roberto de 28/12/2026): a versão 2 parou no BR-EXP-009, e o índice fica na versão 1.
 
 ## Na fila
 
@@ -42,10 +43,11 @@
   - **Variantes testadas:** 2 versões do índice (pesos aprendidos e pesos iguais), ao lado da regra boba; 5 penalidades na escolha dos pesos; e 1 modelo com um sétimo item, só como descrição.
 - **BR-EXP-009 · O índice de pesos iguais, versão 2: três mudanças, cada uma sozinha e as três juntas** ([ficha v1](laboratorio/brasil/BR-EXP-009-v1.md)): escrita como rascunho em 27/12/2026 e aprovada por Roberto no mesmo dia, com dois acréscimos: a simulação diz também em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, e a Europa entra como primeira prova possível, com ficha própria, se os dados dela servirem. As mudanças são comparar cada ingrediente com o das companhias do mesmo setor e exercício; somar a alavancagem à nota; e trocar o valor de cada ingrediente pela posição dele na fila do exercício. A escolha usa só o Brasil de 2010 a 2016 e os EUA de 2011 a 2016. As mudanças foram pensadas depois de ver o US-EXP-011, e por isso 2018 a 2024 não prova nada sobre elas. Rodou em 27/12/2026, uma vez, depois de enviada: o [resultado](laboratorio/brasil/resultados/BR-EXP-009-v1.md) e o [relatório curto](laboratorio/brasil/relatorios/BR-EXP-009-v1.md). A escolhida, a que compara com o setor, não passou pela porta: nos EUA, acertou 72, contra 68 da versão 1, mas no Brasil as duas acertaram 24. Pela regra escrita antes, a versão 2 para ali: nenhuma fórmula foi congelada, e o índice continua na versão 1.
   - **Variantes testadas:** 4 variantes do índice (3 mudanças, cada uma sozinha, e as três juntas), ao lado da versão 1 e da regra boba.
+  - **Decisão de Roberto de 28/12/2026:** o resultado fica aceito, e a versão 2 para. Nenhuma outra mudança na fórmula do índice é testada nos exercícios já usados do Brasil e dos EUA.
 
-## Proposta, sem decisão
+## Decidido, à espera do pré-registro
 
-- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026): o índice de pesos iguais e a demora para entregar a DFP, cada um com a própria lista lacrada, a partir do exercício de 2026. No mesmo dia, Roberto pediu mais duas contas, só com simulação: duas leituras no lugar de uma, e um acontecimento mais largo. Nada está decidido, e nada roda por causa dela. Roberto decide até 15/03/2027.
+- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026, e [rascunho do pré-registro](pre-registro-dois-bracos-rascunho.md)): a versão 1 do índice de pesos iguais e a demora para entregar a DFP, cada uma com a própria lista lacrada, a partir do exercício de 2026. Roberto decidiu em 28/12/2026: entram os dois; as leituras são duas, depois de 30/04/2030 e depois de 30/04/2032; o acontecimento é a correção para menos do ano ou de um trimestre; e "apareceu ligação" vale como leitura, nunca como "venceu". O rascunho não está congelado: Roberto lê e aprova até 31/03/2027, e nada roda antes disso.
 
 ## Parado, sem ficha
 

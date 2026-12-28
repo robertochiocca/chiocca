@@ -348,12 +348,17 @@ def test_cada_numero_da_proposta_sai_do_json(lang: str) -> None:
 
 
 @IDIOMAS
-def test_a_proposta_diz_que_nada_esta_decidido(lang: str) -> None:
+def test_a_proposta_diz_o_que_foi_decidido_e_que_nada_roda(lang: str) -> None:
+    """Decisão de Roberto de 28/12/2026. As regras passaram para o rascunho do pré-registro (test_pre_registro_dois_
+    bracos.py), e as duas páginas do laboratório deixam de dizer que nada está decidido."""
     texto, fila = PAGINAS[lang].read_text(encoding="utf-8"), FILA[lang].read_text(encoding="utf-8")
-    nada = {"pt": "Nada aqui está decidido, e nada roda por causa dela.",
-            "en": "Nothing here is decided, and nothing runs because of it."}  # fmt: skip
-    ate = {"pt": "Roberto decide até 15/03/2027.", "en": "Roberto decides by 2027-03-15."}[lang]
-    assert nada[lang] in texto and registro.ROTULO[lang] in texto and ate in texto and ate in fila
+    decidida, nada, antes = {
+        "pt": ("e decidida em 28/12/2026", "Nada roda por causa dela.", "e nada roda antes disso."),
+        "en": ("and decided on 2026-12-28", "Nothing runs because of it.", "and nothing runs before that."),
+    }[lang]
+    assert decidida in texto and nada in texto and registro.ROTULO[lang] in texto and antes in fila
+    velhas = ("Nada aqui está decidido", "Nada está decidido", "Nothing here is decided", "Nothing is decided")
+    assert not [v for v in velhas if v in texto + fila]
     assert f"({'laboratorio/brasil' if lang == 'pt' else 'lab/brazil'}/{PAGINAS[lang].name})" in fila
     alvos = re.findall(r"\]\(([^)#\s]+)\)", texto)
     assert alvos and all((PAGINAS[lang].parent / a).resolve().is_file() for a in alvos)

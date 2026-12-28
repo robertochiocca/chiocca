@@ -15,6 +15,7 @@
 - **The problem in the filing of 2018 to 2022 is spent** (card BR-EXP-007, version 2, approved by Roberto on 2026-12-25): after the single measurement of 2026-12-26, no other signal is measured against it, in any card.
 - **The quarter restated downward of 2018 to 2022 is spent** (card BR-EXP-006, version 2, approved by Roberto on 2026-12-25): after the single measurement of 2026-12-26, no other signal is measured against it, in any card.
 - **No other outcome is sought in 2010 to 2022** (Roberto's decision of 2026-12-25, for the case in which no candidate passes): in cards 003, 006 and 007, none passed. v3 is not written now. What remains is the sealed list of fiscal year 2026 and the new fiscal years.
+- **No other change to the index's formula is tested in the fiscal years already used, of Brazil and of the US** (Roberto's decision of 2026-12-28): version 2 stopped at BR-EXP-009, and the index stays at version 1.
 
 ## In the queue
 
@@ -42,10 +43,11 @@
   - **Variants tested:** 2 versions of the index (learned weights and equal weights), beside the naive rule; 5 penalties in the choice of the weights; and 1 model with a seventh item, only as a description.
 - **BR-EXP-009 · The equal-weights index, version 2: three changes, each one alone and all three together** ([card v1](lab/brazil/BR-EXP-009-v1.md)): written as a draft on 2026-12-27 and approved by Roberto on the same day, with two additions: the simulation also says how often a variant that is really better would be the chosen one and pass the gate, and Europe enters as the first possible proof, with a card of its own, if its data serve. The changes are comparing each ingredient with that of the companies of the same sector and fiscal year; adding leverage to the score; and replacing the value of each ingredient with its position in the fiscal year's queue. The choice uses only Brazil from 2010 to 2016 and the US from 2011 to 2016. The changes were thought up after seeing US-EXP-011, so 2018 to 2024 proves nothing about them. It ran on 2026-12-27, once, after it was sent: the [result](lab/brazil/results/BR-EXP-009-v1.md) and the [short report](lab/brazil/reports/BR-EXP-009-v1.md). The chosen one, which compares with the sector, did not pass the gate: in the US, it hit 72, against 68 for version 1, but in Brazil both hit 24. By the rule written beforehand, version 2 stops there: no formula was frozen, and the index stays at version 1.
   - **Variants tested:** 4 variants of the index (3 changes, each one alone, and the three together), beside version 1 and the naive rule.
+  - **Roberto's decision of 2026-12-28:** the result is accepted, and version 2 stops. No other change to the index's formula is tested in the fiscal years already used, of Brazil and of the US.
 
-## Proposal, undecided
+## Decided, awaiting the pre-registration
 
-- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26): the equal-weights index and the delay in filing the DFP, each with its own sealed list, starting with fiscal year 2026. On the same day, Roberto asked for two more calculations, by simulation only: two readings instead of one, and a wider event. Nothing is decided, and nothing runs because of it. Roberto decides by 2027-03-15.
+- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26, and [draft pre-registration](two-arms-preregistration-draft.md)): version 1 of the equal-weights index and the delay in filing the DFP, each with its own sealed list, from fiscal year 2026 on. Roberto decided on 2026-12-28: both enter; there are two readings, after 2030-04-30 and after 2032-04-30; the event is the downward correction of the year or of a quarter; and "a link appeared" counts as a reading, never as "it won". The draft is not frozen: Roberto reads and approves it by 2027-03-31, and nothing runs before that.
 
 ## Parked, without a card
 

@@ -132,6 +132,35 @@ def test_a_pagina_do_laboratorio_diz_o_resultado_com_os_numeros_do_json(res: Any
     assert not e5._positivo(i["dif_limite_inferior"]) and e5._positivo(d["dr_limite_inferior"])
 
 
+@pytest.mark.parametrize("lang", ["pt", "en"])
+def test_a_nota_de_2011_a_2016_so_descreve_e_nada_muda(res: Any, lang: str) -> None:
+    """Item 4 da mensagem de Roberto de 28/12/2026: os números são os do BR-EXP-009, que já estavam publicados."""
+    br_009 = RAIZ / "docs" / "laboratorio" / "brasil" / "resultados" / "BR-EXP-009-v1.json"
+    eua = json.loads(br_009.read_text(encoding="utf-8"))["paises"]["eua"]
+    regras = {c["regra"]: c for c in eua["medidas"]["celulas"]}
+    v1, boba = regras["versao_1"], regras["regra_boba"]
+    assert [c["exercicio"] for c in eua["por_exercicio"]] == list(range(2011, 2017))
+    assert v1["em_alerta"] == boba["em_alerta"]
+    n, sorteio = e5._n(v1["em_alerta"], lang), e5._f(v1["sorteio_acertaria"], lang, 1)
+    texto = PAGINAS[lang].read_text(encoding="utf-8")
+    secao = texto[texto.index("### US-EXP-011 · ") : texto.index(FILA[lang])]
+    comeco = {"pt": "- **De 2011 a 2016, só como descrição**", "en": "- **From 2011 to 2016, only as a description**"}
+    [linha] = [x for x in secao.splitlines() if x.startswith(comeco[lang])]
+    esperadas = {
+        "pt": (f"a versão 1 do índice acertou {v1['acertos']} em {n}, a alavancagem acertou {boba['acertos']} e um "
+               f"sorteio acertaria {sorteio}.", "já tinham servido para escolher outros sinais",
+               "a comparação não estava escrita antes como pergunta", "Nada muda: a leitura do US-EXP-011 continua "
+               "\"não acrescenta\", e o índice não entra na confirmação."),
+        "en": (f"version 1 of the index hit {v1['acertos']} in {n}, leverage hit {boba['acertos']} and a random draw "
+               f"would hit {sorteio}.", "had already served to choose other signals",
+               "the comparison was not written beforehand as a question", "Nothing changes: the reading of US-EXP-011 "
+               "is still \"does not add\", and the index does not enter the confirmation."),
+    }  # fmt: skip
+    for frase in esperadas[lang]:
+        assert frase in linha, frase
+    assert res["criterio"]["leitura"] == "nao_acrescenta"
+
+
 @pytest.mark.parametrize(
     ("lang", "certo", "errado"),
     [
