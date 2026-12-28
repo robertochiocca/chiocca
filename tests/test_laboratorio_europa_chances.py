@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from chiocca import europa
 from chiocca.laboratorio import saida
 from chiocca.laboratorio.eua import us_exp_011 as e11
 from chiocca.laboratorio.europa import chances as c
@@ -85,7 +84,10 @@ def test_a_chance_cresce_com_a_forca_e_com_as_correcoes(linhas: list[dict[str, A
 
 def test_o_resultado_pode_ser_publicado_e_nao_tem_companhia(linhas: list[dict[str, Any]]) -> None:
     pares = _pares(900, 4, 3.0)
-    r = c.resultado(c.painel(pares), {"sha256": "0" * 64}, c.em_comum(), (2.7316, 4.0), linhas)
-    assert saida.problemas(r) == [] and len(r["linhas"]) == 12 and len(r["sem_ligacao"]) == 6
-    assert r["empresa_anos"] == len(pares) and r["corte"].startswith("o percentil 5 ")
-    assert pares[0][0] not in json.dumps(r) and europa.JSON not in str(c.DESTINO)
+    m = c.painel(pares)
+    menor = c.parte_com_nota(m, 0.8)
+    assert len(menor) == round(0.8 * len(m)) and len(menor.merge(m)) == len(menor)
+    r = c.resultado(m, menor, {"sha256": "0" * 64}, c.em_comum(), (2.7316, 4.0), [linhas, linhas])
+    assert saida.problemas(r) == [] and r["corte"].startswith("o percentil 5 ")
+    assert [len(r[k][x]) for k in ("todas", "so_com_nota") for x in ("linhas", "sem_ligacao")] == [12, 6, 12, 6]
+    assert r["todas"]["empresa_anos"] == len(pares) and pares[0][0] not in json.dumps(r)

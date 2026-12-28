@@ -11,6 +11,9 @@ são sorteadas por nós:
 - a companhia que já se corrigiu tem mais chance que as outras: as duas razões das simulações do Brasil;
 - a taxa de correções e quantas vezes o sorteio cada lista acerta são as que Roberto pediu.
 
+Nem todo relatório teria nota: a amostra diz em quantos existem as contas que ela pede. Por isso há uma segunda tabela,
+só com essa parte das empresa-anos, tirada ao acaso.
+
 A medida é a do US-EXP-011, sem mudar nenhuma linha: os 10% de cada exercício, a DR da lista dentro dos decis de
 alavancagem ("aparece ligação") e a precisão da lista menos a da alavancagem; "vence" pede as duas. O corte é o de um
 braço e uma leitura só: o limite inferior de 95%, de um lado, acima de zero.
@@ -66,6 +69,11 @@ def painel(pares: Sequence[tuple[str, int]]) -> pd.DataFrame:
     codigos = {lei: i for i, lei in enumerate(sorted({lei for lei, _ in pares}), 1)}
     m = pd.DataFrame({"codigo": [codigos[lei] for lei, _ in pares], "exercicio": [ano - 1 for _, ano in pares]})
     return m.sort_values(["codigo", "exercicio"], ignore_index=True)
+
+
+def parte_com_nota(m: pd.DataFrame, parte: float, semente: int = SEMENTE) -> pd.DataFrame:
+    """Só `parte` das empresa-anos, tirada ao acaso."""
+    return m.sample(frac=parte, random_state=semente).sort_values(["codigo", "exercicio"], ignore_index=True)
 
 
 def _correlacao(parte: float, quantas: int = 400_000) -> float:
@@ -212,32 +220,45 @@ def main(argv: Sequence[str] | None = None) -> int:
     dois = europa.pares(europa.sem_a_ucrania(europa.sem_repetidos(europa.le_o_indice(caminho)[0])))
     m, partes = painel(dois), em_comum()
     persistencias = (v1.persistencia_anual(), v1.OUTRA_PERSISTENCIA)
-    linhas = simula(m, list(partes.values()), persistencias, processos=os.cpu_count() or 1)
-    destino = saida.grava(resultado(m, linha, partes, persistencias, linhas), DESTINO)
+    amostra = json.loads((RAIZ / europa.JSON).read_text(encoding="utf-8"))["amostra"]
+    so_com_nota = parte_com_nota(m, amostra["com_nota"] / amostra["relatorios"])
+    tabelas = [simula(x, list(partes.values()), persistencias, processos=os.cpu_count() or 1) for x in (m, so_com_nota)]
+    destino = saida.grava(resultado(m, so_com_nota, linha, partes, persistencias, tabelas), DESTINO)
     print(destino.relative_to(RAIZ))
     return 0
 
 
-def resultado(m: pd.DataFrame, linha: Mapping[str, str], partes: Mapping[str, float], persistencias: Sequence[float],
-              linhas: Sequence[Mapping[str, Any]]) -> dict[str, Any]:  # fmt: skip
-    na_lista = sum(e11.orcamento(int(n)) for n in m.groupby("exercicio").size())
+def resultado(
+    m: pd.DataFrame,
+    so_com_nota: pd.DataFrame,
+    linha: Mapping[str, str],
+    partes: Mapping[str, float],
+    persistencias: Sequence[float],
+    tabelas: Sequence[Sequence[Mapping[str, Any]]],
+) -> dict[str, Any]:
+    def tabela(x: pd.DataFrame, linhas: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        return {
+            "empresa_anos": len(x),
+            "companhias_distintas": int(x.codigo.nunique()),
+            "na_lista": sum(e11.orcamento(int(n)) for n in x.groupby("exercicio").size()),
+            "linhas": [r for r in linhas if r["indice_vezes_o_sorteio"] is not SEM_LIGACAO],
+            "sem_ligacao": [r for r in linhas if r["indice_vezes_o_sorteio"] is SEM_LIGACAO],
+        }
+
     return {
         "id": "chances-da-europa",
         "gerado_por": "python -m chiocca.laboratorio.europa.chances",
         "o_que_e": "a chance de a versão 1 do índice mostrar ligação e vencer a alavancagem na Europa, só com "
         "simulação: as notas, a alavancagem e as correções são sorteadas; nenhum relatório é aberto",
         "indice_do_site_sha256": linha["sha256"],
-        "empresa_anos": len(m),
-        "companhias_distintas": int(m.codigo.nunique()),
-        "na_lista": na_lista,
         "simulacoes_por_caso": LISTAS * SIMULACOES,
         "reamostragens": REAMOSTRAGENS,
         "semente": SEMENTE,
         "corte": f"o percentil {secundaria.PERCENTIL_INFERIOR:g} das reamostragens acima de zero",
         "parte_das_listas_em_comum": {p: round(x, 3) for p, x in partes.items()},
         "quem_ja_se_corrigiu_tem_quantas_vezes_a_chance": [round(x, 2) for x in persistencias],
-        "linhas": [x for x in linhas if x["indice_vezes_o_sorteio"] is not SEM_LIGACAO],
-        "sem_ligacao": [x for x in linhas if x["indice_vezes_o_sorteio"] is SEM_LIGACAO],
+        "todas": tabela(m, tabelas[0]),
+        "so_com_nota": tabela(so_com_nota, tabelas[1]),
     }
 
 

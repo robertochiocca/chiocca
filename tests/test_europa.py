@@ -215,6 +215,18 @@ def test_a_contagem_deixa_a_ucrania_a_parte_e_mascara_o_pequeno() -> None:
     }
 
 
+def test_o_exercicio_e_o_do_nome_do_arquivo_quando_o_ultimo_fato_e_depois() -> None:
+    fim, pasta = date(2023, 12, 31), "/x/2023-12-31/ESEF/FI/0/"
+    assert e.fim_do_periodo(fim, f"{pasta}{_lei(1)}-2022-12-31-en.zip") == date(2022, 12, 31)
+    assert e.fim_do_periodo(fim, f"{pasta}{_lei(1)}-2024-04-28-en.zip") == fim  # a data da publicação
+    for sem_data in ("", f"{pasta}relatorio.zip", f"{pasta}{_lei(1)}-2022-13-45-en.zip"):
+        assert e.fim_do_periodo(fim, sem_data) == fim
+    linha = _linha(1, _lei(1), "2023-12-31")
+    linha["attributes"]["package_url"] = f"{pasta}{_lei(1)}-2022-12-31-en.zip"
+    rs = _rs(linha, *(_linha(i, _lei(i), "2022-12-31") for i in range(2, 9)))
+    assert {r.exercicio for r in rs} == {2022} and e.contagem(rs)["ultimo_fato_em_outro_ano"] == e.MENOS_DE_5
+
+
 def test_os_pares_pedem_o_exercicio_de_antes() -> None:
     rs = _rs(*(_linha(a, _lei(1), f"{a}-12-31") for a in (2020, 2021, 2023, 2024)))
     assert e.pares(rs) == [(_lei(1), 2021), (_lei(1), 2024)]
@@ -287,6 +299,7 @@ def test_da_amostra_so_sai_se_a_conta_existe(tmp_path: Path) -> None:
     r = e.reconhece(tmp_path)
     a = r["amostra"]
     assert a["relatorios"] == 200 and a["sem_formato_de_dados"] == e.MENOS_DE_5 and a["com_nota"] == 198
+    assert a["sem_nenhum_fluxo_no_exercicio"] == 0
     assert a["contas"]["Estoques"] == {"no_exercicio": 180, "tambem_no_anterior": 180}
     assert a["ingredientes"]["estoques"] == {"com_as_contas": 180, "contaria_zero": 18}
     assert a["ingredientes"]["juros"] == {"com_as_contas": 198, "contaria_zero": 0}

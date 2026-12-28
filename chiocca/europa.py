@@ -215,6 +215,20 @@ class Relatorio:
     id: int
     fim: date
     dados: str | None  # o endereço do relatório em formato de dados (xBRL-JSON)
+    ultimo_fato: date
+
+
+def fim_do_periodo(ultimo_fato: date, pacote: str) -> date:
+    """O último dia do exercício do relatório. O site só dá a data do último fato marcado, que pode ser depois (um
+    dividendo a pagar, por exemplo). O nome do arquivo entregue traz a do exercício, como o manual do ESEF pede: ela
+    vale quando não passa do último fato, porque alguns arquivos trazem no nome a data da publicação."""
+    for texto in reversed(re.findall(r"(?<![0-9])[0-9]{4}-[0-9]{2}-[0-9]{2}(?![0-9])", pacote.rsplit("/", 1)[-1])):
+        try:
+            no_nome = date.fromisoformat(texto)
+        except ValueError:
+            continue
+        return no_nome if no_nome <= ultimo_fato else ultimo_fato
+    return ultimo_fato
 
 
 def le_relatorio(d: Mapping[str, Any]) -> Relatorio | None:
@@ -223,9 +237,10 @@ def le_relatorio(d: Mapping[str, Any]) -> Relatorio | None:
     lei = re.match(r"([A-Z0-9]{18}[0-9]{2})(?:-|$)", str(a.get("fxo_id") or ""))
     if lei is None or not a.get("period_end") or not a.get("country"):
         return None
-    fim = date.fromisoformat(str(a["period_end"])[:10])
+    ultimo = date.fromisoformat(str(a["period_end"])[:10])
+    fim = fim_do_periodo(ultimo, str(a.get("package_url") or ""))
     return Relatorio(str(a["country"]).upper(), lei[1], fim.year, str(a.get("date_added") or ""), int(d["id"]), fim,
-                     a.get("json_url") or None)  # fmt: skip
+                     a.get("json_url") or None, ultimo)  # fmt: skip
 
 
 def le_o_indice(caminho: Path) -> tuple[list[Relatorio], Counter[str]]:
@@ -294,6 +309,7 @@ def contagem(rs: Sequence[Relatorio]) -> dict[str, Any]:
     return {
         "relatorios_no_indice": len(rs),
         "repetidos": len(rs) - len(unicos),
+        "ultimo_fato_em_outro_ano": conta(sum(r.ultimo_fato.year != r.exercicio for r in rs)),
         "exercicios": anos,
         "sem_a_ucrania": linha("todos", sem_ua),
         "ucrania": linha(UCRANIA, [r for r in unicos if r.pais == UCRANIA]),
@@ -411,20 +427,23 @@ def conta_a_amostra(pasta: Path, rs: Sequence[Relatorio], contas: Mapping[str, S
     existe: list[Existencia] = []
     outros: Counter[str] = Counter()
     aceitos = {n for nomes in contas.values() for n in nomes}
-    sem_dados = 0
+    sem_dados = sem_periodo = 0
     with zipfile.ZipFile(caminho) as z:
         if sorted(z.namelist()) != sorted(f"{r.id}.json" for r in sorteados):
             raise SystemExit("europa: a amostra guardada não é a do sorteio")
         for r in sorteados:
             corpo = z.read(f"{r.id}.json")
             relatorio = json.loads(corpo) if corpo else {}
+            fs = fatos(relatorio)
             sem_dados += not corpo
+            sem_periodo += bool(corpo) and exercicios(fs, r.fim)[0] is None
             existe.append(existencia(relatorio, r.fim, contas))
-            outros.update({nome for nome, _, _ in fatos(relatorio)} - aceitos)
+            outros.update({nome for nome, _, _ in fs} - aceitos)
     com_nota = [e for e in existe if tem(e, NOTA)]
     return {
         "relatorios": len(sorteados),
         "sem_formato_de_dados": conta(sem_dados),
+        "sem_nenhum_fluxo_no_exercicio": conta(sem_periodo),
         "contas": {c: {"no_exercicio": conta(sum(e[c][0] for e in existe)),
                        "tambem_no_anterior": conta(sum(all(e[c]) for e in existe))} for c in contas},
         "com_nota": conta(len(com_nota)),
