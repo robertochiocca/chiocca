@@ -7,6 +7,9 @@ from pathlib import Path
 
 import pytest
 
+from chiocca.laboratorio.brasil import indice_de_pesos as ip
+from chiocca.laboratorio.europa import chances
+
 RAIZ = Path(__file__).resolve().parents[1]
 PAGINAS = {"pt": "docs/europa-reserva.md", "en": "docs/en/europe-reserve.md"}
 
@@ -114,3 +117,43 @@ def test_o_plano_b_da_europa_esta_no_roadmap(arquivo: str, comeco: str, frases: 
     """Pedido de Roberto de 28/12/2026, à noite: só a anotação, sem baixar nada do portal."""
     [linha] = [v for v in (RAIZ / arquivo).read_text(encoding="utf-8").splitlines() if v.startswith(comeco)]
     assert not [f for f in frases if f not in linha]
+
+
+@pytest.mark.parametrize(
+    ("arquivo", "europa", "da_europa", "regua", "da_regua"),
+    [
+        (
+            "docs/roadmap.md",
+            "- **A Europa",
+            ("o agente tenta uma vez no começo de cada sessão (decisão de Roberto de 28/12/2026)",
+             "medir, uma vez só, a versão 1 congelada", "](../chiocca/laboratorio/europa/chances.py)",
+             "sem ler nenhuma correção", "A ficha só vem depois de Roberto ver se os dados servem"),
+            "- **Quando os dados da Europa servem:**",
+            ("80% da amostra com nota", "quatro dos seis ingredientes com as contas em metade dos que têm nota",
+             "80% de chance de aparecer a ligação, com 4% de correções e o índice acertando 2 vezes o sorteio",
+             "antes de qualquer dado, e Roberto a aceitou em 28/12/2026"),
+        ),
+        (
+            "docs/en/roadmap.md",
+            "- **Europe",
+            ("the agent tries once at the start of each session (Roberto's decision of 2026-12-28)",
+             "measure, only once, the frozen version 1", "](../../chiocca/laboratorio/europa/chances.py)",
+             "without reading any correction",
+             "The card only comes after Roberto sees whether the data are good enough"),
+            "- **When the data from Europe are good enough:**",
+            ("80% of the sample with a score",
+             "four of the six ingredients with the accounts in half of those with a score",
+             "an 80% chance of a link appearing, with 4% corrections and the index hitting 2 times the draw",
+             "before any data, and Roberto accepted it on 2026-12-28"),
+        ),
+    ],
+)  # fmt: skip
+def test_o_que_fazer_quando_o_site_da_europa_abrir_esta_no_roadmap(
+    arquivo: str, europa: str, da_europa: tuple[str, ...], regua: str, da_regua: tuple[str, ...]
+) -> None:
+    """A rotina e a régua, para uma sessão nova não depender da conversa. A simulação faz a conta que a régua pede."""
+    linhas = (RAIZ / arquivo).read_text(encoding="utf-8").splitlines()
+    for comeco, frases in ((europa, da_europa), (regua, da_regua)):
+        [linha] = [v for v in linhas if v.startswith(comeco)]
+        assert not [f for f in frases if f not in linha]
+    assert 0.04 in chances.TAXAS and 2.0 in chances.DO_INDICE and len(ip.INGREDIENTES) == 6
