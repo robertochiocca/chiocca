@@ -12,8 +12,9 @@ as de 2026 a 2030. Cada uma tem três passos, nesta ordem, e o segundo é enviad
 **A correção** (seção 5) é a do BR-EXP-008: na DFP do exercício seguinte, ou no ITR do mesmo trimestre do ano seguinte,
 o lucro ou o patrimônio deste ano aparece menor, com diferença acima de R$ 1.000 e de 1% do ativo. Cada documento vale
 na versão pública no corte, achada entre as cópias guardadas (`copias`): a deste ano, no corte dele; a do ano seguinte,
-no corte seguinte. O trimestre cuja versão do corte se perdeu não é comparado. Quem não deixa ver nem a do ano nem a de
-um trimestre sai da conta, e o lugar na lista continua gasto.
+no corte seguinte. A DFP de um exercício com lista sai das mesmas cópias que a lista usou: o que a CVM mudar depois nas
+datas de entrega não troca a versão. O trimestre cuja versão do corte se perdeu não é comparado. Quem não deixa ver nem
+a do ano nem a de um trimestre sai da conta, e o lugar na lista continua gasto.
 
 **O histórico de republicações** só é montado aqui, com as DFPs desde 2010 e os ITRs desde 2011. Conta qualquer correção
 anterior da companhia, para mais ou para menos, tenha ela sido avaliada ou não naquele ano. Antes de 2026, dos ITRs só
@@ -86,6 +87,11 @@ def das_listas(exercicios: Iterable[int], dados_brutos: Path, privados: Path, ho
         raise _para("nenhuma lista está registrada")
     lidas = [lista.le(lista.refaz(a, dados_brutos, privados, hoje)) for a in com]
     return pd.concat(lidas, ignore_index=True), [a for a in exercicios if a not in com]
+
+
+def dias_das_listas() -> dict[int, date]:
+    """O dia em que cada lista registrada foi gravada."""
+    return {int(a): date.fromisoformat(r["feita_em"]) for a, r in lista.registradas().items()}
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -215,9 +221,14 @@ def _vistos_de_antes(companhias: set[str], itr: Copias, de_2026: list[pd.DataFra
 # A tabela
 
 
-def monta(u: pd.DataFrame, dados_brutos: Path, privados: Path, hoje: date) -> tuple[pd.DataFrame, list[str]]:
+def monta(u: pd.DataFrame, dados_brutos: Path, privados: Path, hoje: date, dias: Mapping[int, date]
+          ) -> tuple[pd.DataFrame, list[str]]:  # fmt: skip
     """Das avaliadas das listas, só pela identificação: as correções antes da regra dos motivos, se dá para ver, quem já
-    tinha corrigido e o documento e o dia de cada correção; e as versões do corte que faltam procurar no ENET."""
+    tinha corrigido e o documento e o dia de cada correção; e as versões do corte que faltam procurar no ENET. `dias` é
+    o de cada lista gravada."""
+
+    def ate(ano: int) -> date:  # num exercício com lista, as mesmas cópias da DFP que ela usou (`lista.gera`)
+        return min(dias[ano], lista.prazo(ano)) if ano in dias else hoje
 
     @lru_cache(maxsize=None)
     def itr(ano: int) -> tuple[copias.Copia, ...]:
@@ -225,7 +236,7 @@ def monta(u: pd.DataFrame, dados_brutos: Path, privados: Path, hoje: date) -> tu
 
     ultimo = int(u.exercicio.max())
     dfps: dict[tuple[str, int | None], tuple[copias.Copia, ...]] = {
-        ("dfp", a): copias.guardadas(dados_brutos, privados, "dfp", a, hoje) for a in range(PRIMEIRA_DFP, ultimo + 2)
+        ("dfp", a): copias.guardadas(dados_brutos, privados, "dfp", a, ate(a)) for a in range(PRIMEIRA_DFP, ultimo + 2)
     }
     for a in sorted({int(x) + mais for x in u.exercicio.unique() for mais in (0, 1)}):
         for c in (dfps["dfp", a], itr(a)):
@@ -411,8 +422,7 @@ def _passo_medir(nome: str, u: pd.DataFrame, t: pd.DataFrame, sem_lista: list[in
     da_tabela = t.assign(**{CORRECAO: correcao})  # sem as listas, que ficam fechadas até a segunda leitura
     t = da_tabela.merge(u.drop(columns=["data_corte", "versao"]), on=CHAVE, validate="1:1")
     exercicios = sorted(int(a) for a in t.exercicio.unique())
-    dias = {int(a): date.fromisoformat(x["feita_em"]) for a, x in lista.registradas().items()}
-    ja = ja_publica(t, dias) & t[CORRECAO]
+    ja = ja_publica(t, dias_das_listas()) & t[CORRECAO]
     bracos, antes = mede(t, exercicios), registradas().get("primeira", {}).get("bracos", {})
     for b, x in bracos.items():
         x["nome_final"] = nome_final(x["nome"], *([antes[b]["nome"]] if b in antes else []))
@@ -469,7 +479,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         lista.sem_mudanca_local(str(REGISTRO_DAS_LEITURAS))
         lidas = _le_motivos(a.motivos, feito["motivos"]["sha256"])
     u, sem_lista = das_listas(exercicios, a.dados_brutos, a.privados, hoje)
-    t, pendentes = monta(u[IDENTIFICACAO], a.dados_brutos, a.privados, hoje)
+    t, pendentes = monta(u[IDENTIFICACAO], a.dados_brutos, a.privados, hoje, dias_das_listas())
     SAIDA.mkdir(parents=True, exist_ok=True)
     procuradas = set(a.perdidas.read_text(encoding="utf-8").splitlines()) if a.perdidas else set()
     if faltam := [x for x in pendentes if x not in procuradas]:

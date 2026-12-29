@@ -3,8 +3,10 @@ do ITR, do FCA e do cadastro, no formato dos arquivos da CVM (`tests/fixtures_cv
 
 from __future__ import annotations
 
+import copy
 import csv
 import hashlib
+import shutil
 import zipfile
 from datetime import date
 from pathlib import Path
@@ -82,6 +84,14 @@ class Guardados:
         self.manifesto = self.dados_brutos / "manifesto.csv"
         with self.manifesto.open("w", encoding="utf-8", newline="") as f:
             csv.DictWriter(f, fieldnames=list(COLUNAS_DADOS_BRUTOS), lineterminator="\n").writeheader()
+
+    def copia(self, raiz: Path) -> Guardados:
+        """A mesma árvore noutra pasta, para um teste acrescentar cópias sem mexer na dos outros."""
+        nova = copy.copy(self)
+        nova.dados_brutos = Path(shutil.copytree(self.dados_brutos, raiz / "dados-brutos"))
+        nova.privados = Path(shutil.copytree(self.privados, raiz / PRIVADOS))
+        nova.manifesto = nova.dados_brutos / "manifesto.csv"
+        return nova
 
     def _anota(self, **linha: object) -> None:
         with self.manifesto.open("a", encoding="utf-8", newline="") as f:

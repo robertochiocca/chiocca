@@ -136,6 +136,14 @@ def test_o_que_acontece_se_a_versao_do_corte_se_perder(lang: str) -> None:
 
 
 @IDIOMAS
+def test_a_leitura_le_a_dfp_das_mesmas_copias_da_lista(lang: str) -> None:
+    """Sem isso, uma data que a CVM mudasse anos depois numa só companhia pararia a leitura inteira."""
+    frase = {"pt": "é lida das mesmas cópias que a lista usou",
+             "en": "is read from the same copies the list used"}[lang]  # fmt: skip
+    assert frase in _secao(lang, 11) and callable(leitura.dias_das_listas)
+
+
+@IDIOMAS
 def test_os_dois_programas_existem_sem_registro_e_o_ensaio_deu_igual(lang: str) -> None:
     r, texto = _le("docs/dois_bracos_ensaio.json"), _secao(lang, 11)
     assert ensaio.RESULTADO == RAIZ / "docs" / "dois_bracos_ensaio.json" and r["igual"] is True

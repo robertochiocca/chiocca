@@ -4,6 +4,7 @@ correções inventadas."""
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,7 @@ from tests import fixtures_dois_bracos as fd
 from tests.test_dois_bracos_lista import COMPANHIAS, _serie_do_cdi
 
 HOJE = date(2030, 5, 6)
+DIAS = {2026: date(2027, 5, 4), 2027: date(2028, 5, 8), 2028: date(2029, 5, 8)}  # o de cada lista
 # todo ano igual ao anterior: sem as trocas de baixo, ninguém corrige nada
 CONSTANTES: dict[str, Any] = {n: (v, v) for n, (v, _) in fd.CONTAS_PADRAO.items()}
 
@@ -40,13 +42,16 @@ def _num(ano: int, trimestre: int, cd: str) -> int:
     return ano * 10_000 + trimestre * 1_000 + int(cd)
 
 
-def _dfp(g: fd.Guardados, ano: int, dia: str) -> None:
+def _dfp(g: fd.Guardados, ano: int, dia: str, mais: Sequence[tuple[str, int, str]] = ()) -> None:
+    """Uma cópia da DFP do ano; em `mais`, o que a CVM só passou a listar depois: companhia, versão e entrega."""
     fim, docs, partes = f"{ano}-12-31", [], []
+    ultima = {cd: versao for cd, versao, _ in mais}
     for k, cd in enumerate(COMPANHIAS):
         if cd == "104" and ano >= 2027:  # some depois de 2026
             continue
         docs.append(fx.doc(cd, fim, 1, f"{ano + 1}-03-{10 + k}", _num(ano, 0, cd)))
-        partes.append(fd.contas(cd, fim, 1, **(CONSTANTES | DFPS.get((ano, cd), {}))))
+        partes.append(fd.contas(cd, fim, ultima.get(cd, 1), **(CONSTANTES | DFPS.get((ano, cd), {}))))
+    docs += [fx.doc(cd, fim, versao, entrega, _num(ano, 0, cd)) for cd, versao, entrega in mais]
     fx.escreve_dfp(g.pasta("dfp", dia), ano, docs, fd.junta(*partes))
     g.anota("dfp", dia, f"dfp_cia_aberta_{ano}.zip", dia)
 
@@ -108,7 +113,7 @@ def tabela(copias_guardadas: fd.Guardados) -> pd.DataFrame:
     with pytest.MonkeyPatch.context() as mp:
         mp.setattr(leitura, "PRIMEIRA_DFP", 2025)
         mp.setattr(leitura, "PRIMEIRO_ITR", 2025)
-        t, pendentes = leitura.monta(_universo(), copias_guardadas.dados_brutos, copias_guardadas.privados, HOJE)
+        t, pendentes = leitura.monta(_universo(), copias_guardadas.dados_brutos, copias_guardadas.privados, HOJE, DIAS)
     assert pendentes == []
     return t
 
@@ -146,20 +151,19 @@ def test_o_historico_conta_para_mais_e_para_menos_so_o_que_era_visivel_no_corte(
 
 def test_a_correcao_que_ja_podia_ser_publica_no_dia_da_lista(tabela: pd.DataFrame) -> None:
     """O ITR da 103 que mostra a correção saiu em 03/05/2027, e a lista foi gravada em 04/05/2027."""
-    dias = {2026: date(2027, 5, 4), 2027: date(2028, 5, 8), 2028: date(2029, 5, 8)}
-    ja = leitura.ja_publica(tabela, dias)
-    assert set(tabela.cd_cvm[ja]) == {"103"} and not leitura.ja_publica(tabela, dias | {2026: date(2027, 5, 2)}).any()
+    ja = leitura.ja_publica(tabela, DIAS)
+    assert set(tabela.cd_cvm[ja]) == {"103"} and not leitura.ja_publica(tabela, DIAS | {2026: date(2027, 5, 2)}).any()
 
 
 def test_a_versao_da_leitura_tem_de_ser_a_da_lista(copias_guardadas: fd.Guardados) -> None:
     outra = _universo().assign(versao=2)
     with pytest.raises(SystemExit, match="versão"):
-        leitura.monta(outra, copias_guardadas.dados_brutos, copias_guardadas.privados, HOJE)
+        leitura.monta(outra, copias_guardadas.dados_brutos, copias_guardadas.privados, HOJE, DIAS)
 
 
 def test_sem_copia_refeita_depois_do_ultimo_corte_nao_ha_leitura(copias_guardadas: fd.Guardados) -> None:
     with pytest.raises(SystemExit, match="refeita depois do corte"):
-        leitura.monta(_universo(), copias_guardadas.dados_brutos, copias_guardadas.privados, date(2030, 5, 1))
+        leitura.monta(_universo(), copias_guardadas.dados_brutos, copias_guardadas.privados, date(2030, 5, 1), DIAS)
 
 
 # ---- os motivos ----
@@ -358,6 +362,17 @@ def test_o_exercicio_sem_lista_sai_dos_dois_bracos_e_e_dito(pronto: fd.Guardados
     lista.REGISTRO_DAS_LISTAS.write_text(json.dumps(r), encoding="utf-8")
     u, sem = leitura.das_listas(range(2026, 2029), pronto.dados_brutos, pronto.privados, HOJE)
     assert sem == [2027] and sorted(u.exercicio.unique()) == [2026, 2028]
+
+
+def test_uma_data_que_a_cvm_muda_depois_nao_troca_a_versao_da_lista(pronto: fd.Guardados, tmp_path: Path) -> None:
+    """Em 2029, a DFP de 2026 da 100 ganhou uma segunda data, de depois do corte, e a da 101, uma versão 2 de antes
+    dele que nenhuma cópia mostrava. A leitura usa as cópias da lista: os casos são os mesmos, e nada para."""
+    assert _roda(pronto, "primeira", "casos") == 0
+    antes = (tmp_path / "resultados" / "casos_primeira.csv").read_bytes()
+    g = pronto.copia(tmp_path / "anos-depois")
+    _dfp(g, 2026, "2029-06-10", mais=[("100", 1, "2027-06-01"), ("101", 2, "2027-04-20")])
+    assert _roda(g, "primeira", "casos") == 0
+    assert (tmp_path / "resultados" / "casos_primeira.csv").read_bytes() == antes
 
 
 def test_uma_lista_que_nao_se_refaz_para_a_leitura(pronto: fd.Guardados) -> None:
