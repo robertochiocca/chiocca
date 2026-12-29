@@ -9,7 +9,11 @@
 # A última linha diz "COLETA OK: ..." (saída 0) ou "COLETA FALHOU: ..." (saída 1). Também falha se o GitHub não olha os
 # arquivos da CVM há mais de 8 dias: ele olha toda segunda-feira.
 #
-# Uso, na pasta do chiocca, com o chiocca-dados-privados na pasta vizinha: bash scripts/guarda_a_coleta.sh
+# Com --corte, em vez do passo 2, guarda a DFP e o ITR do último exercício encerrado, mesmo que não tenham mudado
+# (python -m chiocca.dois_bracos.guarda corte): a guarda do dia 30/04, para os dois braços do Brasil (pedido de Roberto
+# de 28/12/2026). Ela não espera o aviso do GitHub.
+#
+# Uso, na pasta do chiocca, com o chiocca-dados-privados na pasta vizinha: bash scripts/guarda_a_coleta.sh [--corte]
 set -uo pipefail
 
 DIAS_SEM_OLHAR=8
@@ -60,6 +64,12 @@ envia() {  # o que foi guardado e ainda não está no remoto, e só isso
     enviados=$((enviados + n))
 }
 
+case "${1:-}" in
+    "") guarda=(chiocca.coleta_semanal guardar) ;;
+    --corte) guarda=(chiocca.dois_bracos.guarda corte) ;;
+    *) falhou "opção desconhecida: $1" ;;
+esac
+
 cd "$(git rev-parse --show-toplevel)" || falhou "a pasta atual não é a do chiocca"
 raiz=$(pwd)
 enviados=0
@@ -91,15 +101,17 @@ envia  # o que ficou de uma tentativa anterior nesta sessão, se o envio dela n�
 atualiza "$privados" main
 atualiza "$dados_brutos" dados-brutos
 saida=0
-python -m chiocca.coleta_semanal guardar --dados-brutos "$dados_brutos" --privados "$privados" \
+python -m "${guarda[@]}" --dados-brutos "$dados_brutos" --privados "$privados" \
     >"$temporaria/guarda.txt" 2>&1 || saida=$?
 cat "$temporaria/guarda.txt"
 envia
 feito="arquivos guardados e enviados: $enviados"
 
 [ "$saida" = "0" ] || falhou "a guarda parou no meio ($(tail -n 1 "$temporaria/guarda.txt")); $feito"
-olhado=$(sed -nE 's/^olhado em ([0-9TZ:-]+),.*/\1/p' "$temporaria/guarda.txt" | head -n 1)
-[ -n "$olhado" ] || falhou "o resumo do GitHub não diz quando os arquivos foram olhados; $feito"
-[ $(($(date -u +%s) - $(date -u -d "$olhado" +%s))) -le $((DIAS_SEM_OLHAR * 86400)) ] \
-    || falhou "o GitHub não olha desde $olhado; $feito"
+if [ -z "${1:-}" ]; then
+    olhado=$(sed -nE 's/^olhado em ([0-9TZ:-]+),.*/\1/p' "$temporaria/guarda.txt" | head -n 1)
+    [ -n "$olhado" ] || falhou "o resumo do GitHub não diz quando os arquivos foram olhados; $feito"
+    [ $(($(date -u +%s) - $(date -u -d "$olhado" +%s))) -le $((DIAS_SEM_OLHAR * 86400)) ] \
+        || falhou "o GitHub não olha desde $olhado; $feito"
+fi
 if [ "$enviados" = "0" ]; then echo "COLETA OK: nada a guardar"; else echo "COLETA OK: $feito"; fi

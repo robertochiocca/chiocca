@@ -134,12 +134,12 @@
     "en": "Banco Central (CDI, SGS series 4389)"
    },
    "onde": {
-    "pt": "`data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`)",
-    "en": "`data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`)"
+    "pt": "`data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`); a série da lista de cada ano dos dois braços do Brasil, de 2027 em diante, em `dados-brutos` (`bcb/sgs-4389/<data do download>/`)",
+    "en": "`data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`); the series for each year's list of Brazil's two arms, from 2027 on, in `dados-brutos` (`bcb/sgs-4389/<download date>/`)"
    },
    "quem_escreve": {
-    "pt": "`python -m chiocca.dados` (CDI)",
-    "en": "`python -m chiocca.dados` (CDI)"
+    "pt": "`python -m chiocca.dados` (CDI); `python -m chiocca.dois_bracos.guarda lista`, no dia da lista",
+    "en": "`python -m chiocca.dados` (CDI); `python -m chiocca.dois_bracos.guarda lista`, on the list's day"
    },
    "protege": {
     "pt": "os registros de SHA-256 do código congelado",
@@ -1886,6 +1886,12 @@
   "chiocca/confirmacao_eua/registro.py",
   "chiocca/confirmacao_eua/relatorio.py",
   "chiocca/dados.py",
+  "chiocca/dois_bracos/copias.py",
+  "chiocca/dois_bracos/ensaio.py",
+  "chiocca/dois_bracos/guarda.py",
+  "chiocca/dois_bracos/leitura.py",
+  "chiocca/dois_bracos/lista.py",
+  "chiocca/dois_bracos/registro.py",
   "chiocca/emenda5.py",
   "chiocca/enet.py",
   "chiocca/enet_guardado.py",

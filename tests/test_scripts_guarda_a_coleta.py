@@ -31,6 +31,9 @@ case "$*" in
       echo "$nome,$6" >> "$5/manifesto.csv"; echo PK > "$7/$nome"; echo "cvm/$nome"
     done
     exit "${FALSO_GUARDAR:-0}" ;;
+  "-m chiocca.dois_bracos.guarda corte --dados-brutos "*)
+    echo "dfp_do_corte.zip,$6" >> "$5/manifesto.csv"; echo PK > "$7/dfp_do_corte.zip"
+    exit "${FALSO_CORTE:-0}" ;;
   "-m chiocca.mapa_dos_arquivos --fim-de-sessao"*) exit 0 ;;
 esac
 echo "python de teste: comando inesperado $*" >&2
@@ -69,13 +72,14 @@ class Sessao:
             (self.bin / nome).write_text(texto, encoding="utf-8")
             (self.bin / nome).chmod((self.bin / nome).stat().st_mode | stat.S_IEXEC)
 
-    def roda(self, novos: str = "", olhado_ha: float = 6, **falsos: str) -> subprocess.CompletedProcess[str]:
+    def roda(self, novos: str = "", olhado_ha: float = 6, opcoes: tuple[str, ...] = (),
+             **falsos: str) -> subprocess.CompletedProcess[str]:  # fmt: skip
         olhado = (datetime.now(timezone.utc) - timedelta(days=olhado_ha)).strftime("%Y-%m-%dT%H:%M:%SZ")
         env = _env() | {"PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "FALSO_LOG": str(self.log),
                         "FALSO_NOVOS": novos, "FALSO_OLHADO": olhado}  # fmt: skip
         env |= {f"FALSO_{k.upper()}": v for k, v in falsos.items()}
-        return subprocess.run(["bash", "scripts/guarda_a_coleta.sh"], cwd=self.local, capture_output=True, text=True,
-                              env=env)  # fmt: skip
+        return subprocess.run(["bash", "scripts/guarda_a_coleta.sh", *opcoes], cwd=self.local, capture_output=True,
+                              text=True, env=env)  # fmt: skip
 
     def no_remoto(self, remoto: Path, ramo: str, arquivo: str) -> str | None:
         r = subprocess.run(["git", "show", f"{ramo}:{arquivo}"], cwd=remoto, capture_output=True, text=True, env=_env())
@@ -193,3 +197,20 @@ def test_o_privado_num_ramo_da_sessao_volta_ao_main(sessao: Sessao) -> None:
     assert sessao.roda("a.zip").returncode == 0
     assert sessao.no_remoto(sessao.remoto_priv, "main", "a.zip") == "PK\n"
     assert sessao.no_remoto(sessao.remoto_priv, "claude/uma-sessao", "a.zip") is None
+
+
+def test_no_dia_do_corte_guarda_a_dfp_e_o_itr_mesmo_sem_mudanca(sessao: Sessao) -> None:
+    """O segundo acréscimo de Roberto de 28/12/2026: a guarda do dia do corte não espera o aviso do GitHub."""
+    r = sessao.roda("a.zip", olhado_ha=30, opcoes=("--corte",))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert _ultima(r) == "COLETA OK: arquivos guardados e enviados: 1"
+    assert sessao.no_remoto(sessao.remoto_priv, "main", "dfp_do_corte.zip") == "PK\n"
+    assert sessao.no_remoto(sessao.remoto_priv, "main", "a.zip") is None  # a coleta de sempre é outro comando
+    r = sessao.roda(opcoes=("--corte",), corte="1")
+    assert r.returncode == 1 and _ultima(r).startswith("COLETA FALHOU: a guarda parou no meio (")
+
+
+def test_uma_opcao_que_nao_existe_e_recusada_antes_de_tudo(sessao: Sessao) -> None:
+    r = sessao.roda("a.zip", opcoes=("--cortes",))
+    assert r.returncode == 1 and _ultima(r) == "COLETA FALHOU: opção desconhecida: --cortes"
+    assert not sessao.log.exists()
