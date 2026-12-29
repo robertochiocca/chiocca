@@ -1,0 +1,724 @@
+{
+ "o_que_e": "o programa da lista dos dois braços nos exercícios de 2018 a 2022, contra as listas do BR-EXP-006; nenhuma correção foi lida",
+ "feito_em": "2026-12-29",
+ "commit": "44bea7513ad57bfd434364a8c945d938edde1d62",
+ "python": "3.13",
+ "ficha": {
+  "arquivo": "resultados/laboratorio/BR-EXP-006-v2/2026-12-26/BR-EXP-006-v2_empresa_anos.csv",
+  "sha256": "3467f2cb900b2e7cdfa176c3dcc68a11abe3cb04528db03858408dbda561ca90",
+  "colunas_lidas": [
+   "exercicio",
+   "cd_cvm",
+   "dt_refer",
+   "alavancagem",
+   "demora",
+   "indice",
+   "alerta_demora",
+   "alerta_indice"
+  ]
+ },
+ "igual": true,
+ "por_exercicio": [
+  {
+   "exercicio": 2018,
+   "igual": true,
+   "avaliadas": {
+    "no_programa": 451,
+    "na_ficha": 451,
+    "so_no_programa": 0,
+    "so_na_ficha": 0
+   },
+   "alavancagem": {
+    "valores_diferentes": 0
+   },
+   "demora": {
+    "na_lista": 46,
+    "na_lista_da_ficha": 46,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "indice": {
+    "na_lista": 46,
+    "na_lista_da_ficha": 46,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "entradas": [
+    [
+     "dfp/2026-11-23/dfp_cia_aberta_2018.zip",
+     "280dcf5acd7bdb529acc186c9a1195092a1e06cf1e33ddcdca0b11c31261296f"
+    ],
+    [
+     "fca/2026-11-23/fca_cia_aberta_2018.zip",
+     "b20056b00927c5261ba587b668e52e4cdfe2d989e7d794491b2bb127fbd0a8cd"
+    ],
+    [
+     "cadastro/2026-12-08/cad_cia_aberta.csv",
+     "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80"
+    ],
+    [
+     "data/cdi_sgs4389.csv",
+     "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+    ],
+    [
+     "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+     "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+    ],
+    [
+     "enet/80730_con.csv",
+     "cbfd8ab49aeb160a99d32e71299289565e988144e3fca335a8a5dd9be1f60b6a"
+    ],
+    [
+     "enet/80785_con.csv",
+     "7c5c1c91de82d779d59429502d563e59e3d0780f5a0392d932c4ed9a7f71a3e1"
+    ],
+    [
+     "enet/80865_con.csv",
+     "8d84fbcd5c369d027585001f6230c34d248004a9db54048c6c085e725ab9a75b"
+    ],
+    [
+     "enet/80934_con.csv",
+     "37ca9d48487194b1c437ddc595a8d37d209fef82706db29bdf4e1446a568b630"
+    ],
+    [
+     "enet/81412_con.csv",
+     "70394009d49d201e4d475ff3f6f804bac14f5f9af34de91bf858165586662283"
+    ],
+    [
+     "enet/81415_con.csv",
+     "44b9a35c7000cf778fc79faf9ce5d7518d2aeb83145a265ed8bc642f969584f2"
+    ],
+    [
+     "enet/81418_con.csv",
+     "a0bd582b235107f58f38bb70268524252cdb6cb8f78087565fd11c4a8a5b325c"
+    ],
+    [
+     "enet/81667_con.csv",
+     "cc87a0110a4dc9324f8d9ad8206f2e5e8a57468ef022b3e23b2dfeff79633f86"
+    ],
+    [
+     "enet/81691_con.csv",
+     "61572cf609e4316311f92491b5d875ab1355e1e211913916806a158ea52c3444"
+    ],
+    [
+     "enet/81846_con.csv",
+     "58502d4e21b2b7a4dc24b6ad5e213ea58d70bad06694239236f9d2093e50422c"
+    ],
+    [
+     "enet/81847_con.csv",
+     "197ec99d38e444e8e7931dbe712f96810fcd9fbaa83373fb40ddaa43419a200b"
+    ],
+    [
+     "enet/81848_con.csv",
+     "519f2c35955362229908a1fc61b0d038e0ec60a1b5f9dc438dd2cbd7bfcf8302"
+    ],
+    [
+     "enet/81860_con.csv",
+     "1ccdfa624b48855652df461777adc2bca86dfae7652ae37349c20052fb852efb"
+    ],
+    [
+     "enet/81879_con.csv",
+     "07a9ae2b968db3dcda823e3fa585e07c1457fb0ad880dc297fd6dedb2a8a7138"
+    ],
+    [
+     "enet/81920_con.csv",
+     "b9dee271efb368f90115150553d4d7d91a1540f7f8138bae5ee7cf7e5f8086c2"
+    ],
+    [
+     "enet/81945_con.csv",
+     "5b1eb1b9fe3861f1bff8669d74eaa2e8e5a518b5a570eef4603acc14fcdb4436"
+    ],
+    [
+     "enet/82446_con.csv",
+     "2567c45fb6584c827b73acd068364413baf8304d31cdc331f461151d6393dd5b"
+    ],
+    [
+     "enet/82502_con.csv",
+     "3bed98b68a3afe19f670981e1b1f84db43ebe7fae62cf697d4a0b189270d9dc8"
+    ]
+   ]
+  },
+  {
+   "exercicio": 2019,
+   "igual": true,
+   "avaliadas": {
+    "no_programa": 450,
+    "na_ficha": 450,
+    "so_no_programa": 0,
+    "so_na_ficha": 0
+   },
+   "alavancagem": {
+    "valores_diferentes": 0
+   },
+   "demora": {
+    "na_lista": 45,
+    "na_lista_da_ficha": 45,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "indice": {
+    "na_lista": 45,
+    "na_lista_da_ficha": 45,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "entradas": [
+    [
+     "dfp/2026-11-23/dfp_cia_aberta_2019.zip",
+     "bc82a1162b44686e8953b521e3424a5938b6661ff4655f832db4ea9488296a0d"
+    ],
+    [
+     "fca/2026-11-23/fca_cia_aberta_2019.zip",
+     "09f84e5f5485217c8b36f8379c36f718dbdcd6d6908b4e96b68861394e76fe97"
+    ],
+    [
+     "cadastro/2026-12-08/cad_cia_aberta.csv",
+     "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80"
+    ],
+    [
+     "data/cdi_sgs4389.csv",
+     "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+    ],
+    [
+     "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+     "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+    ],
+    [
+     "enet/91057_con.csv",
+     "ade0edd5f4e64e9eb479c1d5cc9c7d027cd372fb85d129d6f83691f10eb1c697"
+    ],
+    [
+     "enet/91182_con.csv",
+     "b51ce5ace0a6967bb3acdc03718e016cca7a810cd6dd4fad46205843a1f46405"
+    ],
+    [
+     "enet/91273_con.csv",
+     "26adca174ef3c128b73483f53c83db9d5e3c2678f8c95f5b6098d7865f135bfa"
+    ],
+    [
+     "enet/91363_con.csv",
+     "5d4577fcc4a8899be372cf6b7aeb86727967848531ce704f6042c15c88274203"
+    ],
+    [
+     "enet/91508_con.csv",
+     "c3bc7e68763a94614a8ff3038ff5b6bb7dd1dd8f802ffb2a38073d6b7856a5f8"
+    ],
+    [
+     "enet/91558_con.csv",
+     "f5841972817abdcf201efb62f5c699f32d5fc781bb326d185ac9939c63d9441d"
+    ],
+    [
+     "enet/91563_con.csv",
+     "2d48686f1230330f373c4bb2418da2e486d2e3d841535c080fbf315494673f1e"
+    ],
+    [
+     "enet/91626_con.csv",
+     "7f7776101a9ed23fd8f2fb13862373c10203034bccf63a47f29ca9194213249c"
+    ],
+    [
+     "enet/91852_con.csv",
+     "1a3fab5d71076627b1c997893159a66328798f96c2a4072f69852f6d8e3d091e"
+    ],
+    [
+     "enet/91911_con.csv",
+     "f9405fda8811a5cc7dad515c79ba0118a3984bc5fb7efd47ea5aa3916284e4e8"
+    ],
+    [
+     "enet/91963_con.csv",
+     "448e3b8c4a8b88a792566cbc2d51935ffbabd0dce7ccf2bf4c7454d69494c4e6"
+    ],
+    [
+     "enet/92005_con.csv",
+     "c431f77539736da9d4aca5555de499fe524082601c4d8db184c68fcb59402979"
+    ],
+    [
+     "enet/92066_con.csv",
+     "3ba31a8c31fa55a41a817cef4db302373a516ae760264a67ade50d6538ddb9c1"
+    ],
+    [
+     "enet/92122_con.csv",
+     "c08757233728ee1870a78842560947236e876cf8b72c9083e1914f6992354b6c"
+    ],
+    [
+     "enet/92208_con.csv",
+     "8d8861532a7321835d920956b017c953d40da7bd2f538d729445805210127855"
+    ],
+    [
+     "enet/92412_con.csv",
+     "13447f0b4320cd276eb066572bee076ce23ca6572b7cd2ecfb743f65896437df"
+    ]
+   ]
+  },
+  {
+   "exercicio": 2020,
+   "igual": true,
+   "avaliadas": {
+    "no_programa": 544,
+    "na_ficha": 544,
+    "so_no_programa": 0,
+    "so_na_ficha": 0
+   },
+   "alavancagem": {
+    "valores_diferentes": 0
+   },
+   "demora": {
+    "na_lista": 55,
+    "na_lista_da_ficha": 55,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "indice": {
+    "na_lista": 55,
+    "na_lista_da_ficha": 55,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "entradas": [
+    [
+     "dfp/2026-11-23/dfp_cia_aberta_2020.zip",
+     "8fb97d1887aed1e1e2d85e54cb133baf9f65b9f46f60fa8720f09c1f7a74362e"
+    ],
+    [
+     "fca/2026-11-23/fca_cia_aberta_2020.zip",
+     "ccf2ac081747da9ccefa50349a5494c263763d5dd8bb961565fd2ae64c264b20"
+    ],
+    [
+     "cadastro/2026-12-08/cad_cia_aberta.csv",
+     "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80"
+    ],
+    [
+     "data/cdi_sgs4389.csv",
+     "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+    ],
+    [
+     "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+     "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+    ],
+    [
+     "enet/94365_con.csv",
+     "bee514838b2ded9957dff060b6355fb66fda3324c87cf0d62031cc1cbbad7d54"
+    ],
+    [
+     "enet/100096_con.csv",
+     "55f44b436f2fa13664429eacb7f6acaf63b01b071b7bbb94129a11d3952fb341"
+    ],
+    [
+     "enet/100122_con.csv",
+     "6ae73b3a2b145d1d9b902e64aec113dca1413fcedfea4e7cd3c47863daf30ab3"
+    ],
+    [
+     "enet/100140_con.csv",
+     "7a45df266c17e0e1c1e9aa7bf398001aca2c26f814dcb9d653e890ede75b597f"
+    ],
+    [
+     "enet/100981_con.csv",
+     "cf6ab8279f5e604286450e60523e254c7653baede73544947356f699ff202bda"
+    ],
+    [
+     "enet/101033_con.csv",
+     "ef98ebe9aa3c956a98fcf2c88948489a132055634f20857625585f6ca4383462"
+    ],
+    [
+     "enet/101043_con.csv",
+     "1aeeb08c2c98c9a40f49da615be9e827e57b6aa2e85cc2732291e8a2f59cd4fc"
+    ],
+    [
+     "enet/102325_con.csv",
+     "417bbf75fa9ecf818fc3d85bdf3adb0c103fef2ce80e0dc46e6b698a3e1295a9"
+    ],
+    [
+     "enet/102340_con.csv",
+     "da2ab5af0e56b5e88559f003f0ac529cfb5b93707aea16db12bdf928ec495198"
+    ],
+    [
+     "enet/102601_con.csv",
+     "1ff3eb5a7ba346b4acc44592076eedf15f0ceb604066a61e27b8f63606d9f8c9"
+    ],
+    [
+     "enet/102606_con.csv",
+     "81fdce87909642037be85cc37130174e2e16f499d86455639fdabfad0e9a1fab"
+    ],
+    [
+     "enet/102620_con.csv",
+     "5b2ea968a75b569fe250bec5b702d80567df90aaa1a1c5edfb8e5acc3f0dd923"
+    ],
+    [
+     "enet/102657_con.csv",
+     "2489c0805a7d2e60b3b75ede0995be7ed7e4f148846130a60e766300cc6feff3"
+    ],
+    [
+     "enet/102706_con.csv",
+     "d6e1405a07e2b6c166c8e065739152497a025279283747c4e3190cb13d209269"
+    ]
+   ]
+  },
+  {
+   "exercicio": 2021,
+   "igual": true,
+   "avaliadas": {
+    "no_programa": 598,
+    "na_ficha": 598,
+    "so_no_programa": 0,
+    "so_na_ficha": 0
+   },
+   "alavancagem": {
+    "valores_diferentes": 0
+   },
+   "demora": {
+    "na_lista": 60,
+    "na_lista_da_ficha": 60,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "indice": {
+    "na_lista": 60,
+    "na_lista_da_ficha": 60,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "entradas": [
+    [
+     "dfp/2026-11-23/dfp_cia_aberta_2021.zip",
+     "64b8693b709538a0357c5179ae02231cb380d0000956ee57a873a21d4efda2e4"
+    ],
+    [
+     "fca/2026-11-23/fca_cia_aberta_2021.zip",
+     "65ba4b0225e9b2106901cdf348215933be8affba79925fc71361e2f6818c7999"
+    ],
+    [
+     "cadastro/2026-12-08/cad_cia_aberta.csv",
+     "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80"
+    ],
+    [
+     "data/cdi_sgs4389.csv",
+     "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+    ],
+    [
+     "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+     "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+    ],
+    [
+     "enet/111573_con.csv",
+     "5827a8c39e2e406efe11a8a07126cf2aefdb7b88c73de70c607995692cef6eb9"
+    ],
+    [
+     "enet/111885_con.csv",
+     "90affb9018f26a21e0dcdb9d66c10c14df87cdec4cacd06c7b53b971a6e5b69e"
+    ],
+    [
+     "enet/112389_con.csv",
+     "1055c1fe4657a389837d1766399a393c5e125d7ecde0a18464fcfac95af27953"
+    ],
+    [
+     "enet/112461_con.csv",
+     "9006bcacc212a3ad8cd945ec2db6ec0ed43dbb47992133e8738922997d021b17"
+    ],
+    [
+     "enet/112586_con.csv",
+     "a84d66db396964565748ffecb766e1798cc95714aab21cee9720c2ef372d871e"
+    ],
+    [
+     "enet/112593_con.csv",
+     "ed18a81b2abff8553d42e24bf8c95e715b438134c4aa51ff533cf0906c9dd2c0"
+    ],
+    [
+     "enet/112673_con.csv",
+     "3e110c6110a8edf8adabf205ef6cc9bb212d5d6d16aec5ceaf4aac0afa1b2dbb"
+    ],
+    [
+     "enet/112681_con.csv",
+     "91741b5e0a7872c917337509400aa78b667f5e8e5fb8c92246bd749ae2af7c01"
+    ],
+    [
+     "enet/112709_con.csv",
+     "4da7bb7e2e557a09115d195df22eea7221ca4df16b2e75fa74ac5f08416e2918"
+    ],
+    [
+     "enet/112806_con.csv",
+     "6acfc670821e83776c7e88124539b98a85eb6f751ba775489e0b4b4364ddf6a9"
+    ],
+    [
+     "enet/112887_con.csv",
+     "65284628a11cb9ba5e192911c3b169c4044e7bab817c3ab9d3c955025787b082"
+    ],
+    [
+     "enet/112928_con.csv",
+     "e896d52a46c6650a829681f1e0e0c64cb23288c5aaca3e3da2d9c57f620093bf"
+    ],
+    [
+     "enet/112949_con.csv",
+     "3201bd84d7c0baa29ec83c85fd85d5aaccf15ce945cc6e6188bc3cd5f376935c"
+    ],
+    [
+     "enet/113023_con.csv",
+     "34192ff696d8e0e629dcc0989aa92d5d86b51cfe2c38442f56e1496283bfae20"
+    ],
+    [
+     "enet/113035_con.csv",
+     "61aa25f85607fe6ec281ea79d3146d0b7df75d4de1e2e3f79316f9188e48074c"
+    ],
+    [
+     "enet/113074_con.csv",
+     "684dab85e725438ea9ec209196b71e019ddbb1c0cf1e17c9c027140302fcf912"
+    ],
+    [
+     "enet/113171_con.csv",
+     "cb8dbc6cb0ce366577e9b1a945d01a66e1d7ed8b5c00c55080427b57c10c262b"
+    ],
+    [
+     "enet/113249_con.csv",
+     "c78dbbeff39eda8304c843242e7443895a088892174c7e671a036575cbc61d75"
+    ],
+    [
+     "enet/113359_con.csv",
+     "860e657d90410b44480534ceb0b45b4b166b003b5f0915785b7d0fb3040b1b5e"
+    ],
+    [
+     "enet/113449_con.csv",
+     "fe6878e85d010a1fbd13ed6e7ecc93d47c5b8342525058c9ca8fd02e5a2a8839"
+    ],
+    [
+     "enet/113486_con.csv",
+     "2ad5976456344438f37b730f7b6f068bc4954bff3e86392f82d88c6ba4c1c17e"
+    ]
+   ]
+  },
+  {
+   "exercicio": 2022,
+   "igual": true,
+   "avaliadas": {
+    "no_programa": 597,
+    "na_ficha": 597,
+    "so_no_programa": 0,
+    "so_na_ficha": 0
+   },
+   "alavancagem": {
+    "valores_diferentes": 0
+   },
+   "demora": {
+    "na_lista": 60,
+    "na_lista_da_ficha": 60,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "indice": {
+    "na_lista": 60,
+    "na_lista_da_ficha": 60,
+    "so_no_programa": 0,
+    "so_na_ficha": 0,
+    "valores_diferentes": 0
+   },
+   "entradas": [
+    [
+     "dfp/2026-11-23/dfp_cia_aberta_2022.zip",
+     "9eb49d92587a031b72017678630cecd438e85ac59fdb38fae62a35fe4960899d"
+    ],
+    [
+     "dfp/2026-12-08/dfp_cia_aberta_2022.zip",
+     "3c6b78563339129c968c6e8dcf926813dfa6b3dd56819fdb270edee9a7f96626"
+    ],
+    [
+     "fca/2026-12-08/fca_cia_aberta_2022.zip",
+     "fedf73afd737811009403f7dac6e4023a6824b1ac78b4bfe825bf239b92b34cc"
+    ],
+    [
+     "cadastro/2026-12-08/cad_cia_aberta.csv",
+     "0aa3e3ee51068406686160681762de63421d304ae53bfb7e985ac0044f14de80"
+    ],
+    [
+     "data/cdi_sgs4389.csv",
+     "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb"
+    ],
+    [
+     "docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json",
+     "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+    ],
+    [
+     "enet/120419_con.csv",
+     "ea3a4f4adb4d7a3fa5ca8692531346731aa081f84e3d94d7f5838ee58a469831"
+    ],
+    [
+     "enet/120585_con.csv",
+     "1dfe9be85fd2bcbfb169d1c2379d60602442de6c6815dc2b60210d8b971eff9a"
+    ],
+    [
+     "enet/123445_con.csv",
+     "6b0e2f9d25cd094ca6b89b17f9921206de8f69af150fc70c25cbec76f9f5720a"
+    ],
+    [
+     "enet/123589_con.csv",
+     "3ac4fcd7f6b779a6b65d623b56ed21dd1848f03c4747ca1b4a0ca21eeb728c70"
+    ],
+    [
+     "enet/123854_con.csv",
+     "fb3a4fdd30ab2662dff3fd0f605220ebcaeb8e487172108ef9c5d47fac61076c"
+    ],
+    [
+     "enet/123919_con.csv",
+     "217b3c17a485469e0f39e1f0907a68e224c297dd57f5161367d8181fdf402577"
+    ],
+    [
+     "enet/123946_con.csv",
+     "0573802b20e4f277194451d6fb39a19f7ca455fc91b70c6440034aed49876899"
+    ],
+    [
+     "enet/123973_con.csv",
+     "093da3940c8e5ad8cf379ec3a56b665fc82e999c84b9f834ca162be495649b71"
+    ],
+    [
+     "enet/123983_con.csv",
+     "6bef2fa5eb830b3d1ac6c5601ad3003e664f5cba8a0b2d55b8aeb68c780b107b"
+    ],
+    [
+     "enet/123987_con.csv",
+     "7b1cfe9183dadd7b24fb0644983c991bab196022b567da3948f15a526cb50120"
+    ],
+    [
+     "enet/123990_con.csv",
+     "d52e39b979d4c755bf939bb79d6e32d43c21c792099cc2891487e04a9cec3859"
+    ],
+    [
+     "enet/123998_con.csv",
+     "0c5ece9fd15fc939d625df4f9b6652bd3ecedc9ed5f781a933afd2c917e05a07"
+    ],
+    [
+     "enet/124049_con.csv",
+     "9d6e38a8f0c012cba1ac75edcba7a6d5a39a9b34bbcaaa8bff5bb71587d4a061"
+    ],
+    [
+     "enet/124126_con.csv",
+     "be173a8d5868b9e78e3dc3ad84abd3792743d49a1da2b149d666e8bbfdadeb6c"
+    ],
+    [
+     "enet/124174_con.csv",
+     "e5ec02f4aa7f7658c22f2daae661a37081e3a4f931b141dcbb68b58b7a1f865a"
+    ],
+    [
+     "enet/124189_con.csv",
+     "1286a1cbace965609c54eec17f7760595089c031153a252f9bf6f89385fbb0ca"
+    ],
+    [
+     "enet/124200_con.csv",
+     "6ee39887bb48400492b4f728122a5cc5f174bbe0a28b849d8a6a8a7ae91fc29f"
+    ],
+    [
+     "enet/124202_con.csv",
+     "96a16aa51581e749a60c15b523fa61693adf5396576c7f1875f5c076e8f3c9aa"
+    ],
+    [
+     "enet/124210_con.csv",
+     "78863ff1ba82d50de3dbeb11dbeee707744cad6e1015877984163fbbfb1173bb"
+    ],
+    [
+     "enet/124244_con.csv",
+     "fb70af02b0e7f83f009240b13f23fcf35cd6ca8ce8d3ba174609044b9f164376"
+    ],
+    [
+     "enet/124254_con.csv",
+     "8f4fd529f1b75cc4691c6cb96425eab3131728afec9b09d5d583c3a64bdf2433"
+    ],
+    [
+     "enet/124262_con.csv",
+     "a499e8f771d82b1c2cc8a888c9c93882255db8e45c7f68034a1b53fc4f6f16b4"
+    ],
+    [
+     "enet/124316_con.csv",
+     "5f7695ba502e701294f8d3891419c00754db53077ccc7f59f6a05b91da740613"
+    ],
+    [
+     "enet/124360_con.csv",
+     "346868f9449db5d07d8f1d490eb3561cdd6b860e3d7769d85dd1dc2e4b54a257"
+    ],
+    [
+     "enet/124435_con.csv",
+     "afb98baccd404d183b1856c5e24439c8cbbbfe0cee22adf4cf4815411632b3fe"
+    ],
+    [
+     "enet/124521_con.csv",
+     "96ec4e0ae8eb6b11353de983a42fc2c74e99b7ac2426ba95d1152887544e9028"
+    ],
+    [
+     "enet/124525_con.csv",
+     "fae5d16753b8a510b5582d2c4a25ac57fa13a6556c8e61e4f82c81556550da74"
+    ],
+    [
+     "enet/124526_con.csv",
+     "283e7b706d04fb7d827171df26b0a9a60897ad973519146c72772b9ec2d7d11f"
+    ],
+    [
+     "enet/124592_con.csv",
+     "d2ffe5b770d5b7c1ec61b45b9b31e6e6c9ec48d69a122ce6e9faa90883ffa037"
+    ],
+    [
+     "enet/124601_con.csv",
+     "eaa4cb82e0735968999fdc3e41c64debba674943dc143ea710991d8c9ad45c57"
+    ],
+    [
+     "enet/124666_con.csv",
+     "8bdefd5f0b78056a866f30027277cb43d5c873290245a69208ea11b7d993dab3"
+    ],
+    [
+     "enet/124670_con.csv",
+     "b51ba01e7d7d8272f67a1a6d1903e7a8094cbe44bc47d6e43e635164b63f92f3"
+    ],
+    [
+     "enet/124706_con.csv",
+     "c017c9c4fc77d57c99a3211fc8d8ec95065c2ef0c76c5b1704cf42cc2f8985dc"
+    ],
+    [
+     "enet/124707_con.csv",
+     "ea0359b799e6c75092aa5b1386bae5e5e692a42134ef59661eee741788e46927"
+    ],
+    [
+     "enet/124711_con.csv",
+     "9d2980168f5af027599cec7ae78f2eb635d104a463864b8fe1e7a1958ab89f9c"
+    ],
+    [
+     "enet/124729_con.csv",
+     "f824a62870cf6bfa314c3ba35118cba9cd702279a822d4973c5671aefd9087e2"
+    ],
+    [
+     "enet/124791_con.csv",
+     "89a6ad11d2084e9f5624e6fd5e593fc92933d7a0dd7b4db07d8aafe80e5bab0d"
+    ],
+    [
+     "enet/124794_con.csv",
+     "3a7a65fdd5efb893d99e09b07c2fb414607ce67d51d851ce54cd4dae3c3702b3"
+    ],
+    [
+     "enet/124796_con.csv",
+     "68dfc01120ece26713ee2b1b3beece9454a32c18729df34e40656a461abdb401"
+    ],
+    [
+     "enet/124864_con.csv",
+     "5ea3d83e2dc7a2bfdee2f3a2a51da3e08226c661de3be0374477cc4e81044680"
+    ],
+    [
+     "enet/124911_con.csv",
+     "8d924e42eb01d9621d0533f9d2da2feb5e12e4138d6e1cf0df038c11762d7d8a"
+    ],
+    [
+     "enet/124943_con.csv",
+     "5610cb5e4ec5710f8684d6dee47ceb9236d88244b525d3f479b2db4372798372"
+    ],
+    [
+     "enet/124948_con.csv",
+     "6a2a98ea06d9e04733d71b7e21029a654ce41a4a77247a04dc69c4b89a0a777c"
+    ],
+    [
+     "enet/125310_con.csv",
+     "8adb3d6993dc6722d5e48f5330f727f312bfbaded68f2f327d3128f9b09f82a8"
+    ]
+   ]
+  }
+ ]
+}

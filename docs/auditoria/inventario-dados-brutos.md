@@ -20,13 +20,13 @@ Decisão de Roberto de 14/12/2026. O projeto registrava o SHA-256 de cada arquiv
 | --- | ---: |
 | guardada no `dados-brutos` | 5 |
 | guardada no `estudo-2-dados` | 29 |
-| no `chiocca-dados-privados` | 182 |
+| no `chiocca-dados-privados` | 183 |
 | versionada no Git (o próprio arquivo) | 207 |
 | regerável, refeito com o mesmo SHA-256 | 9 |
 | com Roberto (lista lacrada) | 2 |
 | não guardada (gerada pelo código) | 3 |
 | perdida | 24 |
-| **Total** | **461** |
+| **Total** | **462** |
 
 ## Os perdidos
 
@@ -301,6 +301,7 @@ Não são arquivos baixados: saem do código a partir das entradas, ou são as l
 | `entrada fsds das fichas dos EUA` | regerável, refeito com o mesmo SHA-256 | `6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c` | SHA-256 das 68 linhas dos trimestres do FSDS no manifesto dos EUA (`data/eua_manifesto.csv`), juntas: o identificador da entrada `fsds` das fichas do laboratório dos EUA. Não é um arquivo: sai do manifesto versionado. Os trimestres estão no `chiocca-dados-privados` (Git LFS) desde 15/12/2026. Conferência: refeito em 21/12/2026 por `chiocca.laboratorio.procedencia.sha_registrado('fsds')`, no commit `7437a23`, com o mesmo SHA-256. |
 | `data/armazem_mudanca5/cadastro.parquet` | regerável, refeito com o mesmo SHA-256 | `7020c9f85c85965323a1e8d0868a061480dd6e98baec6838110f5d09018041bb` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `resultados/laboratorio/BR-EXP-002-v1/2026-12-25/BR-EXP-002-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `78360c438e1c17c7d4cc067eae20e9f81c550531be9a4fdbdf4166f9d3a8a444` | a tabela por empresa-ano do BR-EXP-002: o alerta do v1, do v2 e da regra boba e o grupo da republicação de cada empresa-ano de 2010 a 2022 |
+| `resultados/dois-bracos/2026-12-29/ensaio_2018_2022.csv` | no `chiocca-dados-privados` | `80901fcbac4b5172926b1ae8c0cc6f2e3866f46556124a7a83228ff54c3d65b6` | as avaliadas de 2018 a 2022 com os valores e as listas dos dois braços do Brasil, feitas pelo programa da lista no ensaio contra o BR-EXP-006 (nenhuma correção foi lida) |
 | `resultados/laboratorio/EUA-03-v1/2026-11-30/EUA-03-v1_empresa_anos.csv` | no `chiocca-dados-privados` | `8a1d3353813ead2a4a912a9d7da19f3cbfc553dd5f6e6569b386f3a0e8b3dcff` | Tabela por empresa-ano do EUA-03 v1, gerada pelo laboratório dos EUA na execução de 2026-11-30 (commit b1c36f4); guardada no chiocca-dados-privados em 2026-12-20 (mudança f do mapa dos arquivos), com a data de gravação dentro da execução registrada. |
 | `data/armazem_mudanca5/pareceres.parquet` | regerável, refeito com o mesmo SHA-256 | `8b01317ad4502c9b1b3c8e1f47ba95871a668afbe1dce7eb4caad76a6a779ac3` | Arquivo regerável de `data/armazem_mudanca5/**`, gerado das fontes conferidas por `data/mudanca5_manifesto.csv`, em `data/brutos/mudanca5/`. Conferência: refeito em 21/12/2026 por `python -m chiocca.v2.mapa_do_dinheiro armazem`, no commit `7437a23`, com o mesmo SHA-256. |
 | `historico/dados-brutos/2026-12-25/dados-brutos_2026-12-25.bundle` | no `chiocca-dados-privados` | `8e7f1293abe339988c52edbd4cb79b5cd04bbf361c12a20322408154f6c49d25` | Cópia completa do branch `dados-brutos` (git bundle, 457.645.253 bytes), com os 11 commits e os 618 objetos de antes da reescrita do histórico que Roberto decidiu em 25/12/2026 (BR-19). Tem os 167 originais com dado de pessoa. Restaurada por `git clone` em 25/12/2026: a mesma ponta (`deb3bf7e0e134ac707c1a738d7c1736ae35bda7e`), a mesma árvore e os mesmos objetos. Guardada no mesmo dia, antes da reescrita, pelo Git LFS. |

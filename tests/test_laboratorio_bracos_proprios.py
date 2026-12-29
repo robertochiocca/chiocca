@@ -353,9 +353,11 @@ def test_a_proposta_diz_o_que_foi_decidido_e_que_nada_roda(lang: str) -> None:
     bracos.py), e as duas páginas do laboratório deixam de dizer que nada está decidido."""
     texto, fila = PAGINAS[lang].read_text(encoding="utf-8"), FILA[lang].read_text(encoding="utf-8")
     decidida, nada, antes = {
-        "pt": ("e decidida em 28/12/2026", "Nada roda por causa dela.", "e nada roda antes disso."),
-        "en": ("and decided on 2026-12-28", "Nothing runs because of it.", "and nothing runs before that."),
-    }[lang]
+        "pt": ("e decidida em 28/12/2026", "Nada roda por causa dela.",
+               "Nenhum dos dois abre nada de 2024 em diante antes disso."),
+        "en": ("and decided on 2026-12-28", "Nothing runs because of it.",
+               "Neither opens anything from 2024 on before that."),
+    }[lang]  # fmt: skip
     assert decidida in texto and nada in texto and registro.ROTULO[lang] in texto and antes in fila
     velhas = ("Nada aqui está decidido", "Nada está decidido", "Nothing here is decided", "Nothing is decided")
     assert not [v for v in velhas if v in texto + fila]

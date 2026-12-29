@@ -47,7 +47,7 @@
 
 ## Decided, awaiting the pre-registration
 
-- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26, and [draft pre-registration](two-arms-preregistration-draft.md)): version 1 of the equal-weights index and the delay in filing the DFP, each with its own sealed list, from fiscal year 2026 on. Roberto decided on 2026-12-28: both enter; there are two readings, after 2030-04-30 and after 2032-04-30; the event is the downward correction of the year or of a quarter; and "a link appeared" counts as a reading, never as "it won". The draft is not frozen: Roberto reads and approves it by 2027-03-31, and nothing runs before that.
+- **Two arms of their own in the new fiscal years** ([proposal](lab/brazil/own-arms-proposal.md), requested by Roberto on 2026-12-26, and [draft pre-registration](two-arms-preregistration-draft.md)): version 1 of the equal-weights index and the delay in filing the DFP, each with its own sealed list, from fiscal year 2026 on. Roberto decided on 2026-12-28: both enter; there are two readings, after 2030-04-30 and after 2032-04-30; the event is the downward correction of the year or of a quarter; and "a link appeared" counts as a reading, never as "it won". The draft is not frozen: Roberto reads it by 2027-02-28 and approves it together with the two programs, which are already written and tested only with invented data. Neither opens anything from 2024 on before that.
 
 ## Parked, without a card
 

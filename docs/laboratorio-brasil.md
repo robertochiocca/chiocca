@@ -47,7 +47,7 @@
 
 ## Decidido, à espera do pré-registro
 
-- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026, e [rascunho do pré-registro](pre-registro-dois-bracos-rascunho.md)): a versão 1 do índice de pesos iguais e a demora para entregar a DFP, cada uma com a própria lista lacrada, a partir do exercício de 2026. Roberto decidiu em 28/12/2026: entram os dois; as leituras são duas, depois de 30/04/2030 e depois de 30/04/2032; o acontecimento é a correção para menos do ano ou de um trimestre; e "apareceu ligação" vale como leitura, nunca como "venceu". O rascunho não está congelado: Roberto lê e aprova até 31/03/2027, e nada roda antes disso.
+- **Dois braços próprios nos exercícios novos** ([proposta](laboratorio/brasil/proposta-dos-bracos.md), pedida por Roberto em 26/12/2026, e [rascunho do pré-registro](pre-registro-dois-bracos-rascunho.md)): a versão 1 do índice de pesos iguais e a demora para entregar a DFP, cada uma com a própria lista lacrada, a partir do exercício de 2026. Roberto decidiu em 28/12/2026: entram os dois; as leituras são duas, depois de 30/04/2030 e depois de 30/04/2032; o acontecimento é a correção para menos do ano ou de um trimestre; e "apareceu ligação" vale como leitura, nunca como "venceu". O rascunho não está congelado: Roberto o lê até 28/02/2027 e aprova junto com os dois programas, que já estão escritos e testados só com dados inventados. Nenhum dos dois abre nada de 2024 em diante antes disso.
 
 ## Parado, sem ficha
 

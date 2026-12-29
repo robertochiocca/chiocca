@@ -1,6 +1,6 @@
-"""O rascunho do pré-registro dos dois braços do Brasil (item 2 da mensagem de Roberto de 28/12/2026): o que já foi
-decidido está escrito com as mesmas palavras nas duas línguas, cada número sai dos JSONs já publicados, as datas saem da
-regra do corte, e nada está congelado."""
+"""O rascunho do pré-registro dos dois braços do Brasil (mensagens de Roberto de 28/12/2026): o que já foi decidido está
+escrito com as mesmas palavras nas duas línguas, cada número sai dos JSONs já publicados, as datas saem da regra do
+corte, e nada está congelado."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from typing import Any
 
 from chiocca.base import RAIZ
 from chiocca.corte import data_corte
+from chiocca.dois_bracos import abertura, copias, ensaio, leitura, lista, registro
 from chiocca.laboratorio.brasil import bracos_proprios as x
 from tests.test_laboratorio_bracos_proprios import FILA, IDIOMAS, PAGINAS, _faixa, _json, _n
 
@@ -26,12 +27,28 @@ DECIDIDO = {
            "depois de 30/04/2030 e depois de 30/04/2032",
            "é a correção para menos do ano ou de um trimestre",
            "vale como leitura, com esse nome, e nunca como \"venceu\"",
-           "aprova até 31/03/2027"),
+           "lê até 28/02/2027 e aprova junto com os dois programas"),
     "en": ("version 1 of the index, the frozen one, and the delay in filing",
            "after 2030-04-30 and after 2032-04-30",
            "is the downward correction of the year or of a quarter",
            "counts as a reading, under that name, and never as \"it won\"",
-           "approves it by 2027-03-31"),
+           "reads it by 2027-02-28 and approves it together with the two programs"),
+}  # fmt: skip
+SETE = {  # as sete respostas da mensagem de 28/12/2026, à noite
+    "pt": ("O texto continua em rascunho.",
+           "só nas duas leituras e só para tirar o que é norma nova",
+           "Nada é contado em 2028, 2029 e 2031.",
+           "Os dois programas são escritos já, pelo texto como está.",
+           "A emenda de formato fica como está na seção 10, e cada uma ainda passa por Roberto.",
+           "A frase do lacre está aceita e só entra no CLAUDE.md no dia do registro:",
+           "A lista do motor v2 continua de pé"),
+    "en": ("The text stays a draft.",
+           "only at the two readings and only to take out what is a new standard",
+           "Nothing is counted in 2028, 2029 and 2031.",
+           "The two programs are written now, by the text as it is.",
+           "The format amendment stays as it is in section 10, and each one still goes through Roberto.",
+           "The seal's sentence is accepted and only enters CLAUDE.md on the day of the registration:",
+           "Engine v2's list still stands"),
 }  # fmt: skip
 
 
@@ -70,7 +87,72 @@ def test_o_que_roberto_decidiu_esta_no_rascunho_e_na_proposta(lang: str) -> None
         assert frase in inicio, frase
     for pagina in (FILA, ROADMAP):  # as duas páginas apontam para o rascunho e dizem quando ele é lido
         texto = pagina[lang].read_text(encoding="utf-8")
-        assert f"]({RASCUNHO[lang].name})" in texto and _data(date(2027, 3, 31), lang) in texto
+        assert f"]({RASCUNHO[lang].name})" in texto and _data(date(2027, 2, 28), lang) in texto
+
+
+def _secao(lang: str, n: int) -> str:
+    return _texto(lang).split(f"\n## {n}. ", 1)[1].split("\n## ", 1)[0]
+
+
+@IDIOMAS
+def test_as_sete_respostas_estao_numeradas_na_secao_13(lang: str) -> None:
+    linhas = [v for v in _secao(lang, 13).splitlines() if re.match(r"\d+\. ", v)]
+    assert [v[:3] for v in linhas] == [f"{n}. " for n in range(1, 8)]
+    assert not [f for f, linha in zip(SETE[lang], linhas, strict=True) if f not in linha]
+
+
+@IDIOMAS
+def test_o_arquivo_da_lista_fica_fechado_ate_a_segunda_leitura(lang: str) -> None:
+    """O primeiro acréscimo da noite de 28/12/2026. A primeira leitura usa a lista refeita, e não o arquivo."""
+    frase = {"pt": "só Roberto, sem abrir até a segunda leitura",
+             "en": "only Roberto, without opening it until the second reading"}[lang]  # fmt: skip
+    assert frase in _secao(lang, 4) and callable(lista.refaz)
+
+
+@IDIOMAS
+def test_a_guarda_do_dia_do_corte(lang: str) -> None:
+    """O segundo acréscimo: em cada corte, do primeiro ao que a segunda leitura espera, a DFP e o ITR são guardados."""
+    cortes = [data_corte(date(a, 12, 31)) for a in range(PRIMEIRA, ULTIMA + 2)]
+    assert {(d.day, d.month) for d in cortes} == {(30, 4)} and [cortes[0].year, cortes[-1].year] == [2027, 2032]
+    dia = {"pt": "30 de abril, de 2027 a 2032", "en": "April 30, from 2027 to 2032"}[lang]
+    assert dia in _texto(lang).split("\n## ", 1)[0] and dia in _secao(lang, 4) and dia in _secao(lang, 12)
+    script = (RAIZ / "scripts" / "guarda_a_coleta.sh").read_text(encoding="utf-8")
+    assert "`scripts/guarda_a_coleta.sh --corte`" in _secao(lang, 4) and "--corte)" in script
+    # a CVM refaz os arquivos aos domingos: há sempre um depois do corte e até o quinto dia útil
+    for a in abertura.EXERCICIOS:
+        dias = [data_corte(date(a, 12, 31)) + timedelta(days=n) for n in range(1, 15)]
+        assert [d for d in dias if d.weekday() == 6 and d <= lista.prazo(a)]
+
+
+@IDIOMAS
+def test_o_que_acontece_se_a_versao_do_corte_se_perder(lang: str) -> None:
+    frases = {
+        "pt": ("a companhia sai daquele exercício nos dois braços, antes de a lista ser feita",
+               "aquele trimestre não é comparado", "Nenhuma outra versão entra no lugar."),
+        "en": ("the company leaves that fiscal year in both arms, before the list is made",
+               "that quarter is not compared", "No other version takes its place."),
+    }  # fmt: skip
+    assert not [f for f in frases[lang] if f not in _secao(lang, 4)] and callable(copias.no_corte)
+
+
+@IDIOMAS
+def test_os_dois_programas_existem_sem_registro_e_o_ensaio_deu_igual(lang: str) -> None:
+    r, texto = _le("docs/dois_bracos_ensaio.json"), _secao(lang, 11)
+    assert ensaio.RESULTADO == RAIZ / "docs" / "dois_bracos_ensaio.json" and r["igual"] is True
+    assert not registro.REGISTRO.exists()
+    for modulo in (lista, leitura):
+        assert f"/chiocca/dois_bracos/{modulo.__name__.rsplit('.', 1)[1]}.py)" in texto
+    anos, dia = [i["exercicio"] for i in r["por_exercicio"]], _data(date.fromisoformat(r["feito_em"]), lang)
+    avaliadas = _n(sum(i["avaliadas"]["no_programa"] for i in r["por_exercicio"]), 0, lang)
+    lugares, do_indice = (sum(i[b]["na_lista"] for i in r["por_exercicio"]) for b in lista.BRACOS)
+    assert lugares == do_indice
+    frases = {
+        "pt": (f"em {dia}, o programa da lista rodou nos exercícios de {anos[0]} a {anos[-1]}",
+               f"{avaliadas} empresa-anos e {lugares} lugares em cada lista"),
+        "en": (f"on {dia}, the list's program ran on fiscal years {anos[0]} to {anos[-1]}",
+               f"{avaliadas} company-years and {lugares} places on each list"),
+    }  # fmt: skip
+    assert not [f for f in frases[lang] if f not in texto]
 
 
 @IDIOMAS

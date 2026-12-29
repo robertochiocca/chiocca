@@ -6153,6 +6153,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "80901fcbac4b5172926b1ae8c0cc6f2e3866f46556124a7a83228ff54c3d65b6",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/dois-bracos/2026-12-29/ensaio_2018_2022.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "as avaliadas de 2018 a 2022 com os valores e as listas dos dois braços do Brasil, feitas pelo programa da lista no ensaio contra o BR-EXP-006 (nenhuma correção foi lida)",
+    "en": "the companies evaluated from 2018 to 2022 with the values and lists of Brazil's two arms, made by the list program in the rehearsal against BR-EXP-006 (no correction was read)"
+   }
+  },
+  {
    "sha256": "812435a338dfaf6872ebce0fdfbb8d21aece1bf4a4490999e7e411381c3f5eaa",
    "citado_em": [
     "docs/estudo_2_codigo_congelado.json",

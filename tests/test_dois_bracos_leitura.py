@@ -337,6 +337,8 @@ def test_a_leitura_inteira_na_ordem_do_texto(pronto: fd.Guardados, tmp_path: Pat
     assert len(por_companhia) == 34 and publico["por_companhia"]["sha256"] == leitura.copias.sha256(
         pasta / "leitura_primeira.csv"
     )
+    # o arquivo de cada lista fica fechado até a segunda leitura: a tabela não diz quem está nelas, nem os valores
+    assert not (set(lista.COLUNAS) - {*leitura.CHAVE, "data_corte"}) & set(por_companhia.columns)
     texto = json.dumps(publico)
     assert "cd_cvm" not in texto and not any(f'"{cd}"' in texto for cd in COMPANHIAS)
     with pytest.raises(SystemExit, match="já foi feita"):

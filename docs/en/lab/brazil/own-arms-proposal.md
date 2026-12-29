@@ -94,4 +94,6 @@ Nobody has measured whether these two lists find the problem in the filing. So t
 2. The event is the downward correction of the year or of a quarter. The wider one does not enter.
 3. "A link appeared" counts as a reading, under that name, and never as "it won".
 4. There are two readings: after 2030-04-30 and after 2032-04-30.
-5. The agent writes the [draft pre-registration](../../two-arms-preregistration-draft.md), in PT and EN, without freezing it. Roberto reads and approves it by 2027-03-31, and the seal only opens for the two programs after that approval.
+5. The agent writes the [draft pre-registration](../../two-arms-preregistration-draft.md), in PT and EN, without freezing it. Roberto reads it by 2027-02-28 and approves it together with the two programs, and the seal only opens for them after that approval.
+
+The deadline for the reading was 2027-03-31 and changed on the night of the same day, when Roberto answered the draft's seven questions and asked for two additions. The answers are in its section 13, and the additions, in section 4.

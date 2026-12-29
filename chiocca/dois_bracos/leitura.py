@@ -27,7 +27,8 @@ há a última versão que a CVM mantinha quando a primeira cópia foi guardada.
     python -m chiocca.dois_bracos.leitura primeira medir --motivos CSV --dados-brutos CLONE --privados CLONE
 
 Em público, só agregados com a máscara do projeto (`docs/dois_bracos_leituras.json`). As tabelas por companhia ficam em
-`resultados/dois_bracos/` e vão para o chiocca-dados-privados no mesmo dia.
+`resultados/dois_bracos/` e vão para o chiocca-dados-privados no mesmo dia. Elas trazem as correções, e não quem está em
+cada lista: o arquivo das listas fica só com Roberto, sem abrir até a segunda leitura.
 """
 
 from __future__ import annotations
@@ -407,7 +408,8 @@ def _passo_medir(nome: str, u: pd.DataFrame, t: pd.DataFrame, sem_lista: list[in
                  commit: str) -> None:  # fmt: skip
     r = registradas()[nome]
     correcao, serve = com_os_motivos(t, lidas)
-    t = t.merge(u.drop(columns=["data_corte", "versao"]), on=CHAVE, validate="1:1").assign(**{CORRECAO: correcao})
+    da_tabela = t.assign(**{CORRECAO: correcao})  # sem as listas, que ficam fechadas até a segunda leitura
+    t = da_tabela.merge(u.drop(columns=["data_corte", "versao"]), on=CHAVE, validate="1:1")
     exercicios = sorted(int(a) for a in t.exercicio.unique())
     dias = {int(a): date.fromisoformat(x["feita_em"]) for a, x in lista.registradas().items()}
     ja = ja_publica(t, dias) & t[CORRECAO]
@@ -415,7 +417,7 @@ def _passo_medir(nome: str, u: pd.DataFrame, t: pd.DataFrame, sem_lista: list[in
     for b, x in bracos.items():
         x["nome_final"] = nome_final(x["nome"], *([antes[b]["nome"]] if b in antes else []))
     destino = SAIDA / f"leitura_{nome}.csv"
-    t.to_csv(destino, index=False)
+    da_tabela.to_csv(destino, index=False)
     contagens = {
         "avaliadas": len(t), "nao_da_para_ver": int((~t[DA_PARA_VER]).sum()),
         "so_a_do_ano_da_para_ver": int(t.so_o_ano.sum()), "correcoes": int((t[CORRECAO] & t[DA_PARA_VER]).sum()),

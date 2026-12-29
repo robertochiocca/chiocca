@@ -1,9 +1,11 @@
 """O ensaio do programa da lista nos exercícios de 2018 a 2022, contra as listas do BR-EXP-006 (pedido de Roberto de
-28/12/2026, item 4b): a conta da comparação, com linhas inventadas."""
+28/12/2026, item 4b): a conta da comparação, com linhas inventadas, e o resultado gravado."""
 
 from __future__ import annotations
 
 import ast
+import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -12,6 +14,7 @@ import pandas as pd
 import pytest
 
 from chiocca import cdi
+from chiocca.base import RAIZ
 from chiocca.dois_bracos import ensaio, lista
 from tests import fixtures_dois_bracos as fd
 from tests.test_dois_bracos_lista import COMPANHIAS, HOJE, _docs, _escreve
@@ -113,3 +116,38 @@ def test_o_ensaio_faz_a_lista_pelo_mesmo_caminho_da_de_2026(tmp_path: Path, monk
     assert dict(entradas)["data/cdi_sgs4389.csv"] == ensaio.copias.sha256(cdi.SNAPSHOT)
     with pytest.raises(SystemExit, match="refeita depois do corte"):  # a lista de verdade pede mais: uma cópia da época
         lista.gera(2022, g.dados_brutos, g.privados, HOJE, "a" * 40, HOJE)
+
+
+# ---- o resultado gravado ----
+
+
+def test_o_resultado_gravado_diz_que_deu_igual_nos_cinco_exercicios() -> None:
+    r = json.loads(ensaio.RESULTADO.read_text(encoding="utf-8"))
+    assert r["igual"] is True and [x["exercicio"] for x in r["por_exercicio"]] == list(ensaio.EXERCICIOS)
+    da_ficha = json.loads((RAIZ / "docs/laboratorio/brasil/resultados/BR-EXP-006-v2.json").read_text(encoding="utf-8"))
+    publicos = {x["exercicio"]: x for x in da_ficha["universo"]["por_exercicio"]}
+    for x in r["por_exercicio"]:
+        p = publicos[x["exercicio"]]
+        assert x["igual"] is True and x["avaliadas"]["no_programa"] == x["avaliadas"]["na_ficha"] == p["avaliadas"]
+        for braco in ("demora", "indice"):
+            assert x[braco]["na_lista"] == x[braco]["na_lista_da_ficha"] == p["orcamento"]
+            assert x[braco]["so_no_programa"] == x[braco]["so_na_ficha"] == x[braco]["valores_diferentes"] == 0
+    # os mesmos arquivos da CVM que a ficha leu
+    entradas = {n.rsplit("/", 1)[-1]: sha for x in r["por_exercicio"] for n, sha in x["entradas"] if "2026-11-23" in n}
+    for ano in ensaio.EXERCICIOS:
+        esperado = da_ficha["execucao"]["entradas"][f"copia_dfp_{ano}"]["sha256"]
+        assert entradas[f"dfp_cia_aberta_{ano}.zip"] == esperado
+    assert r["ficha"]["sha256"] == ensaio.FICHA_SHA256
+
+
+def test_o_resultado_gravado_so_traz_contagens_e_o_nome_dos_arquivos_lidos() -> None:
+    r = json.loads(ensaio.RESULTADO.read_text(encoding="utf-8"))
+    assert set(r) == {"o_que_e", "feito_em", "commit", "python", "ficha", "igual", "por_exercicio"}
+    lidos = re.compile(
+        r"(dfp|fca|cadastro)/[0-9-]{10}/[a-z_]+(_20[0-9]{2})?\.(zip|csv)|enet/[0-9]+_con\.csv|(data|docs)/.+"
+    )
+    for x in r["por_exercicio"]:
+        comparadas = ("avaliadas", "alavancagem", "demora", "indice")
+        assert set(x) == {"exercicio", "igual", "entradas", *comparadas}
+        assert all(isinstance(v, int) or v == "menos de 5" for c in comparadas for v in x[c].values())
+        assert all(lidos.fullmatch(nome) and len(sha) == 64 for nome, sha in x["entradas"])

@@ -94,4 +94,6 @@ Ninguém mediu se estas duas listas acham o problema no documento. Por isso a ta
 2. O acontecimento é a correção para menos do ano ou de um trimestre. O mais largo não entra.
 3. "Apareceu ligação" vale como leitura, com esse nome, e nunca como "venceu".
 4. São duas leituras: depois de 30/04/2030 e depois de 30/04/2032.
-5. O agente escreve o [rascunho do pré-registro](../../pre-registro-dois-bracos-rascunho.md), em PT e EN, sem congelar. Roberto lê e aprova até 31/03/2027, e o lacre só abre para os dois programas depois dessa aprovação.
+5. O agente escreve o [rascunho do pré-registro](../../pre-registro-dois-bracos-rascunho.md), em PT e EN, sem congelar. Roberto o lê até 28/02/2027 e aprova junto com os dois programas, e o lacre só abre para eles depois dessa aprovação.
+
+O prazo da leitura era 31/03/2027 e mudou na noite do mesmo dia, quando Roberto respondeu às sete perguntas do rascunho e pediu dois acréscimos. As respostas estão na seção 13 dele, e os acréscimos, na seção 4.
