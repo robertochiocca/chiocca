@@ -86,6 +86,31 @@ def test_a_europa_fica_fora_do_readme_do_site_e_da_api() -> None:
     lugares = [RAIZ / x for x in ("README.md", "README.en.md", "chiocca/v2/api.py", "chiocca/v2/textos_readme.py")]
     for pasta in ("app", "lib", "components"):
         lugares += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".css", ".json")]
-    padrao = re.compile(r"\besef\b|xbrl\.org|europa-|europe-", re.IGNORECASE)
+    padrao = re.compile(r"\besef\b|\besap\b|xbrl\.org|europa-|europe-", re.IGNORECASE)
     assert len(lugares) > 20
     assert [p.name for p in lugares if padrao.search(p.read_text(encoding="utf-8"))] == []
+
+
+@pytest.mark.parametrize(
+    ("arquivo", "comeco", "frases"),
+    [
+        (
+            "docs/roadmap.md",
+            "- **A Europa",
+            ("](europa-reserva.md)", "O plano B é o ESAP, o portal oficial da União Europeia, operado pela ESMA",
+             "deve abrir ao público até julho de 2027", "Nada é baixado dele",
+             "ainda não se sabe se ele terá os exercícios antigos"),
+        ),
+        (
+            "docs/en/roadmap.md",
+            "- **Europe",
+            ("](europe-reserve.md)", "Plan B is ESAP, the official portal of the European Union, operated by ESMA",
+             "should open to the public by July 2027", "Nothing is downloaded from it",
+             "it is not yet known whether it will have the old fiscal years"),
+        ),
+    ],
+)  # fmt: skip
+def test_o_plano_b_da_europa_esta_no_roadmap(arquivo: str, comeco: str, frases: tuple[str, ...]) -> None:
+    """Pedido de Roberto de 28/12/2026, à noite: só a anotação, sem baixar nada do portal."""
+    [linha] = [v for v in (RAIZ / arquivo).read_text(encoding="utf-8").splitlines() if v.startswith(comeco)]
+    assert not [f for f in frases if f not in linha]

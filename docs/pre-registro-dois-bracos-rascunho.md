@@ -169,7 +169,7 @@ As sete respostas, de 28/12/2026, à noite:
 4. Os dois programas são escritos já, pelo texto como está. Se Roberto mudar algo na leitura, o agente ajusta antes de congelar.
 5. A emenda de formato fica como está na seção 10, e cada uma ainda passa por Roberto.
 6. A frase do lacre está aceita e só entra no CLAUDE.md no dia do registro: "Depois do registro dos dois braços do Brasil, o lacre abre também para os dois programas dele: o da lista lê, uma vez por ano, a DFP e o FCA do exercício; o da leitura lê as DFPs e os ITRs, só depois de 30/04/2030 e de 30/04/2032."
-7. A lista do motor v2 continua de pé, com um pré-registro curto e separado, com as mesmas datas, o mesmo acontecimento e as mesmas duas leituras.
+7. A lista do motor v2 continua de pé, com um pré-registro curto e separado, com as mesmas datas, o mesmo acontecimento e as mesmas duas leituras. O [rascunho dele](pre-registro-motor-v2-2026-rascunho.md) está escrito e diz por que o agente acha que agora não vale a pena.
 
 O que falta:
 

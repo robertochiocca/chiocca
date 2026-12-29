@@ -169,7 +169,7 @@ The seven answers, of the night of 2026-12-28:
 4. The two programs are written now, by the text as it is. If Roberto changes something at the reading, the agent adjusts it before freezing.
 5. The format amendment stays as it is in section 10, and each one still goes through Roberto.
 6. The seal's sentence is accepted and only enters CLAUDE.md on the day of the registration: "After the registration of the two arms of Brazil, the seal also opens for its two programs: the list's reads, once a year, the DFP and the FCA of the fiscal year; the reading's reads the DFPs and the ITRs, only after 2030-04-30 and after 2032-04-30."
-7. Engine v2's list still stands, with a short and separate pre-registration, with the same dates, the same event and the same two readings.
+7. Engine v2's list still stands, with a short and separate pre-registration, with the same dates, the same event and the same two readings. [Its draft](engine-v2-2026-preregistration-draft.md) is written and says why the agent thinks it is not worth it now.
 
 What is missing:
 

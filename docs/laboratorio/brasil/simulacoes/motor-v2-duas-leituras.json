@@ -1,0 +1,128 @@
+{
+ "gerado_por": "python -m chiocca.laboratorio.brasil.bracos_proprios motor-v2",
+ "o_que_e": "a chance de cada leitura da lista do motor v2, no mesmo teste dos dois braços próprios, se ela acertar 1,5 e 2 vezes o que um sorteio acertaria, com listas e correções sorteadas; o v2 não é medido em nenhum exercício, e o que já estava publicado dele só é lido",
+ "empresa_anos_avaliadas": {
+  "1": 597,
+  "3": 1739,
+  "5": 2640
+ },
+ "cobertura": 0.977770404777704,
+ "na_lista": 0.1005,
+ "vezes_a_chance_das_outras": {
+  "1.5": 1.59,
+  "2.0": 2.25
+ },
+ "duas_leituras": {
+  "listas": [
+   3,
+   5
+  ],
+  "corte_de_z": 2.16,
+  "percentil": 1.5
+ },
+ "publicado_do_v2": {
+  "em_alerta": 561,
+  "acertos": 18,
+  "acontecimentos": 169,
+  "empresa_anos": 5623,
+  "um_sorteio_acertaria": 16.9,
+  "diferenca_pp": 0.01,
+  "intervalo_95_pp": [
+   -1.54,
+   1.55
+  ],
+  "estado": "nao_ligado",
+  "a_suposicao_daria_pp": {
+   "1.5": 1.67,
+   "2.0": 3.34
+  }
+ },
+ "simulacoes": 2000,
+ "reamostragens": 1000,
+ "semente": 20261227,
+ "taxas": {
+  "queda": 0.04717,
+  "outras": 0.05812
+ },
+ "quem_ja_teve_tem_quantas_vezes_a_chance": [
+  2.73,
+  4.0
+ ],
+ "linhas": [
+  {
+   "persistencia": 2.73,
+   "efeito": 1.0,
+   "na_primeira": {
+    "ligacao": 0.002,
+    "vence": 0.001
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.004,
+    "vence": 0.001
+   }
+  },
+  {
+   "persistencia": 2.73,
+   "efeito": 1.59,
+   "na_primeira": {
+    "ligacao": 0.108,
+    "vence": 0.004
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.236,
+    "vence": 0.009
+   }
+  },
+  {
+   "persistencia": 2.73,
+   "efeito": 2.25,
+   "na_primeira": {
+    "ligacao": 0.503,
+    "vence": 0.049
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.774,
+    "vence": 0.122
+   }
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 1.0,
+   "na_primeira": {
+    "ligacao": 0.006,
+    "vence": 0.0
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.011,
+    "vence": 0.0
+   }
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 1.59,
+   "na_primeira": {
+    "ligacao": 0.121,
+    "vence": 0.0
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.26,
+    "vence": 0.002
+   }
+  },
+  {
+   "persistencia": 4.0,
+   "efeito": 2.25,
+   "na_primeira": {
+    "ligacao": 0.557,
+    "vence": 0.019
+   },
+   "ate_a_segunda": {
+    "ligacao": 0.812,
+    "vence": 0.049
+   }
+  }
+ ],
+ "entradas": {
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+ }
+}

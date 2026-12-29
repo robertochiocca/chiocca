@@ -19,7 +19,11 @@ arquivo (`duas-leituras`):
   cada um e da parte dos trimestres que também tinha o problema no documento. A ligação das listas com o problema no
   documento nunca foi medida: a conta é feita com a mesma força nos três e, ao lado, sem ligação nenhuma com ele.
 
-Uso: python -m chiocca.laboratorio.brasil.bracos_proprios [duas-leituras]
+Em 28/12/2026 (à noite), Roberto pediu a chance da lista do motor v2, no mesmo teste (`motor-v2`): a conta é a das duas
+leituras, sem mudar nada, e só a força da lista é outra, a de quem acerta 1,5 e 2 vezes o que um sorteio acertaria. O v2
+não é medido em nenhum exercício. O que já tinha sido publicado dele, no BR-EXP-002, só é lido, para comparar.
+
+Uso: python -m chiocca.laboratorio.brasil.bracos_proprios [duas-leituras | motor-v2]
 """
 
 from __future__ import annotations
@@ -54,6 +58,9 @@ SEMENTE = 20261227
 DAS_DUAS = ficha_br.PASTA / "simulacoes" / "bracos-proprios-duas-leituras.json"
 DUAS = (3, 5)  # quantas listas em cada uma das duas leituras
 CORRECAO, QUALQUER = "correcao_do_ano_ou_de_um_trimestre", "qualquer_dos_tres"
+DO_MOTOR_V2 = ficha_br.PASTA / "simulacoes" / "motor-v2-duas-leituras.json"
+DO_002 = ficha_br.RESULTADOS / "BR-EXP-002-v1.json"
+VEZES_O_SORTEIO = (1.5, 2.0)  # o que se supõe da lista do motor v2 (pedido de Roberto de 28/12/2026)
 
 
 def publicados() -> dict[str, Any]:
@@ -280,6 +287,47 @@ def simula_duas(
     return out
 
 
+def _os_cortes_de_duas(p: Mapping[str, Any]) -> tuple[float, float]:
+    """O corte de z e o percentil de cada uma das duas leituras."""
+    z = round(corte_de_duas(p["corte_de_z"], DUAS[0] / DUAS[1]), 2)
+    return z, round(100 * _acima(z), 1)
+
+
+# ---- a lista do motor v2 ----
+
+
+def contra_as_outras(vezes_o_sorteio: float, na_lista: float) -> float:
+    """Quantas vezes a chance das outras têm as companhias da lista, quando ela acerta `vezes_o_sorteio` o que uma
+    lista sorteada do mesmo tamanho acertaria. `na_lista` é a parte das companhias que está na lista."""
+    return vezes_o_sorteio * (1 - na_lista) / (1 - vezes_o_sorteio * na_lista)
+
+
+def diferenca_suposta(vezes_o_sorteio: float, taxa: float, na_lista: float) -> float:
+    """A taxa de acontecimentos na lista menos a das outras, com a mesma suposição."""
+    das_outras = taxa * (1 - vezes_o_sorteio * na_lista) / (1 - na_lista)
+    return vezes_o_sorteio * taxa - das_outras
+
+
+def publicado_do_v2() -> dict[str, Any]:
+    """O que o BR-EXP-002 já publicou do v2 (as quedas anuais de 2010 a 2022, dentro dos decis de alavancagem) e a
+    diferença que cada suposição teria dado ali. Só lê o resultado publicado."""
+    r = json.loads(DO_002.read_text(encoding="utf-8"))
+    qual = {"regra": "v2", "desfecho": "queda", "comparacao": "nos_decis"}
+    (c,) = [i for i in r["medidas"]["celulas"] if {k: i[k] for k in qual} == qual]
+    taxa, na_lista = c["eventos"] / c["empresa_anos"], c["em_alerta"] / c["empresa_anos"]
+    return {
+        "em_alerta": c["em_alerta"],
+        "acertos": c["eventos_em_alerta"],
+        "acontecimentos": c["eventos"],
+        "empresa_anos": c["empresa_anos"],
+        "um_sorteio_acertaria": round(c["em_alerta"] * taxa, 1),
+        "diferenca_pp": round(100 * c["dr"], 2),
+        "intervalo_95_pp": [round(100 * v, 2) for v in c["intervalo_95"]],
+        "estado": c["estado"],
+        "a_suposicao_daria_pp": {str(v): round(100 * diferenca_suposta(v, taxa, na_lista), 2) for v in VEZES_O_SORTEIO},
+    }
+
+
 def tamanhos(estudo_1: pd.DataFrame, listas: Sequence[int] = LISTAS) -> dict[str, int]:
     """Quantas empresa-anos avaliadas a simulação tem com cada número de listas (as dos últimos exercícios)."""
     s = estudo_1[estudo_1.amostra.eq("nao_financeira") & estudo_1.avaliada.astype(bool)]
@@ -302,9 +350,7 @@ def grava_as_duas() -> Path:
     entradas, estudo_1, cobertura, persistencias = _o_que_entra()
     so_historico = outras(json.loads(v1.CONTAGEM.read_text(encoding="utf-8")), p["taxa"])
     tres, na_lista = dos_tres(p), p["na_lista_por_exercicio"] / p["avaliadas_por_exercicio"]
-    fracao = DUAS[0] / DUAS[1]
-    z = round(corte_de_duas(p["corte_de_z"], fracao), 2)
-    cortes = (z, round(100 * _acima(z), 1))
+    cortes = _os_cortes_de_duas(p)
     forca = {k: b["vezes_a_chance_dos_outros"] for k, b in p["bracos"].items()}
     so_nas_correcoes = {k: round(diluido(f, p["taxa"], tres["taxa"], na_lista), 2) for k, f in forca.items()}
     taxas = {q: {e3.QUEDA: x, "outras": so_historico} for q, x in ((CORRECAO, p["taxa"]), (QUALQUER, tres["taxa"]))}
@@ -336,6 +382,37 @@ def grava_as_duas() -> Path:
     return saida.grava(resultado, DAS_DUAS)
 
 
+def grava_a_do_motor_v2() -> Path:
+    p = publicados()
+    entradas, estudo_1, _, persistencias = _o_que_entra()
+    so_historico = outras(json.loads(v1.CONTAGEM.read_text(encoding="utf-8")), p["taxa"])
+    taxas, cortes = {e3.QUEDA: p["taxa"], "outras": so_historico}, _os_cortes_de_duas(p)
+    na_lista = p["na_lista_por_exercicio"] / p["avaliadas_por_exercicio"]
+    efeitos = {str(v): round(contra_as_outras(v, na_lista), 2) for v in VEZES_O_SORTEIO}
+    linhas = simula_duas(estudo_1, taxas, p["cobertura"], cortes, persistencias, (1.0, *efeitos.values()),
+                         processos=os.cpu_count() or 1)  # fmt: skip
+    resultado = {
+        "gerado_por": "python -m chiocca.laboratorio.brasil.bracos_proprios motor-v2",
+        "o_que_e": "a chance de cada leitura da lista do motor v2, no mesmo teste dos dois braços próprios, se ela "
+        "acertar 1,5 e 2 vezes o que um sorteio acertaria, com listas e correções sorteadas; o v2 não é medido em "
+        "nenhum exercício, e o que já estava publicado dele só é lido",
+        "empresa_anos_avaliadas": tamanhos(estudo_1),
+        "cobertura": p["cobertura"],
+        "na_lista": round(na_lista, 4),
+        "vezes_a_chance_das_outras": efeitos,
+        "duas_leituras": {"listas": list(DUAS), "corte_de_z": cortes[0], "percentil": cortes[1]},
+        "publicado_do_v2": publicado_do_v2(),
+        "simulacoes": e3.SIMULACOES,
+        "reamostragens": e3.REAMOSTRAGENS_DA_SIMULACAO,
+        "semente": SEMENTE,
+        "taxas": {k: round(v, 5) for k, v in taxas.items()},
+        "quem_ja_teve_tem_quantas_vezes_a_chance": [round(x, 2) for x in persistencias],
+        "linhas": linhas,
+        "entradas": entradas,
+    }
+    return saida.grava(resultado, DO_MOTOR_V2)
+
+
 def grava() -> Path:
     p = publicados()
     entradas, estudo_1, cobertura, persistencias = _o_que_entra()
@@ -364,6 +441,8 @@ def grava() -> Path:
 if __name__ == "__main__":
     if sys.argv[1:] == ["duas-leituras"]:
         print(grava_as_duas().relative_to(RAIZ))
+    elif sys.argv[1:] == ["motor-v2"]:
+        print(grava_a_do_motor_v2().relative_to(RAIZ))
     elif len(sys.argv) > 1:
         print(__doc__)
     else:

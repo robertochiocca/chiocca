@@ -168,6 +168,33 @@ def test_os_tamanhos_da_simulacao() -> None:
     assert x.tamanhos(d) == {"1": 50, "3": 150, "5": 250}  # sem a financeira e a que não foi avaliada
 
 
+# ---- a lista do motor v2 ----
+
+
+def test_quantas_vezes_a_chance_das_outras_da_cada_suposicao() -> None:
+    # à mão: 1.000 companhias, 100 na lista e 50 correções, das quais um sorteio acertaria 5
+    assert x.contra_as_outras(1.0, 0.1) == pytest.approx(1.0)
+    assert x.contra_as_outras(1.5, 0.1) == pytest.approx((7.5 / 100) / (42.5 / 900))
+    assert x.contra_as_outras(2.0, 0.1) == pytest.approx((10 / 100) / (40 / 900)) == pytest.approx(2.25)
+
+
+def test_que_diferenca_cada_suposicao_daria() -> None:
+    # nas mesmas 1.000 companhias
+    assert x.diferenca_suposta(1.0, 0.05, 0.1) == pytest.approx(0.0)
+    assert x.diferenca_suposta(2.0, 0.05, 0.1) == pytest.approx(10 / 100 - 40 / 900)
+
+
+def test_o_que_ja_foi_publicado_do_motor_v2_so_e_lido() -> None:
+    """A célula do BR-EXP-002: nada do v2 é medido de novo."""
+    p = x.publicado_do_v2()
+    assert (p["em_alerta"], p["acertos"], p["acontecimentos"], p["empresa_anos"]) == (561, 18, 169, 5623)
+    assert p["um_sorteio_acertaria"] == round(561 * 169 / 5623, 1) == 16.9
+    assert (p["diferenca_pp"], p["intervalo_95_pp"], p["estado"]) == (0.01, [-1.54, 1.55], "nao_ligado")
+    taxa, na_lista = 169 / 5623, 561 / 5623
+    suposta = {str(v): round(100 * x.diferenca_suposta(v, taxa, na_lista), 2) for v in x.VEZES_O_SORTEIO}
+    assert p["a_suposicao_daria_pp"] == suposta == {"1.5": 1.67, "2.0": 3.34}
+
+
 # ---- as duas páginas da proposta ----
 
 PAGINAS = {
@@ -222,6 +249,20 @@ def test_o_json_das_duas_leituras_e_o_do_codigo_e_das_contagens_publicadas() -> 
     for acontecimento, efeitos in ((x.CORRECAO, so_a_correcao), (x.QUALQUER, dos_tres)):
         linhas = r["linhas_das_duas"][acontecimento]
         assert [(i["persistencia"], i["efeito"]) for i in linhas] == [(y, f) for y in persistencias for f in efeitos]
+
+
+def test_o_json_do_motor_v2_so_muda_a_suposicao() -> None:
+    """Tudo o que não é a força suposta é igual à conta das duas leituras dos dois braços."""
+    r, duas, p = _json(x.DO_MOTOR_V2), _json(x.DAS_DUAS), x.publicados()
+    iguais = ("empresa_anos_avaliadas", "cobertura", "duas_leituras", "simulacoes", "reamostragens", "semente",
+              "quem_ja_teve_tem_quantas_vezes_a_chance", "entradas")  # fmt: skip
+    assert {c: r[c] for c in iguais} == {c: duas[c] for c in iguais} and r["taxas"] == duas["taxas"][x.CORRECAO]
+    na_lista = p["na_lista_por_exercicio"] / p["avaliadas_por_exercicio"]
+    assert r["na_lista"] == round(na_lista, 4) == 0.1005 and r["publicado_do_v2"] == x.publicado_do_v2()
+    efeitos = {str(v): round(x.contra_as_outras(v, na_lista), 2) for v in x.VEZES_O_SORTEIO}
+    assert r["vezes_a_chance_das_outras"] == efeitos == {"1.5": 1.59, "2.0": 2.25}
+    esperadas = [(y, f) for y in r["quem_ja_teve_tem_quantas_vezes_a_chance"] for f in (1.0, *efeitos.values())]
+    assert [(i["persistencia"], i["efeito"]) for i in r["linhas"]] == esperadas
 
 
 LEITURAS = {
