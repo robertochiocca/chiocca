@@ -1,7 +1,7 @@
 """O rascunho curto do pré-registro da lista do motor v2, a partir do exercício de 2026 (pedido de Roberto de
 28/12/2026, à noite): as datas, o acontecimento e as leituras são os dos dois braços; as chances saem do JSON da
-simulação, que não mede o v2; o que já se sabia sai do resultado publicado; e a opinião do agente está escrita com os
-motivos."""
+simulação, que não mede o v2; o que já se sabia sai do resultado publicado; a opinião do agente está escrita com os
+motivos; e a decisão de Roberto de 29/12/2026, esperar a avaliação do estudo 2, está no rascunho e no roadmap."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 from chiocca.base import RAIZ
+from chiocca.corte import data_corte
 from chiocca.laboratorio.brasil import bracos_proprios as x
 from tests.test_laboratorio_bracos_proprios import IDIOMAS, _faixa, _json, _n
 from tests.test_pre_registro_dois_bracos import RASCUNHO as DOS_BRACOS
@@ -24,6 +25,15 @@ RASCUNHO = {
     "en": RAIZ / "docs" / "en" / "engine-v2-2026-preregistration-draft.md",
 }
 REGISTRADO = {"pt": RAIZ / "docs" / "pre-registro-motor-v2.md", "en": RAIZ / "docs/en/engine-v2-preregistration.md"}
+ESTUDO_2 = {"pt": RAIZ / "docs" / "pre-registro-estudo-2.md", "en": RAIZ / "docs/en/study-2-preregistration.md"}
+DECISAO = {
+    "pt": ("Nada é registrado, e nada do v2 é medido antes da avaliação do estudo 2, a partir de 31/05/2027. Se ela "
+           "mostrar associação, este texto volta, com as listas a partir do exercício de 2027. Se não mostrar, o teste "
+           "próprio do v2 para ali."),
+    "en": ("Nothing is registered, and nothing of v2 is measured before study 2's evaluation, from 2027-05-31 on. If "
+           "it shows an association, this text comes back, with the lists from fiscal year 2027 on. If it does not, "
+           "v2's own test stops there."),
+}  # fmt: skip
 
 
 def _texto(lang: str) -> str:
@@ -133,9 +143,33 @@ def test_a_opiniao_do_agente_esta_no_comeco_e_tem_os_motivos(lang: str) -> None:
 
 
 @IDIOMAS
-def test_as_tres_saidas_sao_de_roberto(lang: str) -> None:
-    saidas = [v[:5] for v in _secao(lang, 8).splitlines() if v.startswith("- (")]
-    assert saidas == ["- (a)", "- (b)", "- (c)"]
+def test_a_decisao_de_roberto_e_esperar(lang: str) -> None:
+    """A opção (a), decidida em 29/12/2026: no começo do texto, na seção 8 e no roadmap, com o registro em branco."""
+    rotulo = {"pt": "**Decidido por Roberto em 29/12/2026: esperar.** ",
+              "en": "**Decided by Roberto on 2026-12-29: wait.** "}[lang]  # fmt: skip
+    assert rotulo + DECISAO[lang] in _texto(lang).split("\n## ", 1)[0]
+    saidas = [v for v in _secao(lang, 8).splitlines() if v.startswith("- (")]
+    escolhida = {"pt": "**Escolhida em 29/12/2026.**", "en": "**Chosen on 2026-12-29.**"}[lang]
+    assert [(v[:5], escolhida in v) for v in saidas] == [("- (a)", True), ("- (b)", False), ("- (c)", False)]
+    corpo = _secao(lang, 9).split("\n", 1)[1].strip()
+    assert corpo == {"pt": "Em branco: nada foi registrado.", "en": "Blank: nothing was registered."}[lang]
+
+
+@IDIOMAS
+def test_se_o_texto_voltar_a_conta_e_as_datas_mudam(lang: str) -> None:
+    """O critério é o resultado que o estudo 2 já registrou com esse nome, e não outro. Com as listas a partir do
+    exercício de 2027, a primeira só sai depois do corte dele, e cada leitura perde uma lista."""
+    s = _secao(lang, 7)
+    criterio = {"pt": '"associação positiva"', "en": '"positive association"'}[lang]
+    assert criterio in ESTUDO_2[lang].read_text(encoding="utf-8") and criterio in s
+    mes = {"pt": "maio de 2028", "en": "May 2028"}[lang]
+    corte = data_corte(date(2027, 12, 31))
+    assert (corte.year, corte.month + 1) == (2028, 5) and mes in s
+    frases = {
+        "pt": ("dos exercícios de 2027 a 2030", "uma a menos em cada leitura", "a chance da seção 4 é refeita"),
+        "en": ("of fiscal years 2027 to 2030", "one fewer in each reading", "the chance of section 4 is redone"),
+    }
+    assert not [f for f in frases[lang] if f not in s]
 
 
 @IDIOMAS
@@ -145,7 +179,10 @@ def test_as_outras_paginas_apontam_para_o_rascunho(lang: str) -> None:
     (fase,) = [v for v in ROADMAP[lang].read_text(encoding="utf-8").splitlines()
                if v.startswith({"pt": "- **Fase 7,", "en": "- **Phase 7,"}[lang])]  # fmt: skip
     assert link in setima and link in fase
-    assert not re.search("ainda não existe|does not exist yet", fase)
+    decidiu = {"pt": "em 29/12/2026, Roberto decidiu esperar a avaliação do estudo 2",
+               "en": "on 2026-12-29, Roberto decided to wait for study 2's evaluation"}[lang]  # fmt: skip
+    assert decidiu in setima and decidiu in fase
+    assert not re.search("ainda não existe|does not exist yet|agora não vale a pena|not worth it now", fase)
 
 
 @pytest.mark.parametrize("lang", ["pt", "en"])

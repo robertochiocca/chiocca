@@ -2,7 +2,9 @@
 
 > **Draft, not registered: nothing here is frozen or timestamped.** Written by the agent on 2026-12-29, at Roberto's request. It is short: what is not here is the same as in the [two-arms draft](two-arms-preregistration-draft.md). No file of financial statements from 2024 on was opened to write it, and v2 was not measured again on any fiscal year. [Português](../pre-registro-motor-v2-2026-rascunho.md)
 
-**The agent's opinion: it can be done, but it is not worth it now.** The reasons are in section 6. The decision is Roberto's.
+**Decided by Roberto on 2026-12-29: wait.** Nothing is registered, and nothing of v2 is measured before study 2's evaluation, from 2027-05-31 on. If it shows an association, this text comes back, with the lists from fiscal year 2027 on. If it does not, v2's own test stops there.
+
+Sections 1 to 6 stay as they were written before the decision, still with the 2026 list. **The agent's opinion: it can be done, but it is not worth it now.** The reasons are in section 6.
 
 ## 1. The questions
 
@@ -58,21 +60,22 @@ Not now, for four reasons:
 
 **What the agent would do:** wait for the 2027 evaluation. If v2 shows an association in it, this text comes back, with the lists from fiscal year 2027 on and the first one in May 2028. If it does not, v2's own test stops there. The price of waiting is having one list fewer in each reading.
 
-## 7. What is missing, if Roberto wants to register it now
+## 7. What is missing, if the text comes back
 
-- **By 2027-02-28:** the reading and the approval of this text, together with that of the two arms.
+- **What brings the text back:** v2's list coming out with a "positive association" in study 2. The criterion is the one [its pre-registration](study-2-preregistration.md) already set, in section 7.2 and in amendment 5: the lower bound of the difference's 95% interval is above zero.
+- **The lists:** of fiscal years 2027 to 2030, one fewer in each reading. The first comes out in May 2028. So the chance of section 4 is redone before the registration.
 - **The program:** a third one, written and tested only with invented data. It does not exist yet.
-- **By 2027-03-31:** the freeze and the timestamp. Without that, the 2026 list is not made.
+- **The freeze and the timestamp:** before the first list, with Roberto's approval.
 - **The seal:** the sentence already accepted covers only the two programs of the two arms. v2's would need a sentence of its own in CLAUDE.md.
 
-## 8. What Roberto decides
+## 8. What Roberto decided
 
-- (a) Wait for the 2027 evaluation. It is what the agent recommends.
+- (a) Wait for the 2027 evaluation. **Chosen on 2026-12-29.**
 - (b) Register it now, with the 2026 list.
 - (c) Give up v2's own test.
 
-v2's pre-registration, already registered, does not change in any of the three cases. The decision is written down here and in the roadmap.
+v2's pre-registration, already registered, does not change. And the 2027 test is weak (section 6): if no association appears in it, that does not prove that v2 does not work.
 
 ## 9. Registration
 
-Blank, and only filled in under option (b).
+Blank: nothing was registered.

@@ -2,7 +2,9 @@
 
 > **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Escrito pelo agente em 29/12/2026, a pedido de Roberto. É curto: o que não está aqui é igual ao [rascunho dos dois braços](pre-registro-dois-bracos-rascunho.md). Nenhum arquivo de demonstrações de 2024 em diante foi aberto para escrevê-lo, e o v2 não foi medido de novo em nenhum exercício. [English](en/engine-v2-2026-preregistration-draft.md)
 
-**A opinião do agente: dá para fazer, mas agora não vale a pena.** Os motivos estão na seção 6. A decisão é de Roberto.
+**Decidido por Roberto em 29/12/2026: esperar.** Nada é registrado, e nada do v2 é medido antes da avaliação do estudo 2, a partir de 31/05/2027. Se ela mostrar associação, este texto volta, com as listas a partir do exercício de 2027. Se não mostrar, o teste próprio do v2 para ali.
+
+As seções 1 a 6 ficam como foram escritas antes da decisão, ainda com a lista de 2026. **A opinião do agente: dá para fazer, mas agora não vale a pena.** Os motivos estão na seção 6.
 
 ## 1. As perguntas
 
@@ -58,21 +60,22 @@ Agora, não, por quatro motivos:
 
 **O que o agente faria:** esperar a avaliação de 2027. Se nela o v2 mostrar associação, este texto volta, com as listas a partir do exercício de 2027 e a primeira em maio de 2028. Se não mostrar, o teste próprio do v2 para ali. O preço de esperar é ter uma lista a menos em cada leitura.
 
-## 7. O que falta, se Roberto quiser registrar agora
+## 7. O que falta, se o texto voltar
 
-- **Até 28/02/2027:** a leitura e a aprovação deste texto, junto com o dos dois braços.
+- **O que faz o texto voltar:** a lista do v2 sair com "associação positiva" no estudo 2. O critério é o que o [pré-registro dele](pre-registro-estudo-2.md) já fixou, na seção 7.2 e na emenda 5: o limite inferior do intervalo de 95% da diferença fica acima de zero.
+- **As listas:** dos exercícios de 2027 a 2030, uma a menos em cada leitura. A primeira sai em maio de 2028. Por isso, a chance da seção 4 é refeita antes do registro.
 - **O programa:** um terceiro, escrito e testado só com dados inventados. Ele ainda não existe.
-- **Até 31/03/2027:** o congelamento e o carimbo. Sem isso, a lista de 2026 não é feita.
+- **O congelamento e o carimbo:** antes da primeira lista, com a aprovação de Roberto.
 - **O lacre:** a frase já aceita vale só para os dois programas dos dois braços. O do v2 precisaria de uma frase própria no CLAUDE.md.
 
-## 8. O que Roberto decide
+## 8. O que Roberto decidiu
 
-- (a) Esperar a avaliação de 2027. É o que o agente recomenda.
+- (a) Esperar a avaliação de 2027. **Escolhida em 29/12/2026.**
 - (b) Registrar agora, com a lista de 2026.
 - (c) Desistir do teste próprio do v2.
 
-O pré-registro do v2, já registrado, não muda em nenhum dos três casos. A decisão fica escrita aqui e no roadmap.
+O pré-registro do v2, já registrado, não muda. E o teste de 2027 é fraco (seção 6): se a associação não aparecer nele, isso não prova que o v2 não funciona.
 
 ## 9. Registro
 
-Em branco, e só é preenchido na opção (b).
+Em branco: nada foi registrado.
