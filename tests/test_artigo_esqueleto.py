@@ -163,16 +163,16 @@ def _esperado(lang: str) -> list[tuple[str, str, list[str], list[str]]]:
         assert y["leitura"] == "nenhuma" and sum(y["condicoes"].values()) == cumpridas
         z, c = y["medida"], y["medida"]["medidas"]["celulas"][0]
         resultado = [i(c["eventos_em_alerta"]), i(c["eventos"]), i(c["em_alerta"]), p(c["precisao"]),
-                     pp(z["contra"]["regra_boba"]["diferenca"]), d(z["dentro_dos_decis"]["z"]),
-                     d(z["corte_de_z"])]  # fmt: skip
+                     pp(z["contra"]["regra_boba"]["diferenca"]), pp(z["contra"]["regra_boba"]["limite_inferior"]),
+                     d(z["dentro_dos_decis"]["z"]), d(z["corte_de_z"])]  # fmt: skip
         lab("nao", resultado, [d(c["em_alerta"] * c["taxa_de_base"], 1), p(c["taxa_de_base"])])
 
     x = _json(BR + "BR-EXP-007-v2.json")
     assert x["leitura"] == "nenhuma" and sum(x["condicoes"].values()) == 1
     z, c = x["medida"], x["medida"]["medidas"]["celulas"][0]
     resultado = [i(c["eventos_em_alerta"]), i(c["eventos"]), i(c["em_alerta"]), p(c["precisao"]),
-                 pp(z["contra"]["regra_boba"]["diferenca"]), d(z["dentro_dos_decis"]["z"]),
-                 d(z["corte_de_z"], 3)]  # fmt: skip
+                 pp(z["contra"]["regra_boba"]["diferenca"]), pp(z["contra"]["regra_boba"]["limite_inferior"]),
+                 d(z["dentro_dos_decis"]["z"]), d(z["corte_de_z"], 3)]  # fmt: skip
     lab("nao", resultado, [d(c["em_alerta"] * c["taxa_de_base"], 1), p(c["taxa_de_base"])])
 
     x = _json(BR + "BR-EXP-008-v1.json")
@@ -475,13 +475,33 @@ def test_o_roadmap_leva_ao_esqueleto(roadmap: str, frase: str) -> None:
         (
             "pt",
             4,
-            ("Depois de uma diferença ou de um “vez”, é o limite inferior", "Com o sinal de %, é a taxa de acertos"),
+            (
+                "Depois de uma diferença ou de um “vez”, é o limite inferior",
+                "Com o sinal de %, é a taxa de acertos",
+                "**O “z”** (linhas 17 e 19 a 21) mede se a ligação continua entre companhias com dívida parecida",
+                "**Três condições juntas** (linhas 18 a 21)",
+                "Cumprir só uma ou duas não é passar",
+            ),
         ),
-        ("en", 4, ("After a difference or a “times”, it is the lower limit", "With the % sign, it is the hit rate")),
+        (
+            "en",
+            4,
+            (
+                "After a difference or a “times”, it is the lower limit",
+                "With the % sign, it is the hit rate",
+                "**The “z”** (rows 17 and 19 to 21) measures whether the link continues among companies with",
+                "**Three conditions together** (rows 18 to 21)",
+                "Meeting only one or two is not passing",
+            ),
+        ),
         ("pt", 5, ("49,9% dos empresa-anos de não financeiras", "nada corrige pelo conjunto delas")),
         ("en", 5, ("49.9% of the company-years of non-financial companies", "nothing corrects for the whole set")),
         ("pt", 6, ("Se a força for a mesma de 2018 a 2022", "(a secundária)", "(a primária, só descritiva)")),
         ("en", 6, ("If the strength is the same as in 2018 to 2022", "(the secondary one)", "(the primary one, only")),
+        ("pt", 7, ("Os poucos números do quadro vêm desses resumos",)),
+        ("en", 7, ("The few numbers in the table come from those abstracts",)),
+        ("pt", 9, ("Se a parte dos EUA pode ir para o README, o site e a API: hoje ela fica fora deles.",)),
+        ("en", 9, ("Whether the US part can go to the README, the site and the API: today it stays out of them.",)),
     ],
 )
 def test_cada_frase_diz_so_o_que_a_fonte_diz(lang: str, n: int, frases: tuple[str, ...]) -> None:
