@@ -11,6 +11,7 @@ from datetime import date, timedelta
 from typing import Any
 
 from chiocca.base import RAIZ
+from chiocca.confirmacao_eua import registro as confirmacao
 from chiocca.corte import data_corte
 from chiocca.dois_bracos import abertura, copias, ensaio, leitura, lista, registro
 from chiocca.laboratorio.brasil import bracos_proprios as x
@@ -49,6 +50,15 @@ SETE = {  # as sete respostas da mensagem de 28/12/2026, à noite
            "The format amendment stays as it is in section 10, and each one still goes through Roberto.",
            "The seal's sentence is accepted and only enters CLAUDE.md on the day of the registration:",
            "Engine v2's list still stands"),
+}  # fmt: skip
+
+CONGELADOS = {  # a exceção do laboratório, da mensagem de 29/12/2026
+    "pt": ("(exceção aprovada por Roberto em 29/12/2026)", "os oito são congelados, e só eles",
+           "nada muda, nem um comentário, do dia do registro até a segunda leitura, depois de 30/04/2032",
+           "ela vai para um arquivo novo, e os dois braços continuam com o antigo"),
+    "en": ("(exception approved by Roberto on 2026-12-29)", "the eight are frozen, and only them",
+           "nothing changes, not even a comment, from the registration day to the second reading, after 2032-04-30",
+           "it goes into a new file, and the two arms stay with the old one"),
 }  # fmt: skip
 
 
@@ -187,6 +197,36 @@ def test_os_dois_programas_existem_sem_registro_e_o_ensaio_deu_igual(lang: str) 
                f"{avaliadas} company-years and {lugares} places on each list"),
     }  # fmt: skip
     assert not [f for f in frases[lang] if f not in texto]
+
+
+@IDIOMAS
+def test_os_arquivos_do_laboratorio_que_serao_congelados(lang: str) -> None:
+    """Os que fazem a conta, um por linha, com o programa que usa cada um. Os que só são importados ficam livres neste
+    registro, mas não no da confirmação dos EUA."""
+    secao, sim = _secao(lang, 11), {"pt": "sim", "en": "yes"}[lang]
+    assert not [f for f in CONGELADOS[lang] if f not in secao]
+    linhas = re.findall(r"^\| \[`\S+`\]\((?:\.\./)+(\S+)\) \|[^|]+\| (\w+) \| (\w+) \|$", secao, re.M)
+    assert [a for a, _, _ in linhas] == list(registro.DO_LABORATORIO)
+    assert [na_lista == sim for _, na_lista, _ in linhas] == [True] * 4 + [False] * 4  # os quatro que a lista roda
+    assert all(na_leitura == sim for _, _, na_leitura in linhas)
+    livres, dos_eua = ({a for a in arquivos if a.startswith(registro.LABORATORIO)} - fora for arquivos, fora in (
+        (registro.importados(), set(registro.DO_LABORATORIO)), (confirmacao.fecho(), set())))  # fmt: skip
+    n, na_confirmacao, comuns = len(livres), len(dos_eua), len(livres & dos_eua)
+    frases = {
+        "pt": (f"importam mais {n} arquivos do laboratório",
+               f"{na_confirmacao} arquivos do laboratório, {comuns} deles entre esses {n}"),
+        "en": (f"import {n} more files of the laboratory",
+               f"{na_confirmacao} files of the laboratory, {comuns} of them among those {n}"),
+    }  # fmt: skip
+    assert not [f for f in frases[lang] if f not in secao]
+    assert set(registro.DO_LABORATORIO) & dos_eua == {a for a in registro.DO_LABORATORIO if "/eua/" in a}
+    # e a seção 13 já não a espera
+    decidido = {
+        "pt": "aprovou a exceção do laboratório, só para os arquivos que fazem a conta (seção 11)",
+        "en": "approved the laboratory's exception, only for the files that do the calculation (section 11)",
+    }
+    assert decidido[lang] in _secao(lang, 13)
+    assert {"pt": "Uma exceção numa regra", "en": "An exception to a rule"}[lang] not in _secao(lang, 13)
 
 
 @IDIOMAS

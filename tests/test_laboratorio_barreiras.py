@@ -2,7 +2,8 @@
 dele o importa; nada dele aparece no README, no site ou na API; só a reserva abre os dados americanos; nenhum módulo
 baixa nada; só a saída grava; o repositório privado nunca no GitHub Actions nem no CI; e os arquivos do laboratório
 ficam fora dos registros, exceto os que o registro da confirmação dos EUA congela, que, a partir do congelamento, não
-mudam (decisão de Roberto de 08/12/2026)."""
+mudam (decisão de Roberto de 08/12/2026), e os oito que fazem a conta dos dois braços do Brasil, no dia do registro
+deles (decisão de Roberto de 29/12/2026)."""
 
 from __future__ import annotations
 
@@ -156,6 +157,12 @@ REGRA_DOS_REGISTROS = {
     "docs/en/us-lab.md": "the lab's files stay outside the registries, except those that the confirmation registry "
     "freezes; from the freeze on, they do not change, and new lab work goes into new files",
 }
+REGRA_DOS_DOIS_BRACOS = {
+    "docs/laboratorio-eua.md": "no dia do registro dos dois braços do Brasil, são congelados também os oito arquivos "
+    "que fazem a conta deles, e nenhum outro",
+    "docs/en/us-lab.md": "on the registration day of the two arms of Brazil, the eight files that do their calculation "
+    "are frozen too, and no other",
+}
 
 
 def _shas(valor: object) -> dict[str, str]:
@@ -173,26 +180,38 @@ def _shas(valor: object) -> dict[str, str]:
     return out
 
 
-def test_fora_dos_registros_exceto_os_que_a_confirmacao_congela() -> None:
+def _do_laboratorio(registro: object) -> set[str]:
+    """Os arquivos do laboratório num registro, cada um com o SHA-256 de hoje."""
+    lab = {c: sha for c, sha in _shas(registro).items() if c.startswith("chiocca/laboratorio/")}
+    assert lab == {c: hashlib.sha256((RAIZ / c).read_bytes()).hexdigest() for c in lab}
+    return set(lab)
+
+
+def test_fora_dos_registros_exceto_os_da_confirmacao_e_os_dos_dois_bracos() -> None:
     """Regra de Roberto de 08/12/2026: os arquivos do laboratório ficam fora dos registros, exceto os que o registro da
     confirmação congela; a partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos
-    novos. Nenhum outro registro em docs/ cita o laboratório; o da confirmação, quando existir, só com o SHA-256 de
-    hoje de cada arquivo do laboratório que ele congela."""
+    novos. A segunda exceção é de 29/12/2026: o registro dos dois braços do Brasil, só com os arquivos que fazem a conta
+    deles. Nenhum outro registro em docs/ cita o laboratório; estes dois, quando existirem, só com o SHA-256 de hoje."""
     from chiocca.confirmacao_eua import reserva
+    from chiocca.dois_bracos import registro as dois_bracos
 
-    for caminho, frase in REGRA_DOS_REGISTROS.items():
-        assert frase.casefold() in (RAIZ / caminho).read_text(encoding="utf-8").replace("**", "").casefold(), caminho
-    confirmacao = _rel(reserva.REGISTRO)
+    for regra in (REGRA_DOS_REGISTROS, REGRA_DOS_DOIS_BRACOS):
+        for caminho, frase in regra.items():
+            texto = (RAIZ / caminho).read_text(encoding="utf-8").replace("**", "")
+            assert frase.casefold() in texto.casefold(), caminho
+    confirmacao, dos_dois_bracos = _rel(reserva.REGISTRO), _rel(dois_bracos.REGISTRO)
     registros = set(REGISTROS) | {
         _rel(p) for p in (RAIZ / "docs").glob("*.json") if re.search(r"congelad|registro", p.name)
     }
-    assert confirmacao not in REGISTROS
-    for r in sorted(registros - {confirmacao}):
+    assert not {confirmacao, dos_dois_bracos} & set(REGISTROS)
+    for r in sorted(registros - {confirmacao, dos_dois_bracos}):
         texto = (RAIZ / r).read_text(encoding="utf-8")
         json.loads(texto)
         assert "laboratorio" not in texto, r
     if reserva.REGISTRO.exists():  # só depois do congelamento (até 31/03/2027, com a aprovação de Roberto)
-        lab = _shas(json.loads(reserva.REGISTRO.read_text(encoding="utf-8")))
-        for caminho, sha in lab.items():
-            if caminho.startswith("chiocca/laboratorio/"):
-                assert hashlib.sha256((RAIZ / caminho).read_bytes()).hexdigest() == sha, caminho
+        _do_laboratorio(json.loads(reserva.REGISTRO.read_text(encoding="utf-8")))
+    # o dos dois braços, como ele sairia hoje e como estiver depois da aprovação de Roberto
+    os_oito = set(dois_bracos.DO_LABORATORIO)
+    assert _do_laboratorio({c: dois_bracos.sha256_de(c) for c in dois_bracos.fecho()}) == os_oito
+    if dois_bracos.REGISTRO.exists():
+        assert _do_laboratorio(json.loads(dois_bracos.REGISTRO.read_text(encoding="utf-8"))) == os_oito

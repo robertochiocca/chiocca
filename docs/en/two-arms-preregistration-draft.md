@@ -139,6 +139,25 @@ Today, only the scripts of study 2 open the statements from 2024 on. After the a
 
 Both already exist, [the list's](../../chiocca/dois_bracos/lista.py) and [the reading's](../../chiocca/dois_bracos/leitura.py), and were tested only with made-up companies. Nothing is frozen: until the registration, both refuse to open any statements from 2024 on. They are frozen together with this text, with SHA-256 and a timestamp. At the reading, the list's program runs again with the stored files. If the SHA-256 is not the registered one, nothing is crossed. The DFP of each fiscal year with a list is read from the same copies the list used: if the CVM later changes a filing date, the version stays the same.
 
+**The laboratory files that will be frozen** (exception approved by Roberto on 2026-12-29): the calculation of the two arms lives in eight files of the laboratory. On the registration day, the eight are frozen, and only them.
+
+| File | What it does in the calculation | In the list | In the reading |
+| --- | --- | --- | --- |
+| [`brasil/indice_de_pesos.py`](../../chiocca/laboratorio/brasil/indice_de_pesos.py) | puts the six ingredients together and gives the index's score | yes | yes |
+| [`brasil/medida_unica.py`](../../chiocca/laboratorio/brasil/medida_unica.py) | chooses who enters each list and makes the measurement, only once | yes | yes |
+| [`brasil/br_exp_003.py`](../../chiocca/laboratorio/brasil/br_exp_003.py) | calculates three of the six ingredients, the size of the list and the hit rate, and gives the reading its name | yes | yes |
+| [`eua/us_exp_006_v2.py`](../../chiocca/laboratorio/eua/us_exp_006_v2.py) | calculates the average assets and the growth of sales and of cost | yes | yes |
+| [`brasil/br_exp_002.py`](../../chiocca/laboratorio/brasil/br_exp_002.py) | calculates the difference within the leverage groups and redoes it in each draw | no | yes |
+| [`brasil/br_exp_001.py`](../../chiocca/laboratorio/brasil/br_exp_001.py) | replaces the counts from 1 to 4 with "fewer than 5" | no | yes |
+| [`eua/us_exp_005.py`](../../chiocca/laboratorio/eua/us_exp_005.py) | checks the ten groups by another path and calculates the difference in each one | no | yes |
+| [`eua/poder_alerta.py`](../../chiocca/laboratorio/eua/poder_alerta.py) | separates the ten groups, draws the companies and calculates the error of the calculation | no | yes |
+
+- **What stops changing:** in those eight files, nothing changes, not even a comment, from the registration day to the second reading, after 2032-04-30. The recipe of the ingredients, the size of the list, the groups, the draws, the mask and the names of the readings stand still.
+- **What this blocks:** no planned work. The eight belong to experiments that have already run, and the three in the US folder would already enter the registry of the US confirmation.
+- **What would block, and how it was worked around:** the eight import 17 more files of the laboratory, such as the queue, the cards and the reserve, which new experiments need to change. They do not do the calculation and stay out of this registry. The only value the calculation takes from them is the 5 of the mask: the registry stores that value, and the program checks it before opening any file. A test runs the two programs with made-up companies and fails if another file of the laboratory enters the calculation.
+- **If one of the eight needs a change:** it goes into a new file, and the two arms stay with the old one.
+- **The registry of the US confirmation is another one.** By the rule of 2026-12-08, it freezes everything its calculation imports: 18 files of the laboratory, 14 of them among those 17. If the rule does not change, it is the one that will block the cards and the reserve, once it is written, by 2027-03-31.
+
 **The rehearsal:** on 2026-12-29, the list's program ran on fiscal years 2018 to 2022, without reading any correction. The lists of both arms came out equal to those of BR-EXP-006, company by company, in the five fiscal years: 2,640 company-years and 266 places on each list ([result](../dois_bracos_ensaio.json)). The rehearsal does not reach what only exists from 2027 on, which is finding the cutoff's version among the copies stored before and after it. That is in the tests, with made-up files.
 
 In 2028, 2029 and 2031, nothing is counted or described.
@@ -172,13 +191,12 @@ The seven answers, of the night of 2026-12-28:
 6. The seal's sentence is accepted and only enters CLAUDE.md on the day of the registration: "After the registration of the two arms of Brazil, the seal also opens for its two programs: the list's reads, once a year, the DFP and the FCA of the fiscal year; the reading's reads the DFPs and the ITRs, only after 2030-04-30 and after 2032-04-30."
 7. Engine v2's list still stands, with a short and separate pre-registration, with the same dates, the same event and the same two readings. [Its draft](engine-v2-2026-preregistration-draft.md) was written; on 2026-12-29, Roberto decided to wait for study 2's evaluation, and nothing of it is registered before that.
 
-On 2026-12-29, Roberto accepted the rehearsal of section 11 and asked for the scheduled task of section 4.
+On 2026-12-29, Roberto accepted the rehearsal of section 11, asked for the scheduled task of section 4 and approved the laboratory's exception, only for the files that do the calculation (section 11).
 
 What is missing:
 
 - **The approval of the text and of the two programs,** with or without changes.
 - **Attaching the two repositories to the task** (section 4), on its page. Only Roberto can do that, and without them the task stores nothing.
-- **An exception to a rule of the laboratory.** By the rule of 2026-12-08, only the registry of the US confirmation may freeze files of the laboratory. The registry of the two arms also needs to freeze the ones that do the calculation.
 
 ## 14. Registration
 

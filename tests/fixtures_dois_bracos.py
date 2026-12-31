@@ -7,18 +7,47 @@ import copy
 import csv
 import hashlib
 import shutil
+import sys
 import zipfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
+from types import CodeType
 from typing import Any
 
 import pandas as pd
 
 from chiocca import variaveis
+from chiocca.base import RAIZ
 from chiocca.enet_guardado import COLUNAS_DADOS_BRUTOS
 from tests import fixtures_cvm as fx
 
 PRIVADOS = "chiocca-dados-privados"
+LABORATORIO = f"{RAIZ / 'chiocca' / 'laboratorio'}/"
+
+
+@contextmanager
+def o_que_roda_do_laboratorio() -> Iterator[set[str]]:
+    """Os arquivos do laboratório com alguma função chamada dentro do bloco. Importar um arquivo não conta."""
+    achados: set[str] = set()
+    m = sys.monitoring
+
+    def comeca(codigo: CodeType, _: int) -> object:
+        if codigo.co_filename.startswith(LABORATORIO) and codigo.co_name != "<module>":
+            achados.add(Path(codigo.co_filename).relative_to(RAIZ).as_posix())
+        return m.DISABLE  # uma vez por função basta
+
+    m.use_tool_id(m.PROFILER_ID, "dois_bracos")
+    m.register_callback(m.PROFILER_ID, m.events.PY_START, comeca)
+    m.restart_events()
+    m.set_events(m.PROFILER_ID, m.events.PY_START)
+    try:
+        yield achados
+    finally:
+        m.set_events(m.PROFILER_ID, m.events.NO_EVENTS)
+        m.register_callback(m.PROFILER_ID, m.events.PY_START, None)
+        m.free_tool_id(m.PROFILER_ID)
 
 
 def com_a_data(caminho: Path, dia: date) -> None:

@@ -283,6 +283,15 @@ def test_o_comando_grava_a_lista_e_em_publico_so_o_sha_e_as_contagens(
     assert lida.lista_demora.sum() == 2 and lida.demora.dtype.kind == "i" and lida.lista_indice.dtype == bool
 
 
+def test_da_conta_do_laboratorio_a_lista_so_roda_quatro_arquivos(guardados: fd.Guardados, tmp_path: Path) -> None:
+    """E os quatro entram no registro (decisão de Roberto de 29/12/2026)."""
+    with fd.o_que_roda_do_laboratorio() as arquivos:
+        assert _roda(guardados, "--saida", str(tmp_path / "lista_2026.csv")) == 0
+    assert arquivos == {f"chiocca/laboratorio/{a}.py" for a in ("brasil/indice_de_pesos", "brasil/medida_unica",
+                                                               "brasil/br_exp_003", "eua/us_exp_006_v2")}  # fmt: skip
+    assert arquivos <= set(registro.DO_LABORATORIO)
+
+
 def test_refazer_depois_com_mais_copias_guardadas_da_o_mesmo_arquivo(
     guardados: fd.Guardados, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

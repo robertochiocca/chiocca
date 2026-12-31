@@ -4,7 +4,7 @@ correções inventadas."""
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -296,12 +296,21 @@ def pronto(copias_guardadas: fd.Guardados, tmp_path: Path, monkeypatch: pytest.M
     return copias_guardadas
 
 
+@pytest.fixture
+def do_laboratorio() -> Iterator[set[str]]:
+    """Os arquivos do laboratório com alguma função chamada durante o teste."""
+    with fd.o_que_roda_do_laboratorio() as arquivos:
+        yield arquivos
+
+
 def _roda(g: fd.Guardados, *a: str) -> int:
     return leitura.main([*a, "--dados-brutos", str(g.dados_brutos), "--privados", str(g.privados)])
 
 
-def test_a_leitura_inteira_na_ordem_do_texto(pronto: fd.Guardados, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
-                                             capsys: pytest.CaptureFixture[str]) -> None:  # fmt: skip
+def test_a_leitura_inteira_na_ordem_do_texto(
+    pronto: fd.Guardados, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str],
+    do_laboratorio: set[str],
+) -> None:  # fmt: skip
     pasta = tmp_path / "resultados"
     assert _roda(pronto, "primeira", "casos") == 0
     c = pd.read_csv(pasta / "casos_primeira.csv", dtype=str)
@@ -347,6 +356,8 @@ def test_a_leitura_inteira_na_ordem_do_texto(pronto: fd.Guardados, tmp_path: Pat
     assert "cd_cvm" not in texto and not any(f'"{cd}"' in texto for cd in COMPANHIAS)
     with pytest.raises(SystemExit, match="já foi feita"):
         _roda(pronto, "primeira", "medir", "--motivos", str(lidos))
+    # do laboratório, a conta só roda os arquivos que entram no registro (decisão de Roberto de 29/12/2026)
+    assert do_laboratorio == set(registro.DO_LABORATORIO)
 
 
 def test_a_segunda_leitura_nao_muda_a_classe_do_que_a_primeira_leu(tabela: pd.DataFrame) -> None:

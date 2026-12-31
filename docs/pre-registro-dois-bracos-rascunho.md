@@ -139,6 +139,25 @@ Hoje, só os scripts do estudo 2 abrem as demonstrações de 2024 em diante. Dep
 
 Os dois já existem, [o da lista](../chiocca/dois_bracos/lista.py) e [o da leitura](../chiocca/dois_bracos/leitura.py), e foram testados só com companhias inventadas. Nada está congelado: até o registro, os dois recusam abrir qualquer demonstração de 2024 em diante. Eles são congelados junto com este texto, com SHA-256 e carimbo. Na leitura, o programa da lista roda de novo com os arquivos guardados. Se o SHA-256 não for o registrado, nada é cruzado. A DFP de cada exercício com lista é lida das mesmas cópias que a lista usou: se a CVM mudar depois a data de uma entrega, a versão continua a mesma.
 
+**Os arquivos do laboratório que serão congelados** (exceção aprovada por Roberto em 29/12/2026): a conta dos dois braços mora em oito arquivos do laboratório. No dia do registro, os oito são congelados, e só eles.
+
+| Arquivo | O que ele faz na conta | Na lista | Na leitura |
+| --- | --- | --- | --- |
+| [`brasil/indice_de_pesos.py`](../chiocca/laboratorio/brasil/indice_de_pesos.py) | junta os seis ingredientes e dá a nota do índice | sim | sim |
+| [`brasil/medida_unica.py`](../chiocca/laboratorio/brasil/medida_unica.py) | escolhe quem entra em cada lista e faz a medida, uma vez só | sim | sim |
+| [`brasil/br_exp_003.py`](../chiocca/laboratorio/brasil/br_exp_003.py) | calcula três dos seis ingredientes, o tamanho da lista e a taxa de acertos, e dá o nome da leitura | sim | sim |
+| [`eua/us_exp_006_v2.py`](../chiocca/laboratorio/eua/us_exp_006_v2.py) | calcula o ativo médio e o crescimento das vendas e do custo | sim | sim |
+| [`brasil/br_exp_002.py`](../chiocca/laboratorio/brasil/br_exp_002.py) | calcula a diferença nos grupos de alavancagem e refaz a conta em cada sorteio | não | sim |
+| [`brasil/br_exp_001.py`](../chiocca/laboratorio/brasil/br_exp_001.py) | troca as contagens de 1 a 4 por "menos de 5" | não | sim |
+| [`eua/us_exp_005.py`](../chiocca/laboratorio/eua/us_exp_005.py) | confere os dez grupos por outro caminho e calcula a diferença em cada um | não | sim |
+| [`eua/poder_alerta.py`](../chiocca/laboratorio/eua/poder_alerta.py) | separa os dez grupos, sorteia as companhias e calcula o erro da conta | não | sim |
+
+- **O que para de mudar:** nesses oito arquivos, nada muda, nem um comentário, do dia do registro até a segunda leitura, depois de 30/04/2032. Ficam parados a receita dos ingredientes, o tamanho da lista, os grupos, os sorteios, a máscara e os nomes das leituras.
+- **O que isso trava:** nenhum trabalho previsto. Os oito são de experimentos que já rodaram, e os três da pasta dos EUA já entrariam no registro da confirmação dos EUA.
+- **O que travaria, e como foi contornado:** os oito importam mais 17 arquivos do laboratório, como a fila, as fichas e a reserva, que os experimentos novos precisam mudar. Eles não fazem a conta e ficam fora deste registro. O único valor que a conta tira deles é o 5 da máscara: o registro guarda esse valor, e o programa o confere antes de abrir qualquer arquivo. Um teste roda os dois programas com companhias inventadas e falha se outro arquivo do laboratório entrar na conta.
+- **Se um dos oito precisar de uma mudança:** ela vai para um arquivo novo, e os dois braços continuam com o antigo.
+- **O registro da confirmação dos EUA é outro.** Pela regra de 08/12/2026, ele congela tudo o que o cálculo dele importa: 18 arquivos do laboratório, 14 deles entre esses 17. Se a regra não mudar, é ele que vai travar as fichas e a reserva, quando for gravado, até 31/03/2027.
+
 **O ensaio:** em 29/12/2026, o programa da lista rodou nos exercícios de 2018 a 2022, sem ler nenhuma correção. As listas dos dois braços saíram iguais às do BR-EXP-006, companhia por companhia, nos cinco exercícios: 2.640 empresa-anos e 266 lugares em cada lista ([resultado](dois_bracos_ensaio.json)). O ensaio não alcança o que só existe a partir de 2027, que é achar a versão do corte entre as cópias guardadas antes e depois dele. Isso está nos testes, com arquivos inventados.
 
 Em 2028, 2029 e 2031, nada é contado nem descrito.
@@ -172,13 +191,12 @@ As sete respostas, de 28/12/2026, à noite:
 6. A frase do lacre está aceita e só entra no CLAUDE.md no dia do registro: "Depois do registro dos dois braços do Brasil, o lacre abre também para os dois programas dele: o da lista lê, uma vez por ano, a DFP e o FCA do exercício; o da leitura lê as DFPs e os ITRs, só depois de 30/04/2030 e de 30/04/2032."
 7. A lista do motor v2 continua de pé, com um pré-registro curto e separado, com as mesmas datas, o mesmo acontecimento e as mesmas duas leituras. O [rascunho dele](pre-registro-motor-v2-2026-rascunho.md) foi escrito; em 29/12/2026, Roberto decidiu esperar a avaliação do estudo 2, e nada dele é registrado antes disso.
 
-Em 29/12/2026, Roberto aceitou o ensaio da seção 11 e pediu a tarefa agendada da seção 4.
+Em 29/12/2026, Roberto aceitou o ensaio da seção 11, pediu a tarefa agendada da seção 4 e aprovou a exceção do laboratório, só para os arquivos que fazem a conta (seção 11).
 
 O que falta:
 
 - **A aprovação do texto e dos dois programas,** com ou sem mudanças.
 - **Juntar os dois repositórios à tarefa agendada** (seção 4), na página dela. Só Roberto pode fazer isso, e sem eles a tarefa não guarda nada.
-- **Uma exceção numa regra do laboratório.** Pela regra de 08/12/2026, só o registro da confirmação dos EUA pode congelar arquivos do laboratório. O registro dos dois braços também precisa congelar os que fazem a conta.
 
 ## 14. Registro
 

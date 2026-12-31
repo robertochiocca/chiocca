@@ -12,6 +12,7 @@ from typing import Any
 import pytest
 
 from chiocca.dois_bracos import abertura, registro
+from chiocca.laboratorio import saida
 from chiocca.v2 import lacre
 
 DEPOIS = date(2033, 1, 1)
@@ -133,3 +134,22 @@ def test_o_fecho_traz_os_dois_programas_e_as_funcoes_do_laboratorio() -> None:
     assert {f"chiocca/dois_bracos/{m}.py" for m in ("abertura", "copias", "lista", "leitura", "registro")} <= set(fecho)
     assert {"chiocca/laboratorio/brasil/medida_unica.py", "chiocca/laboratorio/brasil/indice_de_pesos.py",
             "chiocca/v2/acontecimentos.py", "chiocca/v2/estudo2/lista.py"} <= set(fecho)  # fmt: skip
+
+
+def test_do_laboratorio_so_sao_congelados_os_arquivos_que_fazem_a_conta() -> None:
+    """Decisão de Roberto de 29/12/2026. Os outros 17 que os programas importam (a fila, as fichas, a reserva...) ficam
+    fora: todo experimento novo precisa mudá-los."""
+    da_conta = ("brasil/br_exp_001", "brasil/br_exp_002", "brasil/br_exp_003", "brasil/indice_de_pesos",
+                "brasil/medida_unica", "eua/poder_alerta", "eua/us_exp_005", "eua/us_exp_006_v2")  # fmt: skip
+    do_laboratorio = [c for c in registro.fecho() if c.startswith("chiocca/laboratorio/")]
+    assert do_laboratorio == [f"chiocca/laboratorio/{a}.py" for a in da_conta]
+    assert do_laboratorio == sorted(registro.DO_LABORATORIO)
+
+
+def test_o_registro_guarda_e_confere_o_cinco_da_mascara(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """É o único valor que a conta tira de um arquivo do laboratório que fica fora do registro."""
+    destino = _carimba(tmp_path, _arvore(tmp_path))
+    assert json.loads(destino.read_text(encoding="utf-8"))["mascara"] == 5
+    monkeypatch.setattr(saida, "MINIMO_DE_COMPANHIAS", 4)
+    with pytest.raises(SystemExit, match="máscara"):
+        registro.confere_o_congelamento(destino, tmp_path)

@@ -3,8 +3,10 @@
 **Ainda não foi usado para registrar nada.** Ele só é gravado depois que Roberto ler e aprovar o texto e os dois
 programas. O registro guarda o SHA-256:
 - do texto registrado, em PT e EN, e o commit dele;
-- do código: tudo o que os dois programas importam, medido num processo novo, mais este módulo (o `chiocca/v2/lacre.py`
-  entra sem o bloco da abertura do estudo 2, como nos registros anteriores);
+- do código: o que os dois programas importam, medido num processo novo, mais este módulo (o `chiocca/v2/lacre.py`
+  entra sem o bloco da abertura do estudo 2, como nos registros anteriores). Do laboratório, só entram os oito arquivos
+  que fazem a conta (`DO_LABORATORIO`, decisão de Roberto de 29/12/2026). Os outros que eles importam ficam livres para
+  os experimentos novos, e o único valor que a conta tira deles, o 5 da máscara, é guardado e conferido;
 - das entradas fixas: o índice congelado pelo BR-EXP-008, a regra dos motivos e o requirements-lock.txt.
 
 O carimbo é o do OpenTimestamps, como nos registros anteriores: `docs/carimbos/dois-bracos-registro.txt`, com o commit
@@ -29,6 +31,7 @@ from pathlib import Path
 from typing import Any
 
 from chiocca.base import RAIZ
+from chiocca.laboratorio import saida
 from chiocca.v2.estudo2.registro import sha256_registrado
 
 REGISTRO = RAIZ / "docs" / "dois_bracos_congelado.json"  # ainda não existe: só depois da aprovação de Roberto
@@ -38,6 +41,12 @@ ENTRADAS = ("docs/laboratorio/brasil/congelados/indice_de_pesos_aprendidos.json"
             "requirements-lock.txt")  # fmt: skip
 MODULOS = ("chiocca.dois_bracos.lista", "chiocca.dois_bracos.leitura")
 ESTE_MODULO = "chiocca/dois_bracos/registro.py"
+LABORATORIO = "chiocca/laboratorio/"
+# os arquivos do laboratório que fazem a conta dos dois braços: os quatro primeiros, a da lista e a da leitura; os
+# outros, só a da leitura
+DO_LABORATORIO = tuple(f"{LABORATORIO}{a}.py" for a in (
+    "brasil/indice_de_pesos", "brasil/medida_unica", "brasil/br_exp_003", "eua/us_exp_006_v2",
+    "brasil/br_exp_002", "brasil/br_exp_001", "eua/us_exp_005", "eua/poder_alerta"))  # fmt: skip
 PRIMEIRA_LISTA = date(2027, 5, 3)
 CABECALHO_OTS = b"\x00OpenTimestamps\x00\x00Proof\x00\xbf\x89\xe2\xe8\x84\xe8\x92\x94"
 
@@ -54,8 +63,8 @@ def sha256_de(caminho: str, raiz: Path = RAIZ) -> str:
     return hashlib.sha256((raiz / caminho).read_bytes()).hexdigest()
 
 
-def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
-    """Os arquivos do pacote chiocca que os dois programas importam, num processo novo, mais este módulo."""
+def importados(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> set[str]:
+    """Os arquivos do pacote chiocca que os dois programas importam, num processo novo."""
     codigo = (
         "import sys\n"
         f"for m in {list(modulos)!r}: __import__(m)\n"
@@ -63,9 +72,15 @@ def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
         "    f = getattr(m, '__file__', None)\n"
         "    if f and (n == 'chiocca' or n.startswith('chiocca.')): print(f)\n"
     )
-    saida = subprocess.run([sys.executable, "-c", codigo], cwd=raiz, capture_output=True, text=True, check=True)
-    arquivos = {Path(x).resolve().relative_to(raiz.resolve()).as_posix() for x in saida.stdout.splitlines()}
-    return sorted(arquivos | {ESTE_MODULO})
+    feito = subprocess.run([sys.executable, "-c", codigo], cwd=raiz, capture_output=True, text=True, check=True)
+    return {Path(x).resolve().relative_to(raiz.resolve()).as_posix() for x in feito.stdout.splitlines()}
+
+
+def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
+    """O código que entra no registro: os importados, menos os do laboratório que não fazem a conta, e este módulo."""
+    arquivos = importados(modulos, raiz)
+    fora = {a for a in arquivos if a.startswith(LABORATORIO)} - set(DO_LABORATORIO)
+    return sorted(arquivos - fora | {ESTE_MODULO})
 
 
 def versao_do_python() -> str:
@@ -85,6 +100,7 @@ def calcula(commit_do_texto: str, congelado_em: str, raiz: Path = RAIZ, codigo: 
     return {
         "o_que_e": "registro de SHA-256 dos dois braços do Brasil: o texto, os dois programas e as entradas fixas",
         "commit_do_texto": commit_do_texto, "congelado_em": congelado_em, "python": versao_do_python(),
+        "mascara": saida.MINIMO_DE_COMPANHIAS,
         "textos": {t: sha256_de(t, raiz) for t in TEXTOS},
         "entradas": {e: sha256_de(e, raiz) for e in ENTRADAS},
         "codigo": {c: sha256_de(c, raiz) for c in arquivos},
@@ -117,10 +133,12 @@ def texto_do_carimbo(r: Mapping[str, Any], registro: Path, dia: date) -> str:
 
 
 def confere(registro: Path = REGISTRO, raiz: Path = RAIZ) -> dict[str, Any]:
-    """Cada arquivo registrado e o Python são os do registro. Devolve o registro."""
+    """Cada arquivo registrado, o Python e a máscara são os do registro. Devolve o registro."""
     r: dict[str, Any] = json.loads(registro.read_text(encoding="utf-8"))
     if r["python"] != versao_do_python():
         raise _para(f"os programas usam o Python {r['python']}, o do registro; este é o {versao_do_python()}")
+    if r["mascara"] != saida.MINIMO_DE_COMPANHIAS:
+        raise _para(f"a máscara do registro é {r['mascara']}, e a de hoje, {saida.MINIMO_DE_COMPANHIAS}")
     arquivos = {**r["textos"], **r["entradas"], **r["codigo"]}
     mudaram = sorted(c for c, h in arquivos.items() if not (raiz / c).is_file() or sha256_de(c, raiz) != h)
     if mudaram:
