@@ -108,6 +108,8 @@ Tudo fica só no `chiocca-dados-privados`, e nenhum arquivo é aberto; o `dados-
 
 A pedido de Roberto (27/12/2026), uma sessão agendada também faz isso a cada duas semanas, a partir de 10/01/2027: nos dias 10 e 24 de cada mês, para que passem sempre pelo menos 14 dias entre uma guarda e a outra. Ela só roda `bash scripts/guarda_a_coleta.sh`, que guarda o que mudou, envia só isso e diz na última linha se deu certo. Não faz mais nada e só avisa se falhar.
 
+Outra tarefa agendada, pedida por Roberto em 29/12/2026, faz a guarda dos [dois braços do Brasil](pre-registro-dois-bracos-rascunho.md): em 30 de abril e em 7 de maio, de 2027 a 2032, ela roda `bash scripts/guarda_a_coleta.sh --corte`, que guarda a DFP e o ITR do último exercício encerrado, mesmo que não tenham mudado. Também não faz mais nada e só avisa se falhar.
+
 ## Estrutura
 
 ```

@@ -50,7 +50,7 @@ Cada um tem a própria lista e a própria leitura, e não se junta ao outro nem 
 A CVM só mantém os números da última versão de cada documento. Quem entregasse de novo entre o corte e o dia da lista apagaria a versão que vale. Por isso:
 
 - **A guarda do dia do corte:** em 30 de abril, de 2027 a 2032, a DFP e o ITR do exercício que acabou são guardados com data e SHA-256, sem abrir, mesmo que nada tenha mudado.
-- **Como ela é garantida:** por um comando só, já escrito e testado com arquivos inventados (`scripts/guarda_a_coleta.sh --corte`), numa sessão agendada só para isso. Ele roda outra vez depois do domingo seguinte, antes da lista; em 2032, antes da segunda leitura. As cópias de 10 e de 24 de abril, da coleta de cada duas semanas, ficam de reserva. Se a sessão falhar, os dois arquivos podem ser baixados à mão no mesmo dia.
+- **Como ela é garantida:** por um comando só, já escrito e testado com arquivos inventados (`scripts/guarda_a_coleta.sh --corte`), numa sessão agendada só para isso. A tarefa agendada foi criada em 31/12/2026, a pedido de Roberto, e guarda duas vezes por ano: em 30 de abril e em 7 de maio. Nos seis anos, o dia 7 não vem antes do domingo seguinte nem depois do último dia da lista; em 2028, é o próprio domingo, e a sessão roda no fim da tarde. Se a lista sair antes do dia 7, a sessão da lista roda o mesmo comando antes. As cópias de 10 e de 24 de abril, da coleta de cada duas semanas, ficam de reserva. Se a tarefa falhar, os dois arquivos podem ser baixados à mão até o domingo seguinte.
 - **Se a versão do corte de uma DFP não estiver em nenhuma cópia:** ela é procurada no ENET, o sistema de entregas da CVM, pelo número do documento, como nos estudos 1 e 2. Se não vier, a companhia sai daquele exercício nos dois braços, antes de a lista ser feita, e só a contagem é publicada. Nenhuma outra versão entra no lugar.
 - **Se a que falta só serve à leitura:** sem a de um ITR, aquele trimestre não é comparado; sem a da DFP do exercício seguinte, nem no ENET, a correção do ano não dá para ver. O resto continua valendo.
 - **O que nenhuma cópia cobre:** quem entrega depois do último domingo antes do corte e entrega de novo entre o corte e o domingo seguinte. E quem fecha o exercício em outro mês tem o corte em outro dia, e depende das cópias de cada duas semanas. Nos dois casos, resta procurar a DFP no ENET.
@@ -154,6 +154,7 @@ Em 2028, 2029 e 2031, nada é contado nem descrito.
 | até 28/02/2027 | Roberto lê e aprova este texto junto com os dois programas |
 | até 31/03/2027 | o texto e os dois programas são congelados e carimbados |
 | em 30 de abril, de 2027 a 2032 | a guarda da DFP e do ITR no dia do corte, sem abrir |
+| em 7 de maio, nos mesmos anos | a mesma guarda, depois que a CVM refaz os arquivos |
 | de 03/05/2027 a 07/05/2027 | a lista de 2026 |
 | em maio de 2028, 2029, 2030 e 2031 | as listas de 2027 a 2030 |
 | depois de 30/04/2030 | a primeira leitura |
@@ -171,10 +172,12 @@ As sete respostas, de 28/12/2026, à noite:
 6. A frase do lacre está aceita e só entra no CLAUDE.md no dia do registro: "Depois do registro dos dois braços do Brasil, o lacre abre também para os dois programas dele: o da lista lê, uma vez por ano, a DFP e o FCA do exercício; o da leitura lê as DFPs e os ITRs, só depois de 30/04/2030 e de 30/04/2032."
 7. A lista do motor v2 continua de pé, com um pré-registro curto e separado, com as mesmas datas, o mesmo acontecimento e as mesmas duas leituras. O [rascunho dele](pre-registro-motor-v2-2026-rascunho.md) foi escrito; em 29/12/2026, Roberto decidiu esperar a avaliação do estudo 2, e nada dele é registrado antes disso.
 
+Em 29/12/2026, Roberto aceitou o ensaio da seção 11 e pediu a tarefa agendada da seção 4.
+
 O que falta:
 
 - **A aprovação do texto e dos dois programas,** com ou sem mudanças.
-- **A sessão agendada da guarda de 30 de abril** (seção 4). Ela só é criada se Roberto pedir.
+- **Juntar os dois repositórios à tarefa agendada** (seção 4), na página dela. Só Roberto pode fazer isso, e sem eles a tarefa não guarda nada.
 - **Uma exceção numa regra do laboratório.** Pela regra de 08/12/2026, só o registro da confirmação dos EUA pode congelar arquivos do laboratório. O registro dos dois braços também precisa congelar os que fazem a conta.
 
 ## 14. Registro

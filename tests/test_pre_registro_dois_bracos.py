@@ -125,6 +125,32 @@ def test_a_guarda_do_dia_do_corte(lang: str) -> None:
 
 
 @IDIOMAS
+def test_a_tarefa_da_guarda_roda_em_30_de_abril_e_em_7_de_maio(lang: str) -> None:
+    """A sessão agendada que Roberto pediu em 29/12/2026. Um dia só tem de servir nos seis anos: depois que a CVM refaz
+    os arquivos, no domingo seguinte ao corte, e até o último dia da lista. A sessão roda no fim da tarde."""
+    de_novo = (5, 7)
+    for a in range(PRIMEIRA, ULTIMA + 2):
+        corte = data_corte(date(a, 12, 31))
+        (domingo,) = [d for n in range(1, 8) if (d := corte + timedelta(days=n)).weekday() == 6]
+        assert domingo <= date(a + 1, *de_novo)
+        assert a > ULTIMA or date(a + 1, *de_novo) <= lista.prazo(a)
+    dia = {"pt": "7 de maio", "en": "May 7"}[lang]
+    linhas = [v for v in _secao(lang, 12).splitlines() if v.startswith("| ") and dia in v]
+    assert dia in _secao(lang, 4) and len(linhas) == 1
+    frases = {
+        "pt": ("A tarefa agendada foi criada em 31/12/2026", "a sessão da lista roda o mesmo comando antes"),
+        "en": ("The scheduled task was created on 2026-12-31", "the list's session runs the same command first"),
+    }  # fmt: skip
+    assert not [f for f in frases[lang] if f not in _secao(lang, 4)]
+    falta = {"pt": "Juntar os dois repositórios à tarefa", "en": "Attaching the two repositories to the task"}[lang]
+    assert falta in _secao(lang, 13)
+    assert not re.search("Ela só é criada se Roberto pedir|only created if Roberto asks", _texto(lang))
+    como = {"pt": "docs/como-reproduzir.md", "en": "docs/en/how-to-reproduce.md"}[lang]
+    texto = (RAIZ / como).read_text(encoding="utf-8")
+    assert dia in texto and "scripts/guarda_a_coleta.sh --corte" in texto
+
+
+@IDIOMAS
 def test_o_que_acontece_se_a_versao_do_corte_se_perder(lang: str) -> None:
     frases = {
         "pt": ("a companhia sai daquele exercício nos dois braços, antes de a lista ser feita",

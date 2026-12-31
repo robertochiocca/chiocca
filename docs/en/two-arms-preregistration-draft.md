@@ -50,7 +50,7 @@ Each has its own list and its own reading, and is merged neither with the other 
 The CVM only keeps the numbers of the last version of each document. Whoever filed again between the cutoff and the day of the list would erase the version that counts. So:
 
 - **The cutoff-day storage:** on April 30, from 2027 to 2032, the DFP and the ITR of the fiscal year that ended are stored with date and SHA-256, without opening them, even if nothing has changed.
-- **How it is guaranteed:** by a single command, already written and tested with made-up files (`scripts/guarda_a_coleta.sh --corte`), in a session scheduled only for this. It runs again after the following Sunday, before the list; in 2032, before the second reading. The copies of April 10 and April 24, from the collection of every two weeks, are the reserve. If the session fails, the two files can be downloaded by hand on the same day.
+- **How it is guaranteed:** by a single command, already written and tested with made-up files (`scripts/guarda_a_coleta.sh --corte`), in a session scheduled only for this. The scheduled task was created on 2026-12-31, at Roberto's request, and stores twice a year: on April 30 and on May 7. In the six years, day 7 comes neither before the following Sunday nor after the last day of the list; in 2028 it is that Sunday, and the session runs in the late afternoon. If the list comes out before day 7, the list's session runs the same command first. The copies of April 10 and April 24, from the collection of every two weeks, are the reserve. If the task fails, the two files can be downloaded by hand until the following Sunday.
 - **If the cutoff's version of a DFP is in no copy:** it is looked for on ENET, the CVM's filing system, by the document number, as in studies 1 and 2. If it does not come, the company leaves that fiscal year in both arms, before the list is made, and only the count is published. No other version takes its place.
 - **If the missing one only serves the reading:** without that of an ITR, that quarter is not compared; without that of the DFP of the following fiscal year, not even on ENET, the correction of the year cannot be seen. The rest still counts.
 - **What no copy covers:** whoever files after the last Sunday before the cutoff and files again between the cutoff and the following Sunday. And whoever closes the fiscal year in another month has the cutoff on another day, and depends on the copies of every two weeks. In both cases, what is left is to look for the DFP on ENET.
@@ -154,6 +154,7 @@ In 2028, 2029 and 2031, nothing is counted or described.
 | by 2027-02-28 | Roberto reads and approves this text together with the two programs |
 | by 2027-03-31 | the text and the two programs are frozen and timestamped |
 | on April 30, from 2027 to 2032 | the storage of the DFP and of the ITR on the day of the cutoff, without opening them |
+| on May 7, in the same years | the same storage, after the CVM rebuilds the files |
 | from 2027-05-03 to 2027-05-07 | the 2026 list |
 | in May of 2028, 2029, 2030 and 2031 | the lists of 2027 to 2030 |
 | after 2030-04-30 | the first reading |
@@ -171,10 +172,12 @@ The seven answers, of the night of 2026-12-28:
 6. The seal's sentence is accepted and only enters CLAUDE.md on the day of the registration: "After the registration of the two arms of Brazil, the seal also opens for its two programs: the list's reads, once a year, the DFP and the FCA of the fiscal year; the reading's reads the DFPs and the ITRs, only after 2030-04-30 and after 2032-04-30."
 7. Engine v2's list still stands, with a short and separate pre-registration, with the same dates, the same event and the same two readings. [Its draft](engine-v2-2026-preregistration-draft.md) was written; on 2026-12-29, Roberto decided to wait for study 2's evaluation, and nothing of it is registered before that.
 
+On 2026-12-29, Roberto accepted the rehearsal of section 11 and asked for the scheduled task of section 4.
+
 What is missing:
 
 - **The approval of the text and of the two programs,** with or without changes.
-- **The scheduled session for the storage of April 30** (section 4). It is only created if Roberto asks.
+- **Attaching the two repositories to the task** (section 4), on its page. Only Roberto can do that, and without them the task stores nothing.
 - **An exception to a rule of the laboratory.** By the rule of 2026-12-08, only the registry of the US confirmation may freeze files of the laboratory. The registry of the two arms also needs to freeze the ones that do the calculation.
 
 ## 14. Registration
