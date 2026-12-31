@@ -8,7 +8,7 @@
 - **“Beforehand”:** only with what was public at the cutoff, the last day of the fourth month after the fiscal year end. In Brazil, for almost all companies, that is April 30 ([study 1's pre-registration, in Portuguese](../pre-registro.md)). The US uses the same rule ([US pre-registration](us-preregistration.md)).
 - **“Correcting” is not the same thing in every test,** and the article has to say so early:
   - in the US, the company warns, in an 8-K with item 4.02, that a published statement can no longer be relied on, within the 12 months after the cutoff ([US pre-registration](us-preregistration.md));
-  - in study 1 in Brazil, there is a public case: a CVM proceeding or an irregularity admitted by the company ([study 1's pre-registration, in Portuguese](../pre-registro.md));
+  - in study 1 in Brazil, there is a public case: a CVM conviction or an irregularity admitted by the company ([study 1's pre-registration, in Portuguese](../pre-registro.md));
   - in the Brazilian laboratory, the next statement shows a smaller number, or the document is filed again ([Brazilian laboratory](brazil-lab.md)).
 - **The two yardsticks:** a draw with a list of the same size, and the **naive rule**, which only looks at debt and marks the 10% most indebted ([study 1's results](results.md)).
 - **What the question is not:** it does not prove irregularity, it accuses no one, and it is of no use for recommending an investment.
@@ -29,10 +29,10 @@
 - **Registration comes first.** The studies' texts were written and registered before computing any signal, and each change is a dated amendment. In study 1, amendment 11 came after the result: it corrects the false-alarm metric and changes no signal, threshold or case ([study 1's results](results.md)).
 - **Engine v1** gives an alert when one of three signals fires: the M-score above -1.78, the jump in the days taken to pay suppliers among the year's top 10%, or the implied interest above the CDI rate plus 10 pp. Financial companies have a single signal, the weight of non-recurring gains ([study 1's results](results.md)).
 - **Engine v2** fills in the missing depreciation, adds the Benford deviation and gives an alert to the 10% with the highest score of the year and group ([v2's pre-registration](engine-v2-preregistration.md)).
-- **The equal-weights index,** from the laboratory, adds up six amounts that are out of line with the rest of the statements ([BR-EXP-008](lab/brazil/reports/BR-EXP-008-v1.md)).
+- **The equal-weights index,** from the laboratory, adds up six signals with the same weight: receivables, inventories and payables that grow faster than revenue or cost, profit that did not become cash, cash that earns nothing and interest above the CDI rate ([BR-EXP-008](lab/brazil/reports/BR-EXP-008-v1.md)).
 - **In the US, the rules were the ones frozen in Brazil.** The only adaptations were the map of the accounts and the reference interest rate; the rule of the cutoff date is the same ([US pre-registration](us-preregistration.md)).
 - **The US criterion:** there is a link if the rate of those in alert minus that of the others stays above zero even at the lower limit of the one-sided 95% interval, with 10,000 draws of the companies ([US pre-registration](us-preregistration.md)). The calculation ran only once, on 2026-11-29 ([US result](us-results.md)).
-- **The laboratory:** a card approved by Roberto before running, the years of the choice kept apart from the years of the measurement, and the measurement made only once ([Brazilian laboratory](brazil-lab.md); [US laboratory](us-lab.md)).
+- **The laboratory:** a card approved by Roberto before running; when there is a choice, its years kept apart from the years of the measurement; and the measurement made only once ([Brazilian laboratory](brazil-lab.md); [US laboratory](us-lab.md)).
 
 ## 4. The results
 
@@ -41,7 +41,7 @@
 - **A row is a question asked of the data and answered,** also when the answer was no. The count of one signal, one year or one sector, brought only as description, does not become a row.
 - **“Passed?”** compares the result with what was written before the calculation. **“No criterion”:** nothing said beforehand what passing would be, or the text itself said that the calculation was only description. **“Not applicable”:** the calculation does not look at what happened later.
 - **“The draw”** is what a random choice would hit. When the result is a rate, it is the rate of all companies in the sample. “Not computed”: nobody made that calculation. “Not applicable”: two rules are compared with each other, or nothing that came later is looked at.
-- **The number in parentheses** is the lower limit. Above zero (or above one time), the difference is larger than luck usually explains.
+- **The number in parentheses.** After a difference or a “times”, it is the lower limit: above zero (or above one time), the difference is larger than luck usually explains. With the % sign, it is the hit rate.
 - **“False alarms per hit”:** how many companies in alert without a public case for each case hit.
 - **The nicknames:** R2a is payables growing faster than cost ([US-EXP-006](lab/experiments/US-EXP-006-v2.md)). C1 is the highest position among three signals: profit that did not become cash, receivables and the days taken to pay suppliers ([BR-EXP-003](lab/brazil/BR-EXP-003-v2.md)).
 
@@ -118,18 +118,18 @@
 - **The US warning does not say which statement stopped being valid,** and corrections made without the warning are left out ([US pre-registration](us-preregistration.md)).
 - **The corrections are not the same in the two countries:** a number from one does not hold for the other.
 - **Few cases in Brazil:** 13 could be hit, and none is of a financial company ([study 1's results](results.md)).
-- **v1 gives too many alerts in Brazil:** 49.9% of the company-years evaluated ([study 1's results](results.md)).
+- **v1 puts half of Brazil's non-financial companies in alert:** 49.9% of the company-years of non-financial companies evaluated ([study 1's results](results.md)).
 - **Part of the corrections comes from a new standard, not from an error.** Of the 40 downward corrections of year 2012, 23 have only that reason ([BR-EXP-003](lab/brazil/reports/BR-EXP-003-v2.md)).
 - **The M-score is almost absent in the US:** it can be computed in 16.7% of the company-years, against 77.7% in Brazil. The US link mostly measures the other two signals ([after the US result](us-after-the-result.md)).
 - **Everything looks backward.** The years from 2018 to 2022 in Brazil have already been used, and are of no use for another test ([Brazilian laboratory](brazil-lab.md)).
-- **There are many calculations, with no correction for that.** Whoever tests a lot ends up finding something by chance.
+- **There are many calculations, and nothing corrects for the whole set.** Whoever tests a lot ends up finding something by chance. The harder cut-off of BR-EXP-006 only holds for its two candidates ([BR-EXP-006](lab/brazil/reports/BR-EXP-006-v2.md)).
 - **The Brazilian tests have little power.** In BR-EXP-003, a signal with three times the others' chance would win only 16.2% of the time ([BR-EXP-003](lab/brazil/reports/BR-EXP-003-v2.md)). Not passing does not prove that the link does not exist.
 
 ## 6. What still has to be proven
 
 - **That v1 finds more than the naive rule.** No test has shown that so far.
-- **Study 2, in Brazil,** already has its sealed lists, of fiscal years 2024 and 2025. The evaluation that decides comes from 2027-05-31 on, and the one of the public cases, after 2030-01-01. Even if those in alert correct twice as much, the chance of the two conclusions coming out together is 24%, and about 2% if the naive rule has an equal link ([state of Chiocca](state-of-chiocca-proposal.md)).
-- **Brazil's two new arms,** the delay and the index, with fiscal years from 2026 on. It is still a draft, and nothing has been registered. The readings come after 2030-04-30 and after 2032-04-30. The chance of a link showing up in the delay is 64% in the first one and 88% to 89% in one of the two; that of winning, at most 18% ([draft of the two arms](two-arms-preregistration-draft.md)).
+- **Study 2, in Brazil,** already has its sealed lists, of fiscal years 2024 and 2025. The evaluation that decides (the secondary one) comes from 2027-05-31 on, and the one of the public cases (the primary one, only descriptive), after 2030-01-01. Even if those in alert correct twice as much as the others, the chance of the two conclusions coming out together is 24%, and about 2% if the naive rule has an equal link ([state of Chiocca](state-of-chiocca-proposal.md)).
+- **Brazil's two new arms,** the delay and the index, with fiscal years from 2026 on. It is still a draft, and nothing has been registered. The readings come after 2030-04-30 and after 2032-04-30. If the strength is the same as in 2018 to 2022, the chance of a link showing up in the delay is 64% in the first one and 88% to 89% in one of the two, and that of winning, at most 18%. In the index, that of a link showing up is 42% to 45% in one of the two, and that of winning, at most 3% ([draft of the two arms](two-arms-preregistration-draft.md)).
 - **The US confirmation:** whether v1's link among companies with similar debt remains in fiscal years 2025 to 2029. It is also a draft. The analyses come after 2029-04-30 and after 2031-04-30 ([draft of the confirmation](us-confirmation-preregistration-draft.md)).
 - **Engine v2:** its own test waits for study 2's evaluation ([v2 draft](engine-v2-2026-preregistration-draft.md)).
 - **Europe:** no test, and the data are reserved ([Europe reserve](europe-reserve.md)).

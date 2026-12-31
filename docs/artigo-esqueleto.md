@@ -8,7 +8,7 @@
 - **“Antes”:** só com o que era público na data de corte, o último dia do quarto mês depois do fim do exercício. No Brasil, para quase todas, é 30 de abril ([pré-registro do estudo 1](pre-registro.md)). Os EUA usam a mesma regra ([pré-registro dos EUA](pre-registro-eua.md)).
 - **“Corrigir” não é a mesma coisa em todos os testes,** e o artigo precisa dizer isso cedo:
   - nos EUA, a companhia avisa, num 8-K com o item 4.02, que um balanço publicado não vale mais, nos 12 meses depois do corte ([pré-registro dos EUA](pre-registro-eua.md));
-  - no estudo 1 do Brasil, há um caso público: um processo da CVM ou uma irregularidade admitida pela companhia ([pré-registro do estudo 1](pre-registro.md));
+  - no estudo 1 do Brasil, há um caso público: uma condenação da CVM ou uma irregularidade admitida pela companhia ([pré-registro do estudo 1](pre-registro.md));
   - no laboratório do Brasil, a demonstração seguinte mostra o número menor, ou o documento é entregue de novo ([laboratório do Brasil](laboratorio-brasil.md)).
 - **As duas réguas:** um sorteio com uma lista do mesmo tamanho e a **regra boba**, que só olha a dívida e marca as 10% mais endividadas ([resultados do estudo 1](resultados.md)).
 - **O que a pergunta não é:** não prova irregularidade, não acusa ninguém e não serve para recomendar investimento.
@@ -29,10 +29,10 @@
 - **O registro vem antes.** Os textos dos estudos foram escritos e registrados antes de calcular qualquer sinal, e cada mudança é uma emenda com data. No estudo 1, a emenda 11 veio depois do resultado: ela corrige a conta dos alarmes por acerto e não muda sinal, corte nem caso ([resultados do estudo 1](resultados.md)).
 - **O motor v1** dá alerta quando um de três sinais dispara: o M-score acima de -1,78, o salto do prazo de pagamento a fornecedores entre os 10% maiores do ano, ou o juro implícito acima do CDI mais 10 p.p. As financeiras têm um sinal só, o peso dos ganhos não recorrentes ([resultados do estudo 1](resultados.md)).
 - **O motor v2** completa a depreciação que falta, junta o desvio de Benford e dá alerta às 10% com a maior nota do ano e do grupo ([pré-registro do v2](pre-registro-motor-v2.md)).
-- **O índice de pesos iguais,** do laboratório, soma seis quantias que destoam do resto do balanço ([BR-EXP-008](laboratorio/brasil/relatorios/BR-EXP-008-v1.md)).
+- **O índice de pesos iguais,** do laboratório, soma seis sinais com o mesmo peso: as contas a receber, os estoques e os fornecedores que crescem mais que a receita ou o custo, o lucro que não virou caixa, o caixa que não rende e os juros acima do CDI ([BR-EXP-008](laboratorio/brasil/relatorios/BR-EXP-008-v1.md)).
 - **Nos EUA, as regras foram as congeladas no Brasil.** As únicas adaptações foram o mapa das contas e a taxa de juros de referência; a regra da data de corte é a mesma ([pré-registro dos EUA](pre-registro-eua.md)).
 - **O critério dos EUA:** há ligação se a taxa de quem está em alerta menos a dos outros fica acima de zero até no limite inferior do intervalo unilateral de 95%, com 10.000 sorteios das companhias ([pré-registro dos EUA](pre-registro-eua.md)). A conta rodou uma vez só, em 29/11/2026 ([resultado dos EUA](eua-resultado.md)).
-- **O laboratório:** uma ficha aprovada por Roberto antes de rodar, os anos da escolha separados dos anos da medida, e a medida feita uma vez só ([laboratório do Brasil](laboratorio-brasil.md); [laboratório dos EUA](laboratorio-eua.md)).
+- **O laboratório:** uma ficha aprovada por Roberto antes de rodar; quando há escolha, os anos dela separados dos anos da medida; e a medida feita uma vez só ([laboratório do Brasil](laboratorio-brasil.md); [laboratório dos EUA](laboratorio-eua.md)).
 
 ## 4. Os resultados
 
@@ -41,7 +41,7 @@
 - **Uma linha é uma pergunta feita aos dados e respondida,** também quando a resposta foi não. A conta de um sinal, de um ano ou de um setor, trazida só como descrição, não vira linha.
 - **“Passou?”** compara o resultado com o que estava escrito antes da conta. **“Sem critério”:** nada dizia antes o que seria passar, ou o próprio texto dizia que a conta era só descrição. **“Não se aplica”:** a conta não olha o que aconteceu depois.
 - **“O sorteio”** é o que uma escolha ao acaso acertaria. Quando o resultado é uma taxa, é a taxa de todas as companhias da amostra. “Não calculado”: ninguém fez essa conta. “Não se aplica”: duas regras são comparadas entre si, ou nada do que veio depois é olhado.
-- **O número entre parênteses** é o limite inferior. Acima de zero (ou de uma vez), a diferença é maior do que a sorte costuma explicar.
+- **O número entre parênteses.** Depois de uma diferença ou de um “vez”, é o limite inferior: acima de zero (ou de uma vez), a diferença é maior do que a sorte costuma explicar. Com o sinal de %, é a taxa de acertos.
 - **“Alarmes por acerto”:** quantas companhias em alerta sem caso público para cada caso acertado.
 - **Os apelidos:** a R2a são os fornecedores que crescem mais que o custo ([US-EXP-006](laboratorio/experimentos/US-EXP-006-v2.md)). A C1 é a posição mais alta entre três sinais: o lucro que não virou caixa, as contas a receber e o prazo dos fornecedores ([BR-EXP-003](laboratorio/brasil/BR-EXP-003-v2.md)).
 
@@ -118,18 +118,18 @@
 - **O aviso dos EUA não diz qual balanço deixou de valer,** e as correções feitas sem o aviso ficam de fora ([pré-registro dos EUA](pre-registro-eua.md)).
 - **As correções não são as mesmas nos dois países:** um número de um não vale para o outro.
 - **Poucos casos no Brasil:** 13 podiam ser acertados, e nenhum é de financeira ([resultados do estudo 1](resultados.md)).
-- **O v1 dá alerta demais no Brasil:** 49,9% dos empresa-anos avaliados ([resultados do estudo 1](resultados.md)).
+- **O v1 põe em alerta metade das não financeiras do Brasil:** 49,9% dos empresa-anos de não financeiras avaliados ([resultados do estudo 1](resultados.md)).
 - **Parte das correções vem de norma nova, e não de erro.** Das 40 correções do ano para menos de 2012, 23 têm só essa razão ([BR-EXP-003](laboratorio/brasil/relatorios/BR-EXP-003-v2.md)).
 - **O M-score quase não aparece nos EUA:** dá para calcular em 16,7% dos empresa-anos, contra 77,7% no Brasil. A ligação americana mede sobretudo os outros dois sinais ([depois do resultado dos EUA](eua-depois-do-resultado.md)).
 - **Tudo olha para trás.** Os anos de 2018 a 2022 no Brasil já foram usados, e não servem para outro teste ([laboratório do Brasil](laboratorio-brasil.md)).
-- **São muitas contas, sem correção por isso.** Quem testa muito acaba achando algo por acaso.
+- **São muitas contas, e nada corrige pelo conjunto delas.** Quem testa muito acaba achando algo por acaso. O corte mais duro do BR-EXP-006 vale só para as duas candidatas dele ([BR-EXP-006](laboratorio/brasil/relatorios/BR-EXP-006-v2.md)).
 - **Os testes do Brasil têm pouca força.** No BR-EXP-003, um sinal com três vezes a chance das outras venceria em só 16,2% das vezes ([BR-EXP-003](laboratorio/brasil/relatorios/BR-EXP-003-v2.md)). Não passar não prova que a ligação não existe.
 
 ## 6. O que ainda falta provar
 
 - **Que o v1 acha mais que a regra boba.** Nenhum teste mostrou isso até agora.
-- **O estudo 2, no Brasil,** já tem as listas lacradas, dos exercícios de 2024 e 2025. A avaliação que decide sai a partir de 31/05/2027, e a dos casos públicos, depois de 01/01/2030. Mesmo que quem está em alerta corrija o dobro, a chance de as duas conclusões saírem juntas é de 24%, e de cerca de 2% se a regra boba tiver uma ligação igual ([estado do Chiocca](estado-do-chiocca-proposta.md)).
-- **Os dois braços novos do Brasil,** a demora e o índice, com os exercícios de 2026 em diante. Ainda é rascunho, e nada foi registrado. As leituras são depois de 30/04/2030 e depois de 30/04/2032. A chance de aparecer ligação na demora é de 64% na primeira e de 88% a 89% numa das duas; a de vencer, no máximo 18% ([rascunho dos dois braços](pre-registro-dois-bracos-rascunho.md)).
+- **O estudo 2, no Brasil,** já tem as listas lacradas, dos exercícios de 2024 e 2025. A avaliação que decide (a secundária) sai a partir de 31/05/2027, e a dos casos públicos (a primária, só descritiva), depois de 01/01/2030. Mesmo que quem está em alerta corrija o dobro dos outros, a chance de as duas conclusões saírem juntas é de 24%, e de cerca de 2% se a regra boba tiver uma ligação igual ([estado do Chiocca](estado-do-chiocca-proposta.md)).
+- **Os dois braços novos do Brasil,** a demora e o índice, com os exercícios de 2026 em diante. Ainda é rascunho, e nada foi registrado. As leituras são depois de 30/04/2030 e depois de 30/04/2032. Se a força for a mesma de 2018 a 2022, a chance de aparecer ligação na demora é de 64% na primeira e de 88% a 89% numa das duas, e a de vencer, no máximo 18%. No índice, a de aparecer ligação é de 42% a 45% numa das duas, e a de vencer, no máximo 3% ([rascunho dos dois braços](pre-registro-dois-bracos-rascunho.md)).
 - **A confirmação dos EUA:** se a ligação do v1 entre companhias com dívida parecida continua nos exercícios de 2025 a 2029. Também é rascunho. As análises são depois de 30/04/2029 e depois de 30/04/2031 ([rascunho da confirmação](pre-registro-confirmacao-eua-rascunho.md)).
 - **O motor v2:** o teste próprio dele espera a avaliação do estudo 2 ([rascunho do v2](pre-registro-motor-v2-2026-rascunho.md)).
 - **A Europa:** nenhum teste, e os dados estão reservados ([reserva da Europa](europa-reserva.md)).

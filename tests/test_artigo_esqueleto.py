@@ -449,3 +449,41 @@ def test_fica_fora_do_readme_do_site_e_da_api() -> None:
 )
 def test_o_roadmap_leva_ao_esqueleto(roadmap: str, frase: str) -> None:
     assert frase in (RAIZ / roadmap).read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("lang", "n", "frases"),
+    [
+        ("pt", 1, ("uma condenação da CVM ou uma irregularidade admitida pela companhia",)),
+        ("en", 1, ("a CVM conviction or an irregularity admitted by the company",)),
+        (
+            "pt",
+            3,
+            (
+                "quando há escolha, os anos dela separados dos anos da medida",
+                "o caixa que não rende e os juros acima do CDI",
+            ),
+        ),
+        (
+            "en",
+            3,
+            (
+                "when there is a choice, its years kept apart from the years of the measurement",
+                "cash that earns nothing and interest above the CDI",
+            ),
+        ),
+        (
+            "pt",
+            4,
+            ("Depois de uma diferença ou de um “vez”, é o limite inferior", "Com o sinal de %, é a taxa de acertos"),
+        ),
+        ("en", 4, ("After a difference or a “times”, it is the lower limit", "With the % sign, it is the hit rate")),
+        ("pt", 5, ("49,9% dos empresa-anos de não financeiras", "nada corrige pelo conjunto delas")),
+        ("en", 5, ("49.9% of the company-years of non-financial companies", "nothing corrects for the whole set")),
+        ("pt", 6, ("Se a força for a mesma de 2018 a 2022", "(a secundária)", "(a primária, só descritiva)")),
+        ("en", 6, ("If the strength is the same as in 2018 to 2022", "(the secondary one)", "(the primary one, only")),
+    ],
+)
+def test_cada_frase_diz_so_o_que_a_fonte_diz(lang: str, n: int, frases: tuple[str, ...]) -> None:
+    for frase in frases:
+        assert frase in _secao(lang, n), frase
