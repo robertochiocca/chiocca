@@ -1,6 +1,6 @@
-# Ficha BR-EXP-009, versão 1: o índice de pesos iguais na versão 2, com três mudanças, cada uma sozinha e as três juntas (rascunho, nada rodou)
+# Ficha BR-EXP-009, versão 1: o índice de pesos iguais na versão 2, com três mudanças, cada uma sozinha e as três juntas
 
-> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-009-v1.json`; ficha 12 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Ainda sem a aprovação de Roberto: nada roda antes dela.
+> **exploratório, não registrado.** Gerada por `python -m chiocca.laboratorio.ficha_br --documentos` a partir de `BR-EXP-009-v1.json`; ficha 12 da fila do laboratório do Brasil, separada da fila dos EUA (a regra de um experimento por vez vale para as duas). Aprovada por Roberto em 27/12/2026: o item 3 da mensagem, com estas palavras: “BR-EXP-009: APROVADA. Com dois acréscimos na ficha, antes de rodar: a) a simulação diz também em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, se ela acertasse 1,25 e 1,5 vez o que a versão 1 acerta; b) em “A prova”, entra a Europa como primeira prova possível, com ficha própria, se o item 4 mostrar que os dados servem. O resto do texto da prova fica. Depois: o código testado só com dados inventados e enviado; a simulação; a ficha enviada; e roda uma vez. Se a escolhida não passar pela porta, a versão 2 para ali, e isso é publicado. Se passar, congele a fórmula com SHA-256 e pare: não meça em lugar nenhum.”
 
 - **Classificação:** exploratório
 - **Usa o desfecho:** sim
@@ -49,11 +49,34 @@ Hipótese do agente, escrita antes de rodar e depois de ver o US-EXP-011: somar 
 - **Com que tamanho de grupo o setor funciona no Brasil:** Com 10 companhias. 2.518 das 3.014 empresa-anos têm um grupo (83,5%), em 12 a 14 setores por exercício; as outras, de 66 a 77 por exercício, são comparadas com todas. Com 15, são 74,5%; com 20, 69,5%; com 30, 38,1%, em só 3 setores. Nos EUA, com 10, são 96,3%. Dez é também o mínimo de Peasnell, Pope e Young (2000) e o dos percentis do produto. A contagem, sem acontecimento e sem nota, está em docs/laboratorio/brasil/conferencias/BR-EXP-009-v1.json.
 - **A escolha:** Vale a variante com a maior média de vezes o sorteio nos dois países. No empate, a que muda menos coisas; depois, a ordem (a), (b), (c).
 - **A porta, escrita antes:** A escolhida só segue se, em cada um dos dois países, acertar mais que a versão 1, mais que a regra boba e mais que o sorteio. Se não, a versão 2 para aqui, e isso é publicado. Nenhuma outra variante entra no lugar dela.
-- **A prova:** Só do exercício de 2026 em diante, nos dois países, com um pré-registro próprio, aprovado por Roberto e congelado com a fórmula e o código antes de qualquer lista. Para entrar já no exercício de 2026, esta ficha tem de rodar antes de 31/03/2027.
+- **A prova:** Só do exercício de 2026 em diante, nos dois países, com um pré-registro próprio, aprovado por Roberto e congelado com a fórmula e o código antes de qualquer lista. Para entrar já no exercício de 2026, esta ficha tem de rodar antes de 31/03/2027. Antes disso, a primeira prova possível é a Europa, com ficha própria, se o reconhecimento dos dados dela mostrar que eles servem (acréscimo de Roberto de 27/12/2026; a regra da reserva está em docs/europa-reserva.md).
 - **Nos EUA, a prova esbarra na reserva e na confirmação:** A confirmação usa os exercícios de 2025 a 2029 e o mesmo acontecimento, e até a final dela, depois de 30/04/2031, nenhum experimento do laboratório lê os dados reservados. Medir a versão 2 antes abriria a reserva e mostraria uma parte da resposta. A saída que o agente propõe: congelar a fórmula, o código e o pré-registro até 31/03/2027 e fazer a conta uma vez só, depois da final. A espera não perde dado, porque a SEC guarda cada versão entregue, com a data. A versão 2 não entra na confirmação e não muda o texto, o código nem os cortes dela.
 - **No Brasil, a prova esbarra no lacre:** A CVM só mantém a última versão, e por isso a lista do exercício de 2026 tem de ser feita em maio de 2027, como na proposta dos dois braços (docs/laboratorio/brasil/proposta-dos-bracos.md). O lacre só abre para isso por decisão de Roberto. Como terceiro braço, a versão 2 endurece o corte de todos, de 1,96 para 2,13. O agente propõe que ela entre no lugar do índice de pesos iguais, se passar pela porta: assim continuam dois braços, e o corte não muda.
 - **O que não é lido:** Nenhum exercício de 2017 em diante é lido com o acontecimento. A DFP e o ITR de 2017 entram só como o ano seguinte de 2016. O gabarito, os casos em observação e as listas lacradas não são lidos. Nenhum desfecho novo é procurado: o acontecimento é o do BR-EXP-008.
-- **Quando roda e o que sai:** Só com a aprovação de Roberto gravada na ficha. O código é escrito depois da aprovação, testado só com dados inventados e enviado antes de rodar. Antes de rodar, uma simulação com acontecimentos sorteados diz em quantas vezes a melhor das quatro passaria pela porta só por sorte. Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.
+- **Quando roda e o que sai:** Só com a aprovação de Roberto gravada na ficha. O código é escrito depois da aprovação, testado só com dados inventados e enviado antes de rodar. Antes de rodar, uma simulação com acontecimentos sorteados diz em quantas vezes a melhor das quatro passaria pela porta só por sorte. Ela diz também em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, se ela acertasse 1,25 e 1,5 vez o que a versão 1 acerta (acréscimo de Roberto de 27/12/2026). Saem só agregados, em PT e EN, com um relatório curto; a tabela por empresa-ano vai para o repositório privado no mesmo dia.
+
+## Simulação feita antes de rodar
+
+- Nenhum acontecimento de verdade entrou. As seis listas dos dois países são as de verdade, feitas só com as contas. Os acontecimentos foram sorteados, em 20.000 simulações (`python -m chiocca.laboratorio.brasil.simulacao_indice_v2`).
+- O que se supõe. No Brasil, a versão 1 acerta 24 em média, e a regra boba, 14, como já publicado. Nos EUA, os acertos de 2011 a 2016 não estão publicados, e vale a proporção sobre o sorteio de 2018 a 2024: 71,8 e 59,1. Cada variante acerta o mesmo que a versão 1, menos a que a linha diz ser melhor, nos dois países.
+- Só por sorte: se nenhuma das quatro for melhor que a versão 1, a escolhida passa pela porta em 41,1% das simulações. Por isso, passar pela porta não prova que a variante seja melhor.
+- Se uma for melhor de verdade (acréscimo de Roberto): com 1,25 vez os acertos da versão 1, ela é a escolhida e passa em 83,3% a 97,2% das simulações; com 1,5 vez, em 98,6% a 100,0%.
+- As listas de (a) e de (b) repetem quase toda a da versão 1 (258 e 285 de 305 no Brasil; 1.468 e 1.441 de 1.566 nos EUA). Para acertarem 1,25 vez, as poucas empresa-anos que mudam teriam de ter uma chance de até 46,3% cada uma. É um caso pouco provável: a tabela diz o que aconteceria nele, e não que ele é de esperar.
+- O sorteio trata cada acontecimento como separado. De verdade, a mesma companhia às vezes repete, e isso deixa a escolha mais ao acaso do que a tabela mostra.
+- O resultado desta simulação não muda nenhuma condição.
+
+| Variante melhor de verdade | Acertos, em relação à versão 1 | É a escolhida | É a escolhida e passa pela porta |
+| --- | --- | --- | --- |
+| (a) comparada com o setor | 1,25 vez | 98,0% | 96,6% |
+| (a) comparada com o setor | 1,5 vez | 100,0% | 100,0% |
+| (b) com a alavancagem na soma | 1,25 vez | 97,3% | 97,2% |
+| (b) com a alavancagem na soma | 1,5 vez | 100,0% | 100,0% |
+| (c) pela posição na fila | 1,25 vez | 97,6% | 83,3% |
+| (c) pela posição na fila | 1,5 vez | 100,0% | 98,6% |
+| as três juntas | 1,25 vez | 98,2% | 85,7% |
+| as três juntas | 1,5 vez | 100,0% | 98,8% |
+
+O resultado inteiro: `docs/laboratorio/brasil/simulacoes/BR-EXP-009-v1.json`, SHA-256 `9389730e2538aa139a0dced798b0f8056b7bce9093198a9c8d443f3745625ded`.
 
 ## Entradas
 

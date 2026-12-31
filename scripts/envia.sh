@@ -23,7 +23,13 @@
 # No gh-pages (publicação, decisão de Roberto de 09/12/2026), a suíte é a do commit de onde o site foi montado: a
 # primeira linha da mensagem diz "site do commit <hash>", e esse commit já tem de estar num ramo remoto.
 #
+# Só os dados (a guarda da coleta, pedido de Roberto de 27/12/2026): com --so-dados, vai só o pendente do dados-brutos e
+# do chiocca-dados-privados, com TÍTULO na primeira linha do commit de cada um. Nenhum commit do código vai junto, e a
+# suíte não roda de novo: o código não pode ter mudança local, e o commit dele tem de ter o CI do GitHub verde em todos
+# os jobs, que é a mesma suíte. O resto é igual (1c, 1e, 1f e 2).
+#
 # Uso: scripts/envia.sh SHA [RAMO [PASTA]]
+#      scripts/envia.sh --so-dados "TÍTULO"
 #   O ramo padrão é o ramo atual; o remoto é o origin do repositório da pasta atual.
 #   As cópias de trabalho dos dados: CHIOCCA_DADOS_BRUTOS (padrão: a do branch dados-brutos neste clone, pelo git
 #   worktree list) e CHIOCCA_PRIVADOS (padrão: ../chiocca-dados-privados); sem a cópia, nada a enviar dela.
@@ -32,6 +38,7 @@ set -euo pipefail
 
 LINHA="Desenvolvido com um agente de IA sob a direção de Roberto Chiocca · Built with an AI agent under Roberto Chiocca's direction"
 LFS_ACIMA=52428800
+REPOSITORIO=robertochiocca/chiocca
 
 recusa() {
     echo "RECUSADO: $1" >&2
@@ -61,6 +68,12 @@ ensaia() {  # ensaia PASTA REF RAMO: o envio sem enviar (--dry-run), para recusa
         || recusa "o remoto de $(basename "$1") não aceitaria o envio a $3 sem force push (ensaio)"
 }
 
+so_dados=""
+if [ "${1:-}" = "--so-dados" ]; then
+    [ $# -eq 2 ] && [ -n "$2" ] || recusa "uso: scripts/envia.sh --so-dados \"TÍTULO\""
+    so_dados=$2
+    set -- HEAD "(só os dados)"
+fi
 [ $# -ge 1 ] && [ $# -le 3 ] || recusa "uso: scripts/envia.sh SHA [RAMO [PASTA]]"
 cd "$(git rev-parse --show-toplevel)"
 raiz=$(pwd)
@@ -70,6 +83,15 @@ ramo=${2:-$(git rev-parse --abbrev-ref HEAD)}
 pasta=${3:-}
 [ "$ramo" != "HEAD" ] || recusa "sem ramo atual: diga o ramo"
 
+confere_o_codigo_parado() {  # com --so-dados: nenhuma mudança local, e o CI do commit verde em todos os jobs
+    local ci
+    [ -z "$(git status --porcelain)" ] || recusa "há mudança local no código, e --so-dados não envia código"
+    ci=$(gh api "repos/$REPOSITORIO/actions/workflows/ci.yml/runs?head_sha=$sha&per_page=1" \
+        --jq '.workflow_runs[0].conclusion // "sem resultado"') || recusa "o GitHub não disse o CI de $curto"
+    [ "$ci" = "success" ] || recusa "o CI de $curto não está verde ($ci)"
+}
+
+confere_o_commit() {
 # 1a. A mensagem.
 msg=$(git log -1 --format=%B "$sha" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')
 [ "$(printf '%s\n' "$msg" | tail -n 1)" = "$LINHA" ] || recusa "a mensagem não termina com a linha da direção"
@@ -100,6 +122,9 @@ if [ "$ramo" = "gh-pages" ]; then
     [ "$n" != "0" ] || recusa "o commit do site $ref não está em nenhum ramo remoto"
 fi
 alvo_curto=$(git rev-parse --short=7 "$alvo")
+}
+
+if [ -n "$so_dados" ]; then confere_o_codigo_parado; else confere_o_commit; fi
 
 # 1c. O pendente das cópias de dados ganha um commit local, ainda sem envio.
 dados_brutos=${CHIOCCA_DADOS_BRUTOS:-$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/dados-brutos"{print w}')}
@@ -139,7 +164,7 @@ for copia in "${copias[@]}"; do
     fi
     lista=$(git -C "$copia" diff --cached --name-status | sed 's/^/- /')
     git -C "$copia" commit -q -F - <<EOF || recusa "o commit do pendente de $nome não foi feito"
-Arquivos pendentes, enviados com o commit $curto do $ramo
+${so_dados:-Arquivos pendentes, enviados com o commit $curto do $ramo}
 
 O que estava pendente na cópia de trabalho (scripts/envia.sh):
 
@@ -150,6 +175,7 @@ EOF
     echo "commit local do pendente de $nome: $(git -C "$copia" rev-parse HEAD)"
 done
 
+roda_a_suite() {
 # 1d. A suíte, ruff, black, mypy e a trava, numa cópia de trabalho temporária do commit.
 temporaria=$(mktemp -d)
 trap 'git -C "$raiz" worktree remove --force "$temporaria/codigo" >/dev/null 2>&1 || true; rm -rf "$temporaria"' EXIT
@@ -179,6 +205,9 @@ for ferramenta in RUFF BLACK MYPY TRAVA; do
     [ "$(printf '%s\n' "$saidas" | wc -l | tr -d ' ')" = "1" ] || recusa "a linha $ferramenta aparece mais de uma vez"
     [ "$saidas" = "$ferramenta 0" ] || recusa "$nome de $alvo_curto não terminou em 0 ($saidas; $suite)"
 done
+}
+
+if [ -z "$so_dados" ]; then roda_a_suite; fi
 
 # 1e. A verificação de fim de sessão, sem contar o que este envio leva.
 repositorios=()
@@ -196,7 +225,7 @@ for copia in "${copias[@]}"; do
         ensaia "$copia" HEAD "$ramo_da_copia"
     fi
 done
-ensaia "$raiz" "$sha" "$ramo"
+if [ -z "$so_dados" ]; then ensaia "$raiz" "$sha" "$ramo"; fi
 
 # 2. O envio dos commits pendentes das cópias de dados, sem force push.
 enviados=()
@@ -212,11 +241,13 @@ for copia in "${copias[@]}"; do
 done
 
 # 3. O envio do commit.
-empurra "$raiz" "$sha" "$ramo"
-enviados+=("$(basename "$raiz") ($ramo): $sha")
+if [ -z "$so_dados" ]; then
+    empurra "$raiz" "$sha" "$ramo"
+    enviados+=("$(basename "$raiz") ($ramo): $sha")
+fi
 
 echo "Enviado:"
 for e in "${enviados[@]}"; do
     echo "  $e"
 done
-echo "Suíte: $suite"
+if [ -z "$so_dados" ]; then echo "Suíte: $suite"; fi

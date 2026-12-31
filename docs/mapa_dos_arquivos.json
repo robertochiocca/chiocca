@@ -134,12 +134,12 @@
     "en": "Banco Central (CDI, SGS series 4389)"
    },
    "onde": {
-    "pt": "`data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`)",
-    "en": "`data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`)"
+    "pt": "`data/cdi_sgs4389.csv` no público (registrado no código congelado) e a cópia em `dados-brutos` (`brutos/2026-11-07/`); a série da lista de cada ano dos dois braços do Brasil, de 2027 em diante, em `dados-brutos` (`bcb/sgs-4389/<data do download>/`)",
+    "en": "`data/cdi_sgs4389.csv` in the public repository (registered in the frozen code) and the copy in `dados-brutos` (`brutos/2026-11-07/`); the series for each year's list of Brazil's two arms, from 2027 on, in `dados-brutos` (`bcb/sgs-4389/<download date>/`)"
    },
    "quem_escreve": {
-    "pt": "`python -m chiocca.dados` (CDI)",
-    "en": "`python -m chiocca.dados` (CDI)"
+    "pt": "`python -m chiocca.dados` (CDI); `python -m chiocca.dois_bracos.guarda lista`, no dia da lista",
+    "en": "`python -m chiocca.dados` (CDI); `python -m chiocca.dois_bracos.guarda lista`, on the list's day"
    },
    "protege": {
     "pt": "os registros de SHA-256 do código congelado",
@@ -171,6 +171,29 @@
    "quem_le": {
     "pt": "Roberto e quem ele autorizar; a frente dos EUA fica fora do README, do site e da API",
     "en": "Roberto and whoever he authorizes; the US front stays out of the README, the site and the API"
+   }
+  },
+  {
+   "id": "europa",
+   "funcao": {
+    "pt": "Europa (filings.xbrl.org): as condições de uso, o índice e a amostra",
+    "en": "Europe (filings.xbrl.org): the terms of use, the index and the sample"
+   },
+   "onde": {
+    "pt": "privado, em `europa/filings-xbrl-org/<data do download>/`, com o manifesto da pasta; uma linha por arquivo no manifesto do `dados-brutos`; as contagens, sem nenhum valor lido, no público (`docs/europa_numeros.json`)",
+    "en": "private, in `europa/filings-xbrl-org/<download date>/`, with the folder manifest; one row per file in the `dados-brutos` manifest; the counts, with no value read, in the public repository (`docs/europa_numeros.json`)"
+   },
+   "quem_escreve": {
+    "pt": "`python -m chiocca.europa`: primeiro as condições de uso, depois o índice e, por fim, a amostra, cada um guardado antes de ser lido",
+    "en": "`python -m chiocca.europa`: first the terms of use, then the index and, last, the sample, each stored before being read"
+   },
+   "protege": {
+    "pt": "a regra de `docs/europa-reserva.md`; SHA-256 no manifesto da pasta, conferido a cada leitura; o privado sem force push",
+    "en": "the rule in `docs/en/europe-reserve.md`; SHA-256 in the folder manifest, checked at every reading; the private repository without force push"
+   },
+   "quem_le": {
+    "pt": "Roberto e quem ele autorizar; nada da Europa entra no README, no site nem na API",
+    "en": "Roberto and whoever he authorizes; nothing from Europe goes into the README, the site or the API"
    }
   },
   {
@@ -671,6 +694,16 @@
    },
    {
     "pasta": {
+     "pt": "europa/filings-xbrl-org/<data do download>/",
+     "en": "europa/filings-xbrl-org/<download date>/"
+    },
+    "nota": {
+     "pt": "as condições de uso, o índice e a amostra da Europa",
+     "en": "the terms of use, the index and the sample of Europe"
+    }
+   },
+   {
+    "pasta": {
      "pt": "referencias/<data do download>/",
      "en": "referencias/<download date>/"
     },
@@ -1056,6 +1089,14 @@
    "nome": {
     "pt": "histórico de entregas do EDGAR",
     "en": "EDGAR filing history"
+   }
+  },
+  {
+   "conjunto": "europa",
+   "funcao": "europa",
+   "nome": {
+    "pt": "Europa (filings.xbrl.org): condições de uso, índice e amostra",
+    "en": "Europe (filings.xbrl.org): terms of use, index and sample"
    }
   },
   {
@@ -1471,6 +1512,12 @@
    "caminho": "historico/dados-brutos/[0-9]{4}-[0-9]{2}-[0-9]{2}/[^/]+"
   },
   {
+   "funcao": "europa",
+   "conjunto": "europa",
+   "repositorio": "chiocca-dados-privados",
+   "caminho": "europa/filings-xbrl-org/[0-9]{4}-[0-9]{2}-[0-9]{2}/(condicoes-de-uso\\.html|indice\\.zip|amostra\\.zip)"
+  },
+  {
    "funcao": "referencias",
    "conjunto": "referencias",
    "repositorio": "chiocca-dados-privados",
@@ -1805,6 +1852,14 @@
    }
   },
   {
+   "padrao": "europa/**",
+   "onde": "chiocca-dados-privados",
+   "descricao": {
+    "pt": "os dados da Europa (seção 2)",
+    "en": "the European data (section 2)"
+   }
+  },
+  {
    "padrao": "ferramentas/**",
    "onde": "chiocca-dados-privados",
    "descricao": {
@@ -1831,6 +1886,12 @@
   "chiocca/confirmacao_eua/registro.py",
   "chiocca/confirmacao_eua/relatorio.py",
   "chiocca/dados.py",
+  "chiocca/dois_bracos/copias.py",
+  "chiocca/dois_bracos/ensaio.py",
+  "chiocca/dois_bracos/guarda.py",
+  "chiocca/dois_bracos/leitura.py",
+  "chiocca/dois_bracos/lista.py",
+  "chiocca/dois_bracos/registro.py",
   "chiocca/emenda5.py",
   "chiocca/enet.py",
   "chiocca/enet_guardado.py",
@@ -1847,6 +1908,7 @@
   "chiocca/eua/rotulos.py",
   "chiocca/eua/sec.py",
   "chiocca/eua/taxa.py",
+  "chiocca/europa.py",
   "chiocca/guarda_privado.py",
   "chiocca/inventario_dados_brutos.py",
   "chiocca/laboratorio/saida.py",

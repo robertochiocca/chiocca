@@ -173,14 +173,17 @@ def test_a_republicacao_anual_de_2018_a_2022_esta_gasta() -> None:
     (complemento de 25/12/2026, item 2) compara só os exercícios de 2010 a 2016, sem alerta nem sinal
     (`test_a_republicacao_anual_so_e_comparada_nos_anos_do_aprendizado`). A tabela dos acontecimentos das fichas
     BR-EXP-006 a BR-EXP-008 a usa para tirar da conta quem republicou o ano e para o histórico; de 2018 a 2022, ela não
-    diz se o número caiu ou subiu (`test_da_republicacao_anual_gasta_so_sai_quem_republicou`)."""
+    diz se o número caiu ou subiu (`test_da_republicacao_anual_gasta_so_sai_quem_republicou`). A leitura dos dois braços
+    do Brasil (`chiocca/dois_bracos/leitura.py`, escrita em 28/12/2026) mede as correções dos exercícios de 2026 em
+    diante; as de antes só entram no histórico de republicações, e a tabela dela só tem as companhias das listas
+    (tests/test_dois_bracos_leitura.py)."""
     pasta = RAIZ / "chiocca" / "laboratorio"
     leem = sorted(p.stem for p in pasta.rglob("*.py") if any("le_republicacoes" in c for c in _chamadas(p)))
     assert leem == list(reserva_br.JA_MEDIRAM_A_REPUBLICACAO_ANUAL) == ["br_exp_002", "br_exp_003"]
     direto = sorted(p.relative_to(RAIZ).as_posix() for p in (RAIZ / "chiocca").rglob("*.py")
                     if _chamadas(p) & {"republicacoes.empresa_anos", "republicacoes.compara"})  # fmt: skip
-    assert direto == ["chiocca/laboratorio/reserva_br.py", "chiocca/v2/acontecimentos.py", "chiocca/v2/dados_novos.py",
-                      "chiocca/v2/motivos.py"]  # fmt: skip
+    assert direto == ["chiocca/dois_bracos/leitura.py", "chiocca/laboratorio/reserva_br.py",
+                      "chiocca/v2/acontecimentos.py", "chiocca/v2/dados_novos.py", "chiocca/v2/motivos.py"]  # fmt: skip
     gasta = {
         "pt": "**A republicação anual de 2018 a 2022 está gasta** (decisão de Roberto de 25/12/2026)",
         "en": "**The annual restatement of 2018 to 2022 is spent** (Roberto's decision of 2026-12-25)",

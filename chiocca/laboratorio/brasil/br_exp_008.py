@@ -25,7 +25,7 @@ from __future__ import annotations
 import itertools
 import json
 import sys
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from datetime import datetime, timezone
 from fractions import Fraction
 from pathlib import Path
@@ -61,14 +61,15 @@ DOCUMENTOS = {
 }
 RELATORIOS = {"pt": ficha_br.RELATORIOS / f"{ID}-v{VERSAO}.md", "en": ficha_br.RELATORIOS_EN / f"{ID}-v{VERSAO}.md"}
 BRASIL, EUA = ip.PAISES
+AMais = Callable[[ip.Contas, ip.Contas, float | None], Mapping[str, float]]  # colunas a mais, das mesmas contas
 
 
 # ---- as linhas do Brasil ----
 
 
-def linhas(eas: Mapping[tuple[int, str, str], e1.EmpresaAno]) -> pd.DataFrame:
+def linhas(eas: Mapping[tuple[int, str, str], e1.EmpresaAno], a_mais: AMais | None = None) -> pd.DataFrame:
     """Uma linha por empresa-ano: os seis ingredientes (NaN sem valor), o sétimo item, os que contam zero por falta e as
-    contas que faltam."""
+    contas que faltam. Com `a_mais` (o BR-EXP-009), também as colunas que ele tira das mesmas contas."""
     out = []
     for (ano, cd, fim), e in eas.items():
         x = ip.ingredientes(e.t, e.t1, e.taxa_cdi)
@@ -78,6 +79,7 @@ def linhas(eas: Mapping[tuple[int, str, str], e1.EmpresaAno]) -> pd.DataFrame:
             **{f"falta_{k}": v for k, v in ip.faltas(e.t, e.t1, e.taxa_cdi).items()},
             **{f"sem_{c}": e.t[c] is None for c in CONTAS_LIDAS},
             **{f"sem_{c}_1": e.t1[c] is None for c in NOS_DOIS},
+            **(a_mais(e.t, e.t1, e.taxa_cdi) if a_mais else {}),
         })  # fmt: skip
     return pd.DataFrame(out).astype({k: float for k in (*ip.INGREDIENTES, ip.SETIMO)})
 
@@ -92,7 +94,7 @@ def confere_as_avaliadas(do_estudo_1: pd.Series, refeita: pd.Series) -> list[str
     return []
 
 
-def das_contas(anos: Iterable[int]) -> pd.DataFrame:
+def das_contas(anos: Iterable[int], a_mais: AMais | None = None) -> pd.DataFrame:
     """As avaliadas dos exercícios dados, na ordem da companhia e da data, com o que sai das contas da DFP do exercício
     (as de t e as de t−1) e a alavancagem. Nenhum acontecimento é lido."""
     s = reserva_br.le_sinais_do_estudo_1()
@@ -113,19 +115,22 @@ def das_contas(anos: Iterable[int]) -> pd.DataFrame:
             )
             refeita[chave] = variaveis.alavancagem(contas).valor
     _para(confere_as_avaliadas(dele, pd.Series(refeita, dtype=float).rename_axis(CHAVE)))
-    t = linhas(eas).merge(dele.reset_index(), on=CHAVE, how="left", validate="one_to_one")
+    t = linhas(eas, a_mais).merge(dele.reset_index(), on=CHAVE, how="left", validate="one_to_one")
     return t.sort_values(["codigo", "dt_refer"], kind="stable").reset_index(drop=True)
 
 
-def brasil() -> tuple[pd.DataFrame, bool]:
+def com_o_acontecimento(contas: pd.DataFrame) -> tuple[pd.DataFrame, bool]:
     """As avaliadas dos exercícios do aprendizado, com o acontecimento, e se o total dele pode sair (a máscara)."""
-    contas = das_contas(reserva_br.anos_do_aprendizado())
     y, publicado = reserva_br.le_aprendizado()
     y = y[CHAVE].assign(**{ACONTECIMENTO: y["aprendizado"], COM_A_MEDIDA: y["com_um_dos_dois"]})
     if set(map(tuple, y[CHAVE].to_numpy())) != set(map(tuple, contas[CHAVE].to_numpy())):
         raise SystemExit(f"{ID}: as empresa-anos dos acontecimentos não são as avaliadas das contas")
     (periodo,) = publicado["periodos"].values()
     return contas.merge(y, on=CHAVE, how="left", validate="one_to_one"), isinstance(periodo["acontecimentos"], int)
+
+
+def brasil() -> tuple[pd.DataFrame, bool]:
+    return com_o_acontecimento(das_contas(reserva_br.anos_do_aprendizado()))
 
 
 # ---- a conferência de antes de aprender ----

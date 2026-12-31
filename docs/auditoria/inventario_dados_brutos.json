@@ -6153,6 +6153,18 @@
    "baixado_em": ""
   },
   {
+   "sha256": "80901fcbac4b5172926b1ae8c0cc6f2e3866f46556124a7a83228ff54c3d65b6",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/dois-bracos/2026-12-29/ensaio_2018_2022.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "as avaliadas de 2018 a 2022 com os valores e as listas dos dois braços do Brasil, feitas pelo programa da lista no ensaio contra o BR-EXP-006 (nenhuma correção foi lida)",
+    "en": "the companies evaluated from 2018 to 2022 with the values and lists of Brazil's two arms, made by the list program in the rehearsal against BR-EXP-006 (no correction was read)"
+   }
+  },
+  {
    "sha256": "812435a338dfaf6872ebce0fdfbb8d21aece1bf4a4490999e7e411381c3f5eaa",
    "citado_em": [
     "docs/estudo_2_codigo_congelado.json",
@@ -7161,6 +7173,18 @@
    "baixado_em": "",
    "recuperado_em": "2026-12-15",
    "guardado_em": "cvm/2026-12-15/enet_112049_notas.pdf"
+  },
+  {
+   "sha256": "a97265c590d1cb55ad2f7f664fcc21eed67a63a3da4e1e9374fb36aebf878cbd",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/BR-EXP-009-v1/2026-12-27/BR-EXP-009-v1_empresa_anos.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano do BR-EXP-009, versão 1: o país, o setor, a alavancagem, os seis ingredientes antes e depois do zero, a nota da versão 1 e das quatro variantes e o alerta de cada regra em cada empresa-ano do Brasil de 2010 a 2016 e dos EUA de 2011 a 2016, sem o acontecimento",
+    "en": "the company-year table of BR-EXP-009, version 1: the country, the sector, the leverage, the six ingredients before and after the zero, the score of version 1 and of the four variants and the alert of each rule in each company-year of Brazil from 2010 to 2016 and of the US from 2011 to 2016, without the event"
+   }
   },
   {
    "sha256": "aa25acf7fd620df9090c9683853be37693384f7492e939836f9bc9bc2059d787",

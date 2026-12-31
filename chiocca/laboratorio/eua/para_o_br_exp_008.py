@@ -15,7 +15,7 @@ exercício, têm de ser as dos resultados já publicados (`publicado`); senão, 
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,7 @@ TRIMESTRES = tuple(t for t in reserva.TRIMESTRES if "2011q1" <= t <= "2017q2")  
 ESTOQUES, CAIXA = v1.ESTOQUES, v1.CAIXA
 TAGS = tuple(sorted(mapa.TAGS_DO_MAPA | {ESTOQUES, CAIXA}))
 COLUNAS = list(dict.fromkeys([*e5.COLUNAS, "versao", "periodo", "data_anterior", "taxa_media", "alavancagem"]))
+AMais = Callable[[ip.Contas, ip.Contas, float | None], Mapping[str, float]]
 RESULTADOS = RAIZ / "docs" / "laboratorio" / "resultados"
 POSITIVAS, COM_R2A = RESULTADOS / "PODER-ALERTA-v2.json", RESULTADOS / "US-EXP-006-v2.json"
 
@@ -73,9 +74,9 @@ def _contas(do_mapa: Mapping[Any, float], extras: Mapping[Any, float], data: str
             "receitas_financeiras": None}  # fmt: skip
 
 
-def calcula(s: pd.DataFrame, num: pd.DataFrame) -> pd.DataFrame:
+def calcula(s: pd.DataFrame, num: pd.DataFrame, a_mais: AMais | None = None) -> pd.DataFrame:
     """Uma linha por empresa-ano, na ordem de `s`: os seis ingredientes (NaN sem valor), o sétimo item, o que falta e se
-    há o R2a."""
+    há o R2a. Com `a_mais` (o BR-EXP-009), também as colunas que ele tira das mesmas contas."""
     do_mapa, extras = mapa.valores_do_mapa(num), eua_03.valores_das_tags(num, {ESTOQUES, CAIXA})
     if fora := set(s.versao) - set(do_mapa):
         raise SystemExit(f"BR-EXP-008: {len(fora)} versão(ões) de 10-K sem nenhum número nos trimestres lidos")
@@ -90,19 +91,21 @@ def calcula(s: pd.DataFrame, num: pd.DataFrame) -> pd.DataFrame:
             "alavancagem": float(str(r.alavancagem)), "com_a_medida": True, "acontecimento": bool(r.positiva),
             **(x or dict.fromkeys(ip.INGREDIENTES)), ip.SETIMO: ip.setimo(c, c1) if x else None,
             **{f"falta_{k}": v for k, v in ip.faltas(c, c1, taxa, com_caixa=False).items()},
-            "tem_r2a": e6.r2a(c, c1) is not None,
+            "tem_r2a": e6.r2a(c, c1) is not None, **(a_mais(c, c1, taxa) if a_mais else {}),
         })  # fmt: skip
     return pd.DataFrame(linhas).astype({k: float for k in (*ip.INGREDIENTES, ip.SETIMO)})
 
 
-def le(com_desfecho: bool = True) -> pd.DataFrame:
+def le(com_desfecho: bool = True, a_mais: AMais | None = None, da_tabela: Sequence[str] = ()) -> pd.DataFrame:
     """A leitura inteira, só pela reserva, conferida com as contagens já publicadas. Sem `com_desfecho` (a conferência
-    das contas, antes da ficha), a coluna do desfecho nem é lida."""
-    colunas = COLUNAS if com_desfecho else [c for c in COLUNAS if c not in reserva.COLUNAS_DO_DESFECHO]
+    das contas, antes da ficha), a coluna do desfecho nem é lida. As colunas `da_tabela` do cálculo único saem como
+    estão."""
+    pedidas = list(dict.fromkeys([*COLUNAS, *da_tabela]))
+    colunas = pedidas if com_desfecho else [c for c in pedidas if c not in reserva.COLUNAS_DO_DESFECHO]
     t = reserva.le_tabela(colunas, usa_desfecho=com_desfecho, caminho=origem_da_tabela())
     s = do_aprendizado(t if com_desfecho else t.assign(positiva=False))
     num = reserva.le_tags(TAGS, entregas=set(s.versao), escolhidos=TRIMESTRES)
-    t = calcula(s, num)
+    t = calcula(s, num, a_mais).assign(**{c: s[c].to_numpy() for c in da_tabela})
     contas = {"empresa_anos": t.com_a_medida, "positivas": t.acontecimento, "r2a": t.tem_r2a}
     if not com_desfecho:
         del contas["positivas"]

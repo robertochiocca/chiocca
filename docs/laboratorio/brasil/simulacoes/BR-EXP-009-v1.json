@@ -1,0 +1,162 @@
+{
+ "id": "BR-EXP-009",
+ "versao_da_ficha": 1,
+ "gerado_por": "python -m chiocca.laboratorio.brasil.simulacao_indice_v2",
+ "usa_desfecho": false,
+ "o_que_e": "em quantas simulações a melhor das quatro variantes passa pela porta sem nenhuma ser melhor que a versão 1, e em quantas uma melhor de verdade é a escolhida e passa; as listas são as de verdade, e os acontecimentos são sorteados",
+ "simulacoes": 20000,
+ "semente": 20261227,
+ "premissas": {
+  "acontecimentos_por_exercicio": {
+   "brasil": {
+    "2010": 17.03,
+    "2011": 19.86,
+    "2012": 19.81,
+    "2013": 20.94,
+    "2014": 20.38,
+    "2015": 20.61,
+    "2016": 20.38
+   },
+   "eua": {
+    "2011": 74.0,
+    "2012": 70.0,
+    "2013": 51.0,
+    "2014": 61.0,
+    "2015": 36.0,
+    "2016": 34.0
+   }
+  },
+  "acertos_esperados": {
+   "versao_1": {
+    "brasil": 24.0,
+    "eua": 71.75
+   },
+   "regra_boba": {
+    "brasil": 14.0,
+    "eua": 59.09
+   }
+  }
+ },
+ "listas": {
+  "brasil": {
+   "avaliadas": 3014,
+   "na_lista": 305,
+   "em_comum_com_a_versao_1": {
+    "regra_boba": 89,
+    "setor": 258,
+    "com_a_alavancagem": 285,
+    "fila": 112,
+    "as_tres": 120
+   }
+  },
+  "eua": {
+   "avaliadas": 15638,
+   "na_lista": 1566,
+   "em_comum_com_a_versao_1": {
+    "regra_boba": 586,
+    "setor": 1468,
+    "com_a_alavancagem": 1441,
+    "fila": 457,
+    "as_tres": 571
+   }
+  }
+ },
+ "nenhuma_melhor": {
+  "passa": 0.4106,
+  "escolhida": {
+   "setor": 0.2125,
+   "com_a_alavancagem": 0.2286,
+   "fila": 0.2905,
+   "as_tres": 0.2684
+  }
+ },
+ "linhas": [
+  {
+   "variante": "setor",
+   "fator": 1.25,
+   "escolhida": 0.9797,
+   "escolhida_e_passa": 0.9657,
+   "maior_chance": 0.449
+  },
+  {
+   "variante": "setor",
+   "fator": 1.5,
+   "escolhida": 1.0,
+   "escolhida_e_passa": 1.0,
+   "maior_chance": 0.656
+  },
+  {
+   "variante": "com_a_alavancagem",
+   "fator": 1.25,
+   "escolhida": 0.9728,
+   "escolhida_e_passa": 0.9717,
+   "maior_chance": 0.463
+  },
+  {
+   "variante": "com_a_alavancagem",
+   "fator": 1.5,
+   "escolhida": 1.0,
+   "escolhida_e_passa": 1.0,
+   "maior_chance": 0.905
+  },
+  {
+   "variante": "fila",
+   "fator": 1.25,
+   "escolhida": 0.9759,
+   "escolhida_e_passa": 0.8329,
+   "maior_chance": 0.182
+  },
+  {
+   "variante": "fila",
+   "fator": 1.5,
+   "escolhida": 1.0,
+   "escolhida_e_passa": 0.9859,
+   "maior_chance": 0.204
+  },
+  {
+   "variante": "as_tres",
+   "fator": 1.25,
+   "escolhida": 0.9817,
+   "escolhida_e_passa": 0.8566,
+   "maior_chance": 0.157
+  },
+  {
+   "variante": "as_tres",
+   "fator": 1.5,
+   "escolhida": 1.0,
+   "escolhida_e_passa": 0.9878,
+   "maior_chance": 0.183
+  }
+ ],
+ "entradas": {
+  "base_empresa_ano": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "base_contas_2010": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+  "base_contas_2011": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+  "base_contas_2012": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+  "base_contas_2013": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+  "base_contas_2014": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+  "base_contas_2015": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+  "base_contas_2016": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+  "sinais_do_estudo_1": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "copia_dfp_2010": "c6a9c95c2510e8a71bb583084492e9c52c3f423a3be56f1c5d2dd4f6960677ff",
+  "copia_dfp_2011": "858423fba40124d7a30abea4e70248f7251e1d2c792e9fcece5a57afd3115f34",
+  "copia_dfp_2012": "3aff7a726d324d29924887eed45bbc58bc30b66cd9079bafe701d55efdfe0849",
+  "copia_dfp_2013": "ef379ac9aab9567434ca6d36053d8bd1f0a2a47a0c65a2e1d218259da530e224",
+  "copia_dfp_2014": "b8795dba134754475a485c0f88b6542face6613bb418d261caa011d90e032f28",
+  "copia_dfp_2015": "39a7001be9eaa91a6acc83831c816794df4f92441d7702b80da6c4b234352b4e",
+  "copia_dfp_2016": "772f06a73c5fe80534b61365ea5d03f9d8fcce21b87823bd5c9d48699bcf71d5",
+  "copia_dfp_2017": "1ff8185d61759e49b406c55c5d0b593587c2e76e9032c95f836f7fea02fc9d58",
+  "copia_itr_2011": "11f0d8cc47bad618a6e705a4615f8444d652967cc210dd29af8d18cad11b2a9a",
+  "copia_itr_2012": "f1d642a1a644e2528ae96c7963e6319a87537d083d003f965cee637ff9d39842",
+  "copia_itr_2013": "a336c9d5d5f2e4650bf2c16a80600daf3a423d7bbcd594f1d8dd94bf12f148ea",
+  "copia_itr_2014": "c10271ea978a7da9c0fb2ef57d6b485dc9eb8032c0634479d8f4afa90ba0ead9",
+  "copia_itr_2015": "2755f06e74668144620b4265e59db8149284252a1b3a5bb6404c0db22b21c64b",
+  "copia_itr_2016": "3c2954a0d7e2c4c1c6dec157134e959fd0dea0ba53001d4bab01d04727d67c21",
+  "copia_itr_2017": "f2e626260461ec4e04614d32212ca8dc5a1be7c5b56c261343eb8866c9ed5f26",
+  "leitura_correcoes": "2e95fa58e83beb409c1ed32ac601f42542e24139df2ee8a84f4ce921223e367b",
+  "cdi_sgs4389": "aecfe83578f6850c42fc9fd9d945916f9103c56b5a09d524bfc38fd557ad5dcb",
+  "tabela_eua": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+  "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c",
+  "indice_congelado": "a694fe23d59992eccf60a9609409854fe02b36772e4a2f23d51bed42f8e5598c"
+ }
+}

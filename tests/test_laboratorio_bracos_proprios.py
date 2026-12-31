@@ -168,6 +168,33 @@ def test_os_tamanhos_da_simulacao() -> None:
     assert x.tamanhos(d) == {"1": 50, "3": 150, "5": 250}  # sem a financeira e a que não foi avaliada
 
 
+# ---- a lista do motor v2 ----
+
+
+def test_quantas_vezes_a_chance_das_outras_da_cada_suposicao() -> None:
+    # à mão: 1.000 companhias, 100 na lista e 50 correções, das quais um sorteio acertaria 5
+    assert x.contra_as_outras(1.0, 0.1) == pytest.approx(1.0)
+    assert x.contra_as_outras(1.5, 0.1) == pytest.approx((7.5 / 100) / (42.5 / 900))
+    assert x.contra_as_outras(2.0, 0.1) == pytest.approx((10 / 100) / (40 / 900)) == pytest.approx(2.25)
+
+
+def test_que_diferenca_cada_suposicao_daria() -> None:
+    # nas mesmas 1.000 companhias
+    assert x.diferenca_suposta(1.0, 0.05, 0.1) == pytest.approx(0.0)
+    assert x.diferenca_suposta(2.0, 0.05, 0.1) == pytest.approx(10 / 100 - 40 / 900)
+
+
+def test_o_que_ja_foi_publicado_do_motor_v2_so_e_lido() -> None:
+    """A célula do BR-EXP-002: nada do v2 é medido de novo."""
+    p = x.publicado_do_v2()
+    assert (p["em_alerta"], p["acertos"], p["acontecimentos"], p["empresa_anos"]) == (561, 18, 169, 5623)
+    assert p["um_sorteio_acertaria"] == round(561 * 169 / 5623, 1) == 16.9
+    assert (p["diferenca_pp"], p["intervalo_95_pp"], p["estado"]) == (0.01, [-1.54, 1.55], "nao_ligado")
+    taxa, na_lista = 169 / 5623, 561 / 5623
+    suposta = {str(v): round(100 * x.diferenca_suposta(v, taxa, na_lista), 2) for v in x.VEZES_O_SORTEIO}
+    assert p["a_suposicao_daria_pp"] == suposta == {"1.5": 1.67, "2.0": 3.34}
+
+
 # ---- as duas páginas da proposta ----
 
 PAGINAS = {
@@ -222,6 +249,20 @@ def test_o_json_das_duas_leituras_e_o_do_codigo_e_das_contagens_publicadas() -> 
     for acontecimento, efeitos in ((x.CORRECAO, so_a_correcao), (x.QUALQUER, dos_tres)):
         linhas = r["linhas_das_duas"][acontecimento]
         assert [(i["persistencia"], i["efeito"]) for i in linhas] == [(y, f) for y in persistencias for f in efeitos]
+
+
+def test_o_json_do_motor_v2_so_muda_a_suposicao() -> None:
+    """Tudo o que não é a força suposta é igual à conta das duas leituras dos dois braços."""
+    r, duas, p = _json(x.DO_MOTOR_V2), _json(x.DAS_DUAS), x.publicados()
+    iguais = ("empresa_anos_avaliadas", "cobertura", "duas_leituras", "simulacoes", "reamostragens", "semente",
+              "quem_ja_teve_tem_quantas_vezes_a_chance", "entradas")  # fmt: skip
+    assert {c: r[c] for c in iguais} == {c: duas[c] for c in iguais} and r["taxas"] == duas["taxas"][x.CORRECAO]
+    na_lista = p["na_lista_por_exercicio"] / p["avaliadas_por_exercicio"]
+    assert r["na_lista"] == round(na_lista, 4) == 0.1005 and r["publicado_do_v2"] == x.publicado_do_v2()
+    efeitos = {str(v): round(x.contra_as_outras(v, na_lista), 2) for v in x.VEZES_O_SORTEIO}
+    assert r["vezes_a_chance_das_outras"] == efeitos == {"1.5": 1.59, "2.0": 2.25}
+    esperadas = [(y, f) for y in r["quem_ja_teve_tem_quantas_vezes_a_chance"] for f in (1.0, *efeitos.values())]
+    assert [(i["persistencia"], i["efeito"]) for i in r["linhas"]] == esperadas
 
 
 LEITURAS = {
@@ -348,12 +389,19 @@ def test_cada_numero_da_proposta_sai_do_json(lang: str) -> None:
 
 
 @IDIOMAS
-def test_a_proposta_diz_que_nada_esta_decidido(lang: str) -> None:
+def test_a_proposta_diz_o_que_foi_decidido_e_que_nada_roda(lang: str) -> None:
+    """Decisão de Roberto de 28/12/2026. As regras passaram para o rascunho do pré-registro (test_pre_registro_dois_
+    bracos.py), e as duas páginas do laboratório deixam de dizer que nada está decidido."""
     texto, fila = PAGINAS[lang].read_text(encoding="utf-8"), FILA[lang].read_text(encoding="utf-8")
-    nada = {"pt": "Nada aqui está decidido, e nada roda por causa dela.",
-            "en": "Nothing here is decided, and nothing runs because of it."}  # fmt: skip
-    ate = {"pt": "Roberto decide até 15/03/2027.", "en": "Roberto decides by 2027-03-15."}[lang]
-    assert nada[lang] in texto and registro.ROTULO[lang] in texto and ate in texto and ate in fila
+    decidida, nada, antes = {
+        "pt": ("e decidida em 28/12/2026", "Nada roda por causa dela.",
+               "Nenhum dos dois abre nada de 2024 em diante antes disso."),
+        "en": ("and decided on 2026-12-28", "Nothing runs because of it.",
+               "Neither opens anything from 2024 on before that."),
+    }[lang]  # fmt: skip
+    assert decidida in texto and nada in texto and registro.ROTULO[lang] in texto and antes in fila
+    velhas = ("Nada aqui está decidido", "Nada está decidido", "Nothing here is decided", "Nothing is decided")
+    assert not [v for v in velhas if v in texto + fila]
     assert f"({'laboratorio/brasil' if lang == 'pt' else 'lab/brazil'}/{PAGINAS[lang].name})" in fila
     alvos = re.findall(r"\]\(([^)#\s]+)\)", texto)
     assert alvos and all((PAGINAS[lang].parent / a).resolve().is_file() for a in alvos)

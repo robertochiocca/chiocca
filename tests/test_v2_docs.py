@@ -34,6 +34,8 @@ PARES = [
     ("docs/laboratorio-eua.md", "docs/en/us-lab.md"),
     ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
     ("docs/laboratorio/brasil/proposta-dos-bracos.md", "docs/en/lab/brazil/own-arms-proposal.md"),
+    ("docs/pre-registro-dois-bracos-rascunho.md", "docs/en/two-arms-preregistration-draft.md"),
+    ("docs/pre-registro-motor-v2-2026-rascunho.md", "docs/en/engine-v2-2026-preregistration-draft.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
     ("docs/mapa-do-dinheiro-regras.md", "docs/en/money-map-rules.md"),
@@ -64,6 +66,7 @@ PARES = [
     ("docs/auditoria/inventario-dados-brutos.md", "docs/en/audit/raw-data-inventory.md"),
     ("docs/auditoria/reproducao-estudo-1.md", "docs/en/audit/study-1-reproduction.md"),
     ("docs/mapa-dos-arquivos.md", "docs/en/file-map.md"),
+    ("docs/europa-reserva.md", "docs/en/europe-reserve.md"),
 ]
 README = {"pt": "README.md", "en": "README.en.md"}
 AVISO_PT = "Sinal estatístico baseado em demonstrações públicas. Não é acusação, não é recomendação de investimento."

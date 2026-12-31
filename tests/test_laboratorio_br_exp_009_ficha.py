@@ -1,6 +1,8 @@
-"""A ficha em rascunho do BR-EXP-009, o índice de pesos iguais, versão 2 (item 3 da mensagem de Roberto de 26/12/2026):
-três mudanças, cada uma sozinha e as três juntas. Nada roda sem a aprovação de Roberto. Aqui, a ficha é conferida
-contra os resultados já publicados, a contagem dos setores e o rascunho da confirmação dos EUA."""
+"""A ficha do BR-EXP-009, o índice de pesos iguais, versão 2: três mudanças, cada uma sozinha e as três juntas. Escrita
+como rascunho em 27/12/2026 (item 3 da mensagem de Roberto de 26/12/2026) e aprovada por Roberto no mesmo dia, com dois
+acréscimos: a simulação de uma variante melhor de verdade e a Europa como primeira prova possível. Aqui, a ficha é
+conferida contra os resultados já publicados, a contagem dos setores, a simulação e o rascunho da confirmação dos
+EUA."""
 
 from __future__ import annotations
 
@@ -12,9 +14,10 @@ from typing import Any
 import pytest
 
 from chiocca.base import RAIZ
-from chiocca.formato import decimal, inteiro
+from chiocca.formato import decimal, inteiro, pct
 from chiocca.laboratorio import brasil, ficha_br, registro, saida
-from chiocca.laboratorio.brasil import indice_de_pesos
+from chiocca.laboratorio.brasil import indice_de_pesos, indice_v2, simulacao_indice_v2
+from chiocca.laboratorio.brasil.br_exp_009_textos import NOMES
 from chiocca.laboratorio.eua import para_o_br_exp_008
 from tests.test_v2_docs import numeros
 
@@ -43,13 +46,64 @@ def _tem(frases: dict[str, tuple[str, ...]]) -> None:
             assert frase in texto, frase
 
 
-def test_a_ficha_e_um_rascunho_e_nada_roda() -> None:
+def test_a_ficha_foi_aprovada_com_dois_acrescimos_e_tem_modulo() -> None:
     f = registro.le(FICHA)
     assert ficha_br.problemas_da_ficha(f, FICHA.name) == [] and ficha_br.problemas_da_fila() == []
-    assert (f["id"], f["versao"], f["sequencia"], f["aprovacao"]) == ("BR-EXP-009", 1, 12, None)
+    assert (f["id"], f["versao"], f["sequencia"], f["aprovacao"]["data"]) == ("BR-EXP-009", 1, 12, "2026-12-27")
     assert (f["usa_desfecho"], f["usa_aaer"], f["semente"], f["reamostragens"]) == (True, False, 20261227, 10000)
-    assert "BR-EXP-009" not in brasil.EXPERIMENTOS and not ficha_br.resultado_de(f).exists()
-    assert any("aprovação" in p for p in ficha_br.pode_rodar("BR-EXP-009", 1))
+    assert brasil.EXPERIMENTOS["BR-EXP-009"] == "br_exp_009" and "emendas" not in f
+    for lingua, (palavras, acrescimos, fim, rascunho) in {
+        "pt": ("com estas palavras: “BR-EXP-009: APROVADA.", "Com dois acréscimos na ficha, antes de rodar",
+               "não meça em lugar nenhum.”", "rascunho"),
+        "en": ("in these words (translated): “BR-EXP-009: APPROVED.", "With two additions to the card, before running",
+               "do not measure it anywhere.”", "draft"),
+    }.items():  # fmt: skip
+        mensagem = f["aprovacao"]["mensagem"][lingua]
+        assert palavras in mensagem and acrescimos in mensagem and mensagem.endswith(fim)
+        assert rascunho not in f["titulo"][lingua]
+
+
+def test_os_dois_acrescimos_estao_na_ficha() -> None:
+    _tem({
+        "pt": ("em quantas vezes uma variante melhor de verdade seria a escolhida e passaria pela porta, "
+               "se ela acertasse 1,25 e 1,5 vez o que a versão 1 acerta",
+               "a primeira prova possível é a Europa, com ficha própria, "
+               "se o reconhecimento dos dados dela mostrar que eles servem"),
+        "en": ("how often a variant that is really better would be the chosen one and pass the gate, "
+               "if it hit 1.25 and 1.5 times what version 1 hits",
+               "the first possible proof is Europe, with a card of its own, "
+               "if the reconnaissance of its data shows that they serve"),
+    })  # fmt: skip
+
+
+@pytest.mark.parametrize("g", ["pt", "en"])
+def test_a_tabela_da_simulacao_e_a_do_json(g: str) -> None:
+    s, r = registro.le(FICHA)["simulacao"], _le("docs/laboratorio/brasil/simulacoes/BR-EXP-009-v1.json")
+    assert r["usa_desfecho"] is False and r["simulacoes"] == simulacao_indice_v2.SIMULACOES
+    assert [(x["variante"], x["fator"]) for x in r["linhas"]] == [
+        (v, f) for v in indice_v2.VARIANTES for f in simulacao_indice_v2.FATORES
+    ]
+    assert [x["valores"] for x in s["linhas"]] == [[x["escolhida"], x["escolhida_e_passa"]] for x in r["linhas"]]
+    vezes = {1.25: {"pt": "1,25 vez", "en": "1.25 times"}, 1.5: {"pt": "1,5 vez", "en": "1.5 times"}}
+    assert [[c[g] for c in x["rotulo"]] for x in s["linhas"]] == [
+        [NOMES[g][x["variante"]], vezes[x["fator"]][g]] for x in r["linhas"]
+    ]
+    texto = "\n".join(x[g] for x in s["explicacao"])
+    faixas = [[x["escolhida_e_passa"] for x in r["linhas"] if x["fator"] == f] for f in simulacao_indice_v2.FATORES]
+    acertos = r["premissas"]["acertos_esperados"]
+    quase_a_mesma = (indice_v2.SETOR, indice_v2.COM_ALAVANCAGEM)
+    for x in (
+        inteiro(r["simulacoes"], g),
+        pct(r["nenhuma_melhor"]["passa"], g),
+        *(pct(f(faixa), g) for faixa in faixas for f in (min, max)),
+        *(inteiro(acertos[k]["brasil"], g) for k in ("versao_1", "regra_boba")),
+        *(decimal(acertos[k]["eua"], g, 1) for k in ("versao_1", "regra_boba")),
+        *(inteiro(d["na_lista"], g) for d in r["listas"].values()),
+        *(inteiro(d["em_comum_com_a_versao_1"][v], g) for d in r["listas"].values() for v in quase_a_mesma),
+        pct(max(x["maior_chance"] for x in r["linhas"] if x["variante"] in quase_a_mesma and x["fator"] == 1.25), g),
+        {"pt": "passar pela porta não prova", "en": "passing the gate does not prove"}[g],
+    ):
+        assert x in texto, x
 
 
 def test_a_escolha_so_usa_o_brasil_de_2010_a_2016_e_os_eua_de_2011_a_2016() -> None:
@@ -218,11 +272,13 @@ def test_os_documentos_gerados_em_pt_e_en_com_os_mesmos_numeros() -> None:
     assert numeros(textos["pt"], "pt") == numeros(textos["en"], "en")
 
 
-def test_a_fila_diz_que_ela_espera_a_aprovacao() -> None:
-    for lingua, (link, espera) in {
-        "pt": ("[ficha v1](laboratorio/brasil/BR-EXP-009-v1.md)", "Espera a aprovação de Roberto, e nada rodou"),
-        "en": ("[card v1](lab/brazil/BR-EXP-009-v1.md)", "It waits for Roberto's approval, and nothing has run"),
-    }.items():
+def test_a_fila_diz_quando_ela_foi_aprovada() -> None:
+    for lingua, (link, aprovada) in {
+        "pt": ("[ficha v1](laboratorio/brasil/BR-EXP-009-v1.md)",
+               "escrita como rascunho em 27/12/2026 e aprovada por Roberto no mesmo dia, com dois acréscimos"),
+        "en": ("[card v1](lab/brazil/BR-EXP-009-v1.md)",
+               "written as a draft on 2026-12-27 and approved by Roberto on the same day, with two additions"),
+    }.items():  # fmt: skip
         linhas = FILA[lingua].read_text(encoding="utf-8").splitlines()
         (linha,) = [x for x in linhas if x.startswith("- **BR-EXP-009 ·")]
-        assert link in linha and espera in linha
+        assert link in linha and aprovada in linha

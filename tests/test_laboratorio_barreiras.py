@@ -15,6 +15,7 @@ from pathlib import Path
 from chiocca.base import RAIZ
 
 LAB = RAIZ / "chiocca" / "laboratorio"
+DOIS_BRACOS = RAIZ / "chiocca" / "dois_bracos"
 MODULOS = sorted(LAB.rglob("*.py"))
 REGISTROS = ["docs/estudo_2_codigo_congelado.json", "docs/motor_v2_codigo_congelado.json",
              "docs/eua_codigo_congelado.json", "docs/leitor_congelado.json", "docs/leitor_congelado_f1_2.json",
@@ -60,16 +61,31 @@ def test_o_pacote_existe_com_a_estrutura_comum() -> None:
 
 
 def test_nada_fora_do_laboratorio_o_importa() -> None:
-    """A exceção é o código da confirmação dos EUA (decisão de Roberto de 08/12/2026; rascunho do pré-registro, seção
-    9), que chama as funções do laboratório sem mudar nenhuma linha delas e também fica fora do produto: nada fora dele
-    o importa (tests/test_eua_fase0.py)."""
+    """As exceções são dois códigos que chamam as funções do laboratório sem mudar nenhuma linha delas e que também
+    ficam fora do produto: nada fora de cada um o importa.
+
+    - o da confirmação dos EUA (decisão de Roberto de 08/12/2026; rascunho do pré-registro, seção 9;
+      tests/test_eua_fase0.py);
+    - os dois programas dos braços do Brasil, que Roberto mandou escrever em 28/12/2026 pelo rascunho do pré-registro: a
+      seção 7 dele usa as funções do BR-EXP-003 e do BR-EXP-006 (`test_os_dois_bracos_ficam_fora_do_produto`)."""
     padrao = re.compile(r"chiocca\.laboratorio|from chiocca import laboratorio")
-    confirmacao = RAIZ / "chiocca" / "confirmacao_eua"
-    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents and confirmacao not in p.parents]
+    excecoes = {RAIZ / "chiocca" / "confirmacao_eua", DOIS_BRACOS}
+    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if LAB not in p.parents and not excecoes & set(p.parents)]
     fora += list((RAIZ / "scripts").rglob("*.py"))
     for pasta in ("app", "lib", "components", "tests"):
         fora += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".mjs", ".js")]
     assert [_rel(p) for p in fora if padrao.search(p.read_text(encoding="utf-8"))] == []
+
+
+def test_os_dois_bracos_ficam_fora_do_produto() -> None:
+    """Nenhum outro módulo importa os programas dos dois braços do Brasil, e o README, o site e a API não os citam."""
+    padrao = re.compile(r"chiocca\.dois_bracos|from chiocca import [^\n]*\bdois_bracos\b")
+    fora = [p for p in (RAIZ / "chiocca").rglob("*.py") if DOIS_BRACOS not in p.parents]
+    assert [_rel(p) for p in fora if padrao.search(p.read_text(encoding="utf-8"))] == []
+    lugares = [RAIZ / "README.md", RAIZ / "README.en.md"]
+    for pasta in ("app", "lib", "components"):
+        lugares += [p for p in (RAIZ / "web" / pasta).rglob("*") if p.suffix in (".ts", ".tsx", ".json")]
+    assert [_rel(p) for p in lugares if re.search(r"dois[-_]bracos", p.read_text(encoding="utf-8"))] == []
 
 
 def test_fora_do_readme_do_site_e_da_api() -> None:

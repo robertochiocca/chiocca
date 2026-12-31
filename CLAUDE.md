@@ -36,13 +36,16 @@ E mais:
 - O gerador de PDF registrado não muda, para os PDFs nunca mudarem.
 - As listas lacradas ficam só com Roberto.
 
-## Lacre do Brasil e reserva dos EUA
+## Lacre do Brasil e reservas dos EUA e da Europa
 
 - Lacre do Brasil: exercícios até 2023, versões entregues até 31/12/2024. Os zips da DFP (e do ITR) de 2024 em diante
   nunca são abertos, salvo pelo script do estudo 2 nas datas de avaliação. O FCA, o FRE e o IPE de 2024 só podem ser
   lidos com as linhas entregues até 31/12/2024; os de 2025 em diante, nunca. Toda leitura passa pelos leitores
   versionados, também nas explorações. (Regra corrigida em 21/12/2026: antes, por erro, dizia "da DFP e do FCA".)
 - Reserva dos EUA: exercícios de 2025 em diante, 8-Ks depois de 30/04/2026 e 10-Qs de 2025 em diante ficam intocados.
+- Reserva da Europa (decisão de Roberto de 27/12/2026): os dados da Europa ficam sem nenhuma conta de sinal, índice ou
+  correção até uma ficha aprovada por Roberto, e fora do README, do site e da API. O que o reconhecimento dos dados pode
+  fazer está em `docs/europa-reserva.md`.
 - Guardar sem abrir não é ler.
 - Qualquer problema com o lacre vai no texto do relatório.
 
@@ -117,6 +120,8 @@ E mais:
 ## Publicação
 
 - Nenhum PR nem release sem Roberto pedir.
+- O agente não abre nem edita PR (decisão de Roberto de 27/12/2026). Ele traz o título e o texto, em PT e EN, no
+  relatório, e Roberto abre.
 - Nada publicado no site oficial sem aprovação dele.
 - PRs e releases são bilíngues, com " · " entre PT e EN no título, e sem nenhuma linha sobre IA.
 - O site segue o visual de relatório de consultoria, só preto e branco.

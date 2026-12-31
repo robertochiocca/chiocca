@@ -42,6 +42,11 @@ esac
 echo "python de teste: comando inesperado $*" >&2
 exit 99
 """
+GH = """#!/bin/sh
+echo "gh $*" >> "$FALSO_LOG"
+echo "${FALSO_GH_SAIDA-success}"
+exit "${FALSO_GH:-0}"
+"""
 
 
 def _env() -> dict[str, str]:
@@ -77,7 +82,8 @@ class Repo:
         self.remoto_priv, self.privados = _clone(tmp, "chiocca-dados-privados", "main")
         self.bin = tmp / "bin"
         self.bin.mkdir()
-        for nome, texto in (("ruff", FERRAMENTA), ("black", FERRAMENTA), ("mypy", FERRAMENTA), ("python", PYTHON)):
+        for nome, texto in (("ruff", FERRAMENTA), ("black", FERRAMENTA), ("mypy", FERRAMENTA), ("python", PYTHON),
+                            ("gh", GH)):  # fmt: skip
             (self.bin / nome).write_text(texto, encoding="utf-8")
             (self.bin / nome).chmod((self.bin / nome).stat().st_mode | stat.S_IEXEC)
         self.log = tmp / "ferramentas.log"
@@ -300,6 +306,81 @@ def test_o_readme_de_scripts_diz_em_pt_e_en_que_todo_envio_passa_pelo_script() -
         assert comando.replace(" --envio SHA", "") in SCRIPT.read_text(encoding="utf-8")
     assert "decisão de Roberto de 21/12/2026" in pt and "Roberto's decision of 2026-12-21" in en
     assert "Git LFS" in pt and "Git LFS" in en and "50 MB" in pt and "50 MB" in en
+
+
+# ---- só os dados: a guarda da coleta (pedido de Roberto de 27/12/2026) ----
+
+
+TITULO = "Guarda da coleta · Collection storage"
+
+
+def _pendente(repo: Repo) -> None:
+    (repo.dados_brutos / "manifesto.csv").write_text("a\n", encoding="utf-8")
+    (repo.privados / "novo.zip").write_text("PK", encoding="utf-8")
+
+
+def test_so_dados_envia_o_pendente_das_copias_sem_commit_do_codigo(repo: Repo) -> None:
+    _pendente(repo)
+    codigo = repo.no_remoto(repo.remoto, "ramo")
+    _git(repo.local, "checkout", "-q", "--detach")  # a sessão agendada fica no commit do main, sem ramo
+    r = repo.envia("--so-dados", TITULO)
+    assert r.returncode == 0, r.stderr
+    principal, db, priv = repo.remotos()
+    assert principal == codigo  # nada do código vai junto
+    assert db == _git(repo.dados_brutos, "rev-parse", "HEAD").strip()
+    assert priv == _git(repo.privados, "rev-parse", "HEAD").strip()
+    for copia, arquivo in ((repo.dados_brutos, "manifesto.csv"), (repo.privados, "novo.zip")):
+        mensagem = _git(copia, "log", "-1", "--format=%B")
+        assert mensagem.startswith(f"{TITULO}\n\n") and f"- A\t{arquivo}" in mensagem
+        assert mensagem.rstrip("\n").endswith(f"\n\n{LINHA}")
+    chamadas = repo.log.read_text(encoding="utf-8")
+    # só o workflow do CI: os agendados (a coleta e a checagem do mês) também ficam no commit do main
+    assert f"gh api repos/robertochiocca/chiocca/actions/workflows/ci.yml/runs?head_sha={codigo}&per_page=1" in chamadas
+    assert f"python -m chiocca.mapa_dos_arquivos --fim-de-sessao --envio {codigo}" in chamadas
+    assert "-m pytest" not in chamadas and "Suíte" not in r.stdout
+
+
+def test_so_dados_sem_nada_pendente_nao_envia_nada(repo: Repo) -> None:
+    antes = repo.remotos()
+    r = repo.envia("--so-dados", TITULO)
+    assert r.returncode == 0, r.stderr
+    assert "dados-brutos: nada pendente" in r.stdout and "chiocca-dados-privados: nada pendente" in r.stdout
+    assert repo.remotos() == antes
+
+
+@pytest.mark.parametrize(
+    ("falsos", "motivo"),
+    [
+        ({"gh": "1"}, "o GitHub não disse o CI"),
+        ({"gh_saida": ""}, "não está verde"),
+        ({"gh_saida": "failure"}, "não está verde (failure)"),
+        ({"gh_saida": "sem resultado"}, "não está verde (sem resultado)"),
+        ({"fim": "1"}, "a verificação de fim de sessão achou algo só no ambiente"),
+    ],
+)
+def test_so_dados_recusa_sem_o_ci_verde_do_commit(repo: Repo, falsos: dict[str, str], motivo: str) -> None:
+    _pendente(repo)
+    antes = repo.remotos()
+    _recusado(repo.envia("--so-dados", TITULO, **falsos), motivo)
+    assert repo.remotos() == antes
+
+
+def test_so_dados_recusa_mudanca_local_no_codigo_e_titulo_vazio(repo: Repo) -> None:
+    _pendente(repo)
+    antes = repo.remotos()
+    _recusado(repo.envia("--so-dados"), "uso:")
+    _recusado(repo.envia("--so-dados", ""), "uso:")
+    (repo.local / "LEIAME").write_text("mudou", encoding="utf-8")
+    _recusado(repo.envia("--so-dados", TITULO), "há mudança local no código")
+    assert repo.remotos() == antes
+
+
+def test_o_readme_de_scripts_explica_o_so_dados_em_pt_e_en() -> None:
+    paragrafos = (RAIZ / "scripts" / "README.md").read_text(encoding="utf-8").split("\n\n")
+    for comeco, ci in (("**PT.** Com `--so-dados`", "o CI do GitHub verde em todos os jobs"),
+                       ("**EN.** With `--so-dados`", "a green GitHub CI in every job")):  # fmt: skip
+        (p,) = [x for x in paragrafos if x.startswith(comeco)]
+        assert ci in p and "[`guarda_a_coleta.sh`](guarda_a_coleta.sh)" in p
 
 
 # ---- o gh-pages: a suíte do commit do site e a pasta (decisão de Roberto de 09/12/2026) ----
