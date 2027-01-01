@@ -236,7 +236,7 @@ PAIS = {
         "setor_brasil": "The sector is the one the company reported to the CVM, and a holding goes to that of its companies. A company that changed sector counts as a company in each one: that is why the sum is above the total.",
         "setor_eua": "The sector comes from the SIC code, which is in the filing itself. That is why those with no version have no sector. A company that changed sector counts as a company in each one: that is why the sum is above the total.",
         "nota_brasil": "The sample of [study 1](results.md), of {amostra} company-years, adds up those that are in and those with no signal.",
-        "nota_eua": "Those with no signal are the ones engine v1 does not evaluate. The v2, which has other signals, evaluated almost all of them ([US result](us-result.md)).",
+        "nota_eua": "Those with no signal are the ones engine v1 does not evaluate. Engine v2, which has other signals, evaluated almost all of them ([US result](us-results.md)).",
         "somados": "Fewer than 5 companies with no sector are in: they were added to Services.",
         "tamanho_ano_brasil": "Only the non-financial ones that are in, because a bank's balance sheet is another thing. Assets are in millions of reais.",
         "tamanho_ano_eua": "Only those that are in. Assets are in millions of dollars.",

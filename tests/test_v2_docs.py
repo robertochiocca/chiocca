@@ -96,6 +96,14 @@ def test_par_em_ingles_com_os_mesmos_numeros(pt: str, en: str) -> None:
     assert numeros(texto_pt, "pt") == numeros(texto_en, "en")
 
 
+def test_todo_link_entre_os_arquivos_leva_a_um_arquivo_que_existe() -> None:
+    documentos = [*RAIZ.glob("*.md"), *sorted((RAIZ / "docs").rglob("*.md"))]
+    links = [(p, x) for p in documentos for x in re.findall(r"\]\(<?([^)#\s>]+)", p.read_text(encoding="utf-8"))]
+    daqui = [(p, x) for p, x in links if not re.match(r"[a-z]+:", x)]
+    assert len(daqui) > 1_000
+    assert [(p.relative_to(RAIZ).as_posix(), x) for p, x in daqui if not (p.parent / x).exists()] == []
+
+
 def test_aviso_fixo_nos_contratos() -> None:
     assert AVISO_PT in (RAIZ / "docs/contratos.md").read_text(encoding="utf-8")
     assert AVISO_EN in (RAIZ / "docs/en/contracts.md").read_text(encoding="utf-8")

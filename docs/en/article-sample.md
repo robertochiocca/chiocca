@@ -115,7 +115,7 @@ Left out of the quartiles because the number is missing: total assets in 0, and 
 
 ## 3. The US, from 2011 to 2024
 
-Of 86,566 company-years, 34,984 are in (40.4%), from 5,959 companies. Those with no signal are the ones engine v1 does not evaluate. The v2, which has other signals, evaluated almost all of them ([US result](us-result.md)).
+Of 86,566 company-years, 34,984 are in (40.4%), from 5,959 companies. Those with no signal are the ones engine v1 does not evaluate. Engine v2, which has other signals, evaluated almost all of them ([US result](us-results.md)).
 
 ### Table 5. US: who is in and who is left out, by fiscal year
 
