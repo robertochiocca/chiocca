@@ -3,10 +3,12 @@ vira código sem mudar nada, o índice é lido inteiro, e da amostra só sai se 
 
 from __future__ import annotations
 
+import http.client
 import json
 import random
 import urllib.error
 import urllib.request
+import zipfile
 from datetime import date, datetime, timezone
 from email.message import Message
 from pathlib import Path
@@ -84,19 +86,57 @@ def test_o_contato_e_o_link_do_repositorio_e_a_semente_e_a_da_regra() -> None:
 # ---- o download e a guarda ----
 
 
-def _guarda_o_indice(pasta: Path, linhas: list[Any], por_pagina: int = 2) -> None:
-    lotes = [linhas[i : i + por_pagina] for i in range(0, len(linhas), por_pagina)]
+ARQUIVO = "https://filings.xbrl.org/indexes/filings-{}.json"
+
+
+def _do_ano(linhas: list[Any], quantos: int | None = None) -> bytes:
+    """Um arquivo pronto do índice: os relatórios, as companhias à parte e quantos relatórios ele diz ter."""
+    companhia = {"type": "entity", "id": "1", "attributes": {"name": "COMPANHIA INVENTADA"}}
+    return json.dumps({"data": linhas, "included": [companhia],
+                       "meta": {"count": len(linhas) if quantos is None else quantos}}).encode()  # fmt: skip
+
+
+def _site(arquivos: dict[int, bytes], pedidos: list[str] | None = None) -> e.Pede:
+    """O site inventado: só os arquivos prontos, um por ano; o ano sem relatório dá 404, e nada mais existe."""
+    por_url = {ARQUIVO.format(ano): corpo for ano, corpo in arquivos.items()}
 
     def pede(url: str) -> bytes:
-        n = int(url.rsplit("=", 1)[1])
-        links = {"next": f"/api/filings?page%5Bnumber%5D={n + 1}" if n < len(lotes) else None}
-        return json.dumps({"data": lotes[n - 1], "links": links, "meta": {"count": len(linhas)}}).encode()
+        if pedidos is not None:
+            pedidos.append(url)
+        if url not in por_url:
+            raise urllib.error.HTTPError(url, 404, "não achei", Message(), None)
+        return por_url[url]
 
-    e.baixa_o_indice(pasta, pede, lambda: AGORA)
+    return pede
+
+
+def _guarda_o_indice(pasta: Path, linhas: list[Any]) -> None:
+    por_ano: dict[int, list[Any]] = {}
+    for x in linhas:
+        por_ano.setdefault(int(x["attributes"]["period_end"][:4]), []).append(x)
+    e.baixa_o_indice(pasta, _site({ano: _do_ano(x) for ano, x in por_ano.items()}), lambda: AGORA)
+
+
+def test_o_indice_vem_dos_arquivos_prontos_um_por_ano_e_nao_da_api(tmp_path: Path) -> None:
+    """Os donos do site pediram, em 22/10/2026, que o índice próprio saia dos arquivos prontos (pedido de Roberto de
+    31/12/2026). Cada um fica guardado como veio, com o nome dele."""
+    vieram = {ano: _do_ano([_linha(ano, _lei(ano), f"{ano}-12-31")]) for ano in (2019, 2020, 2021, 2022)}
+    pedidos: list[str] = []
+    e.baixa_o_indice(tmp_path, _site(vieram, pedidos), lambda: AGORA)
+    # de 2020, o primeiro exercício do ESEF, ao ano seguinte ao do download, e para trás até um ano sem arquivo
+    assert pedidos == [ARQUIVO.format(ano) for ano in (*range(2020, 2028), 2019, 2018)]
+    caminho, linha = e.guardado(tmp_path, e.INDICE)
+    with zipfile.ZipFile(caminho) as z:
+        assert {nome: z.read(nome) for nome in z.namelist()} == {f"filings-{a}.json": c for a, c in vieram.items()}
+    assert linha["url"] == "https://filings.xbrl.org/indexes/ (filings-ANO.json, de 2019 a 2022)"
+    assert [r.exercicio for r in e.le_o_indice(caminho)[0]] == [2019, 2020, 2021, 2022]
+    assert e.anos_do_indice(caminho, linha) == {"com_arquivo": [2019, 2020, 2021, 2022],
+                                                "sem_arquivo": [2018, 2023, 2024, 2025, 2026, 2027]}  # fmt: skip
 
 
 def test_o_indice_e_guardado_inteiro_antes_de_ser_lido(tmp_path: Path) -> None:
-    _guarda_o_indice(tmp_path, [_linha(i, _lei(i), "2022-12-31") for i in range(5)] + [_linha(9, "x", "2022-12-31")])
+    linhas = [_linha(i, _lei(i), "2022-12-31") for i in range(5)]
+    _guarda_o_indice(tmp_path, [*linhas, _linha(9, "x", "2022-12-31")])
     caminho, linha = e.guardado(tmp_path, e.INDICE)
     assert caminho == tmp_path / "2026-12-28" / "indice.zip" and linha["baixado_em_utc"] == "2026-12-28T21:00:00Z"
     rs, sem = e.le_o_indice(caminho)
@@ -133,14 +173,32 @@ def test_cada_arquivo_ganha_a_linha_no_manifesto_do_dados_brutos(tmp_path: Path)
     assert set(e.NOTAS) == {e.CONDICOES, e.INDICE, e.AMOSTRA} and all(linha[c] for c in COLUNAS_DADOS_BRUTOS[1:])
 
 
-def test_o_indice_incompleto_ou_em_circulo_para(tmp_path: Path) -> None:
-    pagina = {"data": [_linha(1, _lei(1), "2022-12-31")], "links": {"next": None}, "meta": {"count": 2}}
-    e.baixa_o_indice(tmp_path, lambda url: json.dumps(pagina).encode(), lambda: AGORA)
-    with pytest.raises(SystemExit, match="diz 2 relatórios, e as páginas têm 1"):
-        e.le_o_indice(e.guardado(tmp_path, e.INDICE)[0])
-    circulo = {"data": [], "links": {"next": "/api/filings?a=1"}}
-    with pytest.raises(SystemExit, match="voltou"):
-        e.paginas(lambda url: json.dumps(circulo).encode())
+def test_o_indice_incompleto_ou_com_buraco_para(tmp_path: Path) -> None:
+    def do_ano(ano: int, quantos: int | None = None) -> bytes:
+        return _do_ano([_linha(ano, _lei(ano), "2022-12-31")], quantos)
+
+    for i, (corpo, aviso) in enumerate((
+        (do_ano(2022, 2), "filings-2022.json diz 2 relatórios, e tem 1"),
+        (b'{"data": []}', "filings-2022.json diz None relatórios, e tem 0"),
+        (_do_ano([_linha(1, _lei(1), "2022-12-31")] * 2), "filings-2022.json diz 2 relatórios, e tem 1"),
+    )):  # fmt: skip
+        e.baixa_o_indice(tmp_path / str(i), _site({2022: corpo}), lambda: AGORA)
+        with pytest.raises(SystemExit, match=aviso):
+            e.le_o_indice(e.guardado(tmp_path / str(i), e.INDICE)[0])
+    e.baixa_o_indice(tmp_path / "troca", _site({2021: do_ano(2021)}), lambda: AGORA)
+    with pytest.raises(SystemExit, match="filings-2021.json tem 1 relatório de outro ano"):
+        e.le_o_indice(e.guardado(tmp_path / "troca", e.INDICE)[0])
+    with pytest.raises(SystemExit, match=r"falta o arquivo do índice de \[2021\]"):
+        e.baixa_o_indice(tmp_path / "buraco", _site({2020: do_ano(2020), 2022: do_ano(2022)}), lambda: AGORA)
+    with pytest.raises(SystemExit, match="nenhum arquivo do índice"):
+        e.baixa_o_indice(tmp_path / "nada", _site({}), lambda: AGORA)
+
+    def nega(url: str) -> bytes:
+        raise urllib.error.HTTPError(url, 403, "não", Message(), None)
+
+    with pytest.raises(urllib.error.HTTPError):  # só o 404 é um ano sem relatório
+        e.baixa_o_indice(tmp_path / "nega", nega, lambda: AGORA)
+    assert not any((tmp_path / x).exists() for x in ("buraco", "nada", "nega"))
 
 
 def test_o_pedido_leva_o_contato_e_insiste_so_quando_o_site_cai(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -154,6 +212,8 @@ def test_o_pedido_leva_o_contato_e_insiste_so_quando_o_site_cai(monkeypatch: pyt
         def __exit__(self, *_: object) -> None: ...
 
         def read(self) -> bytes:
+            if len(pedidos) == 3:  # a conexão caiu no meio do arquivo
+                raise http.client.IncompleteRead(b"o", 1)
             return b"ok"
 
     def abre(pedido: urllib.request.Request, timeout: float) -> Resposta:
@@ -166,7 +226,7 @@ def test_o_pedido_leva_o_contato_e_insiste_so_quando_o_site_cai(monkeypatch: pyt
 
     monkeypatch.setattr(urllib.request, "urlopen", abre)
     assert e.pede_do_site("https://filings.xbrl.org/x", pausas.append) == b"ok"
-    assert [p.get_header("User-agent") for p in pedidos] == [e.CONTATO] * 3 and pausas == sorted(pausas)
+    assert [p.get_header("User-agent") for p in pedidos] == [e.CONTATO] * 4 and pausas == sorted(pausas)
 
     def nega(pedido: urllib.request.Request, timeout: float) -> Resposta:
         pedidos.append(pedido)
@@ -175,7 +235,7 @@ def test_o_pedido_leva_o_contato_e_insiste_so_quando_o_site_cai(monkeypatch: pyt
     monkeypatch.setattr(urllib.request, "urlopen", nega)
     with pytest.raises(urllib.error.HTTPError):
         e.pede_do_site("https://filings.xbrl.org/x", pausas.append)
-    assert len(pedidos) == 4  # o 403 não é pedido de novo
+    assert len(pedidos) == 5  # o 403 não é pedido de novo
 
 
 def test_o_download_que_para_no_meio_continua_de_onde_parou(tmp_path: Path) -> None:
@@ -292,7 +352,7 @@ def test_o_exercicio_de_52_semanas_e_o_de_outro_tamanho_valem() -> None:
 
 def test_da_amostra_so_sai_se_a_conta_existe(tmp_path: Path) -> None:
     linhas = [_linha(c, _lei(c), "2022-12-31", dados=c != 1) for c in range(1, 201)]
-    _guarda_o_indice(tmp_path, linhas, 100)
+    _guarda_o_indice(tmp_path, linhas)
     no_ano = ("Receita líquida", "Custo das vendas", "Receitas financeiras", "Despesas financeiras", "Lucro líquido",
               "Caixa operacional")  # fmt: skip
     fatos = []
@@ -317,4 +377,17 @@ def test_da_amostra_so_sai_se_a_conta_existe(tmp_path: Path) -> None:
     assert a["ingredientes"]["estoques"] == {"com_as_contas": 180, "contaria_zero": 18}
     assert a["ingredientes"]["juros"] == {"com_as_contas": 198, "contaria_zero": 0}
     assert a["outros_nomes_mais_comuns"] == {"OutroNome": 18} and a["com_alavancagem"] == 198
-    assert str(SEGREDO) not in json.dumps(r) and r["indice"]["sem_lei_pais_ou_periodo"] == {}
+    assert str(SEGREDO) not in json.dumps(r) and r["indice"]["sem_lei_ou_pais"] == {}
+    assert r["indice"]["anos"]["com_arquivo"] == [2022] and "COMPANHIA INVENTADA" not in json.dumps(r)
+    assert "API" not in r["fonte"]
+
+
+@pytest.mark.parametrize(
+    "caminho, frase",
+    [
+        ("docs/roadmap.md", "conta os relatórios pelos arquivos prontos do índice, e não pela API"),
+        ("docs/en/roadmap.md", "counts the reports from the ready-made index files, and not through the API"),
+    ],
+)
+def test_a_rotina_do_roadmap_usa_os_arquivos_prontos(caminho: str, frase: str) -> None:
+    assert (e.RAIZ / caminho).read_text(encoding="utf-8").count(frase) == 1

@@ -4,7 +4,8 @@ regra de docs/europa-reserva.md, escrita e enviada antes de qualquer download. A
 Só conta:
 
 - os relatórios por país e por exercício, pelo índice do site, sem repetir a companhia no mesmo exercício, e com a
-  Ucrânia à parte;
+  Ucrânia à parte. O índice vem dos arquivos prontos, um por ano, e não da API, página por página, como os donos do
+  site pediram em 22/10/2026 (https://filings.xbrl.org/docs/api#index-files; pedido de Roberto de 31/12/2026);
 - as empresa-anos com dois exercícios seguidos;
 - em 200 relatórios sorteados, se cada conta existe e se existe o valor do ano anterior, e, por isso, quais dos seis
   ingredientes do índice daria para calcular e quais contariam zero.
@@ -28,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import io
 import json
 import random
@@ -55,11 +57,13 @@ PAGINA_DAS_CONDICOES = f"{SITE}/docs/about"
 CONDICOES, INDICE, AMOSTRA = "condicoes-de-uso.html", "indice.zip", "amostra.zip"
 NOTAS = {
     CONDICOES: "a página da fonte com as condições de uso, guardada antes do primeiro download de dados",
-    INDICE: "as páginas do índice da API, de onde sai a contagem por país e por exercício",
+    INDICE: "os arquivos prontos do índice, um por ano, de onde sai a contagem por país e por exercício",
     AMOSTRA: "os 200 relatórios sorteados, em formato de dados; só se conta se cada conta existe",
 }
 GUARDA = "chiocca-dados-privados: europa/filings-xbrl-org"
-POR_PAGINA, PAUSA, TENTATIVAS = 200, 1.0, 5
+ARQUIVOS_DO_INDICE = f"{SITE}/indexes/"
+PRIMEIRO_EXERCICIO = 2020  # o primeiro do ESEF
+PAUSA, TENTATIVAS = 1.0, 5
 SORTEADOS, SEMENTE = 200, 20261227
 UCRANIA = "UA"
 MINIMO = 5
@@ -121,7 +125,7 @@ def pede_do_site(url: str, espera: Callable[[float], None] = time.sleep) -> byte
         except urllib.error.HTTPError as erro:
             if (erro.code != 429 and erro.code < 500) or i == TENTATIVAS - 1:
                 raise
-        except (urllib.error.URLError, ConnectionError, TimeoutError):
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError):
             if i == TENTATIVAS - 1:
                 raise
     raise AssertionError("não chega aqui")
@@ -146,17 +150,26 @@ def _endereco(link: str) -> str:
     return link if link.startswith("https://") else SITE + "/" + link.lstrip("/")
 
 
-def paginas(pede: Pede, por_pagina: int = POR_PAGINA) -> list[tuple[str, bytes]]:
-    """As páginas do índice, na ordem do próprio site, até a que não tem próxima."""
-    url: str | None = f"{SITE}/api/filings?page%5Bsize%5D={por_pagina}&page%5Bnumber%5D=1"
-    out: list[tuple[str, bytes]] = []
-    while url:
-        corpo = pede(url)
-        out.append((url, corpo))
-        proxima = (json.loads(corpo).get("links") or {}).get("next")
-        url = _endereco(proxima) if proxima else None
-        if url in {u for u, _ in out}:
-            raise SystemExit(f"europa: o índice voltou à página {url}")
+def arquivos_do_indice(pede: Pede, ultimo: int) -> dict[int, bytes]:
+    """Os arquivos prontos do índice, um por ano em que o período dos relatórios termina: de 2020 ao ano `ultimo`, e
+    para trás até um ano sem arquivo. O ano sem relatório dá 404. Um ano sem arquivo no meio dos outros para."""
+
+    def do_ano(ano: int) -> bytes | None:
+        try:
+            return pede(f"{ARQUIVOS_DO_INDICE}filings-{ano}.json")
+        except urllib.error.HTTPError as erro:
+            if erro.code != 404:
+                raise
+            return None
+
+    lidos = {ano: do_ano(ano) for ano in range(PRIMEIRO_EXERCICIO, ultimo + 1)}
+    while lidos[min(lidos)] is not None:
+        lidos[min(lidos) - 1] = do_ano(min(lidos) - 1)
+    out = {ano: corpo for ano, corpo in sorted(lidos.items()) if corpo is not None}
+    if not out:
+        raise SystemExit("europa: o site não tem nenhum arquivo do índice")
+    if faltam := sorted(set(range(min(out), max(out))) - set(out)):
+        raise SystemExit(f"europa: falta o arquivo do índice de {faltam}")
     return out
 
 
@@ -191,9 +204,12 @@ def baixa_as_condicoes(pasta: Path, pede: Pede = pede_do_site, agora: Callable[[
 
 
 def baixa_o_indice(pasta: Path, pede: Pede = pede_do_site, agora: Callable[[], datetime] = _agora) -> Path:
-    p, hora = paginas(pede), agora()
-    arquivos = [(f"pagina_{i:04d}.json", corpo) for i, (_, corpo) in enumerate(p, 1)]
-    return guarda(pasta, INDICE, num_zip(arquivos, hora), p[0][0], hora)
+    """Cada arquivo do índice como veio, com o nome dele. O último ano pedido é o seguinte ao do download: a data que o
+    site dá é a do último fato marcado, que pode cair no ano seguinte ao do exercício."""
+    arquivos = arquivos_do_indice(pede, agora().year + 1)
+    url = f"{ARQUIVOS_DO_INDICE} (filings-ANO.json, de {min(arquivos)} a {max(arquivos)})"
+    dados = num_zip(((f"filings-{ano}.json", corpo) for ano, corpo in arquivos.items()), agora())
+    return guarda(pasta, INDICE, dados, url, agora())
 
 
 def guardado(pasta: Path, nome: str) -> tuple[Path, dict[str, str]]:
@@ -260,20 +276,30 @@ def le_relatorio(d: Mapping[str, Any]) -> Relatorio | None:
 
 
 def le_o_indice(caminho: Path) -> tuple[list[Relatorio], Counter[str]]:
-    """Os relatórios das páginas guardadas, sem repetir o identificador, e quantos de cada país ficaram de fora, por
-    não terem LEI, país ou período."""
-    por_id: dict[str, Mapping[str, Any]] = {}
-    esperados = 0
+    """Os relatórios dos arquivos guardados, e quantos de cada país ficaram de fora, por não terem LEI ou país. Para se
+    um arquivo não tiver os relatórios que ele diz ter, ou se tiver os de outro ano."""
+    linhas: list[Mapping[str, Any]] = []
     with zipfile.ZipFile(caminho) as z:
         for nome in sorted(z.namelist()):
-            p = json.loads(z.read(nome))
-            por_id |= {str(d["id"]): d for d in p["data"]}
-            esperados = max(esperados, int((p.get("meta") or {}).get("count") or 0))
-    if len(por_id) < esperados:
-        raise SystemExit(f"europa: o índice diz {esperados} relatórios, e as páginas têm {len(por_id)}")
-    lidos = [(d, le_relatorio(d)) for d in por_id.values()]
+            p, ano = json.loads(z.read(nome)), nome.removeprefix("filings-").removesuffix(".json")
+            dados, diz = p["data"], (p.get("meta") or {}).get("count")
+            if diz != (n := len({str(d["id"]) for d in dados})):
+                raise SystemExit(f"europa: {nome} diz {diz} relatórios, e tem {n}")
+            outros = sum(not str(d["attributes"].get("period_end") or "").startswith(ano) for d in dados)
+            if outros:
+                raise SystemExit(f"europa: {nome} tem {outros} relatório{'s' * (outros > 1)} de outro ano")
+            linhas += dados
+    lidos = [(d, le_relatorio(d)) for d in linhas]
     fora = Counter(str(d["attributes"].get("country") or "sem país") for d, r in lidos if r is None)
     return sorted((r for _, r in lidos if r is not None), key=lambda r: r.id), fora
+
+
+def anos_do_indice(caminho: Path, linha: Mapping[str, str]) -> dict[str, list[int]]:
+    """Os anos pedidos ao site: os que têm arquivo e os que não têm."""
+    with zipfile.ZipFile(caminho) as z:
+        tem_ = sorted(int(re.findall(r"[0-9]{4}", nome)[0]) for nome in z.namelist())
+    pedidos = range(min(PRIMEIRO_EXERCICIO, tem_[0] - 1), int(linha["baixado_em_utc"][:4]) + 2)
+    return {"com_arquivo": tem_, "sem_arquivo": [a for a in pedidos if a not in tem_]}
 
 
 def sem_repetidos(rs: Iterable[Relatorio]) -> list[Relatorio]:
@@ -479,9 +505,11 @@ def reconhece(pasta: Path, raiz: Path = RAIZ) -> dict[str, Any]:
     return {
         "o_que_e": "o reconhecimento dos dados da Europa pela regra de docs/europa-reserva.md: só contagens e se cada "
         "conta existe; nenhum valor, ingrediente, índice, alavancagem ou correção",
-        "fonte": f"{SITE}, pelo índice da API",
+        "fonte": f"{SITE}, pelos arquivos prontos do índice, um por ano em que o período do relatório termina; um "
+        "relatório sem essa data não está em nenhum deles",
         "indice": {"sha256": linha["sha256"], "baixado_em_utc": linha["baixado_em_utc"],
-                   "sem_lei_pais_ou_periodo": {p: conta(n) for p, n in sorted(fora.items())}},
+                   "anos": anos_do_indice(caminho, linha),
+                   "sem_lei_ou_pais": {p: conta(n) for p, n in sorted(fora.items())}},
         "contagem": contagem(rs),
         "amostra": {"semente": SEMENTE, **conta_a_amostra(pasta, rs, contas_da_regra(raiz))},
     }  # fmt: skip
