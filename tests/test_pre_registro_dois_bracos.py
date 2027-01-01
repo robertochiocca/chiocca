@@ -13,7 +13,7 @@ from typing import Any
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import registro as confirmacao
 from chiocca.corte import data_corte
-from chiocca.dois_bracos import abertura, copias, ensaio, leitura, lista, registro
+from chiocca.dois_bracos import abertura, copias, ensaio, leitura, lista, registro, setor_financeiro
 from chiocca.laboratorio.brasil import bracos_proprios as x
 from tests.test_laboratorio_bracos_proprios import FILA, IDIOMAS, PAGINAS, _faixa, _json, _n
 
@@ -362,6 +362,66 @@ def test_os_outros_numeros_saem_dos_json(lang: str) -> None:
     }
     texto = _texto(lang)
     assert not [f for f in frases[lang] if f not in texto]
+
+
+@IDIOMAS
+def test_o_setor_financeiro_so_entra_como_descricao(lang: str) -> None:
+    """Pedido de Roberto de 01/01/2027: a mesma conta sem esse grupo, nas duas leituras, sem decidir nada. Os números
+    são os da contagem, feita sem ler nenhuma correção."""
+    r = _le("docs/dois_bracos_setor_financeiro.json")
+    a, b = r["avaliadas"], r["listas"]
+    do_ano = {x["exercicio"]: x["do_setor_financeiro"] for x in a["por_exercicio"]}
+    maior = max(do_ano, key=lambda n: do_ano[n])
+
+    def parte(n: int, total: int) -> str:
+        de = {"pt": "de", "en": "of"}[lang]
+        return f"{n} {de} {_n(total, 0, lang)} ({_n(100 * n / total, 1, lang)}%)"
+
+    divida = {k: f"{_n(100 * v, 1, lang)}%" for k, v in b["mediana_da_alavancagem"].items()}
+    partes = {k: parte(v["do_setor_financeiro"], v["lugares"]) for k, v in b["por_lista"].items()}
+    das_avaliadas = parte(b["do_setor_financeiro"], b["avaliadas"])
+    grupo, todas = a["do_setor_financeiro"], _n(a["empresa_anos"], 0, lang)
+    na_conta = {
+        "pt": ("**Sem o setor financeiro, só como descrição:** nas duas leituras, a mesma conta é refeita sem as",
+               "com as holdings de cada um. O setor é o do FCA que valia no corte ou, sem ele, o do cadastro da CVM",
+               "As listas são montadas de novo, com 10% das que ficam",
+               "Isso não decide nada: as companhias dos dois braços e os nomes da seção 6 continuam os mesmos",
+               "de 1 a 4, sai só se cada condição passou"),
+        "en": ("**Without the financial sector, only as a description:** at both readings, the same calculation",
+               "The sector is the one in the FCA in force at the cutoff or, without it, in the CVM register",
+               "The lists are built again, with 10% of those that stay",
+               "This decides nothing: the companies of the two arms and the names of section 6 stay the same",
+               "from 1 to 4, only whether each condition passed is shown"),
+    }[lang]  # fmt: skip
+    nos_problemas = {
+        "pt": (f"De {a['exercicios'][0]} a {a['exercicios'][1]}, são {grupo} das {todas} empresa-anos de não",
+               f"das avaliadas: {das_avaliadas}", f"da lista da regra boba: {partes['regra_boba']}",
+               f"da lista do índice: {partes['indice']}", f"da lista da demora: {partes['demora']}",
+               f"a alavancagem delas é de {divida['do_setor_financeiro']}, contra {divida['das_outras']} das outras",
+               f"{do_ano[maior]} em {maior} e {do_ano[2023]} em 2023",
+               "Nenhuma correção foi lida", "Nada muda nas listas nem na leitura que decide",
+               "foi medida em listas que já tinham essas companhias"),
+        "en": (f"From {a['exercicios'][0]} to {a['exercicios'][1]}, they are {grupo} of the {todas} non-financial",
+               f"of those assessed: {das_avaliadas}", f"of the naive rule's list: {partes['regra_boba']}",
+               f"of the index's list: {partes['indice']}", f"of the delay's list: {partes['demora']}",
+               f"their leverage is {divida['do_setor_financeiro']}, against {divida['das_outras']} for the others",
+               f"{do_ano[maior]} in {maior} and {do_ano[2023]} in 2023",
+               "No correction was read", "Nothing changes in the lists or in the reading that decides",
+               "was measured on lists that already had these companies"),
+    }[lang]  # fmt: skip
+    pedido = {
+        "pt": "Em 01/01/2027, Roberto pediu a conta sem o setor financeiro, só como descrição, e manteve as",
+        "en": "On 2027-01-01, Roberto asked for the calculation without the financial sector, only as a description",
+    }[lang]
+    assert not [f for f in na_conta if f not in _secao(lang, 7)]
+    assert not [f for f in nos_problemas if f not in _secao(lang, 10)]
+    assert pedido in _secao(lang, 13)
+    if lang == "pt":  # os setores do texto são os do programa, um por um
+        assert not [s for s in setor_financeiro.SETORES if s.lower() not in _secao(lang, 7).lower()]
+    # as duas listas dos braços têm mais delas do que a regra boba, e é isso que o texto diz
+    n = {k: v["do_setor_financeiro"] for k, v in b["por_lista"].items()}
+    fatia = b["do_setor_financeiro"] / b["avaliadas"]
+    assert n["regra_boba"] / 266 < fatia < n["indice"] / 266 < n["demora"] / 266
 
 
 @IDIOMAS

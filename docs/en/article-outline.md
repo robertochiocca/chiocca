@@ -120,6 +120,7 @@
 - **Correcting does not prove irregularity,** and whoever got it wrong and never corrected counts as a false alarm ([BR-EXP-003](lab/brazil/reports/BR-EXP-003-v2.md)).
 - **The US warning does not say which statement stopped being valid,** and corrections made without the warning are left out ([US pre-registration](us-preregistration.md)).
 - **The corrections are not the same in the two countries:** a number from one does not hold for the other.
+- **In Brazil, part of the financial sector is in as non-financial; in the US, all of it is out.** They are companies with the ordinary chart of accounts, most of them securitization companies: 503 of the 6,710 non-financial company-years assessed. Owing is part of their business, and debt means something else. In 2018 to 2022, of 266 places on each list, they take 13 on the naive rule's, 42 on the index's and 61 on the delay's ([draft of the two arms](two-arms-preregistration-draft.md)).
 - **Few cases in Brazil:** 13 could be hit, and none is of a financial company ([study 1's results](results.md)).
 - **v1 puts half of Brazil's non-financial companies in alert:** 49.9% of the company-years of non-financial companies evaluated ([study 1's results](results.md)).
 - **Part of the corrections comes from a new standard, not from an error.** Of the 40 downward corrections of year 2012, 23 have only that reason ([BR-EXP-003](lab/brazil/reports/BR-EXP-003-v2.md)).

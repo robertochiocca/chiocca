@@ -98,6 +98,7 @@ What each name does:
 - **The comparison:** for each list, how many companies had the correction ÷ how many can be seen. The difference between the arm and each rule is redone in the same draws.
 - **Where 2.16 comes from:** with two arms and a single reading, the cut is 1.96. With two readings, 2.16 keeps the same error, with three fifths of the lists in the first (the calculation of Pocock, 1977). The percentile goes from 2.5 down to 1.5 for the same reason. That way, the chance of saying there is a link when there is none stays at up to about 5%, adding up the two arms and the two readings.
 - **The functions** are those of BR-EXP-003 and BR-EXP-006, with no line changed.
+- **Without the financial sector, only as a description:** at both readings, the same calculation is redone without the companies of the financial sector that are in as non-financial. They are those of banks, financial intermediation, leasing, insurers and brokers, real-estate credit, securitization of receivables, factoring, and stock, commodity and futures exchanges, with the holdings of each one. The sector is the one in the FCA in force at the cutoff or, without it, in the CVM register. The lists are built again, with 10% of those that stay. This decides nothing: the companies of the two arms and the names of section 6 stay the same. If the difference from the main calculation would let someone find a number from 1 to 4, only whether each condition passed is shown.
 
 ## 8. The chance of each reading
 
@@ -129,6 +130,15 @@ The chances are those of the proposal's simulation. It assumes 4.72% of correcti
 - **The correction may already be public when the list is written,** for those that file the ITR early or close the fiscal year in another month. The program does not open the ITR, and the formula is already frozen. What counts as already public is the correction in a document filed by the day of the list. The reading says how many they are and shows the same calculation without them, only as a description.
 - **The CVM postpones everyone's deadlines,** as in 2020. The cutoff and the calculation do not change, and whoever files after the cutoff stays out.
 - **The list is late.** It is written as soon as possible, with the same program and only with the CVM files stored by the fifth business day, and the delay is stated whenever it appears. Without those files, that fiscal year leaves both arms.
+- **Part of the financial sector is in as non-financial.** They are companies with the ordinary chart of accounts, most of them securitization companies, and owing is part of their business. From 2010 to 2023, they are 503 of the 6,710 non-financial company-years assessed. The fear was that they would fill the naive rule's list. The [count of 2018 to 2022](../dois_bracos_setor_financeiro.json) shows they do not: they weigh more on the lists of the two arms. No correction was read. Their share:
+  - of those assessed: 216 of 2,640 (8.2%);
+  - of the naive rule's list: 13 of 266 (4.9%);
+  - of the index's list: 42 of 266 (15.8%);
+  - of the delay's list: 61 of 266 (22.9%).
+
+  At the median, their leverage is 71.0%, against 66.1% for the others. The group shrank at the end: 52 in 2020 and 22 in 2023.
+
+  If they correct less than the others, the arms lose hits. If they correct more, part of what the arms find comes only from this group. Which of the two is not known, because it was not looked at. The strength used in section 8 was measured on lists that already had these companies. Nothing changes in the lists or in the reading that decides, and the description in section 7 shows how much the result depends on them.
 
 ## 11. The seal
 
@@ -193,6 +203,8 @@ The seven answers, of the night of 2026-12-28:
 7. Engine v2's list still stands, with a short and separate pre-registration, with the same dates, the same event and the same two readings. [Its draft](engine-v2-2026-preregistration-draft.md) was written; on 2026-12-29, Roberto decided to wait for study 2's evaluation, and nothing of it is registered before that.
 
 On 2026-12-29, Roberto accepted the rehearsal of section 11, asked for the scheduled task of section 4 and approved the laboratory's exception, only for the files that do the calculation (section 11).
+
+On 2027-01-01, Roberto asked for the calculation without the financial sector, only as a description, and kept the companies of the two arms (sections 7 and 10).
 
 What is missing:
 

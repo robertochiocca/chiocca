@@ -8,7 +8,7 @@
 - **In:** the company-year in which at least one signal of engine v1 can be computed.
 - **Left out:** the one that falls under one of these reasons. The first on the list counts:
   - **no version:** the data have no version of the statements filed by the cutoff, the last day of the fourth month after the fiscal year end;
-  - **financial,** only in the US: banks, insurers and the like, by the sector code (SIC) from 6000 to 6999, except 6770. In Brazil they are in, with a single signal;
+  - **financial,** only in the US: banks, insurers and the like, by the sector code (SIC) from 6000 to 6999, except 6770. In Brazil they are in: those that use the chart of accounts of banks or insurers, with a single signal; the others of the sector, as non-financial ones;
   - **SPAC,** only in the US, by code 6770: a company with no business, set up to buy another one;
   - **no revenue:** revenue is absent or zero, as in holdings and in companies that have not started to operate;
   - **no signal:** accounts are missing for every signal.

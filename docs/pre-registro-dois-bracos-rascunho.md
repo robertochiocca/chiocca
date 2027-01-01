@@ -98,6 +98,7 @@ O que cada nome faz:
 - **A comparação:** de cada lista, quantas companhias tiveram a correção ÷ quantas dá para ver. A diferença entre o braço e cada regra é refeita nos mesmos sorteios.
 - **De onde vem o 2,16:** com dois braços e uma leitura só, o corte é 1,96. Com duas leituras, 2,16 mantém o mesmo erro, com três quintos das listas na primeira (a conta de Pocock, 1977). O percentil desce de 2,5 para 1,5 pela mesma razão. Assim, a chance de dizer que há ligação sem haver fica em até cerca de 5%, somando os dois braços e as duas leituras.
 - **As funções** são as do BR-EXP-003 e do BR-EXP-006, sem mudar nenhuma linha.
+- **Sem o setor financeiro, só como descrição:** nas duas leituras, a mesma conta é refeita sem as companhias do setor financeiro que entram como não financeiras. São as de bancos, intermediação financeira, arrendamento mercantil, seguradoras e corretoras, crédito imobiliário, securitização de recebíveis, factoring e bolsas de valores/mercadorias e futuros, com as holdings de cada um. O setor é o do FCA que valia no corte ou, sem ele, o do cadastro da CVM. As listas são montadas de novo, com 10% das que ficam. Isso não decide nada: as companhias dos dois braços e os nomes da seção 6 continuam os mesmos. Se a diferença para a conta principal deixar achar um número de 1 a 4, sai só se cada condição passou.
 
 ## 8. A chance de cada leitura
 
@@ -129,6 +130,15 @@ As chances são as da simulação da proposta. Ela supõe 4,72% de correções e
 - **A correção pode já ser pública quando a lista é gravada,** em quem entrega o ITR cedo ou fecha o exercício em outro mês. O programa não abre o ITR, e a fórmula já está congelada. Conta como já pública a que está num documento entregue até o dia da lista. A leitura diz quantas são e mostra a mesma conta sem elas, só como descrição.
 - **A CVM adia os prazos de todas,** como em 2020. O corte e a conta não mudam, e quem entregar depois do corte fica fora.
 - **A lista atrasa.** Ela é gravada assim que der, com o mesmo programa e só com os arquivos da CVM guardados até o quinto dia útil, e o atraso é dito sempre que ela aparecer. Sem esses arquivos, aquele exercício sai dos dois braços.
+- **Parte do setor financeiro entra como não financeira.** São companhias com o plano de contas comum, na maioria securitizadoras, e dever faz parte do negócio delas. De 2010 a 2023, são 503 das 6.710 empresa-anos de não financeiras avaliadas. O receio era que enchessem a lista da regra boba. A [contagem de 2018 a 2022](dois_bracos_setor_financeiro.json) mostra que não: elas pesam mais nas listas dos dois braços. Nenhuma correção foi lida. A parte delas:
+  - das avaliadas: 216 de 2.640 (8,2%);
+  - da lista da regra boba: 13 de 266 (4,9%);
+  - da lista do índice: 42 de 266 (15,8%);
+  - da lista da demora: 61 de 266 (22,9%).
+
+  Na mediana, a alavancagem delas é de 71,0%, contra 66,1% das outras. O grupo encolheu no fim: 52 em 2020 e 22 em 2023.
+
+  Se elas corrigirem menos que as outras, os braços perdem acertos. Se corrigirem mais, parte do que os braços acharem vem só desse grupo. Não se sabe qual dos dois, porque isso não foi olhado. A força usada na seção 8 foi medida em listas que já tinham essas companhias. Nada muda nas listas nem na leitura que decide, e a descrição da seção 7 mostra quanto o resultado depende delas.
 
 ## 11. O lacre
 
@@ -193,6 +203,8 @@ As sete respostas, de 28/12/2026, à noite:
 7. A lista do motor v2 continua de pé, com um pré-registro curto e separado, com as mesmas datas, o mesmo acontecimento e as mesmas duas leituras. O [rascunho dele](pre-registro-motor-v2-2026-rascunho.md) foi escrito; em 29/12/2026, Roberto decidiu esperar a avaliação do estudo 2, e nada dele é registrado antes disso.
 
 Em 29/12/2026, Roberto aceitou o ensaio da seção 11, pediu a tarefa agendada da seção 4 e aprovou a exceção do laboratório, só para os arquivos que fazem a conta (seção 11).
+
+Em 01/01/2027, Roberto pediu a conta sem o setor financeiro, só como descrição, e manteve as companhias dos dois braços (seções 7 e 10).
 
 O que falta:
 

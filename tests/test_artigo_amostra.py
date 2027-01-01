@@ -243,3 +243,23 @@ def test_o_programa_da_pagina_so_le_o_resultado(tmp_path: Path) -> None:
     assert all(
         x.read_text(encoding="utf-8") == (RAIZ / x.relative_to(tmp_path)).read_text(encoding="utf-8") for x in feitas
     )
+
+
+@pytest.mark.parametrize(
+    ("lang", "frase"),
+    [
+        (
+            "pt",
+            "No Brasil elas entram: as que usam o plano de contas dos bancos ou das seguradoras, com um sinal só; "
+            "as outras do setor, como não financeiras",
+        ),
+        (
+            "en",
+            "In Brazil they are in: those that use the chart of accounts of banks or insurers, with a single "
+            "signal; the others of the sector, as non-financial ones",
+        ),
+    ],
+)
+def test_a_pagina_diz_como_cada_parte_do_setor_financeiro_entra_no_brasil(lang: str, frase: str) -> None:
+    pagina = {"pt": "docs/artigo-amostra.md", "en": "docs/en/article-sample.md"}[lang]
+    assert frase in (RAIZ / pagina).read_text(encoding="utf-8")

@@ -8,7 +8,7 @@
 - **Entra** a empresa-ano em que dá para calcular pelo menos um sinal do motor v1.
 - **Fica de fora** a que cai num destes motivos. Vale o primeiro da lista:
   - **sem versão:** os dados não têm uma versão da demonstração entregue até a data de corte, o último dia do quarto mês depois do fim do exercício;
-  - **financeira,** só nos EUA: bancos, seguradoras e parecidas, pelo código de setor (SIC) de 6000 a 6999, fora o 6770. No Brasil elas entram, com um sinal só;
+  - **financeira,** só nos EUA: bancos, seguradoras e parecidas, pelo código de setor (SIC) de 6000 a 6999, fora o 6770. No Brasil elas entram: as que usam o plano de contas dos bancos ou das seguradoras, com um sinal só; as outras do setor, como não financeiras;
   - **SPAC,** só nos EUA, pelo código 6770: companhia sem negócio, criada para comprar outra;
   - **sem receita:** a receita não aparece ou é zero, como nas holdings e nas que ainda não começaram a operar;
   - **nenhum sinal:** faltam contas para todos os sinais.

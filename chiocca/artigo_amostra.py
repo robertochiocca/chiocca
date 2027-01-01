@@ -186,7 +186,7 @@ CABECA = {
 - **Entra** a empresa-ano em que dá para calcular pelo menos um sinal do motor v1.
 - **Fica de fora** a que cai num destes motivos. Vale o primeiro da lista:
   - **sem versão:** os dados não têm uma versão da demonstração entregue até a data de corte, o último dia do quarto mês depois do fim do exercício;
-  - **financeira,** só nos EUA: bancos, seguradoras e parecidas, pelo código de setor (SIC) de 6000 a 6999, fora o 6770. No Brasil elas entram, com um sinal só;
+  - **financeira,** só nos EUA: bancos, seguradoras e parecidas, pelo código de setor (SIC) de 6000 a 6999, fora o 6770. No Brasil elas entram: as que usam o plano de contas dos bancos ou das seguradoras, com um sinal só; as outras do setor, como não financeiras;
   - **SPAC,** só nos EUA, pelo código 6770: companhia sem negócio, criada para comprar outra;
   - **sem receita:** a receita não aparece ou é zero, como nas holdings e nas que ainda não começaram a operar;
   - **nenhum sinal:** faltam contas para todos os sinais.
@@ -204,7 +204,7 @@ CABECA = {
 - **In:** the company-year in which at least one signal of engine v1 can be computed.
 - **Left out:** the one that falls under one of these reasons. The first on the list counts:
   - **no version:** the data have no version of the statements filed by the cutoff, the last day of the fourth month after the fiscal year end;
-  - **financial,** only in the US: banks, insurers and the like, by the sector code (SIC) from 6000 to 6999, except 6770. In Brazil they are in, with a single signal;
+  - **financial,** only in the US: banks, insurers and the like, by the sector code (SIC) from 6000 to 6999, except 6770. In Brazil they are in: those that use the chart of accounts of banks or insurers, with a single signal; the others of the sector, as non-financial ones;
   - **SPAC,** only in the US, by code 6770: a company with no business, set up to buy another one;
   - **no revenue:** revenue is absent or zero, as in holdings and in companies that have not started to operate;
   - **no signal:** accounts are missing for every signal.

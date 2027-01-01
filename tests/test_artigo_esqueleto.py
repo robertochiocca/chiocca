@@ -494,8 +494,26 @@ def test_o_roadmap_leva_ao_esqueleto(roadmap: str, frase: str) -> None:
                 "Meeting only one or two is not passing",
             ),
         ),
-        ("pt", 5, ("49,9% dos empresa-anos de não financeiras", "nada corrige pelo conjunto delas")),
-        ("en", 5, ("49.9% of the company-years of non-financial companies", "nothing corrects for the whole set")),
+        (
+            "pt",
+            5,
+            (
+                "49,9% dos empresa-anos de não financeiras",
+                "nada corrige pelo conjunto delas",
+                "**No Brasil, parte do setor financeiro entra como não financeira; nos EUA, todo ele sai.**",
+                "elas ocupam 13 na da regra boba, 42 na do índice e 61 na da demora",
+            ),
+        ),
+        (
+            "en",
+            5,
+            (
+                "49.9% of the company-years of non-financial companies",
+                "nothing corrects for the whole set",
+                "**In Brazil, part of the financial sector is in as non-financial; in the US, all of it is out.**",
+                "they take 13 on the naive rule's, 42 on the index's and 61 on the delay's",
+            ),
+        ),
         ("pt", 6, ("Se a força for a mesma de 2018 a 2022", "(a secundária)", "(a primária, só descritiva)")),
         ("en", 6, ("If the strength is the same as in 2018 to 2022", "(the secondary one)", "(the primary one, only")),
         ("pt", 7, ("Os poucos números do quadro vêm desses resumos",)),

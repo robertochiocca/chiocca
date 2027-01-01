@@ -4,8 +4,10 @@ grupo, a contagem dele entre as avaliadas e nas três listas, com linhas inventa
 from __future__ import annotations
 
 import ast
+import json
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -13,7 +15,7 @@ import pytest
 
 from chiocca import grupos
 from chiocca.dois_bracos import contagem_do_setor as contagem
-from chiocca.dois_bracos import lista, registro, setor_financeiro
+from chiocca.dois_bracos import ensaio, lista, registro, setor_financeiro
 from chiocca.laboratorio import amostra_do_artigo
 from chiocca.laboratorio.brasil import medida_unica as mu
 
@@ -140,3 +142,54 @@ def test_a_contagem_nao_conhece_as_correcoes() -> None:
               and isinstance(n.value, ast.Name) and n.value.id == "reserva_br"}  # fmt: skip
     assert usados == {"le_empresa_ano", "le_sinais_do_estudo_1", "BASE", "SINAIS_DO_ESTUDO_1"}
     assert set(contagem.DO_ESTUDO_1) == {"exercicio", "cd_cvm", "dt_refer", "amostra", "avaliada"}  # nenhum alerta
+
+
+def _publicada() -> dict[str, Any]:
+    r: dict[str, Any] = json.loads(contagem.RESULTADO.read_text(encoding="utf-8"))
+    return r
+
+
+def test_a_contagem_publicada_bate_com_as_tabelas_do_artigo() -> None:
+    """As do setor financeiro que entram, menos as que usam o plano dos bancos ou das seguradoras, dão o grupo."""
+    a = _publicada()["avaliadas"]
+    brasil = json.loads(amostra_do_artigo.DESTINO.read_text(encoding="utf-8"))["paises"]["brasil"]
+    do_setor = {s["setor"]: s["entra"] for s in brasil["por_setor"]}
+    celulas = {c["grupo"]: c for c in brasil["tamanho_e_divida"]["todas"]["celulas"]}
+    sem, todas = celulas["nao_financeiras"], celulas["todas"]
+    assert (a["empresa_anos"], a["companhias"]) == (sem["empresa_anos"], sem["companhias"])
+    do_plano_dos_bancos = todas["empresa_anos"] - sem["empresa_anos"]
+    assert a["do_setor_financeiro"] == sum(do_setor[s] for s in DAS_TABELAS) - do_plano_dos_bancos
+    for campo in ("avaliadas", "do_setor_financeiro"):
+        total = a["empresa_anos" if campo == "avaliadas" else campo]
+        assert sum(x[campo] for x in a["por_exercicio"]) == total, campo
+    assert [x["exercicio"] for x in a["por_exercicio"]] == list(range(a["exercicios"][0], a["exercicios"][1] + 1))
+
+
+def test_os_lugares_publicados_sao_os_do_ensaio() -> None:
+    r, do_ensaio = _publicada(), json.loads(ensaio.RESULTADO.read_text(encoding="utf-8"))["por_exercicio"]
+    b, anos = r["listas"], [x["exercicio"] for x in do_ensaio]
+    assert [x["exercicio"] for x in b["por_exercicio"]] == anos == list(range(*b["exercicios"])) + [b["exercicios"][1]]
+    assert b["avaliadas"] == sum(x["avaliadas"]["no_programa"] for x in do_ensaio)
+    lugares = sum(x["demora"]["na_lista"] for x in do_ensaio)
+    assert {v["lugares"] for v in b["por_lista"].values()} == {lugares}
+    dos_anos = [x for x in r["avaliadas"]["por_exercicio"] if x["exercicio"] in anos]
+    assert b["do_setor_financeiro"] == sum(x["do_setor_financeiro"] for x in dos_anos)
+
+
+def test_nenhum_numero_publicado_de_1_a_4_e_as_entradas_estao_guardadas() -> None:
+    r = _publicada()
+
+    def contagens(x: Any) -> list[int]:
+        if isinstance(x, dict):
+            return [n for k, v in x.items() if not k.startswith("exercicio") for n in contagens(v)]
+        return [x] if isinstance(x, int) else []
+
+    def celulas(x: Any) -> list[int]:
+        return [n for c in x for n in contagens(c)]
+
+    numeros = contagens(r["avaliadas"]) + contagens(r["listas"])
+    numeros += celulas(r["avaliadas"]["por_exercicio"]) + celulas(r["listas"]["por_exercicio"])
+    assert len(numeros) > 60 and not [n for n in numeros if 1 <= n <= 4]
+    inventario = json.loads((contagem.base.RAIZ / "docs/auditoria/inventario_dados_brutos.json").read_text("utf-8"))
+    guardados = {i.get("sha256") for i in inventario["itens"] if i["situacao"] == "chiocca-dados-privados"}
+    assert len(r["entradas"]) == 3 and set(r["entradas"].values()) <= guardados

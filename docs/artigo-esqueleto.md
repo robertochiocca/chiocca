@@ -120,6 +120,7 @@
 - **Corrigir não prova irregularidade,** e quem errou e nunca corrigiu conta como alarme falso ([BR-EXP-003](laboratorio/brasil/relatorios/BR-EXP-003-v2.md)).
 - **O aviso dos EUA não diz qual balanço deixou de valer,** e as correções feitas sem o aviso ficam de fora ([pré-registro dos EUA](pre-registro-eua.md)).
 - **As correções não são as mesmas nos dois países:** um número de um não vale para o outro.
+- **No Brasil, parte do setor financeiro entra como não financeira; nos EUA, todo ele sai.** São companhias com o plano de contas comum, na maioria securitizadoras: 503 dos 6.710 empresa-anos de não financeiras avaliados. Dever faz parte do negócio delas, e a dívida quer dizer outra coisa. Em 2018 a 2022, de 266 lugares em cada lista, elas ocupam 13 na da regra boba, 42 na do índice e 61 na da demora ([rascunho dos dois braços](pre-registro-dois-bracos-rascunho.md)).
 - **Poucos casos no Brasil:** 13 podiam ser acertados, e nenhum é de financeira ([resultados do estudo 1](resultados.md)).
 - **O v1 põe em alerta metade das não financeiras do Brasil:** 49,9% dos empresa-anos de não financeiras avaliados ([resultados do estudo 1](resultados.md)).
 - **Parte das correções vem de norma nova, e não de erro.** Das 40 correções do ano para menos de 2012, 23 têm só essa razão ([BR-EXP-003](laboratorio/brasil/relatorios/BR-EXP-003-v2.md)).

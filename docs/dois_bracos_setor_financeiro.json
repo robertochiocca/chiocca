@@ -1,0 +1,226 @@
+{
+ "o_que_e": "as companhias do setor financeiro que o v1 avalia como não financeiras no Brasil, e os lugares delas nas listas de 2018 a 2022; nenhuma correção foi lida",
+ "feito_em": "2027-01-01",
+ "commit": "ca9870ed2e08f2c07fb11a40aa5e7044fa58c129",
+ "python": "3.13",
+ "entradas": {
+  "data/base/empresa_ano.csv": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+  "resultados/sinais_empresa_ano.csv": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1",
+  "resultados/dois-bracos/2026-12-29/ensaio_2018_2022.csv": "80901fcbac4b5172926b1ae8c0cc6f2e3866f46556124a7a83228ff54c3d65b6"
+ },
+ "setores": [
+  "Bancos",
+  "Intermediação Financeira",
+  "Arrendamento Mercantil",
+  "Seguradoras e Corretoras",
+  "Crédito Imobiliário",
+  "Securitização de Recebíveis",
+  "Factoring",
+  "Bolsas de Valores/Mercadorias e Futuros"
+ ],
+ "avaliadas": {
+  "exercicios": [
+   2010,
+   2023
+  ],
+  "empresa_anos": 6710,
+  "do_setor_financeiro": 503,
+  "companhias": 908,
+  "companhias_do_setor_financeiro": 97,
+  "por_exercicio": [
+   {
+    "exercicio": 2010,
+    "avaliadas": 408,
+    "do_setor_financeiro": 21
+   },
+   {
+    "exercicio": 2011,
+    "avaliadas": 427,
+    "do_setor_financeiro": 23
+   },
+   {
+    "exercicio": 2012,
+    "avaliadas": 427,
+    "do_setor_financeiro": 31
+   },
+   {
+    "exercicio": 2013,
+    "avaliadas": 445,
+    "do_setor_financeiro": 37
+   },
+   {
+    "exercicio": 2014,
+    "avaliadas": 434,
+    "do_setor_financeiro": 37
+   },
+   {
+    "exercicio": 2015,
+    "avaliadas": 441,
+    "do_setor_financeiro": 39
+   },
+   {
+    "exercicio": 2016,
+    "avaliadas": 432,
+    "do_setor_financeiro": 37
+   },
+   {
+    "exercicio": 2017,
+    "avaliadas": 454,
+    "do_setor_financeiro": 40
+   },
+   {
+    "exercicio": 2018,
+    "avaliadas": 451,
+    "do_setor_financeiro": 43
+   },
+   {
+    "exercicio": 2019,
+    "avaliadas": 450,
+    "do_setor_financeiro": 44
+   },
+   {
+    "exercicio": 2020,
+    "avaliadas": 544,
+    "do_setor_financeiro": 52
+   },
+   {
+    "exercicio": 2021,
+    "avaliadas": 598,
+    "do_setor_financeiro": 49
+   },
+   {
+    "exercicio": 2022,
+    "avaliadas": 597,
+    "do_setor_financeiro": 28
+   },
+   {
+    "exercicio": 2023,
+    "avaliadas": 602,
+    "do_setor_financeiro": 22
+   }
+  ],
+  "por_setor": {
+   "Bancos": "oculto",
+   "Intermediação Financeira": 65,
+   "Arrendamento Mercantil": "menos de 5",
+   "Seguradoras e Corretoras": 50,
+   "Crédito Imobiliário": 17,
+   "Securitização de Recebíveis": 350,
+   "Factoring": 0,
+   "Bolsas de Valores/Mercadorias e Futuros": 14
+  }
+ },
+ "listas": {
+  "exercicios": [
+   2018,
+   2022
+  ],
+  "avaliadas": 2640,
+  "do_setor_financeiro": 216,
+  "por_lista": {
+   "indice": {
+    "lugares": 266,
+    "do_setor_financeiro": 42
+   },
+   "demora": {
+    "lugares": 266,
+    "do_setor_financeiro": 61
+   },
+   "regra_boba": {
+    "lugares": 266,
+    "do_setor_financeiro": 13
+   }
+  },
+  "mediana_da_alavancagem": {
+   "do_setor_financeiro": 0.7098,
+   "das_outras": 0.6611
+  },
+  "por_exercicio": [
+   {
+    "exercicio": 2018,
+    "avaliadas": 451,
+    "do_setor_financeiro": 43,
+    "indice": {
+     "lugares": 46,
+     "do_setor_financeiro": 8
+    },
+    "demora": {
+     "lugares": 46,
+     "do_setor_financeiro": "menos de 5"
+    },
+    "regra_boba": {
+     "lugares": 46,
+     "do_setor_financeiro": "menos de 5"
+    }
+   },
+   {
+    "exercicio": 2019,
+    "avaliadas": 450,
+    "do_setor_financeiro": 44,
+    "indice": {
+     "lugares": 45,
+     "do_setor_financeiro": 12
+    },
+    "demora": {
+     "lugares": 45,
+     "do_setor_financeiro": 13
+    },
+    "regra_boba": {
+     "lugares": 45,
+     "do_setor_financeiro": "menos de 5"
+    }
+   },
+   {
+    "exercicio": 2020,
+    "avaliadas": 544,
+    "do_setor_financeiro": 52,
+    "indice": {
+     "lugares": 55,
+     "do_setor_financeiro": 7
+    },
+    "demora": {
+     "lugares": 55,
+     "do_setor_financeiro": 16
+    },
+    "regra_boba": {
+     "lugares": 55,
+     "do_setor_financeiro": 5
+    }
+   },
+   {
+    "exercicio": 2021,
+    "avaliadas": 598,
+    "do_setor_financeiro": 49,
+    "indice": {
+     "lugares": 60,
+     "do_setor_financeiro": 10
+    },
+    "demora": {
+     "lugares": 60,
+     "do_setor_financeiro": 20
+    },
+    "regra_boba": {
+     "lugares": 60,
+     "do_setor_financeiro": "menos de 5"
+    }
+   },
+   {
+    "exercicio": 2022,
+    "avaliadas": 597,
+    "do_setor_financeiro": 28,
+    "indice": {
+     "lugares": 60,
+     "do_setor_financeiro": 5
+    },
+    "demora": {
+     "lugares": 60,
+     "do_setor_financeiro": "oculto"
+    },
+    "regra_boba": {
+     "lugares": 60,
+     "do_setor_financeiro": "menos de 5"
+    }
+   }
+  ]
+ }
+}
