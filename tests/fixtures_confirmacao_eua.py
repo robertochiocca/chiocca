@@ -32,6 +32,7 @@ def congela(pasta: Path, nome: str = "registro.json", arquivos: Sequence[str] = 
         "pre_registro": {"arquivo": registro.TEXTO_REGISTRADO, "commit_de_registro": COMMIT},
         "python": registro.versao_do_python(),
         "requirements_lock_sha256": registro.sha256_de(registro.LOCK),
+        "minimo_de_companhias": 5,
         "registros_anteriores": {},
         "entradas_versionadas": {},
         "codigo": {c: registro.sha256_de(c) for c in arquivos},

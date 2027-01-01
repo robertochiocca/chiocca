@@ -1,6 +1,6 @@
 # Rascunho do pré-registro da confirmação dos EUA
 
-> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026; atualizado com as decisões de Roberto de 08/12/2026 (seção 10), com as limitações herdadas do estudo registrado (seção 7) e com as decisões de Roberto de 08/12/2026 sobre o código da confirmação (seções 0, 1.1 a 1.3, 2 a 6 e 11 e anexo A); e com as limitações do desfecho e das medidas (seções 7 e 11) e as descrições nos decis de ROA e de crescimento das vendas (seções 1.3 e 11) do plano de Roberto de 09/12/2026; e com as decisões de Roberto de 13/12/2026 sobre a emenda parcial como versão usada e sobre as descrições nos decis de ROA e de crescimento das vendas (seções 1.3 e 7); e com a decisão de Roberto de 14/12/2026 sobre a avaliação do v1 na contagem da emenda parcial e sobre as secundárias dentro dos decis de ROA e de crescimento das vendas, só como descrição (seção 1.3). O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
+> **Rascunho, não registrado: nada aqui está congelado nem carimbado.** Proposto por Claude em 08/12/2026, a pedido de Roberto (07/12/2026), juntando a seção 10 do [laboratório dos EUA](laboratorio-eua.md) e as decisões de Roberto até 07/12/2026; atualizado com as decisões de Roberto de 08/12/2026 (seção 10), com as limitações herdadas do estudo registrado (seção 7) e com as decisões de Roberto de 08/12/2026 sobre o código da confirmação (seções 0, 1.1 a 1.3, 2 a 6 e 11 e anexo A); e com as limitações do desfecho e das medidas (seções 7 e 11) e as descrições nos decis de ROA e de crescimento das vendas (seções 1.3 e 11) do plano de Roberto de 09/12/2026; e com as decisões de Roberto de 13/12/2026 sobre a emenda parcial como versão usada e sobre as descrições nos decis de ROA e de crescimento das vendas (seções 1.3 e 7); e com a decisão de Roberto de 14/12/2026 sobre a avaliação do v1 na contagem da emenda parcial e sobre as secundárias dentro dos decis de ROA e de crescimento das vendas, só como descrição (seção 1.3); e com a decisão de Roberto de 31/12/2026 sobre os arquivos do laboratório que o registro congela (seções 4.1 e 10). O texto, o código e o carimbo só são registrados com a aprovação de Roberto, até 31/03/2027; até lá, este arquivo pode mudar. Não substitui nem muda o [pré-registro do estudo dos EUA](pre-registro-eua.md) (registrado em 24/11/2026) nem o [rascunho registrado dele](pre-registro-eua-rascunho.md). Os números citados vêm dos resultados do laboratório (exploratório, não registrado) e do resultado registrado do estudo dos EUA, e o teste `tests/test_pre_registro_confirmacao_eua.py` confere os que saem de arquivos versionados. A frente dos EUA fica fora do README e do produto. Alerta, não acusação: um 8-K com o item 4.02 é uma declaração de que demonstrações publicadas não valem mais, e nenhum alerta por companhia é publicado.
 
 Base: o [estudo dos EUA](pre-registro-eua.md) (commit de registro `a527b9eca9ab0f087b04f1c97ed737bc63188456`), o [resultado dele](eua-resultado.md), as seções 4, 6, 8 e 10 do [laboratório dos EUA](laboratorio-eua.md) e os resultados do laboratório em `docs/laboratorio/resultados/`.
 
@@ -94,7 +94,7 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 | O v1 (registro do estudo 2 do Brasil) | `docs/estudo_2_codigo_congelado.json` | `dd9b662` | `e2cc43d657370351821c8820218d6e1bb4e6fcbd105888dcbc6e998b0a8f20bf` |
 | O bootstrap por companhia e a DR | `chiocca/v2/estudo2/secundaria.py` | `dd9b662` | `78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329` |
 | A DR dentro dos decis, os decis e a C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `771813d` | `08eddf85c501b0b4b98875af9fc03554dd53def97a4d02b3e3d11d3c34920c72` |
-| A medida (iii) da C1 (logística com o erro por linearização) | `chiocca/laboratorio/eua/poder.py` | `a8e47d2` | `cf8ac7495bd7c4fa04d3584ac04acf37dc1794099eba7c8353bc29f989503ed4` |
+| A medida (iii) da C1 (logística com o erro por linearização) | `chiocca/laboratorio/eua/poder_r2a.py` | `f55b7fc` | `38b7f5c6e45feb1baa79e7dea0748e9d7d41056e09fe926b08c83ca971439867` |
 | O erro do bootstrap que refaz os decis | `chiocca/laboratorio/eua/poder_alerta.py` | `a8e47d2` | `94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25` |
 | O R2a, as tags dele, o alerta por exercício × setor e o Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `3b52f57` | `527b7f2c449028a5d1ba5f6bb4eccd9a595df3f9967010fe4eea42fc14506a1c` |
 | A variante (d) do M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `0dd7115` | `5a87c5c3acfe63fdf440703329fc78ef6e263d773fbfd920bce9b827592b4de4` |
@@ -104,7 +104,44 @@ Cada definição é chamada sem mudar nenhuma linha. Os arquivos do estudo regis
 
 - **As tags:** as do mapa congelado para o v1 (seções 3.1 a 3.1.3 do estudo registrado) e as do R2a no `us_exp_006_v2.py` acima. Nenhuma tag nova entra, nem para cobrir tag que a taxonomia nova troque (seção 5).
 - **A semente:** 20270430, em todo sorteio.
-- **O código da confirmação** (seção 9) entra num registro de SHA-256 próprio, com estes arquivos e com todos os arquivos do laboratório que o cálculo chama e tudo o que eles importam (decisão de Roberto de 08/12/2026), antes do carimbo. A partir do congelamento, esses arquivos do laboratório não mudam, e trabalho novo do laboratório vai para arquivos novos (seção 2 do [laboratório dos EUA](laboratorio-eua.md)).
+- **O código da confirmação** (seção 9) entra num registro de SHA-256 próprio, antes do carimbo, com estes arquivos. Do laboratório, entram só os da seção 4.1. A partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos novos (seção 2 do [laboratório dos EUA](laboratorio-eua.md)).
+
+### 4.1 Os arquivos do laboratório no registro (decisão de Roberto de 31/12/2026)
+
+O registro congela só o que faz a conta, no lugar da regra de 08/12/2026, que congelava tudo o que o cálculo importa. Hoje, o cálculo importa 18 arquivos do laboratório: 10 entram, e 8 saem.
+
+**Os que entram.** Os nove primeiros fazem a conta. O último entra para proteger a reserva.
+
+| Arquivo | O que ele faz |
+| --- | --- |
+| [`eua/us_exp_005.py`](../chiocca/laboratorio/eua/us_exp_005.py) | separa as companhias em dez grupos de dívida, compara dentro de cada grupo e faz a logística da C1 |
+| [`eua/poder_alerta.py`](../chiocca/laboratorio/eua/poder_alerta.py) | refaz os dez grupos em cada sorteio e calcula o erro da comparação |
+| [`eua/poder_sequencial.py`](../chiocca/laboratorio/eua/poder_sequencial.py) | calcula as fronteiras da intermediária e da final |
+| [`eua/poder_r2a.py`](../chiocca/laboratorio/eua/poder_r2a.py) | dá o alerta do R2a, junta as contas da C1 e faz a correção de Holm |
+| [`eua/us_exp_006_v2.py`](../chiocca/laboratorio/eua/us_exp_006_v2.py) | calcula o R2a, o Z'' e o setor de cada companhia |
+| [`eua/us_exp_006.py`](../chiocca/laboratorio/eua/us_exp_006.py) | busca as contas que o Z'' usa |
+| [`eua/us_exp_008.py`](../chiocca/laboratorio/eua/us_exp_008.py) | calcula a C1 e a variante (d) do M-score |
+| [`eua/eua_03.py`](../chiocca/laboratorio/eua/eua_03.py) | lê, nos arquivos da SEC, as contas do Z'' e da variante (d) |
+| [`procedencia.py`](../chiocca/laboratorio/procedencia.py) | confere o SHA-256 de cada arquivo da SEC antes de ele ser lido |
+| [`reserva.py`](../chiocca/laboratorio/reserva.py) | não faz a conta: é o único arquivo do laboratório que abre os dados americanos, e recusa os da reserva |
+
+**Os que saem.** O cálculo só os importa: nenhum deles roda na conta.
+
+| Arquivo | O que ele faz |
+| --- | --- |
+| [`registro.py`](../chiocca/laboratorio/registro.py) | a fila e as fichas dos EUA |
+| [`ficha_br.py`](../chiocca/laboratorio/ficha_br.py) | as fichas do Brasil |
+| [`reserva_br.py`](../chiocca/laboratorio/reserva_br.py) | a reserva do Brasil |
+| [`saida.py`](../chiocca/laboratorio/saida.py) | grava os resultados do laboratório, com a máscara |
+| [`eua/poder.py`](../chiocca/laboratorio/eua/poder.py) | a primeira simulação das chances |
+| [`eua/eua_03_textos.py`](../chiocca/laboratorio/eua/eua_03_textos.py) | os textos do relatório do EUA-03 |
+| [`eua/__init__.py`](../chiocca/laboratorio/eua/__init__.py) | a lista dos experimentos dos EUA e o comando que os roda |
+| [`__init__.py`](../chiocca/laboratorio/__init__.py) | a descrição do pacote |
+
+- **O valor guardado:** a conta tira um só valor de um arquivo que sai, o 5 de `saida.py`. No R2a, os setores com menos de 5 companhias vão juntos para "outros". O registro guarda esse 5, e o programa recusa rodar se ele mudar.
+- **O teste:** `tests/test_confirmacao_eua_inteira.py` roda o comando da leitura de 2025, o da intermediária e o da final com companhias inventadas. Ele falha se outro arquivo do laboratório entrar na conta, ou se um dos nove sair dela.
+- **Como a reserva dos EUA continua protegida:** com o arquivo dela no registro. Sem ele, ela ficaria menos protegida: quem mudasse `reserva.py` poderia abrir os exercícios de 2025 em diante num experimento, e só os testes acusariam, e eles podem mudar no mesmo commit. No registro, qualquer mudança nele faz a confirmação recusar rodar. A trava da própria confirmação (`chiocca/confirmacao_eua/reserva.py`) também entra no registro: ela só abre esses dados depois do registro, do carimbo e da data da seção 8.
+- **O que isso custa:** se um experimento novo dos EUA precisar de outro tipo de leitura, ela vai para um arquivo novo, e o teste das barreiras muda junto. A fila, as fichas, a reserva do Brasil e a gravação dos resultados continuam livres.
 
 ## 5. Regras escritas agora para problemas previsíveis nos dados (e)
 
@@ -162,14 +199,14 @@ O código do estudo dos EUA está congelado (seção 4), e a confirmação o cha
 | 01/05/2030 (quarta) | Leitura anual de 2028 (descrição); trimestres até 2029q2. |
 | 01/05/2031 (quinta) | A final (2025 a 2029): a principal, se não parou, as secundárias com Holm e as descrições; trimestres até 2030q2. |
 
-Até a final, a reserva do laboratório continua: nenhum experimento do laboratório lê os dados reservados.
+Até a final, a reserva do laboratório continua: nenhum experimento do laboratório lê os dados reservados. O arquivo dela entra no registro (seção 4.1).
 
 ## 9. Plano do código da confirmação
 
 ### 9.1 O que já existe e pode ser reaproveitado
 
 - **Do estudo registrado (congelado):** a leitura dos trimestres com o filtro do exercício antes de abrir os números (`estudo.le_trimestre`, que recebe os exercícios como parâmetro), a versão pública no corte (`estudo.versoes`), as empresa-anos (`estudo.empresa_anos`, com a série DFF como parâmetro), os motores (`estudo.motores`), a alavancagem, o episódio (`estudo.episodios`, com a última data como parâmetro), a janela (`estudo.fim_da_janela`) e o desfecho (`estudo.desfecho`), e o bootstrap por companhia do estudo 2.
-- **Do laboratório:** a DR dentro dos decis, os decis e a C1 (`us_exp_005`), a logística com o erro por linearização (`poder`), o erro do bootstrap que refaz os decis (`poder_alerta`), o R2a e o Z'' (`us_exp_006_v2`), a variante (d) (`us_exp_008`), as fronteiras (`poder_sequencial`), Holm (`poder_r2a`), a procedência e o manifesto (`procedencia`), e a reserva (`reserva`), que hoje filtra só até 2024.
+- **Do laboratório:** a DR dentro dos decis, os decis e a C1 (`us_exp_005`), a logística com o erro por linearização (`poder_r2a`), o erro do bootstrap que refaz os decis (`poder_alerta`), o R2a e o Z'' (`us_exp_006_v2`), a variante (d) (`us_exp_008`), as fronteiras (`poder_sequencial`), Holm (`poder_r2a`), a procedência e o manifesto (`procedencia`), e a reserva (`reserva`), que hoje filtra só até 2024.
 
 ### 9.2 O que falta
 
@@ -178,7 +215,7 @@ Até a final, a reserva do laboratório continua: nenhum experimento do laborat�
 3. **Uma reserva por análise:** cada análise só abre os exercícios e as datas dela (por exemplo, na intermediária, os exercícios até 2027 e os 8-K até 30/04/2029) e recusa o resto, com a conferência depois da leitura, como a reserva do laboratório.
 4. **Os downloads datados:** o `submissions.zip`, os trimestres e a DFF baixados só a partir da data da tabela da seção 8 (recusa antes), com o SHA-256 no manifesto.
 5. **A fração de informação, as fronteiras, a correção de escala e a decisão** da principal; Holm na final; as descrições; as contagens das limitações herdadas (seção 7); e o relatório em PT e EN gerado do JSON, com teste.
-6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`. O módulo que gera e confere o registro já existe (`chiocca/confirmacao_eua/registro.py`, decisão de Roberto de 08/12/2026), mas o registro e o teste do congelamento só são gravados no congelamento ([lista de verificação](confirmacao-eua-congelamento.md)). Além do código, o registro guarda o SHA-256 de três arquivos versionados que o cálculo usa (decisão de Roberto de 08/12/2026). O resultado registrado do estudo dos EUA (`docs/eua_resultado.json`) entra porque o cálculo lê dele as empresa-anos planejadas da fração de informação. A simulação sequencial (`docs/laboratorio/resultados/PODER-SEQUENCIAL-v1.json`) entra porque o cálculo lê dela a fração esperada da intermediária. A calibração (`docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json`) entra porque os fatores de escala escritos no código (1,08 e 1,06) saíram dela.
+6. **O registro de SHA-256 da confirmação** e o teste que falha com qualquer mudança, como `tests/test_eua_congelado.py`. O módulo que gera e confere o registro já existe (`chiocca/confirmacao_eua/registro.py`, decisão de Roberto de 08/12/2026), mas o registro e o teste do congelamento só são gravados no congelamento ([lista de verificação](confirmacao-eua-congelamento.md)). Além do código, o registro guarda o SHA-256 de três arquivos versionados que o cálculo usa (decisão de Roberto de 08/12/2026). O resultado registrado do estudo dos EUA (`docs/eua_resultado.json`) entra porque o cálculo lê dele as empresa-anos planejadas da fração de informação. A simulação sequencial (`docs/laboratorio/resultados/PODER-SEQUENCIAL-v1.json`) entra porque o cálculo lê dela a fração esperada da intermediária. A calibração (`docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json`) entra porque os fatores de escala escritos no código (1,08 e 1,06) saíram dela. O registro guarda também o 5 da seção 4.1.
 7. **O comando do cálculo de verdade de cada análise** (`python -m chiocca.confirmacao_eua.comando <análise>`, decisão de Roberto de 08/12/2026): uma análise por vez, pelo nome da tabela da seção 8 (as leituras anuais, a intermediária e a final), que recusa rodar antes do registro, do carimbo e da data da tabela, sem criar o cliente da SEC nem pedir nada, e nunca sobrescreve o JSON de uma análise. A barreira do pacote abre uma exceção só para ele (decisão de Roberto de 08/12/2026): além de `baixar.py`, só o comando chama os downloads, e só pelos módulos `baixar` e `sec`, sem importar nenhum módulo de rede nem abrir dados. Já existe, testado só com dados sintéticos e um cliente falso, e nunca rodou de verdade.
 
 ### 9.3 Como testar só com os dados de 2011 a 2024
@@ -207,6 +244,8 @@ Roberto aceitou, em 08/12/2026, as 12 recomendações de Claude; abaixo, cada de
 12. **As datas:** o código e o texto prontos para a revisão de Roberto até 15/03/2027; o registro, o congelamento e o carimbo até 31/03/2027.
 
 Na mesma data, Roberto pediu a seção 7 (as limitações herdadas do estudo registrado) e o código da confirmação, a começar pela lista da seção 9.2.
+
+Em 31/12/2026, Roberto aprovou que o registro congele, do laboratório, só o que faz a conta, no lugar da regra de 08/12/2026, e mandou que a reserva entre se, sem ela, os dados ficarem menos protegidos. Ela entra (seção 4.1).
 
 ## 11. Referências
 

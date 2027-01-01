@@ -1,6 +1,6 @@
 # Draft of the US confirmation pre-registration
 
-> **Draft, not registered: nothing here is frozen or stamped.** Proposed by Claude on 2026-12-08, at Roberto's request (2026-12-07), bringing together section 10 of the [US lab](us-lab.md) and Roberto's decisions up to 2026-12-07; updated with Roberto's decisions of 2026-12-08 (section 10), with the limitations inherited from the registered study (section 7) and with Roberto's decisions of 2026-12-08 on the confirmation code (sections 0, 1.1 to 1.3, 2 to 6 and 11 and annex A); and with the limitations of the outcome and of the measures (sections 7 and 11) and the descriptions within ROA and sales-growth deciles (sections 1.3 and 11) from Roberto's plan of 2026-12-09; and with Roberto's decisions of 2026-12-13 on the partial amendment as the version used and on the descriptions within ROA and sales-growth deciles (sections 1.3 and 7); and with Roberto's decision of 2026-12-14 on the v1 evaluation in the count of the partial amendment and on the secondary questions within ROA and sales-growth deciles, as description only (section 1.3). The text, the code and the stamp are registered only with Roberto's approval, by 2027-03-31; until then, this file may change. It does not replace or change the [US study pre-registration](us-preregistration.md) (registered on 2026-11-24) or [its registered draft](us-preregistration-draft.md). The numbers quoted come from the lab results (exploratory, not registered) and from the registered US study result, and the test `tests/test_pre_registro_confirmacao_eua.py` checks those that come from versioned files. The US front stays out of the README and the product. An alert, not an accusation: an 8-K with item 4.02 is a statement that published financial statements should no longer be relied on, and no alert by company is published. Portuguese version: [`docs/pre-registro-confirmacao-eua-rascunho.md`](../pre-registro-confirmacao-eua-rascunho.md).
+> **Draft, not registered: nothing here is frozen or stamped.** Proposed by Claude on 2026-12-08, at Roberto's request (2026-12-07), bringing together section 10 of the [US lab](us-lab.md) and Roberto's decisions up to 2026-12-07; updated with Roberto's decisions of 2026-12-08 (section 10), with the limitations inherited from the registered study (section 7) and with Roberto's decisions of 2026-12-08 on the confirmation code (sections 0, 1.1 to 1.3, 2 to 6 and 11 and annex A); and with the limitations of the outcome and of the measures (sections 7 and 11) and the descriptions within ROA and sales-growth deciles (sections 1.3 and 11) from Roberto's plan of 2026-12-09; and with Roberto's decisions of 2026-12-13 on the partial amendment as the version used and on the descriptions within ROA and sales-growth deciles (sections 1.3 and 7); and with Roberto's decision of 2026-12-14 on the v1 evaluation in the count of the partial amendment and on the secondary questions within ROA and sales-growth deciles, as description only (section 1.3); and with Roberto's decision of 2026-12-31 on the laboratory files that the registry freezes (sections 4.1 and 10). The text, the code and the stamp are registered only with Roberto's approval, by 2027-03-31; until then, this file may change. It does not replace or change the [US study pre-registration](us-preregistration.md) (registered on 2026-11-24) or [its registered draft](us-preregistration-draft.md). The numbers quoted come from the lab results (exploratory, not registered) and from the registered US study result, and the test `tests/test_pre_registro_confirmacao_eua.py` checks those that come from versioned files. The US front stays out of the README and the product. An alert, not an accusation: an 8-K with item 4.02 is a statement that published financial statements should no longer be relied on, and no alert by company is published. Portuguese version: [`docs/pre-registro-confirmacao-eua-rascunho.md`](../pre-registro-confirmacao-eua-rascunho.md).
 
 Basis: the [US study](us-preregistration.md) (registration commit `a527b9eca9ab0f087b04f1c97ed737bc63188456`), [its result](us-results.md), sections 4, 6, 8 and 10 of the [US lab](us-lab.md) and the lab results in `docs/laboratorio/resultados/`.
 
@@ -94,7 +94,7 @@ Each definition is called without changing any line. The registered study's file
 | v1 (registry of Brazil's study 2) | `docs/estudo_2_codigo_congelado.json` | `dd9b662` | `e2cc43d657370351821c8820218d6e1bb4e6fcbd105888dcbc6e998b0a8f20bf` |
 | The bootstrap by company and the RD | `chiocca/v2/estudo2/secundaria.py` | `dd9b662` | `78dc24103da04f150112750d2e965371441baa2698334e33f40f876646531329` |
 | The RD within the deciles, the deciles and C1 | `chiocca/laboratorio/eua/us_exp_005.py` | `771813d` | `08eddf85c501b0b4b98875af9fc03554dd53def97a4d02b3e3d11d3c34920c72` |
-| Measure (iii) of C1 (logistic regression with the linearization error) | `chiocca/laboratorio/eua/poder.py` | `a8e47d2` | `cf8ac7495bd7c4fa04d3584ac04acf37dc1794099eba7c8353bc29f989503ed4` |
+| Measure (iii) of C1 (logistic regression with the linearization error) | `chiocca/laboratorio/eua/poder_r2a.py` | `f55b7fc` | `38b7f5c6e45feb1baa79e7dea0748e9d7d41056e09fe926b08c83ca971439867` |
 | The bootstrap error that recomputes the deciles | `chiocca/laboratorio/eua/poder_alerta.py` | `a8e47d2` | `94eb5911d14ccdefcf753ad9ffe1625a8f87526404a7d13614b062efeee0fb25` |
 | R2a, its tags, the fiscal year × sector alert and Z'' | `chiocca/laboratorio/eua/us_exp_006_v2.py` | `3b52f57` | `527b7f2c449028a5d1ba5f6bb4eccd9a595df3f9967010fe4eea42fc14506a1c` |
 | Variant (d) of the M-score | `chiocca/laboratorio/eua/us_exp_008.py` | `0dd7115` | `5a87c5c3acfe63fdf440703329fc78ef6e263d773fbfd920bce9b827592b4de4` |
@@ -104,7 +104,44 @@ Each definition is called without changing any line. The registered study's file
 
 - **The tags:** those of the frozen map for v1 (sections 3.1 to 3.1.3 of the registered study) and those of R2a in `us_exp_006_v2.py` above. No new tag enters, not even to cover a tag that the new taxonomy replaces (section 5).
 - **The seed:** 20270430, in every draw.
-- **The confirmation code** (section 9) goes into a SHA-256 registry of its own, with these files and with all the lab files that the calculation calls and everything they import (Roberto's decision of 2026-12-08), before the stamp. From the freeze on, those lab files do not change, and new lab work goes into new files (section 2 of the [US lab](us-lab.md)).
+- **The confirmation code** (section 9) goes into a SHA-256 registry of its own, before the stamp, with these files. Of the laboratory, only the files of section 4.1 enter. From the freeze on, they do not change, and new lab work goes into new files (section 2 of the [US lab](us-lab.md)).
+
+### 4.1 The laboratory files in the registry (Roberto's decision of 2026-12-31)
+
+The registry freezes only what does the calculation, in place of the rule of 2026-12-08, which froze everything the calculation imports. Today, the calculation imports 18 files of the laboratory: 10 enter, and 8 stay out.
+
+**The ones that enter.** The first nine do the calculation. The last one enters to protect the reserve.
+
+| File | What it does |
+| --- | --- |
+| [`eua/us_exp_005.py`](../../chiocca/laboratorio/eua/us_exp_005.py) | separates the companies into ten debt groups, compares within each group and runs C1's logistic regression |
+| [`eua/poder_alerta.py`](../../chiocca/laboratorio/eua/poder_alerta.py) | redoes the ten groups in each draw and calculates the error of the comparison |
+| [`eua/poder_sequencial.py`](../../chiocca/laboratorio/eua/poder_sequencial.py) | calculates the boundaries of the interim and of the final |
+| [`eua/poder_r2a.py`](../../chiocca/laboratorio/eua/poder_r2a.py) | gives the R2a alert, puts C1's calculation together and makes the Holm correction |
+| [`eua/us_exp_006_v2.py`](../../chiocca/laboratorio/eua/us_exp_006_v2.py) | calculates R2a, Z'' and the sector of each company |
+| [`eua/us_exp_006.py`](../../chiocca/laboratorio/eua/us_exp_006.py) | looks up the accounts that Z'' uses |
+| [`eua/us_exp_008.py`](../../chiocca/laboratorio/eua/us_exp_008.py) | calculates C1 and variant (d) of the M-score |
+| [`eua/eua_03.py`](../../chiocca/laboratorio/eua/eua_03.py) | reads, in the SEC files, the accounts of Z'' and of variant (d) |
+| [`procedencia.py`](../../chiocca/laboratorio/procedencia.py) | checks the SHA-256 of each SEC file before it is read |
+| [`reserva.py`](../../chiocca/laboratorio/reserva.py) | does not do the calculation: it is the only file of the laboratory that opens the US data, and it refuses the reserved ones |
+
+**The ones that stay out.** The calculation only imports them: none of them runs in it.
+
+| File | What it does |
+| --- | --- |
+| [`registro.py`](../../chiocca/laboratorio/registro.py) | the queue and the cards of the US |
+| [`ficha_br.py`](../../chiocca/laboratorio/ficha_br.py) | the cards of Brazil |
+| [`reserva_br.py`](../../chiocca/laboratorio/reserva_br.py) | the reserve of Brazil |
+| [`saida.py`](../../chiocca/laboratorio/saida.py) | writes the results of the laboratory, with the mask |
+| [`eua/poder.py`](../../chiocca/laboratorio/eua/poder.py) | the first simulation of the chances |
+| [`eua/eua_03_textos.py`](../../chiocca/laboratorio/eua/eua_03_textos.py) | the texts of the EUA-03 report |
+| [`eua/__init__.py`](../../chiocca/laboratorio/eua/__init__.py) | the list of the US experiments and the command that runs them |
+| [`__init__.py`](../../chiocca/laboratorio/__init__.py) | the description of the package |
+
+- **The stored value:** the calculation takes a single value from a file that stays out, the 5 of `saida.py`. In R2a, the sectors with fewer than 5 companies go together into "others". The registry stores that 5, and the program refuses to run if it changes.
+- **The test:** `tests/test_confirmacao_eua_inteira.py` runs the command of the 2025 reading, of the interim and of the final with made-up companies. It fails if another file of the laboratory enters the calculation, or if one of the nine leaves it.
+- **How the US reserve stays protected:** with its file in the registry. Without it, the reserve would be less protected: whoever changed `reserva.py` could open the fiscal years from 2025 on in an experiment, and only the tests would show it, and they can change in the same commit. In the registry, any change to it makes the confirmation refuse to run. The lock of the confirmation itself (`chiocca/confirmacao_eua/reserva.py`) enters the registry too: it opens those data only after the registration, the stamp and the date of section 8.
+- **What this costs:** if a new US experiment needs another kind of reading, it goes into a new file, and the barrier test changes with it. The queue, the cards, the reserve of Brazil and the writing of the results stay free.
 
 ## 5. Rules written now for foreseeable data problems (e)
 
@@ -162,14 +199,14 @@ The US study code is frozen (section 4), and the confirmation calls it without c
 | 2030-05-01 (Wednesday) | 2028 annual reading (description); quarters up to 2029q2. |
 | 2031-05-01 (Thursday) | The final (2025 to 2029): the main question, if it did not stop, the secondary questions with Holm and the descriptions; quarters up to 2030q2. |
 
-Until the final, the lab reserve stays in force: no lab experiment reads the reserved data.
+Until the final, the lab reserve stays in force: no lab experiment reads the reserved data. Its file enters the registry (section 4.1).
 
 ## 9. Plan for the confirmation code
 
 ### 9.1 What already exists and can be reused
 
 - **From the registered study (frozen):** reading the quarters with the fiscal-year filter before opening the numbers (`estudo.le_trimestre`, which takes the fiscal years as a parameter), the public version at the cutoff (`estudo.versoes`), the company-years (`estudo.empresa_anos`, with the DFF series as a parameter), the engines (`estudo.motores`), leverage, the episode (`estudo.episodios`, with the last date as a parameter), the window (`estudo.fim_da_janela`) and the outcome (`estudo.desfecho`), and study 2's bootstrap by company.
-- **From the lab:** the RD within the deciles, the deciles and C1 (`us_exp_005`), the logistic regression with the linearization error (`poder`), the bootstrap error that recomputes the deciles (`poder_alerta`), R2a and Z'' (`us_exp_006_v2`), variant (d) (`us_exp_008`), the boundaries (`poder_sequencial`), Holm (`poder_r2a`), provenance and the manifest (`procedencia`), and the reserve (`reserva`), which today filters only up to 2024.
+- **From the lab:** the RD within the deciles, the deciles and C1 (`us_exp_005`), the logistic regression with the linearization error (`poder_r2a`), the bootstrap error that recomputes the deciles (`poder_alerta`), R2a and Z'' (`us_exp_006_v2`), variant (d) (`us_exp_008`), the boundaries (`poder_sequencial`), Holm (`poder_r2a`), provenance and the manifest (`procedencia`), and the reserve (`reserva`), which today filters only up to 2024.
 
 ### 9.2 What is missing
 
@@ -178,7 +215,7 @@ Until the final, the lab reserve stays in force: no lab experiment reads the res
 3. **A reserve per analysis:** each analysis opens only its own fiscal years and dates (for example, at the interim, the fiscal years up to 2027 and the 8-Ks up to 2029-04-30) and refuses the rest, with the check after reading, like the lab reserve.
 4. **Dated downloads:** `submissions.zip`, the quarters and DFF downloaded only from the date in the table of section 8 (refused before), with the SHA-256 in the manifest.
 5. **The information fraction, the boundaries, the scale correction and the decision** of the main question; Holm at the final; the descriptions; the counts of the inherited limitations (section 7); and the PT and EN report generated from the JSON, with a test.
-6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`. The module that generates and checks the registry already exists (`chiocca/confirmacao_eua/registro.py`, Roberto's decision of 2026-12-08), but the registry and the freeze test are written only at the freeze ([checklist](us-confirmation-freeze-checklist.md)). Besides the code, the registry keeps the SHA-256 of three versioned files that the calculation uses (Roberto's decision of 2026-12-08). The US study's registered result (`docs/eua_resultado.json`) enters because the calculation reads from it the planned company-years of the information fraction. The sequential simulation (`docs/laboratorio/resultados/PODER-SEQUENCIAL-v1.json`) enters because the calculation reads from it the interim's expected fraction. The calibration (`docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json`) enters because the scale factors written in the code (1.08 and 1.06) came from it.
+6. **The confirmation's SHA-256 registry** and the test that fails on any change, like `tests/test_eua_congelado.py`. The module that generates and checks the registry already exists (`chiocca/confirmacao_eua/registro.py`, Roberto's decision of 2026-12-08), but the registry and the freeze test are written only at the freeze ([checklist](us-confirmation-freeze-checklist.md)). Besides the code, the registry keeps the SHA-256 of three versioned files that the calculation uses (Roberto's decision of 2026-12-08). The US study's registered result (`docs/eua_resultado.json`) enters because the calculation reads from it the planned company-years of the information fraction. The sequential simulation (`docs/laboratorio/resultados/PODER-SEQUENCIAL-v1.json`) enters because the calculation reads from it the interim's expected fraction. The calibration (`docs/laboratorio/resultados/PODER-CALIBRACAO-v1.json`) enters because the scale factors written in the code (1.08 and 1.06) came from it. The registry also stores the 5 of section 4.1.
 7. **The command for the real calculation of each analysis** (`python -m chiocca.confirmacao_eua.comando <analysis>`, Roberto's decision of 2026-12-08): one analysis at a time, by the name in the section 8 table (the annual readings, the interim and the final), which refuses to run before the registration, the stamp and the table date, without creating the SEC client or requesting anything, and never overwrites an analysis's JSON. The package barrier makes an exception for it alone (Roberto's decision of 2026-12-08): besides `baixar.py`, only the command calls the downloads, and only through the `baixar` and `sec` modules, without importing any network module or opening any data. It already exists, tested only with synthetic data and a fake client, and has never run for real.
 
 ### 9.3 How to test it with 2011 to 2024 data only
@@ -207,6 +244,8 @@ On 2026-12-08, Roberto accepted Claude's 12 recommendations; below, each decisio
 12. **The dates:** the code and the text ready for Roberto's review by 2027-03-15; the registration, the freeze and the stamp by 2027-03-31.
 
 On the same date, Roberto asked for section 7 (the limitations inherited from the registered study) and for the confirmation code, starting with the list in section 9.2.
+
+On 2026-12-31, Roberto approved that the registry freezes, of the laboratory, only what does the calculation, in place of the rule of 2026-12-08, and ordered that the reserve enters if, without it, the data would be less protected. It enters (section 4.1).
 
 ## 11. References
 

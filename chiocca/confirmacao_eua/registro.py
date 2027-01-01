@@ -7,9 +7,13 @@ carimbado antes de 31/03/2027 e da aprovação de Roberto. O registro guarda, co
 - `pre_registro`: o texto registrado em PT e o hash do commit de registro;
 - `congelado_em`, `prazo` (31/03/2027) e `primeira_leitura` (a data da primeira análise, `analises.ANALISES`);
 - `python` e `requirements_lock_sha256`;
-- `codigo`: o fecho dos imports do comando do cálculo (`chiocca.confirmacao_eua.comando`, que importa o cálculo,
-  os downloads e o relatório), medido num processo novo, mais este módulo; o `chiocca/v2/lacre.py` entra
-  sem o bloco da abertura, como nos registros anteriores (`sha256_registrado`, pelo registro do estudo dos EUA);
+- `codigo`: o que o comando do cálculo importa (`chiocca.confirmacao_eua.comando`, que importa o cálculo, os downloads
+  e o relatório), medido num processo novo, mais este módulo; o `chiocca/v2/lacre.py` entra sem o bloco da abertura,
+  como nos registros anteriores (`sha256_registrado`, pelo registro do estudo dos EUA). Do laboratório, só entram os
+  arquivos que fazem a conta (`DA_CONTA`, decisão de Roberto de 31/12/2026) e a reserva dele. Ela não faz a conta, mas
+  é o único arquivo do laboratório que abre os dados americanos: no registro, se ela mudar, a confirmação recusa rodar;
+- `minimo_de_companhias`: o único valor que a conta tira de um arquivo do laboratório fora do registro, o 5 de
+  `chiocca/laboratorio/saida.py`: no R2a, os setores com menos companhias do que isso vão juntos para "outros";
 - `entradas_versionadas`: os arquivos versionados que o cálculo lê ou que a seção 4 do texto cita: a referência de
   cobertura de 2020 a 2024, o manifesto do estudo (decisão de Roberto de 08/12/2026), o resultado registrado do estudo
   dos EUA (as planejadas), a simulação sequencial (a fração esperada) e a calibração (os fatores de escala);
@@ -46,6 +50,7 @@ from typing import Any
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import analises
 from chiocca.eua import registro as registro_dos_eua
+from chiocca.laboratorio import saida
 
 REGISTRO = RAIZ / "docs" / "confirmacao_eua_codigo_congelado.json"  # ainda não existe: só no congelamento
 CARIMBO = RAIZ / "docs" / "carimbos" / "confirmacao-eua-registro.txt"  # ainda não existe: só no congelamento
@@ -57,6 +62,11 @@ PRAZO = "2027-03-31"
 PRIMEIRA_LEITURA = min(a.data_do_calculo for a in analises.ANALISES.values()).isoformat()
 MODULOS = ("chiocca.confirmacao_eua.comando",)  # importa o cálculo, os downloads e o relatório
 ESTE_MODULO = "chiocca/confirmacao_eua/registro.py"
+LABORATORIO = "chiocca/laboratorio/"
+DA_CONTA = tuple(f"{LABORATORIO}{a}.py" for a in (
+    "eua/us_exp_005", "eua/poder_alerta", "eua/poder_sequencial", "eua/poder_r2a", "eua/us_exp_006_v2",
+    "eua/us_exp_006", "eua/us_exp_008", "eua/eua_03", "procedencia"))  # fmt: skip
+DO_LABORATORIO = (*DA_CONTA, f"{LABORATORIO}reserva.py")
 ENTRADAS = (
     "docs/confirmacao_eua_referencia_cobertura.json",
     "data/eua_manifesto.csv",
@@ -85,8 +95,8 @@ def sha256_de(caminho: str, raiz: Path = RAIZ) -> str:
     return hashlib.sha256((raiz / caminho).read_bytes()).hexdigest()
 
 
-def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
-    """Os arquivos do pacote chiocca carregados ao importar os módulos, num processo novo, mais este módulo."""
+def importados(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> set[str]:
+    """Os arquivos do pacote chiocca carregados ao importar os módulos, num processo novo."""
     codigo = (
         "import sys\n"
         f"for m in {list(modulos)!r}: __import__(m)\n"
@@ -94,9 +104,15 @@ def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
         "    f = getattr(m, '__file__', None)\n"
         "    if n == 'chiocca' or n.startswith('chiocca.'): print(f)\n"
     )
-    saida = subprocess.run([sys.executable, "-c", codigo], cwd=raiz, capture_output=True, text=True, check=True)
-    arquivos = {Path(x).resolve().relative_to(raiz.resolve()).as_posix() for x in saida.stdout.split()}
-    return sorted(arquivos | {ESTE_MODULO})
+    feito = subprocess.run([sys.executable, "-c", codigo], cwd=raiz, capture_output=True, text=True, check=True)
+    return {Path(x).resolve().relative_to(raiz.resolve()).as_posix() for x in feito.stdout.split()}
+
+
+def fecho(modulos: Sequence[str] = MODULOS, raiz: Path = RAIZ) -> list[str]:
+    """O código do registro: os importados, menos os do laboratório fora de `DO_LABORATORIO`, mais este módulo."""
+    arquivos = importados(modulos, raiz)
+    fora = {a for a in arquivos if a.startswith(LABORATORIO)} - set(DO_LABORATORIO)
+    return sorted(arquivos - fora | {ESTE_MODULO})
 
 
 def versao_do_python() -> str:
@@ -124,6 +140,7 @@ def calcular(
         "primeira_leitura": PRIMEIRA_LEITURA,
         "python": versao_do_python(),
         "requirements_lock_sha256": sha256_de(LOCK, raiz),
+        "minimo_de_companhias": saida.MINIMO_DE_COMPANHIAS,
         "registros_anteriores": {c: sha256_de(c, raiz) for c in REGISTROS_ANTERIORES},
         "entradas_versionadas": {c: sha256_de(c, raiz) for c in ENTRADAS},
         "codigo": {c: sha256_de(c, raiz) for c in arquivos},
@@ -194,8 +211,9 @@ def grava(r: Mapping[str, Any], destino: Path = REGISTRO, raiz: Path = RAIZ) -> 
 
 
 def confere(registro: Path = REGISTRO, raiz: Path = RAIZ) -> dict[str, Any]:
-    """O registro gravado tem de existir, o Python tem de ser o dele, e cada arquivo registrado (o código, as entradas,
-    os registros anteriores e o lock) tem de ter o SHA-256 gravado. Devolve o registro."""
+    """O registro gravado tem de existir, o Python e o mínimo de companhias têm de ser os dele, e cada arquivo
+    registrado (o código, as entradas, os registros anteriores e o lock) tem de ter o SHA-256 gravado. Devolve o
+    registro."""
     if not registro.exists():
         raise SystemExit(f"registro da confirmação: o código ainda não foi congelado (sem {registro.name})")
     r: dict[str, Any] = json.loads(registro.read_text(encoding="utf-8"))
@@ -203,6 +221,7 @@ def confere(registro: Path = REGISTRO, raiz: Path = RAIZ) -> dict[str, Any]:
         "pre_registro",
         "python",
         "requirements_lock_sha256",
+        "minimo_de_companhias",
         "registros_anteriores",
         "entradas_versionadas",
         "codigo",
@@ -211,6 +230,11 @@ def confere(registro: Path = REGISTRO, raiz: Path = RAIZ) -> dict[str, Any]:
         raise SystemExit(f"registro da confirmação: registro incompleto, sem {sorted(campos - set(r))}")
     if r["python"] != versao_do_python():
         raise SystemExit(f"registro da confirmação: o cálculo usa o Python {r['python']} (registro de congelamento)")
+    if (minimo := r["minimo_de_companhias"]) != saida.MINIMO_DE_COMPANHIAS:
+        raise SystemExit(
+            f"registro da confirmação: o mínimo de companhias do registro é {minimo}, e o de hoje, "
+            f"{saida.MINIMO_DE_COMPANHIAS} (chiocca/laboratorio/saida.py)"
+        )
     arquivos = {**arquivos_registrados(r), LOCK: r["requirements_lock_sha256"]}
     faltam = sorted(c for c in arquivos if not (raiz / c).is_file())
     diferentes = sorted(c for c in set(arquivos) - set(faltam) if sha256_de(c, raiz) != arquivos[c])

@@ -217,7 +217,7 @@ def test_os_dois_programas_existem_sem_registro_e_o_ensaio_deu_igual(lang: str) 
 @IDIOMAS
 def test_os_arquivos_do_laboratorio_que_serao_congelados(lang: str) -> None:
     """Os que fazem a conta, um por linha, com o programa que usa cada um. Os que só são importados ficam livres neste
-    registro, mas não no da confirmação dos EUA."""
+    registro; o da confirmação dos EUA congela seis deles, e deixa livres a fila, as fichas e a reserva do Brasil."""
     secao, sim = _secao(lang, 11), {"pt": "sim", "en": "yes"}[lang]
     assert not [f for f in CONGELADOS[lang] if f not in secao]
     linhas = re.findall(r"^\| \[`\S+`\]\((?:\.\./)+(\S+)\) \|[^|]+\| (\w+) \| (\w+) \|$", secao, re.M)
@@ -235,6 +235,9 @@ def test_os_arquivos_do_laboratorio_que_serao_congelados(lang: str) -> None:
     }  # fmt: skip
     assert not [f for f in frases[lang] if f not in secao]
     assert set(registro.DO_LABORATORIO) & dos_eua == {a for a in registro.DO_LABORATORIO if "/eua/" in a}
+    nos_dois = {registro.LABORATORIO + a for a in ("registro.py", "ficha_br.py", "reserva_br.py", "saida.py")}
+    assert nos_dois <= livres - dos_eua
+    assert {"pt": "ficam livres nos dois", "en": "stay free in both"}[lang] in secao
     # e a seção 13 já não a espera
     decidido = {
         "pt": "aprovou a exceção do laboratório, só para os arquivos que fazem a conta (seção 11)",

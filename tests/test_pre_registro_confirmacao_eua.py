@@ -461,6 +461,49 @@ LISTA = {
 }
 
 
+@pytest.mark.parametrize("lingua", ["pt", "en"])
+def test_os_arquivos_do_laboratorio_que_entram_no_registro_e_os_que_saem(lingua: str) -> None:
+    """Decisão de Roberto de 31/12/2026: do laboratório, o registro congela só o que faz a conta, e a reserva entra pela
+    proteção. As duas listas da seção 4.1 são as do código, e os números e o valor guardado também."""
+    from chiocca.confirmacao_eua import registro
+    from chiocca.laboratorio import saida
+
+    texto, lista = _textos()[lingua], LISTA[lingua].read_text(encoding="utf-8")
+    secao = texto[texto.index("### 4.1 ") : texto.index("## 5. ")]
+    linhas = re.findall(r"^\| \[`(\S+)`\]\((?:\.\./)+(\S+)\) \| [^|]+ \|$", secao, re.M)
+    arquivos = [link for _, link in linhas]
+    assert arquivos == [registro.LABORATORIO + nome for nome, _ in linhas]
+    importados = {a for a in registro.importados() if a.startswith(registro.LABORATORIO)}
+    entram, total = len(registro.DO_LABORATORIO), len(importados)
+    assert arquivos[:entram] == list(registro.DO_LABORATORIO)
+    assert len(arquivos) == total and set(arquivos) == importados
+    minimo = saida.MINIMO_DE_COMPANHIAS
+    frases = {
+        "pt": (
+            f"importa {total} arquivos do laboratório: {entram} entram, e {total - entram} saem",
+            "no lugar da regra de 08/12/2026",
+            f"o {minimo} de `saida.py`",
+            f"menos de {minimo} companhias",
+            "Sem ele, ela ficaria menos protegida",
+        ),
+        "en": (
+            f"imports {total} files of the laboratory: {entram} enter, and {total - entram} stay out",
+            "in place of the rule of 2026-12-08",
+            f"the {minimo} of `saida.py`",
+            f"fewer than {minimo} companies",
+            "Without it, the reserve would be less protected",
+        ),
+    }[lingua]
+    assert not [f for f in (*frases, "`tests/test_confirmacao_eua_inteira.py`") if f not in secao]
+    # a decisão, com a data, também na seção 10 e no aviso do começo; e a lista do congelamento aponta para a 4.1
+    data = {"pt": "31/12/2026", "en": "2026-12-31"}[lingua]
+    assert data in _secao(texto, "## 10. ") and data in texto.splitlines()[2]
+    fora = {"pt": "**oito arquivos do laboratório que o cálculo só importa**",
+            "en": "**eight files of the laboratory that the calculation only imports**"}[lingua]  # fmt: skip
+    assert total - entram == 8 and fora in lista and "| `minimo_de_companhias` |" in lista and data in lista
+    assert {"pt": "seção 4.1", "en": "section 4.1"}[lingua] in lista
+
+
 def test_lista_de_verificacao_do_congelamento() -> None:
     """A lista de verificação do congelamento (pedido de 08/12/2026, item 4) cita os caminhos e as datas que o código
     usa, e nada foi gerado nem carimbado: o registro e o carimbo dele ainda não existem."""

@@ -2,8 +2,8 @@
 dele o importa; nada dele aparece no README, no site ou na API; só a reserva abre os dados americanos; nenhum módulo
 baixa nada; só a saída grava; o repositório privado nunca no GitHub Actions nem no CI; e os arquivos do laboratório
 ficam fora dos registros, exceto os que o registro da confirmação dos EUA congela, que, a partir do congelamento, não
-mudam (decisão de Roberto de 08/12/2026), e os oito que fazem a conta dos dois braços do Brasil, no dia do registro
-deles (decisão de Roberto de 29/12/2026)."""
+mudam (decisões de Roberto de 08/12/2026 e de 31/12/2026: os nove que fazem a conta dela e a reserva), e os oito que
+fazem a conta dos dois braços do Brasil, no dia do registro deles (decisão de Roberto de 29/12/2026)."""
 
 from __future__ import annotations
 
@@ -157,6 +157,12 @@ REGRA_DOS_REGISTROS = {
     "docs/en/us-lab.md": "the lab's files stay outside the registries, except those that the confirmation registry "
     "freezes; from the freeze on, they do not change, and new lab work goes into new files",
 }
+SO_A_CONTA = {  # decisão de Roberto de 31/12/2026
+    "docs/laboratorio-eua.md": "o registro de SHA-256 da confirmação dos EUA inclui, do laboratório, só os arquivos "
+    "que fazem a conta e a reserva",
+    "docs/en/us-lab.md": "the US confirmation's SHA-256 registry includes, of the laboratory, only the files that do "
+    "the calculation and the reserve",
+}
 REGRA_DOS_DOIS_BRACOS = {
     "docs/laboratorio-eua.md": "no dia do registro dos dois braços do Brasil, são congelados também os oito arquivos "
     "que fazem a conta deles, e nenhum outro",
@@ -189,13 +195,15 @@ def _do_laboratorio(registro: object) -> set[str]:
 
 def test_fora_dos_registros_exceto_os_da_confirmacao_e_os_dos_dois_bracos() -> None:
     """Regra de Roberto de 08/12/2026: os arquivos do laboratório ficam fora dos registros, exceto os que o registro da
-    confirmação congela; a partir do congelamento, eles não mudam, e trabalho novo do laboratório vai para arquivos
-    novos. A segunda exceção é de 29/12/2026: o registro dos dois braços do Brasil, só com os arquivos que fazem a conta
-    deles. Nenhum outro registro em docs/ cita o laboratório; estes dois, quando existirem, só com o SHA-256 de hoje."""
+    confirmação congela (desde 31/12/2026, só os que fazem a conta dela e a reserva); a partir do congelamento, eles não
+    mudam, e trabalho novo do laboratório vai para arquivos novos. A segunda exceção é de 29/12/2026: o registro dos
+    dois braços do Brasil, só com os arquivos que fazem a conta deles. Nenhum outro registro em docs/ cita o
+    laboratório; estes dois, quando existirem, só com o SHA-256 de hoje."""
+    from chiocca.confirmacao_eua import registro as da_confirmacao
     from chiocca.confirmacao_eua import reserva
     from chiocca.dois_bracos import registro as dois_bracos
 
-    for regra in (REGRA_DOS_REGISTROS, REGRA_DOS_DOIS_BRACOS):
+    for regra in (REGRA_DOS_REGISTROS, SO_A_CONTA, REGRA_DOS_DOIS_BRACOS):
         for caminho, frase in regra.items():
             texto = (RAIZ / caminho).read_text(encoding="utf-8").replace("**", "")
             assert frase.casefold() in texto.casefold(), caminho
@@ -208,10 +216,9 @@ def test_fora_dos_registros_exceto_os_da_confirmacao_e_os_dos_dois_bracos() -> N
         texto = (RAIZ / r).read_text(encoding="utf-8")
         json.loads(texto)
         assert "laboratorio" not in texto, r
-    if reserva.REGISTRO.exists():  # só depois do congelamento (até 31/03/2027, com a aprovação de Roberto)
-        _do_laboratorio(json.loads(reserva.REGISTRO.read_text(encoding="utf-8")))
-    # o dos dois braços, como ele sairia hoje e como estiver depois da aprovação de Roberto
-    os_oito = set(dois_bracos.DO_LABORATORIO)
-    assert _do_laboratorio({c: dois_bracos.sha256_de(c) for c in dois_bracos.fecho()}) == os_oito
-    if dois_bracos.REGISTRO.exists():
-        assert _do_laboratorio(json.loads(dois_bracos.REGISTRO.read_text(encoding="utf-8"))) == os_oito
+    # os dois, como sairiam hoje e como estiverem depois da aprovação de Roberto
+    for modulo in (da_confirmacao, dois_bracos):
+        congelados = set(modulo.DO_LABORATORIO)
+        assert _do_laboratorio({c: modulo.sha256_de(c) for c in modulo.fecho()}) == congelados
+        if modulo.REGISTRO.exists():
+            assert _do_laboratorio(json.loads(modulo.REGISTRO.read_text(encoding="utf-8"))) == congelados

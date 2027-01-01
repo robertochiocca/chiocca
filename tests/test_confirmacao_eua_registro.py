@@ -20,6 +20,7 @@ import pytest
 
 from chiocca.base import RAIZ
 from chiocca.confirmacao_eua import registro
+from chiocca.laboratorio import saida
 from chiocca.v2.estudo2.registro import LACRE, sha256_registrado
 from tests import fixtures_confirmacao_eua
 
@@ -68,6 +69,7 @@ def test_registro_calculado_a_mao_numa_arvore_sintetica(tmp_path: Path) -> None:
         "primeira_leitura": "2027-05-03",
         "python": f"{sys.version_info[0]}.{sys.version_info[1]}",
         "requirements_lock_sha256": _h(b"pacote==1\n"),
+        "minimo_de_companhias": 5,
         "registros_anteriores": {c: _h(conteudo[c]) for c in registro.REGISTROS_ANTERIORES},
         "entradas_versionadas": {c: _h(f"entrada {i}\n".encode()) for i, c in enumerate(registro.ENTRADAS)},
         "codigo": {"chiocca/x.py": _h(b"x = 1\n"), "chiocca/y.py": _h(b"y = 2\n")},
@@ -173,13 +175,35 @@ def test_confere_o_registro_gravado(tmp_path: Path) -> None:
         registro.confere(destino, raiz)
 
 
+def test_o_registro_guarda_e_confere_o_minimo_de_companhias(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """O R2a junta em "outros" os setores com menos de 5 companhias. Esse 5 é o único valor que a conta tira de um
+    arquivo do laboratório que fica fora do registro."""
+    raiz, commit = _repositorio(tmp_path, texto_registrado=True)
+    destino = raiz / "docs" / "registro.json"
+    registro.grava(registro.calcular(commit, "2027-03-20", raiz=raiz, codigo=CODIGO), destino, raiz)
+    registro.confere(destino, raiz)
+    monkeypatch.setattr(saida, "MINIMO_DE_COMPANHIAS", 3)
+    with pytest.raises(SystemExit, match="mínimo de companhias do registro é 5, e o de hoje, 3"):
+        registro.confere(destino, raiz)
+
+
+def test_do_laboratorio_so_entra_o_que_faz_a_conta_e_a_reserva() -> None:
+    """Decisão de Roberto de 31/12/2026. Os que fazem a conta são medidos em tests/test_confirmacao_eua_inteira.py."""
+    da_conta = {f"chiocca/laboratorio/eua/{m}.py" for m in ("eua_03", "poder_alerta", "poder_r2a", "poder_sequencial")}
+    da_conta |= {f"chiocca/laboratorio/eua/{m}.py" for m in ("us_exp_005", "us_exp_006", "us_exp_006_v2")}
+    da_conta |= {"chiocca/laboratorio/eua/us_exp_008.py", "chiocca/laboratorio/procedencia.py"}
+    assert set(registro.DA_CONTA) == da_conta and len(registro.DA_CONTA) == len(da_conta)
+    assert registro.DO_LABORATORIO == (*registro.DA_CONTA, "chiocca/laboratorio/reserva.py")
+    importados, codigo = registro.importados(), set(registro.fecho())
+    ficam = {c for c in importados if not c.startswith(registro.LABORATORIO)} | set(registro.DO_LABORATORIO)
+    assert set(registro.DO_LABORATORIO) <= importados and codigo == ficam | {registro.ESTE_MODULO}
+
+
 def test_fecho_do_calculo_no_repositorio() -> None:
     codigo = set(registro.fecho())
     confirmacao = {f"chiocca/confirmacao_eua/{m}.py" for m in ("__init__", "analises", "baixar", "calculo", "decisao")}
     confirmacao |= {f"chiocca/confirmacao_eua/{m}.py" for m in ("comando", "entregas", "registro", "relatorio")}
     confirmacao.add("chiocca/confirmacao_eua/reserva.py")
-    laboratorio = {f"chiocca/laboratorio/eua/{m}.py" for m in ("us_exp_005", "us_exp_006_v2", "us_exp_008", "poder")}
-    laboratorio |= {f"chiocca/laboratorio/eua/{m}.py" for m in ("poder_alerta", "poder_sequencial", "poder_r2a")}
     estudo = {
         "chiocca/eua/estudo.py",
         "chiocca/eua/mapa.py",
@@ -187,7 +211,7 @@ def test_fecho_do_calculo_no_repositorio() -> None:
         "chiocca/eua/emenda_parcial.py",  # a contagem da emenda parcial (EUA-19), decisão de Roberto de 13/12/2026
         "chiocca/v2/estudo2/secundaria.py",
     }
-    assert confirmacao | laboratorio | estudo | {LACRE} <= codigo
+    assert confirmacao | estudo | {LACRE} <= codigo
     assert "chiocca/eua/contagem_eua_19.py" not in codigo  # o dimensionamento de 2011 a 2024 fica fora
     assert "chiocca/confirmacao_eua/ensaio.py" not in codigo and not any(c.startswith("tests/") for c in codigo)
 
