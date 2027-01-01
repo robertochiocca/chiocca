@@ -170,7 +170,7 @@ def calcula(fontes: Fontes, exercicio: int, serie_do_cdi: Path, hoje: date) -> t
     taxas = taxas_do_cdi(serie_do_cdi, s.dt_refer[com_sinais])
     s = pd.concat([com_o_cdi(s[com_sinais], taxas), s[~com_sinais]]).loc[s.index]
     s, _ = sinais_amostra.alertas(s)
-    for col in ("versao", "ultima_versao", "num_doc"):
+    for col in ("versao", "ultima_versao", "num_doc", "setor"):  # o setor, o do corte, só para a descrição da leitura
         s[col] = meta[col].values
     s = s.assign(codigo=s.cd_cvm.astype(int)).sort_values(["codigo", "dt_refer"], kind="stable", ignore_index=True)
 
@@ -290,12 +290,12 @@ def _de_novo(exercicio: int, dados_brutos: Path, privados: Path, hoje: date) -> 
     return feita, r["sha256"]
 
 
-def refaz(exercicio: int, dados_brutos: Path, privados: Path, hoje: date) -> bytes:
-    """O arquivo da lista registrada, refeito; se o SHA-256 não for o registrado, a leitura para aqui."""
+def refaz(exercicio: int, dados_brutos: Path, privados: Path, hoje: date) -> Feita:
+    """A lista registrada, refeita; se o SHA-256 do arquivo não for o registrado, a leitura para aqui."""
     feita, esperado = _de_novo(exercicio, dados_brutos, privados, hoje)
     if feita.sha256 != esperado:
         raise _para(f"a lista de {exercicio} refeita não é o registrado; nada é cruzado")
-    return feita.conteudo
+    return feita
 
 
 def sem_mudanca_local(*caminhos: str) -> None:

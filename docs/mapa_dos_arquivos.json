@@ -1887,6 +1887,7 @@
   "chiocca/confirmacao_eua/registro.py",
   "chiocca/confirmacao_eua/relatorio.py",
   "chiocca/dados.py",
+  "chiocca/dois_bracos/contagem_do_setor.py",
   "chiocca/dois_bracos/copias.py",
   "chiocca/dois_bracos/ensaio.py",
   "chiocca/dois_bracos/guarda.py",

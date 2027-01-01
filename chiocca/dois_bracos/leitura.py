@@ -44,11 +44,12 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from chiocca import base
 from chiocca.corte import data_corte
-from chiocca.dois_bracos import abertura, copias, lista, registro
+from chiocca.dois_bracos import abertura, copias, lista, registro, setor_financeiro
 from chiocca.laboratorio.brasil import br_exp_002 as e2
 from chiocca.laboratorio.brasil import br_exp_003 as e3
 from chiocca.laboratorio.brasil import medida_unica as mu
@@ -64,6 +65,7 @@ IDENTIFICACAO = [*CHAVE, "data_corte", "versao"]  # o que os dois primeiros pass
 DO_ANO, DE_UM_TRIMESTRE = "do_ano", "de_um_trimestre"  # os dois conjuntos da regra dos motivos
 CONJUNTOS = (DO_ANO, DE_UM_TRIMESTRE)
 CORRECAO, DA_PARA_VER = lista.PLANO.desfecho, lista.PLANO.com_a_medida
+DO_SETOR = setor_financeiro.COLUNA
 CONDICOES = ("1_dentro_dos_decis", "2_acima_da_regra_boba", "3_acima_do_historico")
 NOMES = NAO_APARECEU, APARECEU, VENCEU = "nao_apareceu_ligacao", "apareceu_ligacao", "venceu"  # do menor para o maior
 
@@ -80,12 +82,18 @@ def _para(texto: str) -> SystemExit:
 
 def das_listas(exercicios: Iterable[int], dados_brutos: Path, privados: Path, hoje: date
                ) -> tuple[pd.DataFrame, list[int]]:  # fmt: skip
-    """As listas registradas, refeitas e conferidas, e os exercícios sem lista, que saem dos dois braços."""
+    """As listas registradas, refeitas e conferidas, e os exercícios sem lista, que saem dos dois braços. Com cada
+    avaliada vem se ela é do setor financeiro, pelo setor que o programa da lista leu no corte: ele não está no arquivo
+    e só serve à descrição sem esse grupo."""
     feitas = lista.registradas()
     com = [a for a in exercicios if str(a) in feitas]
     if not com:
         raise _para("nenhuma lista está registrada")
-    lidas = [lista.le(lista.refaz(a, dados_brutos, privados, hoje)) for a in com]
+    lidas = []
+    for a in com:
+        refeita = lista.refaz(a, dados_brutos, privados, hoje)
+        do_setor = [setor_financeiro.e_do_setor(x) for x in refeita.avaliadas.setor]
+        lidas.append(lista.le(refeita.conteudo).assign(**{DO_SETOR: do_setor}))
     return pd.concat(lidas, ignore_index=True), [a for a in exercicios if a not in com]
 
 
@@ -327,10 +335,15 @@ def nome_final(*nomes: str) -> str:
     return max(nomes, key=NOMES.index)
 
 
+def _em_ordem(t: pd.DataFrame) -> pd.DataFrame:
+    """Na ordem do código e da data, que as contas do laboratório pedem."""
+    return t.assign(codigo=t.cd_cvm.astype(int)).sort_values(["codigo", "dt_refer"], ignore_index=True)
+
+
 def mede(t: pd.DataFrame, exercicios: Sequence[int]) -> dict[str, dict[str, Any]]:
     """Cada braço, com a lista gravada, contra as duas regras simples, pela conta de `medida_unica.mede`."""
     plano = replace(lista.PLANO, medida=(min(exercicios), max(exercicios)))
-    u = t.assign(codigo=t.cd_cvm.astype(int)).sort_values(["codigo", "dt_refer"], ignore_index=True)
+    u = _em_ordem(t)
     regras, out = mu.listas(u, plano, mu.A_VENCER), {}
     for braco in lista.BRACOS:
         na_lista = u[f"lista_{braco}"].to_numpy(bool)
@@ -359,6 +372,47 @@ def sem_as_ja_publicas(t: pd.DataFrame, ja: pd.Series, exercicios: Sequence[int]
         visivel = all(e2._visivel(int(x.sum())) for x in (ja & na_lista, ja & ~na_lista))
         out[braco] = dict(d) if visivel else {"passa": d["passa"]}
     return out
+
+
+def _listas(u: pd.DataFrame) -> dict[str, np.ndarray]:
+    """As quatro listas: as dos dois braços e as das duas regras simples."""
+    return {b: u[f"lista_{b}"].to_numpy(bool) for b in lista.BRACOS} | mu.listas(u, lista.PLANO, mu.A_VENCER)
+
+
+def _contagens(u: pd.DataFrame, na_lista: np.ndarray) -> list[int]:
+    """O que a tabela de uma regra deixa ver: as companhias, as empresa-anos e as correções, na lista e fora dela."""
+    vistas, corrigiu = (u[c].to_numpy(bool) for c in (DA_PARA_VER, CORRECAO))
+    partes = (vistas, vistas & na_lista, vistas & ~na_lista)
+    return [u.cd_cvm[vistas].nunique(), *(int(x.sum()) for x in partes), *(int((x & corrigiu).sum()) for x in partes)]
+
+
+def sem_o_setor_financeiro(t: pd.DataFrame, exercicios: Sequence[int]) -> dict[str, Any]:
+    """A mesma conta sem as companhias do setor financeiro, só como descrição (seção 7): elas saem das avaliadas, e as
+    quatro listas são refeitas com 10% das que ficam. Não muda nenhum nome e não dá nome a nenhum braço.
+
+    Vem também quantos lugares elas ocupam em cada lista da conta principal. Os números de uma regra só saem se a
+    diferença de cada um para o da conta principal não der de 1 a 4; senão, fica só se cada condição passa."""
+    if not t[DO_SETOR].any():
+        return {}
+    todas, ficam = _em_ordem(t), _em_ordem(t[~t[DO_SETOR]])
+    ficam = ficam.assign(**{f"lista_{b}": x for b, x in mu.listas(ficam, lista.PLANO, lista.BRACOS).items()})
+    antes, depois, out = _listas(todas), _listas(ficam), {}
+    mostra = {r: all(e2._visivel(abs(a - b)) for a, b in zip(_contagens(todas, antes[r]), _contagens(ficam, depois[r]),
+                                                            strict=True)) for r in antes}  # fmt: skip
+    for braco, r in mede(ficam, exercicios).items():
+        m = r["medida"]
+        por = {c["regra"]: c if mostra[c["regra"]] else dict.fromkeys(c) | {k: c[k] for k in ("regra", "desfecho")}
+               for c in m["medidas"]["celulas"]}  # fmt: skip
+        out[braco] = {"condicoes": r["condicoes"], "medida": {
+            **m, "dentro_dos_decis": e3.sem_o_que_revela(m["dentro_dos_decis"], por[braco]),
+            "contra": {x: e3.sem_o_que_revela(d, por[braco], por[x]) for x, d in m["contra"].items()},
+            "medidas": {**m["medidas"], "celulas": list(por.values())},
+        }}  # fmt: skip
+    do_setor = todas[DO_SETOR].to_numpy(bool)
+    lugares = {r: {"na_lista": int(x.sum()), DO_SETOR: dados_novos.mascara(int((x & do_setor).sum()))}
+               for r, x in antes.items()}  # fmt: skip
+    return {"avaliadas": len(todas), DO_SETOR: dados_novos.mascara(int(do_setor.sum())), "lugares": lugares,
+            "bracos": out}  # fmt: skip
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -441,6 +495,7 @@ def _passo_medir(nome: str, u: pd.DataFrame, t: pd.DataFrame, sem_lista: list[in
         "reamostragens": REAMOSTRAGENS, "semente": SEMENTE, "os_motivos_serviram": serve,
         "contagens": _com_mascara(contagens), "bracos": bracos,
         "sem_as_ja_publicas": sem_as_ja_publicas(t, ja, exercicios),
+        "sem_o_setor_financeiro": sem_o_setor_financeiro(t, exercicios),
         "por_companhia": {"sha256": copias.sha256(destino), "bytes": destino.stat().st_size},
     })  # fmt: skip
     for b, x in bracos.items():

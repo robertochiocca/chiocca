@@ -83,7 +83,8 @@ def do_programa(exercicio: int, dados_brutos: Path, privados: Path, feito_em: da
     return avaliadas, entradas
 
 
-def _um(pedido: tuple[int, Path, Path, date]) -> tuple[pd.DataFrame, list[tuple[str, str]]]:
+def do_pedido(pedido: tuple[int, Path, Path, date]) -> tuple[pd.DataFrame, list[tuple[str, str]]]:
+    """`do_programa` com um argumento só, para rodar os exercícios em processos separados."""
     return do_programa(*pedido)
 
 
@@ -95,7 +96,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     hoje, commit = date.today(), lista._commit_limpo()
     da_ficha = le_a_ficha(a.privados / FICHA, FICHA_SHA256)
     with ProcessPoolExecutor() as varios:
-        feitas = list(varios.map(_um, [(x, a.dados_brutos, a.privados, hoje) for x in EXERCICIOS]))
+        feitas = list(varios.map(do_pedido, [(x, a.dados_brutos, a.privados, hoje) for x in EXERCICIOS]))
     por_exercicio = [
         {"exercicio": x, **compara(d, da_ficha[da_ficha.exercicio == x]), "entradas": [list(e) for e in entradas]}
         for x, (d, entradas) in zip(EXERCICIOS, feitas, strict=True)

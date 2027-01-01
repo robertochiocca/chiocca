@@ -34,6 +34,7 @@ def _serie_do_cdi(p: Path, de: str = "2021-01-01", ate: str = "2027-04-30", valo
 
 
 COMPANHIAS = tuple(str(100 + k) for k in range(12))
+SECURITIZADORA = "Securitização de Recebíveis"  # do setor financeiro, com o plano de contas comum
 
 
 def _escreve(pasta: Path, ano: int, docs: list[dict[str, object]], **muda: dict[str, Any]) -> None:
@@ -235,7 +236,8 @@ def guardados(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> fd.Guardados:
                   for k, cd in enumerate(COMPANHIAS) if cd in ultimas]  # fmt: skip
         fx.escreve_dfp(dfp, 2026, docs, fd.junta(*partes))
         g.anota("dfp", dia, "dfp_cia_aberta_2026.zip", refeita)
-    fx.escreve_fca(g.pasta("fca", "2027-05-02"), 2026, [(cd, 1, "2026-05-20", "Comércio") for cd in COMPANHIAS])
+    setores = [(cd, 1, "2026-05-20", SECURITIZADORA if cd == "107" else "Comércio") for cd in COMPANHIAS]
+    fx.escreve_fca(g.pasta("fca", "2027-05-02"), 2026, setores)
     g.anota("fca", "2027-05-02", "fca_cia_aberta_2026.zip")
     fx.escreve_cadastro(g.pasta("cadastro", "2027-05-02"), [(cd, "ATIVO", "Comércio") for cd in COMPANHIAS])
     g.anota("cadastro", "2027-05-02", "cad_cia_aberta.csv")
@@ -307,7 +309,11 @@ def test_refazer_depois_com_mais_copias_guardadas_da_o_mesmo_arquivo(
     monkeypatch.setattr(lista, "_hoje", lambda: date(2030, 5, 6))
     assert _roda(guardados, "--conferir") == 0
     refeita = lista.refaz(2026, guardados.dados_brutos, guardados.privados, date(2030, 5, 6))
-    assert refeita == saida.read_bytes()
+    assert refeita.conteudo == saida.read_bytes()
+    # o setor de cada uma é o do corte, e não o do cadastro de três anos depois; ele não está no arquivo da lista
+    setor = dict(zip(refeita.avaliadas.cd_cvm, refeita.avaliadas.setor, strict=True))
+    assert setor == dict.fromkeys(COMPANHIAS, "Comércio") | {"107": SECURITIZADORA}
+    assert "setor" not in lista.COLUNAS and SECURITIZADORA.encode() not in refeita.conteudo
     r = json.loads(lista.REGISTRO_DAS_LISTAS.read_text(encoding="utf-8"))
     r["2026"]["sha256"] = "0" * 64
     lista.REGISTRO_DAS_LISTAS.write_text(json.dumps(r), encoding="utf-8")

@@ -18,7 +18,7 @@ from chiocca.laboratorio.brasil import medida_unica as mu
 from chiocca.v2 import motivos
 from tests import fixtures_cvm as fx
 from tests import fixtures_dois_bracos as fd
-from tests.test_dois_bracos_lista import COMPANHIAS, _serie_do_cdi
+from tests.test_dois_bracos_lista import COMPANHIAS, SECURITIZADORA, _serie_do_cdi
 
 HOJE = date(2030, 5, 6)
 DIAS = {2026: date(2027, 5, 4), 2027: date(2028, 5, 8), 2028: date(2029, 5, 8)}  # o de cada lista
@@ -36,6 +36,12 @@ DFPS: dict[tuple[int, str], dict[str, Any]] = {
 }
 # (fim do trimestre, companhia) -> o lucro do ano anterior que o ITR mostra; o de todos é 35
 ITRS = {("2027-06-30", "102"): 15.0, ("2027-03-31", "103"): 15.0, ("2026-09-30", "109"): 15.0}
+
+
+def _setor(ano: int, cd: str) -> str:
+    """Duas do setor financeiro em todos os exercícios, e a 111 só a partir de 2027; as outras, do comércio."""
+    do_setor = {"106": SECURITIZADORA, "107": "Emp. Adm. Part. - Intermediação Financeira"}
+    return "Factoring" if cd == "111" and ano >= 2027 else do_setor.get(cd, "Comércio")
 
 
 def _num(ano: int, trimestre: int, cd: str) -> int:
@@ -84,7 +90,7 @@ def copias_guardadas(tmp_path_factory: pytest.TempPathFactory) -> fd.Guardados:
         dia = f"{ano + 1}-05-02"
         _dfp(g, ano, dia)
         _itr(g, ano, dia)
-        fx.escreve_fca(g.pasta("fca", dia), ano, [(cd, 1, f"{ano}-05-20", "Comércio") for cd in COMPANHIAS])
+        fx.escreve_fca(g.pasta("fca", dia), ano, [(cd, 1, f"{ano}-05-20", _setor(ano, cd)) for cd in COMPANHIAS])
         g.anota("fca", dia, f"fca_cia_aberta_{ano}.zip")
         fx.escreve_cadastro(g.pasta("cadastro", dia), [(cd, "ATIVO", "Comércio") for cd in COMPANHIAS])
         g.anota("cadastro", dia, "cad_cia_aberta.csv")
@@ -275,6 +281,79 @@ def test_a_lista_da_medida_e_a_registrada(poucos_sorteios: None) -> None:
         leitura.mede(t, range(2026, 2029))
 
 
+# ---- a mesma conta sem o setor financeiro, só como descrição ----
+
+
+def _com_o_setor_em_cima() -> pd.DataFrame:
+    """Três exercícios de 200 companhias, com o valor de cada uma igual em todos. As 40 de maior alavancagem são do
+    setor financeiro, não corrigem nada e enchem a lista da regra boba. Sem elas, essa lista acerta tanto quanto a da
+    demora."""
+    k = np.arange(200)
+    um = pd.DataFrame({
+        "cd_cvm": [str(1000 + i) for i in k], "alavancagem": 0.5 + k / 400, leitura.DO_SETOR: k >= 160,
+        "demora": np.where(k < 20, 200.0 - k, 50.0 - k / 10), "indice": np.where((k >= 20) & (k < 40), 300.0 - k, -k),
+        leitura.CORRECAO: (k < 10) | ((k >= 150) & (k < 160)), leitura.DA_PARA_VER: True,
+        mu.JA_TEVE: (k >= 100) & (k < 120),
+    })  # fmt: skip
+    t = pd.concat([um.assign(exercicio=a, dt_refer=f"{a}-12-31") for a in range(2026, 2029)], ignore_index=True)
+    t = t.assign(codigo=t.cd_cvm.astype(int)).sort_values(["codigo", "dt_refer"], ignore_index=True)
+    return t.assign(**{f"lista_{b}": x for b, x in mu.listas(t, lista.PLANO, lista.BRACOS).items()})
+
+
+def _celulas(r: dict[str, Any], braco: str) -> dict[str, dict[str, Any]]:
+    return {c["regra"]: c for c in r["bracos"][braco]["medida"]["medidas"]["celulas"]}
+
+
+def test_sem_o_setor_financeiro_cada_lista_volta_a_ter_dez_por_cento_das_que_ficam(poucos_sorteios: None) -> None:
+    t = _com_o_setor_em_cima()
+    r = leitura.sem_o_setor_financeiro(t, range(2026, 2029))
+    assert (r["avaliadas"], r["do_setor_financeiro"]) == (600, 120)
+    assert r["lugares"] == {"demora": {"na_lista": 60, "do_setor_financeiro": 0},
+                            "indice": {"na_lista": 60, "do_setor_financeiro": 0},
+                            mu.BOBA: {"na_lista": 60, "do_setor_financeiro": 60},
+                            mu.HISTORICO: {"na_lista": 60, "do_setor_financeiro": 0}}  # fmt: skip
+    demora = _celulas(r, "demora")
+    assert {k: (c["empresa_anos"], c["em_alerta"], c["eventos_em_alerta"]) for k, c in demora.items()} == {
+        "demora": (480, 48, 30), mu.BOBA: (480, 48, 30), mu.HISTORICO: (480, 48, 0)}  # fmt: skip
+    # com o grupo, a demora passa pela regra boba; sem ele, não: é o que a descrição tem de mostrar
+    com_o_grupo = leitura.mede(t, range(2026, 2029))
+    assert com_o_grupo["demora"]["condicoes"][leitura.CONDICOES[1]] is True
+    assert r["bracos"]["demora"]["condicoes"][leitura.CONDICOES[1]] is False
+    assert r["bracos"]["demora"]["medida"]["contra"][mu.BOBA]["diferenca"] == 0
+
+
+def test_a_descricao_nao_da_nome_a_nenhum_braco(poucos_sorteios: None) -> None:
+    r = leitura.sem_o_setor_financeiro(_com_o_setor_em_cima(), range(2026, 2029))
+    assert set(r["bracos"]) == set(lista.BRACOS) and "nome" not in json.dumps(r)
+    assert not set(leitura.NOMES) & set(json.dumps(r).replace('"', " ").split())
+
+
+def test_o_que_daria_de_1_a_4_casos_pela_diferenca_nao_sai(poucos_sorteios: None) -> None:
+    """Duas do setor financeiro corrigiram: o total das duas contas, lado a lado, mostraria as duas."""
+    t = _com_o_setor_em_cima()
+    t.loc[(t.exercicio == 2026) & t.cd_cvm.isin(["1160", "1161"]), leitura.CORRECAO] = True
+    r = leitura.sem_o_setor_financeiro(t, range(2026, 2029))
+    for b in lista.BRACOS:
+        m = r["bracos"][b]["medida"]
+        for c in _celulas(r, b).values():
+            assert {k for k, v in c.items() if v is not None} == {"regra", "desfecho"}
+        for conta in (m["dentro_dos_decis"], *m["contra"].values()):
+            assert conta["passa"] in (True, False)
+            assert {k for k, v in conta.items() if v is not None} <= {"passa", "decis_fora"}
+
+
+def test_de_1_a_4_lugares_do_setor_financeiro_aparecem_com_a_mascara(poucos_sorteios: None) -> None:
+    t = _com_o_setor_em_cima()
+    t.loc[(t.exercicio == 2026) & t.cd_cvm.isin(["1000", "1001"]), leitura.DO_SETOR] = True
+    r = leitura.sem_o_setor_financeiro(t, range(2026, 2029))
+    assert r["lugares"]["demora"] == {"na_lista": 60, "do_setor_financeiro": "menos de 5"}
+
+
+def test_sem_ninguem_do_setor_financeiro_nao_ha_descricao(poucos_sorteios: None) -> None:
+    t = _com_o_setor_em_cima().assign(**{leitura.DO_SETOR: False})
+    assert leitura.sem_o_setor_financeiro(t, range(2026, 2029)) == {}
+
+
 # ---- os comandos, na ordem do texto ----
 
 
@@ -346,6 +425,8 @@ def test_a_leitura_inteira_na_ordem_do_texto(
     assert publico["contagens"]["avaliadas"] == 12 + 11 + 11 and publico["contagens"]["correcoes"] == "menos de 5"
     assert publico["contagens"]["so_a_do_ano_da_para_ver"] == "menos de 5"
     assert publico["contagens"]["ja_publicas_no_dia_da_lista"] == "menos de 5" and "sem_as_ja_publicas" in publico
+    sem = publico["sem_o_setor_financeiro"]
+    assert (sem["avaliadas"], sem["do_setor_financeiro"]) == (34, 8) and set(sem["bracos"]) == set(publico["bracos"])
     por_companhia = pd.read_csv(pasta / "leitura_primeira.csv", dtype={"cd_cvm": str})
     assert len(por_companhia) == 34 and publico["por_companhia"]["sha256"] == leitura.copias.sha256(
         pasta / "leitura_primeira.csv"
@@ -373,6 +454,14 @@ def test_o_exercicio_sem_lista_sai_dos_dois_bracos_e_e_dito(pronto: fd.Guardados
     lista.REGISTRO_DAS_LISTAS.write_text(json.dumps(r), encoding="utf-8")
     u, sem = leitura.das_listas(range(2026, 2029), pronto.dados_brutos, pronto.privados, HOJE)
     assert sem == [2027] and sorted(u.exercicio.unique()) == [2026, 2028]
+
+
+def test_cada_avaliada_vem_com_o_setor_que_a_lista_leu_no_corte(pronto: fd.Guardados) -> None:
+    """Só na hora de medir: os dois primeiros passos só veem quem são as avaliadas."""
+    u, _ = leitura.das_listas(range(2026, 2029), pronto.dados_brutos, pronto.privados, HOJE)
+    do_setor = {a: set(g.cd_cvm[g[leitura.DO_SETOR]]) for a, g in u.groupby("exercicio")}
+    assert do_setor == {2026: {"106", "107"}, 2027: {"106", "107", "111"}, 2028: {"106", "107", "111"}}
+    assert leitura.DO_SETOR not in leitura.IDENTIFICACAO
 
 
 def test_uma_data_que_a_cvm_muda_depois_nao_troca_a_versao_da_lista(pronto: fd.Guardados, tmp_path: Path) -> None:
