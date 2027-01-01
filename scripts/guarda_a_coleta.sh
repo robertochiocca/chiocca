@@ -13,7 +13,12 @@
 # (python -m chiocca.dois_bracos.guarda corte): a guarda do dia 30/04, para os dois braços do Brasil (pedido de Roberto
 # de 28/12/2026). Ela não espera o aviso do GitHub.
 #
-# Uso, na pasta do chiocca, com o chiocca-dados-privados na pasta vizinha: bash scripts/guarda_a_coleta.sh [--corte]
+# Com --confere, não guarda, não baixa e não envia nada: só diz se os dois repositórios estão na sessão e respondem
+# ("REPOSITÓRIOS OK: ...", saída 0, ou "FALTA REPOSITÓRIO: ...", saída 1). É a conferência de 7 de abril, para dar tempo
+# de ligar o que faltar antes do dia 30 (pedido de Roberto de 31/12/2026).
+#
+# Uso, na pasta do chiocca, com o chiocca-dados-privados na pasta vizinha:
+#   bash scripts/guarda_a_coleta.sh [--corte | --confere]
 set -uo pipefail
 
 DIAS_SEM_OLHAR=8
@@ -64,19 +69,41 @@ envia() {  # o que foi guardado e ainda não está no remoto, e só isso
     enviados=$((enviados + n))
 }
 
+responde() {  # responde PASTA RAMO: o remoto da pasta tem o ramo que a guarda usa
+    git -C "$1" ls-remote --exit-code origin "refs/heads/$2" >/dev/null 2>&1
+}
+
+confere() {
+    local falta=""
+    responde "$raiz" dados-brutos || falta="; o chiocca não respondeu"
+    if [ ! -e "$privados/.git" ]; then
+        falta="$falta; o chiocca-dados-privados não está nesta sessão"
+    elif ! responde "$privados" main; then
+        falta="$falta; o chiocca-dados-privados não respondeu"
+    fi
+    if [ -n "$falta" ]; then
+        echo "FALTA REPOSITÓRIO: ${falta#; }"
+        exit 1
+    fi
+    echo "REPOSITÓRIOS OK: os dois estão ligados"
+    exit 0
+}
+
 case "${1:-}" in
     "") guarda=(chiocca.coleta_semanal guardar) ;;
     --corte) guarda=(chiocca.dois_bracos.guarda corte) ;;
+    --confere) guarda=() ;;
     *) falhou "opção desconhecida: $1" ;;
 esac
 
 cd "$(git rev-parse --show-toplevel)" || falhou "a pasta atual não é a do chiocca"
 raiz=$(pwd)
+privados=${CHIOCCA_PRIVADOS:-$(dirname "$raiz")/chiocca-dados-privados}
+[ "${1:-}" != "--confere" ] || confere
 enviados=0
 temporaria=$(mktemp -d)
 trap 'rm -rf "$temporaria"' EXIT
 
-privados=${CHIOCCA_PRIVADOS:-$(dirname "$raiz")/chiocca-dados-privados}
 [ -e "$privados/.git" ] || falhou "o repositório chiocca-dados-privados não está nesta sessão; nada foi baixado"
 busca "$raiz" dados-brutos estudo-2-dados  # os ramos de dados que a verificação de fim de sessão lê
 dados_brutos=$(git worktree list --porcelain | awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/dados-brutos"{print w}')

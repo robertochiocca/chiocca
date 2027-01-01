@@ -210,6 +210,36 @@ def test_no_dia_do_corte_guarda_a_dfp_e_o_itr_mesmo_sem_mudanca(sessao: Sessao) 
     assert r.returncode == 1 and _ultima(r).startswith("COLETA FALHOU: a guarda parou no meio (")
 
 
+def _remotos(sessao: Sessao) -> tuple[str, str]:
+    return _git(sessao.privados, "ls-remote", "origin"), _git(sessao.local, "ls-remote", "origin")
+
+
+def test_em_7_de_abril_so_confere_os_dois_repositorios(sessao: Sessao) -> None:
+    """Pedido de Roberto de 31/12/2026: nesse dia a tarefa não guarda nada."""
+    antes = _remotos(sessao), _git(sessao.local, "worktree", "list")
+    r = sessao.roda("a.zip", opcoes=("--confere",))
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert r.stdout == "REPOSITÓRIOS OK: os dois estão ligados\n"
+    assert not sessao.log.exists()  # nem a guarda nem o envio rodaram
+    assert (_remotos(sessao), _git(sessao.local, "worktree", "list")) == antes
+
+
+def test_a_conferencia_diz_qual_repositorio_falta(sessao: Sessao) -> None:
+    sessao.remoto_priv.rename(sessao.remoto_priv.with_name("fora-do-ar"))
+    r = sessao.roda(opcoes=("--confere",))
+    assert (r.returncode, _ultima(r)) == (1, "FALTA REPOSITÓRIO: o chiocca-dados-privados não respondeu")
+    shutil.rmtree(sessao.privados)
+    r = sessao.roda(opcoes=("--confere",))
+    assert (r.returncode, _ultima(r)) == (1, "FALTA REPOSITÓRIO: o chiocca-dados-privados não está nesta sessão")
+    sessao.remoto.rename(sessao.remoto.with_name("fora-do-ar-2"))
+    r = sessao.roda(opcoes=("--confere",))
+    assert (r.returncode, _ultima(r)) == (
+        1,
+        "FALTA REPOSITÓRIO: o chiocca não respondeu; o chiocca-dados-privados não está nesta sessão",
+    )
+    assert not sessao.log.exists()
+
+
 def test_uma_opcao_que_nao_existe_e_recusada_antes_de_tudo(sessao: Sessao) -> None:
     r = sessao.roda("a.zip", opcoes=("--cortes",))
     assert r.returncode == 1 and _ultima(r) == "COLETA FALHOU: opção desconhecida: --cortes"

@@ -161,6 +161,21 @@ def test_a_tarefa_da_guarda_roda_em_30_de_abril_e_em_7_de_maio(lang: str) -> Non
 
 
 @IDIOMAS
+def test_em_7_de_abril_a_tarefa_so_confere_os_repositorios(lang: str) -> None:
+    """Pedido de Roberto de 31/12/2026: falta tempo para ligar o que faltar, e nesse dia nada é guardado."""
+    dia, pedido = {"pt": ("7 de abril", "a pedido de Roberto (31/12/2026)"),
+                   "en": ("April 7", "at Roberto's request (2026-12-31)")}[lang]  # fmt: skip
+    nada = {"pt": "Nesse dia, não guarda nada", "en": "On that day, it stores nothing"}[lang]
+    assert not [f for f in (dia, pedido, nada, "`--confere`") if f not in _secao(lang, 4)]
+    (linha,) = [v for v in _secao(lang, 12).splitlines() if v.startswith("| ") and dia in v]
+    assert {"pt": "sem guardar nada", "en": "storing nothing"}[lang] in linha
+    como = {"pt": "docs/como-reproduzir.md", "en": "docs/en/how-to-reproduce.md"}[lang]
+    (paragrafo,) = [v for v in (RAIZ / como).read_text(encoding="utf-8").splitlines() if "--corte" in v]
+    assert not [f for f in (dia, pedido, nada, "`--confere`") if f not in paragrafo]
+    assert "--confere)" in (RAIZ / "scripts" / "guarda_a_coleta.sh").read_text(encoding="utf-8")
+
+
+@IDIOMAS
 def test_o_que_acontece_se_a_versao_do_corte_se_perder(lang: str) -> None:
     frases = {
         "pt": ("a companhia sai daquele exercício nos dois braços, antes de a lista ser feita",

@@ -108,7 +108,7 @@ Everything stays only in `chiocca-dados-privados`, and no file is opened; `dados
 
 At Roberto's request (2026-12-27), a scheduled session also does this every two weeks, from 2027-01-10 on: on days 10 and 24 of each month, so that at least 14 days always pass between one storage and the next. It only runs `bash scripts/guarda_a_coleta.sh`, which keeps what changed, sends only that and says on the last line whether it worked. It does nothing else and only gives notice if it fails.
 
-Another scheduled task, requested by Roberto on 2026-12-29, does the keeping for the [two arms of Brazil](two-arms-preregistration-draft.md): on April 30 and on May 7, from 2027 to 2032, it runs `bash scripts/guarda_a_coleta.sh --corte`, which keeps the DFP and the ITR of the last closed fiscal year, even if they have not changed. It also does nothing else and only gives notice if it fails.
+Another scheduled task, requested by Roberto on 2026-12-29, does the keeping for the [two arms of Brazil](two-arms-preregistration-draft.md): on April 30 and on May 7, from 2027 to 2032, it runs `bash scripts/guarda_a_coleta.sh --corte`, which keeps the DFP and the ITR of the last closed fiscal year, even if they have not changed. On April 7, at Roberto's request (2026-12-31), it only checks that the two repositories are attached, with the `--confere` option, and gives notice if one is missing. On that day, it stores nothing. Apart from that, it does nothing else and only gives notice if it fails.
 
 ## Structure
 
