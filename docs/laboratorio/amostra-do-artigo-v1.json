@@ -1,0 +1,1945 @@
+{
+ "gerado_por": "python -m chiocca.laboratorio.amostra_do_artigo",
+ "o_que_e": "quem entra e quem fica de fora, o tamanho, a dívida e as contas que faltam; só descrição, sem correção, caso, alerta ou índice",
+ "setores": {
+  "da_cvm": {
+   "agricultura_pesca_e_florestas": [
+    "Agricultura (Açúcar, Álcool e Cana)",
+    "Reflorestamento",
+    "Pesca"
+   ],
+   "mineracao": [
+    "Extração Mineral"
+   ],
+   "petroleo_e_gas": [
+    "Petróleo e Gás"
+   ],
+   "construcao": [
+    "Construção Civil, Mat. Constr. e Decoração"
+   ],
+   "alimentos_bebidas_e_roupas": [
+    "Alimentos",
+    "Bebidas e Fumo",
+    "Têxtil e Vestuário"
+   ],
+   "remedios_e_higiene": [
+    "Farmacêutico e Higiene"
+   ],
+   "quimica_e_borracha": [
+    "Petroquímicos e Borracha"
+   ],
+   "maquinas_metais_e_outras_industrias": [
+    "Máquinas, Equipamentos, Veículos e Peças",
+    "Metalurgia e Siderurgia",
+    "Papel e Celulose",
+    "Embalagens",
+    "Gráficas e Editoras",
+    "Brinquedos e Lazer"
+   ],
+   "energia_agua_e_gas": [
+    "Energia Elétrica",
+    "Saneamento, Serv. Água e Gás"
+   ],
+   "transporte": [
+    "Serviços Transporte e Logística"
+   ],
+   "telecomunicacoes": [
+    "Telecomunicações"
+   ],
+   "comercio": [
+    "Comércio (Atacado e Varejo)"
+   ],
+   "servicos": [
+    "Comunicação e Informática",
+    "Hospedagem e Turismo",
+    "Educação",
+    "Serviços médicos"
+   ],
+   "bancos_seguros_e_credito": [
+    "Bancos",
+    "Intermediação Financeira",
+    "Arrendamento Mercantil",
+    "Seguradoras e Corretoras",
+    "Crédito Imobiliário"
+   ],
+   "securitizadoras_e_bolsas": [
+    "Securitização de Recebíveis",
+    "Factoring",
+    "Bolsas de Valores/Mercadorias e Futuros",
+    "Emp. Adm. Part.-Bolsas de Valores/Mercadorias e Futuros"
+   ]
+  },
+  "sem_setor_na_cvm": [
+   "Sem Setor Principal",
+   "Cooperativas"
+  ],
+  "sic": {
+   "agricultura_pesca_e_florestas": [
+    [
+     100,
+     999
+    ]
+   ],
+   "mineracao": [
+    [
+     1000,
+     1299
+    ],
+    [
+     1400,
+     1499
+    ]
+   ],
+   "petroleo_e_gas": [
+    [
+     1300,
+     1399
+    ],
+    [
+     2900,
+     2999
+    ]
+   ],
+   "construcao": [
+    [
+     1500,
+     1999
+    ]
+   ],
+   "alimentos_bebidas_e_roupas": [
+    [
+     2000,
+     2399
+    ],
+    [
+     3100,
+     3199
+    ]
+   ],
+   "remedios_e_higiene": [
+    [
+     2830,
+     2849
+    ]
+   ],
+   "quimica_e_borracha": [
+    [
+     2800,
+     2829
+    ],
+    [
+     2850,
+     2899
+    ],
+    [
+     3000,
+     3099
+    ]
+   ],
+   "maquinas_metais_e_outras_industrias": [
+    [
+     2400,
+     2799
+    ],
+    [
+     3200,
+     3999
+    ]
+   ],
+   "energia_agua_e_gas": [
+    [
+     4900,
+     4999
+    ]
+   ],
+   "transporte": [
+    [
+     4000,
+     4799
+    ]
+   ],
+   "telecomunicacoes": [
+    [
+     4800,
+     4899
+    ]
+   ],
+   "comercio": [
+    [
+     5000,
+     5999
+    ]
+   ],
+   "servicos": [
+    [
+     7000,
+     8999
+    ]
+   ],
+   "bancos_seguros_e_credito": [
+    [
+     6000,
+     6999
+    ]
+   ]
+  }
+ },
+ "paises": {
+  "brasil": {
+   "por_exercicio": [
+    {
+     "exercicio": 2010,
+     "todas": 663,
+     "entra": 421,
+     "sem_versao": 94,
+     "sem_receita": 102,
+     "nenhum_sinal": 46
+    },
+    {
+     "exercicio": 2011,
+     "todas": 684,
+     "entra": 446,
+     "sem_versao": 81,
+     "sem_receita": 118,
+     "nenhum_sinal": 39
+    },
+    {
+     "exercicio": 2012,
+     "todas": 662,
+     "entra": 448,
+     "sem_versao": 67,
+     "sem_receita": 113,
+     "nenhum_sinal": 34
+    },
+    {
+     "exercicio": 2013,
+     "todas": 652,
+     "entra": 467,
+     "sem_versao": 50,
+     "sem_receita": 96,
+     "nenhum_sinal": 39
+    },
+    {
+     "exercicio": 2014,
+     "todas": 652,
+     "entra": 456,
+     "sem_versao": 66,
+     "sem_receita": 90,
+     "nenhum_sinal": 40
+    },
+    {
+     "exercicio": 2015,
+     "todas": 633,
+     "entra": 463,
+     "sem_versao": 44,
+     "sem_receita": 91,
+     "nenhum_sinal": 35
+    },
+    {
+     "exercicio": 2016,
+     "todas": 626,
+     "entra": 451,
+     "sem_versao": 54,
+     "sem_receita": 83,
+     "nenhum_sinal": 38
+    },
+    {
+     "exercicio": 2017,
+     "todas": 632,
+     "entra": 474,
+     "sem_versao": 46,
+     "sem_receita": 77,
+     "nenhum_sinal": 35
+    },
+    {
+     "exercicio": 2018,
+     "todas": 631,
+     "entra": 471,
+     "sem_versao": 55,
+     "sem_receita": 70,
+     "nenhum_sinal": 35
+    },
+    {
+     "exercicio": 2019,
+     "todas": 671,
+     "entra": 468,
+     "sem_versao": 114,
+     "sem_receita": 59,
+     "nenhum_sinal": 30
+    },
+    {
+     "exercicio": 2020,
+     "todas": 733,
+     "entra": 569,
+     "sem_versao": 83,
+     "sem_receita": 61,
+     "nenhum_sinal": 20
+    },
+    {
+     "exercicio": 2021,
+     "todas": 771,
+     "entra": 624,
+     "sem_versao": 44,
+     "sem_receita": 76,
+     "nenhum_sinal": 27
+    },
+    {
+     "exercicio": 2022,
+     "todas": 731,
+     "entra": 625,
+     "sem_versao": 39,
+     "sem_receita": 53,
+     "nenhum_sinal": 14
+    },
+    {
+     "exercicio": 2023,
+     "todas": 733,
+     "entra": 627,
+     "sem_versao": 43,
+     "sem_receita": 50,
+     "nenhum_sinal": 13
+    }
+   ],
+   "por_setor": [
+    {
+     "setor": "agricultura_pesca_e_florestas",
+     "entra": 161,
+     "companhias": 21,
+     "sem_versao": 18,
+     "sem_receita": "oculto",
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "mineracao",
+     "entra": 73,
+     "companhias": 16,
+     "sem_versao": 12,
+     "sem_receita": 57,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "petroleo_e_gas",
+     "entra": 117,
+     "companhias": 20,
+     "sem_versao": 20,
+     "sem_receita": 15,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "construcao",
+     "entra": 659,
+     "companhias": 83,
+     "sem_versao": 58,
+     "sem_receita": 32,
+     "nenhum_sinal": "oculto"
+    },
+    {
+     "setor": "alimentos_bebidas_e_roupas",
+     "entra": 562,
+     "companhias": 74,
+     "sem_versao": 48,
+     "sem_receita": 40,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "remedios_e_higiene",
+     "entra": 89,
+     "companhias": 14,
+     "sem_versao": 11,
+     "sem_receita": "oculto",
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "quimica_e_borracha",
+     "entra": 127,
+     "companhias": 18,
+     "sem_versao": 7,
+     "sem_receita": 0,
+     "nenhum_sinal": 0
+    },
+    {
+     "setor": "maquinas_metais_e_outras_industrias",
+     "entra": 886,
+     "companhias": 99,
+     "sem_versao": 58,
+     "sem_receita": 35,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "energia_agua_e_gas",
+     "entra": 1257,
+     "companhias": 159,
+     "sem_versao": 158,
+     "sem_receita": 85,
+     "nenhum_sinal": 8
+    },
+    {
+     "setor": "transporte",
+     "entra": 961,
+     "companhias": 122,
+     "sem_versao": 112,
+     "sem_receita": 47,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "telecomunicacoes",
+     "entra": 182,
+     "companhias": 40,
+     "sem_versao": 30,
+     "sem_receita": 91,
+     "nenhum_sinal": "menos de 5"
+    },
+    {
+     "setor": "comercio",
+     "entra": 438,
+     "companhias": 71,
+     "sem_versao": 56,
+     "sem_receita": "oculto",
+     "nenhum_sinal": 7
+    },
+    {
+     "setor": "servicos",
+     "entra": 416,
+     "companhias": 73,
+     "sem_versao": 69,
+     "sem_receita": 40,
+     "nenhum_sinal": "oculto"
+    },
+    {
+     "setor": "bancos_seguros_e_credito",
+     "entra": 439,
+     "companhias": 63,
+     "sem_versao": 41,
+     "sem_receita": 62,
+     "nenhum_sinal": 229
+    },
+    {
+     "setor": "securitizadoras_e_bolsas",
+     "entra": 364,
+     "companhias": 75,
+     "sem_versao": 87,
+     "sem_receita": 235,
+     "nenhum_sinal": 159
+    },
+    {
+     "setor": "sem_setor",
+     "entra": 279,
+     "companhias": 46,
+     "sem_versao": 95,
+     "sem_receita": 376,
+     "nenhum_sinal": 17
+    }
+   ],
+   "somados_a_servicos": [],
+   "total": {
+    "todas": 9474,
+    "entra": 7010,
+    "companhias": 948,
+    "sem_versao": 880,
+    "sem_receita": 1139,
+    "nenhum_sinal": 445
+   },
+   "tamanho_e_divida": {
+    "por_exercicio": {
+     "por": [
+      "exercicio"
+     ],
+     "celulas": [
+      {
+       "exercicio": 2010,
+       "companhias": 408,
+       "empresa_anos": 408,
+       "ativo_q1": 322.3,
+       "ativo_mediana": 1377.9,
+       "ativo_q3": 3994.4,
+       "alavancagem_q1": 0.447,
+       "alavancagem_mediana": 0.59,
+       "alavancagem_q3": 0.74
+      },
+      {
+       "exercicio": 2011,
+       "companhias": 426,
+       "empresa_anos": 427,
+       "ativo_q1": 411.8,
+       "ativo_mediana": 1518.0,
+       "ativo_q3": 4296.3,
+       "alavancagem_q1": 0.455,
+       "alavancagem_mediana": 0.611,
+       "alavancagem_q3": 0.76
+      },
+      {
+       "exercicio": 2012,
+       "companhias": 427,
+       "empresa_anos": 427,
+       "ativo_q1": 399.4,
+       "ativo_mediana": 1430.6,
+       "ativo_q3": 4677.8,
+       "alavancagem_q1": 0.459,
+       "alavancagem_mediana": 0.615,
+       "alavancagem_q3": 0.762
+      },
+      {
+       "exercicio": 2013,
+       "companhias": 443,
+       "empresa_anos": 445,
+       "ativo_q1": 416.9,
+       "ativo_mediana": 1586.5,
+       "ativo_q3": 5003.5,
+       "alavancagem_q1": 0.464,
+       "alavancagem_mediana": 0.623,
+       "alavancagem_q3": 0.778
+      },
+      {
+       "exercicio": 2014,
+       "companhias": 434,
+       "empresa_anos": 434,
+       "ativo_q1": 425.2,
+       "ativo_mediana": 1680.2,
+       "ativo_q3": 5530.4,
+       "alavancagem_q1": 0.473,
+       "alavancagem_mediana": 0.628,
+       "alavancagem_q3": 0.784
+      },
+      {
+       "exercicio": 2015,
+       "companhias": 441,
+       "empresa_anos": 441,
+       "ativo_q1": 423.2,
+       "ativo_mediana": 1747.2,
+       "ativo_q3": 6023.5,
+       "alavancagem_q1": 0.5,
+       "alavancagem_mediana": 0.664,
+       "alavancagem_q3": 0.827
+      },
+      {
+       "exercicio": 2016,
+       "companhias": 432,
+       "empresa_anos": 432,
+       "ativo_q1": 368.4,
+       "ativo_mediana": 1740.3,
+       "ativo_q3": 5416.2,
+       "alavancagem_q1": 0.488,
+       "alavancagem_mediana": 0.65,
+       "alavancagem_q3": 0.841
+      },
+      {
+       "exercicio": 2017,
+       "companhias": 454,
+       "empresa_anos": 454,
+       "ativo_q1": 367.5,
+       "ativo_mediana": 1688.5,
+       "ativo_q3": 5863.2,
+       "alavancagem_q1": 0.47,
+       "alavancagem_mediana": 0.663,
+       "alavancagem_q3": 0.812
+      },
+      {
+       "exercicio": 2018,
+       "companhias": 451,
+       "empresa_anos": 451,
+       "ativo_q1": 347.9,
+       "ativo_mediana": 1815.5,
+       "ativo_q3": 6543.5,
+       "alavancagem_q1": 0.466,
+       "alavancagem_mediana": 0.658,
+       "alavancagem_q3": 0.827
+      },
+      {
+       "exercicio": 2019,
+       "companhias": 450,
+       "empresa_anos": 450,
+       "ativo_q1": 456.8,
+       "ativo_mediana": 2008.0,
+       "ativo_q3": 7900.8,
+       "alavancagem_q1": 0.488,
+       "alavancagem_mediana": 0.657,
+       "alavancagem_q3": 0.828
+      },
+      {
+       "exercicio": 2020,
+       "companhias": 544,
+       "empresa_anos": 544,
+       "ativo_q1": 483.1,
+       "ativo_mediana": 2045.5,
+       "ativo_q3": 6801.1,
+       "alavancagem_q1": 0.497,
+       "alavancagem_mediana": 0.673,
+       "alavancagem_q3": 0.84
+      },
+      {
+       "exercicio": 2021,
+       "companhias": 597,
+       "empresa_anos": 598,
+       "ativo_q1": 635.6,
+       "ativo_mediana": 2431.7,
+       "ativo_q3": 7476.2,
+       "alavancagem_q1": 0.502,
+       "alavancagem_mediana": 0.661,
+       "alavancagem_q3": 0.815
+      },
+      {
+       "exercicio": 2022,
+       "companhias": 596,
+       "empresa_anos": 597,
+       "ativo_q1": 925.7,
+       "ativo_mediana": 2808.8,
+       "ativo_q3": 10026.1,
+       "alavancagem_q1": 0.496,
+       "alavancagem_mediana": 0.663,
+       "alavancagem_q3": 0.801
+      },
+      {
+       "exercicio": 2023,
+       "companhias": 601,
+       "empresa_anos": 602,
+       "ativo_q1": 978.2,
+       "ativo_mediana": 3053.8,
+       "ativo_q3": 11054.6,
+       "alavancagem_q1": 0.493,
+       "alavancagem_mediana": 0.671,
+       "alavancagem_q3": 0.805
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    },
+    "por_setor": {
+     "por": [
+      "setor"
+     ],
+     "celulas": [
+      {
+       "setor": "agricultura_pesca_e_florestas",
+       "companhias": 21,
+       "empresa_anos": 161,
+       "ativo_q1": 828.4,
+       "ativo_mediana": 3116.6,
+       "ativo_q3": 11566.7,
+       "alavancagem_q1": 0.513,
+       "alavancagem_mediana": 0.64,
+       "alavancagem_q3": 0.75
+      },
+      {
+       "setor": "mineracao",
+       "companhias": 16,
+       "empresa_anos": 73,
+       "ativo_q1": 405.4,
+       "ativo_mediana": 3794.9,
+       "ativo_q3": 14281.3,
+       "alavancagem_q1": 0.505,
+       "alavancagem_mediana": 0.575,
+       "alavancagem_q3": 0.807
+      },
+      {
+       "setor": "petroleo_e_gas",
+       "companhias": 20,
+       "empresa_anos": 117,
+       "ativo_q1": 1082.4,
+       "ativo_mediana": 3430.3,
+       "ativo_q3": 8137.1,
+       "alavancagem_q1": 0.311,
+       "alavancagem_mediana": 0.627,
+       "alavancagem_q3": 0.784
+      },
+      {
+       "setor": "construcao",
+       "companhias": 83,
+       "empresa_anos": 659,
+       "ativo_q1": 515.8,
+       "ativo_mediana": 1774.3,
+       "ativo_q3": 4295.8,
+       "alavancagem_q1": 0.436,
+       "alavancagem_mediana": 0.604,
+       "alavancagem_q3": 0.776
+      },
+      {
+       "setor": "alimentos_bebidas_e_roupas",
+       "companhias": 74,
+       "empresa_anos": 562,
+       "ativo_q1": 403.0,
+       "ativo_mediana": 1168.5,
+       "ativo_q3": 3920.8,
+       "alavancagem_q1": 0.442,
+       "alavancagem_mediana": 0.606,
+       "alavancagem_q3": 0.823
+      },
+      {
+       "setor": "remedios_e_higiene",
+       "companhias": 14,
+       "empresa_anos": 89,
+       "ativo_q1": 388.8,
+       "ativo_mediana": 1253.4,
+       "ativo_q3": 9395.0,
+       "alavancagem_q1": 0.426,
+       "alavancagem_mediana": 0.61,
+       "alavancagem_q3": 0.833
+      },
+      {
+       "setor": "quimica_e_borracha",
+       "companhias": 18,
+       "empresa_anos": 127,
+       "ativo_q1": 460.6,
+       "ativo_mediana": 1009.4,
+       "ativo_q3": 2724.9,
+       "alavancagem_q1": 0.473,
+       "alavancagem_mediana": 0.728,
+       "alavancagem_q3": 0.897
+      },
+      {
+       "setor": "maquinas_metais_e_outras_industrias",
+       "companhias": 99,
+       "empresa_anos": 886,
+       "ativo_q1": 226.5,
+       "ativo_mediana": 913.4,
+       "ativo_q3": 4489.9,
+       "alavancagem_q1": 0.476,
+       "alavancagem_mediana": 0.638,
+       "alavancagem_q3": 0.877
+      },
+      {
+       "setor": "energia_agua_e_gas",
+       "companhias": 159,
+       "empresa_anos": 1257,
+       "ativo_q1": 1928.0,
+       "ativo_mediana": 4575.8,
+       "ativo_q3": 13190.9,
+       "alavancagem_q1": 0.541,
+       "alavancagem_mediana": 0.657,
+       "alavancagem_q3": 0.755
+      },
+      {
+       "setor": "transporte",
+       "companhias": 122,
+       "empresa_anos": 961,
+       "ativo_q1": 867.4,
+       "ativo_mediana": 2004.0,
+       "ativo_q3": 4838.8,
+       "alavancagem_q1": 0.589,
+       "alavancagem_mediana": 0.723,
+       "alavancagem_q3": 0.812
+      },
+      {
+       "setor": "telecomunicacoes",
+       "companhias": 40,
+       "empresa_anos": 182,
+       "ativo_q1": 2052.9,
+       "ativo_mediana": 5768.7,
+       "ativo_q3": 47778.0,
+       "alavancagem_q1": 0.481,
+       "alavancagem_mediana": 0.653,
+       "alavancagem_q3": 0.786
+      },
+      {
+       "setor": "comercio",
+       "companhias": 71,
+       "empresa_anos": 438,
+       "ativo_q1": 1295.9,
+       "ativo_mediana": 3593.1,
+       "ativo_q3": 12276.0,
+       "alavancagem_q1": 0.491,
+       "alavancagem_mediana": 0.649,
+       "alavancagem_q3": 0.786
+      },
+      {
+       "setor": "servicos",
+       "companhias": 73,
+       "empresa_anos": 416,
+       "ativo_q1": 416.8,
+       "ativo_mediana": 1433.6,
+       "ativo_q3": 3869.3,
+       "alavancagem_q1": 0.401,
+       "alavancagem_mediana": 0.559,
+       "alavancagem_q3": 0.73
+      },
+      {
+       "setor": "bancos_seguros_e_credito",
+       "companhias": 63,
+       "empresa_anos": 439,
+       "ativo_q1": 3236.6,
+       "ativo_mediana": 13402.2,
+       "ativo_q3": 42674.3,
+       "alavancagem_q1": 0.681,
+       "alavancagem_mediana": 0.861,
+       "alavancagem_q3": 0.906
+      },
+      {
+       "setor": "securitizadoras_e_bolsas",
+       "companhias": 75,
+       "empresa_anos": 364,
+       "ativo_q1": 3.1,
+       "ativo_mediana": 22.5,
+       "ativo_q3": 111.3,
+       "alavancagem_q1": 0.392,
+       "alavancagem_mediana": 0.809,
+       "alavancagem_q3": 0.994
+      },
+      {
+       "setor": "sem_setor",
+       "companhias": 46,
+       "empresa_anos": 279,
+       "ativo_q1": 323.3,
+       "ativo_mediana": 1487.7,
+       "ativo_q3": 3562.4,
+       "alavancagem_q1": 0.287,
+       "alavancagem_mediana": 0.485,
+       "alavancagem_q3": 0.757
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    },
+    "todas": {
+     "por": [
+      "grupo"
+     ],
+     "celulas": [
+      {
+       "grupo": "nao_financeiras",
+       "companhias": 908,
+       "empresa_anos": 6710,
+       "ativo_q1": 506.8,
+       "ativo_mediana": 2006.6,
+       "ativo_q3": 6552.8,
+       "alavancagem_q1": 0.478,
+       "alavancagem_mediana": 0.648,
+       "alavancagem_q3": 0.802,
+       "sem_ativo": 0,
+       "sem_alavancagem": "menos de 5"
+      },
+      {
+       "grupo": "todas",
+       "companhias": 948,
+       "empresa_anos": 7010,
+       "ativo_q1": 532.8,
+       "ativo_mediana": 2198.2,
+       "ativo_q3": 7905.5,
+       "alavancagem_q1": 0.486,
+       "alavancagem_mediana": 0.657,
+       "alavancagem_q3": 0.825,
+       "sem_ativo": 0,
+       "sem_alavancagem": "menos de 5"
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    }
+   },
+   "contas": {
+    "base": 6923,
+    "sem_ano_anterior": 20,
+    "linhas": [
+     {
+      "conta": "ativo_total",
+      "usada_por": [
+       "mscore",
+       "lucro_sem_caixa",
+       "divida",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 57
+     },
+     {
+      "conta": "receita_liquida",
+      "usada_por": [
+       "mscore",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 153
+     },
+     {
+      "conta": "contas_a_receber",
+      "usada_por": [
+       "mscore",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 386
+     },
+     {
+      "conta": "estoques",
+      "usada_por": [
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 2368
+     },
+     {
+      "conta": "ativo_circulante",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 61
+     },
+     {
+      "conta": "imobilizado",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 708
+     },
+     {
+      "conta": "fornecedores",
+      "usada_por": [
+       "prazo_dos_fornecedores",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 481
+     },
+     {
+      "conta": "passivo_circulante",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 81
+     },
+     {
+      "conta": "emprestimos_cp",
+      "usada_por": [
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 1128
+     },
+     {
+      "conta": "emprestimos_lp",
+      "usada_por": [
+       "mscore",
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 1298
+     },
+     {
+      "conta": "custo_vendas",
+      "usada_por": [
+       "prazo_dos_fornecedores",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 562
+     },
+     {
+      "conta": "resultado_bruto",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 166
+     },
+     {
+      "conta": "despesas_vendas_e_administrativas",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 167
+     },
+     {
+      "conta": "depreciacao",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 1135,
+      "zero": 194
+     },
+     {
+      "conta": "despesas_financeiras",
+      "usada_por": [
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": 274
+     },
+     {
+      "conta": "lucro_operacoes_continuadas",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": 35
+     },
+     {
+      "conta": "lucro_liquido",
+      "usada_por": [
+       "lucro_sem_caixa",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": 32
+     },
+     {
+      "conta": "caixa_operacional",
+      "usada_por": [
+       "mscore",
+       "lucro_sem_caixa",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": 20
+     },
+     {
+      "conta": "patrimonio_liquido",
+      "usada_por": [
+       "divida"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": "menos de 5"
+     },
+     {
+      "conta": "caixa_equivalentes",
+      "usada_por": [
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": "oculto",
+      "zero": 165
+     },
+     {
+      "conta": "aplicacoes_financeiras",
+      "usada_por": [
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 20,
+      "zero": 3438
+     },
+     {
+      "conta": "receitas_financeiras",
+      "usada_por": [
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 0,
+      "zero": 288
+     }
+    ],
+    "financeiras": {
+     "base": 517,
+     "falta_outras_receitas": "menos de 5",
+     "falta_antes_dos_tributos": 215
+    }
+   }
+  },
+  "eua": {
+   "por_exercicio": [
+    {
+     "exercicio": 2011,
+     "todas": 6049,
+     "entra": 2354,
+     "sem_versao": 178,
+     "financeira": 1492,
+     "spac": 149,
+     "sem_receita": 844,
+     "nenhum_sinal": 1032
+    },
+    {
+     "exercicio": 2012,
+     "todas": 6993,
+     "entra": 2733,
+     "sem_versao": 273,
+     "financeira": 1529,
+     "spac": 179,
+     "sem_receita": 1084,
+     "nenhum_sinal": 1195
+    },
+    {
+     "exercicio": 2013,
+     "todas": 6955,
+     "entra": 2754,
+     "sem_versao": 279,
+     "financeira": 1496,
+     "spac": 156,
+     "sem_receita": 1084,
+     "nenhum_sinal": 1186
+    },
+    {
+     "exercicio": 2014,
+     "todas": 6832,
+     "entra": 2730,
+     "sem_versao": 280,
+     "financeira": 1471,
+     "spac": 137,
+     "sem_receita": 1004,
+     "nenhum_sinal": 1210
+    },
+    {
+     "exercicio": 2015,
+     "todas": 6514,
+     "entra": 2620,
+     "sem_versao": 310,
+     "financeira": 1409,
+     "spac": 131,
+     "sem_receita": 896,
+     "nenhum_sinal": 1148
+    },
+    {
+     "exercicio": 2016,
+     "todas": 6004,
+     "entra": 2447,
+     "sem_versao": 306,
+     "financeira": 1327,
+     "spac": 100,
+     "sem_receita": 784,
+     "nenhum_sinal": 1040
+    },
+    {
+     "exercicio": 2017,
+     "todas": 5931,
+     "entra": 2452,
+     "sem_versao": 280,
+     "financeira": 1300,
+     "spac": 106,
+     "sem_receita": 791,
+     "nenhum_sinal": 1002
+    },
+    {
+     "exercicio": 2018,
+     "todas": 5781,
+     "entra": 2491,
+     "sem_versao": 257,
+     "financeira": 1260,
+     "spac": 114,
+     "sem_receita": 621,
+     "nenhum_sinal": 1038
+    },
+    {
+     "exercicio": 2019,
+     "todas": 5623,
+     "entra": 2319,
+     "sem_versao": 440,
+     "financeira": 1192,
+     "spac": 124,
+     "sem_receita": 589,
+     "nenhum_sinal": 959
+    },
+    {
+     "exercicio": 2020,
+     "todas": 5780,
+     "entra": 2393,
+     "sem_versao": 262,
+     "financeira": 1187,
+     "spac": 269,
+     "sem_receita": 625,
+     "nenhum_sinal": 1044
+    },
+    {
+     "exercicio": 2021,
+     "todas": 6482,
+     "entra": 2575,
+     "sem_versao": 163,
+     "financeira": 1188,
+     "spac": 619,
+     "sem_receita": 778,
+     "nenhum_sinal": 1159
+    },
+    {
+     "exercicio": 2022,
+     "todas": 6252,
+     "entra": 2479,
+     "sem_versao": 221,
+     "financeira": 1175,
+     "spac": 422,
+     "sem_receita": 803,
+     "nenhum_sinal": 1152
+    },
+    {
+     "exercicio": 2023,
+     "todas": 5824,
+     "entra": 2358,
+     "sem_versao": 245,
+     "financeira": 1149,
+     "spac": 182,
+     "sem_receita": 807,
+     "nenhum_sinal": 1083
+    },
+    {
+     "exercicio": 2024,
+     "todas": 5546,
+     "entra": 2279,
+     "sem_versao": 183,
+     "financeira": 1147,
+     "spac": 157,
+     "sem_receita": 757,
+     "nenhum_sinal": 1023
+    }
+   ],
+   "por_setor": [
+    {
+     "setor": "agricultura_pesca_e_florestas",
+     "entra": 294,
+     "companhias": 62,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 77,
+     "nenhum_sinal": 70
+    },
+    {
+     "setor": "mineracao",
+     "entra": 429,
+     "companhias": 89,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 1236,
+     "nenhum_sinal": 286
+    },
+    {
+     "setor": "petroleo_e_gas",
+     "entra": 857,
+     "companhias": 203,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 732,
+     "nenhum_sinal": 1881
+    },
+    {
+     "setor": "construcao",
+     "entra": 369,
+     "companhias": 64,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 179,
+     "nenhum_sinal": 314
+    },
+    {
+     "setor": "alimentos_bebidas_e_roupas",
+     "entra": 1753,
+     "companhias": 292,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 242,
+     "nenhum_sinal": 203
+    },
+    {
+     "setor": "remedios_e_higiene",
+     "entra": 2795,
+     "companhias": 601,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 3154,
+     "nenhum_sinal": 2594
+    },
+    {
+     "setor": "quimica_e_borracha",
+     "entra": 1642,
+     "companhias": 243,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 238,
+     "nenhum_sinal": 242
+    },
+    {
+     "setor": "maquinas_metais_e_outras_industrias",
+     "entra": 12723,
+     "companhias": 1887,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 1347,
+     "nenhum_sinal": 1870
+    },
+    {
+     "setor": "energia_agua_e_gas",
+     "entra": 1246,
+     "companhias": 224,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 679,
+     "nenhum_sinal": 597
+    },
+    {
+     "setor": "transporte",
+     "entra": 595,
+     "companhias": 127,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 151,
+     "nenhum_sinal": 780
+    },
+    {
+     "setor": "telecomunicacoes",
+     "entra": 878,
+     "companhias": 176,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 141,
+     "nenhum_sinal": 579
+    },
+    {
+     "setor": "comercio",
+     "entra": 4043,
+     "companhias": 679,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 665,
+     "nenhum_sinal": 1229
+    },
+    {
+     "setor": "servicos",
+     "entra": 7360,
+     "companhias": 1544,
+     "sem_versao": 0,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 2169,
+     "nenhum_sinal": 4612
+    },
+    {
+     "setor": "bancos_seguros_e_credito",
+     "entra": 0,
+     "companhias": 0,
+     "sem_versao": 0,
+     "financeira": 18322,
+     "spac": 2845,
+     "sem_receita": 0,
+     "nenhum_sinal": 0
+    },
+    {
+     "setor": "sem_setor",
+     "entra": null,
+     "companhias": null,
+     "sem_versao": 3677,
+     "financeira": 0,
+     "spac": 0,
+     "sem_receita": 457,
+     "nenhum_sinal": 14
+    }
+   ],
+   "somados_a_servicos": [
+    "sem_setor"
+   ],
+   "total": {
+    "todas": 86566,
+    "entra": 34984,
+    "companhias": 5959,
+    "sem_versao": 3677,
+    "financeira": 18322,
+    "spac": 2845,
+    "sem_receita": 11467,
+    "nenhum_sinal": 15271
+   },
+   "tamanho_e_divida": {
+    "por_exercicio": {
+     "por": [
+      "exercicio"
+     ],
+     "celulas": [
+      {
+       "exercicio": 2011,
+       "companhias": 2354,
+       "empresa_anos": 2354,
+       "ativo_q1": 50.1,
+       "ativo_mediana": 453.9,
+       "ativo_q3": 2365.6,
+       "alavancagem_q1": 0.336,
+       "alavancagem_mediana": 0.539,
+       "alavancagem_q3": 0.748
+      },
+      {
+       "exercicio": 2012,
+       "companhias": 2733,
+       "empresa_anos": 2733,
+       "ativo_q1": 43.3,
+       "ativo_mediana": 368.7,
+       "ativo_q3": 2074.4,
+       "alavancagem_q1": 0.333,
+       "alavancagem_mediana": 0.538,
+       "alavancagem_q3": 0.757
+      },
+      {
+       "exercicio": 2013,
+       "companhias": 2754,
+       "empresa_anos": 2754,
+       "ativo_q1": 45.6,
+       "ativo_mediana": 406.3,
+       "ativo_q3": 2234.2,
+       "alavancagem_q1": 0.331,
+       "alavancagem_mediana": 0.539,
+       "alavancagem_q3": 0.752
+      },
+      {
+       "exercicio": 2014,
+       "companhias": 2729,
+       "empresa_anos": 2730,
+       "ativo_q1": 48.0,
+       "ativo_mediana": 455.6,
+       "ativo_q3": 2391.1,
+       "alavancagem_q1": 0.343,
+       "alavancagem_mediana": 0.554,
+       "alavancagem_q3": 0.761
+      },
+      {
+       "exercicio": 2015,
+       "companhias": 2620,
+       "empresa_anos": 2620,
+       "ativo_q1": 51.9,
+       "ativo_mediana": 475.1,
+       "ativo_q3": 2464.1,
+       "alavancagem_q1": 0.355,
+       "alavancagem_mediana": 0.576,
+       "alavancagem_q3": 0.784
+      },
+      {
+       "exercicio": 2016,
+       "companhias": 2447,
+       "empresa_anos": 2447,
+       "ativo_q1": 56.1,
+       "ativo_mediana": 573.5,
+       "ativo_q3": 2758.3,
+       "alavancagem_q1": 0.38,
+       "alavancagem_mediana": 0.59,
+       "alavancagem_q3": 0.798
+      },
+      {
+       "exercicio": 2017,
+       "companhias": 2452,
+       "empresa_anos": 2452,
+       "ativo_q1": 60.8,
+       "ativo_mediana": 618.8,
+       "ativo_q3": 2941.6,
+       "alavancagem_q1": 0.373,
+       "alavancagem_mediana": 0.573,
+       "alavancagem_q3": 0.769
+      },
+      {
+       "exercicio": 2018,
+       "companhias": 2491,
+       "empresa_anos": 2491,
+       "ativo_q1": 62.6,
+       "ativo_mediana": 672.8,
+       "ativo_q3": 3010.4,
+       "alavancagem_q1": 0.38,
+       "alavancagem_mediana": 0.575,
+       "alavancagem_q3": 0.766
+      },
+      {
+       "exercicio": 2019,
+       "companhias": 2319,
+       "empresa_anos": 2319,
+       "ativo_q1": 94.0,
+       "ativo_mediana": 828.8,
+       "ativo_q3": 3679.2,
+       "alavancagem_q1": 0.389,
+       "alavancagem_mediana": 0.585,
+       "alavancagem_q3": 0.766
+      },
+      {
+       "exercicio": 2020,
+       "companhias": 2393,
+       "empresa_anos": 2393,
+       "ativo_q1": 79.1,
+       "ativo_mediana": 797.2,
+       "ativo_q3": 3657.4,
+       "alavancagem_q1": 0.395,
+       "alavancagem_mediana": 0.589,
+       "alavancagem_q3": 0.783
+      },
+      {
+       "exercicio": 2021,
+       "companhias": 2575,
+       "empresa_anos": 2575,
+       "ativo_q1": 103.7,
+       "ativo_mediana": 777.5,
+       "ativo_q3": 3492.4,
+       "alavancagem_q1": 0.349,
+       "alavancagem_mediana": 0.551,
+       "alavancagem_q3": 0.748
+      },
+      {
+       "exercicio": 2022,
+       "companhias": 2479,
+       "empresa_anos": 2479,
+       "ativo_q1": 99.4,
+       "ativo_mediana": 797.7,
+       "ativo_q3": 3817.4,
+       "alavancagem_q1": 0.376,
+       "alavancagem_mediana": 0.568,
+       "alavancagem_q3": 0.765
+      },
+      {
+       "exercicio": 2023,
+       "companhias": 2358,
+       "empresa_anos": 2358,
+       "ativo_q1": 107.3,
+       "ativo_mediana": 939.8,
+       "ativo_q3": 4508.8,
+       "alavancagem_q1": 0.386,
+       "alavancagem_mediana": 0.572,
+       "alavancagem_q3": 0.764
+      },
+      {
+       "exercicio": 2024,
+       "companhias": 2279,
+       "empresa_anos": 2279,
+       "ativo_q1": 118.2,
+       "ativo_mediana": 1032.6,
+       "ativo_q3": 4894.7,
+       "alavancagem_q1": 0.38,
+       "alavancagem_mediana": 0.564,
+       "alavancagem_q3": 0.778
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    },
+    "por_setor": {
+     "por": [
+      "setor"
+     ],
+     "celulas": [
+      {
+       "setor": "agricultura_pesca_e_florestas",
+       "companhias": 62,
+       "empresa_anos": 294,
+       "ativo_q1": 37.3,
+       "ativo_mediana": 207.3,
+       "ativo_q3": 744.9,
+       "alavancagem_q1": 0.262,
+       "alavancagem_mediana": 0.413,
+       "alavancagem_q3": 0.614
+      },
+      {
+       "setor": "mineracao",
+       "companhias": 89,
+       "empresa_anos": 429,
+       "ativo_q1": 187.5,
+       "ativo_mediana": 1093.4,
+       "ativo_q3": 2678.0,
+       "alavancagem_q1": 0.382,
+       "alavancagem_mediana": 0.539,
+       "alavancagem_q3": 0.69
+      },
+      {
+       "setor": "petroleo_e_gas",
+       "companhias": 203,
+       "empresa_anos": 857,
+       "ativo_q1": 306.7,
+       "ativo_mediana": 1654.8,
+       "ativo_q3": 9264.9,
+       "alavancagem_q1": 0.417,
+       "alavancagem_mediana": 0.549,
+       "alavancagem_q3": 0.741
+      },
+      {
+       "setor": "construcao",
+       "companhias": 64,
+       "empresa_anos": 369,
+       "ativo_q1": 226.7,
+       "ativo_mediana": 773.8,
+       "ativo_q3": 2604.0,
+       "alavancagem_q1": 0.517,
+       "alavancagem_mediana": 0.612,
+       "alavancagem_q3": 0.699
+      },
+      {
+       "setor": "alimentos_bebidas_e_roupas",
+       "companhias": 292,
+       "empresa_anos": 1753,
+       "ativo_q1": 78.4,
+       "ativo_mediana": 907.2,
+       "ativo_q3": 5139.1,
+       "alavancagem_q1": 0.348,
+       "alavancagem_mediana": 0.554,
+       "alavancagem_q3": 0.751
+      },
+      {
+       "setor": "remedios_e_higiene",
+       "companhias": 601,
+       "empresa_anos": 2795,
+       "ativo_q1": 31.1,
+       "ativo_mediana": 183.9,
+       "ativo_q3": 1243.1,
+       "alavancagem_q1": 0.311,
+       "alavancagem_mediana": 0.55,
+       "alavancagem_q3": 0.846
+      },
+      {
+       "setor": "quimica_e_borracha",
+       "companhias": 243,
+       "empresa_anos": 1642,
+       "ativo_q1": 97.4,
+       "ativo_mediana": 1045.0,
+       "ativo_q3": 3534.0,
+       "alavancagem_q1": 0.4,
+       "alavancagem_mediana": 0.575,
+       "alavancagem_q3": 0.742
+      },
+      {
+       "setor": "maquinas_metais_e_outras_industrias",
+       "companhias": 1887,
+       "empresa_anos": 12723,
+       "ativo_q1": 56.6,
+       "ativo_mediana": 464.9,
+       "ativo_q3": 2331.9,
+       "alavancagem_q1": 0.299,
+       "alavancagem_mediana": 0.493,
+       "alavancagem_q3": 0.687
+      },
+      {
+       "setor": "energia_agua_e_gas",
+       "companhias": 224,
+       "empresa_anos": 1246,
+       "ativo_q1": 2036.0,
+       "ativo_mediana": 9362.0,
+       "ativo_q3": 26736.6,
+       "alavancagem_q1": 0.615,
+       "alavancagem_mediana": 0.688,
+       "alavancagem_q3": 0.743
+      },
+      {
+       "setor": "transporte",
+       "companhias": 127,
+       "empresa_anos": 595,
+       "ativo_q1": 627.9,
+       "ativo_mediana": 1924.1,
+       "ativo_q3": 5870.4,
+       "alavancagem_q1": 0.513,
+       "alavancagem_mediana": 0.662,
+       "alavancagem_q3": 0.822
+      },
+      {
+       "setor": "telecomunicacoes",
+       "companhias": 176,
+       "empresa_anos": 878,
+       "ativo_q1": 203.9,
+       "ativo_mediana": 1190.1,
+       "ativo_q3": 11928.3,
+       "alavancagem_q1": 0.537,
+       "alavancagem_mediana": 0.71,
+       "alavancagem_q3": 0.938
+      },
+      {
+       "setor": "comercio",
+       "companhias": 679,
+       "empresa_anos": 4043,
+       "ativo_q1": 241.9,
+       "ativo_mediana": 1213.4,
+       "ativo_q3": 4309.8,
+       "alavancagem_q1": 0.469,
+       "alavancagem_mediana": 0.646,
+       "alavancagem_q3": 0.816
+      },
+      {
+       "setor": "servicos",
+       "companhias": 1544,
+       "empresa_anos": 7360,
+       "ativo_q1": 35.2,
+       "ativo_mediana": 420.6,
+       "ativo_q3": 2072.3,
+       "alavancagem_q1": 0.379,
+       "alavancagem_mediana": 0.593,
+       "alavancagem_q3": 0.85
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    },
+    "todas": {
+     "por": [
+      "grupo"
+     ],
+     "celulas": [
+      {
+       "grupo": "nao_financeiras",
+       "companhias": 5959,
+       "empresa_anos": 34984,
+       "ativo_q1": 66.8,
+       "ativo_mediana": 619.0,
+       "ativo_q3": 3057.2,
+       "alavancagem_q1": 0.364,
+       "alavancagem_mediana": 0.565,
+       "alavancagem_q3": 0.767,
+       "sem_ativo": 49,
+       "sem_alavancagem": 358
+      },
+      {
+       "grupo": "todas",
+       "companhias": 5959,
+       "empresa_anos": 34984,
+       "ativo_q1": 66.8,
+       "ativo_mediana": 619.0,
+       "ativo_q3": 3057.2,
+       "alavancagem_q1": 0.364,
+       "alavancagem_mediana": 0.565,
+       "alavancagem_q3": 0.767,
+       "sem_ativo": 49,
+       "sem_alavancagem": 358
+      }
+     ],
+     "celulas_em_outros": 0,
+     "celulas_suprimidas": 0
+    }
+   },
+   "contas": {
+    "base": 50255,
+    "sem_ano_anterior": "menos de 5",
+    "linhas": [
+     {
+      "conta": "ativo_total",
+      "usada_por": [
+       "mscore",
+       "lucro_sem_caixa",
+       "divida",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 256,
+      "zero": 53
+     },
+     {
+      "conta": "receita_liquida",
+      "usada_por": [
+       "mscore",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 1257,
+      "zero": 476
+     },
+     {
+      "conta": "contas_a_receber",
+      "usada_por": [
+       "mscore",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 9867,
+      "zero": 561
+     },
+     {
+      "conta": "estoques",
+      "usada_por": [
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 19353,
+      "zero": 430
+     },
+     {
+      "conta": "ativo_circulante",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 1298,
+      "zero": 45
+     },
+     {
+      "conta": "imobilizado",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 5984,
+      "zero": 278
+     },
+     {
+      "conta": "fornecedores",
+      "usada_por": [
+       "prazo_dos_fornecedores",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 5663,
+      "zero": 124
+     },
+     {
+      "conta": "passivo_circulante",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 1610,
+      "zero": 16
+     },
+     {
+      "conta": "emprestimos_cp",
+      "usada_por": [
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 32471,
+      "zero": 2365
+     },
+     {
+      "conta": "emprestimos_lp",
+      "usada_por": [
+       "mscore",
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 26903,
+      "zero": 1104
+     },
+     {
+      "conta": "custo_vendas",
+      "usada_por": [
+       "prazo_dos_fornecedores",
+       "indice"
+      ],
+      "nos_dois_anos": true,
+      "falta": 16518,
+      "zero": 409
+     },
+     {
+      "conta": "resultado_bruto",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 14703,
+      "zero": 272
+     },
+     {
+      "conta": "despesas_vendas_e_administrativas",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 26653,
+      "zero": "menos de 5"
+     },
+     {
+      "conta": "depreciacao",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": true,
+      "falta": 5443,
+      "zero": 169
+     },
+     {
+      "conta": "despesas_financeiras",
+      "usada_por": [
+       "juro",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 18624,
+      "zero": 295
+     },
+     {
+      "conta": "lucro_operacoes_continuadas",
+      "usada_por": [
+       "mscore"
+      ],
+      "nos_dois_anos": false,
+      "falta": 1055,
+      "zero": 13
+     },
+     {
+      "conta": "lucro_liquido",
+      "usada_por": [
+       "lucro_sem_caixa",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 1282,
+      "zero": "oculto"
+     },
+     {
+      "conta": "caixa_operacional",
+      "usada_por": [
+       "mscore",
+       "lucro_sem_caixa",
+       "indice"
+      ],
+      "nos_dois_anos": false,
+      "falta": 192,
+      "zero": "menos de 5"
+     },
+     {
+      "conta": "passivo_total",
+      "usada_por": [
+       "divida"
+      ],
+      "nos_dois_anos": false,
+      "falta": 801,
+      "zero": 17
+     }
+    ]
+   }
+  }
+ },
+ "execucao": {
+  "commit": "4759078bff34de625823bde58ce8009cc8f0cbe5",
+  "python": "3.13.18",
+  "feito_em": "2027-01-01T04:55:52+00:00",
+  "entradas": {
+   "brasil": {
+    "data/base/empresa_ano.csv": "c2bd7873f1da1a1c24b3dac12363a8161a7b9ace2387cef9fe13e2d06fbd30bb",
+    "data/base/contas_2010.csv.gz": "2cf42c7f7af8f9f61bfe4d8071f1680f86baf2e5e0a87a3bf5a46a4f40c3bee2",
+    "data/base/contas_2011.csv.gz": "b00f4ed13d875b186a4e4d1790fc0232c3cf1cdf476df5f9428bfdd145603417",
+    "data/base/contas_2012.csv.gz": "4572cae5dd978ef6a207288b94b3927d048094c26cfdb88ea0882a69a5341786",
+    "data/base/contas_2013.csv.gz": "ab15df25f7b439c46e6390c545c136c0e5c01e1036f8626cc782b86c4d555d3a",
+    "data/base/contas_2014.csv.gz": "98eb1c80120365e5c8362b7592781d44b9e505487111d8b4cc742cdc8c8ada5a",
+    "data/base/contas_2015.csv.gz": "b47b9f2cc337473aa95929ae35c4f943fc4bf356e2c3bc65e79885f7b37b8074",
+    "data/base/contas_2016.csv.gz": "b72f7fdaa79a28e112ab2673587b4784c6cb66a3756f3e056b57a05f5445df2b",
+    "data/base/contas_2017.csv.gz": "5855f698eed471fb522d3a2db827fb4f9c0bf5057b18e29533836b6c947f93e8",
+    "data/base/contas_2018.csv.gz": "52f675e09a92f9fad730148c7768db522e8789a90360ba323ecfa36575e09dbd",
+    "data/base/contas_2019.csv.gz": "c3502b0f17910a14357560643a6010f00482b0953440d1577c4add2e27c12537",
+    "data/base/contas_2020.csv.gz": "3c43f586e969a3477b6b8b50f8f54b35827f3d37feb87c33c7ed34c73ef13c2b",
+    "data/base/contas_2021.csv.gz": "6bf7bbdb0699a4a6526ca80f35c7b1a20811764970ce3da5477d55028a4be3d4",
+    "data/base/contas_2022.csv.gz": "add3eea48ea3936434487b99e925926f69a6c26e6a5612c4fb3c2dd9fee834b7",
+    "data/base/contas_2023.csv.gz": "9a4ed2087601beb8998c635163c947df814b54f9847b6521c0328aad83f19001",
+    "resultados/sinais_empresa_ano.csv": "c79867082585e57b288b20a991f77fda7b898422c581d27e74b0ea5e4b84e9b1"
+   },
+   "eua": {
+    "resultados/eua/empresa_anos.csv.gz": "01b036563b7994fb95bd3c01aded0a97db1b5eb032e5031274665795e333bc64",
+    "fsds": "6f8cc3e704d4b53d08a37591ea7721d3b527d3bc8ac730559590b46086072f0c"
+   }
+  },
+  "tabelas": {
+   "brasil": {
+    "arquivo": "amostra-do-artigo-v1_brasil.csv",
+    "linhas": 9474,
+    "sha256": "650b1955c39ee6a396433252269fda3f5e606906f56f463c96e4cb31b6c863d5"
+   },
+   "eua": {
+    "arquivo": "amostra-do-artigo-v1_eua.csv",
+    "linhas": 86566,
+    "sha256": "5c41931f53f779db69529d5e7e08302ef6d0675cb24c6e988c27f76343bd08c4"
+   }
+  }
+ }
+}

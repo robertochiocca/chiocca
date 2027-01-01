@@ -5269,6 +5269,18 @@
    "guardado_em": "cvm/dados-abertos/ipe/2026-11-23/ipe_cia_aberta_2017.zip"
   },
   {
+   "sha256": "5c41931f53f779db69529d5e7e08302ef6d0675cb24c6e988c27f76343bd08c4",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/amostra-do-artigo-v1/2027-01-01/amostra-do-artigo-v1_eua.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano das tabelas da amostra do artigo, nos EUA de 2011 a 2024: o setor, se ela entra ou por que fica de fora, o ativo total, a alavancagem e se cada conta que os sinais usam tem valor, vem com zero ou falta; sem correção, caso, alerta ou índice",
+    "en": "the company-year table behind the article's sample tables, in the US from 2011 to 2024: the sector, whether it is in or why it is out, the total assets, the leverage and whether each account the signals use has a value, comes as zero or is missing; with no restatement, case, alert or index"
+   }
+  },
+  {
    "sha256": "5c89a6badede1b47ab540913c7484795c7fc4c2a4672ac601b34b8c0afe5a698",
    "citado_em": [
     "data/eua_manifesto.csv",
@@ -5473,6 +5485,18 @@
    "tipo": "versionado",
    "arquivo": "docs/eua_depois_do_resultado_contagens.json",
    "baixado_em": ""
+  },
+  {
+   "sha256": "650b1955c39ee6a396433252269fda3f5e606906f56f463c96e4cb31b6c863d5",
+   "citado_em": [],
+   "situacao": "chiocca-dados-privados",
+   "tipo": "gerado",
+   "arquivo": "resultados/laboratorio/amostra-do-artigo-v1/2027-01-01/amostra-do-artigo-v1_brasil.csv",
+   "baixado_em": "",
+   "afeta": {
+    "pt": "a tabela por empresa-ano das tabelas da amostra do artigo, no Brasil de 2010 a 2023: o setor, se ela entra ou por que fica de fora, o ativo total, a alavancagem e se cada conta que os sinais usam tem valor, vem com zero ou falta; sem correção, caso, alerta ou índice",
+    "en": "the company-year table behind the article's sample tables, in Brazil from 2010 to 2023: the sector, whether it is in or why it is out, the total assets, the leverage and whether each account the signals use has a value, comes as zero or is missing; with no restatement, case, alert or index"
+   }
   },
   {
    "sha256": "65394703a12c0a4c39fed91da1b5914797b65b2f9f797257166064626ec4d594",

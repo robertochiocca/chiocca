@@ -1,6 +1,6 @@
 # O esqueleto de um artigo sobre o Chiocca
 
-> **Só tópicos.** Não é o texto final: esse Roberto escreve depois, com as próprias palavras. O agente escreveu estes tópicos em 31/12/2026, a pedido de Roberto (mensagem de 29/12/2026). Nada foi calculado de novo: cada número está no arquivo do link que vem com ele. O que é do laboratório é **exploratório, não registrado**. Este documento fica fora do README, do site e da API. Nenhuma companhia é citada. Um alerta não prova irregularidade. Em inglês: [article outline](en/article-outline.md).
+> **Só tópicos.** Não é o texto final: esse Roberto escreve depois, com as próprias palavras. O agente escreveu estes tópicos em 31/12/2026, a pedido de Roberto (mensagem de 29/12/2026); o link das tabelas da amostra entrou em 01/01/2027. Nada foi calculado de novo: cada número está no arquivo do link que vem com ele. O que é do laboratório é **exploratório, não registrado**. Este documento fica fora do README, do site e da API. Nenhuma companhia é citada. Um alerta não prova irregularidade. Em inglês: [article outline](en/article-outline.md).
 
 ## 1. A pergunta
 
@@ -18,6 +18,7 @@
 - **Brasil:** as demonstrações anuais (DFP) da CVM, de 2010 a 2023. São 6.938 empresa-anos de não financeiras e 517 de financeiras, de 987 companhias ([resultados do estudo 1](resultados.md)).
 - **Os casos públicos do Brasil:** 42, e só 13 podiam ser acertados com esses dados ([resultados do estudo 1](resultados.md)).
 - **EUA:** os relatórios anuais (10-K), de 2011 a 2024. São 34.984 empresa-anos de 5.959 companhias, com 676 seguidos do aviso ([resultado dos EUA](eua-resultado.md)).
+- **Quem entra e quem fica de fora,** por exercício e por setor, o tamanho, a dívida e as contas que faltam: [as tabelas da amostra](artigo-amostra.md).
 - **A versão usada é a que era pública na data de corte,** e não a última ([base do Brasil](base.md); [pré-registro dos EUA](pre-registro-eua.md)).
 - **O que ainda não foi usado:**
   - no Brasil, as demonstrações de 2024 em diante: só os programas das listas lacradas do estudo 2 abriram as de 2024 e de 2025 ([rascunho dos dois braços](pre-registro-dois-bracos-rascunho.md));
@@ -168,7 +169,7 @@
 - **Uma leitura que olhe para a frente,** ou a decisão de publicar só a parte que olha para trás, dita assim no título.
 - **A revisão completa da literatura.** Aqui só está uma parte dos trabalhos já citados no repositório: os de pergunta ou de método parecidos. Um deles, brasileiro, citado no [pré-registro do estudo 1](pre-registro.md), ficou de fora porque o endereço não abriu.
 - **Ler inteiros os trabalhos do quadro,** e não só o resumo, antes de citar um número deles.
-- **As tabelas de descrição da amostra** que as revistas pedem: tamanho, setor, ano e o que falta.
+- **As tabelas de descrição da amostra** que as revistas pedem já existem ([as tabelas da amostra](artigo-amostra.md)). Falta escolher quais entram no texto e passar para o formato da revista.
 - **As provas de robustez que os revisores vão pedir.** Conta nova com o que aconteceu depois só entra com ficha nova, e os anos já usados do Brasil não servem mais.
 - **Uma pessoa de fora refazendo as contas** com os arquivos públicos ([como reproduzir](como-reproduzir.md)).
 - **A revista e o formato:** a língua, o tamanho e a revisão do inglês por uma pessoa.

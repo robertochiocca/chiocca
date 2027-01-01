@@ -1,6 +1,6 @@
 # The outline of an article about Chiocca
 
-> **Topics only.** This is not the final text: Roberto writes that later, in their own words. The agent wrote these topics on 2026-12-31, at Roberto's request (message of 2026-12-29). Nothing was computed again: each number is in the file behind the link that comes with it. What comes from the laboratory is **exploratory, not registered**. This document stays out of the README, the site and the API. No company is named. An alert does not prove an irregularity. In Portuguese: [esqueleto do artigo](../artigo-esqueleto.md).
+> **Topics only.** This is not the final text: Roberto writes that later, in their own words. The agent wrote these topics on 2026-12-31, at Roberto's request (message of 2026-12-29); the link to the tables of the sample came in on 2027-01-01. Nothing was computed again: each number is in the file behind the link that comes with it. What comes from the laboratory is **exploratory, not registered**. This document stays out of the README, the site and the API. No company is named. An alert does not prove an irregularity. In Portuguese: [esqueleto do artigo](../artigo-esqueleto.md).
 
 ## 1. The question
 
@@ -18,6 +18,7 @@
 - **Brazil:** the CVM's annual statements (DFP), from 2010 to 2023. They are 6,938 company-years of non-financial companies and 517 of financial ones, from 987 companies ([study 1's results](results.md)).
 - **Brazil's public cases:** 42, and only 13 could be hit with these data ([study 1's results](results.md)).
 - **US:** the annual reports (10-K), from 2011 to 2024. They are 34,984 company-years of 5,959 companies, with 676 followed by the warning ([US result](us-results.md)).
+- **Who is in and who is left out,** by fiscal year and by sector, the size, the debt and the missing accounts: [the tables of the sample](article-sample.md).
 - **The version used is the one that was public at the cutoff,** not the latest one ([Brazilian base](base.md); [US pre-registration](us-preregistration.md)).
 - **What has not been used yet:**
   - in Brazil, the statements from 2024 on: only the programs of study 2's sealed lists opened those of 2024 and 2025 ([draft of the two arms](two-arms-preregistration-draft.md));
@@ -168,7 +169,7 @@
 - **A reading that looks forward,** or the decision to publish only the part that looks back, said so in the title.
 - **The full literature review.** Only part of the works already cited in the repository is here: those with a similar question or method. One of them, Brazilian, cited in [study 1's pre-registration](../pre-registro.md), was left out because its address did not open.
 - **Reading in full the works in the table,** not only the abstract, before quoting a number from them.
-- **The tables describing the sample** that journals ask for: size, sector, year and what is missing.
+- **The tables describing the sample** that journals ask for already exist ([the tables of the sample](article-sample.md)). What is left is to choose which ones go into the text and to put them in the journal's format.
 - **The robustness checks that reviewers will ask for.** A new calculation with what happened later only comes in with a new card, and Brazil's years already used are of no use anymore.
 - **An outside person redoing the calculations** with the public files ([how to reproduce](how-to-reproduce.md)).
 - **The journal and the format:** the language, the length and the revision of the English by a person.
