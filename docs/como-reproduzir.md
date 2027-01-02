@@ -110,6 +110,11 @@ A pedido de Roberto (27/12/2026), uma sessão agendada também faz isso a cada d
 
 Outra tarefa agendada, pedida por Roberto em 29/12/2026, faz a guarda dos [dois braços do Brasil](pre-registro-dois-bracos-rascunho.md): em 30 de abril e em 7 de maio, de 2027 a 2032, ela roda `bash scripts/guarda_a_coleta.sh --corte`, que guarda a DFP e o ITR do último exercício encerrado, mesmo que não tenham mudado. Em 7 de abril, a pedido de Roberto (31/12/2026), ela só confere se os dois repositórios estão ligados, com a opção `--confere`, e avisa se faltar algum. Nesse dia, não guarda nada. Fora isso, não faz mais nada e só avisa se falhar.
 
+- **O dia 7** não vem, em nenhum dos seis anos, antes do domingo em que a CVM refaz os arquivos nem depois do último dia da lista. Em 2028, é o próprio domingo, e a sessão roda no fim da tarde.
+- **Se a lista sair antes do dia 7,** a sessão da lista roda o mesmo comando antes.
+- **As cópias de 10 e de 24 de abril,** da coleta de cada duas semanas, ficam de reserva.
+- **Se a tarefa falhar,** os dois arquivos podem ser baixados à mão até o domingo seguinte ao corte.
+
 ## Estrutura
 
 ```

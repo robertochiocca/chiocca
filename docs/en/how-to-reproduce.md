@@ -110,6 +110,11 @@ At Roberto's request (2026-12-27), a scheduled session also does this every two 
 
 Another scheduled task, requested by Roberto on 2026-12-29, does the keeping for the [two arms of Brazil](two-arms-preregistration-draft.md): on April 30 and on May 7, from 2027 to 2032, it runs `bash scripts/guarda_a_coleta.sh --corte`, which keeps the DFP and the ITR of the last closed fiscal year, even if they have not changed. On April 7, at Roberto's request (2026-12-31), it only checks that the two repositories are attached, with the `--confere` option, and gives notice if one is missing. On that day, it stores nothing. Apart from that, it does nothing else and only gives notice if it fails.
 
+- **Day 7** comes, in none of the six years, before the Sunday on which the CVM rebuilds the files or after the last day of the list. In 2028, it is that Sunday, and the session runs in the late afternoon.
+- **If the list comes out before day 7,** the list's session runs the same command first.
+- **The copies of April 10 and April 24,** from the collection of every two weeks, are the reserve.
+- **If the task fails,** the two files can be downloaded by hand until the Sunday after the cutoff.
+
 ## Structure
 
 ```

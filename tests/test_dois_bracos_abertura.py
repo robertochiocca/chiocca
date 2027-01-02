@@ -153,3 +153,12 @@ def test_o_registro_guarda_e_confere_o_cinco_da_mascara(tmp_path: Path, monkeypa
     monkeypatch.setattr(saida, "MINIMO_DE_COMPANHIAS", 4)
     with pytest.raises(SystemExit, match="máscara"):
         registro.confere_o_congelamento(destino, tmp_path)
+
+
+def test_o_registro_guarda_e_confere_a_versao_do_python(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A seção 11 do texto diz isso: com outra versão do Python, os programas recusam rodar."""
+    destino = _carimba(tmp_path, _arvore(tmp_path))
+    assert json.loads(destino.read_text(encoding="utf-8"))["python"] == registro.versao_do_python()
+    monkeypatch.setattr(registro, "versao_do_python", lambda: "3.99")
+    with pytest.raises(SystemExit, match="o do registro; este é o 3.99"):
+        registro.confere_o_congelamento(destino, tmp_path)

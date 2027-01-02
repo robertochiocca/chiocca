@@ -175,12 +175,12 @@ def test_se_o_texto_voltar_a_conta_e_as_datas_mudam(lang: str) -> None:
 @IDIOMAS
 def test_as_outras_paginas_apontam_para_o_rascunho(lang: str) -> None:
     link = f"]({RASCUNHO[lang].name})"
-    (setima,) = [v for v in _dos_bracos(lang, 13).splitlines() if v.startswith("7. ")]
+    (setima,) = [v for v in _dos_bracos(lang, "B").splitlines() if v.startswith("7. ")]
     (fase,) = [v for v in ROADMAP[lang].read_text(encoding="utf-8").splitlines()
                if v.startswith({"pt": "- **Fase 7,", "en": "- **Phase 7,"}[lang])]  # fmt: skip
     assert link in setima and link in fase
-    decidiu = {"pt": "em 29/12/2026, Roberto decidiu esperar a avaliação do estudo 2",
-               "en": "on 2026-12-29, Roberto decided to wait for study 2's evaluation"}[lang]  # fmt: skip
+    decidiu = {"pt": "29/12/2026, Roberto decidiu esperar a avaliação do estudo 2",
+               "en": "2026-12-29, Roberto decided to wait for study 2's evaluation"}[lang]  # fmt: skip
     assert decidiu in setima and decidiu in fase
     assert not re.search("ainda não existe|does not exist yet|agora não vale a pena|not worth it now", fase)
 

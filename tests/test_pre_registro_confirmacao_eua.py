@@ -19,6 +19,7 @@ from typing import Any
 import pytest
 
 from chiocca.base import RAIZ
+from tests import versao_curta as vc
 
 PT = RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md"
 EN = RAIZ / "docs" / "en" / "us-confirmation-preregistration-draft.md"
@@ -67,12 +68,6 @@ def _textos() -> dict[str, str]:
     return {"pt": PT.read_text(encoding="utf-8"), "en": EN.read_text(encoding="utf-8")}
 
 
-def _secao(texto: str, titulo: str) -> str:
-    i = texto.index(titulo)
-    fim = texto.find("\n## ", i + 1)
-    return texto[i : fim if fim >= 0 else len(texto)]
-
-
 def _sub(texto: str, inicio: str, fim: str) -> str:
     return texto[texto.index(inicio) : texto.index(fim)]
 
@@ -114,7 +109,7 @@ def test_a_primeira_secao_diz_em_ate_dez_linhas_o_que_se_aprova_e_o_que_trava() 
     janelas = [analises.ANALISES[n].ultima_data_8k for n in (analises.INTERMEDIARIA, analises.FINAL)]
     assert decisao.ALFA == 0.05 and len(registro.DO_LABORATORIO) == 10
     for lingua, texto in _textos().items():
-        secao = _secao(texto, "## " + TITULOS[lingua][0])
+        secao = vc.secao(texto, "## " + TITULOS[lingua][0])
         linhas = [x for x in secao.splitlines()[1:] if x.strip()]
         itens = re.findall(r"^(\d+)\. \*\*", secao, re.M)
         assert itens == [str(i) for i in range(1, len(linhas) + 1)] and len(linhas) <= 10
@@ -130,7 +125,7 @@ def test_a_primeira_secao_diz_em_ate_dez_linhas_o_que_se_aprova_e_o_que_trava() 
                    "the result comes out under both rules"),
         }[lingua]  # fmt: skip
         assert not _faltam(secao, (*datas, *frases)), lingua
-        seis = _secao(texto, "## 6. ")
+        seis = vc.secao(texto, "## 6. ")
         depois = {"pt": "até 30 dias depois de cada cálculo", "en": "within 30 days after each calculation"}[lingua]
         assert depois in seis
 
@@ -157,7 +152,7 @@ FRASE_ORIGINAL = (
 def test_correcao_da_frase_do_erro_sem_apagar_a_original() -> None:
     """Decisão de Roberto de 08/12/2026: a frase original fica guardada (anexo B), e a regra que vale está na 1.2."""
     for lingua, texto in _textos().items():
-        anexo = _secao(texto, "## " + TITULOS[lingua][-1])
+        anexo = vc.secao(texto, "## " + TITULOS[lingua][-1])
         assert FRASE_ORIGINAL in anexo and texto.count(FRASE_ORIGINAL) == 1
         erro = _linha(_sub(texto, "### 1.2 ", "### 1.3 "), {"pt": "| Erro |", "en": "| Error |"}[lingua])
         assert {
@@ -169,26 +164,6 @@ def test_correcao_da_frase_do_erro_sem_apagar_a_original() -> None:
 # --- nada se perdeu e nada entrou -------------------------------------------------------------------------------------
 
 
-def _pecas(texto: str) -> set[str]:
-    """Os pedaços de um texto que trazem número (sem a pontuação em volta, o plural e o possessivo) e os nomes de código
-    e de arquivo, pelas partes do caminho, também os dos links."""
-    texto = texto.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
-    destinos = re.findall(r"\]\(([^)\s]+)\)", texto)
-    texto = re.sub(r"\]\([^)\s]*\)", "]", texto)
-    nomes = {parte for x in [*re.findall(r"`([^`\n]+)`", texto), *destinos] for parte in x.split("/") if parte}
-    soltas = (x.strip(".,;:()[]{}*|\"'<>") for x in re.sub(r"`[^`\n]+`", " ", texto).split())
-    numeros = {re.sub(r"(?<=\w)'s$|(?<=[KA])s$|(?<=^\d\d)-[a-z]+$", "", x) for x in soltas if re.search(r"\d", x)}
-    return nomes | numeros
-
-
-def _longa(lingua: str) -> str:
-    """A versão longa, do histórico do Git."""
-    caminho = (PT if lingua == "pt" else EN).relative_to(RAIZ).as_posix()
-    r = subprocess.run(["git", "show", f"{VERSAO_LONGA}:{caminho}"], cwd=RAIZ, capture_output=True)
-    assert r.returncode == 0, "o teste precisa do histórico inteiro do Git"
-    return r.stdout.decode("utf-8")
-
-
 @pytest.mark.parametrize("lingua", ["pt", "en"])
 def test_nenhum_numero_data_nem_nome_se_perdeu_ou_entrou_na_versao_curta(lingua: str) -> None:
     """Pedido de Roberto de 01/01/2027, item 4a: nenhuma regra, número, data, corte ou decisão muda. Cada um da versão
@@ -196,8 +171,12 @@ def test_nenhum_numero_data_nem_nome_se_perdeu_ou_entrou_na_versao_curta(lingua:
     nenhum que a longa não tinha, salvo as datas dos dois pedidos e os endereços novos. Uma decisão posterior que traga
     um número novo entra em `novos`."""
     caminho = PT if lingua == "pt" else EN
-    longa, curta = _pecas(_longa(lingua)), _pecas(caminho.read_text(encoding="utf-8"))
-    outras = [_pecas(x[lingua].read_text(encoding="utf-8")) for x in (LISTA, VERSAO_CURTA)]
+    da_longa, da_curta = vc.longa(VERSAO_LONGA, caminho), caminho.read_text(encoding="utf-8")
+    de_fora = [x[lingua].read_text(encoding="utf-8") for x in (LISTA, VERSAO_CURTA)]
+    longa, curta = vc.pecas(da_longa), vc.pecas(da_curta)
+    outras = [vc.pecas(x) for x in de_fora]
+    ditos = set().union(*(vc.por_extenso(x, lingua) for x in (da_curta, *de_fora)))
+    assert sorted(vc.por_extenso(da_longa, lingua) - ditos) == []
     assert len(longa) > 300
     assert sorted(longa - curta - outras[0] - outras[1]) == []
     do_repositorio = {"https:", "github.com", "robertochiocca", "chiocca", "blob", "docs", "en", caminho.name}
@@ -224,13 +203,13 @@ def test_as_duas_frases_que_voltaram_estao_no_texto_e_nao_mais_entre_os_cortes(l
     assert da_simulacao in _linha(_sub(texto, "### 1.1 ", "### 1.2 "), "- **(i)**")
     secundarias = {"pt": "| As secundárias nos decis de ROA", "en": "| The secondary questions within ROA"}[lingua]
     assert da_resposta in _linha(_sub(texto, "### 1.3 ", "\n## 2. "), secundarias)
-    cortes = [x.split(" | ")[0] for x in _secao(lista, "## 4. ").splitlines() if x.startswith("| ")]
+    cortes = [x.split(" | ")[0] for x in vc.secao(lista, "## 4. ").splitlines() if x.startswith("| ")]
     nao_mais = {"pt": ("talvez nem esteja", "US-EXP-009", "ainda não vistos"),
                 "en": ("may not even be", "US-EXP-009", "not yet seen")}[lingua]  # fmt: skip
     assert len(cortes) > 20 and not [x for x in cortes if any(v in x for v in nao_mais)]
     volta = {"pt": "**Duas frases voltaram em 02/01/2027, a pedido de Roberto:**",
              "en": "**Two sentences came back on 2027-01-02, at Roberto's request:**"}[lingua]  # fmt: skip
-    assert volta in _secao(lista, "## 1. ")
+    assert volta in vc.secao(lista, "## 1. ")
 
 
 def test_a_lista_do_movido_e_do_cortado_tem_motivo_em_cada_linha() -> None:
@@ -243,26 +222,17 @@ def test_a_lista_do_movido_e_do_cortado_tem_motivo_em_cada_linha() -> None:
                 "en": "**No rule, number, date, cutoff or decision changed.**"}[lingua] in texto  # fmt: skip
         assert f"/blob/{VERSAO_LONGA}/" in texto
         curta, lista = _textos()[lingua], LISTA[lingua].read_text(encoding="utf-8")
-        tabelas = []
-        for n, colunas in ((2, 4), (3, 2), (4, 3)):
-            celulas = [[c.strip() for c in re.split(r" \| ", x.strip("| "))] for x in _secao(texto, f"## {n}. ")
-                       .splitlines() if x.startswith("| ") and "---" not in x][1:]  # fmt: skip
-            assert celulas and all(len(c) == colunas and all(c) for c in celulas), (lingua, n)
-            tabelas.append(celulas)
-        linhas[lingua] = [len(t) for t in tabelas]
-        longa, no_curto = (re.sub(r"\s+", " ", x).casefold() for x in (_longa(lingua), curta))
-        citados = [q.casefold() for c in tabelas[2] for q in re.findall(r'"([^"]{9,})"', c[0])]
-        assert len(citados) >= 9 and all(q in longa and q not in no_curto for q in citados), lingua
+        tabelas = vc.tabelas(texto)
+        linhas[lingua] = [len(x) for x in tabelas]
+        longa = vc.longa(VERSAO_LONGA, PT if lingua == "pt" else EN)
+        assert vc.citados_que_nao_batem(tabelas[2], longa, curta) == [], lingua
         for celula in (*(c[2] for c in tabelas[0]), *(c[1] for c in tabelas[1])):
             da_lista, do_texto = (celula, "") if {"pt": "lista", "en": "checklist"}[lingua] in celula else ("", celula)
             if ";" in da_lista:  # "lista de verificação, seção 6; os nomes dos dez estão também no anexo A"
                 da_lista, do_texto = da_lista.split(";", 1)
             for n in re.findall(r"(?<![\d.])\d+(?:\.\d+)?", da_lista):
                 assert f"\n## {n}. " in lista, (lingua, celula)
-            for n in re.findall(r"(?<![\d.])\d+(?:\.\d+)?", do_texto):
-                assert f"\n{'###' if '.' in n else '##'} {n}{' ' if '.' in n else '. '}" in curta, (lingua, celula)
-            for letra in re.findall(r"(?:anexo|annex) ([AB])", do_texto):
-                assert f"\n## {'Anexo' if lingua == 'pt' else 'Annex'} {letra}. " in curta
+            assert not do_texto or vc.destinos_que_faltam([do_texto], curta, lingua) == [], lingua
     assert linhas["pt"] == linhas["en"]
 
 
@@ -273,7 +243,7 @@ def test_empresa_anos_planejadas_do_resultado_registrado() -> None:
     por_exercicio = _json(RAIZ / "docs" / "eua_resultado.json")["por_exercicio"]
     planejadas = sum(por_exercicio[str(a)]["avaliadas_v1"] for a in range(2020, 2025))
     for lingua, texto in _textos().items():
-        assert f"**{_num(planejadas, 0, lingua)}**" in _secao(texto, "## 3. ")
+        assert f"**{_num(planejadas, 0, lingua)}**" in vc.secao(texto, "## 3. ")
 
 
 def test_fatores_fronteiras_e_poder_dos_resultados_do_laboratorio() -> None:
@@ -289,7 +259,7 @@ def test_fatores_fronteiras_e_poder_dos_resultados_do_laboratorio() -> None:
         assert [_num(round(v, 2), 2, lingua) for v in fatores.values()] == re.findall(r"\*\*([\d.,]+)\*\*", escala)
         factores = _linha(texto, {"pt": "**Os fatores**", "en": "**The factors**"}[lingua])
         assert not _faltam(factores, [_num(v, 4, lingua) for v in fatores.values()])
-        tres = _secao(texto, "## 3. ")
+        tres = vc.secao(texto, "## 3. ")
         valores = {
             {"pt": "| t₁ planejada |", "en": "| Planned t₁ |"}[lingua]: _num(
                 seq["fracao_de_informacao_planejada"], 3, lingua
@@ -358,7 +328,7 @@ def test_dependencia_no_erro_gow_ormazabal_taylor_na_secao_1_1() -> None:
         ]
         assert not _faltam(s11, (*frases[lingua], *numeros)), lingua
         ref = "- " + REFERENCIA_GOW.format(e="e" if lingua == "pt" else "and")
-        assert ref in _secao(texto, "## 10. ") and ref in _secao(LAB[lingua].read_text(encoding="utf-8"), "## 11. ")
+        assert ref in vc.secao(texto, "## 10. ") and ref in vc.secao(LAB[lingua].read_text(encoding="utf-8"), "## 11. ")
 
 
 def test_as_regras_de_decisao_com_os_numeros_do_codigo() -> None:
@@ -401,7 +371,7 @@ def test_as_regras_de_decisao_com_os_numeros_do_codigo() -> None:
     }  # fmt: skip
     pasta = {"pt": "`data/eua/confirmacao/<análise>/`", "en": "`data/eua/confirmacao/<analysis>/`"}
     for lingua, texto in _textos().items():
-        secoes = {k: _secao(texto, f"## {k}") for k in ("0. ", "2. ", "3. ", "5. ", "6. ")}
+        secoes = {k: vc.secao(texto, f"## {k}") for k in ("0. ", "2. ", "3. ", "5. ", "6. ")}
         secoes["1.2"] = _sub(texto, "### 1.2 ", "### 1.3 ")
         for chave, lista in frases[lingua].items():
             assert not _faltam(secoes[chave], lista), (lingua, chave)
@@ -504,9 +474,9 @@ def test_as_descricoes_dizem_que_nao_decidem_e_citam_as_funcoes_do_codigo() -> N
         for inicio, pedacos in linhas[lingua].items():
             assert not _faltam(_linha(secao, inicio), pedacos), (lingua, inicio)
         for ref in REFERENCIAS_DOS_DECIS_DE_DESEMPENHO:
-            assert f"- {ref.format(e='e' if lingua == 'pt' else 'and')}" in _secao(texto, "## 10. ")
+            assert f"- {ref.format(e='e' if lingua == 'pt' else 'and')}" in vc.secao(texto, "## 10. ")
         # o motivo de medir cada parte do v1 (item (b) da seção 7) aponta para a medida
-        item_b = _linha(_secao(texto, "## 7. "), "- **(b) ")
+        item_b = _linha(vc.secao(texto, "## 7. "), "- **(b) ")
         assert {"pt": "A seção 1.3 mede cada parte sozinha.", "en": "Section 1.3 measures each part alone."}[
             lingua
         ] in item_b
@@ -540,7 +510,7 @@ def test_a_contagem_da_emenda_parcial_e_a_limitacao_da_regra_das_versoes() -> No
     for lingua, texto in _textos().items():
         descricao, limitacao = frases[lingua]
         assert not _faltam(_sub(texto, "### 1.3 ", "## 2. "), descricao), lingua
-        assert not _faltam(_secao(texto, "## 7. "), limitacao), lingua
+        assert not _faltam(vc.secao(texto, "## 7. "), limitacao), lingua
 
 
 # --- as limitações ----------------------------------------------------------------------------------------------------
@@ -563,7 +533,7 @@ def test_limitacoes_herdadas_com_os_numeros_registrados_depois_do_resultado() ->
              "en": "No limitation is tested or changes the questions, the definitions, the boundaries or the "
                    "code."}  # fmt: skip
     for lingua, texto in _textos().items():
-        secao = _secao(texto, "## 7. ")
+        secao = vc.secao(texto, "## 7. ")
         assert not _faltam(secao, [f"({x})" for x in ("EUA-06e", "EUA-03", "EUA-02", "EUA-01")]), lingua
         assert frase[lingua] in secao.splitlines()[2]
         valores = re.findall(r"^\| \([ab]\) .+ \| (?:no máximo |at most )?([\d.,]+%?) \|$", secao, re.M)
@@ -608,14 +578,14 @@ def test_limitacoes_do_desfecho_e_das_medidas_do_plano_de_09_12() -> None:
     numeros = {"pt": ("1.243", "| 109 | 1.008 |", "| 2,6% | 42,6% |", "| 13% | 61% |"),
                "en": ("1,243", "| 109 | 1,008 |", "| 2.6% | 42.6% |", "| 13% | 61% |")}  # fmt: skip
     for lingua, texto in _textos().items():
-        secao = _secao(texto, "## 7. ")
+        secao = vc.secao(texto, "## 7. ")
         codigo = ("`chiocca/sinais/mscore.py`", "`NetCashProvidedByUsedInOperatingActivities`")
         assert not _faltam(secao, (*frases[lingua], *numeros[lingua], *codigo)), lingua
-        e, referencias = ("e" if lingua == "pt" else "and"), _secao(texto, "## 10. ")
+        e, referencias = ("e" if lingua == "pt" else "and"), vc.secao(texto, "## 10. ")
         for chave in ("karpoff", "hribar"):
             assert "- " + REFERENCIAS_DAS_LIMITACOES[chave].format(e=e) in referencias, (lingua, chave)
         assert "Dyck" not in referencias
-        lista = _secao(LAB[lingua].read_text(encoding="utf-8"), "## 11. ")
+        lista = vc.secao(LAB[lingua].read_text(encoding="utf-8"), "## 11. ")
         assert "- " + REFERENCIAS_DAS_LIMITACOES["dyck"].format(e=e) in lista
 
 
@@ -648,7 +618,7 @@ def test_limitacao_j_da_injecao_sintetica_com_os_numeros_do_us_exp_010() -> None
                "The margin ones do not go in", "](lab/results/US-EXP-010-v1.md)", "about a quarter"),
     }  # fmt: skip
     for lingua, texto in _textos().items():
-        secao = _secao(texto, "## 7. ")
+        secao = vc.secao(texto, "## 7. ")
         j = secao[secao.index("- **(j) ") :]
         assert not _faltam(j, frases[lingua]), lingua
         pp = {k: e5._pp(med[k]["diferenca"], lingua) for k in med}
@@ -678,9 +648,9 @@ def _registro_dos_eua() -> dict[str, str]:
 
 def test_sha256_da_tabela_dos_arquivos_no_anexo_a() -> None:
     t = _textos()
-    linhas = LINHA.findall(_secao(t["pt"], "## Anexo A. "))
+    linhas = LINHA.findall(vc.secao(t["pt"], "## Anexo A. "))
     assert len(linhas) == 14 and linhas == LINHA.findall(t["pt"])
-    assert LINHA.findall(_secao(t["en"], "## Annex A. ")) == LINHA.findall(t["en"]) == linhas
+    assert LINHA.findall(vc.secao(t["en"], "## Annex A. ")) == LINHA.findall(t["en"]) == linhas
     registro = _registro_dos_eua()
     conferidas = 0
     for caminho, commit, sha in linhas:
@@ -707,7 +677,7 @@ def test_os_arquivos_do_laboratorio_que_entram_no_registro_e_os_que_saem(lingua:
     from chiocca.laboratorio import saida
 
     texto, lista = _textos()[lingua], LISTA[lingua].read_text(encoding="utf-8")
-    secao = _secao(lista, "## 6. ")
+    secao = vc.secao(lista, "## 6. ")
     linhas = re.findall(r"^\| \[`(\S+)`\]\((?:\.\./)+(\S+)\) \| [^|]+ \|$", secao, re.M)
     arquivos = [link for _, link in linhas]
     assert arquivos == [registro.LABORATORIO + nome for nome, _ in linhas]
@@ -715,7 +685,7 @@ def test_os_arquivos_do_laboratorio_que_entram_no_registro_e_os_que_saem(lingua:
     entram, total = len(registro.DO_LABORATORIO), len(importados)
     assert arquivos[:entram] == list(registro.DO_LABORATORIO)
     assert len(arquivos) == total and set(arquivos) == importados
-    quatro_um, anexo = _sub(texto, "### 4.1 ", "## 5. "), _secao(texto, "## " + TITULOS[lingua][12])
+    quatro_um, anexo = _sub(texto, "### 4.1 ", "## 5. "), vc.secao(texto, "## " + TITULOS[lingua][12])
     no_texto = {Path(c).name for c, _, _ in LINHA.findall(anexo)} | set(re.findall(r"`(\w+\.py)`", anexo))
     assert {Path(a).name for a in registro.DO_LABORATORIO} <= no_texto
     minimo = saida.MINIMO_DE_COMPANHIAS
@@ -764,7 +734,7 @@ def test_o_ensaio_em_detalhe_na_lista_de_verificacao() -> None:
                "must match those of the registered result and of US-EXP-005", "runs again on the commit to be frozen"),
     }  # fmt: skip
     for lingua, texto in _textos().items():
-        secao = _secao(LISTA[lingua].read_text(encoding="utf-8"), "## 7. ")
+        secao = vc.secao(LISTA[lingua].read_text(encoding="utf-8"), "## 7. ")
         datas = [x for a in (inter, final) for x in (_data(a.ultima_data_8k, lingua), a.ultimo_trimestre)]
         assert not _faltam(secao, (*frases[lingua], *datas)), lingua
         nove = _sub(texto, "### 9.3 ", "## 10. ")
@@ -814,4 +784,4 @@ def test_lista_do_congelamento_confere_a_mascara_por_subtracao() -> None:
         texto = LISTA[lang].read_text(encoding="utf-8")
         linha = next(x for x in texto.splitlines() if x.startswith(antes) and frases[0] in x)
         assert not _faltam(linha, frases), lang
-        assert linha in _secao(texto, "## 5. ")
+        assert linha in vc.secao(texto, "## 5. ")

@@ -35,6 +35,7 @@ PARES = [
     ("docs/laboratorio-brasil.md", "docs/en/brazil-lab.md"),
     ("docs/laboratorio/brasil/proposta-dos-bracos.md", "docs/en/lab/brazil/own-arms-proposal.md"),
     ("docs/pre-registro-dois-bracos-rascunho.md", "docs/en/two-arms-preregistration-draft.md"),
+    ("docs/dois-bracos-versao-curta.md", "docs/en/two-arms-short-version.md"),
     ("docs/pre-registro-motor-v2-2026-rascunho.md", "docs/en/engine-v2-2026-preregistration-draft.md"),
     ("docs/rastro-do-dinheiro.md", "docs/en/money-trail.md"),
     ("docs/ux-proposta.md", "docs/en/ux-proposal.md"),
