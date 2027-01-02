@@ -14,13 +14,13 @@ carimbado antes de 31/03/2027 e da aprovação de Roberto. O registro guarda, co
   é o único arquivo do laboratório que abre os dados americanos: no registro, se ela mudar, a confirmação recusa rodar;
 - `minimo_de_companhias`: o único valor que a conta tira de um arquivo do laboratório fora do registro, o 5 de
   `chiocca/laboratorio/saida.py`: no R2a, os setores com menos companhias do que isso vão juntos para "outros";
-- `entradas_versionadas`: os arquivos versionados que o cálculo lê ou que a seção 4 do texto cita: a referência de
+- `entradas_versionadas`: os arquivos versionados que o cálculo lê ou que o anexo A do texto cita: a referência de
   cobertura de 2020 a 2024, o manifesto do estudo (decisão de Roberto de 08/12/2026), o resultado registrado do estudo
   dos EUA (as planejadas), a simulação sequencial (a fração esperada) e a calibração (os fatores de escala);
 - `registros_anteriores`: o SHA-256 dos registros do v1, do v2 e do estudo dos EUA, só para conferência.
 
 Antes de gravar (`confere_antes_de_gravar`), cada arquivo que também está num registro anterior tem de ter o SHA-256
-dele, e cada arquivo da tabela da seção 4 do texto registrado tem de estar no registro com o SHA-256 da tabela. A
+dele, e cada arquivo da tabela do anexo A do texto registrado tem de estar no registro com o SHA-256 da tabela. A
 gravação (`grava`) só aceita um commit de registro que já traga o texto registrado, que ainda não existe, e nunca
 sobrescreve um registro. A conferência (`confere`) compara o registro gravado com os arquivos e o Python de agora.
 
@@ -84,7 +84,7 @@ O_QUE_E = (
     "registro de SHA-256 da confirmação dos EUA (rascunho do pré-registro, seções 4 e 9.2; lista de verificação do "
     "congelamento): o teste do congelamento falha com qualquer mudança; o lacre entra sem o bloco da abertura"
 )
-LINHA_DA_SECAO_4 = re.compile(r"^\| [^|\n]+ \| `([^`]+)` \| `([0-9a-f]{7})` \| `([0-9a-f]{64})` \|$", re.M)
+LINHA_DA_TABELA = re.compile(r"^\| [^|\n]+ \| `([^`]+)` \| `([0-9a-f]{7})` \| `([0-9a-f]{64})` \|$", re.M)
 
 
 def sha256_de(caminho: str, raiz: Path = RAIZ) -> str:
@@ -164,29 +164,29 @@ def dos_registros_anteriores(raiz: Path = RAIZ) -> dict[str, str]:
     return out
 
 
-def da_secao_4(texto: str) -> dict[str, str]:
-    """Os arquivos da tabela da seção 4 do texto (o quê, arquivo, commit, SHA-256), com o SHA-256 de cada um."""
-    linhas = LINHA_DA_SECAO_4.findall(texto)
+def da_tabela_do_texto(texto: str) -> dict[str, str]:
+    """Os arquivos da tabela do anexo A do texto (o quê, arquivo, commit, SHA-256), com o SHA-256 de cada um."""
+    linhas = LINHA_DA_TABELA.findall(texto)
     if not linhas:
-        raise SystemExit("registro da confirmação: o texto não traz a tabela da seção 4")
+        raise SystemExit("registro da confirmação: o texto não traz a tabela do anexo A")
     return {arquivo: sha for arquivo, _, sha in linhas}
 
 
 def confere_antes_de_gravar(r: Mapping[str, Any], texto: str, raiz: Path = RAIZ) -> None:
     """Recusa o registro com um arquivo diferente do registro anterior que também o traz, ou com um arquivo da tabela
-    da seção 4 do texto registrado fora do registro ou com outro SHA-256."""
+    do anexo A do texto registrado fora do registro ou com outro SHA-256."""
     meus = arquivos_registrados(r)
     anteriores = dos_registros_anteriores(raiz)
     diferentes = sorted(c for c in set(meus) & set(anteriores) if meus[c] != anteriores[c])
     if diferentes:
         raise SystemExit(f"registro da confirmação: diferente dos registros anteriores: {diferentes}")
-    tabela = da_secao_4(texto)
+    tabela = da_tabela_do_texto(texto)
     fora = sorted(set(tabela) - set(meus))
     if fora:
-        raise SystemExit(f"registro da confirmação: arquivos da seção 4 fora do registro: {fora}")
+        raise SystemExit(f"registro da confirmação: arquivos do anexo A fora do registro: {fora}")
     outros = sorted(c for c in tabela if meus[c] != tabela[c])
     if outros:
-        raise SystemExit(f"registro da confirmação: SHA-256 diferente da tabela da seção 4: {outros}")
+        raise SystemExit(f"registro da confirmação: SHA-256 diferente da tabela do anexo A: {outros}")
 
 
 def no_commit(commit: str, caminho: str, raiz: Path = RAIZ) -> str | None:

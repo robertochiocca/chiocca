@@ -107,7 +107,7 @@ def test_confere_antes_de_gravar(tmp_path: Path) -> None:
         registro.confere_antes_de_gravar(r, _texto({**certo, "chiocca/fora.py": "0" * 64}), tmp_path)
     with pytest.raises(SystemExit, match="diferente da tabela"):
         registro.confere_antes_de_gravar(r, _texto({**certo, "chiocca/y.py": "0" * 64}), tmp_path)
-    with pytest.raises(SystemExit, match="tabela da seção 4"):
+    with pytest.raises(SystemExit, match="tabela do anexo A"):
         registro.confere_antes_de_gravar(r, "sem tabela", tmp_path)
     _arvore(tmp_path, anterior_x="1" * 64)  # o registro do v1 traz outro SHA-256 para x.py
     with pytest.raises(SystemExit, match=r"registros anteriores: \['chiocca/x.py'\]"):
@@ -217,14 +217,14 @@ def test_fecho_do_calculo_no_repositorio() -> None:
 
 
 def test_no_repositorio_o_registro_passaria_e_nao_pode_ser_gravado(tmp_path: Path) -> None:
-    """Hoje: nenhum registro gravado; o registro calculado passaria na conferência antes de gravar contra a tabela da
-    seção 4 do rascunho; e a gravação é recusada, porque nenhum commit traz o texto registrado."""
+    """Hoje: nenhum registro gravado; o registro calculado passaria na conferência antes de gravar contra a tabela do
+    anexo A do rascunho; e a gravação é recusada, porque nenhum commit traz o texto registrado."""
     assert not registro.REGISTRO.exists()
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=RAIZ, capture_output=True, text=True, check=True).stdout
     r = registro.calcular(head.strip(), "2027-03-20")
     rascunho = (RAIZ / registro.RASCUNHO).read_text(encoding="utf-8")
     registro.confere_antes_de_gravar(r, rascunho)
-    assert set(registro.da_secao_4(rascunho)) <= set(registro.arquivos_registrados(r))
+    assert set(registro.da_tabela_do_texto(rascunho)) <= set(registro.arquivos_registrados(r))
     destino = tmp_path / "registro.json"
     with pytest.raises(SystemExit, match="não foi registrado"):
         registro.grava(r, destino)

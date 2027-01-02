@@ -46,6 +46,7 @@ PARES = [
     ("docs/pre-registro-confirmacao-eua-rascunho.md", "docs/en/us-confirmation-preregistration-draft.md"),
     ("docs/confirmacao-eua-ensaio.md", "docs/en/us-confirmation-rehearsal.md"),
     ("docs/confirmacao-eua-congelamento.md", "docs/en/us-confirmation-freeze-checklist.md"),
+    ("docs/confirmacao-eua-versao-curta.md", "docs/en/us-confirmation-short-version.md"),
     ("README.md", "README.en.md"),
     ("docs/historico.md", "docs/en/history.md"),
     ("docs/como-reproduzir.md", "docs/en/how-to-reproduce.md"),

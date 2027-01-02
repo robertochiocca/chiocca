@@ -1,8 +1,8 @@
-"""Os arquivos do laboratório citados pelo commit atual na seção 4 do rascunho do pré-registro da confirmação dos EUA
+"""Os arquivos do laboratório citados pelo commit atual no anexo A do rascunho do pré-registro da confirmação dos EUA
 (decisão de Roberto de 08/12/2026): em `us_exp_005.py`, `us_exp_006_v2.py` e `us_exp_008.py`, o diff desde o commit do
-resultado mudou só texto de relatório (o anexo A, refeito aqui a partir do Git, definição por definição pela árvore
-sintática), e as funções chamadas pela confirmação dão a mesma saída nos dois commits, em dados sintéticos. Precisa do
-histórico do Git (o CI clona com fetch-depth: 0)."""
+resultado mudou só texto de relatório (a tabela da seção 6 da lista de verificação, refeita aqui a partir do Git,
+definição por definição pela árvore sintática), e as funções chamadas pela confirmação dão a mesma saída nos dois
+commits, em dados sintéticos. Precisa do histórico do Git (o CI clona com fetch-depth: 0)."""
 
 from __future__ import annotations
 
@@ -27,6 +27,10 @@ from tests.test_laboratorio_us_exp_008 import _valores
 
 PT = RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md"
 EN = RAIZ / "docs" / "en" / "us-confirmation-preregistration-draft.md"
+LISTA = {
+    "pt": RAIZ / "docs" / "confirmacao-eua-congelamento.md",
+    "en": RAIZ / "docs" / "en" / "us-confirmation-freeze-checklist.md",
+}
 PASTA = "chiocca/laboratorio/eua"
 # arquivo: (o commit do resultado, o commit atual, o nome do módulo dentro de calculo.py)
 ARQUIVOS = {
@@ -102,13 +106,12 @@ def _fechamento(defs: dict[str, ast.AST], nomes: set[str]) -> set[str]:
     return feito
 
 
-def _anexo(texto: str) -> dict[str, tuple[str, str, str, set[str], set[str]]]:
-    """As linhas do anexo A: commits, linhas (+ e −), o que mudou e o que a confirmação chama."""
-    m = re.search(r"\n## (Anexo|Annex) A\. ", texto)
-    assert m, "sem o anexo A"
-    anexo = texto[m.start() :]
+def _diferencas(lista: str) -> dict[str, tuple[str, str, str, set[str], set[str]]]:
+    """As linhas da tabela da seção 6 da lista de verificação: commits, linhas (+ e −), o que mudou e o que a
+    confirmação chama."""
+    secao = lista[lista.index("\n## 6. ") : lista.index("\n## 7. ")]
     out = {}
-    for linha in anexo.splitlines():
+    for linha in secao.splitlines():
         m = re.fullmatch(r"\| `(us_exp_\w+\.py)` \| `(\w{7})` \| `(\w{7})` \| \+(\d+) −(\d+) \| (.+) \| (.+) \|", linha)
         if m:
             nomes = [set(re.findall(r"`([^`]+)`", m.group(i))) for i in (6, 7)]
@@ -116,7 +119,7 @@ def _anexo(texto: str) -> dict[str, tuple[str, str, str, set[str], set[str]]]:
     return out
 
 
-def test_os_commits_atuais_da_secao_4_e_o_anexo_refeito_do_git() -> None:
+def test_os_commits_atuais_do_anexo_a_e_a_tabela_das_diferencas_refeita_do_git() -> None:
     chamadas = _chamadas()
     assert chamadas == {
         "us_exp_005.py": {"decis", "dr_nos_decis"},
@@ -125,11 +128,11 @@ def test_os_commits_atuais_da_secao_4_e_o_anexo_refeito_do_git() -> None:
     }
     for lingua, caminho in (("pt", PT), ("en", EN)):
         texto = caminho.read_text(encoding="utf-8")
-        anexo = _anexo(texto)
-        assert set(anexo) == set(ARQUIVOS), lingua
+        diferencas = _diferencas(LISTA[lingua].read_text(encoding="utf-8"))
+        assert set(diferencas) == set(ARQUIVOS), lingua
         for arquivo, (resultado, atual, _) in ARQUIVOS.items():
             caminho_do_arquivo = f"{PASTA}/{arquivo}"
-            # nada mudou no arquivo depois do commit atual, e a seção 4 cita esse commit com o SHA-256 de hoje
+            # nada mudou no arquivo depois do commit atual, e o anexo A cita esse commit com o SHA-256 de hoje
             # pelo hash completo: o curto do Git cresce com o número de objetos do clone (7 aqui, 8 no CI)
             completo = _git("log", "-1", "--format=%H", "--", caminho_do_arquivo).strip()
             assert len(atual) >= 7 and completo.startswith(atual), arquivo
@@ -137,7 +140,7 @@ def test_os_commits_atuais_da_secao_4_e_o_anexo_refeito_do_git() -> None:
             assert f"| `{caminho_do_arquivo}` | `{atual}` | `{sha}` |" in texto, (lingua, arquivo)
             numstat = _git("diff", "--numstat", resultado, atual, "--", caminho_do_arquivo).split("\t")[:2]
             novas, mudadas = _mudaram(arquivo)
-            assert anexo[arquivo] == (resultado, atual, "\t".join(numstat), novas | mudadas, chamadas[arquivo])
+            assert diferencas[arquivo] == (resultado, atual, "\t".join(numstat), novas | mudadas, chamadas[arquivo])
 
 
 def test_nada_do_que_a_confirmacao_chama_mudou_desde_o_commit_do_resultado() -> None:

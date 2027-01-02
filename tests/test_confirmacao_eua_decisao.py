@@ -86,9 +86,11 @@ def test_fronteiras_da_simulacao_e_do_rascunho() -> None:
     assert f.c1 == pytest.approx(of["c1"], abs=1e-12) and f.gasto == pytest.approx(of["gasto_intermediaria"], abs=1e-15)
     assert c2 == pytest.approx(of["c2"], abs=1e-12)
     assert c2 == ps.fronteiras(t1, 0.05, "obrien_fleming")["c2"]
-    t = _textos()
-    assert "c₁ = 2,262 e c₂ = 1,681" in t["pt"] and "c₁ = 2.262 and c₂ = 1.681" in t["en"]
     assert f"{f.c1:.3f}" == "2.262" and f"{c2:.3f}" == "1.681"
+    for lingua, texto in _textos().items():
+        linhas = texto.splitlines()
+        for nome, valor in (("c₁", f"{f.c1:.3f}"), ("c₂", f"{c2:.3f}")):  # a tabela da seção 3
+            assert linhas.count(f"| {nome} | {valor.replace('.', ',') if lingua == 'pt' else valor} |") == 1
 
 
 def test_fronteira_final_com_t1_linha_diferente_gasta_o_resto_do_alfa() -> None:

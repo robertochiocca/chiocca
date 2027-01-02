@@ -25,29 +25,41 @@ from chiocca.eua import itens
 from tests import fixtures_confirmacao_eua
 from tests.test_laboratorio_reserva import _sha, _zip_fsds
 
-RASCUNHO = RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md"
+RASCUNHO = {
+    "pt": RAIZ / "docs" / "pre-registro-confirmacao-eua-rascunho.md",
+    "en": RAIZ / "docs" / "en" / "us-confirmation-preregistration-draft.md",
+}
 HOJE = date(2026, 12, 8)
 
 
-def _br(d: str) -> str:
-    return f"{d[8:10]}/{d[5:7]}/{d[:4]}"
+def _na_lingua(d: date | str, lingua: str) -> str:
+    d = date.fromisoformat(d) if isinstance(d, str) else d
+    return d.strftime("%d/%m/%Y") if lingua == "pt" else d.isoformat()
 
 
-def test_calendario_igual_ao_da_tabela_e_do_calendario_do_rascunho() -> None:
-    texto = RASCUNHO.read_text(encoding="utf-8")
-    linhas = re.findall(r"^\| (\d{4}) \| (\S+) a (\S+) \| (\S+) \| (\d{4}q\d) \|", texto, re.M)
+@pytest.mark.parametrize("lingua", ["pt", "en"])
+def test_calendario_igual_ao_da_tabela_do_rascunho(lingua: str) -> None:
+    """A tabela da seção 8 (os cortes, a janela, os trimestres, a data do cálculo com o dia da semana e o que é feito)
+    igual às análises do código, nas duas línguas."""
+    padrao = r"^\| (\d{4}) \| (\S+) (?:a|to) (\S+) \| (\S+) \| (\d{4}q\d) \| (\S+) \((\S+)\) \| (.+) \|$"
+    linhas = re.findall(padrao, RASCUNHO[lingua].read_text(encoding="utf-8"), re.M)
     assert [int(x[0]) for x in linhas] == list(an.EXERCICIOS)
-    for ex, primeiro, ultimo, janela, trimestre in linhas:
+    dias = {"pt": ("segunda", "terça", "quarta", "quinta", "sexta"),
+            "en": ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")}[lingua]  # fmt: skip
+    nomes = {"pt": ("leitura anual de {}", "intermediária ({} a {})", "final ({} a {})"),
+             "en": ("{} annual reading", "interim ({} to {})", "final ({} to {})")}[lingua]  # fmt: skip
+    for ex, primeiro, ultimo, janela, trimestre, calculo, dia, etapa in linhas:
         a = an.ANALISES[f"leitura_{ex}"]
-        assert (primeiro, ultimo) == (f"31/05/{ex}", f"30/04/{int(ex) + 1}")
-        assert janela == _br(a.ultima_data_8k) and trimestre == a.ultimo_trimestre
-    datas = dict(re.findall(r"^\| (\d{2}/\d{2}/\d{4}) \([^)]*\) \| (.+?) \|$", texto, re.M))
-    por_data = {_br(a.data_do_calculo.isoformat()): a for a in an.ANALISES.values()}
-    for d, etapa in datas.items():
-        if m := re.search(r"Leitura anual de (\d{4})", etapa):
-            assert por_data[d].exercicios[-1] == int(m.group(1))
-    assert _br(an.ANALISES["intermediaria"].data_do_calculo.isoformat()) == "01/05/2029"
-    assert _br(an.ANALISES["final"].data_do_calculo.isoformat()) == "01/05/2031"
+        assert (primeiro, ultimo) == tuple(_na_lingua(d, lingua) for d in (f"{ex}-05-31", f"{int(ex) + 1}-04-30"))
+        assert janela == _na_lingua(a.ultima_data_8k, lingua) and trimestre == a.ultimo_trimestre
+        assert calculo == _na_lingua(a.data_do_calculo, lingua) and dia == dias[a.data_do_calculo.weekday()]
+        assert nomes[0].format(ex) in etapa
+        for nome, texto in zip(("intermediaria", "final"), nomes[1:], strict=True):
+            b = an.ANALISES[nome]
+            no_mesmo_dia = b.data_do_calculo == a.data_do_calculo
+            assert (texto.format(b.exercicios[0], b.exercicios[-1]) in etapa) == no_mesmo_dia, (ex, nome)
+    assert an.ANALISES["intermediaria"].data_do_calculo == date(2029, 5, 1)
+    assert an.ANALISES["final"].data_do_calculo == date(2031, 5, 1)
     assert an.ANALISES["leitura_2025"].data_do_calculo == date(2027, 5, 3)  # 01/05/2027 é sábado
     assert an.ANALISES["intermediaria"].exercicios == (2025, 2026, 2027)
     assert an.ANALISES["final"].trimestres[0] == "2025q1" and an.ANALISES["final"].trimestres[-1] == "2030q2"
