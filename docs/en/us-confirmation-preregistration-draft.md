@@ -51,7 +51,7 @@
 
 **The deviation may have other explanations,** and one does not exclude the other:
 
-- **(i)** The error comes from few positives in alert per decile (676 positives in 34,984 company-years), and the tails of z become wider. The simulation also does not keep the link between companies of the same fiscal year. In that case, the correction does not measure the dependence that 2025 to 2029 may have.
+- **(i)** The error comes from few positives in alert per decile (676 positives in 34,984 company-years), and the tails of z become wider. The simulation does not keep the link between companies of the same fiscal year, and so that remainder may not even be in it. In that case, the correction does not measure the dependence that 2025 to 2029 may have.
 - **(ii)** It is the noise of the simulation: each standard deviation came from 500 replicates without an effect, with an error of about 0.034. The diagnosis was "anti-conservative", at the limit.
 
 ### 1.2 The secondary questions: C1 and R2a
@@ -90,7 +90,7 @@ None has a test, decides anything or changes the design, the boundaries, the num
 | v1 within the deciles of Altman's Z'' | interim and final | simple RD among companies with similar financial health, by the product formula (US-EXP-006 v2); in US-EXP-007, the logit's RD did not hold within these deciles |
 | v1 within ROA deciles and, separately, within sales-growth deciles | interim and final | simple RD among companies with similar performance (Kothari, Leone and Wasley, 2005) and among those with similar growth (Collins, Pungaliya and Vijh, 2017) |
 | Each part of v1 | interim and final | simple RD of the alert of the M-score, of the DPO and of the implied interest rate, each by the frozen cutoff (`calculo.partes_do_v1`); the M-score's only where it is computable, with the deciles recomputed there and the count beside it |
-| The secondary questions within ROA deciles and, separately, within growth deciles | final, outside Holm | R2a by the simple RD and C1 by the coefficient ± 1.96 × error, with no z (`calculo.secundarias_nos_decis_de_desempenho`), to see whether the link is only performance |
+| The secondary questions within ROA deciles and, separately, within growth deciles | final, outside Holm | R2a by the simple RD and C1 by the coefficient ± 1.96 × error, with no z (`calculo.secundarias_nos_decis_de_desempenho`), to see whether the link is only performance. US-EXP-009 already measured this from 2011 to 2024, and so the answer has to come from fiscal years not yet seen |
 | Variant (d) of the M-score (US-EXP-008) | final | the RD of the alert (M > −1.78) within the leverage deciles, with an interval |
 | Partial amendment and items (a) and (b) of section 7 | every analysis, by fiscal year; the partial amendment, also in total | counts only |
 
@@ -311,5 +311,6 @@ Claude proposed the draft on 2026-12-08, at Roberto's request (2026-12-07), from
 | 2026-12-25 | The reference to Le et al. (2026) |
 | 2026-12-31 | The registry freezes, of the laboratory, only what does the calculation, in place of the rule of 2026-12-08, which froze everything the calculation imports. The reserve enters, because without it the data would be less protected |
 | 2027-01-01 | The reserve inside the registry, accepted. This short version, requested |
+| 2027-01-02 | Two sentences of the long version come back to the text: the one on the remainder that may not even be in the simulation (1.1) and the one on US-EXP-009, which already measured the secondary questions within ROA and growth deciles (1.3) |
 
 **A sentence corrected on 2026-12-08.** The decision of 2026-12-07 said (in Portuguese): "Decisão: a correção de escala vale só para a pergunta principal. As secundárias {C1, R2a} usam o erro do bootstrap sem fator." (In English: "Decision: the scale correction applies only to the main question. The two secondary questions use the bootstrap error with no factor.") The part about "the bootstrap error" was wrong for C1. Each test's own error applies, as in the power simulations: for C1, by linearization; for R2a, by the bootstrap. The rest of the sentence still applies.

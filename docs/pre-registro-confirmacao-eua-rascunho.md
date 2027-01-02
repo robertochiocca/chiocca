@@ -51,7 +51,7 @@
 
 **O desvio pode ter outras explicações,** e uma não exclui a outra:
 
-- **(i)** O erro sai de poucas positivas em alerta por decil (676 positivas em 34.984 empresa-anos), e as caudas de z ficam mais largas. A simulação também não guarda a ligação entre companhias do mesmo exercício. Nesse caso, a correção não mede a dependência que 2025 a 2029 venham a ter.
+- **(i)** O erro sai de poucas positivas em alerta por decil (676 positivas em 34.984 empresa-anos), e as caudas de z ficam mais largas. A simulação não guarda a ligação entre companhias do mesmo exercício, e por isso essa sobra talvez nem esteja nela. Nesse caso, a correção não mede a dependência que 2025 a 2029 venham a ter.
 - **(ii)** É o ruído da simulação: cada desvio saiu de 500 réplicas sem efeito, com erro de cerca de 0,034. O diagnóstico deu "anticonservador", no limite.
 
 ### 1.2 As secundárias: a C1 e o R2a
@@ -90,7 +90,7 @@ Nenhuma tem teste, decide alguma coisa ou muda o desenho, as fronteiras, o núme
 | v1 nos decis do Z'' de Altman | intermediária e final | DR simples entre companhias de saúde financeira parecida, pela fórmula do produto (US-EXP-006 v2); no US-EXP-007, a DR do logit não se manteve nesses decis |
 | v1 nos decis de ROA e, à parte, nos de crescimento das vendas | intermediária e final | DR simples entre companhias de desempenho parecido (Kothari, Leone e Wasley, 2005) e entre as de crescimento parecido (Collins, Pungaliya e Vijh, 2017) |
 | Cada parte do v1 | intermediária e final | DR simples do alerta do M-score, do DPO e do juro implícito, cada um pelo corte congelado (`calculo.partes_do_v1`); a do M-score só onde ele é calculável, com os decis refeitos ali e a contagem ao lado |
-| As secundárias nos decis de ROA e, à parte, nos de crescimento | final, fora do Holm | o R2a pela DR simples e a C1 pelo coeficiente ± 1,96 × erro, sem z (`calculo.secundarias_nos_decis_de_desempenho`), para ver se a ligação é só desempenho |
+| As secundárias nos decis de ROA e, à parte, nos de crescimento | final, fora do Holm | o R2a pela DR simples e a C1 pelo coeficiente ± 1,96 × erro, sem z (`calculo.secundarias_nos_decis_de_desempenho`), para ver se a ligação é só desempenho. O US-EXP-009 já mediu isso de 2011 a 2024, e por isso a resposta tem de vir de exercícios ainda não vistos |
 | Variante (d) do M-score (US-EXP-008) | final | a DR do alerta (M > −1,78) nos decis de alavancagem, com intervalo |
 | Emenda parcial e itens (a) e (b) da seção 7 | toda análise, por exercício; a emenda parcial, também no total | só contagens |
 
@@ -311,5 +311,6 @@ Claude propôs o rascunho em 08/12/2026, a pedido de Roberto (07/12/2026), a par
 | 25/12/2026 | A referência a Le et al. (2026) |
 | 31/12/2026 | O registro congela, do laboratório, só o que faz a conta, no lugar da regra de 08/12/2026, que congelava tudo o que o cálculo importa. A reserva entra, porque sem ela os dados ficariam menos protegidos |
 | 01/01/2027 | A reserva dentro do registro, aceita. Esta versão curta, pedida |
+| 02/01/2027 | Duas frases da versão longa voltam ao texto: a da sobra que talvez nem esteja na simulação (1.1) e a do US-EXP-009, que já mediu as secundárias nos decis de ROA e de crescimento (1.3) |
 
 **Uma frase corrigida em 08/12/2026.** A decisão de 07/12/2026 dizia: "Decisão: a correção de escala vale só para a pergunta principal. As secundárias {C1, R2a} usam o erro do bootstrap sem fator." A parte sobre "o erro do bootstrap" estava errada para a C1. Vale o erro de cada teste, como nas simulações de poder: na C1, pela linearização; no R2a, pelo bootstrap. O resto da frase continua valendo.

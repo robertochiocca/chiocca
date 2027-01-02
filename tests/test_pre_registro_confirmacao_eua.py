@@ -46,7 +46,7 @@ TITULOS = {
            "8. Calendar", "9. The code", "10. References", "Annex A. The frozen files",
            "Annex B. Who decided what, and when"],
 }  # fmt: skip
-DECISOES = [date(2026, 12, d) for d in (7, 8, 9, 13, 14, 25, 31)] + [date(2027, 1, 1)]
+DECISOES = [date(2026, 12, d) for d in (7, 8, 9, 13, 14, 25, 31)] + [date(2027, 1, 1), date(2027, 1, 2)]
 
 
 def _json(caminho: Path) -> Any:
@@ -193,8 +193,8 @@ def _longa(lingua: str) -> str:
 def test_nenhum_numero_data_nem_nome_se_perdeu_ou_entrou_na_versao_curta(lingua: str) -> None:
     """Pedido de Roberto de 01/01/2027, item 4a: nenhuma regra, número, data, corte ou decisão muda. Cada um da versão
     longa está no texto curto, na lista de verificação ou na lista do que foi movido e cortado; e o texto curto não traz
-    nenhum que a longa não tinha, salvo a data do pedido e os endereços novos. Uma decisão posterior que traga um número
-    novo entra em `NOVOS`."""
+    nenhum que a longa não tinha, salvo as datas dos dois pedidos e os endereços novos. Uma decisão posterior que traga
+    um número novo entra em `novos`."""
     caminho = PT if lingua == "pt" else EN
     longa, curta = _pecas(_longa(lingua)), _pecas(caminho.read_text(encoding="utf-8"))
     outras = [_pecas(x[lingua].read_text(encoding="utf-8")) for x in (LISTA, VERSAO_CURTA)]
@@ -202,8 +202,35 @@ def test_nenhum_numero_data_nem_nome_se_perdeu_ou_entrou_na_versao_curta(lingua:
     assert sorted(longa - curta - outras[0] - outras[1]) == []
     do_repositorio = {"https:", "github.com", "robertochiocca", "chiocca", "blob", "docs", "en", caminho.name}
     enderecos = {VERSAO_CURTA[lingua].name, VERSAO_LONGA, *do_repositorio}
-    novos = {_data("2027-01-01", lingua), *enderecos}
+    novos = {_data("2027-01-01", lingua), _data("2027-01-02", lingua), *enderecos}
     assert sorted(curta - longa - novos) == []
+
+
+@pytest.mark.parametrize("lingua", ["pt", "en"])
+def test_as_duas_frases_que_voltaram_estao_no_texto_e_nao_mais_entre_os_cortes(lingua: str) -> None:
+    """Pedido de Roberto de 02/01/2027, item 2: a sobra que talvez nem esteja na simulação (1.1) e o US-EXP-009, que já
+    mediu as secundárias dentro desses decis (1.3)."""
+    texto, lista = _textos()[lingua], VERSAO_CURTA[lingua].read_text(encoding="utf-8")
+    da_simulacao, da_resposta = {
+        "pt": ("A simulação não guarda a ligação entre companhias do mesmo exercício, e por isso essa sobra talvez nem "
+               "esteja nela.",
+               "O US-EXP-009 já mediu isso de 2011 a 2024, e por isso a resposta tem de vir de exercícios ainda não "
+               "vistos"),
+        "en": ("The simulation does not keep the link between companies of the same fiscal year, and so that remainder "
+               "may not even be in it.",
+               "US-EXP-009 already measured this from 2011 to 2024, and so the answer has to come from fiscal years "
+               "not yet seen"),
+    }[lingua]  # fmt: skip
+    assert da_simulacao in _linha(_sub(texto, "### 1.1 ", "### 1.2 "), "- **(i)**")
+    secundarias = {"pt": "| As secundárias nos decis de ROA", "en": "| The secondary questions within ROA"}[lingua]
+    assert da_resposta in _linha(_sub(texto, "### 1.3 ", "\n## 2. "), secundarias)
+    cortes = [x.split(" | ")[0] for x in _secao(lista, "## 4. ").splitlines() if x.startswith("| ")]
+    nao_mais = {"pt": ("talvez nem esteja", "US-EXP-009", "ainda não vistos"),
+                "en": ("may not even be", "US-EXP-009", "not yet seen")}[lingua]  # fmt: skip
+    assert len(cortes) > 20 and not [x for x in cortes if any(v in x for v in nao_mais)]
+    volta = {"pt": "**Duas frases voltaram em 02/01/2027, a pedido de Roberto:**",
+             "en": "**Two sentences came back on 2027-01-02, at Roberto's request:**"}[lingua]  # fmt: skip
+    assert volta in _secao(lista, "## 1. ")
 
 
 def test_a_lista_do_movido_e_do_cortado_tem_motivo_em_cada_linha() -> None:

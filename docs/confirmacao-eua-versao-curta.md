@@ -2,7 +2,7 @@
 
 > Roberto pediu, em 01/01/2027, uma versão do [rascunho da confirmação](pre-registro-confirmacao-eua-rascunho.md) perto da metade do tamanho, com a lista do que foi movido e do que foi cortado. **Nenhuma regra, número, data, corte ou decisão mudou.** A versão longa continua no [histórico do Git](https://github.com/robertochiocca/chiocca/blob/d9cf38a3230d01e8c266e354820b908d0181c5a9/docs/pre-registro-confirmacao-eua-rascunho.md). Os números de seção abaixo são os dela, salvo na coluna "Ficou em", que traz os da versão curta.
 
-Um teste compara as duas versões, em PT e EN. Cada número, data e nome de código da versão longa tem de estar no texto curto, na [lista de verificação](confirmacao-eua-congelamento.md) ou nesta lista. E o texto curto não pode trazer nenhum que a longa não tinha, salvo a data deste pedido e os links novos.
+Um teste compara as duas versões, em PT e EN. Cada número, data e nome de código da versão longa tem de estar no texto curto, na [lista de verificação](confirmacao-eua-congelamento.md) ou nesta lista. E o texto curto não pode trazer nenhum que a longa não tinha, salvo as datas dos dois pedidos de Roberto e os links novos.
 
 O teste confere números e nomes, e não frases. Por isso, quem revisar deve ler as tabelas abaixo com a versão longa ao lado.
 
@@ -11,6 +11,7 @@ O teste confere números e nomes, e não frases. Por isso, quem revisar deve ler
 - **A primeira seção,** "O que Roberto aprova ao assinar". Ela só repete, em dez linhas, regras das outras seções.
 - **Dois nomes curtos na seção 1.3:** "DR simples" e "com intervalo", para não repetir a mesma frase em cada descrição.
 - **O resto** é o texto antigo em frases mais curtas ou em tabela.
+- **Duas frases voltaram em 02/01/2027, a pedido de Roberto:** na explicação (i) da seção 1.1, a sobra que talvez nem esteja na simulação; e, na 1.3, o US-EXP-009, que já mediu as secundárias nos decis de ROA e de crescimento. As linhas delas na seção 4 dizem só o que ficou de fora.
 
 ## 2. O que foi movido
 
@@ -57,11 +58,11 @@ A lista de verificação não é registrada nem congelada. Nenhuma regra da cont
 | O parágrafo "Base", com os endereços das seções 4, 6, 8 e 10 do laboratório e da pasta `docs/laboratorio/resultados/` | começo | os documentos e o commit do estudo estão na seção 0 |
 | Os exemplos do que já é público: os 10-K do exercício de 2025 já entregues e os 8-K depois de 30/04/2026 | 0 | a regra não depende deles |
 | "A máscara protege células pequenas" | 0 | é o que a regra da máscara faz |
-| Como a simulação sorteia: as companhias com reposição e, depois, o desfecho dentro de cada exercício e decil, guardando o número de positivas de cada exercício. Com isso, a dependência que o erro não cobre talvez nem esteja na simulação | 1.1 | é o detalhe da explicação (i); a conclusão dela continua no texto |
+| Como a simulação sorteia: as companhias com reposição e, depois, o desfecho dentro de cada exercício e decil, guardando o número de positivas de cada exercício | 1.1 | é o detalhe da explicação (i); a conclusão dela está no texto |
 | A correção de escala é usada "pelo mesmo motivo do artigo" | 1.1 | o motivo continua: não gerar falso positivo |
 | "O efeito de 2025 em diante pode ser outro" | 1.1 | o texto já diz "sem valor de previsão" |
 | O motivo do jackknife: a correção de escala pode não medir a dependência entre companhias | 1.3 | está na explicação (i) da seção 1.1 |
-| O motivo inteiro das secundárias nos decis de ROA e de crescimento: em 2031, a primeira pergunta será se a ligação é só desempenho, e a resposta deve vir de exercícios ainda não vistos, porque o US-EXP-009 já mediu os de 2011 a 2024 | 1.3 | ficou a versão curta: "para ver se a ligação é só desempenho" |
+| Uma parte do motivo das secundárias nos decis de ROA e de crescimento: se uma delas passar em 2031, a primeira pergunta de quem ler será se a ligação é só desempenho | 1.3 | ficou a versão curta: "para ver se a ligação é só desempenho"; o resto do motivo está no texto |
 | A nota de que a mudança na amostra pode não estar na exclusão (4) nem na (5), porque uma das versões pode ser avaliada só pelo Benford | 1.3 | explica a contagem, e não muda o que é contado |
 | "As duas variáveis que a literatura dos accruals anormais controla" | 1.3 | as duas citações continuam |
 | "Esta descrição troca a suposição por uma medida" | 1.3 | o item (b) da seção 7 aponta para a medida |

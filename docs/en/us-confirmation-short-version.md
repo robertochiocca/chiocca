@@ -2,7 +2,7 @@
 
 > Roberto asked, on 2027-01-01, for a version of the [draft of the confirmation](us-confirmation-preregistration-draft.md) close to half its size, with the list of what was moved and what was cut. **No rule, number, date, cutoff or decision changed.** The long version remains in [Git's history](https://github.com/robertochiocca/chiocca/blob/d9cf38a3230d01e8c266e354820b908d0181c5a9/docs/en/us-confirmation-preregistration-draft.md). The section numbers below are its own, except in the "It is now in" column, which has those of the short version.
 
-A test compares the two versions, in PT and EN. Each number, date and code name of the long version must be in the short text, in the [checklist](us-confirmation-freeze-checklist.md) or in this list. And the short text cannot carry any that the long one did not have, except the date of this request and the new links.
+A test compares the two versions, in PT and EN. Each number, date and code name of the long version must be in the short text, in the [checklist](us-confirmation-freeze-checklist.md) or in this list. And the short text cannot carry any that the long one did not have, except the dates of Roberto's two requests and the new links.
 
 The test checks numbers and names, and not sentences. For that reason, whoever reviews should read the tables below with the long version at hand.
 
@@ -11,6 +11,7 @@ The test checks numbers and names, and not sentences. For that reason, whoever r
 - **The first section,** "What Roberto approves by signing". It only repeats, in ten lines, rules of the other sections.
 - **Two short names in section 1.3:** "simple RD" and "with an interval", so as not to repeat the same sentence in each description.
 - **The rest** is the old text in shorter sentences or in a table.
+- **Two sentences came back on 2027-01-02, at Roberto's request:** in explanation (i) of section 1.1, the remainder that may not even be in the simulation; and, in 1.3, US-EXP-009, which already measured the secondary questions within ROA and growth deciles. Their rows in section 4 say only what stayed out.
 
 ## 2. What was moved
 
@@ -57,11 +58,11 @@ The checklist is neither registered nor frozen. No rule of the calculation went 
 | The "Basis" paragraph, with the addresses of sections 4, 6, 8 and 10 of the laboratory and of the folder `docs/laboratorio/resultados/` | start | the documents and the study's commit are in section 0 |
 | The examples of what is already public: the fiscal-year 2025 10-Ks already filed and the 8-Ks after 2026-04-30 | 0 | the rule does not depend on them |
 | "The mask protects small cells" | 0 | it is what the mask rule does |
-| How the simulation draws: the companies with replacement and, then, the outcome within each fiscal year and decile, keeping the number of positives of each fiscal year. With that, the dependence that the error does not cover may not even be in the simulation | 1.1 | it is the detail of explanation (i); its conclusion stays in the text |
+| How the simulation draws: the companies with replacement and, then, the outcome within each fiscal year and decile, keeping the number of positives of each fiscal year | 1.1 | it is the detail of explanation (i); its conclusion is in the text |
 | The scale correction is used "for the same reason as the paper's" | 1.1 | the reason stays: not to produce a false positive |
 | "The effect from 2025 on may differ" | 1.1 | the text already says "with no predictive value" |
 | The reason for the jackknife: the scale correction may not measure the dependence between companies | 1.3 | it is in explanation (i) of section 1.1 |
-| The full reason for the secondary questions within ROA and growth deciles: in 2031, the first question will be whether the link is only performance, and the answer should come from fiscal years not yet seen, because US-EXP-009 already measured those from 2011 to 2024 | 1.3 | the short version stays: "to see whether the link is only performance" |
+| One part of the reason for the secondary questions within ROA and growth deciles: if one of them passes in 2031, the first question of whoever reads it will be whether the link is only performance | 1.3 | the short version stays: "to see whether the link is only performance"; the rest of the reason is in the text |
 | The note that the change in the sample may be in neither exclusion (4) nor (5), because one of the versions may be evaluated only by Benford | 1.3 | it explains the count, and does not change what is counted |
 | "The two variables the abnormal-accruals literature controls for" | 1.3 | the two citations stay |
 | "This description replaces the assumption with a measure" | 1.3 | item (b) of section 7 points to the measure |
