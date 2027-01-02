@@ -205,19 +205,25 @@ def test_o_descuido_de_olhar_tabelas_sem_passar_pelos_leitores() -> None:
                "de 2010 a 2023 no Brasil e de 2009 a 2024 nos EUA",
                "quantas empresa-anos têm cada número de versão",
                "Nenhuma coluna de alerta nem de desfecho foi mostrada nem contada",
-               "Os números da página vieram todos pelos leitores", "Roberto ainda não decidiu a gravidade"),
+               "Os números da página vieram todos pelos leitores",
+               "Gravidade BAIXA (decisão de Roberto de 02/01/2027)", "Era a proposta do agente"),
         "en": ("registered by Roberto's decision of 2027-01-01", "without going through the versioned readers",
                "on 2027-01-01, from 04:16 to 04:21 UTC", "9,474 rows, the same ones the readers return",
                "from 2010 to 2023 in Brazil and from 2009 to 2024 in the US",
                "how many company-years have each version number",
                "No alert column or outcome column was shown or counted",
-               "The page's numbers all came through the readers", "Roberto has not decided the severity yet"),
+               "The page's numbers all came through the readers",
+               "LOW severity (Roberto's decision of 2027-01-02)", "It was the agent's proposal"),
     }  # fmt: skip
     for lang in ("pt", "en"):
         texto = _le(ACHADOS[lang])
         achado = texto.split("### BR-23 · ")[1].split("\n## ")[0].split("\n### ")[0]
         assert [f for f in frases[lang] if f not in achado] == [], lang
-        assert "BR-23" in texto.split("# Passada 2" if lang == "pt" else "# Pass 2")[1].split("\n## ")[0], lang
+        resumo = texto.split("# Passada 2" if lang == "pt" else "# Pass 2")[1].split("\n## ")[0].split("BR-23")[1]
+        assert {"pt": "com a gravidade BAIXA dada por Roberto em 02/01/2027",
+                "en": "with the LOW severity given by Roberto on 2027-01-02"}[lang] in resumo  # fmt: skip
+        for velha in ("ainda não decidiu", "por decidir", "has not decided", "still to be decided"):
+            assert velha not in achado + resumo, (lang, velha)
 
 
 def test_o_conserto_do_job_manual_foi_aceito() -> None:
